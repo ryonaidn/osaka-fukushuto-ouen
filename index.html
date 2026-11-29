@@ -881,7 +881,7 @@
       .jisseki-expo h4 { margin: 0 0 12px; font-size: 1.08rem; font-family: "M PLUS Rounded 1c", sans-serif; }
       .jisseki-expo p { margin: 12px 0 0; color: var(--ink-soft); }
 
-      /* よくある批判と、それへの答え */
+      /* よくある質問と答え */
       .qa-list { display: grid; gap: 16px; }
       .qa-card {
         background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -1150,6 +1150,7 @@
       .form-row label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; flex: 1 1 220px; }
       .form-row select, .form-row input[type="text"] { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-weight: 400; }
       .form-row input[type="file"] { font-weight: 400; }
+      .form-row textarea { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; font-weight: 400; resize: vertical; width: 100%; box-sizing: border-box; line-height: 1.6; }
       .canvas-preview { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: #fff; }
       .canvas-preview.wp-preview { max-width: 300px; }
       .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
@@ -1200,7 +1201,7 @@
       <div class="wrap">
         <a class="navlink" href="#change">何が変わる？</a>
         <a class="navlink" href="#jisseki">実績</a>
-        <a class="navlink navlink-qa" href="#qa">よくある批判と答え（Q&amp;A）</a>
+        <a class="navlink navlink-qa" href="#qa">よくある質問と答え（Q&amp;A）</a>
         <a class="navlink" href="#glossary">言葉の解説</a>
         <a class="navlink" href="#vision">3つのビジョン</a>
         <a class="navlink" href="#gallery">未来の大阪ギャラリー</a>
@@ -1214,6 +1215,7 @@
         <a class="navlink" href="#manga">マンガ庫</a>
         <a class="navlink" href="#movie">動画</a>
         <a class="navlink" href="#tool">応援ツール</a>
+        <a class="navlink" href="#tool-poster">応援画像作成機</a>
         <a class="navlink" href="#official">公式リンク</a>
         <a class="navlink" href="#share">テーマ別シェア</a>
         <a class="navlink" href="#cta">住民投票へ</a>
@@ -1428,7 +1430,7 @@
           <button type="button" class="share-btn copy share-copy" id="summary30-copy"><span>文面をコピー</span></button>
         </div>
         <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。そのままSNSに貼って広められます。</p>
-        <p class="qa-guide">「反対」「いらんのでは？」という批判への答えは、<a href="#qa">Q&amp;A（よくある批判と、それへの答え）</a>にまとめています。</p>
+        <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 
       <!-- 公式動画（大阪維新の会 公式Xの動画ファイルのみを表示） -->
@@ -1779,16 +1781,16 @@
         <div class="slot-grid video-embed" id="video-slot-jisseki"></div>
       </section>
 
-      <!-- よくある批判と、それへの答え -->
+      <!-- よくある質問と答え -->
       <section id="qa">
         <div class="sec-head reveal">
           <span class="sec-tag" style="background: #b3402a;">Q&amp;A</span>
-          <h2>よくある批判と、それへの答え（Q&amp;A）</h2>
+          <h2>よくある質問と答え（Q&amp;A）</h2>
           <p>「ほんまに大丈夫なん？」という疑問に、1つずつ答えます。事実の部分は2026年の協定書案・公式資料に基づき、考え方の部分は応援サイトとしての意見として書いています。</p>
         </div>
         <div class="qa-list">
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「今のように同じ政党の人が知事・市長なら、問題ないのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「今のように同じ政党の人が知事・市長なら、問題ないのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>人同士の仲の良さに頼る解決は、長続きしません。仕組みで分けるのが確実です。</strong></p>
             <p>今うまくいっているのは、知事と市長が同じ考えで協力できているからです。でもそれは、「人間関係」という属人的な（＝その人たち次第の）解決でしかありません。意見がぶつかれば、すぐに崩れてしまいます。</p>
             <p>そうなれば、再び二重行政が表に出て、無駄が発生する大阪に戻ってしまいます。過去には、こんな例がありました。</p>
@@ -1803,61 +1805,61 @@
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「住民サービスが低下するのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「住民サービスが低下するのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>窓口は今の区役所のまま残ります。サービスが遠くなる設計ではありません。</strong></p>
             <p>協定書案では、今の24行政区は「地域自治区」として残り、事務所は今の区役所のままです。住民票・戸籍・保育所の入所など、窓口の手続きはこれまで通り続けられます。子育てや福祉など生活に身近なサービスは特別区が担い、選挙で選ばれる区長が、地域に近い場所で行政を行います。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「過去2回、住民投票で否決されたのに？」</h3>
+            <h3><span class="qa-badge q">質問</span>「過去2回、住民投票で否決されたのに？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>2回とも僅差でした。そして今回は、中身が新しくなっています。</strong></p>
             <p>2015年と2020年の住民投票は、いずれも僅差で否決になりました。今回は、大阪副首都構想の成長ビジョンと「成長の果実を住民サービスへ還元する」仕組みを組み込んだ、新しい設計です。2026年11月には協定書案が法定協議会で決まりました。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「移行にコストがかかるのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「移行にコストがかかるのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>一定のコストがかかるのは事実です。その上で、長い目で無駄をなくす考え方です。</strong></p>
             <p>庁舎の移転やシステムの変更など、移行にはお金がかかります。そこは正直に認めるべき点です。ただし、二重行政を制度としてなくせば、将来にわたって重複した事業や投資を防げます。「今の無駄をこれからも払い続けるか、一度きりの移行費用で仕組みを直すか」という考え方です。具体的な金額は、このサイトでは断定せず、協定書や公式資料で確認してください（「公式情報をチェック」のページ内リンクからたどれます）。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「議員や職員が増えて、無駄になるのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「議員や職員が増えて、無駄になるのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>区議会の定数は4区あわせて70人。庁舎も、今あるものを活用します。</strong></p>
             <p>特別区議会の議員定数は、4区合計で70人です（協定書案）。特別区の本庁舎は、新しく建てるのではなく、既存の庁舎を活用する計画です。広域の仕事は府へ一元化して重複をなくすので、「役所が増えて仕事が二重になる」方向ではありません。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「大阪市がなくなってしまうのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「大阪市がなくなってしまうのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>変わるのは行政の仕組みです。まちや、暮らしの場所が消えるわけではありません。</strong></p>
             <p>「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域協議会（地域のことを話し合う集まり）など地域のまとまりも続きます。住み慣れた地域の単位は、そのまま残る設計です。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「東京の真似では？」</h3>
+            <h3><span class="qa-badge q">質問</span>「東京の真似では？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>目的は、東京一極集中をやわらげることです。真似ではありません。</strong></p>
             <p>副首都には、首都直下地震のような非常時に、首都機能の代替・バックアップを担う役割があります。これは協定書案にも明記されています。人や企業、国の機能が東京に集まりすぎている状態を正すことが、目的の一つです。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「消防や広域のインフラはどうなるの？」</h3>
+            <h3><span class="qa-badge q">質問</span>「消防や広域のインフラはどうなるの？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>広域の仕事は、大阪府が1つにまとめて担います。</strong></p>
             <p>消防のような広域の事務は、府が一元的に担う設計です。協定書案には、「大阪消防庁」「大阪警視庁」（いずれも仮称）の整備を国に提起することも書かれています。市域を越える仕事ほど、1つの司令塔で進める形になります。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「都構想と副首都は別の制度なのに、一緒に問うのは混乱では？」</h3>
+            <h3><span class="qa-badge q">質問</span>「都構想と副首都は別の制度なのに、一緒に問うのは混乱では？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>住民投票で問われるのは、特別区設置の賛否そのものです。副首都の将来像は、その先に目指す姿として一体で示されているものです。</strong></p>
             <p>2026年11月27日、大阪維新の会は、都構想の制度案に副首都として目指す大阪の姿や住民サービスの充実策を加えた「大阪副首都構想」を発表しました。投票で賛否を問う対象は、あくまで特別区を設置するかどうかです。なお、副首都指定の要件には、特別区の設置のほかに、道府県と政令市が役割分担を定める「連携協約」という方法もあり、特別区の設置が必須というわけではありません（朝日新聞・産経新聞の報道）。だからこそ、将来像と制度案を分けて示し、「何を目指すのか」をはっきりさせることが大切だと考えます。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「副首都になるのに都構想は必要ないのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「副首都になるのに都構想は必要ないのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>副首都の指定そのものに特別区が法的に必須なわけではありません。</strong></p>
             <p>ただ、副首都の役目は首都に何かあったときに機能を引き受けることです。そのためには、広域の仕事を一つの司令塔で決められる体制が要ります。府と市の約束事である「連携協約」では首長が替われば揺らぎ、最終決定は一本化されません。二重行政を残したままでは、副首都の仕事は担えません。知事と市長が対立したら、その時点で終わりです。</p>
           </article>
 
           <article class="qa-card reveal">
-            <h3><span class="qa-badge q">批判</span>「特別区の権限は「村以下」になるのでは？」</h3>
+            <h3><span class="qa-badge q">質問</span>「特別区の権限は「村以下」になるのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>まず今の大阪市の行政区と比べてください。今の区長は市長が任命する職員で、区の議会も、独自の予算もありません。</strong></p>
             <p>特別区になれば、区長は選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。今より権限ははるかに大きくなります。消防や上下水道のように広域で担う方が効率的な仕事は府が担い、福祉・教育・子育てなど身近な仕事は特別区が担う、という役割分担です。東京の23区も同じ仕組みで区政は成り立っています。人口53万〜88万人の自治体を「村以下」と言うのは、実態とかけ離れています。</p>
           </article>
@@ -2534,7 +2536,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシが入りました。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機が入りました。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
@@ -2668,6 +2670,65 @@
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="card-download">PNGで保存</button>
           </div>
+        </div>
+
+        <div class="tool-block reveal" id="tool-poster">
+          <h3>応援画像作成機 <span class="new-badge">新着 11/30</span></h3>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援画像を作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <div class="form-row">
+            <label>写真（サイト内から選ぶ）
+              <select id="poster-photo">
+                <option value="assets/umekita-night4.jpg">うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="poster-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>見出し（1〜2行・自由入力）
+              <textarea id="poster-headline" rows="2" maxlength="40" placeholder="例：大阪副首都構想賛成！"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>サブ情報（名前・ひとこと・日時など、複数行OK）
+              <textarea id="poster-sub" rows="3" maxlength="120" placeholder="例：大阪副首都構想を応援しています&#10;住民投票は2027年4月（予定）"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>レイアウト
+              <select id="poster-layout">
+                <option value="top">写真の上に大きな見出し帯</option>
+                <option value="bottom">写真＋下部に太い見出し帯</option>
+                <option value="side">緑基調＋写真＋縦組み風の見出し</option>
+              </select>
+            </label>
+            <label>見出しの色
+              <select id="poster-style">
+                <option value="gw">緑文字＋白帯</option>
+                <option value="wg">白抜き＋緑の帯</option>
+                <option value="yg">黄文字＋緑の帯</option>
+              </select>
+            </label>
+            <label>サイズ
+              <select id="poster-size">
+                <option value="1080x1080">正方形（1080×1080）</option>
+                <option value="1200x630">横長（1200×630・X投稿向け）</option>
+                <option value="1080x1350">縦長（1080×1350）</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="poster-canvas" class="canvas-preview" width="1080" height="1080" aria-label="応援画像のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
+          </div>
+          <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-wallpaper">
@@ -2870,6 +2931,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.1：応援画像作成機を追加</li>
+            <li>2026年11月30日 ― v3.0：Q&amp;Aの呼び方を『よくある質問と答え』に変更</li>
             <li>2026年11月30日 ― v2.9：Q&amp;Aに『大阪市が廃止になったら、市民税も廃止ですか？』を追加</li>
             <li>2026年11月30日 ― v2.8：GIF・マンガ・動画・家族で話すネタ集に、アイテムごとのシェア・保存の仕組みを追加</li>
             <li>2026年11月29日 ― v2.7：動画10本目の音声を1種類の声に統一</li>
@@ -2905,7 +2968,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v2.9</p>
+        <p class="version">バージョン v3.1</p>
       </div>
     </footer>
 
@@ -3728,7 +3791,7 @@
         { tab: '改革と成長の実績', title: '改革と成長の実績 ― 数字で見る大阪の変化', img: 'assets/yumeshima-photo-day.jpg', alt: '写真：空から見た夢洲の大屋根リングと万博会場', capTitle: '写真：夢洲 ― 大屋根リング（昼）', cap: '大阪・関西万博2025の舞台となった夢洲です。', point: '給食の無償化、高校授業料の無償化、地下鉄の民営化、財政の立て直し、そして万博の成功。大阪副首都構想は、この改革の実績の上にあります。', text: '給食の無償化、高校授業料の無償化、地下鉄の民営化、そして万博の成功。大阪の改革の実績の上に、大阪副首都構想があります。 #大阪副首都構想' },
         { tab: '4区の区割り', title: '4区の区割り ― 淀川・北・中央・天王寺', img: 'assets/map-kuwari-final3.jpg', alt: '国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図', capTitle: '図：4つの特別区の区割り（2026年協定書案）', cap: '正確な区の形をもとに、4特別区で色分けした図です。', point: '新しい特別区は、淀川（約53万人）・北（約71万人）・中央（約68万人）・天王寺（約88万人）の4区。区議会の定数は4区あわせて70人です（2026年協定書案）。', text: '新しい特別区は淀川・北・中央・天王寺の4区。人口は約53万〜88万人、区議会の定数は4区あわせて70人です（2026年協定書案）。 #大阪都構想 #特別区' },
         { tab: '世代別の恩恵', title: '世代別の恩恵 ― 誰に、どう良くなる？', img: 'assets/mimamori.jpg', alt: 'イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子', capTitle: 'イラスト：地域の見守り', cap: '世代をこえて支え合う暮らしのイメージです。', point: '子ども・子育て世代には学びと支援の充実、現役世代には未来産業と雇用、高齢世代には見守りネットワーク。良くなるポイントは、世代ごとに用意されています。', text: '子育て支援の継続、未来産業による雇用、見守りネットワークの拡充。世代ごとに「良くなること」が描かれているのが、大阪副首都構想です。 #大阪副首都構想' },
-        { tab: 'よくある批判と答え', title: 'よくある批判と、それへの答え', img: 'assets/theme-qa.jpg', alt: 'イラスト：疑問符の吹き出しを浮かべて質問する女性と、落ち着いて答える女性', capTitle: 'イラスト：疑問に、1つずつ答える', cap: '「同じ政党なら問題ないのでは？」など、8つの疑問への答えをまとめました。', point: '「同じ政党の知事・市長なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある批判への答えは、このサイトのQ&Aにまとめています。', text: '「同じ政党なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある批判への答えをまとめました。 #大阪都構想 #大阪副首都構想' },
+        { tab: 'よくある質問と答え', title: 'よくある質問と答え', img: 'assets/theme-qa.jpg', alt: 'イラスト：疑問符の吹き出しを浮かべて質問する女性と、落ち着いて答える女性', capTitle: 'イラスト：疑問に、1つずつ答える', cap: '「同じ政党なら問題ないのでは？」など、8つの疑問への答えをまとめました。', point: '「同じ政党の知事・市長なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある質問への答えは、このサイトのQ&Aにまとめています。', text: '「同じ政党なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある質問への答えをまとめました。 #大阪都構想 #大阪副首都構想' },
         { tab: '住民投票までの流れ', title: '住民投票までの流れ ― 決めるのは、あなたの一票', img: 'assets/gif-roadmap.gif', alt: '図解アニメーション：協定書案の決定から両議会の承認、2027年4月の住民投票、2031年1月の特別区スタートまでのタイムライン', capTitle: '図解：住民投票までの歩み', cap: '2027年4月の住民投票に向けた流れです。', point: '協定書案は2026年11月に法定協議会で決まり、総務省への報告・意見聴取の段階へ進んでいます。この先は両議会の承認を経て、2027年4月（予定）の住民投票で、大阪市民が決めます。', text: '大阪副首都構想の住民投票は2027年4月（予定）。決めるのは、あなたの一票です。 #住民投票 #大阪副首都構想' }
       ];
 
@@ -3848,7 +3911,7 @@ if (!input ||!box) return;
 var INDEX = [
 { label: '何が変わる？（特別区・区割り・区役所）', keys: '特別区 区割り 区役所 変わる 淀川区 北区 中央区 天王寺区 窓口', target: 'change'},
 { label: '大阪の実績（給食・万博・財政）', keys: '実績 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
-{ label: 'よくある批判と答え', keys: '批判 反対 疑問 心配 デメリット', target: 'qa'},
+{ label: 'よくある質問と答え', keys: '質問 疑問 批判 反対 心配 デメリット', target: 'qa'},
 { label: '言葉の解説（用語集）', keys: '用語 意味 わからない 言葉 解説', target: 'glossary'},
 { label: '用語：住民投票', keys: '住民投票 投票 決める 一票', target: 'glossary'},
 { label: '用語：二重行政', keys: '二重行政 無駄 重なり 競い合い', target: 'glossary'},
@@ -4266,6 +4329,200 @@ overlay(false);
 msgSel.addEventListener('change', draw);
 bgSel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-wallpaper.png');});
+draw();
+})();
+
+/* ---------- 応援画像作成機 ---------- */
+(function () {
+var photoSel = document.getElementById('poster-photo');
+var fileInput = document.getElementById('poster-file');
+var headInput = document.getElementById('poster-headline');
+var subInput = document.getElementById('poster-sub');
+var layoutSel = document.getElementById('poster-layout');
+var styleSel = document.getElementById('poster-style');
+var sizeSel = document.getElementById('poster-size');
+var canvas = document.getElementById('poster-canvas');
+var dl = document.getElementById('poster-download');
+if (!photoSel || !headInput || !subInput || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var DEEP = '#00693a';
+var VIVID = '#00a550';
+var YELLOW = '#f2b705';
+var INK = '#1d2417';
+var HEAD_FONT = '"M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+var BODY_FONT = '"Noto Sans JP", sans-serif';
+var photo = null;
+
+function linesOf(input, max) {
+return input.value.split('\n').map(function (s) { return s.trim();}).filter(function (s) { return s;}).slice(0, max);
+}
+function fitSize(lines, weight, family, maxW, start, min) {
+var size = start;
+while (size > min) {
+ctx.font = weight + ' ' + size + 'px ' + family;
+var ok = true;
+for (var i = 0; i < lines.length; i++) {
+if (ctx.measureText(lines[i]).width > maxW) { ok = false; break;}
+}
+if (ok) break;
+size -= 4;
+}
+ctx.font = weight + ' ' + size + 'px ' + family;
+return size;
+}
+function drawPhotoArea(x, y, w, h) {
+if (photo) { drawCover(ctx, photo, x, y, w, h); return;}
+ctx.fillStyle = '#dfe5d2'; ctx.fillRect(x, y, w, h);
+ctx.fillStyle = '#46523c';
+ctx.font = '700 ' + Math.max(22, Math.round(w * 0.045)) + 'px ' + BODY_FONT;
+ctx.textAlign = 'center';
+ctx.fillText('写真を読み込んでいます…', x + w / 2, y + h / 2);
+ctx.textAlign = 'left';
+}
+function drawNote(W, H, dark) {
+var t = '非公式の応援画像です';
+var size = Math.max(19, Math.round(W * 0.02));
+ctx.font = '700 ' + size + 'px ' + BODY_FONT;
+var tw = ctx.measureText(t).width;
+var padX = size * 0.6, padY = size * 0.34;
+var bw = tw + padX * 2, bh = size + padY * 2;
+var x = W - bw - W * 0.018, y = H - bh - H * 0.014;
+if (!dark) { ctx.fillStyle = 'rgba(10, 22, 12, 0.55)'; ctx.fillRect(x, y, bw, bh);}
+ctx.fillStyle = dark? '#46523c': '#ffffff';
+ctx.fillText(t, x + padX, y + padY + size * 0.82);
+}
+function drawTop(W, H, head, sub, band, fg) {
+drawPhotoArea(0, 0, W, H);
+var margin = W * 0.045;
+if (head.length) {
+var size = fitSize(head, '800', HEAD_FONT, W - margin * 2 - W * 0.06, Math.min(W * 0.125, H * 0.15), 28);
+var bandH = size * 1.3, gap = size * 0.16, padX = size * 0.34;
+var y = H * 0.045;
+head.forEach(function (ln) {
+var tw = ctx.measureText(ln).width;
+ctx.save();
+ctx.translate(margin + y * 0.06, y);
+ctx.transform(1, 0, -0.06, 1, 0, 0);
+ctx.fillStyle = band;
+ctx.fillRect(0, 0, tw + padX * 2, bandH);
+ctx.fillStyle = fg;
+ctx.fillText(ln, padX, size * 1.02);
+ctx.restore();
+y += bandH + gap;
+});
+}
+if (sub.length) {
+var ssize = fitSize(sub, '700', BODY_FONT, W * 0.6, W * 0.034, 18);
+var sbH = ssize * 1.45, sGap = ssize * 0.22, sPadX = ssize * 0.5;
+var totalH = sub.length * sbH + (sub.length - 1) * sGap;
+var sy = H - H * 0.035 - totalH;
+ctx.font = '700 ' + ssize + 'px ' + BODY_FONT;
+sub.forEach(function (ln, i) {
+var tw = ctx.measureText(ln).width;
+var yy = sy + i * (sbH + sGap);
+ctx.fillStyle = 'rgba(255,255,255,0.96)';
+ctx.fillRect(margin, yy, tw + sPadX * 2, sbH);
+ctx.fillStyle = INK;
+ctx.fillText(ln, margin + sPadX, yy + ssize * 1.06);
+});
+}
+drawNote(W, H, false);
+}
+function drawBottom(W, H, head, sub, band, fg) {
+var margin = W * 0.05;
+var headSize = head.length? fitSize(head, '800', HEAD_FONT, W - margin * 2, Math.min(W * 0.115, H * 0.18), 26): 0;
+var subSize = sub.length? fitSize(sub, '700', BODY_FONT, W * 0.68, W * 0.032, 17): 0;
+var headH = head.length? head.length * headSize * 1.3: 0;
+var subH = sub.length? sub.length * subSize * 1.55: 0;
+var bandH = Math.round(H * 0.045 + headH + (head.length && sub.length? headSize * 0.25: 0) + subH + H * 0.05);
+drawPhotoArea(0, 0, W, H - bandH);
+ctx.fillStyle = band;
+ctx.fillRect(0, H - bandH, W, bandH);
+var y = H - bandH + H * 0.045;
+if (head.length) {
+ctx.font = '800 ' + headSize + 'px ' + HEAD_FONT;
+ctx.fillStyle = fg;
+head.forEach(function (ln, i) { ctx.fillText(ln, margin, y + headSize + i * headSize * 1.3);});
+y += headH + headSize * 0.25;
+}
+if (sub.length) {
+ctx.font = '700 ' + subSize + 'px ' + BODY_FONT;
+ctx.fillStyle = band === '#ffffff'? '#46523c': 'rgba(255,255,255,0.95)';
+sub.forEach(function (ln, i) { ctx.fillText(ln, margin, y + subSize + i * subSize * 1.55);});
+}
+drawNote(W, H, band === '#ffffff');
+}
+function drawSide(W, H, head, sub, st) {
+ctx.fillStyle = DEEP; ctx.fillRect(0, 0, W, H);
+var margin = Math.round(W * 0.04);
+var photoX = Math.round(W * 0.47);
+var pw = W - photoX - margin, ph = H - margin * 2;
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(photoX - 6, margin - 6, pw + 12, ph + 12);
+drawPhotoArea(photoX, margin, pw, ph);
+if (head.length) {
+var panelW = photoX - margin;
+var maxChars = 0;
+head.forEach(function (ln) { maxChars = Math.max(maxChars, ln.length);});
+var size = Math.round(W * 0.088);
+while (size > 24 && (maxChars * size * 1.08 > H * 0.78 || head.length * size * 1.3 > panelW)) size -= 4;
+ctx.font = '800 ' + size + 'px ' + HEAD_FONT;
+ctx.fillStyle = st === 'yg'? YELLOW: '#ffffff';
+ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+var colW = size * 1.3;
+var colRight = photoX - W * 0.015;
+var startY = H * 0.07;
+head.forEach(function (ln, i) {
+var cx = colRight - colW / 2 - i * colW;
+for (var j = 0; j < ln.length; j++) {
+ctx.fillText(ln.charAt(j), cx, startY + size * 0.55 + j * size * 1.08);
+}
+});
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+}
+if (sub.length) {
+var ssize = fitSize(sub, '700', BODY_FONT, photoX - margin * 1.7, W * 0.03, 17);
+ctx.fillStyle = 'rgba(255,255,255,0.95)';
+var sy = H - margin - sub.length * ssize * 1.5;
+sub.forEach(function (ln, i) { ctx.fillText(ln, margin, sy + ssize + i * ssize * 1.5);});
+}
+drawNote(W, H, false);
+}
+function draw() {
+var parts = sizeSel.value.split('x');
+var W = parseInt(parts[0], 10), H = parseInt(parts[1], 10);
+if (canvas.width !== W) canvas.width = W;
+if (canvas.height !== H) canvas.height = H;
+var head = linesOf(headInput, 2);
+var sub = linesOf(subInput, 4);
+var st = styleSel.value;
+var band = st === 'gw'? '#ffffff': DEEP;
+var fg = st === 'gw'? VIVID: (st === 'yg'? YELLOW: '#ffffff');
+if (layoutSel.value === 'bottom') drawBottom(W, H, head, sub, band, fg);
+else if (layoutSel.value === 'side') drawSide(W, H, head, sub, st);
+else drawTop(W, H, head, sub, band, fg);
+}
+function loadSite(src) {
+loadImgCached(src).then(function (im) { photo = im; draw();}).catch(function () { photo = null; draw();});
+}
+photoSel.addEventListener('change', function () {
+if (photoSel.value !== 'upload') loadSite(photoSel.value);
+else draw();
+});
+fileInput.addEventListener('change', function () {
+var f = fileInput.files && fileInput.files[0];
+if (!f) return;
+var im = new Image();
+im.onload = function () { photo = im; photoSel.value = 'upload'; draw();};
+im.src = URL.createObjectURL(f);
+});
+headInput.addEventListener('input', draw);
+subInput.addEventListener('input', draw);
+layoutSel.addEventListener('change', draw);
+styleSel.addEventListener('change', draw);
+sizeSel.addEventListener('change', draw);
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-poster.png');});
+loadSite(photoSel.value);
 draw();
 })();
 
