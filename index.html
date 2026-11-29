@@ -1173,6 +1173,9 @@
       .summary30-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .share-btn.img { background: var(--green); color: #fff; border: none; cursor: pointer; font: inherit; }
       .share-btn.ig { background: #a6266d; border-color: #a6266d; color: #fff; cursor: pointer; font: inherit; }
+      .tool-actions .share-status, .summary30-actions + .share-status { flex: 1 1 100%; }
+      .share-status-auto { font-size: 0.88rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .share-status-auto:empty { display: none; }
       .share-btn.x-post { cursor: pointer; font: inherit; }
       .share-status { font-size: 0.88rem; color: var(--ink-soft); margin: 8px 0 0; }
       .share-status:empty { display: none; }
@@ -1489,8 +1492,10 @@
           <a class="share-btn x" id="summary30-x" target="_blank" rel="noopener"><span>Xに投稿</span></a>
           <a class="share-btn line" id="summary30-line" target="_blank" rel="noopener"><span>LINEで送る</span></a>
           <button type="button" class="share-btn copy share-copy" id="summary30-copy"><span>文面をコピー</span></button>
+          <button type="button" class="share-btn ig" id="summary30-ig"><span>Instagramで共有</span></button>
         </div>
-        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。そのままSNSに貼って広められます。</p>
+        <p class="share-status" id="summary30-status" aria-live="polite"></p>
+        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。X・Instagramの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagramは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋Instagramを開きます。</p>
         <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 
@@ -2588,7 +2593,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">マンガ・動画・図解</span>
           <h2>マンガ・動画・図解でわかる大阪副首都構想</h2>
-          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品のシェアボタン・保存ボタンは、これまでどおり作品ごとに使えます。</p>
+          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品には、X・Instagram・文面コピー・保存のボタンを付けています。投稿文は「マンガで分かる大阪副首都構想📚」のように、簡単な文章＋その作品へのリンク＋ハッシュタグ3つの型で作られます。</p>
         </div>
 
         <div class="sub-block" id="manga">
@@ -2754,11 +2759,11 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。どの道具で作った画像にも、Xで投稿するボタンとInstagramボタンがあり、応援カード作成機と同じ型の、簡単な文章＋リンク＋ハッシュタグ入りの投稿文が付きます。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
-          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、コピーして他のSNSにも使えます。</p>
+          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagramで共有するボタンが付きます。</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
           <button type="button" class="btn btn-primary gen-btn" id="gen-btn">文章を作る</button>
           <div class="gen-output">
@@ -2781,6 +2786,12 @@
             <h3>大阪副首都構想輪っかフレーム</h3>
             <p>写真を選ぶだけで、アイコンの周りに5色の輪っかが付きます。位置と大きさを調整して、PNGで保存できます。写真はあなたの端末の中だけで処理されます。</p>
             <a class="btn btn-primary" href="https://muse.ai/s/xie-zhen-watukahuremu-dxu6xexyrlxtxr9h/mVtDEnJEwJYzFTFsCaFbXTQKznIb4e6nXccX7utHxt4" target="_blank" rel="noopener">フレームを使ってみる</a>
+            <div class="item-actions">
+              <a class="share-btn x" id="ringtool-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
+              <button type="button" class="share-btn ig" id="ringtool-ig"><span>Instagram用にコピー</span></button>
+              <button type="button" class="share-btn copy share-copy" id="ringtool-copy"><span>文面をコピー</span></button>
+            </div>
+            <p class="share-status" id="ringtool-status" aria-live="polite"></p>
           </div>
         </div>
         <div class="tool-block reveal" id="tool-frame">
@@ -2792,7 +2803,10 @@
           <canvas id="frame-canvas" class="canvas-preview" width="1080" height="1240" aria-label="フレーム付き画像のプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="frame-download" disabled>PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="frame-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="frame-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="frame-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-checker">
@@ -2812,6 +2826,12 @@
             </label>
           </div>
           <div class="checker-result" id="checker-result" aria-live="polite"></div>
+          <div class="tool-actions" id="checker-actions">
+            <a class="share-btn x" id="checker-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
+            <button type="button" class="share-btn ig" id="checker-ig"><span>Instagram用にコピー</span></button>
+            <button type="button" class="share-btn copy share-copy" id="checker-copy"><span>文面をコピー</span></button>
+          </div>
+          <p class="share-status" id="checker-status" aria-live="polite"></p>
           <h4 class="tool-subhead">投票できる？チェック</h4>
           <div class="form-row">
             <label>大阪市に住んでいる
@@ -2839,7 +2859,10 @@
           <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
           <div class="tool-actions">
             <a class="share-btn x" id="countdown-x" target="_blank" rel="noopener"><span>Xで広める</span></a>
+            <button type="button" class="share-btn ig" id="countdown-ig"><span>Instagram用にコピー</span></button>
+            <button type="button" class="share-btn copy share-copy" id="countdown-copy"><span>文面をコピー</span></button>
           </div>
+          <p class="share-status" id="countdown-status" aria-live="polite"></p>
           <p class="note-small">※ 日数は、目標とされる2027年4月11日で計算しています。正式な投票日は今後決まります。</p>
         </div>
 
@@ -2850,7 +2873,9 @@
           <div class="checker-result" id="quiz-result" aria-live="polite"></div>
           <div class="tool-actions">
             <a class="share-btn x" id="quiz-x" target="_blank" rel="noopener" hidden><span>結果をXでシェア</span></a>
+            <button type="button" class="share-btn ig" id="quiz-ig" hidden><span>Instagram用にコピー</span></button>
           </div>
+          <p class="share-status" id="quiz-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-copy">
@@ -2991,7 +3016,10 @@
           <canvas id="cdimg-canvas" class="canvas-preview" width="1200" height="630" aria-label="カウントダウン画像のプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="cdimg-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="cdimg-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="cdimg-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="cdimg-share-status" aria-live="polite"></p>
           <p class="note-small">※ 2027年4月11日は目標日です。正式な投票日は今後決まります。</p>
         </div>
 
@@ -3028,7 +3056,10 @@
           <canvas id="reason-canvas" class="canvas-preview" width="1200" height="630" aria-label="賛成な理由カードのプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="reason-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="reason-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="reason-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="reason-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-qacard">
@@ -3043,7 +3074,9 @@
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="qacard-download">PNGで保存</button>
             <a class="share-btn x" id="qacard-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
+            <button type="button" class="share-btn ig" id="qacard-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="qacard-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-header">
@@ -3080,7 +3113,10 @@
           <canvas id="header-canvas" class="canvas-preview" width="1500" height="500" aria-label="ヘッダー画像のプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="header-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="header-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="header-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="header-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-wallpaper">
@@ -3109,7 +3145,10 @@
           <canvas id="wp-canvas" class="canvas-preview wp-preview" width="1170" height="2532" aria-label="壁紙のプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="wp-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="wp-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="wp-ig-share"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="wp-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-flyer">
@@ -3117,7 +3156,10 @@
           <p>サイトの要点と中心メッセージをまとめたA4チラシです。公式ページへのQRコードと、このサイトが非公式の応援サイトである旨が入っています。家族や知人に渡すときにどうぞ。</p>
           <div class="tool-actions">
             <a class="btn btn-primary" href="assets/flyer-a4.png" download="osaka-fukushuto-flyer.png">チラシをダウンロード（PNG）</a>
+            <a class="share-btn x" id="flyer-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
+            <button type="button" class="share-btn ig" id="flyer-ig"><span>Instagramで共有</span></button>
           </div>
+          <p class="share-status" id="flyer-status" aria-live="polite"></p>
         </div>
       </section>
 
@@ -3151,7 +3193,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">SHARE</span>
           <h2>テーマ別に、SNSで広める</h2>
-          <p>テーマを選ぶと、そのテーマの要点と、SNS投稿の文案が表示されます。Xでそのまま投稿するか、文案をコピーして他のSNSにも貼れます。リンク先は公式サイトです。</p>
+          <p>テーマを選ぶと、そのテーマの要点と、SNS投稿の文案が表示されます。Xでそのまま投稿するか、Instagram用に文案をコピーして開くこともできます。リンク先は公式サイトです。</p>
         </div>
         <div class="share-tabs" id="share-tabs" role="group" aria-label="テーマ一覧"></div>
         <div class="share-panel reveal">
@@ -3343,6 +3385,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.11：Instagram共有と「簡単な文章＋ハッシュタグ」の投稿文を、サイト全体に広げました。マンガ・動画・図解GIF・家族で話すネタ集・テーマ別シェア・30秒まとめ・報道記事のシェア行・SNS投稿文ジェネレーター（GIF付き）にInstagramボタンを追加し、応援フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカー・スマホ壁紙メーカー・印刷用チラシ・輪っかフレームにも、同じ型の投稿文で使えるXボタンとInstagramボタンを追加。投稿文はマンガ・動画の紹介投稿と同じ型（1行目「〜で分かる大阪副首都構想」＋2行目「応援サイト（非公式）で〜中！」＋紹介1文＋「〜はこちら👇」＋リンク＋ハッシュタグ3つ）に統一し、画像を作る道具は応援カード作成機と同じ型にそろえました。Instagramは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋Instagramを開く形です（Webから直接投稿する仕組みがないため）</li>
             <li>2026年11月30日 ― v3.10：応援カード作成機の見出し文字の色を変えられるようにしました。プリセット9色（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）と、自由に選べるカラーピッカーを用意。帯は白帯を基本とし、帯の色を「自動」にすると、白や黄色など明るい文字色のときは濃緑の帯に切り替わって読みにくい組み合わせを避けます（コントラストが足りない色を選ぶと注意も表示）。縦組み風レイアウトでは、濃い文字色のときに見出しの後ろへ白帯を敷きます</li>
             <li>2026年11月30日 ― v3.9：画像カード作成機と応援画像作成機を「応援カード作成機」に一本化（旧・画像カード作成機のテーマ別の文案は、文案の自動生成のテーマに統合。横長1200×630のSNS向けカードはサイズ選択で作れます）。作った応援カードをそのまま広められるよう、「Xで投稿する」ボタン（対応環境では画像と投稿文を共有シートでXの投稿作成画面へ渡し、非対応環境では画像保存＋投稿文コピー＋文面入りの投稿画面を開きます。投稿文はサイト紹介投稿と同じ型で、応援ツールへのリンクとハッシュタグ付き）と、「Instagram用に共有／保存」ボタン（対応環境では共有シートでアプリへ渡し、非対応環境では画像保存＋キャプションコピー＋Instagramを開きます。InstagramにはWebから直接投稿する仕組みがないため、その旨を明記しています）を追加</li>
             <li>2026年11月30日 ― v3.8：全体のスクロールを減らして見やすく整理。動画（全11本）と図解GIF（全8点）を、マンガと同じ「タイトルボタンを押すと1本（1点）だけ出てくる」形式に変更（タイトル一覧は常に表示され、各作品のシェア・保存ボタンと #video-1〜・#gif-1〜・#manga-ep1〜 の個別リンクは従来どおり使用でき、リンクで飛ぶとその作品が開いて表示されます）。応援ツールの各道具も、道具名の見出しを残したまま中身を折りたたむ形式にし、セクションの余白も詰めました。内容は減らしていません</li>
@@ -3389,7 +3432,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.10</p>
+        <p class="version">バージョン v3.11</p>
       </div>
     </footer>
 
@@ -3632,18 +3675,18 @@
             var anchor = (kind === 'gif' ? 'gif-' : 'video-') + (idx + 1);
             card.id = anchor;
             var shareUrl = ITEM_SHARE_BASE + '#' + anchor;
-            var shareText = kind === 'gif'
-              ? '図解GIF「' + (item.title || '') + '」― 大阪副首都構想を動く図解で紹介（非公式の応援サイトより） #大阪副首都構想'
-              : '動画「' + (item.title || '') + '」― 大阪副首都構想 応援サイト（非公式）より #大阪副首都構想';
+            var shareText = contentPostText(kind, '「' + (item.title || '') + '」― ' + (item.caption || ''), shareUrl);
             var actions = document.createElement('div');
             actions.className = 'item-actions';
             var xa = document.createElement('a');
             xa.className = 'share-btn x';
             xa.target = '_blank';
             xa.rel = 'noopener';
-            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText);
             xa.innerHTML = ICON_X + '<span>' + (kind === 'gif' ? 'Xで広める' : 'Xでシェア') + '</span>';
             actions.appendChild(xa);
+            actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), shareText, actions));
+            actions.appendChild(makeCaptionCopyButton(shareText));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
             dl.href = item.src;
@@ -3669,6 +3712,178 @@
       /* アイテムごとのシェアリンクの土台（このサイトの公開URL＋アイテムのアンカー）。
          末尾に #gif-1 などのアンカーを付け、そのアイテムの位置に直接着地させます。 */
       var ITEM_SHARE_BASE = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/';
+
+      /* ========= 共有ヘルパー（v3.11で全セクションに統一） =========
+         投稿文は、マンガ・動画・図解GIFの紹介投稿と同じ型にそろえます：
+         1行目「（媒体）で分かる大阪副首都構想＋絵文字」
+         2行目「応援サイト（非公式）で（媒体）を公開中！」
+         3行目 紹介1文 ／ 4行目「（媒体）はこちら👇」
+         5行目 その場所へのURL ／ 6行目 ハッシュタグ3つ
+         画像を作る道具は、応援カード作成機と同じ型（「〜で広げよう」＋
+         「応援サイト（非公式）の〜で作りました！」＋紹介1文＋「〜はこちら👇」
+         ＋URL＋ハッシュタグ）を使います。
+         InstagramにはWebから直接投稿する仕組みがないため、対応環境では
+         共有シートで画像とキャプションをアプリへ渡し、非対応環境では
+         画像保存＋キャプションコピー＋Instagramを開く形にします。
+         文章だけの場所では、キャプションをコピーしてInstagramを開きます。 */
+      var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>';
+      var POST_HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
+      function resolveText(t) { return typeof t === 'function' ? t() : t; }
+      function contentPostText(kind, intro, url) {
+        var meta = {
+          manga: ['マンガ', '📚', '応援サイト（非公式）でマンガを公開中！', 'マンガはこちら'],
+          video: ['動画', '🎬', '応援サイト（非公式）で動画を公開中！', '動画はこちら'],
+          gif: ['図解GIF', '🎞️', '応援サイト（非公式）で図解GIFを公開中！', 'GIFはこちら'],
+          family: ['家族で話すネタ', '💬', '応援サイト（非公式）で、家族で話すネタ集を公開中！', 'ネタ集はこちら'],
+          theme: ['テーマ別シェア', '📣', '応援サイト（非公式）で、テーマ別に紹介中！', 'くわしくはこちら'],
+          summary: ['30秒まとめ', '⏱️', '応援サイト（非公式）で、30秒まとめを公開中！', 'まとめはこちら'],
+          countdown: ['カウントダウン', '⏳', '応援サイト（非公式）で、住民投票までの日数を公開中！', 'カウントダウンはこちら'],
+          quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
+          checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
+          generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
+        };
+        var m = meta[kind] || meta.generic;
+        return [m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n');
+      }
+      function toolPostText(tool, intro, url) {
+        return [tool + 'で広げよう、大阪副首都構想📣', '応援サイト（非公式）の' + tool + 'で作りました！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n');
+      }
+      function copyTextAuto(text) {
+        function fb() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {}, fb);
+        } else fb();
+      }
+      function setShareStatusAfter(container, msg) {
+        if (!container || !container.parentElement) return;
+        var st = container.nextElementSibling;
+        if (!st || !st.classList || !st.classList.contains('share-status-auto')) {
+          st = document.createElement('p');
+          st.className = 'share-status-auto';
+          st.setAttribute('aria-live', 'polite');
+          container.insertAdjacentElement('afterend', st);
+        }
+        st.textContent = msg;
+      }
+      function shareBlobOrFallback(blob, filename, text, opts) {
+        opts = opts || {};
+        var file = null;
+        try { file = new File([blob], filename, { type: blob.type || 'image/png' }); } catch (e) { file = null; }
+        var supported = false;
+        if (file) {
+          try { supported = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file], text: text })); } catch (e) { supported = false; }
+        }
+        if (!supported) { if (opts.fallback) opts.fallback(); return; }
+        navigator.share({ files: [file], text: text }).then(function () {
+          if (opts.onShared) opts.onShared();
+        }, function (err) {
+          if (err && err.name === 'AbortError') { if (opts.onAbort) opts.onAbort(); }
+          else if (opts.fallback) opts.fallback();
+        });
+      }
+      function downloadBlob(blob, filename) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      }
+      function urlBlob(url, cb) {
+        fetch(url).then(function (r) { return r.blob(); }).then(cb).catch(function () { cb(null); });
+      }
+      function makeCaptionCopyButton(text) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn copy share-copy';
+        b.setAttribute('data-copy', text);
+        b.innerHTML = ICON_LINK + '<span>文面をコピー</span>';
+        b.setAttribute('data-orig', b.innerHTML);
+        return b;
+      }
+      function makeIgTextButton(text, statusHost, label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn ig';
+        b.innerHTML = ICON_IG + '<span>' + (label || 'Instagramで共有') + '</span>';
+        b.addEventListener('click', function () {
+          copyTextAuto(resolveText(text));
+          window.open('https://www.instagram.com/', '_blank', 'noopener');
+          setShareStatusAfter(statusHost, 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+        });
+        return b;
+      }
+      function makeIgFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn ig';
+        b.innerHTML = ICON_IG + '<span>Instagramで共有</span>';
+        b.addEventListener('click', function () {
+          var t = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) {
+              copyTextAuto(t);
+              window.open('https://www.instagram.com/', '_blank', 'noopener');
+              setShareStatusAfter(statusHost, 'キャプションをコピーしてInstagramを開きました。画像を選んで、キャプションを貼り付けて投稿してください。');
+              return;
+            }
+            shareBlobOrFallback(blob, filename, t, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(t);
+                window.open('https://www.instagram.com/', '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+              }
+            });
+          });
+        });
+        return b;
+      }
+      /* canvas系の道具（応援カード作成機と同じ挙動）：
+         Xボタン＝対応環境では画像＋投稿文を共有シートで投稿作成画面へ、
+         非対応では画像保存＋投稿文コピー＋文面入りの投稿画面を開く。
+         Instagramボタン＝対応環境では共有シートでアプリへ、
+         非対応では画像保存＋キャプションコピー＋Instagramを開く。 */
+      function wireCanvasShare(xBtn, igBtn, statusEl, canvas, filename, getText) {
+        function go(openUrl, sharedMsg, fallbackMsg) {
+          var t = resolveText(getText);
+          canvas.toBlob(function (blob) {
+            if (!blob) { copyTextAuto(t); window.open(openUrl(t), '_blank', 'noopener'); return; }
+            shareBlobOrFallback(blob, filename, t, {
+              onShared: function () { if (statusEl) statusEl.textContent = sharedMsg; },
+              onAbort: function () { if (statusEl) statusEl.textContent = '共有はキャンセルされました。'; },
+              fallback: function () {
+                downloadCanvas(canvas, filename);
+                copyTextAuto(t);
+                window.open(openUrl(t), '_blank', 'noopener');
+                if (statusEl) statusEl.textContent = fallbackMsg;
+              }
+            });
+          }, 'image/png');
+        }
+        if (xBtn) xBtn.addEventListener('click', function () {
+          go(function (t) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t); },
+            '共有シートを開きました。Xでは、画像と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
+            '画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
+        });
+        if (igBtn) igBtn.addEventListener('click', function () {
+          go(function () { return 'https://www.instagram.com/'; },
+            '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。',
+            '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+        });
+      }
+
       function makeShareRow(text, url, opts) {
         opts = opts || {};
         var row = document.createElement('div');
@@ -3702,6 +3917,8 @@
         line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
         row.appendChild(line);
 
+        row.appendChild(makeIgTextButton(text + '\n' + url + '\n' + POST_HASHTAGS, row, 'Instagram用にコピー'));
+
         var copy = document.createElement('button');
         copy.type = 'button';
         copy.className = 'share-btn copy share-copy';
@@ -3728,9 +3945,12 @@
          .family-share 要素に、LINEで送る／Xでシェア／文面をコピーを生成します。
          data-text … そのネタの要点文面 / data-anchor … 着地先アンカー（family-1 など） */
       function buildFamilyShare(slot) {
-        var text = slot.getAttribute('data-text') || SHARE_SITE_TITLE;
+        var raw = slot.getAttribute('data-text') || SHARE_SITE_TITLE;
         var anchor = slot.getAttribute('data-anchor') || 'family';
         var url = ITEM_SHARE_BASE + '#' + anchor;
+        /* 投稿文はマンガ・動画と同じ型にそろえる（紹介1文は data-text から取り出す） */
+        var intro = raw.replace(/^家族で話すネタ集｜[^。]*。/, '').replace(/（大阪副首都構想・非公式の応援サイトより）\s*#大阪副首都構想\s*$/, '').trim();
+        var text = contentPostText('family', intro, url);
         var row = document.createElement('div');
         row.className = 'item-actions';
 
@@ -3738,7 +3958,7 @@
         line.className = 'share-btn line';
         line.target = '_blank';
         line.rel = 'noopener';
-        line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + url);
+        line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
         line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
         row.appendChild(line);
 
@@ -3746,17 +3966,12 @@
         x.className = 'share-btn x';
         x.target = '_blank';
         x.rel = 'noopener';
-        x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+        x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
         x.innerHTML = ICON_X + '<span>Xでシェア</span>';
         row.appendChild(x);
 
-        var copy = document.createElement('button');
-        copy.type = 'button';
-        copy.className = 'share-btn copy share-copy';
-        copy.setAttribute('data-copy', text + '\n' + url);
-        copy.innerHTML = ICON_LINK + '<span>文面をコピー</span>';
-        copy.setAttribute('data-orig', copy.innerHTML);
-        row.appendChild(copy);
+        row.appendChild(makeIgTextButton(text, row, 'Instagram用にコピー'));
+        row.appendChild(makeCaptionCopyButton(text));
 
         slot.appendChild(row);
       }
@@ -3912,14 +4127,16 @@
             mActions.innerHTML = '';
             var mAnchor = 'manga-ep' + (idx + 1);
             var mUrl = ITEM_SHARE_BASE + '#' + mAnchor;
-            var mText = 'マンガ' + ep.no + '「' + ep.title + '」― 漫画でわかる大阪副首都構想（非公式の応援サイトより） #大阪副首都構想';
+            var mText = contentPostText('manga', ep.no + '「' + ep.title + '」― ' + ep.caption, mUrl);
             var mx = document.createElement('a');
             mx.className = 'share-btn x';
             mx.target = '_blank';
             mx.rel = 'noopener';
-            mx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(mText) + '&url=' + encodeURIComponent(mUrl);
+            mx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(mText);
             mx.innerHTML = ICON_X + '<span>Xでシェア</span>';
             mActions.appendChild(mx);
+            mActions.appendChild(makeIgFileButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions));
+            mActions.appendChild(makeCaptionCopyButton(mText));
             var mdl = document.createElement('a');
             mdl.className = 'share-btn dl';
             mdl.href = ep.src;
@@ -4001,14 +4218,16 @@
             actions.innerHTML = '';
             var anchor = 'video-' + (idx + 1);
             var url = ITEM_SHARE_BASE + '#' + anchor;
-            var text = '動画「' + (item.title || '') + '」― 大阪副首都構想 応援サイト（非公式）より #大阪副首都構想';
+            var text = contentPostText('video', '「' + (item.title || '') + '」― ' + (item.caption || ''), url);
             var xa = document.createElement('a');
             xa.className = 'share-btn x';
             xa.target = '_blank';
             xa.rel = 'noopener';
-            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
             xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
             actions.appendChild(xa);
+            actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
+            actions.appendChild(makeCaptionCopyButton(text));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
             dl.href = item.src;
@@ -4056,14 +4275,16 @@
             actions.innerHTML = '';
             var anchor = 'gif-' + (idx + 1);
             var url = ITEM_SHARE_BASE + '#' + anchor;
-            var text = '図解GIF「' + (item.title || '') + '」― 大阪副首都構想を動く図解で紹介（非公式の応援サイトより） #大阪副首都構想';
+            var text = contentPostText('gif', '「' + (item.title || '') + '」― ' + (item.caption || ''), url);
             var xa = document.createElement('a');
             xa.className = 'share-btn x';
             xa.target = '_blank';
             xa.rel = 'noopener';
-            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
             xa.innerHTML = ICON_X + '<span>Xで広める</span>';
             actions.appendChild(xa);
+            actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
+            actions.appendChild(makeCaptionCopyButton(text));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
             dl.href = item.src;
@@ -4303,6 +4524,12 @@
             gifImg.alt = '図解GIF：' + (t.gifTitle || t.name);
             gifDl.href = t.gif;
             gifWrap.hidden = false;
+            var gifActions = gifWrap.querySelector('.gen-gif-actions');
+            if (gifActions && !gifActions.querySelector('.ig-gen')) {
+              var igb = makeIgFileButton(function (cb) { urlBlob(gifDl.getAttribute('href'), cb); }, 'osaka-fukushuto.gif', function () { return textEl.textContent + '\n' + OFFICIAL_SHARE_URL; }, gifActions);
+              igb.classList.add('ig-gen');
+              gifActions.appendChild(igb);
+            }
           }
           actions.innerHTML = '';
           var x = document.createElement('a');
@@ -4326,6 +4553,7 @@
           copy.innerHTML = ICON_LINK + '<span>文をコピー</span>';
           copy.setAttribute('data-orig', copy.innerHTML);
           actions.appendChild(copy);
+          actions.appendChild(makeIgTextButton(text + '\n' + OFFICIAL_SHARE_URL, actions, 'Instagram用にコピー'));
         }
         GEN_THEMES.forEach(function (t, i) {
           var b = document.createElement('button');
@@ -4403,6 +4631,7 @@
           copy.innerHTML = ICON_LINK + '<span>文案をコピー</span>';
           copy.setAttribute('data-orig', copy.innerHTML);
           actions.appendChild(copy);
+          actions.appendChild(makeIgTextButton(t.text + '\n' + OFFICIAL_SHARE_URL, actions, 'Instagram用にコピー'));
           var tabs = tabsWrap.querySelectorAll('.share-tab');
           tabs.forEach(function (tb, i) {
             tb.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
@@ -4540,14 +4769,15 @@ box.hidden = false;
 
 /* ---------- 30秒まとめ ---------- */
 (function () {
-var text = '大阪市を淀川・北・中央・天王寺の4つの特別区に作り替える提案です。府と市で重なっていた仕事を整理し、無駄をなくして浮いた分を暮らしに返します。窓口は今の区役所のまま。決めるのは2027年4月（予定）の住民投票です。 #大阪副首都構想';
+var plain = '大阪市を淀川・北・中央・天王寺の4つの特別区に作り替える提案です。府と市で重なっていた仕事を整理し、無駄をなくして浮いた分を暮らしに返します。窓口は今の区役所のまま。決めるのは2027年4月（予定）の住民投票です。';
+var text = contentPostText('summary', plain, ITEM_SHARE_BASE + '#summary30');
 var x = document.getElementById('summary30-x');
 var line = document.getElementById('summary30-line');
 var copy = document.getElementById('summary30-copy');
-if (x) x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
-if (line) line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + OFFICIAL_SHARE_URL);
+if (x) x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+if (line) line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
 if (copy) {
-copy.setAttribute('data-copy', text + '\n' + OFFICIAL_SHARE_URL);
+copy.setAttribute('data-copy', text);
 copy.setAttribute('data-orig', copy.innerHTML);
 }
 var imgBtn = document.getElementById('summary30-img');
@@ -4577,6 +4807,48 @@ ctx.fillStyle = '#46523c';
 ctx.font = '400 25px "Noto Sans JP", sans-serif';
 ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
 downloadCanvas(canvas, 'osaka-fukushuto-30sec.png');
+});
+});
+var igBtn30 = document.getElementById('summary30-ig');
+var status30 = document.getElementById('summary30-status');
+if (igBtn30) igBtn30.addEventListener('click', function () {
+var canvas = document.createElement('canvas');
+canvas.width = 1200; canvas.height = 630;
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+loadImgCached('assets/ring-frame.png').then(function (ring) {
+ctx.drawImage(ring, 760, 105, 420, 420);
+ctx.fillStyle = '#00693a';
+ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
+ctx.fillText('30秒まとめ', 60, 105);
+ctx.fillStyle = '#1d2417';
+ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
+var lines = [
+'大阪市を、4つの特別区に',
+'作り替える提案です。',
+'無駄をなくして、浮いた分を',
+'暮らしに返します。',
+'窓口は今の区役所のまま。',
+'決めるのは2027年4月（予定）の',
+'住民投票です。'
+];
+lines.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
+ctx.fillStyle = '#46523c';
+ctx.font = '400 25px "Noto Sans JP", sans-serif';
+ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
+canvas.toBlob(function (blob) {
+if (!blob) return;
+shareBlobOrFallback(blob, 'osaka-fukushuto-30sec.png', text, {
+onShared: function () { if (status30) status30.textContent = '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。'; },
+onAbort: function () { if (status30) status30.textContent = '共有はキャンセルされました。'; },
+fallback: function () {
+downloadCanvas(canvas, 'osaka-fukushuto-30sec.png');
+copyTextAuto(text);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+if (status30) status30.textContent = '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+}
+});
+}, 'image/png');
 });
 });
 })();
@@ -4625,6 +4897,9 @@ im.onload = function () { photo = im; draw(); dl.disabled = false;};
 im.src = url;
 });
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-frame.png');});
+wireCanvasShare(document.getElementById('frame-x-post'), document.getElementById('frame-ig-share'), document.getElementById('frame-share-status'), canvas, 'osaka-fukushuto-frame.png', function () {
+return toolPostText('応援フレームメーカー', '写真に渦巻きの輪っかフレームと「大阪副首都構想を応援しています」の帯を付けた画像です。', ITEM_SHARE_BASE + '#tool-frame');
+});
 })();
 
 /* ---------- 暮らしチェッカー＋投票チェック ---------- */
@@ -4650,6 +4925,7 @@ var o = document.createElement('option');
 o.value = w; o.textContent = w;
 wardSel.appendChild(o);
 });
+var checkerText = '';
 function update() {
 var w = wardSel.value;
 var nk = MAP[w];
@@ -4661,10 +4937,22 @@ p2.textContent = '今の区役所は「地域自治区」として残り、窓�
 var p3 = document.createElement('p');
 p3.textContent = GEN[genSel.value];
 result.appendChild(p1); result.appendChild(p2); result.appendChild(p3);
+checkerText = contentPostText('checker', w + 'は新しい「' + nk + '」になります。窓口は今の区役所のまま使えます。', ITEM_SHARE_BASE + '#tool-checker');
+var cx = document.getElementById('checker-x');
+if (cx) cx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(checkerText);
+var cc = document.getElementById('checker-copy');
+if (cc) { cc.setAttribute('data-copy', checkerText); if (!cc.getAttribute('data-orig')) cc.setAttribute('data-orig', cc.innerHTML); }
 }
 wardSel.addEventListener('change', update);
 genSel.addEventListener('change', update);
 update();
+var checkerIg = document.getElementById('checker-ig');
+if (checkerIg) checkerIg.addEventListener('click', function () {
+copyTextAuto(checkerText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+var cst = document.getElementById('checker-status');
+if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
 
 var city = document.getElementById('vote-city');
 var age = document.getElementById('vote-age');
@@ -4693,10 +4981,19 @@ var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 var target = new Date(2027, 3, 11);
 var days = Math.round((target - today) / 86400000);
 el.textContent = days > 0? String(days): '0';
+var text = contentPostText('countdown', '住民投票（2027年4月予定）まで、あと' + days + '日。決めるのは、あなたの一票です。', ITEM_SHARE_BASE + '#tool-countdown');
 if (x) {
-var text = '住民投票（2027年4月予定）まで、あと' + days + '日。決めるのは、あなたの一票です。 #大阪副首都構想 #住民投票';
-x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
 }
+var cdCopy = document.getElementById('countdown-copy');
+if (cdCopy) { cdCopy.setAttribute('data-copy', text); cdCopy.setAttribute('data-orig', cdCopy.innerHTML); }
+var cdIg = document.getElementById('countdown-ig');
+if (cdIg) cdIg.addEventListener('click', function () {
+copyTextAuto(text);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+var cst = document.getElementById('countdown-status');
+if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
 })();
 
 /* ---------- クイズ ---------- */
@@ -4704,6 +5001,15 @@ x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '
 var body = document.getElementById('quiz-body');
 var result = document.getElementById('quiz-result');
 var xBtn = document.getElementById('quiz-x');
+var igBtn = document.getElementById('quiz-ig');
+var quizText = '';
+if (igBtn) igBtn.addEventListener('click', function () {
+if (!quizText) return;
+copyTextAuto(quizText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+var qst = document.getElementById('quiz-status');
+if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
 if (!body ||!result) return;
 var QUIZ = [
 { q: '大阪市は、いくつの特別区に作り替わる？', opts: ['2つ', '4つ', '24つ'], ans: 1},
@@ -4736,11 +5042,12 @@ else { b.classList.add('wrong');}
 answered++;
 if (answered === QUIZ.length) {
 result.textContent = '結果：5問中 ' + score + ' 問正解でした。' + (score === 5? '全問正解です！': '気になった問題は、このサイトの各セクションで確かめられます。');
+quizText = contentPostText('quiz', '「大阪副首都構想クイズ」で5問中' + score + '問正解でした！', ITEM_SHARE_BASE + '#tool-quiz');
 if (xBtn) {
-var text = '「大阪副首都構想クイズ」で5問中' + score + '問正解でした！ #大阪副首都構想';
-xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(quizText);
 xBtn.hidden = false;
 }
+if (igBtn) igBtn.hidden = false;
 }
 });
 opts.appendChild(b);
@@ -4776,6 +5083,7 @@ b.innerHTML = '<span>コピー</span>';
 b.setAttribute('data-orig', b.innerHTML);
 row.appendChild(p);
 row.appendChild(b);
+row.appendChild(makeIgTextButton(item.text, row, 'Instagram用にコピー'));
 list.appendChild(row);
 });
 })();
@@ -4821,6 +5129,9 @@ overlay(false);
 msgSel.addEventListener('change', draw);
 bgSel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-wallpaper.png');});
+wireCanvasShare(document.getElementById('wp-x-post'), document.getElementById('wp-ig-share'), document.getElementById('wp-share-status'), canvas, 'osaka-fukushuto-wallpaper.png', function () {
+return toolPostText('スマホ壁紙メーカー', '「' + msgSel.value + '」の応援メッセージ入り壁紙です。', ITEM_SHARE_BASE + '#tool-wallpaper');
+});
 draw();
 })();
 
@@ -5389,6 +5700,9 @@ ctx.textAlign = 'left';
 }
 state = imgPhotoState(bgSel, fileInput, draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-countdown.png'); });
+wireCanvasShare(document.getElementById('cdimg-x-post'), document.getElementById('cdimg-ig-share'), document.getElementById('cdimg-share-status'), canvas, 'osaka-fukushuto-countdown.png', function () {
+return toolPostText('カウントダウン画像メーカー', '住民投票まで、あと' + imgDaysToVote() + '日と伝える画像です。', ITEM_SHARE_BASE + '#tool-cdimg');
+});
 draw();
 })();
 
@@ -5432,6 +5746,10 @@ el.addEventListener('input', draw);
 el.addEventListener('change', draw);
 });
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-reason.png'); });
+wireCanvasShare(document.getElementById('reason-x-post'), document.getElementById('reason-ig-share'), document.getElementById('reason-share-status'), canvas, 'osaka-fukushuto-reason.png', function () {
+var reason = (free.value || '').trim() || sel.value;
+return toolPostText('「私が賛成な理由」カードメーカー', '「' + reason + '」と伝えるカードです。', ITEM_SHARE_BASE + '#tool-reason');
+});
 draw();
 })();
 
@@ -5514,6 +5832,10 @@ xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) 
 }
 sel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-qa-card.png'); });
+wireCanvasShare(null, document.getElementById('qacard-ig-share'), document.getElementById('qacard-share-status'), canvas, 'osaka-fukushuto-qa-card.png', function () {
+var item = QA_CARDS[parseInt(sel.value, 10) || 0];
+return item.q + '\n' + item.a + '\n' + ITEM_SHARE_BASE + '#tool-qacard' + '\n' + POST_HASHTAGS;
+});
 draw();
 })();
 
@@ -5568,7 +5890,52 @@ state = imgPhotoState(photoSel, fileInput, draw);
 headInput.addEventListener('input', draw);
 styleSel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-header.png'); });
+wireCanvasShare(document.getElementById('header-x-post'), document.getElementById('header-ig-share'), document.getElementById('header-share-status'), canvas, 'osaka-fukushuto-header.png', function () {
+var head = (headInput.value || '').trim();
+return toolPostText('SNSヘッダー画像メーカー', head ? '「' + head + '」と伝えるヘッダー画像です。' : '応援の見出し入りのヘッダー画像です。', ITEM_SHARE_BASE + '#tool-header');
+});
 draw();
+})();
+
+/* ---------- チラシ・輪っかフレーム（別ページ）のシェア（v3.11） ---------- */
+(function () {
+var flyerText = contentPostText('generic', 'サイトの要点をまとめたA4チラシ（1枚）です。家族や知人に渡して広められます。', ITEM_SHARE_BASE + '#tool-flyer');
+var fx = document.getElementById('flyer-x');
+if (fx) fx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(flyerText);
+var fig = document.getElementById('flyer-ig');
+if (fig) fig.addEventListener('click', function () {
+var st = document.getElementById('flyer-status');
+urlBlob('assets/flyer-a4.png', function (blob) {
+if (!blob) {
+copyTextAuto(flyerText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+if (st) st.textContent = 'キャプションをコピーしてInstagramを開きました。チラシの画像を選んで、キャプションを貼り付けて投稿してください。';
+return;
+}
+shareBlobOrFallback(blob, 'osaka-fukushuto-flyer.png', flyerText, {
+onShared: function () { if (st) st.textContent = '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。'; },
+onAbort: function () { if (st) st.textContent = '共有はキャンセルされました。'; },
+fallback: function () {
+downloadBlob(blob, 'osaka-fukushuto-flyer.png');
+copyTextAuto(flyerText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+if (st) st.textContent = '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+}
+});
+});
+});
+var ringText = contentPostText('generic', '写真の周りに5色の渦巻きの輪っかが付く、応援フレームです。', ITEM_SHARE_BASE + '#tool');
+var rx = document.getElementById('ringtool-x');
+if (rx) rx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ringText);
+var rc = document.getElementById('ringtool-copy');
+if (rc) { rc.setAttribute('data-copy', ringText); rc.setAttribute('data-orig', rc.innerHTML); }
+var rig = document.getElementById('ringtool-ig');
+if (rig) rig.addEventListener('click', function () {
+copyTextAuto(ringText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+var st = document.getElementById('ringtool-status');
+if (st) st.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。フレームを付けた写真を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
 })();
 
 /* ---------- 読み上げボタン（各セクション） ---------- */
