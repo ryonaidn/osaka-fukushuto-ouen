@@ -740,6 +740,13 @@
       .share-btn.copy.copied { background: var(--green); border-color: var(--green); color: #fff; }
       .share-row.small { margin-top: 10px; }
       .share-row.small .share-btn { min-height: 2rem; padding: 3px 11px; font-size: 0.8rem; }
+      /* アイテムごとの拡散ボタン（GIF・マンガ・動画・家族ネタ） */
+      .share-btn.dl { background: var(--surface); border-color: var(--green); color: var(--blue); }
+      .item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+      .item-actions .share-btn { min-height: 2rem; padding: 3px 11px; font-size: 0.8rem; }
+      .family-card .item-actions { margin-top: 14px; }
+      .manga-viewer-meta .item-actions { margin-top: 12px; }
+      .media-card[id], .family-card[id], .manga-tab[id] { scroll-margin-top: 14px; }
       .share-card {
         background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px;
       }
@@ -1854,6 +1861,12 @@
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>まず今の大阪市の行政区と比べてください。今の区長は市長が任命する職員で、区の議会も、独自の予算もありません。</strong></p>
             <p>特別区になれば、区長は選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。今より権限ははるかに大きくなります。消防や上下水道のように広域で担う方が効率的な仕事は府が担い、福祉・教育・子育てなど身近な仕事は特別区が担う、という役割分担です。東京の23区も同じ仕組みで区政は成り立っています。人口53万〜88万人の自治体を「村以下」と言うのは、実態とかけ離れています。</p>
           </article>
+
+          <article class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「大阪市が廃止になったら、市民税も廃止ですか？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>いいえ、税金がなくなるわけではありません。</strong></p>
+            <p>大阪市という自治体はなくなりますが、個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％（2023〜2025年度の平均での試算）は「財政調整交付金」として各特別区に配られ、区のサービスに使われます。変わるのは「納める相手と配られ方」で、税金そのものが廃止されるわけではありません。</p>
+          </article>
         </div>
 
         <figure class="media-figure reveal">
@@ -2445,6 +2458,7 @@
           <div class="manga-viewer-meta">
             <strong id="manga-title"></strong>
             <p id="manga-caption"></p>
+            <div class="item-actions" id="manga-actions"></div>
           </div>
         </div>
         <p class="note-small" style="margin-top: 12px;">新しい話は、このマンガ庫に順次追加していきます。</p>
@@ -2470,7 +2484,7 @@
           <p>大阪副首都構想の話は、家族ですると伝わりやすくなります。世代ごとに、会話のきっかけになる「最初の一言」と、話題のポイントをまとめました。相手を言い負かすためではなく、「こんな話があるよ」と切り出すための材料です。</p>
         </div>
         <div class="family-grid">
-          <div class="family-card reveal">
+          <div class="family-card reveal" id="family-1">
             <div class="family-head">
               <img class="char-icon" src="assets/char-fumi.jpg" alt="道頓堀フミの顔イラスト" width="240" height="240" loading="lazy" />
               <img class="char-icon" src="assets/char-sei.jpg" alt="道頓堀清の顔イラスト" width="240" height="240" loading="lazy" />
@@ -2482,8 +2496,9 @@
               <li>保健所の運営など、生活に密着したサービスは特別区が担う設計です</li>
               <li>見守りなど、地域に根ざした支え合いは身近な行政が担います</li>
             </ul>
+            <div class="family-share" data-anchor="family-1" data-text="家族で話すネタ集｜祖父母世代へ ― 見守り・医療の話。今の24区は「地域自治区」として残り、窓口は今の区役所のまま使えます（大阪副首都構想・非公式の応援サイトより） #大阪副首都構想"></div>
           </div>
-          <div class="family-card reveal">
+          <div class="family-card reveal" id="family-2">
             <div class="family-head">
               <img class="char-icon" src="assets/char-yumi.jpg" alt="道頓堀由美の顔イラスト" width="240" height="240" loading="lazy" />
               <img class="char-icon" src="assets/char-kenta.jpg" alt="道頓堀健太の顔イラスト" width="240" height="240" loading="lazy" />
@@ -2495,8 +2510,9 @@
               <li>成長の果実は、子育て・教育・福祉などへ還元する方針が示されています</li>
               <li>なにわ筋線（2031年春の開業目標）など、通勤に関わる事業も進んでいます</li>
             </ul>
+            <div class="family-share" data-anchor="family-2" data-text="家族で話すネタ集｜親世代へ ― 子育て・通勤の話。子育ての窓口は身近な特別区が担う設計で、成長の果実は子育て・教育・福祉へ還元する方針です（大阪副首都構想・非公式の応援サイトより） #大阪副首都構想"></div>
           </div>
-          <div class="family-card reveal">
+          <div class="family-card reveal" id="family-3">
             <div class="family-head">
               <img class="char-icon" src="assets/char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
               <img class="char-icon" src="assets/char-shiori.jpg" alt="中之島しおりの顔イラスト" width="240" height="240" loading="lazy" />
@@ -2508,6 +2524,7 @@
               <li>特別区の区長は、住民の選挙で選ばれます</li>
               <li>森之宮新駅（2028年春の開業目標）など、まちの姿も変わっていきます</li>
             </ul>
+            <div class="family-share" data-anchor="family-3" data-text="家族で話すネタ集｜若い世代へ ― まちの将来の話。決めるのは住民投票（2027年4月予定）で、自分たちの一票です（大阪副首都構想・非公式の応援サイトより） #大阪副首都構想"></div>
           </div>
         </div>
       </section>
@@ -2849,10 +2866,12 @@
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
-        <p class="footer-updated">最終更新：2026年11月29日</p>
+        <p class="footer-updated">最終更新：2026年11月30日</p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v2.9：Q&amp;Aに『大阪市が廃止になったら、市民税も廃止ですか？』を追加</li>
+            <li>2026年11月30日 ― v2.8：GIF・マンガ・動画・家族で話すネタ集に、アイテムごとのシェア・保存の仕組みを追加</li>
             <li>2026年11月29日 ― v2.7：動画10本目の音声を1種類の声に統一</li>
             <li>2026年11月29日 ― 動画を4本追加（防災と副首都／子育て支援の中身／なにわ筋線とインフラ／成長の果実の還元先）</li>
             <li>2026年11月29日 ― 動画7本目『財政の話』を追加</li>
@@ -2886,7 +2905,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v2.7</p>
+        <p class="version">バージョン v2.9</p>
       </div>
     </footer>
 
@@ -3086,7 +3105,7 @@
           grid.appendChild(empty);
           return;
         }
-        items.forEach(function (item) {
+        items.forEach(function (item, idx) {
           var card = document.createElement('article');
           card.className = 'media-card' + (kind === 'manga' ? ' manga-frame' : '');
           var mediaHtml = '';
@@ -3122,6 +3141,34 @@
               wireCaptions(cb, vid);
             }
           }
+          /* 図解GIF／動画セクション本体のカードには、アイテムごとの拡散ボタン
+             （Xでシェア＋素材の保存）と固有アンカーを付けます。
+             セクション内に埋め込んだ動画スロットには付けません（アンカーの重複防止）。 */
+          if ((gridId === 'gif-grid' && kind === 'gif') || (gridId === 'video-grid' && kind === 'video')) {
+            var anchor = (kind === 'gif' ? 'gif-' : 'video-') + (idx + 1);
+            card.id = anchor;
+            var shareUrl = ITEM_SHARE_BASE + '#' + anchor;
+            var shareText = kind === 'gif'
+              ? '図解GIF「' + (item.title || '') + '」― 大阪副首都構想を動く図解で紹介（非公式の応援サイトより） #大阪副首都構想'
+              : '動画「' + (item.title || '') + '」― 大阪副首都構想 応援サイト（非公式）より #大阪副首都構想';
+            var actions = document.createElement('div');
+            actions.className = 'item-actions';
+            var xa = document.createElement('a');
+            xa.className = 'share-btn x';
+            xa.target = '_blank';
+            xa.rel = 'noopener';
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+            xa.innerHTML = ICON_X + '<span>' + (kind === 'gif' ? 'Xで広める' : 'Xでシェア') + '</span>';
+            actions.appendChild(xa);
+            var dl = document.createElement('a');
+            dl.className = 'share-btn dl';
+            dl.href = item.src;
+            dl.setAttribute('download', '');
+            dl.innerHTML = ICON_DL + '<span>' + (kind === 'gif' ? 'GIFを保存' : '動画を保存') + '</span>';
+            actions.appendChild(dl);
+            var cap = card.querySelector('.cap');
+            if (cap) cap.appendChild(actions);
+          }
           grid.appendChild(card);
         });
       }
@@ -3134,6 +3181,10 @@
       var ICON_X = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg>';
       var ICON_LINE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg>';
       var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
+      var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>';
+      /* アイテムごとのシェアリンクの土台（このサイトの公開URL＋アイテムのアンカー）。
+         末尾に #gif-1 などのアンカーを付け、そのアイテムの位置に直接着地させます。 */
+      var ITEM_SHARE_BASE = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/';
       function makeShareRow(text, url, opts) {
         opts = opts || {};
         var row = document.createElement('div');
@@ -3188,6 +3239,44 @@
         }));
       }
       document.querySelectorAll('.share-slot').forEach(buildShare);
+
+      /* ========= 家族で話すネタ集：ネタごとのシェアボタン =========
+         .family-share 要素に、LINEで送る／Xでシェア／文面をコピーを生成します。
+         data-text … そのネタの要点文面 / data-anchor … 着地先アンカー（family-1 など） */
+      function buildFamilyShare(slot) {
+        var text = slot.getAttribute('data-text') || SHARE_SITE_TITLE;
+        var anchor = slot.getAttribute('data-anchor') || 'family';
+        var url = ITEM_SHARE_BASE + '#' + anchor;
+        var row = document.createElement('div');
+        row.className = 'item-actions';
+
+        var line = document.createElement('a');
+        line.className = 'share-btn line';
+        line.target = '_blank';
+        line.rel = 'noopener';
+        line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+        line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
+        row.appendChild(line);
+
+        var x = document.createElement('a');
+        x.className = 'share-btn x';
+        x.target = '_blank';
+        x.rel = 'noopener';
+        x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+        x.innerHTML = ICON_X + '<span>Xでシェア</span>';
+        row.appendChild(x);
+
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'share-btn copy share-copy';
+        copy.setAttribute('data-copy', text + '\n' + url);
+        copy.innerHTML = ICON_LINK + '<span>文面をコピー</span>';
+        copy.setAttribute('data-orig', copy.innerHTML);
+        row.appendChild(copy);
+
+        slot.appendChild(row);
+      }
+      document.querySelectorAll('.family-share').forEach(buildFamilyShare);
 
       /* リンクコピー（完了表示つき） */
       document.addEventListener('click', function (e) {
@@ -3332,6 +3421,27 @@
           }
           titleEl.textContent = ep.no + '「' + ep.title + '」（' + ep.date + '）';
           capEl.textContent = ep.caption;
+          /* 話ごとの拡散ボタン（Xでシェア＋画像を保存）。表示中の話に合わせて作り替えます。 */
+          var mActions = document.getElementById('manga-actions');
+          if (mActions) {
+            mActions.innerHTML = '';
+            var mAnchor = 'manga-ep' + (idx + 1);
+            var mUrl = ITEM_SHARE_BASE + '#' + mAnchor;
+            var mText = 'マンガ' + ep.no + '「' + ep.title + '」― 漫画でわかる大阪副首都構想（非公式の応援サイトより） #大阪副首都構想';
+            var mx = document.createElement('a');
+            mx.className = 'share-btn x';
+            mx.target = '_blank';
+            mx.rel = 'noopener';
+            mx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(mText) + '&url=' + encodeURIComponent(mUrl);
+            mx.innerHTML = ICON_X + '<span>Xでシェア</span>';
+            mActions.appendChild(mx);
+            var mdl = document.createElement('a');
+            mdl.className = 'share-btn dl';
+            mdl.href = ep.src;
+            mdl.setAttribute('download', '');
+            mdl.innerHTML = ICON_DL + '<span>画像を保存</span>';
+            mActions.appendChild(mdl);
+          }
           var tabs = tabsWrap.querySelectorAll('.manga-tab');
           tabs.forEach(function (t, i) {
             t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
@@ -3342,6 +3452,7 @@
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'manga-tab';
+          b.id = 'manga-ep' + (i + 1);
           b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
           b.innerHTML = '<strong>' + ep.no + '「' + ep.title + '」</strong><span>' + ep.date + '</span>';
           b.addEventListener('click', function () { select(i); });
@@ -4309,6 +4420,24 @@ head.appendChild(wrap);
           var hid = window.location.hash.slice(1);
           if (accOpeners[hid]) accOpeners[hid]();
         }
+      })();
+
+      /* ========= アイテムのアンカーへの着地 =========
+         シェアリンクの #gif-1 / #video-1 / #manga-ep1 / #family-1 などで開かれたとき、
+         閉じているセクションを先に開いて、そのアイテムの位置まで移動します。
+         マンガのアンカーでは、対象の話を表示に切り替えます。 */
+      (function () {
+        var h = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!h) return;
+        if (!/^(gif|video|family)-\d+$/.test(h) && !/^manga-ep\d+$/.test(h)) return;
+        var el = document.getElementById(h);
+        if (!el) return;
+        var sec = el.closest ? el.closest('section') : null;
+        if (sec && accOpeners[sec.id]) accOpeners[sec.id]();
+        if (/^manga-ep\d+$/.test(h) && el.classList.contains('manga-tab')) el.click();
+        setTimeout(function () {
+          el.scrollIntoView({ block: 'start' });
+        }, 120);
       })();
 
     </script>
