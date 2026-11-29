@@ -1154,6 +1154,15 @@
       .canvas-preview { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: #fff; }
       .canvas-preview.wp-preview { max-width: 300px; }
       .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+      .poster-cands { margin-top: 14px; }
+      .poster-cand-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+      @media (max-width: 820px) { .poster-cand-list { grid-template-columns: 1fr; } }
+      .poster-cand { text-align: left; font: inherit; cursor: pointer; background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--ink); display: flex; flex-direction: column; gap: 8px; width: 100%; }
+      .poster-cand:hover { border-color: var(--green); }
+      .poster-cand[aria-pressed="true"] { border-color: var(--green); background: #eef6e0; }
+      .poster-cand .pc-theme { font-size: 0.78rem; font-weight: 700; color: var(--green); }
+      .poster-cand .pc-head { font-size: 1.12rem; font-weight: 800; line-height: 1.45; white-space: pre-wrap; }
+      .poster-cand .pc-sub { font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); white-space: pre-wrap; }
       .checker-result { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
       .checker-result:empty { display: none; }
       .countdown-line { font-size: 1.15rem; }
@@ -1216,6 +1225,10 @@
         <a class="navlink" href="#movie">動画</a>
         <a class="navlink" href="#tool">応援ツール</a>
         <a class="navlink" href="#tool-poster">応援画像作成機</a>
+        <a class="navlink" href="#tool-cdimg">カウントダウン画像</a>
+        <a class="navlink" href="#tool-reason">賛成な理由カード</a>
+        <a class="navlink" href="#tool-qacard">Q&amp;Aカード</a>
+        <a class="navlink" href="#tool-header">SNSヘッダー</a>
         <a class="navlink" href="#official">公式リンク</a>
         <a class="navlink" href="#share">テーマ別シェア</a>
         <a class="navlink" href="#cta">住民投票へ</a>
@@ -2536,7 +2549,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機が入りました。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
@@ -2674,7 +2687,7 @@
 
         <div class="tool-block reveal" id="tool-poster">
           <h3>応援画像作成機 <span class="new-badge">新着 11/30</span></h3>
-          <p>写真の上に大きな見出しを載せた、ポスター風の応援画像を作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援画像を作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで候補を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="poster-photo">
@@ -2700,6 +2713,28 @@
             <label>サブ情報（名前・ひとこと・日時など、複数行OK）
               <textarea id="poster-sub" rows="3" maxlength="120" placeholder="例：大阪副首都構想を応援しています&#10;住民投票は2027年4月（予定）"></textarea>
             </label>
+          </div>
+          <div class="form-row">
+            <label>文案のテーマ（自動生成用）
+              <select id="poster-gen-theme">
+                <option value="auto">おまかせ（全テーマから）</option>
+                <option value="0">副首都そのもの</option>
+                <option value="1">二重行政の解消</option>
+                <option value="2">成長と還元</option>
+                <option value="3">子育て・教育</option>
+                <option value="4">防災・安心</option>
+                <option value="5">次の世代・将来</option>
+                <option value="6">暮らし・窓口</option>
+              </select>
+            </label>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-ghost" id="poster-gen-btn">文案を自動生成</button>
+            <button type="button" class="btn btn-ghost" id="poster-gen-more" hidden>別の案を見る</button>
+          </div>
+          <div class="poster-cands" id="poster-cands" hidden>
+            <p class="note-small">候補をタップすると、見出しとサブ情報に反映されます。反映したあとも、そのまま自由に手直しできます。</p>
+            <div class="poster-cand-list" id="poster-cand-list"></div>
           </div>
           <div class="form-row">
             <label>レイアウト
@@ -2729,6 +2764,122 @@
             <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
           </div>
           <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-cdimg">
+          <h3>「あと○日」カウントダウン画像メーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>住民投票の目標日（2027年4月11日）までの残り日数を、その日の日付から自動で計算して大きく表示する画像を作れます。現在、あと <strong id="cdimg-days-label">―</strong> 日です（目標日で計算）。背景はサイト内の本人撮影写真・色から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <div class="form-row">
+            <label>背景
+              <select id="cdimg-bg">
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="color:#00693a">色：濃緑</option>
+                <option value="color:#f7f7f4">色：白</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="cdimg-file" accept="image/*" />
+            </label>
+          </div>
+          <canvas id="cdimg-canvas" class="canvas-preview" width="1200" height="630" aria-label="カウントダウン画像のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="cdimg-download">PNGで保存</button>
+          </div>
+          <p class="note-small">※ 2027年4月11日は目標日です。正式な投票日は今後決まります。</p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-reason">
+          <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>「私が大阪副首都構想に賛成な理由は…」の形で、自分の理由を伝えるカード画像を作れます。理由は候補から選ぶか、自由に書けます。名前・地域は任意入力で、空欄のままでも作れます。入力した内容はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <div class="form-row">
+            <label>賛成な理由
+              <select id="reason-select">
+                <option>二重行政をなくしたい</option>
+                <option>司令塔を一本化したい</option>
+                <option>子育て支援を充実させたい</option>
+                <option>大阪の成長のため</option>
+                <option>成長の果実を、暮らしに返してほしい</option>
+                <option>防災に強い大阪にしたい</option>
+                <option>身近なサービスを、地域に合ったものにしたい</option>
+                <option>次の世代に、誇れる大阪を残したい</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>自由記入（入力すると、上の候補より優先されます）
+              <input type="text" id="reason-free" maxlength="60" placeholder="自分の言葉で書く場合はこちら" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>名前（任意）
+              <input type="text" id="reason-name" maxlength="20" placeholder="例：大阪太郎" />
+            </label>
+            <label>地域（任意）
+              <input type="text" id="reason-area" maxlength="20" placeholder="例：大阪市内在住" />
+            </label>
+          </div>
+          <canvas id="reason-canvas" class="canvas-preview" width="1200" height="630" aria-label="賛成な理由カードのプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="reason-download">PNGで保存</button>
+          </div>
+        </div>
+
+        <div class="tool-block reveal" id="tool-qacard">
+          <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
+          <p>「よくある質問と答え（Q&amp;A）」の全12項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
+          <div class="form-row">
+            <label>質問を選ぶ
+              <select id="qacard-select"></select>
+            </label>
+          </div>
+          <canvas id="qacard-canvas" class="canvas-preview" width="1200" height="630" aria-label="Q&amp;Aカードのプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="qacard-download">PNGで保存</button>
+            <a class="share-btn x" id="qacard-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
+          </div>
+        </div>
+
+        <div class="tool-block reveal" id="tool-header">
+          <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>Xのヘッダーサイズ（1500×500）で、写真と応援の見出し文字入りのバナーを作れます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <div class="form-row">
+            <label>写真（サイト内から選ぶ）
+              <select id="header-photo">
+                <option value="assets/umekita-night4.jpg">うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="header-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>見出し（自由入力）
+              <input type="text" id="header-headline" maxlength="30" value="大阪副首都構想を応援しています" />
+            </label>
+            <label>見出しの色
+              <select id="header-style">
+                <option value="gw">緑文字＋白帯</option>
+                <option value="wg">白抜き＋緑の帯</option>
+                <option value="yg">黄文字＋緑の帯</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="header-canvas" class="canvas-preview" width="1500" height="500" aria-label="ヘッダー画像のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="header-download">PNGで保存</button>
+          </div>
         </div>
 
         <div class="tool-block reveal" id="tool-wallpaper">
@@ -2931,6 +3082,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.3：カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーを追加</li>
+            <li>2026年11月30日 ― v3.2：応援画像作成機に文案の自動生成を追加</li>
             <li>2026年11月30日 ― v3.1：応援画像作成機を追加</li>
             <li>2026年11月30日 ― v3.0：Q&amp;Aの呼び方を『よくある質問と答え』に変更</li>
             <li>2026年11月30日 ― v2.9：Q&amp;Aに『大阪市が廃止になったら、市民税も廃止ですか？』を追加</li>
@@ -2968,7 +3121,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.1</p>
+        <p class="version">バージョン v3.3</p>
       </div>
     </footer>
 
@@ -4522,7 +4675,413 @@ layoutSel.addEventListener('change', draw);
 styleSel.addEventListener('change', draw);
 sizeSel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-poster.png');});
+
+/* ---------- 文案の自動生成 ----------
+   テーマごとに、見出しとサブ情報のパーツを用意し、組み合わせて候補を作ります。
+   文案はサイト内の事実ベースの内容のみで、未確認の数字は入れていません。
+   あくまで下書きの補助で、反映後も自由に手直しできます。 */
+var POSTER_TEXTS = [
+{
+name: '副首都そのもの',
+heads: ['大阪副首都構想賛成！', '大阪を、副首都に', '副首都・大阪、はじまる', '大阪副首都構想を\n応援しています', 'もう一つの中心を、\n大阪に'],
+subs: ['大阪副首都構想を応援しています', '決めるのは2027年4月の住民投票（予定）です', '大阪副首都構想を応援しています\n決めるのは、住民投票', '首都機能をバックアップする、もう一つの中心を大阪に']
+},
+{
+name: '二重行政の解消',
+heads: ['二重行政を、なくそう', '無駄をなくして、\n暮らしに返す', '府と市の重なりを、\n整理しよう', '決める力を、一つに'],
+subs: ['府と市で重なっていた仕事を整理し、無駄をなくす仕組みです', 'WTCとりんくうゲートタワーが高さを競った時代を、繰り返さないために', '広域の仕事は府、身近な仕事は特別区。役割をはっきり分けます', '人間関係に頼らず、制度で二重行政をなくします']
+},
+{
+name: '成長と還元',
+heads: ['大阪の成長を、\n暮らしの豊かさへ', '成長の果実を、\n住民に還元', '成長の力を、暮らしへ', '万博の次は、副首都'],
+subs: ['まちの成長で生まれた力を、子育て・福祉・防災などの住民サービスへ', '広域の仕事を府に一元化し、成長戦略をスピード感を持って進めます', '万博で世界が集まった実績を、次の成長につなげます']
+},
+{
+name: '子育て・教育',
+heads: ['子育てしやすい\n大阪へ', '子どもたちの\n未来のために', '教育に力を入れる\n大阪へ'],
+subs: ['給食の無償化や高校授業料の無償化など、大阪で進んできた支援を続け、広げていく設計です', '成長の果実は、子育て支援などの住民サービスに還元される仕組みです', '待機児童ゼロの継続と、学びの環境づくりがビジョンに盛り込まれています']
+},
+{
+name: '防災・安心',
+heads: ['いざという時、\n頼れる副首都を', '安心して暮らせる\n大阪へ', '備えのあるまち、\n大阪へ'],
+subs: ['副首都には、首都直下地震など非常時に首都機能をバックアップする役割があります（協定書案に明記）', '広域の防災は府、身近な避難所は特別区。役割を分けて備えます', '災害への備えは、大阪全体で一つに決める仕組みの方が進みやすくなります']
+},
+{
+name: '次の世代・将来',
+heads: ['次の世代に、\n誇れる大阪を', '未来の大阪を、\nつくろう', '子どもたちに残す\n大阪の形'],
+subs: ['決めるのは2027年4月の住民投票（予定）。未来の大阪の形を選ぶ投票です', 'なにわ筋線や森之宮新駅など、未来への投資が進んでいます', '今の世代の決断が、次の世代の大阪をつくります']
+},
+{
+name: '暮らし・窓口',
+heads: ['窓口は、\n今の区役所のまま', '身近なサービスは、\n今まで通り', '暮らしに近い行政を'],
+subs: ['今の24区は地域自治区として残り、窓口は今の区役所のままです', '淀川・北・中央・天王寺の4つの特別区。区長は選挙で選ばれます', '身近なサービスは特別区が担い、地域に合った対応が進みやすくなります']
+}
+];
+var genThemeSel = document.getElementById('poster-gen-theme');
+var genBtn = document.getElementById('poster-gen-btn');
+var genMore = document.getElementById('poster-gen-more');
+var candsWrap = document.getElementById('poster-cands');
+var candList = document.getElementById('poster-cand-list');
+if (genBtn && genMore && candsWrap && candList) {
+var lastCandKeys = [];
+function rnd(n) { return Math.floor(Math.random() * n); }
+function makeCandidates() {
+var fixed = genThemeSel && genThemeSel.value !== 'auto' ? parseInt(genThemeSel.value, 10) : -1;
+var out = [], seen = {}, guard = 0;
+while (out.length < 3 && guard < 60) {
+guard++;
+var ti = fixed >= 0 ? fixed : rnd(POSTER_TEXTS.length);
+var t = POSTER_TEXTS[ti];
+var hi = rnd(t.heads.length), si = rnd(t.subs.length);
+var key = ti + '-' + hi + '-' + si;
+if (seen[key] || lastCandKeys.indexOf(key) !== -1) continue;
+seen[key] = true;
+out.push({ theme: t.name, head: t.heads[hi], sub: t.subs[si], key: key });
+}
+lastCandKeys = out.map(function (c) { return c.key; });
+return out;
+}
+function renderCandidates() {
+var cands = makeCandidates();
+candList.innerHTML = '';
+cands.forEach(function (c) {
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'poster-cand';
+b.setAttribute('aria-pressed', 'false');
+var th = document.createElement('span');
+th.className = 'pc-theme';
+th.textContent = c.theme;
+var hd = document.createElement('span');
+hd.className = 'pc-head';
+hd.textContent = c.head;
+var sb = document.createElement('span');
+sb.className = 'pc-sub';
+sb.textContent = c.sub;
+b.appendChild(th); b.appendChild(hd); b.appendChild(sb);
+b.addEventListener('click', function () {
+headInput.value = c.head;
+subInput.value = c.sub;
+draw();
+var btns = candList.querySelectorAll('.poster-cand');
+btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+b.setAttribute('aria-pressed', 'true');
+});
+candList.appendChild(b);
+});
+candsWrap.hidden = false;
+genMore.hidden = false;
+}
+genBtn.addEventListener('click', renderCandidates);
+genMore.addEventListener('click', renderCandidates);
+}
+
 loadSite(photoSel.value);
+draw();
+})();
+
+/* ---------- 画像メーカー共通（カウントダウン画像／理由カード／Q&Aカード／ヘッダー） ---------- */
+var IMG_DEEP = '#00693a';
+var IMG_VIVID = '#00a550';
+var IMG_YELLOW = '#f2b705';
+var IMG_INK = '#1d2417';
+var IMG_HEAD_FONT = '"M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+var IMG_BODY_FONT = '"Noto Sans JP", sans-serif';
+function imgNote(ctx, W, H, dark) {
+var t = '非公式の応援画像です';
+var size = Math.max(19, Math.round(W * 0.02));
+ctx.font = '700 ' + size + 'px ' + IMG_BODY_FONT;
+var tw = ctx.measureText(t).width;
+var padX = size * 0.6, padY = size * 0.34;
+var bw = tw + padX * 2, bh = size + padY * 2;
+var x = W - bw - W * 0.018, y = H - bh - H * 0.014;
+if (!dark) { ctx.fillStyle = 'rgba(10, 22, 12, 0.55)'; ctx.fillRect(x, y, bw, bh); }
+ctx.fillStyle = dark ? '#46523c' : '#ffffff';
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.fillText(t, x + padX, y + padY + size * 0.82);
+}
+function imgFitWrap(ctx, text, weight, family, maxW, maxH, start, min, lh) {
+var size = start;
+while (size > min) {
+ctx.font = weight + ' ' + size + 'px ' + family;
+var lines = wrapTextLines(ctx, text, maxW);
+if (lines.length * size * lh <= maxH) return { size: size, lines: lines };
+size -= 2;
+}
+ctx.font = weight + ' ' + min + 'px ' + family;
+return { size: min, lines: wrapTextLines(ctx, text, maxW) };
+}
+function imgPhotoState(sel, fileInput, draw) {
+var state = { img: null };
+function load(src) {
+loadImgCached(src).then(function (im) { state.img = im; draw(); }).catch(function () { state.img = null; draw(); });
+}
+if (sel) sel.addEventListener('change', function () {
+if (sel.value !== 'upload' && sel.value.indexOf('color:') !== 0) load(sel.value);
+else draw();
+});
+if (fileInput) fileInput.addEventListener('change', function () {
+var f = fileInput.files && fileInput.files[0];
+if (!f) return;
+var im = new Image();
+im.onload = function () { state.img = im; if (sel) sel.value = 'upload'; draw(); };
+im.src = URL.createObjectURL(f);
+});
+if (sel && sel.value !== 'upload' && sel.value.indexOf('color:') !== 0) load(sel.value);
+return state;
+}
+function imgDaysToVote() {
+var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+var target = new Date(2027, 3, 11);
+var d = Math.round((target - today) / 86400000);
+return d > 0 ? d : 0;
+}
+
+/* ---------- 「あと○日」カウントダウン画像メーカー ---------- */
+(function () {
+var bgSel = document.getElementById('cdimg-bg');
+var fileInput = document.getElementById('cdimg-file');
+var canvas = document.getElementById('cdimg-canvas');
+var dl = document.getElementById('cdimg-download');
+var label = document.getElementById('cdimg-days-label');
+if (!bgSel || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var W = 1200, H = 630;
+var state = null;
+function draw() {
+var days = imgDaysToVote();
+if (label) label.textContent = String(days);
+var v = bgSel.value;
+var light = v === 'color:#f7f7f4';
+if (v.indexOf('color:') === 0) {
+ctx.fillStyle = v.slice(6); ctx.fillRect(0, 0, W, H);
+} else if (state && state.img) {
+drawCover(ctx, state.img, 0, 0, W, H);
+ctx.fillStyle = 'rgba(6, 30, 16, 0.48)'; ctx.fillRect(0, 0, W, H);
+} else {
+ctx.fillStyle = '#dfe5d2'; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = '#46523c';
+ctx.font = '700 30px ' + IMG_BODY_FONT;
+ctx.textAlign = 'center';
+ctx.fillText('写真を読み込んでいます…', W / 2, H / 2);
+ctx.textAlign = 'left';
+return;
+}
+var main = light ? IMG_INK : '#ffffff';
+var accent = light ? IMG_DEEP : IMG_YELLOW;
+ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+ctx.fillStyle = accent;
+ctx.font = '800 40px ' + IMG_HEAD_FONT;
+ctx.fillText('大阪副首都構想', W / 2, 118);
+ctx.fillStyle = main;
+ctx.font = '800 58px ' + IMG_HEAD_FONT;
+ctx.fillText('住民投票まで', W / 2, 208);
+var num = String(days);
+ctx.font = '800 250px ' + IMG_HEAD_FONT;
+var nw = ctx.measureText(num).width;
+ctx.font = '800 84px ' + IMG_HEAD_FONT;
+var aw = ctx.measureText('あと').width;
+var dw = ctx.measureText('日').width;
+var total = aw + nw + dw + 36;
+var x = (W - total) / 2;
+var base = 448;
+ctx.textAlign = 'left';
+ctx.fillText('あと', x, base);
+x += aw + 18;
+ctx.font = '800 250px ' + IMG_HEAD_FONT;
+ctx.fillStyle = accent;
+ctx.fillText(num, x, base);
+x += nw + 18;
+ctx.font = '800 84px ' + IMG_HEAD_FONT;
+ctx.fillStyle = main;
+ctx.fillText('日', x, base);
+ctx.textAlign = 'center';
+ctx.font = '700 34px ' + IMG_BODY_FONT;
+ctx.fillStyle = main;
+ctx.fillText('目標日：2027年4月11日', W / 2, 528);
+ctx.font = '700 30px ' + IMG_BODY_FONT;
+ctx.fillText('決めるのは、あなたの一票です', W / 2, 576);
+imgNote(ctx, W, H, light);
+ctx.textAlign = 'left';
+}
+state = imgPhotoState(bgSel, fileInput, draw);
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-countdown.png'); });
+draw();
+})();
+
+/* ---------- 「私が賛成な理由」カードメーカー ---------- */
+(function () {
+var sel = document.getElementById('reason-select');
+var free = document.getElementById('reason-free');
+var nameIn = document.getElementById('reason-name');
+var areaIn = document.getElementById('reason-area');
+var canvas = document.getElementById('reason-canvas');
+var dl = document.getElementById('reason-download');
+if (!sel || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var W = 1200, H = 630;
+function draw() {
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 118);
+ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 118, W, 8);
+ctx.fillStyle = '#ffffff';
+ctx.font = '800 42px ' + IMG_HEAD_FONT;
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.fillText('私が大阪副首都構想に賛成な理由は…', 56, 76);
+var reason = (free.value || '').trim() || sel.value;
+var fit = imgFitWrap(ctx, reason, '800', IMG_HEAD_FONT, W - 112, 300, 76, 34, 1.35);
+ctx.fillStyle = IMG_INK;
+ctx.font = '800 ' + fit.size + 'px ' + IMG_HEAD_FONT;
+var totalH = fit.lines.length * fit.size * 1.35;
+var y = 126 + (H - 126 - 110 - totalH) / 2 + fit.size;
+fit.lines.forEach(function (ln) { ctx.fillText(ln, 56, y); y += fit.size * 1.35; });
+var who = [ (areaIn.value || '').trim(), (nameIn.value || '').trim() ].filter(function (s) { return s; }).join('・');
+if (who) {
+ctx.fillStyle = '#46523c';
+ctx.font = '700 30px ' + IMG_BODY_FONT;
+ctx.fillText(who, 56, H - 44);
+}
+imgNote(ctx, W, H, true);
+}
+[sel, free, nameIn, areaIn].forEach(function (el) {
+if (!el) return;
+el.addEventListener('input', draw);
+el.addEventListener('change', draw);
+});
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-reason.png'); });
+draw();
+})();
+
+/* ---------- Q&A画像カード ---------- */
+var QA_CARDS = [
+{ q: '「今のように同じ政党の人が知事・市長なら、問題ないのでは？」',
+  a: '人同士の仲の良さに頼る解決は長続きしません。今うまくいっているのは知事と市長が協力できているからで、意見がぶつかれば二重行政が戻ってしまいます。広域は府、身近なことは特別区と、制度で分けることが恒久的な解決になります。' },
+{ q: '「住民サービスが低下するのでは？」',
+  a: '窓口は今の区役所のまま残ります。協定書案では今の24行政区は「地域自治区」として残り、住民票・戸籍・保育所の入所などの手続きはこれまで通り。子育てや福祉など身近なサービスは特別区が担い、選挙で選ばれる区長が地域に近い場所で行政を行います。' },
+{ q: '「過去2回、住民投票で否決されたのに？」',
+  a: '2015年と2020年の住民投票は、いずれも僅差で否決になりました。今回は、成長ビジョンと「成長の果実を住民サービスへ還元する」仕組みを組み込んだ新しい設計で、2026年11月には協定書案が法定協議会で決まりました。' },
+{ q: '「移行にコストがかかるのでは？」',
+  a: '庁舎の移転やシステムの変更など、一定のコストがかかるのは事実です。ただし二重行政を制度としてなくせば、将来にわたって重複した事業や投資を防げます。「今の無駄を払い続けるか、一度きりの移行費用で仕組みを直すか」という考え方です。' },
+{ q: '「議員や職員が増えて、無駄になるのでは？」',
+  a: '特別区議会の議員定数は4区あわせて70人です（協定書案）。本庁舎は新しく建てず、今ある庁舎を活用する計画です。広域の仕事は府へ一元化して重複をなくすので、「役所が増えて仕事が二重になる」方向ではありません。' },
+{ q: '「大阪市がなくなってしまうのでは？」',
+  a: '変わるのは行政の仕組みで、まちや暮らしの場所が消えるわけではありません。「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域のまとまりも続きます。' },
+{ q: '「東京の真似では？」',
+  a: '目的は東京一極集中をやわらげることで、真似ではありません。副首都には、首都直下地震のような非常時に首都機能の代替・バックアップを担う役割があり、協定書案にも明記されています。' },
+{ q: '「消防や広域のインフラはどうなるの？」',
+  a: '消防のような広域の仕事は、大阪府が1つにまとめて担う設計です。協定書案には、「大阪消防庁」「大阪警視庁」（いずれも仮称）の整備を国に提起することも書かれています。' },
+{ q: '「都構想と副首都は別の制度なのに、一緒に問うのは混乱では？」',
+  a: '住民投票で問われるのは、特別区設置の賛否そのものです。副首都の将来像は、その先に目指す姿として一体で示されているもので、投票で問う対象はあくまで特別区を設置するかどうかです。' },
+{ q: '「副首都になるのに都構想は必要ないのでは？」',
+  a: '副首都の指定そのものに、特別区が法的に必須なわけではありません。ただ、非常時に首都機能を引き受けるには、広域の仕事を一つの司令塔で決められる体制が要ります。首長同士の約束事では最終決定は一本化されず、二重行政を残したままでは副首都の仕事は担えません。' },
+{ q: '「特別区の権限は「村以下」になるのでは？」',
+  a: '今の大阪市の行政区は、区長が市長の任命する職員で、区の議会も独自の予算もありません。特別区になれば、区長は選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。広域で担う方が効率的な仕事は府、身近な仕事は特別区という役割分担です。' },
+{ q: '「大阪市が廃止になったら、市民税も廃止ですか？」',
+  a: 'いいえ、税金がなくなるわけではありません。個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％（試算）は財政調整交付金として各特別区に配られ、区のサービスに使われます。' }
+];
+(function () {
+var sel = document.getElementById('qacard-select');
+var canvas = document.getElementById('qacard-canvas');
+var dl = document.getElementById('qacard-download');
+var xBtn = document.getElementById('qacard-x');
+if (!sel || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var W = 1200, H = 630;
+QA_CARDS.forEach(function (item, i) {
+var o = document.createElement('option');
+o.value = String(i);
+o.textContent = item.q;
+sel.appendChild(o);
+});
+function draw() {
+var item = QA_CARDS[parseInt(sel.value, 10) || 0];
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
+ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
+ctx.fillStyle = '#ffffff';
+ctx.font = '800 34px ' + IMG_HEAD_FONT;
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.fillText('よくある質問と答え（Q&A）', 48, 60);
+ctx.textAlign = 'right';
+ctx.font = '700 24px ' + IMG_BODY_FONT;
+ctx.fillText('大阪副首都構想', W - 48, 58);
+ctx.textAlign = 'left';
+var qFit = imgFitWrap(ctx, item.q, '800', IMG_HEAD_FONT, W - 96, 130, 42, 28, 1.35);
+ctx.fillStyle = IMG_DEEP;
+ctx.font = '800 ' + qFit.size + 'px ' + IMG_HEAD_FONT;
+var y = 99 + 56;
+qFit.lines.forEach(function (ln) { ctx.fillText(ln, 48, y); y += qFit.size * 1.35; });
+y += 18;
+var aFit = imgFitWrap(ctx, item.a, '400', IMG_BODY_FONT, W - 96, H - y - 84, 31, 22, 1.65);
+ctx.fillStyle = IMG_INK;
+ctx.font = '400 ' + aFit.size + 'px ' + IMG_BODY_FONT;
+aFit.lines.forEach(function (ln) { ctx.fillText(ln, 48, y); y += aFit.size * 1.65; });
+ctx.fillStyle = '#46523c';
+ctx.font = '700 22px ' + IMG_BODY_FONT;
+ctx.fillText('大阪副首都構想 応援サイト（非公式）', 48, H - 30);
+imgNote(ctx, W, H, true);
+if (xBtn) {
+var text = item.q + '\n' + item.a + ' #大阪副首都構想 #大阪都構想';
+xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+}
+}
+sel.addEventListener('change', draw);
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-qa-card.png'); });
+draw();
+})();
+
+/* ---------- SNSヘッダー画像メーカー ---------- */
+(function () {
+var photoSel = document.getElementById('header-photo');
+var fileInput = document.getElementById('header-file');
+var headInput = document.getElementById('header-headline');
+var styleSel = document.getElementById('header-style');
+var canvas = document.getElementById('header-canvas');
+var dl = document.getElementById('header-download');
+if (!photoSel || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var W = 1500, H = 500;
+var state = null;
+function draw() {
+if (state && state.img) {
+drawCover(ctx, state.img, 0, 0, W, H);
+} else {
+ctx.fillStyle = '#dfe5d2'; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = '#46523c';
+ctx.font = '700 30px ' + IMG_BODY_FONT;
+ctx.textAlign = 'center';
+ctx.fillText('写真を読み込んでいます…', W / 2, H / 2);
+ctx.textAlign = 'left';
+return;
+}
+var head = (headInput.value || '').trim();
+if (head) {
+var st = styleSel.value;
+var band = st === 'gw' ? '#ffffff' : IMG_DEEP;
+var fg = st === 'gw' ? IMG_VIVID : (st === 'yg' ? IMG_YELLOW : '#ffffff');
+var size = 92;
+ctx.font = '800 ' + size + 'px ' + IMG_HEAD_FONT;
+while (size > 30 && ctx.measureText(head).width > W * 0.62) { size -= 4; ctx.font = '800 ' + size + 'px ' + IMG_HEAD_FONT; }
+var tw = ctx.measureText(head).width;
+var padX = size * 0.36, bandH = size * 1.34;
+var bx = 56, by = (H - bandH) / 2;
+ctx.save();
+ctx.translate(bx + by * 0.05, by);
+ctx.transform(1, 0, -0.06, 1, 0, 0);
+ctx.fillStyle = band;
+ctx.fillRect(0, 0, tw + padX * 2, bandH);
+ctx.fillStyle = fg;
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.fillText(head, padX, size * 1.04);
+ctx.restore();
+}
+imgNote(ctx, W, H, false);
+}
+state = imgPhotoState(photoSel, fileInput, draw);
+headInput.addEventListener('input', draw);
+styleSel.addEventListener('change', draw);
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-header.png'); });
 draw();
 })();
 
