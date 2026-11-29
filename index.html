@@ -1172,6 +1172,27 @@
       .summary30-list { margin: 0 0 16px; padding-left: 1.4em; line-height: 1.8; }
       .summary30-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .share-btn.img { background: var(--green); color: #fff; border: none; cursor: pointer; font: inherit; }
+      .share-btn.ig { background: #a6266d; border-color: #a6266d; color: #fff; cursor: pointer; font: inherit; }
+      .share-btn.x-post { cursor: pointer; font: inherit; }
+      .share-status { font-size: 0.88rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .share-status:empty { display: none; }
+      .color-field { flex: 1 1 100%; display: flex; flex-direction: column; gap: 9px; }
+      .color-field-label { font-weight: 700; }
+      .color-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+      .color-swatch {
+        display: inline-flex; align-items: center; gap: 7px; min-height: 2.4rem;
+        border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 5px 14px 5px 8px; font: inherit; font-weight: 700; cursor: pointer;
+      }
+      .color-swatch .chip { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.28); flex: none; }
+      .color-swatch[aria-pressed="true"] { border-color: var(--green); background: var(--surface-2); }
+      .color-picker-label { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+      .color-picker-label input[type="color"] {
+        width: 54px; height: 38px; padding: 2px; border: 2px solid var(--line);
+        border-radius: 10px; background: var(--surface); cursor: pointer;
+      }
+      .color-warn { color: #b3402a; font-weight: 700; font-size: 0.88rem; margin: 0; }
+      @media (prefers-color-scheme: dark) { .color-warn { color: #ff9d85; } }
       .tool-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 14px; box-shadow: var(--shadow); }
       .tool-block h3 { margin: 0 0 8px; font-size: 1.2rem; }
       .tool-block p { color: var(--ink-soft); }
@@ -2733,7 +2754,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
@@ -2838,40 +2859,9 @@
           <div class="copy-list" id="copy-list"></div>
         </div>
 
-        <div class="tool-block reveal" id="tool-card">
-          <h3>画像カード作成機 <span class="new-badge">新着 11/29</span></h3>
-          <p>テーマとメッセージ、背景を選ぶと、SNS投稿向けサイズ（1200×630）の画像カードを作れます。カードには「大阪副首都構想 応援サイト（非公式）」と公式ページのURLが小さく入ります。</p>
-          <div class="form-row">
-            <label>テーマ
-              <select id="card-theme"></select>
-            </label>
-            <label>メッセージ
-              <select id="card-message"></select>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>自由入力（選ぶとメッセージより優先）
-              <input type="text" id="card-free" maxlength="60" placeholder="自分の言葉で書く場合はこちら" />
-            </label>
-            <label>背景
-              <select id="card-bg">
-                <option value="ring">渦巻きの輪</option>
-                <option value="chars">あかり・しおり</option>
-                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
-                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
-                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
-              </select>
-            </label>
-          </div>
-          <canvas id="card-canvas" class="canvas-preview" width="1200" height="630" aria-label="画像カードのプレビュー"></canvas>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="card-download">PNGで保存</button>
-          </div>
-        </div>
-
         <div class="tool-block reveal" id="tool-poster">
-          <h3>応援画像作成機 <span class="new-badge">新着 11/30</span></h3>
-          <p>写真の上に大きな見出しを載せた、ポスター風の応援画像を作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで候補を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援カード（応援メッセージカード）を作れます。旧「画像カード作成機」はこの作成機に統合しました。SNS投稿向けの画像カードは、サイズで横長（1200×630・X投稿向け）を選ぶと作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで、テーマ別の候補（旧・画像カード作成機のテーマ文案を含みます）を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。見出しの文字色は、プリセット（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）から選ぶか、カラーピッカーで自由に選べます。帯は白帯が基本で、「自動」では明るい文字色のときに濃緑の帯へ切り替わり、読みにくい組み合わせにならないようにしています。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="poster-photo">
@@ -2909,6 +2899,7 @@
                 <option value="4">防災・安心</option>
                 <option value="5">次の世代・将来</option>
                 <option value="6">暮らし・窓口</option>
+                <option value="7">まちづくり・交通</option>
               </select>
             </label>
           </div>
@@ -2921,6 +2912,27 @@
             <div class="poster-cand-list" id="poster-cand-list"></div>
           </div>
           <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">見出しの文字色</span>
+              <div class="color-swatches" id="poster-color-swatches" role="group" aria-label="見出しの文字色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="true"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#ffffff" aria-pressed="false"><span class="chip" style="background:#ffffff"></span>白</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="poster-head-color" value="#00a550" aria-label="見出しの文字色を自由に選ぶ" />
+              </label>
+              <p class="color-warn" id="poster-color-warn" hidden></p>
+              <p class="note-small">帯は白帯が基本で、帯の色を「自動」にしておくと、白や黄色など明るい文字色のときは濃緑の帯に切り替わり、読みにくい組み合わせにならないようにします。</p>
+            </div>
+          </div>
+          <div class="form-row">
             <label>レイアウト
               <select id="poster-layout">
                 <option value="top">写真の上に大きな見出し帯</option>
@@ -2928,11 +2940,11 @@
                 <option value="side">緑基調＋写真＋縦組み風の見出し</option>
               </select>
             </label>
-            <label>見出しの色
-              <select id="poster-style">
-                <option value="gw">緑文字＋白帯</option>
-                <option value="wg">白抜き＋緑の帯</option>
-                <option value="yg">黄文字＋緑の帯</option>
+            <label>帯の色
+              <select id="poster-band">
+                <option value="auto">自動（文字色に合わせて読みやすく）</option>
+                <option value="white">白帯</option>
+                <option value="green">濃緑の帯</option>
               </select>
             </label>
             <label>サイズ
@@ -2943,10 +2955,15 @@
               </select>
             </label>
           </div>
-          <canvas id="poster-canvas" class="canvas-preview" width="1080" height="1080" aria-label="応援画像のプレビュー"></canvas>
+          <canvas id="poster-canvas" class="canvas-preview" width="1080" height="1080" aria-label="応援カードのプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="poster-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="poster-ig-share"><span>Instagram用に共有／保存</span></button>
           </div>
+          <p class="share-status" id="poster-share-status" aria-live="polite"></p>
+          <p class="note-small">※「Xで投稿する」：対応している環境では、共有シートから画像と投稿文をそのままXの投稿作成画面へ渡せます（あとは投稿ボタンを押すだけです）。非対応の環境では、画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きます。その場合は、投稿画面で保存した画像を添付してください。</p>
+          <p class="note-small">※「Instagram用に共有／保存」：InstagramにはWebから直接投稿する仕組みがないため、対応している環境では共有シートでInstagramアプリへ画像とキャプションを渡し、非対応の環境では画像を保存し、キャプションをコピーしてInstagramを開きます（保存した画像を選んで、キャプションを貼り付けて投稿してください）。</p>
           <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
         </div>
 
@@ -3326,6 +3343,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.10：応援カード作成機の見出し文字の色を変えられるようにしました。プリセット9色（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）と、自由に選べるカラーピッカーを用意。帯は白帯を基本とし、帯の色を「自動」にすると、白や黄色など明るい文字色のときは濃緑の帯に切り替わって読みにくい組み合わせを避けます（コントラストが足りない色を選ぶと注意も表示）。縦組み風レイアウトでは、濃い文字色のときに見出しの後ろへ白帯を敷きます</li>
+            <li>2026年11月30日 ― v3.9：画像カード作成機と応援画像作成機を「応援カード作成機」に一本化（旧・画像カード作成機のテーマ別の文案は、文案の自動生成のテーマに統合。横長1200×630のSNS向けカードはサイズ選択で作れます）。作った応援カードをそのまま広められるよう、「Xで投稿する」ボタン（対応環境では画像と投稿文を共有シートでXの投稿作成画面へ渡し、非対応環境では画像保存＋投稿文コピー＋文面入りの投稿画面を開きます。投稿文はサイト紹介投稿と同じ型で、応援ツールへのリンクとハッシュタグ付き）と、「Instagram用に共有／保存」ボタン（対応環境では共有シートでアプリへ渡し、非対応環境では画像保存＋キャプションコピー＋Instagramを開きます。InstagramにはWebから直接投稿する仕組みがないため、その旨を明記しています）を追加</li>
             <li>2026年11月30日 ― v3.8：全体のスクロールを減らして見やすく整理。動画（全11本）と図解GIF（全8点）を、マンガと同じ「タイトルボタンを押すと1本（1点）だけ出てくる」形式に変更（タイトル一覧は常に表示され、各作品のシェア・保存ボタンと #video-1〜・#gif-1〜・#manga-ep1〜 の個別リンクは従来どおり使用でき、リンクで飛ぶとその作品が開いて表示されます）。応援ツールの各道具も、道具名の見出しを残したまま中身を折りたたむ形式にし、セクションの余白も詰めました。内容は減らしていません</li>
             <li>2026年11月30日 ― v3.7：区割り図の番号マーカー（1〜4）を廃止し、区名を地図上に直接表示する形に変更。Q&amp;Aに「住所が変わってしまうのでは？ 引っ越しが必要になるの？」を追加（引っ越しは不要で、変わるのは住所の表記だけであること、今の区名が住所に残ることなどを解説）し、Q&amp;A画像カードの候補にも追加</li>
             <li>2026年11月30日 ― v3.6：「LINEで送る」ボタンが開かない問題を修正（LINEの共有ページ方式から、LINEアプリが直接開く方式に変更）</li>
@@ -3370,7 +3389,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.8</p>
+        <p class="version">バージョン v3.10</p>
       </div>
     </footer>
 
@@ -4761,91 +4780,6 @@ list.appendChild(row);
 });
 })();
 
-/* ---------- 画像カード作成機 ---------- */
-var CARD_THEMES = {
-'暮らし': ['窓口は、今の区役所のまま。身近なサービスは特別区が担います', '無駄をなくして、浮いた分を暮らしに返します'],
-'子育て・教育': ['子育て・教育など、身近なサービスは特別区が担う設計です', '成長の果実を、子育て・教育・福祉へ還元する方針です'],
-'経済・成長': ['広域の仕事は府に一本化。大阪全体の成長戦略を一体で進めます', '成長の力を、身近な暮らしの良さに変えていく選択です'],
-'防災': ['非常時に首都機能を代替できる体制づくりが、協定書案に明記されています', '東京だけに頼らない国づくり。大阪が、もう一つの中心に'],
-'二重行政の解消': ['府と市で重なっていた仕事を整理し、役割をはっきり分けます', '競い合いではなく、役割分担で無駄をなくす仕組みです'],
-'まちづくり・交通': ['森之宮新駅は2028年春の開業目標。まちづくりは府市一体で進みます', 'なにわ筋線は2031年春の開業目標。南北の新しい軸ができます']
-};
-(function () {
-var themeSel = document.getElementById('card-theme');
-var msgSel = document.getElementById('card-message');
-var free = document.getElementById('card-free');
-var bgSel = document.getElementById('card-bg');
-var canvas = document.getElementById('card-canvas');
-var dl = document.getElementById('card-download');
-if (!themeSel ||!msgSel ||!canvas ||!dl) return;
-Object.keys(CARD_THEMES).forEach(function (t) {
-var o = document.createElement('option');
-o.value = t; o.textContent = t;
-themeSel.appendChild(o);
-});
-function fillMessages() {
-msgSel.innerHTML = '';
-CARD_THEMES[themeSel.value].forEach(function (m) {
-var o = document.createElement('option');
-o.value = m; o.textContent = m;
-msgSel.appendChild(o);
-});
-}
-fillMessages();
-var ctx = canvas.getContext('2d');
-function draw() {
-var W = 1200, H = 630;
-var bg = bgSel.value;
-var msg = free.value.trim() || msgSel.value;
-var theme = themeSel.value;
-function textBlock(dark) {
-ctx.fillStyle = dark? '#00693a': '#ffffff';
-ctx.font = '700 30px "Noto Sans JP", sans-serif';
-ctx.fillText('テーマ：' + theme, 60, 96);
-ctx.fillStyle = dark? '#1d2417': '#ffffff';
-ctx.font = '700 52px "M PLUS Rounded 1c", sans-serif';
-var lines = wrapTextLines(ctx, msg, bg === 'ring' || bg === 'chars'? 700: 1060);
-lines.slice(0, 5).forEach(function (ln, i) { ctx.fillText(ln, 60, 190 + i * 74);});
-ctx.fillStyle = dark? '#46523c': 'rgba(255,255,255,0.92)';
-ctx.font = '400 24px "Noto Sans JP", sans-serif';
-ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 566);
-ctx.fillText('公式ページ：fukushutokoso.oneosaka.jp', 60, 600);
-}
-if (bg === 'ring') {
-ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-loadImgCached('assets/ring-frame.png').then(function (ring) {
-ctx.drawImage(ring, 800, 115, 400, 400);
-textBlock(true);
-});
-} else if (bg === 'chars') {
-ctx.fillStyle = '#f1f6e9'; ctx.fillRect(0, 0, W, H);
-Promise.all([loadImgCached('assets/char-akari.jpg'), loadImgCached('assets/char-shiori.jpg')]).then(function (imgs) {
-ctx.save();
-ctx.beginPath(); ctx.arc(1010, 430, 120, 0, Math.PI * 2); ctx.clip();
-ctx.drawImage(imgs[0], 890, 310, 240, 240);
-ctx.restore();
-ctx.save();
-ctx.beginPath(); ctx.arc(790, 470, 100, 0, Math.PI * 2); ctx.clip();
-ctx.drawImage(imgs[1], 690, 370, 200, 200);
-ctx.restore();
-textBlock(true);
-});
-} else {
-loadImgCached(bg).then(function (img) {
-drawCover(ctx, img, 0, 0, W, H);
-ctx.fillStyle = 'rgba(10, 20, 12, 0.52)'; ctx.fillRect(0, 0, W, H);
-textBlock(false);
-});
-}
-}
-themeSel.addEventListener('change', function () { fillMessages(); draw();});
-msgSel.addEventListener('change', draw);
-free.addEventListener('input', draw);
-bgSel.addEventListener('change', draw);
-dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-card.png');});
-draw();
-})();
-
 /* ---------- スマホ壁紙メーカー ---------- */
 (function () {
 var msgSel = document.getElementById('wp-message');
@@ -4890,14 +4824,17 @@ dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushu
 draw();
 })();
 
-/* ---------- 応援画像作成機 ---------- */
+/* ---------- 応援カード作成機（旧・応援画像作成機＋画像カード作成機を統合） ---------- */
 (function () {
 var photoSel = document.getElementById('poster-photo');
 var fileInput = document.getElementById('poster-file');
 var headInput = document.getElementById('poster-headline');
 var subInput = document.getElementById('poster-sub');
 var layoutSel = document.getElementById('poster-layout');
-var styleSel = document.getElementById('poster-style');
+var colorInput = document.getElementById('poster-head-color');
+var bandSel = document.getElementById('poster-band');
+var swatchWrap = document.getElementById('poster-color-swatches');
+var colorWarn = document.getElementById('poster-color-warn');
 var sizeSel = document.getElementById('poster-size');
 var canvas = document.getElementById('poster-canvas');
 var dl = document.getElementById('poster-download');
@@ -5010,7 +4947,7 @@ sub.forEach(function (ln, i) { ctx.fillText(ln, margin, y + subSize + i * subSiz
 }
 drawNote(W, H, band === '#ffffff');
 }
-function drawSide(W, H, head, sub, st) {
+function drawSide(W, H, head, sub, fg, band) {
 ctx.fillStyle = DEEP; ctx.fillRect(0, 0, W, H);
 var margin = Math.round(W * 0.04);
 var photoX = Math.round(W * 0.47);
@@ -5025,11 +4962,15 @@ head.forEach(function (ln) { maxChars = Math.max(maxChars, ln.length);});
 var size = Math.round(W * 0.088);
 while (size > 24 && (maxChars * size * 1.08 > H * 0.78 || head.length * size * 1.3 > panelW)) size -= 4;
 ctx.font = '800 ' + size + 'px ' + HEAD_FONT;
-ctx.fillStyle = st === 'yg'? YELLOW: '#ffffff';
 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 var colW = size * 1.3;
 var colRight = photoX - W * 0.015;
 var startY = H * 0.07;
+if (band === '#ffffff') {
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(colRight - colW * head.length - size * 0.3, startY - size * 0.32, colW * head.length + size * 0.6, maxChars * size * 1.08 + size * 0.64);
+}
+ctx.fillStyle = fg;
 head.forEach(function (ln, i) {
 var cx = colRight - colW / 2 - i * colW;
 for (var j = 0; j < ln.length; j++) {
@@ -5046,6 +4987,46 @@ sub.forEach(function (ln, i) { ctx.fillText(ln, margin, sy + ssize + i * ssize *
 }
 drawNote(W, H, false);
 }
+function hexToRgb(hex) {
+var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+if (!m) return { r: 0, g: 165, b: 80 };
+var n = parseInt(m[1], 16);
+return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function relLuminance(hex) {
+var c = hexToRgb(hex);
+function f(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+function contrastRatio(a, b) {
+var la = relLuminance(a), lb = relLuminance(b);
+var hi = Math.max(la, lb), lo = Math.min(la, lb);
+return (hi + 0.05) / (lo + 0.05);
+}
+function headColor() {
+return colorInput && /^#[0-9a-f]{6}$/i.test(colorInput.value) ? colorInput.value.toLowerCase() : '#00a550';
+}
+function resolveBand() {
+if (bandSel) {
+if (bandSel.value === 'white') return '#ffffff';
+if (bandSel.value === 'green') return DEEP;
+}
+return relLuminance(headColor()) > 0.45 ? DEEP : '#ffffff';
+}
+function updateColorWarn(fg, band) {
+if (!colorWarn) return;
+if (contrastRatio(fg, band) < 3) {
+colorWarn.hidden = false;
+colorWarn.textContent = '注意：選んだ文字色は、帯の上で読みにくいかもしれません。もう少し濃い色にするか、帯の色を変えてみてください。';
+} else colorWarn.hidden = true;
+}
+function syncSwatches() {
+if (!swatchWrap) return;
+var cur = headColor();
+swatchWrap.querySelectorAll('.color-swatch').forEach(function (b) {
+b.setAttribute('aria-pressed', b.getAttribute('data-color') === cur ? 'true' : 'false');
+});
+}
 function draw() {
 var parts = sizeSel.value.split('x');
 var W = parseInt(parts[0], 10), H = parseInt(parts[1], 10);
@@ -5053,12 +5034,12 @@ if (canvas.width !== W) canvas.width = W;
 if (canvas.height !== H) canvas.height = H;
 var head = linesOf(headInput, 2);
 var sub = linesOf(subInput, 4);
-var st = styleSel.value;
-var band = st === 'gw'? '#ffffff': DEEP;
-var fg = st === 'gw'? VIVID: (st === 'yg'? YELLOW: '#ffffff');
+var fg = headColor();
+var band = resolveBand();
 if (layoutSel.value === 'bottom') drawBottom(W, H, head, sub, band, fg);
-else if (layoutSel.value === 'side') drawSide(W, H, head, sub, st);
+else if (layoutSel.value === 'side') drawSide(W, H, head, sub, fg, band);
 else drawTop(W, H, head, sub, band, fg);
+updateColorWarn(fg, band);
 }
 function loadSite(src) {
 loadImgCached(src).then(function (im) { photo = im; draw();}).catch(function () { photo = null; draw();});
@@ -5077,9 +5058,100 @@ im.src = URL.createObjectURL(f);
 headInput.addEventListener('input', draw);
 subInput.addEventListener('input', draw);
 layoutSel.addEventListener('change', draw);
-styleSel.addEventListener('change', draw);
+if (bandSel) bandSel.addEventListener('change', draw);
+if (colorInput) colorInput.addEventListener('input', function () { syncSwatches(); draw(); });
+if (swatchWrap) swatchWrap.querySelectorAll('.color-swatch').forEach(function (b) {
+b.addEventListener('click', function () {
+if (colorInput) colorInput.value = b.getAttribute('data-color');
+syncSwatches();
+draw();
+});
+});
 sizeSel.addEventListener('change', draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-poster.png');});
+
+/* ---------- X投稿・Instagram共有（応援カード） ----------
+   投稿文は、サイト紹介投稿と同じ型にそろえます：
+   1行目「応援カードで広げよう、大阪副首都構想📣」
+   2行目「応援サイト（非公式）のカード作成機で作りました！」
+   3行目 カードの内容に合わせた紹介1文
+   4行目「応援ツールはこちら👇」
+   5行目 応援ツールへのアンカーURL
+   6行目 ハッシュタグ */
+var xPostBtn = document.getElementById('poster-x-post');
+var igBtn = document.getElementById('poster-ig-share');
+var shareStatus = document.getElementById('poster-share-status');
+var POSTER_TOOL_URL = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/#tool-poster';
+function posterShareText() {
+var head = linesOf(headInput, 2).join(' ');
+var sub = linesOf(subInput, 4).join(' ');
+var intro;
+if (head) intro = '「' + head + '」と伝える応援カードです。';
+else if (sub) intro = '「' + sub + '」と伝える応援カードです。';
+else intro = '写真とメッセージで、大阪副首都構想への応援を伝えるカードです。';
+return [
+'応援カードで広げよう、大阪副首都構想📣',
+'応援サイト（非公式）のカード作成機で作りました！',
+intro,
+'応援ツールはこちら👇',
+POSTER_TOOL_URL,
+'#大阪副首都構想 #都構想 #大阪'
+].join('\n');
+}
+function setShareStatus(msg) { if (shareStatus) shareStatus.textContent = msg; }
+function copyPosterText(text) {
+function fallbackCopy() {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); } catch (err) {}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(text).then(function () {}, fallbackCopy);
+} else fallbackCopy();
+}
+function sharePosterOrFallback(text, fallback) {
+var supported = false;
+try {
+var testFile = new File(['x'], 'test.png', { type: 'image/png' });
+supported = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [testFile], text: text }));
+} catch (e) { supported = false; }
+if (!supported) { fallback(); return; }
+canvas.toBlob(function (blob) {
+if (!blob) { fallback(); return; }
+var file = null;
+try { file = new File([blob], 'osaka-fukushuto-poster.png', { type: 'image/png' }); } catch (e) {}
+if (!file) { fallback(); return; }
+navigator.share({ files: [file], text: text }).then(function () {
+setShareStatus('共有シートを開きました。送り先のアプリでは、画像と投稿文が入った状態で開きます。あとは投稿ボタンを押すだけです。');
+}, function (err) {
+if (err && err.name === 'AbortError') setShareStatus('共有はキャンセルされました。');
+else fallback();
+});
+}, 'image/png');
+}
+if (xPostBtn) xPostBtn.addEventListener('click', function () {
+var text = posterShareText();
+sharePosterOrFallback(text, function () {
+window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
+downloadCanvas(canvas, 'osaka-fukushuto-poster.png');
+copyPosterText(text);
+setShareStatus('画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
+});
+});
+if (igBtn) igBtn.addEventListener('click', function () {
+var text = posterShareText();
+sharePosterOrFallback(text, function () {
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+downloadCanvas(canvas, 'osaka-fukushuto-poster.png');
+copyPosterText(text);
+setShareStatus('画像を保存し、キャプションをコピーして、Instagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+});
+});
 
 /* ---------- 文案の自動生成 ----------
    テーマごとに、見出しとサブ情報のパーツを用意し、組み合わせて候補を作ります。
@@ -5120,6 +5192,11 @@ subs: ['決めるのは2027年4月の住民投票（予定）。未来の大阪�
 name: '暮らし・窓口',
 heads: ['窓口は、\n今の区役所のまま', '身近なサービスは、\n今まで通り', '暮らしに近い行政を'],
 subs: ['今の24区は地域自治区として残り、窓口は今の区役所のままです', '淀川・北・中央・天王寺の4つの特別区。区長は選挙で選ばれます', '身近なサービスは特別区が担い、地域に合った対応が進みやすくなります']
+},
+{
+name: 'まちづくり・交通',
+heads: ['まちづくりは、\n府市一体で', '新しい駅と路線で、\nもっと便利な大阪へ', 'まちの未来に、\n投資する大阪へ'],
+subs: ['森之宮新駅は2028年春の開業目標。まちづくりは府市一体で進みます', 'なにわ筋線は2031年春の開業目標。南北の新しい軸ができます', '森之宮新駅は2028年春の開業目標。まちづくりは府市一体で進みます']
 }
 ];
 var genThemeSel = document.getElementById('poster-gen-theme');
