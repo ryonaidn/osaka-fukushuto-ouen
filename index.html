@@ -414,6 +414,13 @@
       .sec-head { margin-bottom: 26px; }
       .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; margin: 0 0 8px; }
       .sec-head p { color: var(--ink-soft); margin: 0; max-width: 46em; }
+      /* 統合セクション内の小見出しブロック（v3.5） */
+      .sub-block { scroll-margin-top: 14px; }
+      .sub-block + .sub-block { margin-top: 44px; padding-top: 32px; border-top: 2px dashed var(--line); }
+      .sub-head { margin-bottom: 20px; }
+      .sub-head .sub-title { font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 800; margin: 6px 0 8px; }
+      .sub-head p { color: var(--ink-soft); margin: 0; max-width: 46em; }
+      .sub-head p + p { margin-top: 6px; }
       .sec-tag {
         display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
         padding: 2px 12px; border-radius: 999px; color: #fff; margin-bottom: 10px;
@@ -1217,29 +1224,19 @@
 
     <nav class="topnav" aria-label="ページ内メニュー">
       <div class="wrap">
-        <a class="navlink" href="#change">何が変わる？</a>
-        <a class="navlink" href="#jisseki">実績</a>
+        <a class="navlink" href="#concept">構想の中身</a>
+        <a class="navlink" href="#jisseki">実績と課題</a>
         <a class="navlink navlink-qa" href="#qa">よくある質問と答え（Q&amp;A）</a>
         <a class="navlink" href="#staff">職員はどうなる？</a>
         <a class="navlink" href="#glossary">言葉の解説</a>
         <a class="navlink" href="#vision">3つのビジョン</a>
         <a class="navlink" href="#gallery">未来の大阪ギャラリー</a>
         <a class="navlink" href="#generations">世代で見る</a>
-        <a class="navlink" href="#family">家族で話す</a>
-        <a class="navlink" href="#roadmap">実現への歩み</a>
-        <a class="navlink" href="#news">報道</a>
-        <a class="navlink" href="#gov">公式情報（府・市）</a>
+        <a class="navlink" href="#info">公式情報とリンク</a>
         <a class="navlink" href="#projects">市内のプロジェクト</a>
-        <a class="navlink" href="#gif">図解GIF</a>
-        <a class="navlink" href="#manga">マンガ庫</a>
-        <a class="navlink" href="#movie">動画</a>
+        <a class="navlink" href="#media">マンガ・動画・図解</a>
+        <a class="navlink" href="#family">家族で話す</a>
         <a class="navlink" href="#tool">応援ツール</a>
-        <a class="navlink" href="#tool-poster">応援画像作成機</a>
-        <a class="navlink" href="#tool-cdimg">カウントダウン画像</a>
-        <a class="navlink" href="#tool-reason">賛成な理由カード</a>
-        <a class="navlink" href="#tool-qacard">Q&amp;Aカード</a>
-        <a class="navlink" href="#tool-header">SNSヘッダー</a>
-        <a class="navlink" href="#official">公式リンク</a>
         <a class="navlink" href="#share">テーマ別シェア</a>
         <a class="navlink" href="#cta">住民投票へ</a>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
@@ -1506,14 +1503,20 @@
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
 
-      <!-- 2. 何が変わる？どう良くなる？ -->
-      <section id="change">
+      <!-- 構想の中身：副首都構想とは＋区割りマップ＋ロードマップ -->
+      <section id="concept">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-blue">このサイトの中心</span>
-          <h2>何が変わる？ どう良くなる？</h2>
-          <p>ポイントは「役割の整理」です。大阪府と大阪市が重なり合っていた仕事を分け、広域（＝大阪全体に関わること）は府が、身近な暮らしのことは特別区（＝大阪市を作り替えてできる新しい区）が担う形に変えます。</p>
+          <span class="sec-tag tag-blue">構想の中身</span>
+          <h2>構想の中身 ― 副首都構想とは・区割り・ロードマップ</h2>
+          <p>「副首都構想って、結局どういうこと？」に答える中心のまとめです。何が変わるのかという構想の仕組み、4つの特別区への区割り、そして実現までのロードマップを、1つにまとめました。</p>
         </div>
 
+        <div class="sub-block" id="change">
+          <div class="sub-head">
+            <span class="sec-tag tag-blue">このサイトの中心</span>
+            <h3 class="sub-title">何が変わる？ どう良くなる？</h3>
+            <p>ポイントは「役割の整理」です。大阪府と大阪市が重なり合っていた仕事を分け、広域（＝大阪全体に関わること）は府が、身近な暮らしのことは特別区（＝大阪市を作り替えてできる新しい区）が担う形に変えます。</p>
+          </div>
         <div class="ba-toggle" role="group" aria-label="今とこれからの切り替え">
           <button type="button" id="btn-now" aria-pressed="true">いま</button>
           <button type="button" id="btn-future" aria-pressed="false">これから</button>
@@ -1700,13 +1703,76 @@
         </div>
 
         <div class="slot-grid video-embed" id="video-slot-change"></div>
+        </div>
+        <div class="sub-block" id="roadmap">
+          <div class="sub-head">
+            <span class="sec-tag tag-orange">ROADMAP</span>
+            <h3 class="sub-title">副首都・大阪 実現への歩み</h3>
+            <p>構想の策定から、法律の施行、協定書づくり、そして住民投票へ。2026年分は公式発表・報道に基づく実施済みの歩みで、2026年12月以降の日程はすべて現時点の予定・想定です（今後の状況により変更となる場合があります）。</p>
+          </div>
+        <div class="timeline">
+          <div class="tl-item done">
+            <div class="tl-date">2026年 2月<span class="plan done-badge">実施済み</span></div>
+            <h3>「大阪の副首都構想」を策定</h3>
+            <p>大阪が考える副首都のあり方をまとめました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2026年 6月<span class="plan done-badge">実施済み</span></div>
+            <h3>「副首都・大阪にふさわしい大都市制度協議会」を設置</h3>
+            <p>特別区の設置に向けて、具体的な制度設計の協議を始めました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2026年 10月<span class="plan done-badge">実施済み</span></div>
+            <h3>「副首都法」が施行</h3>
+            <p>副首都の役割や指定の仕組みが法律で定められ、大阪の取り組みが国の制度に位置づけられました。候補には大阪のほか、福岡・名古屋・北海道が名乗りをあげています。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2026年 11月26日<span class="plan done-badge">実施済み</span></div>
+            <h3>協定書案を法定協議会で決定</h3>
+            <p>11月26日に、特別区の設計図となる協定書案を法定協議会で決定しました。協定書案は総務省への報告・意見聴取を経て、2027年2月の府市両議会へ提出される見通しです。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2026年 11月27日<span class="plan done-badge">実施済み</span></div>
+            <h3>大阪維新の会が「大阪副首都構想」を発表</h3>
+            <p>都構想の制度案に加え、副首都として目指す大阪の姿や住民サービスの充実策を一体で示す方針を発表しました。住民サービスの具体策はアンケートで募集し、住民投票までにまとめて政策に反映する方針です。吉村洋文代表は「これまでの住民投票では、都構想によって市民の生活がどう変わるのか提案できなかった。今回は、何を目指すのか提案したい」と述べ、来年4月の統一地方選と同じ日の住民投票の実施を目指すとしました。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026年12月 〜 2027年1月<span class="plan">予定</span></div>
+            <h3>総務大臣と協議・確認</h3>
+            <p>設計図が国の法律や財政のルールに照らして問題ないか、総務省と確認します。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2027年 2月<span class="plan">予定</span></div>
+            <h3>協定書を決定・両議会で承認</h3>
+            <p>法定協議会で正式に決定し、大阪府議会と大阪市会の両方で承認を得ます。</p>
+          </div>
+          <div class="tl-item vote">
+            <div class="tl-date">2027年 4月<span class="plan">予定</span></div>
+            <h3>住民投票</h3>
+            <p>副首都・大阪としてさらなる成長を目指していけるか、住民のみなさんの意思を問います。統一地方選挙と同日の実施が想定されています。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2031年 1月<span class="plan">想定</span></div>
+            <h3>特別区を設置</h3>
+            <p>住民投票で可決された場合、準備期間を経て、2031年1月1日に淀川・北・中央・天王寺の4特別区へ移行する想定です。</p>
+          </div>
+        </div>
+        <figure class="media-figure reveal">
+          <img src="assets/gif-roadmap.gif" alt="2026年11月の協定書案決定から、2027年2月の両議会承認、2027年4月の住民投票、2031年1月の特別区スタートまでを示すタイムラインの図解アニメーション" width="800" height="330" loading="lazy" />
+          <figcaption>図解：住民投票までの歩み</figcaption>
+        </figure>
+        <div class="history-card reveal">
+          <h3>これまでの住民投票</h3>
+          <p>大阪都構想をめぐる住民投票は、過去に2回行われています。2015年5月の投票では僅差で否決、2020年11月の投票でも僅差で否決となりました。今回の構想は、副首都法という国の制度を土台に、改めて成長と還元の仕組みとして示されているものです。</p>
+        </div>
+        </div>
       </section>
 
       <!-- 実績：二重行政の弊害と、改革の実績 -->
       <section id="jisseki">
         <div class="sec-head reveal">
-          <span class="sec-tag" style="background: #b3402a;">実績</span>
-          <h2>大阪の実績 ― なぜ改革が必要で、何が変わってきたか</h2>
+          <span class="sec-tag" style="background: #b3402a;">実績と課題</span>
+          <h2>大阪の実績と課題 ― なぜ改革が必要で、何が変わってきたか</h2>
           <p>大阪副首都構想の土台には、大阪の歩みがあります。府と市が競い合った「二重行政」の時代に何が起きたのか、そして改革で何が実現してきたのかを、数字でたどります。</p>
         </div>
 
@@ -2181,77 +2247,22 @@
         <div class="slot-grid video-embed" id="video-slot-gen"></div>
       </section>
 
-      <!-- 4. 実現への歩み -->
-      <section id="roadmap">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-orange">ROADMAP</span>
-          <h2>副首都・大阪 実現への歩み</h2>
-          <p>構想の策定から、法律の施行、協定書づくり、そして住民投票へ。2026年分は公式発表・報道に基づく実施済みの歩みで、2026年12月以降の日程はすべて現時点の予定・想定です（今後の状況により変更となる場合があります）。</p>
-        </div>
-        <div class="timeline">
-          <div class="tl-item done">
-            <div class="tl-date">2026年 2月<span class="plan done-badge">実施済み</span></div>
-            <h3>「大阪の副首都構想」を策定</h3>
-            <p>大阪が考える副首都のあり方をまとめました。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 6月<span class="plan done-badge">実施済み</span></div>
-            <h3>「副首都・大阪にふさわしい大都市制度協議会」を設置</h3>
-            <p>特別区の設置に向けて、具体的な制度設計の協議を始めました。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 10月<span class="plan done-badge">実施済み</span></div>
-            <h3>「副首都法」が施行</h3>
-            <p>副首都の役割や指定の仕組みが法律で定められ、大阪の取り組みが国の制度に位置づけられました。候補には大阪のほか、福岡・名古屋・北海道が名乗りをあげています。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 11月26日<span class="plan done-badge">実施済み</span></div>
-            <h3>協定書案を法定協議会で決定</h3>
-            <p>11月26日に、特別区の設計図となる協定書案を法定協議会で決定しました。協定書案は総務省への報告・意見聴取を経て、2027年2月の府市両議会へ提出される見通しです。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 11月27日<span class="plan done-badge">実施済み</span></div>
-            <h3>大阪維新の会が「大阪副首都構想」を発表</h3>
-            <p>都構想の制度案に加え、副首都として目指す大阪の姿や住民サービスの充実策を一体で示す方針を発表しました。住民サービスの具体策はアンケートで募集し、住民投票までにまとめて政策に反映する方針です。吉村洋文代表は「これまでの住民投票では、都構想によって市民の生活がどう変わるのか提案できなかった。今回は、何を目指すのか提案したい」と述べ、来年4月の統一地方選と同じ日の住民投票の実施を目指すとしました。</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2026年12月 〜 2027年1月<span class="plan">予定</span></div>
-            <h3>総務大臣と協議・確認</h3>
-            <p>設計図が国の法律や財政のルールに照らして問題ないか、総務省と確認します。</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2027年 2月<span class="plan">予定</span></div>
-            <h3>協定書を決定・両議会で承認</h3>
-            <p>法定協議会で正式に決定し、大阪府議会と大阪市会の両方で承認を得ます。</p>
-          </div>
-          <div class="tl-item vote">
-            <div class="tl-date">2027年 4月<span class="plan">予定</span></div>
-            <h3>住民投票</h3>
-            <p>副首都・大阪としてさらなる成長を目指していけるか、住民のみなさんの意思を問います。統一地方選挙と同日の実施が想定されています。</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2031年 1月<span class="plan">想定</span></div>
-            <h3>特別区を設置</h3>
-            <p>住民投票で可決された場合、準備期間を経て、2031年1月1日に淀川・北・中央・天王寺の4特別区へ移行する想定です。</p>
-          </div>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="assets/gif-roadmap.gif" alt="2026年11月の協定書案決定から、2027年2月の両議会承認、2027年4月の住民投票、2031年1月の特別区スタートまでを示すタイムラインの図解アニメーション" width="800" height="330" loading="lazy" />
-          <figcaption>図解：住民投票までの歩み</figcaption>
-        </figure>
-        <div class="history-card reveal">
-          <h3>これまでの住民投票</h3>
-          <p>大阪都構想をめぐる住民投票は、過去に2回行われています。2015年5月の投票では僅差で否決、2020年11月の投票でも僅差で否決となりました。今回の構想は、副首都法という国の制度を土台に、改めて成長と還元の仕組みとして示されているものです。</p>
-        </div>
-      </section>
 
-      <!-- 報道 -->
-      <section id="news">
+
+      <!-- 公式情報とリンク：報道＋公式発表・一次資料＋公式リンク -->
+      <section id="info">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-orange">報道</span>
-          <h2>報道で見る大阪副首都構想</h2>
-          <p>大阪副首都構想・大阪都構想をめぐる新聞・通信社の報道を、新しい順に集めています。各記事のボタンから、その記事をそのままシェアできます。</p>
+          <span class="sec-tag tag-cyan">公式情報とリンク</span>
+          <h2>公式情報とリンク ― 報道・公式発表・一次資料</h2>
+          <p>構想の動きを伝える報道、大阪府・大阪市の公式発表と一次資料（協定書案・議事録など）、大阪維新の会の公式サイト・SNSへのリンクをまとめました。正確な情報は、一次資料と公式サイトでご確認ください。</p>
         </div>
+
+        <div class="sub-block" id="news">
+          <div class="sub-head">
+            <span class="sec-tag tag-orange">報道</span>
+            <h3 class="sub-title">報道で見る大阪副首都構想</h3>
+            <p>大阪副首都構想・大阪都構想をめぐる新聞・通信社の報道を、新しい順に集めています。各記事のボタンから、その記事をそのままシェアできます。</p>
+          </div>
         <div class="news-list">
           <article class="news-item reveal">
             <div class="news-thumb" style="background:#b3402a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
@@ -2351,15 +2362,13 @@
 
         </div>
         <p class="note-small" style="margin-top: 14px;">※ 見出しは各媒体の記事へのリンクです。報道欄には、新聞・通信社の記事のみを掲載しています（意見・論評のコラムは載せていません）。</p>
-      </section>
-
-      <!-- 公式情報（大阪府・大阪市） -->
-      <section id="gov">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-blue">大阪府・大阪市</span>
-          <h2>公式情報をチェック（大阪府・大阪市）</h2>
-          <p>協定書案や協議会の議事録など、大阪府・大阪市が公表している一次資料へのリンクです。正確な内容は、まずここで確かめてください。</p>
         </div>
+        <div class="sub-block" id="gov">
+          <div class="sub-head">
+            <span class="sec-tag tag-blue">大阪府・大阪市</span>
+            <h3 class="sub-title">公式情報をチェック（大阪府・大阪市）</h3>
+            <p>協定書案や協議会の議事録など、大阪府・大阪市が公表している一次資料へのリンクです。正確な内容は、まずここで確かめてください。</p>
+          </div>
         <div class="official-grid">
                     <div class="official-card reveal">
             <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
@@ -2397,6 +2406,52 @@
             <p>大阪メトロ中央線に新しくできる「森之宮新駅」の構想を、大阪メトロが公表したニュースリリースです。大阪城東部地区のまちづくりとあわせて確認できます。</p>
             <a class="btn btn-primary" href="https://subway.osakametro.co.jp/news/news_release/20221221_morinomiya_ekikousou.php" target="_blank" rel="noopener">大阪メトロのページを見る</a>
           </div>
+        </div>
+        </div>
+        <div class="sub-block" id="official">
+          <div class="sub-head">
+            <span class="sec-tag tag-cyan">OFFICIAL</span>
+            <h3 class="sub-title">公式の情報・ご意見はこちら</h3>
+            <p>正確な情報は公式サイトで。構想への意見やアイデアは、公式アンケートから届けられます。大阪維新の会の公式アカウント（X・Instagram・Facebook）でも最新情報が発信されています。</p>
+          </div>
+        <div class="official-grid">
+          <div class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.6 3 14.4 0 18"/><path d="M12 3c-3 3.6-3 14.4 0 18"/></svg></span>
+            <h3>公式サイト「大阪副首都構想、はじまる。」</h3>
+            <p>大阪維新の会による公式の特設サイトです。構想の全文や最新情報はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトを見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
+            <h3>大阪維新の会 公式サイト</h3>
+            <p>大阪維新の会そのものの公式サイトです。政策や活動全般の情報はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://oneosaka.jp/" target="_blank" rel="noopener">oneosaka.jp を見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>
+            <h3>公式アンケート「あなたのもっと！を聞かせてください」</h3>
+            <p>「変えなければいけないこと、変えてはいけないこと、やるべきアイデア」——未来の大阪への声を集める公式アンケートです。</p>
+            <a class="btn btn-primary" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">アンケートに答える</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span>
+            <h3>公式X（@oneosaka）</h3>
+            <p>大阪維新の会の公式Xアカウントです。大阪副首都構想に関する発信や動画も投稿されています。</p>
+            <a class="btn btn-primary" href="https://x.com/oneosaka" target="_blank" rel="noopener">Xで見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 7L10 4h4l1.5 3"/></svg></span>
+            <h3>公式Instagram（@osaka.ishin）</h3>
+            <p>大阪維新の会の公式Instagramアカウントです。写真や動画で活動の様子が発信されています。</p>
+            <a class="btn btn-primary" href="https://www.instagram.com/osaka.ishin/" target="_blank" rel="noopener">Instagramで見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+            <h3>公式Facebook</h3>
+            <p>大阪維新の会の公式Facebookページです。イベント情報や活動報告が掲載されています。</p>
+            <a class="btn btn-primary" href="https://www.facebook.com/osakaishin" target="_blank" rel="noopener">Facebookで見る</a>
+          </div>
+        </div>
         </div>
       </section>
 
@@ -2483,25 +2538,20 @@
         </figure>
       </section>
 
-      <!-- 5. 図解GIF（素材は後から差し替え可能） -->
-      <section id="gif">
+      <!-- マンガ・動画・図解 -->
+      <section id="media">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-cyan">GIF</span>
-          <h2>図解GIFでわかる大阪副首都構想</h2>
-          <p>言葉だけでは伝わりにくい仕組みの変化を、動く図解で紹介します。</p>
-        </div>
-        <!-- ▼ GIF素材の差し替え場所：下の script 内 MEDIA.gif に { src, title, caption } を追加すると自動で並びます -->
-        <div class="slot-grid" id="gif-grid"></div>
-      </section>
-
-      <!-- 6. マンガ庫 -->
-      <section id="manga">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">MANGA</span>
-          <h2>マンガ庫 ― 漫画でわかる大阪副首都構想</h2>
-          <p>子どもでも読みやすい4コマ漫画で、大阪副首都構想をやさしく紹介します。読みたい話のボタンを押してください。</p>
+          <span class="sec-tag tag-green">マンガ・動画・図解</span>
+          <h2>マンガ・動画・図解でわかる大阪副首都構想</h2>
+          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品のシェアボタン・保存ボタンは、これまでどおり作品ごとに使えます。</p>
         </div>
 
+        <div class="sub-block" id="manga">
+          <div class="sub-head">
+            <span class="sec-tag tag-green">MANGA</span>
+            <h3 class="sub-title">マンガ庫 ― 漫画でわかる大阪副首都構想</h3>
+            <p>子どもでも読みやすい4コマ漫画で、大阪副首都構想をやさしく紹介します。読みたい話のボタンを押してください。</p>
+          </div>
         <div class="char-intro">
           <div class="char-card reveal" style="border-top-color: var(--orange);">
             <img class="char-icon" src="assets/char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
@@ -2562,18 +2612,26 @@
           </div>
         </div>
         <p class="note-small" style="margin-top: 12px;">新しい話は、このマンガ庫に順次追加していきます。</p>
-      </section>
-
-      <!-- 7. 動画（素材は後から差し替え可能） -->
-      <section id="movie">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-orange">MOVIE</span>
-          <h2>動画でわかる大阪副首都構想 <span class="new-badge">新着 11/29</span></h2>
-          <p>構想のポイントを短い動画で紹介します。</p>
-          <p class="note-small">動画のBGM：「夏休みの探検」甘茶の音楽工房（フリーBGM素材）</p>
         </div>
+        <div class="sub-block" id="movie">
+          <div class="sub-head">
+            <span class="sec-tag tag-orange">MOVIE</span>
+            <h3 class="sub-title">動画でわかる大阪副首都構想 <span class="new-badge">新着 11/29</span></h3>
+            <p>構想のポイントを短い動画で紹介します。</p>
+            <p class="note-small">動画のBGM：「夏休みの探検」甘茶の音楽工房（フリーBGM素材）</p>
+          </div>
         <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると自動で並びます -->
         <div class="slot-grid wide-video" id="video-grid"></div>
+        </div>
+        <div class="sub-block" id="gif">
+          <div class="sub-head">
+            <span class="sec-tag tag-cyan">GIF</span>
+            <h3 class="sub-title">図解GIFでわかる大阪副首都構想</h3>
+            <p>言葉だけでは伝わりにくい仕組みの変化を、動く図解で紹介します。</p>
+          </div>
+        <!-- ▼ GIF素材の差し替え場所：下の script 内 MEDIA.gif に { src, title, caption } を追加すると自動で並びます -->
+        <div class="slot-grid" id="gif-grid"></div>
+        </div>
       </section>
 
       <!-- 家族で話すネタ集 -->
@@ -3005,52 +3063,7 @@
         </div>
       </section>
 
-      <!-- 9. 公式リンク -->
-      <section id="official">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-cyan">OFFICIAL</span>
-          <h2>公式の情報・ご意見はこちら</h2>
-          <p>正確な情報は公式サイトで。構想への意見やアイデアは、公式アンケートから届けられます。大阪維新の会の公式アカウント（X・Instagram・Facebook）でも最新情報が発信されています。</p>
-        </div>
-        <div class="official-grid">
-          <div class="official-card reveal">
-            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.6 3 14.4 0 18"/><path d="M12 3c-3 3.6-3 14.4 0 18"/></svg></span>
-            <h3>公式サイト「大阪副首都構想、はじまる。」</h3>
-            <p>大阪維新の会による公式の特設サイトです。構想の全文や最新情報はこちらで確認できます。</p>
-            <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトを見る</a>
-          </div>
-          <div class="official-card reveal">
-            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
-            <h3>大阪維新の会 公式サイト</h3>
-            <p>大阪維新の会そのものの公式サイトです。政策や活動全般の情報はこちらで確認できます。</p>
-            <a class="btn btn-primary" href="https://oneosaka.jp/" target="_blank" rel="noopener">oneosaka.jp を見る</a>
-          </div>
-          <div class="official-card reveal">
-            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>
-            <h3>公式アンケート「あなたのもっと！を聞かせてください」</h3>
-            <p>「変えなければいけないこと、変えてはいけないこと、やるべきアイデア」——未来の大阪への声を集める公式アンケートです。</p>
-            <a class="btn btn-primary" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">アンケートに答える</a>
-          </div>
-          <div class="official-card reveal">
-            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span>
-            <h3>公式X（@oneosaka）</h3>
-            <p>大阪維新の会の公式Xアカウントです。大阪副首都構想に関する発信や動画も投稿されています。</p>
-            <a class="btn btn-primary" href="https://x.com/oneosaka" target="_blank" rel="noopener">Xで見る</a>
-          </div>
-          <div class="official-card reveal">
-            <span class="card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 7L10 4h4l1.5 3"/></svg></span>
-            <h3>公式Instagram（@osaka.ishin）</h3>
-            <p>大阪維新の会の公式Instagramアカウントです。写真や動画で活動の様子が発信されています。</p>
-            <a class="btn btn-primary" href="https://www.instagram.com/osaka.ishin/" target="_blank" rel="noopener">Instagramで見る</a>
-          </div>
-          <div class="official-card reveal">
-            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
-            <h3>公式Facebook</h3>
-            <p>大阪維新の会の公式Facebookページです。イベント情報や活動報告が掲載されています。</p>
-            <a class="btn btn-primary" href="https://www.facebook.com/osakaishin" target="_blank" rel="noopener">Facebookで見る</a>
-          </div>
-        </div>
-      </section>
+
 
       <!-- 住民投票への呼びかけ -->
       <div class="cta-box reveal" id="cta">
@@ -3272,6 +3285,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.5：増えたタブ（セクション）を整理して統合。「構想の中身」（副首都構想とは＋区割りマップ＋ロードマップ）、「実績と課題」（二重行政の実例＋万博の実績＋維新の改革実績）、「マンガ・動画・図解」、「応援ツール」、「公式情報とリンク」（報道＋公式発表・一次資料リンク）の5つにまとめ、内容はそのまま維持。各作品への共有リンク（マンガ・動画・図解GIFの個別リンク）も従来どおり使えます</li>
             <li>2026年11月30日 ― v3.4：「職員はどうなる？ ― 行き先と給与の話」の特集枠を追加（4特別区の職員配置・給与の決まり方）。Q&amp;Aに『職員がクビになったり、給与が下がったりするのでは？』を追加し、言葉の解説に「人事委員会勧告」「地域手当」「経過措置」を追加</li>
             <li>2026年11月30日 ― v3.3：カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーを追加</li>
             <li>2026年11月30日 ― v3.2：応援画像作成機に文案の自動生成を追加</li>
@@ -3312,7 +3326,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.4</p>
+        <p class="version">バージョン v3.5</p>
       </div>
     </footer>
 
@@ -4202,14 +4216,17 @@
 
 /* ========= v1.1追加：検索・30秒まとめ・応援ツール拡充・読み上げ ========= */
 function openSectionById(id) {
-var sec = document.getElementById(id);
-if (!sec) return;
+var el = document.getElementById(id);
+if (!el) return;
+var sec = el.tagName === 'SECTION' ? el : (el.closest ? el.closest('section') : null);
+if (sec) {
 var panel = sec.querySelector('.acc-panel');
 if (panel && panel.hidden) {
 var btn = sec.querySelector('.acc-toggle');
 if (btn) btn.click();
 }
-setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start'});}, 60);
+}
+setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start'});}, 60);
 }
 
 function loadImgCached(src) {
@@ -4253,8 +4270,11 @@ var input = document.getElementById('site-search-input');
 var box = document.getElementById('search-results');
 if (!input ||!box) return;
 var INDEX = [
+{ label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
+{ label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
+{ label: '公式情報とリンク', keys: '公式情報 リンク 報道 公式発表 一次資料 まとめて', target: 'info'},
 { label: '何が変わる？（特別区・区割り・区役所）', keys: '特別区 区割り 区役所 変わる 淀川区 北区 中央区 天王寺区 窓口', target: 'change'},
-{ label: '大阪の実績（給食・万博・財政）', keys: '実績 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
+{ label: '大阪の実績と課題（給食・万博・財政）', keys: '実績 課題 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
 { label: 'よくある質問と答え', keys: '質問 疑問 批判 反対 心配 デメリット', target: 'qa'},
 { label: '職員はどうなる？（行き先・給与）', keys: '職員 給与 クビ 解雇 リストラ 配置 行き先 人事 手当 経過措置', target: 'staff'},
 { label: '言葉の解説（用語集）', keys: '用語 意味 わからない 言葉 解説', target: 'glossary'},
@@ -5337,14 +5357,14 @@ head.appendChild(wrap);
 })();
 
       /* ========= セクションのアコーディオン開閉 =========
-         主要なセクション（中心メッセージ・実績・ビジョン・世代別・ロードマップ・
+         主要なセクション（構想の中身・実績と課題・ビジョン・世代別・
          応援ツール・テーマ別シェア）は最初から開き、長いセクション
-         （Q&A・用語解説・報道・プロジェクト・マンガ・動画など）は閉じた状態で始めます。
+         （Q&A・用語解説・公式情報とリンク・プロジェクト・マンガ・動画・図解など）は閉じた状態で始めます。
          見出し下の大きなボタン、または見出し自体のタップで開閉します。
          「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
       (function () {
-        var OPEN_IDS = { change: true, jisseki: true, vision: true, generations: true, roadmap: true, tool: true, share: true };
+        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true };
         var accSetters = [];
         var sections = document.querySelectorAll('main section');
         sections.forEach(function (sec) {
@@ -5419,16 +5439,25 @@ head.appendChild(wrap);
           accSetters.forEach(function (fn) { fn(false); });
         });
 
-        /* ページ内リンクで閉じたセクションへ移動するときは、先に開く */
+        /* ページ内リンクで閉じたセクションへ移動するときは、先に開く。
+           統合セクション内の小見出し（#roadmap・#gov など）へのリンクは、
+           それを含むセクションを開いてから移動します。 */
+        function openForId(id) {
+          if (!id) return;
+          if (accOpeners[id]) { accOpeners[id](); return; }
+          var t = document.getElementById(id);
+          if (t && t.closest) {
+            var s = t.closest('section');
+            if (s && accOpeners[s.id]) accOpeners[s.id]();
+          }
+        }
         document.querySelectorAll('a[href^="#"]').forEach(function (a) {
           a.addEventListener('click', function () {
-            var id = a.getAttribute('href').slice(1);
-            if (accOpeners[id]) accOpeners[id]();
+            openForId(a.getAttribute('href').slice(1));
           });
         });
         if (window.location.hash) {
-          var hid = window.location.hash.slice(1);
-          if (accOpeners[hid]) accOpeners[hid]();
+          openForId(window.location.hash.slice(1));
         }
       })();
 
