@@ -1198,8 +1198,6 @@
       .tts-btn { font: inherit; font-size: 0.88rem; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--green); background: transparent; color: var(--green); cursor: pointer; font-weight: 700; }
       .tts-btn[aria-pressed="true"] { background: var(--green); color: #fff; }
       .map-wrap { position: relative; }
-      .map-badge { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #1d2417; color: #1d2417; font-weight: 800; font-size: 17px; line-height: 30px; text-align: center; transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-      .map-legend-num { margin-top: 8px; line-height: 1.9; }
       .update-history h3 { margin: 14px 0 6px; font-size: 1rem; }
       .update-history ul { margin: 0; padding-left: 1.3em; line-height: 1.8; }
       .src-line { margin: 10px 0 0; }
@@ -1676,12 +1674,8 @@
         <figure class="media-figure reveal">
           <div class="map-wrap">
           <img src="assets/map-kuwari-simple.jpg" alt="国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図。淀川区は黄緑（此花・西淀川・淀川・東淀川の4区）、北区は緑（北・都島・福島・旭・城東・鶴見の6区）、中央区は橙（中央・西・港・大正・浪速・住之江・西成の7区）、天王寺区は黄（天王寺・東成・生野・阿倍野・住吉・東住吉・平野の7区）。周囲の市は薄グレーで表示され、凡例は4特別区の区名のみ、出典は画像内に記載" width="1700" height="1410" loading="lazy" />
-          <span class="map-badge" style="left: 30.5%; top: 30.5%;" aria-hidden="true">1</span>
-          <span class="map-badge" style="left: 39.5%; top: 36.5%;" aria-hidden="true">2</span>
-          <span class="map-badge" style="left: 39.8%; top: 48.5%;" aria-hidden="true">3</span>
-          <span class="map-badge" style="left: 56.5%; top: 77.5%;" aria-hidden="true">4</span>
           </div>
-          <figcaption>図：4つの特別区の区割り（2026年協定書案）― 正確な区の形をもとに色分け<br /><span class="map-legend-num">番号でも区別できます：<strong>1＝淀川区（黄緑）</strong>／<strong>2＝北区（緑）</strong>／<strong>3＝中央区（橙）</strong>／<strong>4＝天王寺区（黄）</strong></span><br /><span class="note-small">区割りは2026年 特別区設置協定書（案）に基づきます</span></figcaption>
+          <figcaption>図：4つの特別区の区割り（2026年協定書案）― 正確な区の形をもとに色分け<br /><span class="note-small">区割りは2026年 特別区設置協定書（案）に基づきます</span></figcaption>
         </figure>
         <p style="margin-top: 14px;">大切なポイントは、<strong>今の24区は「地域自治区」として残り、窓口は今の区役所のまま</strong>ということです（協定書案）。特別区に再編されても、住民票・戸籍・保育所の入所などの窓口は、通い慣れた今の区役所で、そのまま利用できます。</p>
 
@@ -1927,6 +1921,14 @@
             <h3><span class="qa-badge q">質問</span>「大阪市がなくなってしまうのでは？」</h3>
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>変わるのは行政の仕組みです。まちや、暮らしの場所が消えるわけではありません。</strong></p>
             <p>「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域協議会（地域のことを話し合う集まり）など地域のまとまりも続きます。住み慣れた地域の単位は、そのまま残る設計です。</p>
+          </article>
+
+          <article class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「住所が変わってしまうのでは？ 引っ越しが必要になるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>引っ越しは不要です。家も今の場所のまま。変わるのは住所の「表記」だけです。</strong></p>
+            <p>住所の表記は、特別区の名前の後に、今の行政区の名前を続けるのが原則です（法定協議会で示された方針）。たとえば「大阪市浪速区日本橋」は「中央区浪速日本橋」となり、今の区名が住所の中に残ります。</p>
+            <p>例外として、特別区名と行政区名が同じ場合、方位と混同されやすい西区の場合、行政区名と同じ漢字が連続する場合は、行政区名を入れません。</p>
+            <p>窓口は、今の区役所（地域自治区の事務所）のまま使えます。免許証や銀行など、個別の住所変更手続きが要るかどうかは、今後の協定書や移行準備の中で案内される見込みです。決まったら、このサイトでもお知らせします。</p>
           </article>
 
           <article class="qa-card reveal">
@@ -2975,7 +2977,7 @@
 
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
-          <p>「よくある質問と答え（Q&amp;A）」の全12項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
+          <p>「よくある質問と答え（Q&amp;A）」の全14項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
@@ -3285,6 +3287,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.7：区割り図の番号マーカー（1〜4）を廃止し、区名を地図上に直接表示する形に変更。Q&amp;Aに「住所が変わってしまうのでは？ 引っ越しが必要になるの？」を追加（引っ越しは不要で、変わるのは住所の表記だけであること、今の区名が住所に残ることなどを解説）し、Q&amp;A画像カードの候補にも追加</li>
             <li>2026年11月30日 ― v3.6：「LINEで送る」ボタンが開かない問題を修正（LINEの共有ページ方式から、LINEアプリが直接開く方式に変更）</li>
             <li>2026年11月30日 ― v3.5：増えたタブ（セクション）を整理して統合。「構想の中身」（副首都構想とは＋区割りマップ＋ロードマップ）、「実績と課題」（二重行政の実例＋万博の実績＋維新の改革実績）、「マンガ・動画・図解」、「応援ツール」、「公式情報とリンク」（報道＋公式発表・一次資料リンク）の5つにまとめ、内容はそのまま維持。各作品への共有リンク（マンガ・動画・図解GIFの個別リンク）も従来どおり使えます</li>
             <li>2026年11月30日 ― v3.4：「職員はどうなる？ ― 行き先と給与の話」の特集枠を追加（4特別区の職員配置・給与の決まり方）。Q&amp;Aに『職員がクビになったり、給与が下がったりするのでは？』を追加し、言葉の解説に「人事委員会勧告」「地域手当」「経過措置」を追加</li>
@@ -3327,7 +3330,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.6</p>
+        <p class="version">バージョン v3.7</p>
       </div>
     </footer>
 
@@ -5182,6 +5185,8 @@ var QA_CARDS = [
   a: '仕事と窓口は残り、職員は業務に沿って特別区や大阪府へ移ります。協定書案では4特別区あわせて約12,800人の配置が示されています。給与は条例と人事委員会勧告に基づいて決まるもので、再編だけで切り下げる仕組みではありません。給与表や経過措置などの条件は、最終の協定書・条例で確認が必要です。' },
 { q: '「大阪市がなくなってしまうのでは？」',
   a: '変わるのは行政の仕組みで、まちや暮らしの場所が消えるわけではありません。「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域のまとまりも続きます。' },
+{ q: '「住所が変わってしまうのでは？ 引っ越しが必要になるの？」',
+  a: '引っ越しは不要で、家も今の場所のままです。変わるのは住所の「表記」だけで、特別区名の後に今の行政区名を続けるのが原則です（例：「大阪市浪速区日本橋」→「中央区浪速日本橋」）。窓口も今の区役所のまま使えます。免許証や銀行などの手続きが要るかどうかは、今後の協定書や移行準備で案内される見込みです。' },
 { q: '「東京の真似では？」',
   a: '目的は東京一極集中をやわらげることで、真似ではありません。副首都には、首都直下地震のような非常時に首都機能の代替・バックアップを担う役割があり、協定書案にも明記されています。' },
 { q: '「消防や広域のインフラはどうなるの？」',
