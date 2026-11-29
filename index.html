@@ -3285,6 +3285,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.6：「LINEで送る」ボタンが開かない問題を修正（LINEの共有ページ方式から、LINEアプリが直接開く方式に変更）</li>
             <li>2026年11月30日 ― v3.5：増えたタブ（セクション）を整理して統合。「構想の中身」（副首都構想とは＋区割りマップ＋ロードマップ）、「実績と課題」（二重行政の実例＋万博の実績＋維新の改革実績）、「マンガ・動画・図解」、「応援ツール」、「公式情報とリンク」（報道＋公式発表・一次資料リンク）の5つにまとめ、内容はそのまま維持。各作品への共有リンク（マンガ・動画・図解GIFの個別リンク）も従来どおり使えます</li>
             <li>2026年11月30日 ― v3.4：「職員はどうなる？ ― 行き先と給与の話」の特集枠を追加（4特別区の職員配置・給与の決まり方）。Q&amp;Aに『職員がクビになったり、給与が下がったりするのでは？』を追加し、言葉の解説に「人事委員会勧告」「地域手当」「経過措置」を追加</li>
             <li>2026年11月30日 ― v3.3：カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーを追加</li>
@@ -3326,7 +3327,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.5</p>
+        <p class="version">バージョン v3.6</p>
       </div>
     </footer>
 
@@ -3635,7 +3636,7 @@
         line.className = 'share-btn line';
         line.target = '_blank';
         line.rel = 'noopener';
-        line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url);
+        line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + url);
         line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
         row.appendChild(line);
 
@@ -3675,7 +3676,7 @@
         line.className = 'share-btn line';
         line.target = '_blank';
         line.rel = 'noopener';
-        line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+        line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + url);
         line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
         row.appendChild(line);
 
@@ -4108,7 +4109,7 @@
           lineB.className = 'share-btn line';
           lineB.target = '_blank';
           lineB.rel = 'noopener';
-          lineB.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(OFFICIAL_SHARE_URL) + '&text=' + encodeURIComponent(text);
+          lineB.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + OFFICIAL_SHARE_URL);
           lineB.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
           actions.appendChild(lineB);
           var copy = document.createElement('button');
@@ -4185,7 +4186,7 @@
           lineS.className = 'share-btn line';
           lineS.target = '_blank';
           lineS.rel = 'noopener';
-          lineS.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(OFFICIAL_SHARE_URL) + '&text=' + encodeURIComponent(t.text);
+          lineS.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(t.text + '\n' + OFFICIAL_SHARE_URL);
           lineS.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
           actions.appendChild(lineS);
           var copy = document.createElement('button');
@@ -4333,7 +4334,7 @@ var x = document.getElementById('summary30-x');
 var line = document.getElementById('summary30-line');
 var copy = document.getElementById('summary30-copy');
 if (x) x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
-if (line) line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(OFFICIAL_SHARE_URL) + '&text=' + encodeURIComponent(text);
+if (line) line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + OFFICIAL_SHARE_URL);
 if (copy) {
 copy.setAttribute('data-copy', text + '\n' + OFFICIAL_SHARE_URL);
 copy.setAttribute('data-orig', copy.innerHTML);
