@@ -145,7 +145,7 @@
 
       /* ヒーロー（背景は白〜ごく薄いグレー。写真は下の独立スライドショーで見せる） */
       .hero {
-        padding: 52px 0 40px; position: relative;
+        padding: 36px 0 28px; position: relative;
         background: linear-gradient(180deg, #ffffff 0%, var(--bg) 88%);
         border-bottom: 3px solid var(--line);
       }
@@ -376,7 +376,7 @@
 
       /* セクション共通 ― テーマごとに帯（バンド）で区切り、始まりと終わりを明確に */
       main > section {
-        margin-top: 34px; padding: 36px 28px 30px;
+        margin-top: 22px; padding: 28px 24px 24px;
         background: var(--band-a);
         border: 2px solid var(--line); border-top: 10px solid var(--green);
         border-radius: 24px; box-shadow: var(--shadow);
@@ -411,12 +411,12 @@
       #movie { border-top-color: #dd7a08; }
       #tool { border-top-color: #357a0d; }
       #official { border-top-color: #00796b; }
-      .sec-head { margin-bottom: 26px; }
+      .sec-head { margin-bottom: 18px; }
       .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; margin: 0 0 8px; }
       .sec-head p { color: var(--ink-soft); margin: 0; max-width: 46em; }
       /* 統合セクション内の小見出しブロック（v3.5） */
       .sub-block { scroll-margin-top: 14px; }
-      .sub-block + .sub-block { margin-top: 44px; padding-top: 32px; border-top: 2px dashed var(--line); }
+      .sub-block + .sub-block { margin-top: 26px; padding-top: 20px; border-top: 2px dashed var(--line); }
       .sub-head { margin-bottom: 20px; }
       .sub-head .sub-title { font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 800; margin: 6px 0 8px; }
       .sub-head p { color: var(--ink-soft); margin: 0; max-width: 46em; }
@@ -622,7 +622,7 @@
       /* SNS投稿支援ツール */
       .tool-gen {
         background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-        padding: 26px 28px; margin-bottom: 20px;
+        padding: 20px 22px; margin-bottom: 14px;
       }
       .tool-gen h3 { margin: 0 0 8px; font-size: 1.25rem; }
       .tool-gen > p { margin: 0 0 16px; color: var(--ink-soft); }
@@ -661,7 +661,7 @@
       .official-card p { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
 
       /* フッター */
-      footer { margin-top: 64px; border-top: 1px solid var(--line); background: var(--surface); }
+      footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); }
       footer .wrap { padding-top: 28px; padding-bottom: 28px; }
       footer p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
       footer .unofficial { font-weight: 700; color: var(--ink); }
@@ -812,6 +812,28 @@
       .manga-viewer-meta { padding-top: 14px; }
       .manga-viewer-meta strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
       .manga-viewer-meta p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+      /* 動画・GIFもマンガと同じ「タイトルボタン＋1点表示」形式（v3.8） */
+      .video-viewer, .gif-viewer { max-width: 760px; }
+      .video-viewer video { width: 100%; height: auto; display: block; border-radius: 12px; background: #101408; }
+      .video-viewer .media-controls { padding: 12px 0 0; }
+      .gif-viewer img { width: 100%; height: auto; margin: 0 auto; }
+      .video-tab, .gif-tab { scroll-margin-top: 14px; }
+      /* 応援ツールの折りたたみ（見出し＝道具名は常に表示） */
+      .tool-fold-toggle {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin: 2px 0 4px; padding: 6px 18px; min-height: 2.4rem;
+        border-radius: 999px; cursor: pointer;
+        background: var(--surface-2); color: var(--ink); border: 2px solid var(--line);
+        font-family: inherit; font-weight: 800; font-size: 0.92rem;
+      }
+      .tool-fold-toggle:hover { border-color: var(--green); color: var(--blue); }
+      .tool-fold-toggle:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      .tool-fold-toggle .acc-chevron { font-size: 0.85rem; transition: transform 0.2s ease; }
+      .tool-fold.is-open .tool-fold-toggle .acc-chevron { transform: rotate(180deg); }
+      .tool-panel { margin-top: 10px; }
+      @media (prefers-reduced-motion: reduce) {
+        .tool-fold-toggle .acc-chevron { transition: none; }
+      }
 
       /* アコーディオン（セクション開閉・大きめボタン） */
       .acc-head h2 { cursor: pointer; }
@@ -1054,7 +1076,7 @@
 
       /* 住民投票CTA */
       .cta-box {
-        margin-top: 56px; border-radius: 22px; padding: 34px 28px; text-align: center;
+        margin-top: 36px; border-radius: 22px; padding: 28px 24px; text-align: center;
         background: linear-gradient(135deg, #ffffff, #eef4e2);
         border: 2px solid var(--sky); box-shadow: var(--shadow);
       }
@@ -1150,7 +1172,7 @@
       .summary30-list { margin: 0 0 16px; padding-left: 1.4em; line-height: 1.8; }
       .summary30-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .share-btn.img { background: var(--green); color: #fff; border: none; cursor: pointer; font: inherit; }
-      .tool-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 22px; box-shadow: var(--shadow); }
+      .tool-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 14px; box-shadow: var(--shadow); }
       .tool-block h3 { margin: 0 0 8px; font-size: 1.2rem; }
       .tool-block p { color: var(--ink-soft); }
       .tool-subhead { margin: 22px 0 8px; font-size: 1.05rem; }
@@ -2552,7 +2574,7 @@
           <div class="sub-head">
             <span class="sec-tag tag-green">MANGA</span>
             <h3 class="sub-title">マンガ庫 ― 漫画でわかる大阪副首都構想</h3>
-            <p>子どもでも読みやすい4コマ漫画で、大阪副首都構想をやさしく紹介します。読みたい話のボタンを押してください。</p>
+            <p>子どもでも読みやすい4コマ漫画で、大阪副首都構想をやさしく紹介します。読みたい話のタイトルボタンを押すと、その1話だけが下に出てきます。</p>
           </div>
         <div class="char-intro">
           <div class="char-card reveal" style="border-top-color: var(--orange);">
@@ -2619,20 +2641,37 @@
           <div class="sub-head">
             <span class="sec-tag tag-orange">MOVIE</span>
             <h3 class="sub-title">動画でわかる大阪副首都構想 <span class="new-badge">新着 11/29</span></h3>
-            <p>構想のポイントを短い動画で紹介します。</p>
+            <p>構想のポイントを短い動画で紹介します。マンガと同じ形式で、見たい動画のタイトルボタンを押すと、その1本だけが下に出てきます。全11本のタイトルは、この一覧でいつでも確認できます。</p>
             <p class="note-small">動画のBGM：「夏休みの探検」甘茶の音楽工房（フリーBGM素材）</p>
           </div>
-        <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると自動で並びます -->
-        <div class="slot-grid wide-video" id="video-grid"></div>
+        <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると、タイトルボタンと表示が自動で増えます -->
+        <div class="manga-tabs" id="video-tabs" role="group" aria-label="動画の一覧"></div>
+        <div class="manga-viewer video-viewer reveal" id="video-viewer">
+          <div id="video-player-slot"></div>
+          <div class="media-controls" id="video-controls"></div>
+          <div class="manga-viewer-meta">
+            <strong id="video-title"></strong>
+            <p id="video-caption"></p>
+            <div class="item-actions" id="video-actions"></div>
+          </div>
+        </div>
         </div>
         <div class="sub-block" id="gif">
           <div class="sub-head">
             <span class="sec-tag tag-cyan">GIF</span>
             <h3 class="sub-title">図解GIFでわかる大阪副首都構想</h3>
-            <p>言葉だけでは伝わりにくい仕組みの変化を、動く図解で紹介します。</p>
+            <p>言葉だけでは伝わりにくい仕組みの変化を、動く図解で紹介します。見たい図解のタイトルボタンを押すと、その1点だけが下に出てきます。全8点のタイトルは、この一覧でいつでも確認できます。</p>
           </div>
-        <!-- ▼ GIF素材の差し替え場所：下の script 内 MEDIA.gif に { src, title, caption } を追加すると自動で並びます -->
-        <div class="slot-grid" id="gif-grid"></div>
+        <!-- ▼ GIF素材の差し替え場所：下の script 内 MEDIA.gif に { src, title, caption } を追加すると、タイトルボタンと表示が自動で増えます -->
+        <div class="manga-tabs" id="gif-tabs" role="group" aria-label="図解GIFの一覧"></div>
+        <div class="manga-viewer gif-viewer reveal">
+          <img id="gif-img" src="assets/gif-nijyu-vs-seiri.gif" alt="二重行政を整理すると" width="800" height="560" />
+          <div class="manga-viewer-meta">
+            <strong id="gif-title"></strong>
+            <p id="gif-caption"></p>
+            <div class="item-actions" id="gif-actions"></div>
+          </div>
+        </div>
         </div>
       </section>
 
@@ -2694,7 +2733,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・画像カード作成機・スマホ壁紙メーカー・印刷用チラシ・応援画像作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
@@ -3287,6 +3326,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.8：全体のスクロールを減らして見やすく整理。動画（全11本）と図解GIF（全8点）を、マンガと同じ「タイトルボタンを押すと1本（1点）だけ出てくる」形式に変更（タイトル一覧は常に表示され、各作品のシェア・保存ボタンと #video-1〜・#gif-1〜・#manga-ep1〜 の個別リンクは従来どおり使用でき、リンクで飛ぶとその作品が開いて表示されます）。応援ツールの各道具も、道具名の見出しを残したまま中身を折りたたむ形式にし、セクションの余白も詰めました。内容は減らしていません</li>
             <li>2026年11月30日 ― v3.7：区割り図の番号マーカー（1〜4）を廃止し、区名を地図上に直接表示する形に変更。Q&amp;Aに「住所が変わってしまうのでは？ 引っ越しが必要になるの？」を追加（引っ越しは不要で、変わるのは住所の表記だけであること、今の区名が住所に残ることなどを解説）し、Q&amp;A画像カードの候補にも追加</li>
             <li>2026年11月30日 ― v3.6：「LINEで送る」ボタンが開かない問題を修正（LINEの共有ページ方式から、LINEアプリが直接開く方式に変更）</li>
             <li>2026年11月30日 ― v3.5：増えたタブ（セクション）を整理して統合。「構想の中身」（副首都構想とは＋区割りマップ＋ロードマップ）、「実績と課題」（二重行政の実例＋万博の実績＋維新の改革実績）、「マンガ・動画・図解」、「応援ツール」、「公式情報とリンク」（報道＋公式発表・一次資料リンク）の5つにまとめ、内容はそのまま維持。各作品への共有リンク（マンガ・動画・図解GIFの個別リンク）も従来どおり使えます</li>
@@ -3330,7 +3370,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.7</p>
+        <p class="version">バージョン v3.8</p>
       </div>
     </footer>
 
@@ -3734,8 +3774,9 @@
         }
       });
 
-      renderSlots('gif-grid', MEDIA.gif, '図解GIFは準備中です', '素材が届き次第、ここに掲載します', 'gif');
-      renderSlots('video-grid', MEDIA.video, '動画は準備中です', '素材が届き次第、ここに掲載します', 'video');
+      /* 図解GIF・動画の一覧本体は、マンガと同じタイトルボタン＋1点表示の
+         ビューアで描画します（下の「動画ビューア」「図解GIFビューア」を参照）。
+         セクション内に埋め込む単体スロットは、従来どおり renderSlots を使います。 */
 
       /* セクション内にも、内容に合う動画を埋め込む */
       renderSlots('video-slot-intro', [MEDIA.video[0]], '', '', 'video');
@@ -3880,6 +3921,150 @@
           b.id = 'manga-ep' + (i + 1);
           b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
           b.innerHTML = '<strong>' + ep.no + '「' + ep.title + '」</strong><span>' + ep.date + '</span>';
+          b.addEventListener('click', function () { select(i); });
+          tabsWrap.appendChild(b);
+        });
+        select(0);
+      })();
+
+      /* ========= 動画ビューア（マンガと同じ形式） =========
+         タイトルボタン（#video-1〜）は常に一覧表示し、押した1本だけを
+         ビューアに表示します。話を切り替えると前の動画は止まります。
+         シェア・保存ボタンは表示中の動画に合わせて作り替えます。 */
+      (function () {
+        var tabsWrap = document.getElementById('video-tabs');
+        var slot = document.getElementById('video-player-slot');
+        var controls = document.getElementById('video-controls');
+        var titleEl = document.getElementById('video-title');
+        var capEl = document.getElementById('video-caption');
+        var actions = document.getElementById('video-actions');
+        if (!tabsWrap || !slot || !titleEl || !capEl) return;
+
+        function select(idx) {
+          var item = MEDIA.video[idx];
+          if (!item) return;
+          slot.innerHTML = '';
+          if (controls) controls.innerHTML = '';
+          var vid = document.createElement('video');
+          vid.controls = true;
+          vid.preload = 'none';
+          vid.playsInline = true;
+          if (item.poster) vid.poster = item.poster;
+          vid.src = item.src;
+          if (item.vtt) {
+            var track = document.createElement('track');
+            track.kind = 'subtitles';
+            track.src = item.vtt;
+            track.srclang = 'ja';
+            track.label = '日本語字幕';
+            vid.appendChild(track);
+          }
+          slot.appendChild(vid);
+          if (controls) {
+            var mb = document.createElement('button');
+            mb.type = 'button';
+            mb.className = 'mute-btn';
+            mb.setAttribute('aria-pressed', 'false');
+            controls.appendChild(mb);
+            wireMute(mb, vid);
+            if (item.vtt) {
+              var cb = document.createElement('button');
+              cb.type = 'button';
+              cb.className = 'mute-btn cap-btn';
+              cb.setAttribute('aria-pressed', 'false');
+              controls.appendChild(cb);
+              wireCaptions(cb, vid);
+            }
+          }
+          titleEl.textContent = item.title || '';
+          capEl.textContent = item.caption || '';
+          if (actions) {
+            actions.innerHTML = '';
+            var anchor = 'video-' + (idx + 1);
+            var url = ITEM_SHARE_BASE + '#' + anchor;
+            var text = '動画「' + (item.title || '') + '」― 大阪副首都構想 応援サイト（非公式）より #大阪副首都構想';
+            var xa = document.createElement('a');
+            xa.className = 'share-btn x';
+            xa.target = '_blank';
+            xa.rel = 'noopener';
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+            xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
+            actions.appendChild(xa);
+            var dl = document.createElement('a');
+            dl.className = 'share-btn dl';
+            dl.href = item.src;
+            dl.setAttribute('download', '');
+            dl.innerHTML = ICON_DL + '<span>動画を保存</span>';
+            actions.appendChild(dl);
+          }
+          var tabs = tabsWrap.querySelectorAll('.video-tab');
+          tabs.forEach(function (t, i) {
+            t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+          });
+        }
+
+        MEDIA.video.forEach(function (item, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'manga-tab video-tab';
+          b.id = 'video-' + (i + 1);
+          b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+          b.innerHTML = '<strong>' + (item.title || '') + '</strong>';
+          b.addEventListener('click', function () { select(i); });
+          tabsWrap.appendChild(b);
+        });
+        select(0);
+      })();
+
+      /* ========= 図解GIFビューア（マンガと同じ形式） =========
+         タイトルボタン（#gif-1〜）は常に一覧表示し、押した1点だけを表示します。 */
+      (function () {
+        var tabsWrap = document.getElementById('gif-tabs');
+        var img = document.getElementById('gif-img');
+        var titleEl = document.getElementById('gif-title');
+        var capEl = document.getElementById('gif-caption');
+        var actions = document.getElementById('gif-actions');
+        if (!tabsWrap || !img || !titleEl || !capEl) return;
+
+        function select(idx) {
+          var item = MEDIA.gif[idx];
+          if (!item) return;
+          img.src = item.src;
+          img.alt = item.title || '';
+          titleEl.textContent = item.title || '';
+          capEl.textContent = item.caption || '';
+          if (actions) {
+            actions.innerHTML = '';
+            var anchor = 'gif-' + (idx + 1);
+            var url = ITEM_SHARE_BASE + '#' + anchor;
+            var text = '図解GIF「' + (item.title || '') + '」― 大阪副首都構想を動く図解で紹介（非公式の応援サイトより） #大阪副首都構想';
+            var xa = document.createElement('a');
+            xa.className = 'share-btn x';
+            xa.target = '_blank';
+            xa.rel = 'noopener';
+            xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+            xa.innerHTML = ICON_X + '<span>Xで広める</span>';
+            actions.appendChild(xa);
+            var dl = document.createElement('a');
+            dl.className = 'share-btn dl';
+            dl.href = item.src;
+            dl.setAttribute('download', '');
+            dl.innerHTML = ICON_DL + '<span>GIFを保存</span>';
+            actions.appendChild(dl);
+          }
+          var tabs = tabsWrap.querySelectorAll('.gif-tab');
+          tabs.forEach(function (t, i) {
+            t.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+          });
+        }
+
+        MEDIA.gif.forEach(function (item, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'manga-tab gif-tab';
+          b.id = 'gif-' + (i + 1);
+          b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+          b.innerHTML = '<strong>' + (item.title || '') + '</strong>';
           b.addEventListener('click', function () { select(i); });
           tabsWrap.appendChild(b);
         });
@@ -4230,6 +4415,10 @@ var btn = sec.querySelector('.acc-toggle');
 if (btn) btn.click();
 }
 }
+/* 作品タブ（マンガ・動画・GIF）や応援ツールの道具が対象なら、その項目も開く */
+if (el.tagName === 'BUTTON' && (el.classList.contains('manga-tab') || el.classList.contains('video-tab') || el.classList.contains('gif-tab'))) el.click();
+var fold = el.classList && el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
 setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start'});}, 60);
 }
 
@@ -5362,6 +5551,44 @@ head.appendChild(wrap);
 });
 })();
 
+      /* ========= 応援ツールの折りたたみ（v3.8） =========
+         各道具の見出し（道具名）は常に表示したまま、中身だけを畳みます。
+         最初の「SNS投稿文ジェネレーター」だけは開いた状態で始めます。
+         アンカー（#tool-poster など）で飛んできたときは、対象の道具を開きます。 */
+      (function () {
+        var toolSec = document.getElementById('tool');
+        if (!toolSec) return;
+        var blocks = toolSec.querySelectorAll('.tool-gen, .tool-block');
+        blocks.forEach(function (block, bi) {
+          var head = block.querySelector(':scope > h3') || block.querySelector('h3');
+          if (!head) return;
+          block.classList.add('tool-fold');
+          var panel = document.createElement('div');
+          panel.className = 'tool-panel';
+          var nodes = [];
+          var node = head.nextSibling;
+          while (node) { nodes.push(node); node = node.nextSibling; }
+          /* tool-gen は見出し直後の説明文もパネル側へ（見出しとボタンだけ残す） */
+          nodes.forEach(function (n) { panel.appendChild(n); });
+          block.appendChild(panel);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tool-fold-toggle';
+          btn.innerHTML = '<span class="tool-fold-label">この道具を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
+          head.insertAdjacentElement('afterend', btn);
+          var label = btn.querySelector('.tool-fold-label');
+          function setOpen(o) {
+            panel.hidden = !o;
+            btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+            label.textContent = o ? 'この道具を閉じる' : 'この道具を開く';
+            block.classList.toggle('is-open', o);
+          }
+          btn.addEventListener('click', function () { setOpen(panel.hidden); });
+          block.__setToolOpen = setOpen;
+          setOpen(bi === 0);
+        });
+      })();
+
       /* ========= セクションのアコーディオン開閉 =========
          主要なセクション（構想の中身・実績と課題・ビジョン・世代別・
          応援ツール・テーマ別シェア）は最初から開き、長いセクション
@@ -5370,7 +5597,7 @@ head.appendChild(wrap);
          「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
       (function () {
-        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true };
+        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true };
         var accSetters = [];
         var sections = document.querySelectorAll('main section');
         sections.forEach(function (sec) {
@@ -5455,6 +5682,9 @@ head.appendChild(wrap);
           if (t && t.closest) {
             var s = t.closest('section');
             if (s && accOpeners[s.id]) accOpeners[s.id]();
+            var fold = t.classList && t.classList.contains('tool-fold') ? t : t.closest('.tool-fold');
+            if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+            if (t.tagName === 'BUTTON') t.click();
           }
         }
         document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -5474,12 +5704,18 @@ head.appendChild(wrap);
       (function () {
         var h = window.location.hash ? window.location.hash.slice(1) : '';
         if (!h) return;
-        if (!/^(gif|video|family)-\d+$/.test(h) && !/^manga-ep\d+$/.test(h)) return;
+        var isItem = /^(gif|video|family)-\d+$/.test(h) || /^manga-ep\d+$/.test(h);
+        var isTool = /^tool(-|$)/.test(h);
+        if (!isItem && !isTool) return;
         var el = document.getElementById(h);
         if (!el) return;
         var sec = el.closest ? el.closest('section') : null;
         if (sec && accOpeners[sec.id]) accOpeners[sec.id]();
-        if (/^manga-ep\d+$/.test(h) && el.classList.contains('manga-tab')) el.click();
+        if (isItem && el.tagName === 'BUTTON') el.click();
+        if (isTool) {
+          var fold = el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+          if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+        }
         setTimeout(function () {
           el.scrollIntoView({ block: 'start' });
         }, 120);
