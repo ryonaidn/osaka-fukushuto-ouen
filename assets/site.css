@@ -286,6 +286,7 @@
         background: #e8f3ec; color: #1e7d46;
       }
       .card-icon svg { width: 24px; height: 24px; }
+      .account-icon { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 10px; border: 2px solid #e8f3ec; background: #fff; }
       .card-icon.blue { background: #e7f0fa; color: #1f5fa8; }
       .card-icon.orange { background: #fdf0e2; color: #c25e10; }
       .card-icon.cyan { background: #e2f4f8; color: #177e94; }
