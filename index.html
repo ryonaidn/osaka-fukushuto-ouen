@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=385" />
+    <link rel="stylesheet" href="assets/site.css?v=395" />
       <!-- Google tag (gtag.js) : GitHub Pages only, injected by apply_pages_extras.py -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-116560TLS8"></script>
     <script>
@@ -317,6 +317,23 @@
           <label>自分の写真をアップロード
             <input type="file" id="summary30-file" accept="image/*" />
           </label>
+        </div>
+        <div class="form-row">
+          <div class="color-field">
+            <span class="color-field-label">見出し「30秒まとめ」の色</span>
+            <div class="color-swatches" id="summary30-swatches" role="group" aria-label="見出しの色のプリセット">
+              <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+              <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+              <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+              <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+              <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+              <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+              <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+            </div>
+            <label class="color-picker-label">自由に選ぶ
+              <input type="color" id="summary30-color" value="#00693a" aria-label="見出しの色を自由に選ぶ" />
+            </label>
+          </div>
         </div>
         <canvas id="summary30-canvas" class="canvas-preview" width="1200" height="630" aria-label="30秒まとめカードのプレビュー"></canvas>
         <div class="summary30-actions">
@@ -678,7 +695,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                        <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
+                        <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
+<li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=383／seasonal.js?v=383）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.82：クリスマス期間（〜12月25日）のサンタとトナカイを、常駐表示から、約3分に1回、画面の上の方を横切って飛ぶ演出に戻しました。ページを開いてすぐ（数秒以内）に1回飛び、飛んでいる間はソリから小さなプレゼントが数個落ちて、下の方で消えていきます。クリック透過で操作の邪魔にならない仕様は従来どおりです。雪・雪だるまなど他の季節演出は変更していません</li>
@@ -809,7 +827,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.85</p>
+        <p class="version">バージョン v3.95</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1238,7 +1256,7 @@
           news: ['ニュース', '📰', '応援サイト（非公式）で、関連ニュースを紹介中！', 'ニュースはこちら'],
           gen: ['投稿文', '✍️', '応援サイト（非公式）で、テーマ別の投稿文を公開中！', '投稿文はこちら'],
           flyer: ['チラシ', '📄', '応援サイト（非公式）で、A4チラシを公開中！', 'チラシはこちら'],
-          frame: ['応援フレーム', '🌀', '応援サイト（非公式）で、応援フレームを公開中！', 'フレームはこちら'],
+          frame: ['輪っかフレーム', '🌀', '応援サイト（非公式）で、輪っかフレームを公開中！', 'フレームはこちら'],
           generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
         };
         var m = meta[kind] || meta.generic;
@@ -1800,6 +1818,7 @@ var ctx = canvas.getContext('2d');
    プレビューと同じ canvas を保存・共有に使うため、動かした位置は
    PNG保存・Instagram／TikTok共有の画像にもそのまま反映されます。 */
 var s30Off = { x: 0, y: 0 };
+var s30Color = '#00693a';
 var ringImg = null;
 var S30_LINES = [
 '大阪市を、4つの特別区に',
@@ -1817,7 +1836,7 @@ if (ringImg) ctx.drawImage(ringImg, 760, 105, 420, 420);
 if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
 ctx.save();
 ctx.translate(s30Off.x, s30Off.y);
-ctx.fillStyle = '#00693a';
+ctx.fillStyle = s30Color;
 ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
 ctx.fillText('30秒まとめ', 60, 105);
 ctx.fillStyle = '#1d2417';
@@ -1828,6 +1847,22 @@ ctx.font = '400 25px "Noto Sans JP", sans-serif';
 ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
 ctx.restore();
 }
+var s30SwBtns = Array.prototype.slice.call(document.querySelectorAll('#summary30-swatches .color-swatch'));
+s30SwBtns.forEach(function (b) {
+b.addEventListener('click', function () {
+s30SwBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+s30Color = b.getAttribute('data-color');
+var ci = document.getElementById('summary30-color');
+if (ci) ci.value = s30Color;
+drawSummary30();
+});
+});
+var s30Ci = document.getElementById('summary30-color');
+if (s30Ci) s30Ci.addEventListener('input', function () {
+s30Color = s30Ci.value;
+s30SwBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+drawSummary30();
+});
 var s30Bg = cardBgState(document.getElementById('summary30-bg'), document.getElementById('summary30-file'), drawSummary30);
 loadImgCached('assets/ring-frame.png').then(function (ring) { ringImg = ring; drawSummary30(); }).catch(function () { drawSummary30(); });
 drawSummary30();
@@ -2271,6 +2306,6 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=385"></script>
+<script src="assets/seasonal.js?v=395"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=385" />
+    <link rel="stylesheet" href="site.css?v=395" />
   </head>
 <body>
 
@@ -88,8 +88,7 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#tool-gen">投稿文ジェネレーター</a>
-        <a href="#tool-ring">輪っかフレームメーカー</a>
-        <a href="#tool-frame">応援フレームメーカー</a>
+        <a href="#tool-frame">輪っかフレームメーカー</a>
         <a href="#tool-videoring">動画輪っかメーカー</a>
         <a href="#tool-videokit">動画作成キット</a>
         <a href="#tool-gifkit">GIF作成キット</a>
@@ -141,43 +140,86 @@
             </div>
           </div>
         </div>
-        <div class="tool-block reveal" id="tool-ring">
-          <h3>輪っかフレームメーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>写真を選ぶと、青・緑・オレンジ3色の渦巻き輪っかが付いた画像がその場で作れます。写真は円いっぱいに入り、外側は真っ白で、PNGで保存できます。処理はすべてこの端末のブラウザの中で完結し、選んだ写真が外部に送信されることはありません。</p>
-          <div class="form-row">
-            <label>写真を選ぶ <input type="file" id="ringm-file" accept="image/*" /></label>
-            <label>大きさ（<span id="ringm-zoom-label">100%</span>）
-              <input type="range" id="ringm-zoom" min="50" max="300" step="1" value="100" />
-            </label>
-          </div>
-          <div class="qa-filter" role="group" aria-label="写真の収め方">
-            <span class="qa-filter-label">写真の収め方：</span>
-            <button type="button" class="qa-filter-btn" id="ringm-mode-cover" aria-pressed="true">円いっぱい</button>
-            <button type="button" class="qa-filter-btn" id="ringm-mode-contain" aria-pressed="false">全体を収める</button>
-          </div>
-          <canvas id="ringm-canvas" class="canvas-preview" width="1080" height="1080" aria-label="輪っか付き写真のプレビュー" style="touch-action: none;"></canvas>
-          <p class="note-small" id="ringm-note">写真を選ぶと、ここに輪っか付きのプレビューが出ます。プレビューの写真はドラッグで位置を動かせます（ピンチで拡大・縮小もできます）。</p>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="ringm-download" disabled>PNGで保存</button>
-            <button type="button" class="btn" id="ringm-reset">位置をリセット</button>
-          </div>
-          <p class="share-status" id="ringm-status" aria-live="polite"></p>
-        </div>
         <div class="tool-block reveal" id="tool-frame">
-          <h3>応援フレームメーカー <span class="new-badge">新着 11/29</span></h3>
-          <p>写真に渦巻きフレームと応援メッセージの帯を付けた画像を作れます。帯の文字は自由に変えられ、改行もそのまま入ります。写真は端末の中だけで処理されます。</p>
+          <h3>輪っかフレームメーカー <span class="new-badge">統合・強化 12/1</span></h3>
+          <p>写真に渦巻きの輪っかフレームを付ける画像メーカーです。デザインは3種類から選べます。「輪っかだけ（円形）」は、写真が円いっぱいに入って外側は真っ白になる、SNSアイコン向けの仕様です。輪っかと帯の色は、プリセットのほかカラーピッカーで自由に変えられます。帯の文字は自由に入力でき、写真はドラッグやピンチで位置・大きさを調整できます。処理はすべて端末のブラウザの中で完結し、写真が外部に送信されることはありません。</p>
           <div class="form-row">
             <label>写真を選ぶ <input type="file" id="frame-file" accept="image/*" /></label>
+            <label>デザイン
+              <select id="frame-design">
+                <option value="ringband" selected>輪っか＋応援メッセージ帯</option>
+                <option value="ring">輪っかだけ（円形・外側は白）</option>
+                <option value="band">帯だけ（写真は四角いっぱい）</option>
+              </select>
+            </label>
+            <label>出力サイズ
+              <select id="frame-size">
+                <option value="1080" selected>1080px（標準）</option>
+                <option value="1440">1440px（大きめ）</option>
+                <option value="2048">2048px（最大・高画質）</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row" id="frame-band-fields">
             <label>帯の文字（自由入力・改行できます）
               <textarea id="frame-text" rows="2" maxlength="60">大阪副首都構想を応援しています</textarea>
             </label>
           </div>
-          <canvas id="frame-canvas" class="canvas-preview" width="1080" height="1240" aria-label="フレーム付き画像のプレビュー"></canvas>
+          <div class="form-row" id="frame-ring-color-row">
+            <div class="color-field">
+              <span class="color-field-label">輪っかの色</span>
+              <div class="color-swatches" id="frame-ring-swatches" role="group" aria-label="輪っかの色のプリセット">
+                <button type="button" class="color-swatch" data-color="orig" aria-pressed="true"><span class="chip" style="background:conic-gradient(#1668b4 0 33%,#00a550 33% 66%,#dd7a08 66% 100%)"></span>標準（3色）</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="frame-ring-color" value="#00a550" aria-label="輪っかの色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
+          <div class="form-row" id="frame-band-color-row">
+            <div class="color-field">
+              <span class="color-field-label">帯の色</span>
+              <div class="color-swatches" id="frame-band-swatches" role="group" aria-label="帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="frame-band-color" value="#00693a" aria-label="帯の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">帯の文字色は、帯の色に合わせて白か黒に自動で切り替わります。</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>写真の大きさ（<span id="frame-zoom-label">100%</span>）
+              <input type="range" id="frame-zoom" min="50" max="300" step="1" value="100" />
+            </label>
+          </div>
+          <div class="qa-filter" role="group" aria-label="写真の収め方">
+            <span class="qa-filter-label">写真の収め方：</span>
+            <button type="button" class="qa-filter-btn" id="frame-mode-cover" aria-pressed="true">円いっぱい</button>
+            <button type="button" class="qa-filter-btn" id="frame-mode-contain" aria-pressed="false">全体を収める</button>
+          </div>
+          <canvas id="frame-canvas" class="canvas-preview" width="1080" height="1240" aria-label="輪っかフレーム付き画像のプレビュー" style="touch-action: none;"></canvas>
+          <p class="note-small" id="frame-note">写真を選ぶと、ここにプレビューが出ます。プレビューの写真はドラッグで位置を動かせます（ピンチで拡大・縮小もできます）。</p>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="frame-download" disabled>PNGで保存</button>
+            <button type="button" class="btn" id="frame-reset">位置をリセット</button>
             <button type="button" class="share-btn x x-post" id="frame-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="frame-ig-share"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="frame-tt-share"><span>TikTok用に共有／保存</span></button>
+            <button type="button" class="share-btn tt" id="frame-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="frame-share-status" aria-live="polite"></p>
         </div>
@@ -225,6 +267,24 @@
                 <option value="6">はやい（6秒で1周）</option>
               </select>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">輪っかの色</span>
+              <div class="color-swatches" id="vr-swatches" role="group" aria-label="輪っかの色のプリセット">
+                <button type="button" class="color-swatch" data-color="orig" aria-pressed="true"><span class="chip" style="background:conic-gradient(#1668b4 0 33%,#00a550 33% 66%,#dd7a08 66% 100%)"></span>標準（3色）</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="vr-ring-color" value="#00a550" aria-label="輪っかの色を自由に選ぶ" />
+              </label>
+            </div>
           </div>
           <canvas id="vr-canvas" class="vr-canvas" width="960" height="540" aria-label="輪っか付き動画のプレビュー"></canvas>
           <p class="note-small" id="vr-meta">動画を選ぶと、ここに輪っか付きのプレビューが出ます。プレビューの回転は、書き出し後の動画と同じ動きです。</p>
@@ -279,6 +339,24 @@
               <input type="text" id="vk-endtext" maxlength="40" placeholder="例：決めるのは、2027年4月11日（予定）の住民投票" />
             </label>
           </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">締め画面の背景色</span>
+              <div class="color-swatches" id="vk-swatches" role="group" aria-label="締め画面の背景色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="vk-color" value="#00693a" aria-label="締め画面の背景色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
           <canvas id="vk-canvas" class="vr-canvas" width="960" height="540" aria-label="スライドショー動画のプレビュー"></canvas>
           <p class="note-small" id="vk-meta">写真を選ぶと、ここにプレビューが出ます。切り替えはフェードでつながります。</p>
           <div class="tool-actions">
@@ -327,6 +405,26 @@
             <label>入れる文字（任意・下の帯に出ます）
               <input type="text" id="gk-text" maxlength="30" placeholder="例：無駄をなくして、暮らしに返す" />
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">文字の帯の色</span>
+              <div class="color-swatches" id="gk-swatches" role="group" aria-label="文字の帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（黒っぽい帯）</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="gk-color" value="#00693a" aria-label="文字の帯の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色は、次に「GIFを作る」を押したときに反映されます。</p>
+            </div>
           </div>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="gk-make">GIFを作る</button>
@@ -552,6 +650,12 @@
                 <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
                 <option value="color:#00693a">色：濃緑</option>
                 <option value="color:#f7f7f4">色：白</option>
+                <option value="color:#00a550">色：緑</option>
+                <option value="color:#1668b4">色：青</option>
+                <option value="color:#dd7a08">色：オレンジ</option>
+                <option value="color:#d43a2a">色：赤</option>
+                <option value="color:#d6337f">色：ピンク</option>
+                <option value="color:#1d2417">色：黒</option>
                 <option value="upload">自分の写真（下の欄からアップロード）</option>
               </select>
             </label>
@@ -563,6 +667,25 @@
             <label>下のメッセージ（自由入力・改行できます）
               <textarea id="cdimg-message" rows="2" maxlength="60">決めるのは、あなたの一票です</textarea>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">テーマ色（数字と見出しの色）</span>
+              <div class="color-swatches" id="cdimg-swatches" role="group" aria-label="テーマ色（数字と見出しの色）のプリセット">
+                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（背景に合わせる）</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="cdimg-color" value="#00693a" aria-label="テーマ色（数字と見出しの色）を自由に選ぶ" />
+              </label>
+            </div>
           </div>
           <canvas id="cdimg-canvas" class="canvas-preview" width="1200" height="630" aria-label="カウントダウン画像のプレビュー"></canvas>
           <div class="tool-actions">
@@ -622,6 +745,24 @@
               <input type="file" id="reason-file" accept="image/*" />
             </label>
           </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">上の帯の色</span>
+              <div class="color-swatches" id="reason-swatches" role="group" aria-label="上の帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="reason-color" value="#00693a" aria-label="上の帯の色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
           <canvas id="reason-canvas" class="canvas-preview" width="1200" height="630" aria-label="賛成な理由カードのプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="reason-download">PNGで保存</button>
@@ -665,6 +806,24 @@
               <textarea id="qacard-a-text" rows="4" maxlength="400"></textarea>
             </label>
           </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">上の帯と質問の色</span>
+              <div class="color-swatches" id="qacard-swatches" role="group" aria-label="上の帯と質問の色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="qacard-color" value="#00693a" aria-label="上の帯と質問の色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
           <canvas id="qacard-canvas" class="canvas-preview" width="1200" height="630" aria-label="Q&amp;Aカードのプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="qacard-download">PNGで保存</button>
@@ -704,8 +863,23 @@
                 <option value="gw">緑文字＋白帯</option>
                 <option value="wg">白抜き＋緑の帯</option>
                 <option value="yg">黄文字＋緑の帯</option>
+                <option value="kb">白文字＋黒の帯</option>
+                <option value="ob">白文字＋オレンジの帯</option>
+                <option value="pb">白文字＋ピンクの帯</option>
               </select>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">帯と文字の色（自由に選べます）</span>
+              <label class="color-picker-label">帯の色
+                <input type="color" id="header-band-color" value="#00693a" aria-label="帯の色を自由に選ぶ" />
+              </label>
+              <label class="color-picker-label">文字の色
+                <input type="color" id="header-text-color" value="#ffffff" aria-label="文字の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、その色で描かれます。上の「配色」を選び直すと、配色の色に戻ります。</p>
+            </div>
           </div>
           <canvas id="header-canvas" class="canvas-preview" width="1500" height="500" aria-label="ヘッダー画像のプレビュー"></canvas>
           <div class="tool-actions">
@@ -740,6 +914,12 @@
                 <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
                 <option value="color:#00693a">シンプル（濃緑）</option>
                 <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="color:#00a550">シンプル（緑）</option>
+                <option value="color:#1668b4">シンプル（青）</option>
+                <option value="color:#dd7a08">シンプル（オレンジ）</option>
+                <option value="color:#d43a2a">シンプル（赤）</option>
+                <option value="color:#d6337f">シンプル（ピンク）</option>
+                <option value="color:#1d2417">シンプル（黒）</option>
                 <option value="upload">自分の写真（下の欄からアップロード）</option>
               </select>
             </label>
@@ -751,6 +931,14 @@
             <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
               <textarea id="wp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <label class="color-picker-label">背景の色を自由に選ぶ
+                <input type="color" id="wp-bgcolor" value="#00693a" aria-label="背景の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、背景がその色になります。写真の背景に戻すときは、上の「背景」から選び直してください。</p>
+            </div>
           </div>
           <canvas id="wp-canvas" class="canvas-preview wp-preview" width="1170" height="2532" aria-label="壁紙のプレビュー"></canvas>
           <div class="tool-actions">
@@ -793,6 +981,12 @@
                 <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
                 <option value="color:#00693a">シンプル（濃緑）</option>
                 <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="color:#00a550">シンプル（緑）</option>
+                <option value="color:#1668b4">シンプル（青）</option>
+                <option value="color:#dd7a08">シンプル（オレンジ）</option>
+                <option value="color:#d43a2a">シンプル（赤）</option>
+                <option value="color:#d6337f">シンプル（ピンク）</option>
+                <option value="color:#1d2417">シンプル（黒）</option>
                 <option value="upload">自分の写真（下の欄からアップロード）</option>
               </select>
             </label>
@@ -804,6 +998,14 @@
             <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
               <textarea id="pcwp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <label class="color-picker-label">背景の色を自由に選ぶ
+                <input type="color" id="pcwp-bgcolor" value="#00693a" aria-label="背景の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、背景がその色になります。写真の背景に戻すときは、上の「背景」から選び直してください。</p>
+            </div>
           </div>
           <canvas id="pcwp-canvas" class="canvas-preview" width="1920" height="1080" aria-label="PC壁紙のプレビュー"></canvas>
           <div class="tool-actions">
@@ -857,6 +1059,24 @@
             <label>本文（1行に1項目。「見出し：本文」の形で書くと、見出しが太字になります）
               <textarea id="flyer-items" rows="10"></textarea>
             </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">見出し帯と小見出しの色</span>
+              <div class="color-swatches" id="flyer-swatches" role="group" aria-label="見出し帯と小見出しの色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="flyer-color" value="#00693a" aria-label="見出し帯と小見出しの色を自由に選ぶ" />
+              </label>
+            </div>
           </div>
           <canvas id="flyer-canvas" class="canvas-preview flyer-canvas" width="1240" height="1754" aria-label="チラシのプレビュー"></canvas>
           <div class="tool-actions">
@@ -1113,7 +1333,7 @@
 <h4 class="lib-cat">画像資料 ― カード・フレーム素材</h4>
           <div class="lib-grid">
             <div class="lib-item"><img src="ring-swirl.jpg" alt="青・緑・オレンジの3色の渦巻き状の輪っか（副首都構想カラー）" loading="lazy" /><div class="lib-meta"><strong>渦巻きの輪（副首都構想カラー）</strong><a class="lib-dl" href="ring-swirl.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="ring-frame.png" alt="応援フレームメーカーで使う渦巻きの輪っかフレーム" loading="lazy" /><div class="lib-meta"><strong>輪っかフレーム（応援フレーム用）</strong><a class="lib-dl" href="ring-frame.png" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="ring-frame.png" alt="輪っかフレームメーカーで使う渦巻きの輪っかフレーム" loading="lazy" /><div class="lib-meta"><strong>輪っかフレーム（輪っかフレームメーカー用）</strong><a class="lib-dl" href="ring-frame.png" download>ダウンロード</a></div></div>
             <div class="lib-item"><img src="flyer-a4.png" alt="要点まとめチラシ（固定版・A4）の画像" loading="lazy" /><div class="lib-meta"><strong>要点まとめチラシ（固定版・A4）</strong><a class="lib-dl" href="flyer-a4.png" download>ダウンロード</a></div></div>
             <div class="lib-item"><img src="og-image.jpg" alt="SNSで共有したときに表示される画像（OG画像）" loading="lazy" /><div class="lib-meta"><strong>SNS共有用画像（OG画像）</strong><a class="lib-dl" href="og-image.jpg" download>ダウンロード</a></div></div>
           </div>
@@ -1130,7 +1350,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                        <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
+                        <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
+<li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=383／seasonal.js?v=383）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.80：クリスマス期間（〜12月25日）の演出に、サンタとトナカイが画面の上の方をたまに横切って飛ぶ演出を追加しました。あわせて、雪の期間（クリスマス期間と2月4日〜2月末）には画面の隅に小さな雪だるまが現れて、たまに手を振ります。どちらも軽量でクリックを邪魔せず、本文の読みやすさはそのままです</li>
@@ -1258,7 +1479,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.85</p>
+        <p class="version">バージョン v3.95</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1606,7 +1827,7 @@
           news: ['ニュース', '📰', '応援サイト（非公式）で、関連ニュースを紹介中！', 'ニュースはこちら'],
           gen: ['投稿文', '✍️', '応援サイト（非公式）で、テーマ別の投稿文を公開中！', '投稿文はこちら'],
           flyer: ['チラシ', '📄', '応援サイト（非公式）で、A4チラシを公開中！', 'チラシはこちら'],
-          frame: ['応援フレーム', '🌀', '応援サイト（非公式）で、応援フレームを公開中！', 'フレームはこちら'],
+          frame: ['輪っかフレーム', '🌀', '応援サイト（非公式）で、輪っかフレームを公開中！', 'フレームはこちら'],
           generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
         };
         var m = meta[kind] || meta.generic;
@@ -2292,6 +2513,59 @@ var s = Math.max(w / img.width, h / img.height);
 var dw = img.width * s, dh = img.height * s;
 ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
+
+/* ---------- 色まわりの共通ヘルパー（v3.95） ---------- */
+function hexRgb(hex) {
+var h = String(hex || '').replace('#', '');
+if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+var n = parseInt(h, 16);
+if (isNaN(n)) return { r: 0, g: 105, b: 58 };
+return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function hexLum(hex) { var c = hexRgb(hex); return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255; }
+function lumTextColor(hex) { return hexLum(hex) > 0.72 ? '#1d2417' : '#ffffff'; }
+function isLightHex(hex) { return hexLum(hex) > 0.8; }
+function mixHex(a, b, t) {
+var x = hexRgb(a), y = hexRgb(b);
+function m(p, q) { return Math.round(p + (q - p) * t); }
+function h(v) { return ('0' + v.toString(16)).slice(-2); }
+return '#' + h(m(x.r, y.r)) + h(m(x.g, y.g)) + h(m(x.b, y.b));
+}
+/* 輪っかの絵（ring-frame.png）を、選んだ1色で色付けし直した canvas を返します。
+   透明度はそのままに、明るさで色の濃さを変えるので、渦巻きの陰影が残ります。 */
+function tintRingImage(img, hex) {
+var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+var c = document.createElement('canvas'); c.width = w; c.height = h;
+var g = c.getContext('2d'); g.drawImage(img, 0, 0);
+try {
+var id = g.getImageData(0, 0, w, h); var d = id.data; var col = hexRgb(hex);
+for (var i = 0; i < d.length; i += 4) {
+if (d[i + 3] < 8) continue;
+var lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+var f = 0.30 + 0.70 * lum;
+var add = 255 * (1 - lum) * 0.12;
+d[i] = Math.min(255, Math.round(col.r * f + add));
+d[i + 1] = Math.min(255, Math.round(col.g * f + add));
+d[i + 2] = Math.min(255, Math.round(col.b * f + add));
+}
+g.putImageData(id, 0, 0);
+} catch (e) {}
+return c;
+}
+/* プリセットの色ボタン（.color-swatch[data-color]）をまとめて配線します。
+   押されたら cb(色) が呼ばれ、戻り値の mark(色|null) で選択表示を外から直せます。 */
+function wireSwatches(wrapId, cb) {
+var wrap = document.getElementById(wrapId);
+if (!wrap) return null;
+var btns = Array.prototype.slice.call(wrap.querySelectorAll('.color-swatch'));
+btns.forEach(function (b) {
+b.addEventListener('click', function () {
+btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+cb(b.getAttribute('data-color'));
+});
+});
+return { mark: function (v) { btns.forEach(function (x) { x.setAttribute('aria-pressed', v && x.getAttribute('data-color') === v ? 'true' : 'false'); }); } };
+}
 function wrapTextLines(ctx, text, maxW) {
 /* 利用者が入力した改行（\n）は必ずその位置で改行し、各行の中で
    幅に収まらない部分だけを折り返します（v3.65） */
@@ -2380,72 +2654,227 @@ bar.appendChild(reset);
 if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
 }
 
-/* ---------- 応援フレームメーカー ---------- */
+/* ---------- 輪っかフレームメーカー（旧・応援フレームメーカー＋単機能版を統合・強化） ----------
+   デザインは「輪っか＋帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類。
+   輪っかと帯の色はプリセット／カラーピッカーで変更でき、写真はドラッグ／
+   ピンチ／スライダーで位置と大きさを調整できます。帯の文字は幅に合わせて
+   自動で折り返し・縮小するので、スマホでもはみ出しません。 */
 (function () {
 var fileInput = document.getElementById('frame-file');
 var bandText = document.getElementById('frame-text');
+var designSel = document.getElementById('frame-design');
+var sizeSel = document.getElementById('frame-size');
 var canvas = document.getElementById('frame-canvas');
 var dl = document.getElementById('frame-download');
-if (!fileInput ||!canvas ||!dl) return;
+var resetBtn = document.getElementById('frame-reset');
+var note = document.getElementById('frame-note');
+var zoomInput = document.getElementById('frame-zoom');
+var zoomLabel = document.getElementById('frame-zoom-label');
+var modeCoverBtn = document.getElementById('frame-mode-cover');
+var modeContainBtn = document.getElementById('frame-mode-contain');
+if (!fileInput || !canvas || !dl || !designSel || !sizeSel) return;
 var ctx = canvas.getContext('2d');
 var photo = null;
-var fOff = { x: 0, y: 0 };
+var mode = 'cover';
+var zoom = 1, offX = 0, offY = 0;
+var ringChoice = 'orig';
+var bandColor = '#00693a';
+var ringOrig = null, ringTinted = null, ringTintHex = '';
+loadImgCached('ring-frame.png').then(function (im) { ringOrig = im; draw(); }).catch(function () {});
+function currentRing() {
+if (ringChoice === 'orig' || !ringOrig) return ringOrig;
+if (ringTintHex !== ringChoice) { ringTinted = tintRingImage(ringOrig, ringChoice); ringTintHex = ringChoice; }
+return ringTinted;
+}
 function draw() {
-ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1240);
+var design = designSel.value;
+var W = parseInt(sizeSel.value, 10) || 1080;
+var H = design === 'ring' ? W : Math.round(W * 1240 / 1080);
+if (canvas.width !== W) canvas.width = W;
+if (canvas.height !== H) canvas.height = H;
+var u = W / 1080;
+var cx = W / 2, cy = W / 2, R = W * 520 / 1080, rIn = R * 0.93;
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 if (photo) {
+var iw = photo.width, ih = photo.height;
 ctx.save();
-ctx.beginPath(); ctx.arc(540, 540, 520, 0, Math.PI * 2); ctx.clip();
-drawCover(ctx, photo, 20, 20, 1040, 1040);
+if (design === 'band') {
+ctx.beginPath(); ctx.rect(0, 0, W, W); ctx.clip();
+var scB = (mode === 'cover' ? Math.max(W / iw, W / ih) : Math.min(W / iw, W / ih)) * zoom;
+ctx.drawImage(photo, cx - iw * scB / 2 + offX * W, cy - ih * scB / 2 + offY * W, iw * scB, ih * scB);
+} else {
+ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+var base = mode === 'cover' ? (2 * R) / Math.min(iw, ih) : rIn / (0.5 * Math.sqrt(iw * iw + ih * ih));
+var sc = base * zoom;
+ctx.drawImage(photo, cx - iw * sc / 2 + offX * W, cy - ih * sc / 2 + offY * W, iw * sc, ih * sc);
+}
 ctx.restore();
 } else {
 ctx.fillStyle = '#eff1ea';
-ctx.beginPath(); ctx.arc(540, 540, 360, 0, Math.PI * 2); ctx.fill();
+if (design === 'band') ctx.fillRect(0, 0, W, W);
+else { ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2); ctx.fill(); }
 ctx.fillStyle = '#46523c';
-ctx.font = '700 44px "Noto Sans JP", sans-serif';
-ctx.textAlign = 'center';
-ctx.fillText('写真を選んでください', 540, 555);
+ctx.font = '700 ' + Math.round(44 * u) + 'px "Noto Sans JP", sans-serif';
+ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ctx.fillText('写真を選んでください', cx, cy);
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+}
+if (design !== 'band') {
+var ring = currentRing();
+if (ring) ctx.drawImage(ring, 0, 0, W, W);
+}
+if (design !== 'ring') {
+var bandH = H - W;
+ctx.fillStyle = bandColor; ctx.fillRect(0, W, W, bandH);
+var raw = bandText && bandText.value && bandText.value.trim() ? bandText.value : '大阪副首都構想を応援しています';
+var fit = imgFitWrap(ctx, raw, '700', '"M PLUS Rounded 1c", sans-serif', W - Math.round(72 * u), bandH - Math.round(14 * u), Math.round(52 * u), 16, 1.25);
+ctx.fillStyle = lumTextColor(bandColor);
+ctx.font = '700 ' + fit.size + 'px "M PLUS Rounded 1c", sans-serif';
+ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+var totalH = fit.lines.length * fit.size * 1.25;
+var y0 = W + (bandH - totalH) / 2 + fit.size * 0.98;
+fit.lines.forEach(function (ln, i) { ctx.fillText(ln, cx, y0 + i * fit.size * 1.25); });
 ctx.textAlign = 'left';
 }
-loadImgCached('ring-frame.png').then(function (ring) {
-ctx.drawImage(ring, 0, 0, 1080, 1080);
-ctx.save();
-ctx.translate(fOff.x, fOff.y);
-ctx.fillStyle = '#00693a'; ctx.fillRect(0, 1120, 1080, 120);
-ctx.fillStyle = '#ffffff';
-ctx.textAlign = 'center';
-/* 帯の文字は利用者の入力どおりの改行で描きます（自動折り返しなし） */
-var bandLines = (bandText && bandText.value ? bandText.value : '大阪副首都構想を応援しています').split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
-if (!bandLines.length) bandLines = ['大阪副首都構想を応援しています'];
-var bSize = 52;
-ctx.font = '700 ' + bSize + 'px "M PLUS Rounded 1c", sans-serif';
-while (bSize > 24) {
-var bOk = bandLines.length * bSize * 1.25 <= 108;
-if (bOk) { for (var bi = 0; bi < bandLines.length; bi++) { if (ctx.measureText(bandLines[bi]).width > 1000) { bOk = false; break; } } }
-if (bOk) break;
-bSize -= 2;
-ctx.font = '700 ' + bSize + 'px "M PLUS Rounded 1c", sans-serif';
 }
-var bTop = 1120 + (120 - bandLines.length * bSize * 1.25) / 2;
-bandLines.forEach(function (ln, i) { ctx.fillText(ln, 540, bTop + bSize * 0.95 + i * bSize * 1.25); });
-ctx.textAlign = 'left';
-ctx.restore();
-});
+function syncFields() {
+var design = designSel.value;
+var bandFields = document.getElementById('frame-band-fields');
+var bandColorRow = document.getElementById('frame-band-color-row');
+var ringColorRow = document.getElementById('frame-ring-color-row');
+if (bandFields) bandFields.style.display = design === 'ring' ? 'none' : '';
+if (bandColorRow) bandColorRow.style.display = design === 'ring' ? 'none' : '';
+if (ringColorRow) ringColorRow.style.display = design === 'band' ? 'none' : '';
 }
+function resetTransform() {
+zoom = 1; offX = 0; offY = 0;
+if (zoomInput) zoomInput.value = '100';
+if (zoomLabel) zoomLabel.textContent = '100%';
+}
+function setZoom(z) {
+zoom = Math.max(0.5, Math.min(3, z));
+var pct = Math.round(zoom * 100);
+if (zoomInput) zoomInput.value = String(pct);
+if (zoomLabel) zoomLabel.textContent = pct + '%';
+}
+if (zoomInput) zoomInput.addEventListener('input', function () {
+zoom = parseInt(zoomInput.value, 10) / 100;
+if (zoomLabel) zoomLabel.textContent = zoomInput.value + '%';
 draw();
+});
+function setMode(next) {
+if (mode === next) return;
+mode = next;
+if (modeCoverBtn) modeCoverBtn.setAttribute('aria-pressed', mode === 'cover' ? 'true' : 'false');
+if (modeContainBtn) modeContainBtn.setAttribute('aria-pressed', mode === 'contain' ? 'true' : 'false');
+resetTransform();
+draw();
+}
+if (modeCoverBtn) modeCoverBtn.addEventListener('click', function () { setMode('cover'); });
+if (modeContainBtn) modeContainBtn.addEventListener('click', function () { setMode('contain'); });
+if (resetBtn) resetBtn.addEventListener('click', function () { resetTransform(); draw(); });
+designSel.addEventListener('change', function () { syncFields(); draw(); });
+sizeSel.addEventListener('change', draw);
 if (bandText) bandText.addEventListener('input', draw);
-fileInput.addEventListener('change', function () {
-var f = fileInput.files && fileInput.files[0];
-if (!f) return;
-var url = URL.createObjectURL(f);
+var ringSw = wireSwatches('frame-ring-swatches', function (hex) {
+ringChoice = hex;
+var ci = document.getElementById('frame-ring-color');
+if (ci && hex !== 'orig') ci.value = hex;
+draw();
+});
+var ringCi = document.getElementById('frame-ring-color');
+if (ringCi) ringCi.addEventListener('input', function () { ringChoice = ringCi.value; if (ringSw) ringSw.mark(null); draw(); });
+var bandSw = wireSwatches('frame-band-swatches', function (hex) {
+bandColor = hex;
+var ci = document.getElementById('frame-band-color');
+if (ci) ci.value = hex;
+draw();
+});
+var bandCi = document.getElementById('frame-band-color');
+if (bandCi) bandCi.addEventListener('input', function () { bandColor = bandCi.value; if (bandSw) bandSw.mark(null); draw(); });
+function loadPhoto(file) {
+if (!file) return;
+var url = URL.createObjectURL(file);
+function useImage(img) {
+photo = img;
+resetTransform();
+dl.disabled = false;
+if (note) note.textContent = 'ドラッグで位置、スライダーやピンチで大きさを調整できます。できたら「PNGで保存」を押してください。';
+draw();
+}
+var used = false;
+function fallback() {
+if (used) return;
+used = true;
 var im = new Image();
-im.onload = function () { photo = im; draw(); dl.disabled = false;};
+im.onload = function () { URL.revokeObjectURL(url); useImage(im); };
+im.onerror = function () {
+URL.revokeObjectURL(url);
+var st = document.getElementById('frame-share-status');
+if (st) st.textContent = 'その画像は読み込めませんでした。別の写真で試してください。';
+};
 im.src = url;
+}
+if (window.createImageBitmap) {
+try {
+createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) { URL.revokeObjectURL(url); useImage(bmp); }).catch(fallback);
+} catch (e) { fallback(); }
+} else fallback();
+}
+fileInput.addEventListener('change', function () { loadPhoto(fileInput.files && fileInput.files[0]); fileInput.value = ''; });
+/* ドラッグ＆ピンチで写真の位置・大きさを調整 */
+var pointers = new Map();
+var dragStart = null, pinchStart = null;
+function canvasPos(e) {
+var r = canvas.getBoundingClientRect();
+return { x: (e.clientX - r.left) / Math.max(1, r.width), y: (e.clientY - r.top) / Math.max(1, r.height) };
+}
+function clampOff(v) { return Math.max(-0.6, Math.min(0.6, v)); }
+canvas.addEventListener('pointerdown', function (e) {
+if (!photo) return;
+try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+pointers.set(e.pointerId, canvasPos(e));
+if (pointers.size === 1) { dragStart = { pos: canvasPos(e), offX: offX, offY: offY }; pinchStart = null; }
+else if (pointers.size === 2) {
+var pts = Array.from(pointers.values());
+pinchStart = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), zoom: zoom };
+dragStart = null;
+}
+e.preventDefault();
 });
-dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-frame.png');});
+canvas.addEventListener('pointermove', function (e) {
+if (!photo || !pointers.has(e.pointerId)) return;
+pointers.set(e.pointerId, canvasPos(e));
+if (pinchStart && pointers.size === 2) {
+var pts = Array.from(pointers.values());
+var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+if (pinchStart.dist > 0) setZoom(pinchStart.zoom * dist / pinchStart.dist);
+draw();
+} else if (dragStart && pointers.size === 1) {
+var p = canvasPos(e);
+offX = clampOff(dragStart.offX + (p.x - dragStart.pos.x));
+offY = clampOff(dragStart.offY + (p.y - dragStart.pos.y));
+draw();
+}
+});
+function endPointer(e) {
+pointers.delete(e.pointerId);
+if (pointers.size === 0) { dragStart = null; pinchStart = null; }
+else if (pointers.size === 1) {
+var p = Array.from(pointers.values())[0];
+dragStart = { pos: p, offX: offX, offY: offY };
+pinchStart = null;
+}
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-frame.png'); });
 wireCanvasShare(document.getElementById('frame-x-post'), document.getElementById('frame-ig-share'), document.getElementById('frame-share-status'), canvas, 'osaka-fukushuto-frame.png', function () {
-return toolPostText('応援フレームメーカー', '写真に渦巻きの輪っかフレームと「' + (bandText && bandText.value ? bandText.value.replace(/\n/g, ' ') : '大阪副首都構想を応援しています') + '」の帯を付けた画像です。', ITEM_SHARE_BASE + '#tool-frame');
+var designLabel = designSel.value === 'ring' ? '輪っかだけ（円形）' : (designSel.value === 'band' ? '帯だけ' : '輪っか＋応援メッセージ帯');
+return toolPostText('輪っかフレームメーカー', '写真に渦巻きの輪っかフレームを付けた画像です（デザイン：' + designLabel + '）。輪っかと帯の色も変えられます。', ITEM_SHARE_BASE + '#tool-frame');
 });
-attachTextDrag(canvas, fOff, draw);
+syncFields();
+draw();
 })();
 
 /* ---------- 暮らしチェッカー＋投票チェック ---------- */
@@ -2725,7 +3154,7 @@ ctx.restore();
 if (bg.indexOf('color:') === 0) {
 var col = bg.slice(6);
 ctx.fillStyle = col; ctx.fillRect(0, 0, W, H);
-overlay(col === '#f7f7f4');
+overlay(isLightHex(col));
 } else if (bg === 'upload') {
 if (wpUploadImg) {
 drawCover(ctx, wpUploadImg, 0, 0, W, H);
@@ -2760,6 +3189,15 @@ im.src = URL.createObjectURL(f);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-wallpaper.png');});
 wireCanvasShare(document.getElementById('wp-x-post'), document.getElementById('wp-ig-share'), document.getElementById('wp-share-status'), canvas, 'osaka-fukushuto-wallpaper.png', function () {
 return toolPostText('スマホ壁紙メーカー', '「' + currentMsg().replace(/\n/g, ' ') + '」の応援メッセージ入り壁紙です。', ITEM_SHARE_BASE + '#tool-wallpaper');
+});
+var wpBgColor = document.getElementById('wp-bgcolor');
+if (wpBgColor) wpBgColor.addEventListener('input', function () {
+var v = 'color:' + wpBgColor.value;
+var found = false;
+for (var i = 0; i < bgSel.options.length; i++) { if (bgSel.options[i].value === v) { found = true; break; } }
+if (!found) { var o = document.createElement('option'); o.value = v; o.textContent = '色：自由に選んだ色'; bgSel.appendChild(o); }
+bgSel.value = v;
+draw();
 });
 attachTextDrag(canvas, wpOff, draw);
 draw();
@@ -3362,11 +3800,12 @@ var ctx = canvas.getContext('2d');
 var W = 1200, H = 630;
 var state = null;
 var cdOff = { x: 0, y: 0 };
+var cdAccent = null;
 function draw() {
 var days = imgDaysToVote();
 if (label) label.textContent = String(days);
 var v = bgSel.value;
-var light = v === 'color:#f7f7f4' || v === 'none';
+var light = v === 'none' || (v.indexOf('color:') === 0 && isLightHex(v.slice(6)));
 if (v === 'none') {
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 } else if (v.indexOf('color:') === 0) {
@@ -3386,7 +3825,7 @@ return;
 ctx.save();
 ctx.translate(cdOff.x, cdOff.y);
 var main = light ? IMG_INK : '#ffffff';
-var accent = light ? IMG_DEEP : IMG_YELLOW;
+var accent = cdAccent || (light ? IMG_DEEP : IMG_YELLOW);
 ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 ctx.fillStyle = accent;
 ctx.font = '800 40px ' + IMG_HEAD_FONT;
@@ -3426,6 +3865,9 @@ ctx.restore();
 imgNote(ctx, W, H, light);
 ctx.textAlign = 'left';
 }
+var cdAccentSw = wireSwatches('cdimg-swatches', function (hex) { cdAccent = hex === 'auto' ? null : hex; var ci = document.getElementById('cdimg-color'); if (ci && cdAccent) ci.value = cdAccent; draw(); });
+var cdAccentCi = document.getElementById('cdimg-color');
+if (cdAccentCi) cdAccentCi.addEventListener('input', function () { cdAccent = cdAccentCi.value; if (cdAccentSw) cdAccentSw.mark(null); draw(); });
 state = imgPhotoState(bgSel, fileInput, draw);
 if (msgInput) msgInput.addEventListener('input', draw);
 attachTextDrag(canvas, cdOff, draw);
@@ -3449,11 +3891,12 @@ var ctx = canvas.getContext('2d');
 var W = 1200, H = 630;
 var bgState = null;
 var rOff = { x: 0, y: 0 };
+var reasonBand = '#00693a';
 function draw() {
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 var hasBg = drawCardBg(ctx, bgState, W, H);
-ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 118);
-ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 118, W, 8);
+ctx.fillStyle = reasonBand; ctx.fillRect(0, 0, W, 118);
+ctx.fillStyle = reasonBand === '#00693a' ? IMG_VIVID : mixHex(reasonBand, '#ffffff', 0.38); ctx.fillRect(0, 118, W, 8);
 if (hasBg) cardPanel(ctx, 32, 142, W - 64, H - 142 - 20);
 ctx.fillStyle = '#ffffff';
 ctx.font = '800 42px ' + IMG_HEAD_FONT;
@@ -3483,6 +3926,9 @@ el.addEventListener('input', draw);
 el.addEventListener('change', draw);
 });
 sel.addEventListener('change', function () { free.value = sel.value; draw(); });
+var reasonBandSw = wireSwatches('reason-swatches', function (hex) { reasonBand = hex; var ci = document.getElementById('reason-color'); if (ci) ci.value = hex; draw(); });
+var reasonBandCi = document.getElementById('reason-color');
+if (reasonBandCi) reasonBandCi.addEventListener('input', function () { reasonBand = reasonBandCi.value; if (reasonBandSw) reasonBandSw.mark(null); draw(); });
 bgState = cardBgState(document.getElementById('reason-bg'), document.getElementById('reason-file'), draw);
 attachTextDrag(canvas, rOff, draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-reason.png'); });
@@ -3698,6 +4144,7 @@ sel.appendChild(o);
 });
 var bgState = null;
 var qOff = { x: 0, y: 0 };
+var qacardBand = '#00693a';
 function currentQA() {
 var item = QA_CARDS[parseInt(sel.value, 10) || 0];
 return {
@@ -3710,8 +4157,8 @@ var item = QA_CARDS[parseInt(sel.value, 10) || 0];
 var qa = currentQA();
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 var hasBg = drawCardBg(ctx, bgState, W, H);
-ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
-ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
+ctx.fillStyle = qacardBand; ctx.fillRect(0, 0, W, 92);
+ctx.fillStyle = qacardBand === '#00693a' ? IMG_VIVID : mixHex(qacardBand, '#ffffff', 0.38); ctx.fillRect(0, 92, W, 7);
 if (hasBg) cardPanel(ctx, 32, 115, W - 64, H - 115 - 16);
 ctx.fillStyle = '#ffffff';
 ctx.font = '800 34px ' + IMG_HEAD_FONT;
@@ -3724,7 +4171,7 @@ ctx.textAlign = 'left';
 ctx.save();
 ctx.translate(qOff.x, qOff.y);
 var qFit = imgFitLines(ctx, qa.q, '800', IMG_HEAD_FONT, W - 96, 130, 42, 24, 1.35);
-ctx.fillStyle = IMG_DEEP;
+ctx.fillStyle = qacardBand;
 ctx.font = '800 ' + qFit.size + 'px ' + IMG_HEAD_FONT;
 var y = 99 + 56;
 qFit.lines.forEach(function (ln) { ctx.fillText(ln, 48, y); y += qFit.size * 1.35; });
@@ -3748,6 +4195,9 @@ sel.addEventListener('change', function () { syncQATexts(); draw(); });
 if (qText) qText.addEventListener('input', draw);
 if (aText) aText.addEventListener('input', draw);
 syncQATexts();
+var qacardBandSw = wireSwatches('qacard-swatches', function (hex) { qacardBand = hex; var ci = document.getElementById('qacard-color'); if (ci) ci.value = hex; draw(); });
+var qacardBandCi = document.getElementById('qacard-color');
+if (qacardBandCi) qacardBandCi.addEventListener('input', function () { qacardBand = qacardBandCi.value; if (qacardBandSw) qacardBandSw.mark(null); draw(); });
 bgState = cardBgState(document.getElementById('qacard-bg'), document.getElementById('qacard-file'), draw);
 window.__qacardBgState = bgState;
 attachTextDrag(canvas, qOff, draw);
@@ -3772,6 +4222,7 @@ var ctx = canvas.getContext('2d');
 var W = 1500, H = 500;
 var state = null;
 var hOff = { x: 0, y: 0 };
+var headCustom = false, headBandColor = '#00693a', headTextColor = '#ffffff';
 function draw() {
 if (photoSel.value === 'none') {
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
@@ -3789,8 +4240,9 @@ return;
 var headLines = (headInput.value || '').split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
 if (headLines.length) {
 var st = styleSel.value;
-var band = st === 'gw' ? '#ffffff' : IMG_DEEP;
+var band = st === 'gw' ? '#ffffff' : (st === 'kb' ? '#1d2417' : (st === 'ob' ? '#dd7a08' : (st === 'pb' ? '#d6337f' : IMG_DEEP)));
 var fg = st === 'gw' ? IMG_VIVID : (st === 'yg' ? IMG_YELLOW : '#ffffff');
+if (headCustom) { band = headBandColor; fg = headTextColor; }
 /* 見出しは利用者の入力どおりの改行で描きます（自動折り返しなし） */
 var size = 92;
 function headMaxW() {
@@ -3819,7 +4271,11 @@ imgNote(ctx, W, H, false);
 }
 state = imgPhotoState(photoSel, fileInput, draw);
 headInput.addEventListener('input', draw);
-styleSel.addEventListener('change', draw);
+styleSel.addEventListener('change', function () { headCustom = false; draw(); });
+var hbc = document.getElementById('header-band-color');
+if (hbc) hbc.addEventListener('input', function () { headBandColor = hbc.value; headCustom = true; draw(); });
+var htc = document.getElementById('header-text-color');
+if (htc) htc.addEventListener('input', function () { headTextColor = htc.value; headCustom = true; draw(); });
 attachTextDrag(canvas, hOff, draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-header.png'); });
 wireCanvasShare(document.getElementById('header-x-post'), document.getElementById('header-ig-share'), document.getElementById('header-share-status'), canvas, 'osaka-fukushuto-header.png', function () {
@@ -3829,7 +4285,7 @@ return toolPostText('SNSヘッダー画像メーカー', head ? '「' + head + '
 draw();
 })();
 
-/* ---------- チラシ・輪っかフレーム（別ページ）のシェア（v3.11） ---------- */
+/* ---------- チラシ（別ページ）のシェア（v3.11） ---------- */
 (function () {
 var flyerText = contentPostText('flyer', 'サイトの要点をまとめたA4チラシ（1枚）です。家族や知人に渡して広められます。', ITEM_SHARE_BASE + '#tool-flyer');
 var fx = document.getElementById('flyer-x');
@@ -3878,25 +4334,6 @@ if (st) st.textContent = '画像を保存し、キャプションをコピーし
 });
 });
 });
-var ringText = contentPostText('frame', '写真の周りに青・緑・オレンジの3色の渦巻きの輪っかが付く、応援フレームです。', ITEM_SHARE_BASE + '#tool');
-var rx = document.getElementById('ringtool-x');
-if (rx) rx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ringText);
-var rc = document.getElementById('ringtool-copy');
-if (rc) { rc.setAttribute('data-copy', ringText); rc.setAttribute('data-orig', rc.innerHTML); }
-var rig = document.getElementById('ringtool-ig');
-if (rig) rig.addEventListener('click', function () {
-copyTextAuto(ringText);
-window.open('https://www.instagram.com/', '_blank', 'noopener');
-var st = document.getElementById('ringtool-status');
-if (st) st.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。フレームを付けた写真を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
-});
-var rtt = document.getElementById('ringtool-tt');
-if (rtt) rtt.addEventListener('click', function () {
-copyTextAuto(ringText);
-window.open('https://www.tiktok.com/', '_blank', 'noopener');
-var st = document.getElementById('ringtool-status');
-if (st) st.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。フレームを付けた写真を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
-});
 })();
 
 /* ---------- 動画輪っかメーカー ----------
@@ -3925,7 +4362,25 @@ var vid = document.createElement('video');
 vid.playsInline = true;
 vid.preload = 'auto';
 var ringImg = null;
-loadImgCached('ring-frame.png').then(function (im) { ringImg = im; drawOnce(); }).catch(function () {});
+var vrRingOrig = null, vrRingChoice = 'orig', vrRingTinted = null, vrRingTintHex = '';
+loadImgCached('ring-frame.png').then(function (im) { vrRingOrig = im; ringImg = im; drawOnce(); }).catch(function () {});
+function vrApplyRing() {
+if (!vrRingOrig) return;
+if (vrRingChoice === 'orig') ringImg = vrRingOrig;
+else {
+if (vrRingTintHex !== vrRingChoice) { vrRingTinted = tintRingImage(vrRingOrig, vrRingChoice); vrRingTintHex = vrRingChoice; }
+ringImg = vrRingTinted;
+}
+drawOnce();
+}
+var vrSw = wireSwatches('vr-swatches', function (hex) {
+vrRingChoice = hex;
+var ci = document.getElementById('vr-ring-color');
+if (ci && hex !== 'orig') ci.value = hex;
+vrApplyRing();
+});
+var vrCi = document.getElementById('vr-ring-color');
+if (vrCi) vrCi.addEventListener('input', function () { vrRingChoice = vrCi.value; if (vrSw) vrSw.mark(null); vrApplyRing(); });
 var rafId = null;
 var recording = false;
 var recorder = null;
@@ -4629,6 +5084,7 @@ head.appendChild(wrap);
         var flyerBgImg = null;
         var flyerBgSrc = '';
         var flyerOff = { x: 0, y: 0 };
+        var flyerBand = '#00693a';
         function loadFlyerBg() {
           var src = fBg ? fBg.value : 'none';
           if (src === 'upload') { if (flyerBgSrc !== 'upload') flyerBgImg = null; drawFlyer(); return; }
@@ -4737,7 +5193,7 @@ head.appendChild(wrap);
             ctx.fill();
           }
           /* 見出し帯 */
-          ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 250);
+          ctx.fillStyle = flyerBand; ctx.fillRect(0, 0, W, 250);
           ctx.fillStyle = IMG_YELLOW; ctx.fillRect(0, 250, W, 10);
           ctx.fillStyle = '#ffffff';
           ctx.font = '700 30px ' + IMG_BODY_FONT;
@@ -4757,7 +5213,7 @@ head.appendChild(wrap);
           items.forEach(function (it) {
             if (y > footerTop - 60) return;
             if (it.t) {
-              ctx.fillStyle = IMG_DEEP;
+              ctx.fillStyle = flyerBand;
               ctx.font = '800 ' + ts2 + 'px ' + IMG_HEAD_FONT;
               ctx.fillText('■ ' + it.t, M, y + ts2);
               y += ts2 * 1.3 + 6;
@@ -4769,7 +5225,7 @@ head.appendChild(wrap);
           });
           ctx.restore();
           /* フッター（QR＋非公式注記は固定） */
-          ctx.fillStyle = IMG_DEEP; ctx.fillRect(M, fy, CW, 4);
+          ctx.fillStyle = flyerBand; ctx.fillRect(M, fy, CW, 4);
           drawQR(ctx, M, fy + 34, 190);
           var tx = M + 224;
           ctx.fillStyle = IMG_INK;
@@ -4793,6 +5249,10 @@ head.appendChild(wrap);
           fItems.value = t.items.map(function (it) { return it[0] + '：' + it[1]; }).join('\n');
           drawFlyer();
         }
+        var flyerBandSw = wireSwatches('flyer-swatches', function (hex) { flyerBand = hex; var ci = document.getElementById('flyer-color'); if (ci) ci.value = hex; drawFlyer(); });
+        var flyerBandCi = document.getElementById('flyer-color');
+if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand = flyerBandCi.value; if (flyerBandSw) flyerBandSw.mark(null); drawFlyer(); });
+
         if (fCanvas && fTpl && fHead && fLead && fItems) {
           fTpl.addEventListener('change', applyFlyerTemplate);
           if (fBg) fBg.addEventListener('change', loadFlyerBg);
@@ -4827,8 +5287,7 @@ head.appendChild(wrap);
         /* ---------- 4. 各ツールの紹介シェア ---------- */
         var TOOL_INTROS = {
           'tool-gen': ['SNS投稿文ジェネレーター', 'テーマを選ぶだけで、大阪副首都構想の応援投稿文が自動で作れます。'],
-          'tool-ring': ['輪っかフレームメーカー', '写真に青・緑・オレンジ3色の渦巻き輪っかを付けて、円いっぱい・外側は真っ白の応援アイコンが作れます。'],
-          'tool-frame': ['応援フレームメーカー', '写真に青・緑・オレンジ3色の渦巻き輪っかフレームを付けて、応援画像が作れます。'],
+          'tool-frame': ['輪っかフレームメーカー', '写真に渦巻きの輪っかフレームを付けられます。デザインは輪っか＋帯／輪っかだけ（円形）／帯だけの3種類で、輪っかと帯の色も変えられます。'],
           'tool-videoring': ['動画輪っかメーカー', '動画に回る輪っかを焼き込んで、応援動画が作れます。'],
           'tool-videokit': ['動画作成キット', '自分の写真でスライドショー形式の応援動画が作れます。テロップとBGM入りで、処理はブラウザ内だけです。'],
           'tool-gifkit': ['GIF作成キット', '自分の写真から、パラパラ切り替わるアニメーションGIFが作れます。処理はブラウザ内だけです。'],
@@ -5372,252 +5831,6 @@ head.appendChild(wrap);
 })();
 </script>
 <script>
-/* ========= 輪っかフレームメーカー（v3.71） =========
-   別アプリ「大阪副首都構想輪っかフレーム」と同じ仕様を、サイト内で完結させたもの。
-   写真に3色の渦巻き輪っかを付け、写真は円いっぱい・外側は真っ白、PNGで保存できます。
-   処理はすべてこの端末のブラウザ内（canvas）で完結し、写真が外部に送信されることはありません。
-   輪っかの絵は ring.jpg（934×883）を使い、白い部分を抜いて重ねます（実測ジオメトリは別アプリと同一）。 */
-(function () {
-  var FRAME = { w: 934, h: 883, cx: 456, cy: 442, rIn: 331, rOut: 415 };
-  var canvas = document.getElementById('ringm-canvas');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var fileInput = document.getElementById('ringm-file');
-  var zoomInput = document.getElementById('ringm-zoom');
-  var zoomLabel = document.getElementById('ringm-zoom-label');
-  var modeCoverBtn = document.getElementById('ringm-mode-cover');
-  var modeContainBtn = document.getElementById('ringm-mode-contain');
-  var downloadBtn = document.getElementById('ringm-download');
-  var resetBtn = document.getElementById('ringm-reset');
-  var note = document.getElementById('ringm-note');
-  var status = document.getElementById('ringm-status');
-
-  var ringCanvas = null;
-  var photo = null;
-  var mode = 'cover';
-  var zoom = 1;
-  var offX = 0, offY = 0;
-
-  function buildRing() {
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      img.onload = function () {
-        var c = document.createElement('canvas');
-        c.width = img.naturalWidth;
-        c.height = img.naturalHeight;
-        var cctx = c.getContext('2d');
-        cctx.drawImage(img, 0, 0);
-        var imageData;
-        try { imageData = cctx.getImageData(0, 0, c.width, c.height); } catch (e) { reject(e); return; }
-        var d = imageData.data;
-        for (var i = 0; i < d.length; i += 4) {
-          var m = Math.min(d[i], d[i + 1], d[i + 2]);
-          var a = 255 - m;
-          if (a < 26) { d[i + 3] = 0; continue; }
-          var a2 = Math.round((a - 26) / (255 - 26) * 255);
-          var af = a2 / 255;
-          d[i]     = Math.max(0, Math.min(255, Math.round((d[i]     - (1 - af) * 255) / af)));
-          d[i + 1] = Math.max(0, Math.min(255, Math.round((d[i + 1] - (1 - af) * 255) / af)));
-          d[i + 2] = Math.max(0, Math.min(255, Math.round((d[i + 2] - (1 - af) * 255) / af)));
-          d[i + 3] = a2;
-        }
-        cctx.putImageData(imageData, 0, 0);
-        ringCanvas = c;
-        resolve();
-      };
-      img.onerror = reject;
-      img.src = 'ring.jpg';
-    });
-  }
-
-  function draw(targetCtx, S) {
-    var cx = S / 2, cy = S / 2;
-    var rOut = S * 0.49;
-    var rIn = rOut * FRAME.rIn / FRAME.rOut;
-    var k = rOut / FRAME.rOut;
-    targetCtx.save();
-    targetCtx.fillStyle = '#ffffff';
-    targetCtx.fillRect(0, 0, S, S);
-    if (photo) {
-      var iw = photo.width, ih = photo.height;
-      var base = (mode === 'cover')
-        ? (2 * rOut) / Math.min(iw, ih)
-        : rIn / (0.5 * Math.sqrt(iw * iw + ih * ih));
-      var sc = base * zoom;
-      var w = iw * sc, h = ih * sc;
-      targetCtx.save();
-      targetCtx.beginPath();
-      targetCtx.arc(cx, cy, rOut, 0, Math.PI * 2);
-      targetCtx.clip();
-      targetCtx.drawImage(photo, cx - w / 2 + offX * S, cy - h / 2 + offY * S, w, h);
-      targetCtx.restore();
-    } else {
-      targetCtx.beginPath();
-      targetCtx.arc(cx, cy, rIn, 0, Math.PI * 2);
-      targetCtx.fillStyle = '#eef3f6';
-      targetCtx.fill();
-      targetCtx.fillStyle = '#8fa5b3';
-      targetCtx.font = '700 ' + Math.round(S * 0.042) + 'px "M PLUS Rounded 1c", sans-serif';
-      targetCtx.textAlign = 'center';
-      targetCtx.textBaseline = 'middle';
-      targetCtx.fillText('ここに写真が入ります', cx, cy);
-    }
-    if (ringCanvas) {
-      targetCtx.drawImage(ringCanvas, cx - FRAME.cx * k, cy - FRAME.cy * k, FRAME.w * k, FRAME.h * k);
-    }
-    targetCtx.restore();
-  }
-  function render() { draw(ctx, canvas.width); }
-
-  function resetTransform() {
-    zoom = 1; offX = 0; offY = 0;
-    zoomInput.value = '100';
-    zoomLabel.textContent = '100%';
-  }
-  function setZoom(z) {
-    zoom = Math.max(0.5, Math.min(3, z));
-    var pct = Math.round(zoom * 100);
-    zoomInput.value = String(pct);
-    zoomLabel.textContent = pct + '%';
-  }
-
-  function loadPhoto(file) {
-    if (!file) return;
-    var url = URL.createObjectURL(file);
-    function useImage(img) {
-      photo = img;
-      resetTransform();
-      downloadBtn.disabled = false;
-      if (note) note.textContent = 'ドラッグで位置、スライダーやピンチで大きさを調整できます。できたら「PNGで保存」を押してください。';
-      if (status) status.textContent = '';
-      render();
-    }
-    var used = false;
-    function fallback() {
-      if (used) return;
-      used = true;
-      var img = new Image();
-      img.onload = function () { useImage(img); };
-      img.onerror = function () {
-        URL.revokeObjectURL(url);
-        if (status) status.textContent = 'その画像は読み込めませんでした。別の写真で試してください。';
-      };
-      img.src = url;
-    }
-    if (window.createImageBitmap) {
-      try {
-        createImageBitmap(file, { imageOrientation: 'from-image' })
-          .then(function (bmp) { URL.revokeObjectURL(url); useImage(bmp); })
-          .catch(fallback);
-      } catch (e) { fallback(); }
-    } else fallback();
-  }
-  fileInput.addEventListener('change', function () {
-    loadPhoto(fileInput.files && fileInput.files[0]);
-    fileInput.value = '';
-  });
-
-  zoomInput.addEventListener('input', function () {
-    zoom = parseInt(zoomInput.value, 10) / 100;
-    zoomLabel.textContent = zoomInput.value + '%';
-    render();
-  });
-  function setMode(next) {
-    if (mode === next) return;
-    mode = next;
-    modeCoverBtn.setAttribute('aria-pressed', mode === 'cover' ? 'true' : 'false');
-    modeContainBtn.setAttribute('aria-pressed', mode === 'contain' ? 'true' : 'false');
-    resetTransform();
-    render();
-  }
-  modeCoverBtn.addEventListener('click', function () { setMode('cover'); });
-  modeContainBtn.addEventListener('click', function () { setMode('contain'); });
-  resetBtn.addEventListener('click', function () { resetTransform(); render(); });
-
-  /* ドラッグ＆ピンチ */
-  var pointers = new Map();
-  var dragStart = null, pinchStart = null;
-  function canvasPos(e) {
-    var r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
-  }
-  function clampOff(v) { return Math.max(-0.6, Math.min(0.6, v)); }
-  canvas.addEventListener('pointerdown', function (e) {
-    if (!photo) return;
-    canvas.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, canvasPos(e));
-    if (pointers.size === 1) {
-      dragStart = { pos: canvasPos(e), offX: offX, offY: offY };
-      pinchStart = null;
-    } else if (pointers.size === 2) {
-      var pts = Array.from(pointers.values());
-      pinchStart = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), zoom: zoom };
-      dragStart = null;
-    }
-    e.preventDefault();
-  });
-  canvas.addEventListener('pointermove', function (e) {
-    if (!photo || !pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, canvasPos(e));
-    if (pinchStart && pointers.size === 2) {
-      var pts = Array.from(pointers.values());
-      var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchStart.dist > 0) setZoom(pinchStart.zoom * dist / pinchStart.dist);
-      render();
-    } else if (dragStart && pointers.size === 1) {
-      var p = canvasPos(e);
-      offX = clampOff(dragStart.offX + (p.x - dragStart.pos.x));
-      offY = clampOff(dragStart.offY + (p.y - dragStart.pos.y));
-      render();
-    }
-  });
-  function endPointer(e) {
-    pointers.delete(e.pointerId);
-    if (pointers.size === 0) { dragStart = null; pinchStart = null; }
-    else if (pointers.size === 1) {
-      var p = Array.from(pointers.values())[0];
-      dragStart = { pos: p, offX: offX, offY: offY };
-      pinchStart = null;
-    }
-  }
-  canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', endPointer);
-
-  downloadBtn.addEventListener('click', function () {
-    if (!photo) return;
-    var S = 2048;
-    var out = document.createElement('canvas');
-    out.width = S; out.height = S;
-    draw(out.getContext('2d'), S);
-    function save(blob) {
-      if (!blob) return;
-      if (typeof downloadBlob === 'function') downloadBlob(blob, 'osaka-fukushuto-wakka-frame.png');
-      else {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'osaka-fukushuto-wakka-frame.png';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-      }
-      if (status) status.textContent = 'PNGで保存しました。SNSのアイコンなどに使ってください。';
-    }
-    if (out.toBlob) out.toBlob(save, 'image/png');
-    else {
-      var a = document.createElement('a');
-      a.href = out.toDataURL('image/png');
-      a.download = 'osaka-fukushuto-wakka-frame.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-  });
-
-  buildRing().then(render).catch(function () { render(); });
-  render();
-})();
-</script>
-<script>
 /* ========= 内部リンクの開閉連動（v3.71で強化） =========
    目次・カード・ボタンなどのページ内リンク（#…）を押したとき、
    リンク先が閉じたセクション／道具／項目の中にあれば、先に開いてから移動します。
@@ -5752,7 +5965,7 @@ head.appendChild(wrap);
       var col = bg.slice(6);
       ctx.fillStyle = col;
       ctx.fillRect(0, 0, W, H);
-      overlay(col === '#f7f7f4');
+      overlay(isLightHex(col));
     } else if (bg === 'upload') {
       if (uploadImg) {
         drawCover(ctx, uploadImg, 0, 0, W, H);
@@ -5792,7 +6005,16 @@ head.appendChild(wrap);
   wireCanvasShare(document.getElementById('pcwp-x-post'), document.getElementById('pcwp-ig-share'), document.getElementById('pcwp-share-status'), canvas, 'osaka-fukushuto-pc-wallpaper.png', function () {
     return toolPostText('PC壁紙メーカー', '「' + currentMsg().replace(/\n/g, ' ') + '」の応援メッセージ入り、PC用（横長）の壁紙です。', ITEM_SHARE_BASE + '#tool-pcwallpaper');
   });
-  attachTextDrag(canvas, off, draw);
+  var pcwpBgColor = document.getElementById('pcwp-bgcolor');
+if (pcwpBgColor) pcwpBgColor.addEventListener('input', function () {
+var v = 'color:' + pcwpBgColor.value;
+var found = false;
+for (var i = 0; i < bgSel.options.length; i++) { if (bgSel.options[i].value === v) { found = true; break; } }
+if (!found) { var o = document.createElement('option'); o.value = v; o.textContent = '色：自由に選んだ色'; bgSel.appendChild(o); }
+bgSel.value = v;
+draw();
+});
+attachTextDrag(canvas, off, draw);
   draw();
 })();
 
@@ -5819,12 +6041,16 @@ head.appendChild(wrap);
   if (!fileInput || !canvas || !exportBtn) return;
   var ctx = canvas.getContext('2d');
   var W = 960, H = 540;
+  var vkColor = '#00693a';
   var imgs = [];
   var ringImg = null;
   var exportedBlob = null;
   var exportedName = 'osaka-fukushuto-slideshow.webm';
   var playing = false, recording = false, rafId = null, startAt = 0;
   loadImgCached('ring-frame.png').then(function (im) { ringImg = im; drawAt(0); });
+  var vkSw = wireSwatches('vk-swatches', function (hex) { vkColor = hex; var ci = document.getElementById('vk-color'); if (ci) ci.value = hex; if (!playing) drawAt(0); });
+  var vkCi = document.getElementById('vk-color');
+  if (vkCi) vkCi.addEventListener('input', function () { vkColor = vkCi.value; if (vkSw) vkSw.mark(null); if (!playing) drawAt(0); });
   function setStatus(m) { if (status) status.textContent = m; }
   function secPer() { return parseFloat(secSel.value) || 3; }
   function hasEnd() { return !!(endInput && endInput.value.trim()); }
@@ -5838,16 +6064,16 @@ head.appendChild(wrap);
   function drawEndCard(alpha) {
     ctx.save();
     if (alpha != null) ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#00693a';
+    ctx.fillStyle = vkColor;
     ctx.fillRect(0, 0, W, H);
     if (ringImg) ctx.drawImage(ringImg, W / 2 - 110, 80, 220, 220);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = lumTextColor(vkColor);
     ctx.font = '700 42px "M PLUS Rounded 1c", sans-serif';
     var lines = wrapTextLines(ctx, endInput.value.trim(), W - 160).slice(0, 3);
     lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, 396 + i * 54); });
     ctx.font = '400 24px "Noto Sans JP", sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillStyle = lumTextColor(vkColor) === '#ffffff' ? 'rgba(255,255,255,0.9)' : 'rgba(29,36,23,0.85)';
     ctx.fillText('大阪副首都構想 応援サイト（非公式）', W / 2, H - 28);
     ctx.textAlign = 'left';
     ctx.restore();
@@ -6094,6 +6320,7 @@ head.appendChild(wrap);
   var imgs = [];
   var gifBlob = null;
   var MAX_PHOTOS = 12;
+  var gkBand = null;
   function setStatus(m) { if (status) status.textContent = m; }
   fileInput.addEventListener('change', function () {
     var files = Array.prototype.slice.call(fileInput.files || []);
@@ -6115,6 +6342,10 @@ head.appendChild(wrap);
     });
     setStatus('写真を読み込んでいます…');
   });
+
+  var gkSw = wireSwatches('gk-swatches', function (hex) { gkBand = hex === 'auto' ? null : hex; var ci = document.getElementById('gk-color'); if (ci && gkBand) ci.value = gkBand; });
+  var gkCi = document.getElementById('gk-color');
+  if (gkCi) gkCi.addEventListener('input', function () { gkBand = gkCi.value; if (gkSw) gkSw.mark(null); });
 
   /* --- パレット作成（メディアンカット） --- */
   function buildPalette(frames) {
@@ -6282,9 +6513,9 @@ head.appendChild(wrap);
           drawCover(c2, im, 0, 0, W, H);
           if (text) {
             var bh = Math.max(36, Math.round(H * 0.13));
-            c2.fillStyle = 'rgba(0,0,0,0.55)';
+            c2.fillStyle = gkBand ? gkBand : 'rgba(0,0,0,0.55)';
             c2.fillRect(0, H - bh, W, bh);
-            c2.fillStyle = '#ffffff';
+            c2.fillStyle = gkBand ? lumTextColor(gkBand) : '#ffffff';
             c2.textAlign = 'center';
             var fs = Math.round(bh * 0.52);
             c2.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif';
@@ -6363,6 +6594,6 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=385"></script>
+<script src="seasonal.js?v=395"></script>
 </body>
 </html>
