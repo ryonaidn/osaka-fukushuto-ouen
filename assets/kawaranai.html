@@ -74,8 +74,11 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>変わらないこと</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">変わらないこと</span></nav>
+        <p class="page-band-title">いまここ：<strong>変わらないこと</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
@@ -83,6 +86,17 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#kawaranai">変わらないこと</a>
+        <a href="#kawaranai-1">窓口は今の区役所のまま</a>
+        <a href="#kawaranai-2">引っ越しは不要</a>
+        <a href="#kawaranai-3">住民票や証明書</a>
+        <a href="#kawaranai-4">市民税</a>
+        <a href="#kawaranai-5">ごみ収集</a>
+        <a href="#kawaranai-6">保育所・子育て支援</a>
+        <a href="#kawaranai-7">学校</a>
+        <a href="#kawaranai-8">高齢者福祉・見守り</a>
+        <a href="#kawaranai-9">消防・救急</a>
+        <a href="#kawaranai-10">公園・図書館などの施設</a>
+        <a href="#kawaranai-11">選挙の投票所</a>
         <a href="#myward">わたしの区はどうなる？</a>
       </div>
     </nav>
@@ -93,7 +107,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">安心</span>
           <h2>変わらないこと ― 暮らしは、今のまま続きます</h2>
-          <p>特別区になっても、<strong class="hl-g">毎日の暮らしの土台は変わりません</strong>。不安の大きい点を、協定書案と公式情報で確認できた範囲でまとめました（「協定書案では」と書いたものは、2026年の協定書案に基づく内容です）。</p>
+          <p>特別区になっても、<strong class="hl-g">毎日の暮らしの土台は変わりません</strong>。不安の大きい点を、協定書案と公式情報で確認できた範囲でまとめました。</p>
         </div>
         <figure class="media-figure reveal">
           <img src="kawaranai-illust.jpg" alt="イラスト：区役所の窓口で、高齢の女性と子連れの母親が、笑顔の職員に案内されている場面。窓の外には商店街と街路樹が見える" width="1400" height="933" loading="lazy" />
@@ -169,13 +183,13 @@
           <button type="button" class="share-btn tt" id="kawaranai-tt"><span>TikTok用に共有／保存</span></button>
         </div>
         <p class="share-status" id="kawaranai-status" aria-live="polite"></p>
-        <p class="note-small">「一覧カード」は、このセクションの要点を1枚（1200×630）にまとめた画像です。各項目のボタンからは、その項目だけを、マンガ・動画と同じ型の投稿文（簡単な文章＋リンク＋ハッシュタグ）で広められます。</p>
+        <p class="note-small">「一覧カード」は、このセクションの要点を1枚（1200×630）にまとめた画像です。各項目のボタンから、その項目だけを投稿文で広められます。</p>
       </section>
 <section id="myward">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">わたしの区</span>
           <h2>わたしの区はどうなる？</h2>
-          <p>今お住まいの行政区を選ぶと、2026年の協定書案ではどの特別区になるか、本庁舎はどこか、変わること・変わらないことの要点が分かります。結果は画像カードにして、X・Instagram・TikTokで共有できます。</p>
+          <p>今お住まいの行政区を選ぶと、どの特別区になるか・本庁舎・変わること／変わらないことが分かります。結果は画像カードで共有できます。</p>
         </div>
         <div class="form-row">
           <label>今お住まいの区（大阪市24区から選んでください）
@@ -219,6 +233,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -316,7 +331,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1760,5 +1775,38 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
 </body>
 </html>

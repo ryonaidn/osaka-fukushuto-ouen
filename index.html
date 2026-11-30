@@ -92,14 +92,18 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>トップ</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><span aria-current="page">トップ</span></nav>
+        <p class="page-band-title">いまここ：<strong>トップ</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#record-show">実績 ― 変わってきた大阪</a>
         <a href="#hitokoto">ひとことで言うと</a>
         <a href="#summary30">30秒まとめ</a>
         <a href="#press">発表記者会見</a>
@@ -117,9 +121,7 @@
           <div class="hero-text">
             <span class="hero-badge">非公式・応援サイト</span>
             <h1>大阪<span class="hl-blue">副首都</span>構想、<br />はじまる。</h1>
-            <p class="lead">
-              大阪市を4つの特別区に作り替え、府と市の重なりをなくして、浮いた分を暮らしに返す——それが「大阪副首都構想」です。是非を決めるのは、2027年4月11日（予定）の住民投票です。
-            </p>
+            <p class="lead">大阪市を4つの特別区に作り替え、府と市の重なりをなくして、浮いた分を暮らしに返す構想です。是非を決めるのは、2027年4月11日（予定）の住民投票です。</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="assets/concept.html#change">何が変わる？を見る</a>
               <a class="btn btn-ghost" href="assets/media.html#manga">マンガ庫で読む</a>
@@ -323,7 +325,7 @@
           <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
         </div>
         <p class="share-status" id="summary30-status" aria-live="polite"></p>
-        <p class="note-small">上のプレビューが、そのまま保存・共有されるカード画像（1200×630）です。プレビュー上の文字はドラッグ（タッチ・マウス）で動かせます。微調整ボタンと「位置をリセット」ボタンも使え、動かした位置は保存・共有する画像にもそのまま反映されます。上の欄で背景の写真も選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
+        <p class="note-small">プレビューが、そのまま保存・共有されるカード画像（1200×630）です。文字はドラッグで動かせます（微調整・リセットボタンつき）。背景の写真も上の欄で選べます。アップロードした写真は端末の中だけで処理され、外部に送られません。</p>
         <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="assets/qa.html#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 <div class="slot-grid video-embed" id="video-slot-intro"></div>
@@ -331,7 +333,7 @@
       <!-- 記者会見のライブ配信（YouTube「とこカイ」公式埋め込み） -->
       <div class="press-video reveal" id="press">
         <h2>大阪副首都構想 発表記者会見（2026年11月27日）</h2>
-        <p class="pv-lead">大阪副首都構想の協定書案が発表された、大阪維新の会の記者会見のライブ配信です。発表の場の様子を、そのままご覧いただけます。</p>
+        <p class="pv-lead">協定書案が発表された、大阪維新の会の記者会見のライブ配信です。</p>
         <div class="pv-player">
           <div class="yt-wrap">
             <iframe src="https://www.youtube.com/embed/bRJKF1VHCjk" title="【LIVE配信】2026年11月27日 大阪維新の会 記者会見（YouTube「とこカイ」）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -343,7 +345,7 @@
       <!-- 吉村洋文チャンネルの生配信（YouTube公式埋め込み） -->
       <div class="press-video reveal" id="live">
         <h2>新しい大阪の制度設計・今後の方向性（2026年11月27日 生配信）</h2>
-        <p class="pv-lead">吉村洋文・大阪府知事が、大阪副首都構想の制度設計と今後の方向性について語る生配信です。記者会見とあわせてご覧ください。</p>
+        <p class="pv-lead">吉村洋文知事が、構想の制度設計と今後の方向性を語る生配信です。</p>
         <div class="pv-player">
           <div class="yt-wrap">
             <iframe src="https://www.youtube.com/embed/9-aocz4-NSE" title="新しい大阪の制度設計・今後の方向性（吉村洋文チャンネル／YouTube）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -359,7 +361,7 @@
       </div>
 <div class="cta-box reveal" id="cta">
         <h2>2027年4月11日（予定）、住民投票へ。<br />未来の大阪を、一緒に選びましょう</h2>
-        <p>大阪副首都構想の是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。変わるのは仕組みだけではありません。成長の力を、身近な暮らしの良さに変えていくための選択です。</p>
+        <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
         <div class="cta-points">
           <div class="cta-point">
             <strong>ムダをなくし、成長へ集中</strong>
@@ -564,7 +566,7 @@
 
 <div class="hub-strip reveal" id="hub">
         <h2>最新情報を追うならここ</h2>
-        <p>このサイトは、大阪副首都構想・大阪都構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で、動きは報道で追い、意見は公式アンケートから届けられます。</p>
+        <p>構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で確認できます。</p>
         <p class="note-small">各セクションは、見出しの下にある大きな「内容を開く」ボタンで開いて読めます。</p>
         <div class="hub-links">
           <a class="hub-link" href="assets/kawaranai.html#kawaranai">
@@ -597,10 +599,15 @@
             <strong>YouTubeチャンネル「とこカイ」</strong>
             <span>大阪副首都構想をどこよりも丁寧に解説・発信するチャンネル（法定協議会の様子や一問一答など）</span>
           </a>
-          <a class="hub-link" href="assets/media.html#library">
+          <a class="hub-link" href="assets/tool.html#library">
             <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/></svg></span>
-            <strong>資料庫</strong>
-            <span>図解GIF・画像資料・動画など、サイトの素材をまとめて見られて、ダウンロードもできます</span>
+            <strong>保管庫</strong>
+            <span>動画・図解GIF・画像・写真など、サイトの素材を種類別に見られて、ダウンロードもできます</span>
+          </a>
+          <a class="hub-link" href="assets/media.html#breakroom">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.2a8.4 8.4 0 1 1 17-3.3z"/></svg></span>
+            <strong>休憩室</strong>
+            <span>あかりとしおりの雑談と大阪の写真で、ひと息つけます</span>
           </a>
         </div>
         <div class="site-tiktok">
@@ -608,18 +615,18 @@
           <p>この応援サイト（非公式）自身の発信用アカウントです。大阪維新の会や知事・市長の公式アカウントとは別の、このサイトのTikTokとnoteとして開設しました。</p>
           <div class="site-tiktok-card">
             <strong>TikTok ― このサイトの動画も発信中</strong>
-            <p>このサイトで公開している動画は、このTikTokでもそのまま発信しています。アカウント名は、このサイトのXの応援アカウントと同じ @kenken77600759 です。</p>
+            <p>このサイトの動画は、このTikTok（@kenken77600759）でもそのまま発信しています。</p>
             <a class="site-tiktok-link" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener">TikTok @kenken77600759 を開く</a>
           </div>
           <div class="site-tiktok-card" style="margin-top:12px">
             <strong>note ― 記事でも発信中</strong>
-            <p>このサイトの内容や応援の取り組みを、noteでも記事として発信しています。アカウント名は、X・TikTokの応援アカウントと同じ @kenken77600759 です。</p>
+            <p>このサイトの内容は、note（@kenken77600759）でも記事として発信しています。</p>
             <a class="site-tiktok-link" href="https://note.com/kenken77600759" target="_blank" rel="noopener">note @kenken77600759 を開く</a>
           </div>
         </div>
         <div class="hub-sns">
           <h3>知事・市長の公式リンク集</h3>
-          <p>大阪副首都構想を進める大阪府知事と大阪市長の公式リンクです。公式ホームページ・公式SNS・府市の公式プロフィールページをまとめました（本人の公式サイトや府・市の公式ページで確認できたものだけを載せています）。</p>
+          <p>大阪府知事と大阪市長の公式リンクです（公式サイトや府・市の公式ページで確認できたものだけを載せています）。</p>
           <div class="hub-sns-grid">
             <div class="hub-sns-card">
               <img class="hub-sns-photo" src="assets/portrait-yoshimura.jpg" alt="吉村洋文 大阪府知事の顔写真" width="395" height="515" loading="lazy" /><br /><strong>吉村洋文 大阪府知事</strong>
@@ -658,6 +665,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -756,7 +764,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1604,7 +1612,7 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
 var input = document.getElementById('site-search-input');
 var box = document.getElementById('search-results');
 if (!input ||!box) return;
-var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/media.html"};
+var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/media.html"};
 var INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1639,7 +1647,8 @@ var INDEX = [
 { label: '家族で話すネタ集', keys: '家族 話す 祖父母 親 世代 会話', target: 'family'},
 { label: '公式リンク・公式アンケート', keys: '公式リンク サイト アンケート 意見', target: 'official'},
 { label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'},
-{ label: '資料庫（素材の一覧・ダウンロード）', keys: '資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'}
+{ label: '保管庫（素材の一覧・ダウンロード）', keys: '保管庫 資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'},
+{ label: '休憩室（雑談・写真・今日のひとこと）', keys: '休憩室 雑談 つぶやき ひと息 写真 ひとこと あかり しおり ゆるい', target: 'breakroom'}
 ];
 input.addEventListener('input', function () {
 var q = input.value.trim();
@@ -2060,5 +2069,38 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
 </body>
 </html>

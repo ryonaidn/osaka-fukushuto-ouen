@@ -74,8 +74,11 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>Q&A・チャット窓口</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">Q&A・チャット窓口</span></nav>
+        <p class="page-band-title">いまここ：<strong>Q&A・チャット窓口</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
@@ -84,6 +87,11 @@
         <span class="page-toc-title">このページの内容</span>
         <a href="#qachat">チャットで質問</a>
         <a href="#qa">よくある質問と答え</a>
+        <a href="#qa" data-qa-theme="税金・財政">Q&amp;A：税金・財政</a>
+        <a href="#qa" data-qa-theme="暮らし・手続き">Q&amp;A：暮らし・手続き</a>
+        <a href="#qa" data-qa-theme="制度・仕組み">Q&amp;A：制度・仕組み</a>
+        <a href="#qa" data-qa-theme="住民投票・手続き">Q&amp;A：住民投票・手続き</a>
+        <a href="#qa" data-qa-theme="副首都">Q&amp;A：副首都</a>
         <a href="#staff">職員はどうなる？</a>
         <a href="#glossary">言葉の解説</a>
       </div>
@@ -95,8 +103,8 @@
         <div class="sec-head reveal">
           <span class="sec-tag" style="background: #b3402a;">チャット</span>
           <h2>チャットで質問 ― その場でお答えします</h2>
-          <p>気になることを、上の入力欄に書いて送ってください。このサイトの内容の中から、いちばん近い答えをその場でお返しします。「市民税は？」のような短い文でも大丈夫です。</p>
-          <p><strong>この窓口は、サイトに載っている内容から自動で探して答える仕組みです。</strong>生成AIが文章を作っているわけではなく、答えはすべて、このサイトのQ&amp;A・「変わらないこと」・ロードマップなどに掲載している内容です。サイトに載っていないことには答えられません。そのときは、近い候補の質問をお出しします。</p>
+          <p>気になることを入力欄に書いて送ってください。サイトの内容から、いちばん近い答えをその場でお返しします。</p>
+          <p>この窓口は、サイトに載っている内容から自動で探して答える仕組みです。<strong>生成AIが文章を作っているわけではありません。</strong>載っていないことには答えられませんが、近い候補の質問をお出しします。</p>
         </div>
         <div class="qachat-box reveal">
           <form class="qachat-form" id="qachat-form">
@@ -121,14 +129,14 @@
             </div>
           </div>
         </div>
-        <p class="note-small">入力した質問が外部に送信されることはありません。探す処理は、すべてあなたの端末の中で行われます。ここで答えられなかった質問は、質問箱から送ってもらえたら、後日このサイトの「質問への回答」でお答えします。</p>
+        <p class="note-small">入力した質問が外部に送信されることはありません（処理はすべて端末の中です）。答えられなかった質問は質問箱から送ってもらえたら、後日お答えします。</p>
       </section>
 <section id="qa">
         <div class="sec-head reveal">
           <span class="sec-tag" style="background: #b3402a;">Q&amp;A</span>
           <h2>よくある質問と答え（Q&amp;A）</h2>
           <p>「ほんまに大丈夫なん？」という疑問に、1つずつ答えます。事実の部分は2026年の協定書案・公式資料に基づき、考え方の部分は応援サイトとしての意見として書いています。</p>
-          <p>質問のタイトルボタンを押すと、そのボタンのすぐ下に答えがその場で開きます（タイトル一覧は常に表示されます）。全90項目あるので、一覧の上にある「テーマで絞り込む」ボタンで、税金・財政／暮らし・手続き／制度・仕組み／住民投票・手続き／副首都のテーマ別に絞って探せます。内容に合う項目には、回答の中に図解GIFも入れています（GIFは項目を開いたときにだけ読み込みます）。各Q&amp;Aには、X・Instagram・TikTokで広めるためのシェアボタンも付けました（Q&amp;A画像カードを、そのまま画像つきで共有できます）。</p>
+          <p>質問のタイトルボタンを押すと答えが開きます。全90項目あるので、上の「テーマで絞り込む」で探せます。各項目にはシェアボタンも付けました。</p>
         </div>
         <div class="qa-list">
           <article id="qa-1" class="qa-card reveal">
@@ -727,7 +735,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">STAFF</span>
           <h2>職員はどうなる？ ― 行き先と給与の話</h2>
-          <p>反対の理由として挙げられやすいのが、職員への不安です。「職員が路頭に迷うのでは」「給与が下がるのでは」― 仕事の行き先と、給与の決まり方を分けて整理します。不安そのものは否定しませんが、正しくは「条件をどう担保するか」という設計の話です。</p>
+          <p>「職員が路頭に迷うのでは」「給与が下がるのでは」― 仕事の行き先と、給与の決まり方を分けて整理します。</p>
         </div>
 
         <div class="detail-panel reveal" style="border-top-color: var(--cyan); margin-top: 0;">
@@ -834,6 +842,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -931,7 +940,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2490,5 +2499,52 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
+<script>
+/* 目次からQ&Aのテーマ絞り込みへ（v3.67） */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-qa-theme]') : null;
+    if (!a) return;
+    var label = a.getAttribute('data-qa-theme');
+    var btns = document.querySelectorAll('.qa-filter-btn');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].textContent.indexOf(label) === 0) { btns[i].click(); break; }
+    }
+  }, false);
+})();
+</script>
 </body>
 </html>

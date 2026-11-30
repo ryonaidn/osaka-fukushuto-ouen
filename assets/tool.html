@@ -74,16 +74,38 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>応援ツール</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">応援ツール</span></nav>
+        <p class="page-band-title">いまここ：<strong>応援ツール</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#tool">応援ツール</a>
+        <a href="#tool-gen">投稿文ジェネレーター</a>
+        <a href="#tool-ring">輪っかフレーム</a>
+        <a href="#tool-frame">応援フレームメーカー</a>
+        <a href="#tool-videoring">動画輪っかメーカー</a>
+        <a href="#tool-checker">暮らしチェッカー</a>
+        <a href="#tool-vote">投票できる？チェック</a>
+        <a href="#tool-countdown">住民投票カウントダウン</a>
+        <a href="#tool-quiz">クイズ</a>
+        <a href="#tool-copy">ハッシュタグ・文面コピペ集</a>
+        <a href="#tool-poster">応援カード作成機</a>
+        <a href="#tool-cdimg">カウントダウン画像メーカー</a>
+        <a href="#tool-reason">賛成理由カード</a>
+        <a href="#tool-qacard">Q&amp;A画像カード</a>
+        <a href="#tool-header">SNSヘッダー作成機</a>
+        <a href="#tool-wallpaper">スマホ壁紙メーカー</a>
+        <a href="#tool-flyer">チラシ作成機</a>
+        <a href="#tool-shindan">賛成理由診断</a>
+        <a href="#tool-myth">誤解バスター</a>
+        <a href="#tool-warddetail">特別区ごとの詳細</a>
         <a href="#share">テーマ別シェア</a>
+        <a href="#library">保管庫</a>
       </div>
     </nav>
 
@@ -93,11 +115,11 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具を集めたページです。投稿文の作成、画像カードやチラシ作り、クイズやチェッカーなどがあります。使いたい道具の「この道具を開く」ボタンを押すと、中身が出てきます。</p>
+          <p>構想を広めるための道具を集めたページです。使いたい道具の「この道具を開く」ボタンを押すと中身が出てきます。</p>
         </div>
         <div class="tool-gen reveal" id="tool-gen">
           <h3>SNS投稿文ジェネレーター</h3>
-          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram・TikTok用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagram・TikTokで共有するボタンが付きます。投稿文はXの文字数制限（280字・日本語は2字、リンクは23字として換算）に収まる長さで作られ、作った文面の下にX換算の文字数が出ます。</p>
+          <p>テーマを選んで「文章を作る」を押すと投稿文が作られます（押すたびに変わります）。そのままXに投稿でき、Instagram・TikTok用にコピーもできます。文字数はXの制限に収まる長さで作られ、下にX換算の文字数が出ます。</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
           <button type="button" class="btn btn-primary gen-btn" id="gen-btn">文章を作る</button>
           <div class="gen-output">
@@ -119,8 +141,8 @@
             <img src="ring.jpg" alt="青・緑・オレンジの3色で描かれた副首都構想カラーの渦巻き輪っか" />
           </div>
           <div class="tool-text">
-            <h3>大阪副首都構想輪っかフレーム</h3>
-            <p>写真を選ぶだけで、アイコンの周りに青・緑・オレンジの3色の渦巻き輪っかが付きます。位置と大きさを調整して、PNGで保存できます。写真はあなたの端末の中だけで処理されます。動画に付けたいときは、下の「動画輪っかメーカー」を使ってください。</p>
+            <h3 id="tool-ring">大阪副首都構想輪っかフレーム</h3>
+            <p>写真を選ぶだけで、アイコンの周りに3色の渦巻き輪っかが付きます。位置と大きさを調整して、PNGで保存できます。写真は端末の中だけで処理されます。</p>
             <a class="btn btn-primary" href="https://muse.ai/s/xie-zhen-watukahuremu-dxu6xexyrlxtxr9h/mVtDEnJEwJYzFTFsCaFbXTQKznIb4e6nXccX7utHxt4" target="_blank" rel="noopener">フレームを使ってみる</a>
             <div class="item-actions">
               <a class="share-btn x" id="ringtool-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
@@ -133,7 +155,7 @@
         </div>
         <div class="tool-block reveal" id="tool-frame">
           <h3>応援フレームメーカー <span class="new-badge">新着 11/29</span></h3>
-          <p>写真を選ぶと、渦巻きの輪っかフレームと応援メッセージの帯が付いた画像を作れます。帯の文字は自由に変えられ、改行した位置がそのまま画像に入ります。写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>写真に渦巻きフレームと応援メッセージの帯を付けた画像を作れます。帯の文字は自由に変えられ、改行もそのまま入ります。写真は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>写真を選ぶ <input type="file" id="frame-file" accept="image/*" /></label>
             <label>帯の文字（自由入力・改行できます）
@@ -152,7 +174,7 @@
 
         <div class="tool-block reveal" id="tool-videoring">
           <h3>動画輪っかメーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>動画にも、写真と同じ<strong>青・緑・オレンジの3色の渦巻き輪っか</strong>を付けられます。プレビューでは、再生に合わせて輪っかがくるくる回り、止めると輪っかも止まります。「輪っか付き動画を書き出す」を押すと、回転する輪っかを動画の中に焼き込んだファイルを作るので、書き出した動画でも輪っかの回転がそのまま再現されます。動画はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>動画にも3色の渦巻き輪っかを付けられます。「輪っか付き動画を書き出す」を押すと、回転する輪っかを焼き込んだファイルを作れます。動画は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>動画（サイト内から選ぶ）
               <select id="vr-source">
@@ -211,12 +233,12 @@
               <a class="btn btn-primary" id="vr-download" download="osaka-fukushuto-videoring.webm">書き出した動画を保存</a>
             </div>
           </div>
-          <p class="note-small">※ 書き出しは、動画を最初から最後まで再生しながら記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。形式は、対応している環境ではMP4、そうでない環境ではWebMになります。音声は、対応している環境ではそのまま入ります（入らない環境では映像のみになります）。</p>
+          <p class="note-small">※ 書き出しは動画を再生しながら記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。形式は対応環境ではMP4、そうでない環境ではWebMです。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-checker">
           <h3>暮らしチェッカー <span class="new-badge">新着 11/29</span></h3>
-          <p>今住んでいる区と、世代・立場を選ぶと、特別区の設計で「あなたの暮らし」がどう関わるかを表示します（2026年協定書案の内容をもとにしています）。</p>
+          <p>今住んでいる区と世代・立場を選ぶと、特別区の設計で「あなたの暮らし」がどう関わるかを表示します（2026年協定書案をもとにしています）。</p>
           <div class="form-row">
             <label>今の区
               <select id="checker-ward"></select>
@@ -238,7 +260,7 @@
             <button type="button" class="share-btn copy share-copy" id="checker-copy"><span>文面をコピー</span></button>
           </div>
           <p class="share-status" id="checker-status" aria-live="polite"></p>
-          <h4 class="tool-subhead">投票できる？チェック</h4>
+          <h4 class="tool-subhead" id="tool-vote">投票できる？チェック</h4>
           <div class="form-row">
             <label>大阪市に住んでいる
               <select id="vote-city">
@@ -261,7 +283,7 @@
 
         <div class="tool-block reveal" id="tool-countdown">
           <h3>住民投票カウントダウン <span class="new-badge">新着 11/29</span></h3>
-          <p>住民投票は<strong>2027年4月11日（予定）</strong>です。その日を、スマホのカレンダーに登録しておけます（正式な投票日は今後決まるため、カレンダーには「（予定）」として登録されます）。</p>
+          <p>住民投票は2027年4月11日（予定）です。その日をスマホのカレンダーに登録しておけます（正式な日は今後決まるため、「（予定）」として登録されます）。</p>
           <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
           <div class="tool-actions">
             <button type="button" class="share-btn dl ics-btn"><span>カレンダーに登録（.ics）</span></button>
@@ -296,7 +318,7 @@
 
         <div class="tool-block reveal" id="tool-poster">
           <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
-          <p>写真の上に大きな見出しを載せた、ポスター風の応援カード（応援メッセージカード）を作れます。旧「画像カード作成機」はこの作成機に統合しました。SNS投稿向けの画像カードは、サイズで横長（1200×630・X投稿向け）を選ぶと作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで、テーマ別の候補（旧・画像カード作成機のテーマ文案を含みます）を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。見出しの文字色は、プリセット（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）から選ぶか、カラーピッカーで自由に選べます。帯は白帯が基本で、「自動」では明るい文字色のときに濃緑の帯へ切り替わり、読みにくい組み合わせにならないようにしています。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます（「背景なし（白）」も選べます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援カードを作れます。見出しもサブ情報も自由に入力でき、「文案を自動生成」でテーマ別の候補も作れます。サイズで横長（1200×630）を選ぶと、SNS投稿向けの画像カードになります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="poster-photo">
@@ -365,7 +387,7 @@
                 <input type="color" id="poster-head-color" value="#00a550" aria-label="見出しの文字色を自由に選ぶ" />
               </label>
               <p class="color-warn" id="poster-color-warn" hidden></p>
-              <p class="note-small">帯は白帯が基本で、帯の色を「自動」にしておくと、白や黄色など明るい文字色のときは濃緑の帯に切り替わり、読みにくい組み合わせにならないようにします。</p>
+              <p class="note-small">帯は白帯が基本です。帯の色を「自動」にすると、文字色に合わせて読みやすい帯の色に切り替わります。</p>
             </div>
           </div>
           <div class="form-row">
@@ -399,15 +421,15 @@
           <button type="button" class="share-btn tt" id="poster-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="poster-share-status" aria-live="polite"></p>
-          <p class="note-small">※「Xで投稿する」：画像を保存し、投稿文をコピーして、投稿文が入った状態でXの投稿画面を直接開きます。投稿画面で、保存した画像を添付してから投稿してください（共有シート経由だと端末によって投稿文が消えてしまうため、この形にしています）。</p>
-          <p class="note-small">※「Instagram用に共有／保存」：InstagramにはWebから直接投稿する仕組みがないため、対応している環境では共有シートでInstagramアプリへ画像とキャプションを渡し、非対応の環境では画像を保存し、キャプションをコピーしてInstagramを開きます（保存した画像を選んで、キャプションを貼り付けて投稿してください）。</p>
-          <p class="note-small">※「TikTok用に共有／保存」：TikTokにもWebから直接投稿する仕組みがないため、対応している環境では共有シートでTikTokアプリへ画像とキャプションを渡し、非対応の環境では画像を保存し、キャプションをコピーしてTikTokを開きます（保存した画像を選んで、キャプションを貼り付けて投稿してください）。</p>
+          <p class="note-small">※「Xで投稿する」：画像を保存し、投稿文が入った状態でXの投稿画面を開きます。保存した画像を添付して投稿してください。</p>
+          <p class="note-small">※「Instagram用に共有／保存」：対応環境では共有シートでアプリへ画像とキャプションを渡し、非対応の環境では画像保存＋キャプションコピーでInstagramを開きます。</p>
+          <p class="note-small">※「TikTok用に共有／保存」：対応環境では共有シートでアプリへ渡し、非対応の環境では画像保存＋キャプションコピーでTikTokを開きます。</p>
           <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-cdimg">
           <h3>「あと○日」カウントダウン画像メーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>住民投票（2027年4月11日（予定））までの残り日数を、その日の日付から自動で計算して大きく表示する画像を作れます。現在、あと <strong id="cdimg-days-label">―</strong> 日です（2027年4月11日（予定）で計算）。背景はサイト内の本人撮影写真・色から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>住民投票（2027年4月11日（予定））までの残り日数を自動で計算して大きく表示する画像を作れます。背景はサイト内の写真・色から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>背景
               <select id="cdimg-bg">
@@ -445,7 +467,7 @@
 
         <div class="tool-block reveal" id="tool-reason">
           <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>「私が大阪副首都構想に賛成な理由は…」の形で、自分の理由を伝えるカード画像を作れます。理由は候補から選ぶか、自由に書けます。名前・地域は任意入力で、空欄のままでも作れます。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。入力した内容とアップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>「私が賛成な理由」を伝えるカード画像を作れます。理由は候補から選ぶか自由に書けます（名前・地域は任意）。背景は写真6点・自分の写真・「背景なし」から選べます。入力内容と写真は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>賛成な理由
               <select id="reason-select">
@@ -502,7 +524,7 @@
 
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
-          <p>「よくある質問と答え（Q&amp;A）」の全90項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>Q&amp;A全90項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます（要約はサイトのQ&amp;Aの答えを短くしたものです）。背景は写真6点・自分の写真・「背景なし」から選べます。写真は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
@@ -545,7 +567,7 @@
 
         <div class="tool-block reveal" id="tool-header">
           <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>Xのヘッダーサイズ（1500×500）で、写真と応援の見出し文字入りのバナーを作れます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます（「背景なし（白）」も選べます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>Xのヘッダーサイズ（1500×500）で、写真と見出し文字入りのバナーを作れます。写真はサイト内の写真から選ぶか、自分の写真をアップロードできます。隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="header-photo">
@@ -587,7 +609,7 @@
 
         <div class="tool-block reveal" id="tool-wallpaper">
           <h3>スマホ壁紙メーカー <span class="new-badge">新着 11/29</span></h3>
-          <p>渦巻きの輪と応援メッセージ入りの、スマホ壁紙サイズ（1170×2532）の画像を作れます。背景は、本人撮影の写真6点・自分の写真のアップロード・シンプルな色から選べます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>渦巻きの輪と応援メッセージ入りのスマホ壁紙（1170×2532）を作れます。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>メッセージ
               <select id="wp-message">
@@ -632,7 +654,7 @@
 
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
-          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景は、本人撮影の写真（うめきた・大阪城・大屋根リングなど）から選ぶか、自分の写真をアップロードできます（アップロードした写真はあなたの端末の中だけで処理され、サーバーへ保存・送信はしません）。写真を選ぶと、全体に重ねる白はごく薄くして写真がしっかり見えるようにし、文字が乗る部分だけに白いパネルを敷いて、濃い文字のまま読みやすく保ちます（「背景なし（白）」も選べます）。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。背景は画像として焼き込むので、印刷でもプレビュー通りに出ます。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
+          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景はサイト内の写真から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。</p>
           <div class="form-row">
             <label>テンプレート
               <select id="flyer-template">
@@ -682,13 +704,13 @@
             <button type="button" class="share-btn tt" id="flyer-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="flyer-status" aria-live="polite"></p>
-          <p class="note-small">※「Xで投稿する」：チラシ画像を保存し、投稿文をコピーして、投稿文が入った状態でXの投稿画面を直接開きます。投稿画面で、保存したチラシ画像を添付してから投稿してください（共有シート経由だと端末によって投稿文が消えてしまうため、この形にしています）。</p>
-          <p class="note-small">「印刷／PDFで保存」を押してからブラウザの印刷を開くと、チラシだけがA4で印刷できます（PDFにしたい場合は、印刷画面で「PDFとして保存」を選んでください）。これまでの要点まとめチラシ（固定版）は、<a href="flyer-a4.png" download="osaka-fukushuto-flyer.png">こちらからダウンロード</a>できます。</p>
+          <p class="note-small">※「Xで投稿する」：チラシ画像を保存し、投稿文が入った状態でXの投稿画面を開きます。保存した画像を添付して投稿してください。</p>
+          <p class="note-small">「印刷／PDFで保存」を押すと、チラシだけをA4で印刷できます（PDFにする場合は、印刷画面で「PDFとして保存」を選んでください）。固定版チラシは<a href="flyer-a4.png" download="osaka-fukushuto-flyer.png">こちらからダウンロード</a>できます。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-shindan">
           <h3>賛成理由診断 <span class="new-badge">新着 11/30</span></h3>
-          <p>3つの質問に答えると、あなたに合った「賛成な理由」が診断されて、そのままSNSでシェアできる画像カードになります。理由の文面は、このサイトの3つのビジョンと「私が賛成な理由」カードの候補に基づいています。結果カードの背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>3つの質問に答えると、あなたに合った「賛成な理由」を診断し、そのままシェアできる画像カードになります。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
           <div class="sd-q" data-q="0">
             <p><strong>Q1. 暮らしの中で、いちばん大事にしたいのは？</strong></p>
             <div class="gen-themes">
@@ -744,7 +766,7 @@
 
         <div class="tool-block reveal" id="tool-myth">
           <h3>誤解バスター（画像カード） <span class="new-badge">新着 11/30</span></h3>
-          <p>よくある誤解を、短い言葉で正す画像カードです。Q&amp;Aが文章でくわしく答えるのに対して、こちらは誤解を1枚で正してSNSで回すためのもの。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>よくある誤解を、短い言葉で正す画像カードです。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
           <div class="form-row">
             <label>誤解を選ぶ
               <select id="myth-select"></select>
@@ -787,7 +809,7 @@
 
         <div class="tool-block reveal" id="tool-warddetail">
           <h3>特別区ごとの詳細 <span class="new-badge">新着 11/30</span></h3>
-          <p>4つの特別区ごとに、人口・議員定数・本庁舎・職員数・含まれる地域自治区（今の24行政区）・特徴に加えて、エリアの見どころと暮らしのポイント、関係するQ&amp;Aへのリンクをまとめました。数値は2026年の協定書案の内容で、上の「協定書案の中身」や「わたしの区はどうなる？」と同じです。各区の内容は、画像カードでそのまま共有できます。カードの背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>4つの特別区ごとに、人口・議員定数・本庁舎・職員数・見どころ・暮らしのポイント・関連Q&amp;Aへのリンクをまとめました。数値は2026年の協定書案の内容です。各区の内容は画像カードで共有できます。</p>
           <div class="gen-themes" id="warddetail-tabs" role="group" aria-label="特別区を選ぶ"></div>
           <div class="form-row">
             <label>カードの背景（写真は本人撮影です）
@@ -821,7 +843,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">SHARE</span>
           <h2>テーマ別に、SNSで広める</h2>
-          <p>テーマを選ぶと、そのテーマの要点と、SNS投稿の文案が表示されます。Xでそのまま投稿するか、Instagram・TikTok用に文案をコピーして開くこともできます。リンク先は公式サイトです。</p>
+          <p>テーマを選ぶと、要点とSNS投稿の文案が表示されます。Xでそのまま投稿でき、Instagram・TikTok用にコピーもできます。</p>
         </div>
         <div class="share-tabs" id="share-tabs" role="group" aria-label="テーマ一覧"></div>
         <div class="share-panel reveal">
@@ -839,6 +861,101 @@
           </div>
         </div>
       </section>
+<section id="library">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-blue">STORAGE</span>
+          <h2>保管庫 ― サイトの素材をまとめて置く場所</h2>
+          <p>サイトで使っている素材を種類ごとに集めました。ボタンで種類を選ぶと、その素材だけが表示されます。サムネイルからその場で見られて、ダウンロードもできます。出典・ライセンスはページ末尾にまとめています。</p>
+        </div>
+        <div class="lib-tabs" role="tablist" aria-label="保管庫の種類">
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="movie" aria-selected="true">動画</button>
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="gif" aria-selected="false">図解GIF</button>
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="map" aria-selected="false">地図・区割り図</button>
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="illust" aria-selected="false">イラスト</button>
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="photo" aria-selected="false">写真</button>
+          <button type="button" class="lib-tab" role="tab" data-lib-tab="card" aria-selected="false">カード素材</button>
+        </div>
+        <div class="lib-panel" data-lib-panel="movie">
+<h4 class="lib-cat">自作動画（全16本）</h4>
+          <p class="note-small">サムネイル（ポスター）の下の再生ボタンから、その場で見られます。動画ファイルは再生するまで読み込みません。</p>
+          <div class="lib-grid">
+            <div class="lib-item"><video controls preload="none" poster="video-poster.jpg" src="video-fukushuto.mp4" aria-label="動画：動画でわかる大阪副首都構想"></video><div class="lib-meta"><strong>動画でわかる大阪副首都構想</strong><a class="lib-dl" href="video-fukushuto.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-kuwari-poster.jpg" src="video-kuwari.mp4" aria-label="動画：4つの特別区を知ろう（25秒）"></video><div class="lib-meta"><strong>4つの特別区を知ろう（25秒）</strong><a class="lib-dl" href="video-kuwari.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-sedai-poster.jpg" src="video-sedai.mp4" aria-label="動画：世代で見る、大阪副首都構想（30秒）"></video><div class="lib-meta"><strong>世代で見る、大阪副首都構想（30秒）</strong><a class="lib-dl" href="video-sedai.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-mirai-poster.jpg" src="video-mirai.mp4" aria-label="動画：未来の大阪、まち歩き（29秒）"></video><div class="lib-meta"><strong>未来の大阪、まち歩き（29秒）</strong><a class="lib-dl" href="video-mirai.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-jisseki-poster.jpg" src="video-jisseki.mp4" aria-label="動画：大阪の実績と、これから（25秒）"></video><div class="lib-meta"><strong>大阪の実績と、これから（25秒）</strong><a class="lib-dl" href="video-jisseki.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-nijyu-poster.jpg" src="video-nijyu.mp4" aria-label="動画：二重行政の実例（42秒）"></video><div class="lib-meta"><strong>二重行政の実例（42秒）</strong><a class="lib-dl" href="video-nijyu.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-zaisei-poster.jpg" src="video-zaisei.mp4" aria-label="動画：財政の話（39秒）"></video><div class="lib-meta"><strong>財政の話（39秒）</strong><a class="lib-dl" href="video-zaisei.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-bousai-poster.jpg" src="video-bousai.mp4" aria-label="動画：防災と副首都（39秒）"></video><div class="lib-meta"><strong>防災と副首都（39秒）</strong><a class="lib-dl" href="video-bousai.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-kosodate-poster.jpg" src="video-kosodate.mp4" aria-label="動画：子育て支援の中身（39秒）"></video><div class="lib-meta"><strong>子育て支援の中身（39秒）</strong><a class="lib-dl" href="video-kosodate.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-naniwa-poster.jpg" src="video-naniwa.mp4" aria-label="動画：なにわ筋線とインフラ（41秒）"></video><div class="lib-meta"><strong>なにわ筋線とインフラ（41秒）</strong><a class="lib-dl" href="video-naniwa.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-kangen-poster.jpg" src="video-kangen.mp4" aria-label="動画：成長の果実の還元先（41秒）"></video><div class="lib-meta"><strong>成長の果実の還元先（41秒）</strong><a class="lib-dl" href="video-kangen.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-kucho-poster.jpg" src="video-kucho.mp4" aria-label="動画：区長選挙の話（42秒）"></video><div class="lib-meta"><strong>区長選挙の話（42秒）</strong><a class="lib-dl" href="video-kucho.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-gokai-poster.jpg" src="video-gokai.mp4" aria-label="動画：よくある誤解を正す（50秒）"></video><div class="lib-meta"><strong>よくある誤解を正す（50秒）</strong><a class="lib-dl" href="video-gokai.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-zeikin-poster.jpg" src="video-zeikin.mp4" aria-label="動画：税金の話（48秒）"></video><div class="lib-meta"><strong>税金の話（48秒）</strong><a class="lib-dl" href="video-zeikin.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-agaru-poster.jpg" src="video-agaru.mp4" aria-label="動画：税金が上がる？への答え（74秒）"></video><div class="lib-meta"><strong>税金が上がる？への答え（74秒）</strong><a class="lib-dl" href="video-agaru.mp4" download>ダウンロード</a></div></div>
+            <div class="lib-item"><video controls preload="none" poster="video-kuyakusho-poster.jpg" src="video-kuyakusho.mp4" aria-label="動画：区役所はどうなる？（69秒）"></video><div class="lib-meta"><strong>区役所はどうなる？（69秒）</strong><a class="lib-dl" href="video-kuyakusho.mp4" download>ダウンロード</a></div></div>
+          </div>
+<h4 class="lib-cat">公式動画</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><video controls preload="none" poster="official-video-poster.jpg" src="official-video.mp4" aria-label="公式動画：大阪副首都構想の目指す姿（大阪維新の会）"></video><div class="lib-meta"><strong>大阪副首都構想の目指す姿（大阪維新の会 公式動画）</strong><a class="lib-dl" href="official-video.mp4" download>ダウンロード</a></div></div>
+          </div>
+          <p class="note-small">公式動画の出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。このサイトが作った動画ではありません。</p>
+        </div>
+        <div class="lib-panel" data-lib-panel="gif" hidden>
+<h4 class="lib-cat">図解GIF（全10点）</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="gif-nijyu-vs-seiri.gif" alt="図解アニメーション：二重行政を整理すると" loading="lazy" /><div class="lib-meta"><strong>二重行政を整理すると</strong><a class="lib-dl" href="gif-nijyu-vs-seiri.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-roadmap.gif" alt="図解アニメーション：住民投票までの歩み" loading="lazy" /><div class="lib-meta"><strong>住民投票までの歩み</strong><a class="lib-dl" href="gif-roadmap.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-kuwari.gif" alt="図解アニメーション：区割りの仕組み" loading="lazy" /><div class="lib-meta"><strong>区割りの仕組み</strong><a class="lib-dl" href="gif-kuwari.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-contrast.gif" alt="図解アニメーション：今とこれから ― 無駄をなくして、暮らしに返す" loading="lazy" /><div class="lib-meta"><strong>今とこれから ― 無駄をなくして、暮らしに返す</strong><a class="lib-dl" href="gif-contrast.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-jisseki.gif" alt="図解アニメーション：実績の積み重ね" loading="lazy" /><div class="lib-meta"><strong>実績の積み重ね</strong><a class="lib-dl" href="gif-jisseki.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-sedai.gif" alt="図解アニメーション：世代ごとに「良くなること」" loading="lazy" /><div class="lib-meta"><strong>世代ごとに「良くなること」</strong><a class="lib-dl" href="gif-sedai.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-qa.gif" alt="図解アニメーション：よくある疑問への答えの要点" loading="lazy" /><div class="lib-meta"><strong>よくある疑問への答えの要点</strong><a class="lib-dl" href="gif-qa.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-bousai.gif" alt="図解アニメーション：いざという時の備え" loading="lazy" /><div class="lib-meta"><strong>いざという時の備え</strong><a class="lib-dl" href="gif-bousai.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-machi.gif" alt="図解アニメーション：市域を越える事業は一体で" loading="lazy" /><div class="lib-meta"><strong>市域を越える事業は一体で</strong><a class="lib-dl" href="gif-machi.gif" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="gif-tsuyomi.gif" alt="図解アニメーション：特別区の強み" loading="lazy" /><div class="lib-meta"><strong>特別区の強み</strong><a class="lib-dl" href="gif-tsuyomi.gif" download>ダウンロード</a></div></div>
+          </div>
+        </div>
+        <div class="lib-panel" data-lib-panel="map" hidden>
+<h4 class="lib-cat">画像資料 ― 地図・区割り図</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="map-kuwari-simple.jpg" alt="国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図" width="1700" height="1410" loading="lazy" /><div class="lib-meta"><strong>区割り図（4つの特別区）</strong><a class="lib-dl" href="map-kuwari-simple.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="map-kuwari-final3.jpg" alt="国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図" loading="lazy" /><div class="lib-meta"><strong>4区の区割り ― 淀川・北・中央・天王寺</strong><a class="lib-dl" href="map-kuwari-final3.jpg" download>ダウンロード</a></div></div>
+          </div>
+        </div>
+        <div class="lib-panel" data-lib-panel="illust" hidden>
+<h4 class="lib-cat">画像資料 ― イラスト・完成イメージ</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="kawaranai-illust.jpg" alt="イラスト：区役所の窓口で、高齢の女性と子連れの母親が、笑顔の職員に案内されている場面" width="1400" height="933" loading="lazy" /><div class="lib-meta"><strong>区役所の窓口（イラスト）</strong><a class="lib-dl" href="kawaranai-illust.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="umekita-illust.jpg" alt="イラスト：うめきた公園（グラングリーン大阪）の芝生広場と水盤で遊ぶ子どもたちと、周囲にそびえる高層ビル群" width="2000" height="1040" loading="lazy" /><div class="lib-meta"><strong>うめきた公園（イラスト）</strong><a class="lib-dl" href="umekita-illust.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="mimamori.jpg" alt="イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子" width="1920" height="1280" loading="lazy" /><div class="lib-meta"><strong>見守りの様子（イラスト）</strong><a class="lib-dl" href="mimamori.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="morinomiya-station2.jpg" alt="イラスト（完成イメージ図）：森之宮新駅の駅舎と大阪メトロ中央線の高架、大阪公立大学森之宮キャンパス" loading="lazy" /><div class="lib-meta"><strong>森之宮新駅（完成イメージ図）</strong><a class="lib-dl" href="morinomiya-station2.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="ir-yumeshima2.jpg" alt="イラスト：夢洲IR（統合型リゾート）の完成イメージ" loading="lazy" /><div class="lib-meta"><strong>夢洲IR（完成イメージ）</strong><a class="lib-dl" href="ir-yumeshima2.jpg" download>ダウンロード</a></div></div>
+          </div>
+        </div>
+        <div class="lib-panel" data-lib-panel="photo" hidden>
+<h4 class="lib-cat">画像資料 ― 写真</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="osaka-castle.jpg" alt="写真：大阪城公園の庭園から見上げる大阪城の天守閣" loading="lazy" /><div class="lib-meta"><strong>大阪城（写真）</strong><a class="lib-dl" href="osaka-castle.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="umekita-park.jpg" alt="写真：うめきた公園（グラングリーン大阪）の芝生と水盤、ビル群" loading="lazy" /><div class="lib-meta"><strong>うめきた公園（写真）</strong><a class="lib-dl" href="umekita-park.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="umekita-night4.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景" loading="lazy" /><div class="lib-meta"><strong>うめきたの夜景（写真）</strong><a class="lib-dl" href="umekita-night4.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾。手前は万博会場を走る電気バス" loading="lazy" /><div class="lib-meta"><strong>大屋根リングと海（写真）</strong><a class="lib-dl" href="expo-ring-sea.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="expo-ring-night2.jpg" alt="写真：夜の大屋根リングを下から見上げる" loading="lazy" /><div class="lib-meta"><strong>大屋根リングの夜景（写真）</strong><a class="lib-dl" href="expo-ring-night2.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="expo-westgate.jpg" alt="写真：大阪・関西万博2025の西ゲート" loading="lazy" /><div class="lib-meta"><strong>大阪・関西万博2025 西ゲート（写真）</strong><a class="lib-dl" href="expo-westgate.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="yumeshima-photo-day.jpg" alt="写真：空から見た夢洲の大屋根リング（昼）" loading="lazy" /><div class="lib-meta"><strong>夢洲・大屋根リング（昼）（写真）</strong><a class="lib-dl" href="yumeshima-photo-day.jpg" download>ダウンロード</a></div></div>
+          </div>
+        </div>
+        <div class="lib-panel" data-lib-panel="card" hidden>
+<h4 class="lib-cat">画像資料 ― カード・フレーム素材</h4>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="ring-swirl.jpg" alt="青・緑・オレンジの3色の渦巻き状の輪っか（副首都構想カラー）" loading="lazy" /><div class="lib-meta"><strong>渦巻きの輪（副首都構想カラー）</strong><a class="lib-dl" href="ring-swirl.jpg" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="ring-frame.png" alt="応援フレームメーカーで使う渦巻きの輪っかフレーム" loading="lazy" /><div class="lib-meta"><strong>輪っかフレーム（応援フレーム用）</strong><a class="lib-dl" href="ring-frame.png" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="flyer-a4.png" alt="要点まとめチラシ（固定版・A4）の画像" loading="lazy" /><div class="lib-meta"><strong>要点まとめチラシ（固定版・A4）</strong><a class="lib-dl" href="flyer-a4.png" download>ダウンロード</a></div></div>
+            <div class="lib-item"><img src="og-image.jpg" alt="SNSで共有したときに表示される画像（OG画像）" loading="lazy" /><div class="lib-meta"><strong>SNS共有用画像（OG画像）</strong><a class="lib-dl" href="og-image.jpg" download>ダウンロード</a></div></div>
+          </div>
+        </div>
+      </section>
 </main>
 <footer>
       <div class="wrap">
@@ -850,6 +967,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -947,7 +1065,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -4979,5 +5097,53 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
+<script>
+/* 保管庫：種類を選んで表示（v3.67） */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.lib-tab'));
+  if (!tabs.length) return;
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.lib-panel'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.getAttribute('data-lib-tab');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-lib-panel') !== key; });
+    });
+  });
+})();
+</script>
 </body>
 </html>

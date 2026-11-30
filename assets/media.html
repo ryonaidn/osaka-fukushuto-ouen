@@ -74,20 +74,24 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>マンガ・動画・GIF</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">マンガ・動画・GIF</span></nav>
+        <p class="page-band-title">いまここ：<strong>マンガ・動画・GIF</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#media">マンガ・動画・図解</a>
-        <a href="#manga">マンガ庫</a>
+        <a href="#manga">マンガ庫（4コマ漫画）</a>
         <a href="#movie">動画でわかる</a>
         <a href="#gif">図解GIF</a>
-        <a href="#library">資料庫</a>
+        <a href="#library">保管庫の案内</a>
         <a href="#family">家族で話すネタ集</a>
+        <a href="#breakroom">休憩室</a>
+        <a href="longmanga.html">長編マンガ（別のページ）</a>
       </div>
     </nav>
 
@@ -97,14 +101,14 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">マンガ・動画・図解</span>
           <h2>4コマ漫画・動画・図解でわかる大阪副首都構想</h2>
-          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品には、SNSへの投稿や保存のボタンを付けています。</p>
+          <p>構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。</p>
         </div>
 
         <div class="sub-block" id="manga">
           <div class="sub-head">
             <span class="sec-tag tag-green">MANGA</span>
             <h3 class="sub-title">マンガ庫 ― 4コマ漫画でわかる大阪副首都構想</h3>
-            <p>子どもでも読みやすい4コマ漫画で、大阪副首都構想をやさしく紹介します。読みたい話のタイトルボタンを押すと、そのボタンのすぐ下に、その話がその場で開きます。</p>
+            <p>子どもでも読みやすい4コマ漫画で紹介します。タイトルボタンを押すと、その話がその場で開きます。</p>
           </div>
         <div class="char-intro">
           <div class="char-card reveal" style="border-top-color: var(--orange);">
@@ -163,8 +167,8 @@
           <div class="sub-head">
             <span class="sec-tag tag-orange">MOVIE</span>
             <h3 class="sub-title">動画でわかる大阪副首都構想 <span class="new-badge">新着 11/30</span></h3>
-            <p>構想のポイントを短い動画で紹介します。自作動画は全16本です。マンガと同じ形式で、見たい動画のタイトルボタンを押すと、そのボタンのすぐ下に、その動画がその場で開きます。タイトル一覧は、この場所でいつでも確認できます。</p>
-            <p>動画の輪っかは、冒頭と最後に出る<strong>真ん中の輪っかを、青・緑・オレンジの3色の渦巻きに差し替え</strong>ました。輪っかは真ん中の1つだけで、再生に合わせてくるくる回り、止めると輪っかも止まります。輪っか入りの動画ファイルがほしいときは、各動画の「輪っか付きで書き出す」から応援ツールの「動画輪っかメーカー」へ進んでください。回転する輪っかを動画の中に焼き込んで書き出すので、保存したあとも輪っかは回ります。</p>
+            <p>構想のポイントを短い動画で紹介します（自作動画は全16本）。タイトルボタンを押すと、その動画がその場で開きます。</p>
+            <p>動画の冒頭と最後に出る輪っかは、3色の渦巻きです。輪っか入りの動画がほしいときは、各動画の「輪っか付きで書き出す」から「動画輪っかメーカー」へ進んでください。</p>
             <p class="note-small">動画のBGM：「夏休みの探検」甘茶の音楽工房（フリーBGM素材）</p>
           </div>
         <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると、タイトルボタンと表示が自動で増えます -->
@@ -174,99 +178,24 @@
           <div class="sub-head">
             <span class="sec-tag tag-cyan">GIF</span>
             <h3 class="sub-title">図解GIFでわかる大阪副首都構想</h3>
-            <p>言葉だけでは伝わりにくい仕組みの変化を、動く図解で紹介します。見たい図解のタイトルボタンを押すと、そのボタンのすぐ下に、その図解がその場で開きます。タイトル一覧は、この場所でいつでも確認できます。図解GIFは、Q&amp;Aの回答の中など、内容が合う場所にも埋め込んでいます。</p>
+            <p>仕組みの変化を、動く図解で紹介します。タイトルボタンを押すと、その図解がその場で開きます。</p>
           </div>
         <!-- ▼ GIF素材の差し替え場所：下の script 内 MEDIA.gif に { src, title, caption } を追加すると、タイトルボタンと表示が自動で増えます -->
         <div class="manga-tabs" id="gif-tabs" role="group" aria-label="図解GIFの一覧"></div>
         </div>
         <div class="sub-block" id="library">
           <div class="sub-head">
-            <span class="sec-tag tag-blue">LIBRARY</span>
-            <h3 class="sub-title">資料庫 ― サイトの素材をまとめて置く場所 <span class="new-badge">新着 11/30</span></h3>
-            <p>このサイトで使っている素材を、種類ごとに1か所に集めました。サムネイルからその場で見られて、ダウンロード（保存）もできます。素材のファイルは既存のものをそのまま参照しているので、置き場を増やしてもサイトは重くなりません。サムネイルは遅延読み込みです。画像の出典・ライセンスは、ページ末尾の「画像の出典・ライセンス」にまとめています。</p>
+            <span class="sec-tag tag-blue">STORAGE</span>
+            <h3 class="sub-title">保管庫は「応援ツール」ページへ移りました</h3>
+            <p>サイトの素材（動画・図解GIF・画像・写真など）は、応援ツールのページの「保管庫」にまとめました。<a href="tool.html#library">保管庫はこちら（応援ツールのページ）</a></p>
           </div>
-
-          <h4 class="lib-cat">図解GIF（全10点）</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><img src="gif-nijyu-vs-seiri.gif" alt="図解アニメーション：二重行政を整理すると" loading="lazy" /><div class="lib-meta"><strong>二重行政を整理すると</strong><a class="lib-dl" href="gif-nijyu-vs-seiri.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-roadmap.gif" alt="図解アニメーション：住民投票までの歩み" loading="lazy" /><div class="lib-meta"><strong>住民投票までの歩み</strong><a class="lib-dl" href="gif-roadmap.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-kuwari.gif" alt="図解アニメーション：区割りの仕組み" loading="lazy" /><div class="lib-meta"><strong>区割りの仕組み</strong><a class="lib-dl" href="gif-kuwari.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-contrast.gif" alt="図解アニメーション：今とこれから ― 無駄をなくして、暮らしに返す" loading="lazy" /><div class="lib-meta"><strong>今とこれから ― 無駄をなくして、暮らしに返す</strong><a class="lib-dl" href="gif-contrast.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-jisseki.gif" alt="図解アニメーション：実績の積み重ね" loading="lazy" /><div class="lib-meta"><strong>実績の積み重ね</strong><a class="lib-dl" href="gif-jisseki.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-sedai.gif" alt="図解アニメーション：世代ごとに「良くなること」" loading="lazy" /><div class="lib-meta"><strong>世代ごとに「良くなること」</strong><a class="lib-dl" href="gif-sedai.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-qa.gif" alt="図解アニメーション：よくある疑問への答えの要点" loading="lazy" /><div class="lib-meta"><strong>よくある疑問への答えの要点</strong><a class="lib-dl" href="gif-qa.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-bousai.gif" alt="図解アニメーション：いざという時の備え" loading="lazy" /><div class="lib-meta"><strong>いざという時の備え</strong><a class="lib-dl" href="gif-bousai.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-machi.gif" alt="図解アニメーション：市域を越える事業は一体で" loading="lazy" /><div class="lib-meta"><strong>市域を越える事業は一体で</strong><a class="lib-dl" href="gif-machi.gif" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="gif-tsuyomi.gif" alt="図解アニメーション：特別区の強み" loading="lazy" /><div class="lib-meta"><strong>特別区の強み</strong><a class="lib-dl" href="gif-tsuyomi.gif" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">画像資料 ― 地図・区割り図</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><img src="map-kuwari-simple.jpg" alt="国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図" width="1700" height="1410" loading="lazy" /><div class="lib-meta"><strong>区割り図（4つの特別区）</strong><a class="lib-dl" href="map-kuwari-simple.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="map-kuwari-final3.jpg" alt="国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図" loading="lazy" /><div class="lib-meta"><strong>4区の区割り ― 淀川・北・中央・天王寺</strong><a class="lib-dl" href="map-kuwari-final3.jpg" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">画像資料 ― イラスト・完成イメージ</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><img src="kawaranai-illust.jpg" alt="イラスト：区役所の窓口で、高齢の女性と子連れの母親が、笑顔の職員に案内されている場面" width="1400" height="933" loading="lazy" /><div class="lib-meta"><strong>区役所の窓口（イラスト）</strong><a class="lib-dl" href="kawaranai-illust.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="umekita-illust.jpg" alt="イラスト：うめきた公園（グラングリーン大阪）の芝生広場と水盤で遊ぶ子どもたちと、周囲にそびえる高層ビル群" width="2000" height="1040" loading="lazy" /><div class="lib-meta"><strong>うめきた公園（イラスト）</strong><a class="lib-dl" href="umekita-illust.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="mimamori.jpg" alt="イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子" width="1920" height="1280" loading="lazy" /><div class="lib-meta"><strong>見守りの様子（イラスト）</strong><a class="lib-dl" href="mimamori.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="morinomiya-station2.jpg" alt="イラスト（完成イメージ図）：森之宮新駅の駅舎と大阪メトロ中央線の高架、大阪公立大学森之宮キャンパス" loading="lazy" /><div class="lib-meta"><strong>森之宮新駅（完成イメージ図）</strong><a class="lib-dl" href="morinomiya-station2.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="ir-yumeshima2.jpg" alt="イラスト：夢洲IR（統合型リゾート）の完成イメージ" loading="lazy" /><div class="lib-meta"><strong>夢洲IR（完成イメージ）</strong><a class="lib-dl" href="ir-yumeshima2.jpg" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">画像資料 ― 写真</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><img src="osaka-castle.jpg" alt="写真：大阪城公園の庭園から見上げる大阪城の天守閣" loading="lazy" /><div class="lib-meta"><strong>大阪城（写真）</strong><a class="lib-dl" href="osaka-castle.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="umekita-park.jpg" alt="写真：うめきた公園（グラングリーン大阪）の芝生と水盤、ビル群" loading="lazy" /><div class="lib-meta"><strong>うめきた公園（写真）</strong><a class="lib-dl" href="umekita-park.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="umekita-night4.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景" loading="lazy" /><div class="lib-meta"><strong>うめきたの夜景（写真）</strong><a class="lib-dl" href="umekita-night4.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾。手前は万博会場を走る電気バス" loading="lazy" /><div class="lib-meta"><strong>大屋根リングと海（写真）</strong><a class="lib-dl" href="expo-ring-sea.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="expo-ring-night2.jpg" alt="写真：夜の大屋根リングを下から見上げる" loading="lazy" /><div class="lib-meta"><strong>大屋根リングの夜景（写真）</strong><a class="lib-dl" href="expo-ring-night2.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="expo-westgate.jpg" alt="写真：大阪・関西万博2025の西ゲート" loading="lazy" /><div class="lib-meta"><strong>大阪・関西万博2025 西ゲート（写真）</strong><a class="lib-dl" href="expo-westgate.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="yumeshima-photo-day.jpg" alt="写真：空から見た夢洲の大屋根リング（昼）" loading="lazy" /><div class="lib-meta"><strong>夢洲・大屋根リング（昼）（写真）</strong><a class="lib-dl" href="yumeshima-photo-day.jpg" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">画像資料 ― カード・フレーム素材</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><img src="ring-swirl.jpg" alt="青・緑・オレンジの3色の渦巻き状の輪っか（副首都構想カラー）" loading="lazy" /><div class="lib-meta"><strong>渦巻きの輪（副首都構想カラー）</strong><a class="lib-dl" href="ring-swirl.jpg" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="ring-frame.png" alt="応援フレームメーカーで使う渦巻きの輪っかフレーム" loading="lazy" /><div class="lib-meta"><strong>輪っかフレーム（応援フレーム用）</strong><a class="lib-dl" href="ring-frame.png" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="flyer-a4.png" alt="要点まとめチラシ（固定版・A4）の画像" loading="lazy" /><div class="lib-meta"><strong>要点まとめチラシ（固定版・A4）</strong><a class="lib-dl" href="flyer-a4.png" download>ダウンロード</a></div></div>
-            <div class="lib-item"><img src="og-image.jpg" alt="SNSで共有したときに表示される画像（OG画像）" loading="lazy" /><div class="lib-meta"><strong>SNS共有用画像（OG画像）</strong><a class="lib-dl" href="og-image.jpg" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">自作動画（全16本）</h4>
-          <p class="note-small">サムネイル（ポスター）の下の再生ボタンから、その場で見られます。動画ファイルは再生するまで読み込みません。</p>
-          <div class="lib-grid">
-            <div class="lib-item"><video controls preload="none" poster="video-poster.jpg" src="video-fukushuto.mp4" aria-label="動画：動画でわかる大阪副首都構想"></video><div class="lib-meta"><strong>動画でわかる大阪副首都構想</strong><a class="lib-dl" href="video-fukushuto.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-kuwari-poster.jpg" src="video-kuwari.mp4" aria-label="動画：4つの特別区を知ろう（25秒）"></video><div class="lib-meta"><strong>4つの特別区を知ろう（25秒）</strong><a class="lib-dl" href="video-kuwari.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-sedai-poster.jpg" src="video-sedai.mp4" aria-label="動画：世代で見る、大阪副首都構想（30秒）"></video><div class="lib-meta"><strong>世代で見る、大阪副首都構想（30秒）</strong><a class="lib-dl" href="video-sedai.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-mirai-poster.jpg" src="video-mirai.mp4" aria-label="動画：未来の大阪、まち歩き（29秒）"></video><div class="lib-meta"><strong>未来の大阪、まち歩き（29秒）</strong><a class="lib-dl" href="video-mirai.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-jisseki-poster.jpg" src="video-jisseki.mp4" aria-label="動画：大阪の実績と、これから（25秒）"></video><div class="lib-meta"><strong>大阪の実績と、これから（25秒）</strong><a class="lib-dl" href="video-jisseki.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-nijyu-poster.jpg" src="video-nijyu.mp4" aria-label="動画：二重行政の実例（42秒）"></video><div class="lib-meta"><strong>二重行政の実例（42秒）</strong><a class="lib-dl" href="video-nijyu.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-zaisei-poster.jpg" src="video-zaisei.mp4" aria-label="動画：財政の話（39秒）"></video><div class="lib-meta"><strong>財政の話（39秒）</strong><a class="lib-dl" href="video-zaisei.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-bousai-poster.jpg" src="video-bousai.mp4" aria-label="動画：防災と副首都（39秒）"></video><div class="lib-meta"><strong>防災と副首都（39秒）</strong><a class="lib-dl" href="video-bousai.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-kosodate-poster.jpg" src="video-kosodate.mp4" aria-label="動画：子育て支援の中身（39秒）"></video><div class="lib-meta"><strong>子育て支援の中身（39秒）</strong><a class="lib-dl" href="video-kosodate.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-naniwa-poster.jpg" src="video-naniwa.mp4" aria-label="動画：なにわ筋線とインフラ（41秒）"></video><div class="lib-meta"><strong>なにわ筋線とインフラ（41秒）</strong><a class="lib-dl" href="video-naniwa.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-kangen-poster.jpg" src="video-kangen.mp4" aria-label="動画：成長の果実の還元先（41秒）"></video><div class="lib-meta"><strong>成長の果実の還元先（41秒）</strong><a class="lib-dl" href="video-kangen.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-kucho-poster.jpg" src="video-kucho.mp4" aria-label="動画：区長選挙の話（42秒）"></video><div class="lib-meta"><strong>区長選挙の話（42秒）</strong><a class="lib-dl" href="video-kucho.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-gokai-poster.jpg" src="video-gokai.mp4" aria-label="動画：よくある誤解を正す（50秒）"></video><div class="lib-meta"><strong>よくある誤解を正す（50秒）</strong><a class="lib-dl" href="video-gokai.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-zeikin-poster.jpg" src="video-zeikin.mp4" aria-label="動画：税金の話（48秒）"></video><div class="lib-meta"><strong>税金の話（48秒）</strong><a class="lib-dl" href="video-zeikin.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-agaru-poster.jpg" src="video-agaru.mp4" aria-label="動画：税金が上がる？への答え（74秒）"></video><div class="lib-meta"><strong>税金が上がる？への答え（74秒）</strong><a class="lib-dl" href="video-agaru.mp4" download>ダウンロード</a></div></div>
-            <div class="lib-item"><video controls preload="none" poster="video-kuyakusho-poster.jpg" src="video-kuyakusho.mp4" aria-label="動画：区役所はどうなる？（69秒）"></video><div class="lib-meta"><strong>区役所はどうなる？（69秒）</strong><a class="lib-dl" href="video-kuyakusho.mp4" download>ダウンロード</a></div></div>
-          </div>
-
-          <h4 class="lib-cat">公式動画</h4>
-          <div class="lib-grid">
-            <div class="lib-item"><video controls preload="none" poster="official-video-poster.jpg" src="official-video.mp4" aria-label="公式動画：大阪副首都構想の目指す姿（大阪維新の会）"></video><div class="lib-meta"><strong>大阪副首都構想の目指す姿（大阪維新の会 公式動画）</strong><a class="lib-dl" href="official-video.mp4" download>ダウンロード</a></div></div>
-          </div>
-          <p class="note-small">公式動画の出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。このサイトが作った動画ではありません。</p>
         </div>
-      </section>
+        </section>
 <section id="family">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">FAMILY</span>
           <h2>家族で話すネタ集 <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想の話は、家族ですると伝わりやすくなります。世代ごとに、会話のきっかけになる「最初の一言」と、話題のポイントをまとめました。相手を言い負かすためではなく、「こんな話があるよ」と切り出すための材料です。タイトルを押すと、そのネタが開きます（タイトル一覧は常に表示されます）。</p>
+          <p>世代ごとに、家族で話すきっかけになる「最初の一言」と話題のポイントをまとめました。タイトルを押すと開きます。</p>
         </div>
         <div class="family-grid">
           <div class="family-card reveal" id="family-1">
@@ -313,6 +242,51 @@
           </div>
         </div>
       </section>
+<section id="breakroom">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">BREAK</span>
+          <h2>休憩室 ― ひと息つく場所</h2>
+          <p>真面目な解説の合間に、あかりとしおりの雑談と大阪の写真でひと息どうぞ。</p>
+        </div>
+        <div class="sub-block">
+          <div class="sub-head">
+            <h3 class="sub-title">あかりとしおりの雑談</h3>
+          </div>
+          <div class="break-chat">
+            <div class="break-msg"><img src="char-akari.jpg" alt="あかり" loading="lazy" /><p><strong>あかり</strong>副首都って聞くと難しそうやけど、要は「ムダを減らして、浮いた分を暮らしに回す」って話やんな。</p></div>
+            <div class="break-msg alt"><img src="char-shiori.jpg" alt="しおり" loading="lazy" /><p><strong>しおり</strong>そうそう。窓口は今の区役所のままやし、引っ越しもいらんねん。</p></div>
+            <div class="break-msg"><img src="char-akari.jpg" alt="あかり" loading="lazy" /><p><strong>あかり</strong>ほな、なんで賛成と反対で分かれるんやろ。</p></div>
+            <div class="break-msg alt"><img src="char-shiori.jpg" alt="しおり" loading="lazy" /><p><strong>しおり</strong>変わるって聞くと不安になるのは普通やで。やからQ&amp;Aで1個ずつ確かめるのがええねん。</p></div>
+            <div class="break-msg"><img src="char-akari.jpg" alt="あかり" loading="lazy" /><p><strong>あかり</strong>決めるのは住民投票か。……よし、たこ焼き食べてから考えるわ。</p></div>
+            <div class="break-msg alt"><img src="char-shiori.jpg" alt="しおり" loading="lazy" /><p><strong>しおり</strong>それが大阪の正しい考え方やな。</p></div>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sub-head">
+            <h3 class="sub-title">大阪の写真でひと息</h3>
+          </div>
+          <div class="lib-grid">
+            <div class="lib-item"><img src="osaka-castle-wide.jpg" alt="写真：大阪城の天守閣と公園の緑" loading="lazy" /><div class="lib-meta"><strong>大阪城</strong></div></div>
+            <div class="lib-item"><img src="umekita-park.jpg" alt="写真：うめきた公園（グラングリーン大阪）の芝生と水盤、ビル群" loading="lazy" /><div class="lib-meta"><strong>うめきた公園</strong></div></div>
+            <div class="lib-item"><img src="expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾" loading="lazy" /><div class="lib-meta"><strong>大屋根リングと海</strong></div></div>
+            <div class="lib-item"><img src="umekita-night4.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景" loading="lazy" /><div class="lib-meta"><strong>うめきたの夜景</strong></div></div>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sub-head">
+            <h3 class="sub-title">今日のひとこと</h3>
+            <p>ボタンを押すと、ひとことが出ます。何回でもどうぞ。</p>
+          </div>
+          <p class="break-hitokoto" id="break-hitokoto">（まだ押されてへんよ）</p>
+          <button type="button" class="btn btn-primary" id="break-hitokoto-btn">ひとことを見る</button>
+        </div>
+        <div class="sub-block">
+          <div class="sub-head">
+            <h3 class="sub-title">家族で話すネタ集はこちら</h3>
+            <p>世代ごとの「最初の一言」集は、このページの「家族で話すネタ集」に置いています。<a href="#family">家族で話すネタ集へ</a></p>
+          </div>
+        </div>
+      </section>
 </main>
 <footer>
       <div class="wrap">
@@ -324,6 +298,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -421,7 +396,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2002,5 +1977,65 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
+<script>
+/* 休憩室「今日のひとこと」（v3.67） */
+(function () {
+  var btn = document.getElementById('break-hitokoto-btn');
+  var box = document.getElementById('break-hitokoto');
+  if (!btn || !box) return;
+  var LINES = [
+    'ムダをなくして、暮らしに返す。それが合言葉。',
+    '窓口は今のまま。それだけでも覚えて帰ってや。',
+    '決めるのは、2027年4月11日（予定）の住民投票。',
+    '分からんことは、Q&Aで1個ずつ確かめよか。',
+    'たこ焼きは熱いうちに。制度の話は冷静に。',
+    '大阪の未来は、大阪の人が決める。',
+    '特別区は4つ。淀川・北・中央・天王寺。',
+    '引っ越しは不要。それ、結構大事なポイント。',
+    '成長の果実は、暮らしへ還元。',
+    'ひと息ついたら、また続きを読もか。'
+  ];
+  var last = -1;
+  btn.addEventListener('click', function () {
+    var i = Math.floor(Math.random() * LINES.length);
+    if (LINES.length > 1 && i === last) i = (i + 1) % LINES.length;
+    last = i;
+    box.textContent = LINES[i];
+  });
+})();
+</script>
 </body>
 </html>

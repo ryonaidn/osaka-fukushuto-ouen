@@ -74,19 +74,29 @@
     </nav>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="now-here" aria-label="現在のページ">
-      <div class="wrap">いまここ：<strong>公式情報・プロジェクト</strong></div>
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">公式情報・プロジェクト</span></nav>
+        <p class="page-band-title">いまここ：<strong>公式情報・プロジェクト</strong></p>
+      </div>
     </div>
 
     <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#info">公式情報とリンク</a>
         <a href="#news">報道で見る</a>
         <a href="#gov">公式情報（府・市）</a>
         <a href="#official">公式リンク・ご意見</a>
-        <a href="#projects">大阪市内で進むプロジェクト</a>
+        <a href="#projects">プロジェクト</a>
+        <a href="#project-1">なにわ筋線</a>
+        <a href="#project-2">グラングリーン大阪</a>
+        <a href="#project-3">御堂筋の歩行者空間化</a>
+        <a href="#project-4">淀川左岸線</a>
+        <a href="#project-5">夢洲まちづくり</a>
+        <a href="#project-6">リニア中央新幹線</a>
+        <a href="#project-7">森之宮新駅</a>
+        <a href="#project-8">空飛ぶクルマ</a>
       </div>
     </nav>
 
@@ -96,14 +106,14 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">公式情報とリンク</span>
           <h2>公式情報とリンク ― 報道・公式発表・一次資料</h2>
-          <p>構想の動きを伝える報道、大阪府・大阪市の公式発表と一次資料（協定書案・議事録など）、大阪維新の会の公式サイト・SNSへのリンクをまとめました。正確な情報は、一次資料と公式サイトでご確認ください。</p>
+          <p>報道・公式発表・一次資料へのリンクをまとめました。正確な情報は、一次資料と公式サイトでご確認ください。</p>
         </div>
 
         <div class="sub-block" id="news">
           <div class="sub-head">
             <span class="sec-tag tag-orange">報道</span>
             <h3 class="sub-title">報道で見る大阪副首都構想</h3>
-            <p>大阪副首都構想・大阪都構想をめぐる新聞・通信社の報道を、新しい順に集めています。各記事のボタンから、その記事をそのままシェアできます。</p>
+            <p>構想をめぐる新聞・通信社の報道を、新しい順に集めています。</p>
           </div>
         <div class="news-list">
           <article class="news-item reveal">
@@ -221,7 +231,7 @@
           <div class="sub-head">
             <span class="sec-tag tag-blue">大阪府・大阪市</span>
             <h3 class="sub-title">公式情報をチェック（大阪府・大阪市）</h3>
-            <p>協定書案や協議会の議事録など、大阪府・大阪市が公表している一次資料へのリンクです。正確な内容は、まずここで確かめてください。</p>
+            <p>協定書案や議事録など、府・市が公表している一次資料へのリンクです。</p>
           </div>
         <div class="official-grid">
           <div class="official-card reveal">
@@ -280,7 +290,7 @@
           <div class="sub-head">
             <span class="sec-tag tag-cyan">OFFICIAL</span>
             <h3 class="sub-title">公式の情報・ご意見はこちら</h3>
-            <p>正確な情報は公式サイトで。構想への意見やアイデアは、公式アンケートから届けられます。大阪維新の会の公式アカウント（X・Instagram・Facebook）でも最新情報が発信されています。</p>
+            <p>正確な情報は公式サイトで。意見やアイデアは公式アンケートから届けられます。</p>
           </div>
         <div class="official-grid">
           <div class="official-card reveal">
@@ -326,7 +336,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">PROJECTS</span>
           <h2>大阪市内で進むプロジェクト</h2>
-          <p>大阪副首都構想と並行して、大阪市内では大きなまちづくりや交通インフラの整備が進んでいます。いずれも実在の事業で、各カードから公式サイト・公式ページで計画と進み具合を確認できます。（大阪IRと森之宮新駅は、上の「公式情報をチェック」にリンクがあります）タイトルを押すと、そのプロジェクトが開きます（タイトル一覧は常に表示されます）。</p>
+          <p>大阪市内で進む、大きなまちづくり・交通インフラの事業です。各カードから公式サイトで計画と進み具合を確認できます。タイトルを押すと開きます。</p>
         </div>
         <div class="official-grid">
           <div id="project-1" class="official-card reveal">
@@ -414,6 +424,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
             <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
             <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
@@ -511,7 +522,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.66</p>
+        <p class="version">バージョン v3.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1578,5 +1589,38 @@ head.appendChild(wrap);
         }
       })();
     </script>
+<script>
+/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var limit = window.innerHeight * 0.4, current = null;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i].el;
+      if (!el.getClientRects().length) continue;
+      if (el.getBoundingClientRect().top <= limit) current = items[i];
+    }
+    items.forEach(function (it) {
+      var on = it === current;
+      it.a.classList.toggle('is-current', on);
+      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function () { setTimeout(update, 400); });
+  update();
+})();
+</script>
 </body>
 </html>
