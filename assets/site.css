@@ -1931,9 +1931,12 @@
         .season-run-layer { display: none; }
       }
 
-      /* サンタとトナカイの飛行（クリスマス期間のみ・約3分に1回、画面の上の方を横切る・全体がクリック透過。横断の動きはJSのWAAPIで付ける） */
+      /* サンタとトナカイの飛行（クリスマス期間のみ・約3分に1回、ヘッダーの文字より上の帯を横切る・全体がクリック透過。横断の動きはJSのWAAPIで付ける）
+         ※ v3.83：以前の top: max(84px, 11vh) では、飛行帯がちょうどサイト名（ヘッダーのブランド行）と
+            重なり、文字が隠れて読めなくなっていた。そのため初期位置を画面最上部の帯（top: 4px）に移し、
+            実際の飛行時にはJSがヘッダーの位置を測って、サイト名より上の帯にレイヤーを置き直す */
       .season-fly-layer {
-        position: fixed; left: 0; right: 0; top: max(84px, 11vh); height: 84px;
+        position: fixed; left: 0; right: 0; top: 4px; height: 64px;
         z-index: 90; pointer-events: none; overflow: visible;
       }
       .season-fly-group { position: absolute; left: 0; top: 0; will-change: transform; }
