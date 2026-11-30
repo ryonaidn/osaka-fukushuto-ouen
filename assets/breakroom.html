@@ -86,8 +86,11 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#break-bgm-sec">休憩室のBGM</a>
         <a href="#break-chat-sec">あかりとしおりの雑談</a>
         <a href="#break-trivia-sec">大阪の小ネタ・豆知識</a>
+        <a href="#break-video-sec">大阪さんぽ動画</a>
+        <a href="#break-manga-sec">日常マンガ</a>
         <a href="#break-photo">大阪の写真でひと息</a>
         <a href="#break-hitokoto-sec">今日のひとこと</a>
         <a href="#break-family">家族で話すネタ集への案内</a>
@@ -112,6 +115,18 @@
           <h2>休憩室 ― ひと息つく場所</h2>
           <p>真面目な解説の合間に、あかりとしおりの雑談と大阪の写真でひと息どうぞ。</p>
         </div>
+        <div class="sub-block" id="break-bgm-sec">
+          <div class="sub-head">
+            <h3 class="sub-title">休憩室のBGM</h3>
+            <p>このサイトの動画で流れている曲を、そのまま休憩室でも。ボタンで再生／停止できます（自動では流れません）。</p>
+          </div>
+          <div class="break-bgm">
+            <p class="break-bgm-info">♪ 夏休みの探検<small>フリーBGM素材「甘茶の音楽工房」の楽曲です。ループ再生・音量は控えめにしてあります。</small></p>
+            <button type="button" class="btn btn-primary" id="break-bgm-btn" aria-pressed="false">BGMを再生する</button>
+            <audio id="break-bgm-audio" src="bgm-amacha-natsuyasuminotanken.mp3" loop preload="none"></audio>
+          </div>
+          <p class="break-bgm-status" id="break-bgm-status" aria-live="polite">いまは止まっています。のんびりしたいときにどうぞ。</p>
+        </div>
         <div class="sub-block" id="break-chat-sec">
           <div class="sub-head">
             <h3 class="sub-title">あかりとしおりの雑談</h3>
@@ -128,6 +143,24 @@
           </div>
           <p class="break-trivia" id="break-trivia"><span class="break-trivia-title">小ネタ</span><span id="break-trivia-text" aria-live="polite">（まだ押されてへんよ）</span></p>
           <button type="button" class="btn btn-primary" id="break-trivia-btn">小ネタを見る</button>
+        </div>
+        <div class="sub-block" id="break-video-sec">
+          <div class="sub-head">
+            <h3 class="sub-title">大阪さんぽ動画</h3>
+            <p>休憩室のための新作「大阪紹介」動画のコーナーです。あかりとしおりと、大阪のまちをのんびりおさんぽします。</p>
+          </div>
+          <!-- 大阪さんぽ動画の一覧：タイトルボタンと表示は、下のスクリプトの
+               BREAK_VIDEO_EPISODES から自動で作られます（回の追加は一覧に1件足すだけ） -->
+          <div class="manga-tabs" id="break-video-tabs" role="group" aria-label="大阪さんぽ動画の一覧"></div>
+        </div>
+        <div class="sub-block" id="break-manga-sec">
+          <div class="sub-head">
+            <h3 class="sub-title">あかりとしおりの日常マンガ</h3>
+            <p>副首都の話はひと休み。あかりとしおりの、ほのぼのした大阪の日常・おさんぽマンガのコーナーです。「4コマ漫画でわかる」とは別の、小部屋だけの連載です。</p>
+          </div>
+          <!-- 日常マンガの話数一覧：タイトルボタンと表示は、下のスクリプトの
+               BREAK_MANGA_EPISODES から自動で作られます（話の追加は一覧に1件足すだけ） -->
+          <div class="manga-tabs" id="break-manga-tabs" role="group" aria-label="日常マンガの話数一覧"></div>
         </div>
         <div class="sub-block" id="break-photo">
           <div class="sub-head">
@@ -161,12 +194,14 @@
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
-        <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
+        <p>BGMについて：動画と休憩室のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
         <p class="footer-updated">最終更新：2026年11月30日</p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-            <li>2026年11月30日 ― v3.69：休憩室を専用ページとして独立させ、全ページのタブナビに大見出し「休憩室」を追加しました。休憩室ページは、暖色系の専用カラー（タイトル帯・見出しも専用色）と、のれん風の入り口の看板で「特別な小部屋」の雰囲気にし、大阪の小ネタ・豆知識をボタンで1つずつ見られる仕掛けも追加しました（あかりとしおりの雑談10本・大阪の写真・今日のひとことは従来どおり全部入りです）。メディアページには、休憩室が専用ページへ移ったことが分かる案内リンクを残しています</li>
+            <li>2026年11月30日 ― v3.71：休憩室の日常マンガコーナーに「あかりとしおりの おさんぽ日記」第1話「商店街は宝箱や 〜休憩室の4コマ〜」を掲載しました（「近日公開」カードを外し、他のマンガコーナーと同じくタイトルボタンのすぐ下にその場で開く形・遅延読み込みで、今後の話数は一覧に1件足すだけで追加できます）。休憩室の「大阪さんぽ動画」コーナーには、第1回「大阪さんぽ 〜休憩室から〜」（2分07秒）を掲載しました（ポスター表示で、タップしたときだけ読み込んで再生します。大阪の名所の写真14点のクレジットをページ末尾の一覧に追加しています）。応援ツールの「輪っかフレーム」は、外部アプリへのリンクから、サイト内で完結する「輪っかフレームメーカー」に作り替えました（写真が円いっぱい・外側は真っ白・PNG保存。処理は端末のブラウザ内だけで、写真が外部に送信されることはありません）。メディアページの動画エリアには、公式チャンネル「とこカイ」の最新動画コーナーを追加しました（「アップロード済み動画」のプレイリスト埋め込みで常に新しい順に並び、タップしたときだけ読み込みます）。あわせて、目次やページ内リンクを押したとき、リンク先が閉じていれば先に開いてから移動するよう全ページで直しました。軽量化として、Q&amp;A回答内の図解GIF7枚を遅延読み込みにし、内容が同一だった動画ポスター11枚（約433KB）の重複を実ファイル3枚への参照統一で解消し、どこからも参照されていない画像12件（約3.0MB）を削除しました</li>
+            <li>2026年11月30日 ― v3.70：休憩室に、BGMの再生／停止ボタンを追加しました（サイトの動画と同じ、甘茶の音楽工房「夏休みの探検」をループ・控えめな音量で再生します。自動再生はせず、タップで流す形です）。あわせて、新作「大阪紹介」動画専用コーナー「大阪さんぽ動画」と、あかりとしおりの日常マンガコーナーの枠を用意しました（どちらも近日公開で、第1作のファイルが届いたらそのまま差し込める構造にしています）。「大阪の小ネタ・豆知識」は、定番ネタから、うめきたの変化・なにわ筋線・森之宮・夢洲・船場や中之島の歴史など、大阪人でも意外と知らない深めの話題12件に差し替え、文体も関西弁の語り口にそろえました</li>
+                        <li>2026年11月30日 ― v3.69：休憩室を専用ページとして独立させ、全ページのタブナビに大見出し「休憩室」を追加しました。休憩室ページは、暖色系の専用カラー（タイトル帯・見出しも専用色）と、のれん風の入り口の看板で「特別な小部屋」の雰囲気にし、大阪の小ネタ・豆知識をボタンで1つずつ見られる仕掛けも追加しました（あかりとしおりの雑談10本・大阪の写真・今日のひとことは従来どおり全部入りです）。メディアページには、休憩室が専用ページへ移ったことが分かる案内リンクを残しています</li>
             <li>2026年11月30日 ― v3.68：休憩室の「あかりとしおりの雑談」を充実させました。大阪城・通天閣・道頓堀・海遊館・四天王寺と住吉大社・天神祭・御堂筋のイルミネーション・食べ物・下町と商店街などをテーマにした短い掛け合い全10本を用意し、1本ずつランダムに表示され、「次の雑談を見る」ボタンで切り替えられる形にしました</li>
             <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
@@ -264,9 +299,23 @@
             <li>チラシ作成機の背景写真（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）― 本人撮影（このサイトの他の作成機でも使っている写真と同じものです）</li>
             <li>「変わらないこと」のイラスト（区役所の窓口の場面）― AI生成のイラスト（水彩風）。実在の人物・風景ではありません</li>
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
+            <li>大阪さんぽ動画で使った写真「中之島公園」― 撮影：Mc681／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「大阪市中央公会堂」― 撮影：Daniel Lu (dllu)／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「法善寺横丁」― 撮影：Hyppolyte de Saint-Rambert／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪さんぽ動画で使った写真「道頓堀」― 撮影：inunami／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「新世界・通天閣」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「四天王寺」― 撮影：George N／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「慶沢園」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「住吉大社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「毛馬桜之宮公園」― 撮影：m-louis .®／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪さんぽ動画で使った写真「藤田邸跡公園」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「長居植物園」― 撮影：Laitche／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「天保山・大阪港」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「海遊館」― 撮影：At by At／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.69</p>
+        <p class="version">バージョン v3.71</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -971,24 +1020,24 @@ head.appendChild(wrap);
 })();
 </script>
 <script>
-/* 休憩室「大阪の小ネタ・豆知識」（v3.69）：ボタンを押すたびに1つずつ表示 */
+/* 休憩室「大阪の小ネタ・豆知識」（v3.69で新設／v3.70で深めの話題・関西弁に差し替え）：ボタンを押すたびに1つずつ表示 */
 (function () {
   var btn = document.getElementById('break-trivia-btn');
   var box = document.getElementById('break-trivia-text');
   if (!btn || !box) return;
   var NOTES = [
-    '大阪では飴のことを「飴ちゃん」と呼ぶことがあります。バッグに忍ばせている人も多い、大阪らしい習慣と言われています。',
-    '「まいど」「おおきに」は、大阪の商店でよく聞く挨拶の言葉です。言われると、なんだか嬉しくなります。',
-    '通天閣のビリケンさんは、足の裏をなでるとご利益があるかも〜、と言い伝えられています。',
-    '道頓堀のグリコの看板のランナーは、両手を上げたゴールインのポーズでおなじみです。',
-    'たこ焼きは大阪生まれの粉もんとして知られています。外カリ中トロが好きな人が多いようです。',
-    '御堂筋はイチョウ並木の通りとして親しまれていて、季節ごとに表情が変わります。',
-    '大阪城の石垣には、運ぶのが大変そうな大きな石があちこちに使われています。近くで見ると迫力があります。',
-    '「なんでやねん」は、大阪のツッコミを代表する言葉です。日常会話でもよく飛び交います。',
-    '住吉大社の太鼓橋は反りの大きな橋で、渡ると景色が開けて気持ちがいいと言われています。',
-    '天神祭では、川を船が進む「船渡御」が見どころのひとつです。夏の大阪の風物詩です。',
-    '大阪の商店街では、店の人とお客さんの会話が漫才みたい、と言われることがあります。人情の厚さが自慢です。',
-    '大阪では、エスカレーターで右側に立つ人が多いと言われています。東京と反対なのが面白いところです。'
+    'うめきたって、もともと貨物駅の跡地やねんで。駅前のど真ん中に、あんな芝生の広場ができるとは思わんかったわ。',
+    'なにわ筋線っちゅう新しい路線、今つくってはるねん。中之島にも駅ができるらしいし、あの辺の景色、だいぶ変わりそうやな。',
+    '森之宮な、大阪公立大学のキャンパスができてから学生さんが増えて、まちの空気がちょっとずつ変わってきてるで。',
+    '夢洲は万博で終わりちゃうねん。これからも開発は続くし、大阪の「未来の実験場」みたいな場所やな。',
+    '中之島のあたり、昔はお米の相場でめっちゃ賑わってたらしいで。堂島の米の取引は、世界で最初の先物取引とも言われてるねん。',
+    '船場は昔ながらの問屋のまち。あの辺の商家の言葉づかい、「船場言葉」って言われてて、独特の丁寧さがあるねん。',
+    '通天閣、今のは二代目やねんで。初代はエッフェル塔と凱旋門をくっつけたみたいな姿やったらしいわ。',
+    '道頓堀の「道頓」って、人名やねん。安井道頓さんっちゅう人が掘り始めた運河やから、その名前がついたんやて。',
+    '大阪城の石垣、よう見たら石に印が刻んであるのがあるねん。運んできた大名の目印らしいで。探しながら歩くの、結構おもろい。',
+    '大阪って川だらけやろ？　昔は船で荷物を運ぶんが当たり前で、「水の都」って呼ばれるんもその名残やねん。',
+    '同じ大阪でも、北摂と河内と泉州で言葉のアクセントが微妙に違うねん。地元の人は聞いたらだいたい分かるらしいで。',
+    'キタとミナミって、同じ大阪市内やのに空気全然ちゃうよな。どっちが好きかで、その人の大阪観が分かれる気がするわ。'
   ];
   var last = -1;
   btn.addEventListener('click', function () {
@@ -997,6 +1046,33 @@ head.appendChild(wrap);
     last = i;
     box.textContent = NOTES[i];
   });
+})();
+</script>
+<script>
+/* 休憩室のBGM（v3.70）：タップで再生／停止。自動再生はしない。ループ・音量は控えめ */
+(function () {
+  var btn = document.getElementById('break-bgm-btn');
+  var audio = document.getElementById('break-bgm-audio');
+  var status = document.getElementById('break-bgm-status');
+  if (!btn || !audio) return;
+  audio.volume = 0.35;
+  function setUI(playing) {
+    btn.textContent = playing ? 'BGMを止める' : 'BGMを再生する';
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (status) status.textContent = playing ? '再生中です♪ ゆっくりしていってや。' : 'いまは止まっています。のんびりしたいときにどうぞ。';
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { setUI(false); });
+      setUI(true);
+    } else {
+      audio.pause();
+      setUI(false);
+    }
+  });
+  audio.addEventListener('pause', function () { setUI(false); });
+  audio.addEventListener('play', function () { setUI(true); });
 })();
 </script>
 <script>
@@ -1024,6 +1100,166 @@ head.appendChild(wrap);
     last = i;
     box.textContent = LINES[i];
   });
+})();
+</script>
+<script>
+/* 休憩室「あかりとしおりの日常マンガ」（v3.71）：
+   シリーズ「あかりとしおりの おさんぽ日記」。他のマンガコーナーと同じ見せ方で、
+   タイトルボタンのすぐ下に、その話がその場で開きます。
+   画像は開いたときに初めて読み込みます（遅延読み込み）。
+   話を追加するときは、この一覧に1件足すだけで、タブと表示が自動で増えます。
+   例） { no: '第2話', title: '…', date: '2026年…', src: 'manga-break-ep2.jpg', width: …, height: …, alt: '…', caption: '…' } */
+(function () {
+  var tabsWrap = document.getElementById('break-manga-tabs');
+  if (!tabsWrap) return;
+  tabsWrap.classList.add('media-acc-list');
+  var BREAK_MANGA_EPISODES = [
+    {
+      no: '第1話', title: '商店街は宝箱や 〜休憩室の4コマ〜', date: '2026年11月30日',
+      src: 'manga-break-ep1.jpg', width: 1071, height: 2982,
+      alt: 'あかりとしおりの おさんぽ日記 第1話「商店街は宝箱や 〜休憩室の4コマ〜」。晩ごはんの買い出しに商店街へ出かけたあかりとしおりが、八百屋で立派な大根をおまけにもらい、揚げたてコロッケを追加で買って、夕方の帰り道を歩くほのぼの4コマ',
+      caption: '連載スタート。晩ごはんの買い出しは商店街へ。おまけの大根と揚げたてコロッケで、歩くだけで楽しい、ええ休日です。'
+    }
+  ];
+  var items = [];
+  function buildPanel(i, panel) {
+    var ep = BREAK_MANGA_EPISODES[i];
+    var viewer = document.createElement('div');
+    viewer.className = 'manga-viewer';
+    var img = document.createElement('img');
+    img.src = ep.src;
+    img.alt = ep.alt;
+    img.loading = 'lazy';
+    if (ep.width && ep.height) { img.setAttribute('width', ep.width); img.setAttribute('height', ep.height); }
+    viewer.appendChild(img);
+    var meta = document.createElement('div');
+    meta.className = 'manga-viewer-meta';
+    var strong = document.createElement('strong');
+    strong.textContent = ep.no + '「' + ep.title + '」（' + ep.date + '）';
+    meta.appendChild(strong);
+    var p = document.createElement('p');
+    p.textContent = ep.caption;
+    meta.appendChild(p);
+    viewer.appendChild(meta);
+    panel.appendChild(viewer);
+  }
+  function setOpen(i, open) {
+    var it = items[i];
+    if (!it) return;
+    if (open && !it.built) { buildPanel(i, it.panel); it.built = true; }
+    it.panel.hidden = !open;
+    it.btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    it.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function openOnly(i) { items.forEach(function (it, j) { setOpen(j, j === i); }); }
+  BREAK_MANGA_EPISODES.forEach(function (ep, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'manga-tab acc-tab';
+    b.id = 'break-manga-ep' + (i + 1);
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<strong>' + ep.no + '「' + ep.title + '」</strong><span>' + ep.date + '</span><span class="acc-chevron" aria-hidden="true">▼</span>';
+    var panel = document.createElement('div');
+    panel.className = 'media-acc-panel';
+    panel.hidden = true;
+    items.push({ btn: b, panel: panel, built: false });
+    b.addEventListener('click', function (e) {
+      var isOpen = !panel.hidden;
+      if (e && e.isTrusted === false) { openOnly(i); return; }
+      if (isOpen) setOpen(i, false); else openOnly(i);
+    });
+    tabsWrap.appendChild(b);
+    tabsWrap.appendChild(panel);
+  });
+  /* #break-manga-ep1 のようなリンクで開かれたときは、セクションを開いて、その話を開いた状態で着地します */
+  var h = window.location.hash ? window.location.hash.slice(1) : '';
+  if (/^break-manga-ep\d+$/.test(h) && document.getElementById(h) && typeof window.openSectionById === 'function') {
+    window.openSectionById(h);
+  }
+})();
+</script>
+<script>
+/* 休憩室「大阪さんぽ動画」（v3.71）：
+   他の動画コーナーと同じ見せ方で、タイトルボタンのすぐ下に、その回がその場で開きます。
+   動画要素は開いたときに初めて作り（preload="none" で読み込みは再生を押すまで始まりません）、
+   閉じると要素を取り除いて再生を止めます。
+   回を追加するときは、この一覧に1件足すだけで、タブと表示が自動で増えます。
+   例） { no: '第2回', title: '…', date: '2026年…', src: 'video-osaka-sanpo2.mp4', poster: 'poster-osaka-sanpo2.jpg', caption: '…' } */
+(function () {
+  var tabsWrap = document.getElementById('break-video-tabs');
+  if (!tabsWrap) return;
+  tabsWrap.classList.add('media-acc-list');
+  var BREAK_VIDEO_EPISODES = [
+    {
+      no: '第1回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年11月30日',
+      src: 'video-osaka-sanpo1.mp4', poster: 'poster-osaka-sanpo1.jpg',
+      caption: '中之島・道頓堀・新世界・四天王寺・住吉大社など、大阪の名所の写真をめぐる2分07秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
+    }
+  ];
+  var items = [];
+  function buildPanel(i, panel) {
+    var ep = BREAK_VIDEO_EPISODES[i];
+    var viewer = document.createElement('div');
+    viewer.className = 'manga-viewer video-viewer';
+    var vid = document.createElement('video');
+    vid.controls = true;
+    vid.preload = 'none';
+    vid.playsInline = true;
+    if (ep.poster) vid.poster = ep.poster;
+    vid.src = ep.src;
+    viewer.appendChild(vid);
+    var meta = document.createElement('div');
+    meta.className = 'manga-viewer-meta';
+    var strong = document.createElement('strong');
+    strong.textContent = ep.no + '「' + ep.title + '」（' + ep.date + '）';
+    meta.appendChild(strong);
+    var p = document.createElement('p');
+    p.textContent = ep.caption;
+    meta.appendChild(p);
+    viewer.appendChild(meta);
+    panel.appendChild(viewer);
+  }
+  function setOpen(i, open) {
+    var it = items[i];
+    if (!it) return;
+    if (open) {
+      it.panel.innerHTML = '';
+      buildPanel(i, it.panel);
+    } else if (!it.panel.hidden) {
+      /* 閉じるときは動画要素を取り除き、再生と読み込みを止める */
+      it.panel.innerHTML = '';
+    }
+    it.panel.hidden = !open;
+    it.btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    it.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function openOnly(i) { items.forEach(function (it, j) { setOpen(j, j === i); }); }
+  BREAK_VIDEO_EPISODES.forEach(function (ep, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'manga-tab video-tab acc-tab';
+    b.id = 'break-video-' + (i + 1);
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<strong>' + ep.no + '「' + ep.title + '」</strong><span>' + ep.date + '</span><span class="acc-chevron" aria-hidden="true">▼</span>';
+    var panel = document.createElement('div');
+    panel.className = 'media-acc-panel';
+    panel.hidden = true;
+    items.push({ btn: b, panel: panel });
+    b.addEventListener('click', function (e) {
+      var isOpen = !panel.hidden;
+      if (e && e.isTrusted === false) { openOnly(i); return; }
+      if (isOpen) setOpen(i, false); else openOnly(i);
+    });
+    tabsWrap.appendChild(b);
+    tabsWrap.appendChild(panel);
+  });
+  /* #break-video-1 のようなリンクで開かれたときは、セクションを開いて、その回を開いた状態で着地します */
+  var h = window.location.hash ? window.location.hash.slice(1) : '';
+  if (/^break-video-\d+$/.test(h) && document.getElementById(h) && typeof window.openSectionById === 'function') {
+    window.openSectionById(h);
+  }
 })();
 </script>
 <script>
@@ -1129,6 +1365,64 @@ head.appendChild(wrap);
   window.addEventListener('resize', onScroll);
   document.addEventListener('click', function () { setTimeout(update, 400); });
   update();
+})();
+</script>
+<script>
+/* ========= 内部リンクの開閉連動（v3.71で強化） =========
+   目次・カード・ボタンなどのページ内リンク（#…）を押したとき、
+   リンク先が閉じたセクション／道具／項目の中にあれば、先に開いてから移動します。
+   開いた直後はレイアウトが動き続けるため、タイミングをずらして数回、
+   対象の位置へ合わせ直します（実機で「開くのに飛ばない」ことがあった対策）。
+   ページを開いたときに #… が付いていた場合も、同じ手順で開いて移動します。 */
+(function () {
+  function openTarget(el) {
+    if (!el) return;
+    var sec = el.tagName === 'SECTION' ? el : (el.closest ? el.closest('section') : null);
+    if (sec) {
+      var panel = sec.querySelector('.acc-panel');
+      if (panel && panel.hidden) {
+        var btn = sec.querySelector('.acc-toggle');
+        if (btn) btn.click();
+      }
+    }
+    var fold = el.classList && el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+    if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+    if (el.id && typeof window.__selectViewerItem === 'function') {
+      try { window.__selectViewerItem(el.id, false); } catch (e) {}
+    }
+    if (el.tagName === 'BUTTON' && el.classList && (el.classList.contains('manga-tab') || el.classList.contains('video-tab') || el.classList.contains('gif-tab'))) el.click();
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.length < 2) return;
+    var id = href.slice(1);
+    var el = document.getElementById(id);
+    if (!el) return;
+    openTarget(el);
+    [150, 450, 900].forEach(function (ms) {
+      setTimeout(function () {
+        var t = document.getElementById(id) || el;
+        if (!t || !t.getClientRects().length) return;
+        var r = t.getBoundingClientRect();
+        if (r.top < -120 || r.top > window.innerHeight * 0.6) scrollToEl(t);
+      }, ms);
+    });
+  }, false);
+  if (window.location.hash) {
+    var h = window.location.hash.slice(1);
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var el = document.getElementById(h);
+        if (el) { openTarget(el); scrollToEl(el); }
+      }, 350);
+    });
+  }
 })();
 </script>
 </body>

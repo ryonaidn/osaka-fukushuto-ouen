@@ -451,6 +451,30 @@
       .tag-green { background: var(--green); }
       .tag-orange { background: var(--orange); }
       .tag-cyan { background: var(--cyan); }
+      .tag-red { background: #c81e1e; }
+
+      /* とこカイ最新動画（v3.71）：サムネイルをタップしたときだけ iframe を読み込む */
+      .tokokai-facade { max-width: 860px; margin: 4px auto 10px; }
+      .tokokai-play {
+        position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line);
+        border-radius: 14px; overflow: hidden; background: #000; cursor: pointer; font-family: inherit;
+      }
+      .tokokai-play img { display: block; width: 100%; height: auto; }
+      .tokokai-play-icon {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 74px; height: 52px; border-radius: 14px; background: #c81e1e; color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+      .tokokai-play-icon svg { width: 30px; height: 30px; }
+      .tokokai-play:hover .tokokai-play-icon { background: #e02626; }
+      .tokokai-play:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      .tokokai-play-label {
+        position: absolute; left: 12px; bottom: 12px; background: rgba(0, 0, 0, 0.72); color: #fff;
+        font-size: 0.9rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+      }
+      .tokokai-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+      .tokokai-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
       /* 今／これから 切り替え */
       .ba-toggle {
@@ -1728,4 +1752,30 @@
         border-radius: 14px; padding: 16px; margin: 0 0 14px;
       }
       .break-trivia-title { display: block; font-size: 0.85rem; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+
+      /* 休憩室のBGM（v3.70）：暖色の小さなジュークボックス風カード */
+      .break-bgm {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+        background: var(--surface-2); border: 2px solid var(--line);
+        border-radius: 14px; padding: 14px 16px;
+      }
+      .break-bgm-info { flex: 1 1 220px; margin: 0; font-weight: 700; }
+      .break-bgm-info small { display: block; margin-top: 4px; font-weight: 500; color: var(--ink-soft); }
+      .break-bgm-status { margin: 10px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+
+      /* 休憩室の「近日公開」案内カード（v3.70）：動画・日常マンガ共通。
+         ファイルが届いたら、この枠の中身をプレーヤー／画像に差し替える */
+      .break-coming {
+        text-align: center; background: var(--surface-2);
+        border: 2px dashed var(--line); border-radius: 14px; padding: 22px 16px;
+      }
+      .break-coming-badge {
+        display: inline-block; font-weight: 800; font-size: 0.85rem;
+        background: #b3541e; color: #fff; border-radius: 999px; padding: 4px 14px; margin-bottom: 10px;
+      }
+      .break-coming p { margin: 0 auto; max-width: 32em; font-weight: 700; }
+      .break-coming p small { display: block; margin-top: 6px; font-weight: 500; color: var(--ink-soft); }
+      @media (prefers-color-scheme: dark) {
+        .break-coming-badge { background: #a85a1e; }
+      }
     

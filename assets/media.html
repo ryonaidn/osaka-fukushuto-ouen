@@ -88,6 +88,7 @@
         <span class="page-toc-title">このページの内容</span>
         <a href="#manga">マンガ庫（4コマ漫画）</a>
         <a href="#movie">動画でわかる</a>
+        <a href="#tokokai">とこカイ最新動画</a>
         <a href="#gif">図解GIF</a>
         <a href="#library">保管庫の案内</a>
         <a href="#family">家族で話すネタ集</a>
@@ -175,6 +176,21 @@
         <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると、タイトルボタンと表示が自動で増えます -->
         <div class="manga-tabs" id="video-tabs" role="group" aria-label="動画の一覧"></div>
         </div>
+        <div class="sub-block" id="tokokai">
+          <div class="sub-head">
+            <span class="sec-tag tag-red">YOUTUBE</span>
+            <h3 class="sub-title">とこカイ最新動画 <span class="new-badge">新着 11/30</span></h3>
+            <p>大阪副首都構想をどこよりも丁寧に解説・発信する公式チャンネル「とこカイ」（大阪維新の会）の最新動画です。サムネイルをタップすると、最新から順にそのまま再生できます。</p>
+          </div>
+          <div class="tokokai-facade" id="tokokai-facade">
+            <button type="button" class="tokokai-play" id="tokokai-play" aria-label="とこカイの最新動画を再生する">
+              <img src="tokokai-thumb.jpg" alt="とこカイの最新動画のサムネイル" width="1280" height="720" loading="lazy" />
+              <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="tokokai-play-label">最新動画を再生する</span>
+            </button>
+          </div>
+          <p class="note-small">チャンネルの「アップロード済み動画」を新しい順に再生する仕組みで、サイトを編集しなくても常に最新から並びます。動画の読み込みはタップしたときだけ行い、埋め込みはYouTubeのプライバシー強化モード（youtube-nocookie）を使っています。チャンネルはこちら：<a href="https://youtube.com/@tokousou2027" target="_blank" rel="noopener">とこカイ（YouTube）</a></p>
+        </div>
         <div class="sub-block" id="gif">
           <div class="sub-head">
             <span class="sec-tag tag-cyan">GIF</span>
@@ -261,7 +277,9 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-            <li>2026年11月30日 ― v3.69：休憩室を専用ページとして独立させ、全ページのタブナビに大見出し「休憩室」を追加しました。休憩室ページは、暖色系の専用カラー（タイトル帯・見出しも専用色）と、のれん風の入り口の看板で「特別な小部屋」の雰囲気にし、大阪の小ネタ・豆知識をボタンで1つずつ見られる仕掛けも追加しました（あかりとしおりの雑談10本・大阪の写真・今日のひとことは従来どおり全部入りです）。メディアページには、休憩室が専用ページへ移ったことが分かる案内リンクを残しています</li>
+            <li>2026年11月30日 ― v3.71：休憩室の日常マンガコーナーに「あかりとしおりの おさんぽ日記」第1話「商店街は宝箱や 〜休憩室の4コマ〜」を掲載しました（「近日公開」カードを外し、他のマンガコーナーと同じくタイトルボタンのすぐ下にその場で開く形・遅延読み込みで、今後の話数は一覧に1件足すだけで追加できます）。休憩室の「大阪さんぽ動画」コーナーには、第1回「大阪さんぽ 〜休憩室から〜」（2分07秒）を掲載しました（ポスター表示で、タップしたときだけ読み込んで再生します。大阪の名所の写真14点のクレジットをページ末尾の一覧に追加しています）。応援ツールの「輪っかフレーム」は、外部アプリへのリンクから、サイト内で完結する「輪っかフレームメーカー」に作り替えました（写真が円いっぱい・外側は真っ白・PNG保存。処理は端末のブラウザ内だけで、写真が外部に送信されることはありません）。メディアページの動画エリアには、公式チャンネル「とこカイ」の最新動画コーナーを追加しました（「アップロード済み動画」のプレイリスト埋め込みで常に新しい順に並び、タップしたときだけ読み込みます）。あわせて、目次やページ内リンクを押したとき、リンク先が閉じていれば先に開いてから移動するよう全ページで直しました。軽量化として、Q&amp;A回答内の図解GIF7枚を遅延読み込みにし、内容が同一だった動画ポスター11枚（約433KB）の重複を実ファイル3枚への参照統一で解消し、どこからも参照されていない画像12件（約3.0MB）を削除しました</li>
+            <li>2026年11月30日 ― v3.70：休憩室に、BGMの再生／停止ボタンを追加しました（サイトの動画と同じ、甘茶の音楽工房「夏休みの探検」をループ・控えめな音量で再生します。自動再生はせず、タップで流す形です）。あわせて、新作「大阪紹介」動画専用コーナー「大阪さんぽ動画」と、あかりとしおりの日常マンガコーナーの枠を用意しました（どちらも近日公開で、第1作のファイルが届いたらそのまま差し込める構造にしています）。「大阪の小ネタ・豆知識」は、定番ネタから、うめきたの変化・なにわ筋線・森之宮・夢洲・船場や中之島の歴史など、大阪人でも意外と知らない深めの話題12件に差し替え、文体も関西弁の語り口にそろえました</li>
+                        <li>2026年11月30日 ― v3.69：休憩室を専用ページとして独立させ、全ページのタブナビに大見出し「休憩室」を追加しました。休憩室ページは、暖色系の専用カラー（タイトル帯・見出しも専用色）と、のれん風の入り口の看板で「特別な小部屋」の雰囲気にし、大阪の小ネタ・豆知識をボタンで1つずつ見られる仕掛けも追加しました（あかりとしおりの雑談10本・大阪の写真・今日のひとことは従来どおり全部入りです）。メディアページには、休憩室が専用ページへ移ったことが分かる案内リンクを残しています</li>
             <li>2026年11月30日 ― v3.68：休憩室の「あかりとしおりの雑談」を充実させました。大阪城・通天閣・道頓堀・海遊館・四天王寺と住吉大社・天神祭・御堂筋のイルミネーション・食べ物・下町と商店街などをテーマにした短い掛け合い全10本を用意し、1本ずつランダムに表示され、「次の雑談を見る」ボタンで切り替えられる形にしました</li>
             <li>2026年11月30日 ― v3.67：全ページの説明文を1〜2行に短縮しました。現在地表示も強化し、ページ名を大きく示すタイトル帯とパンくずを追加、「このページの内容」は枠付きの目立つボックスにして項目単位に細分化（今見ている見出しはスクロールに連動してハイライト）、「↑トップへ」は小さなボタンにしました。資料庫は「保管庫」に改名して応援ツールのページへ移し、種類を選んでから表示される形にしました（マンガ・動画・図解ページには移転の案内を残しています）。マンガ・動画・図解ページには、雑談・大阪の写真・「今日のひとこと」でひと息つける「休憩室」も新設しました</li>
             <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
@@ -359,9 +377,23 @@
             <li>チラシ作成機の背景写真（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）― 本人撮影（このサイトの他の作成機でも使っている写真と同じものです）</li>
             <li>「変わらないこと」のイラスト（区役所の窓口の場面）― AI生成のイラスト（水彩風）。実在の人物・風景ではありません</li>
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
+            <li>大阪さんぽ動画で使った写真「中之島公園」― 撮影：Mc681／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「大阪市中央公会堂」― 撮影：Daniel Lu (dllu)／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「法善寺横丁」― 撮影：Hyppolyte de Saint-Rambert／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪さんぽ動画で使った写真「道頓堀」― 撮影：inunami／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「新世界・通天閣」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「四天王寺」― 撮影：George N／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「慶沢園」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「住吉大社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「毛馬桜之宮公園」― 撮影：m-louis .®／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪さんぽ動画で使った写真「藤田邸跡公園」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「長居植物園」― 撮影：Laitche／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「天保山・大阪港」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「海遊館」― 撮影：At by At／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.69</p>
+        <p class="version">バージョン v3.71</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -462,21 +494,21 @@
         ],
         video: [
           { src: 'video-fukushuto.mp4', title: '動画でわかる大阪副首都構想', caption: '音声ナレーションとBGMで、構想のポイントをまとめた紹介動画です。字幕・音声はボタンでオン／オフできます。', poster: 'video-poster.jpg', vtt: 'sub-fukushuto.vtt' },
-          { src: 'video-kuwari.mp4', title: '4つの特別区を知ろう（25秒）', caption: '淀川・北・中央・天王寺の4特別区の区割りと、地域自治区として残る今の24区について紹介します。', poster: 'video-kuwari-poster.jpg', vtt: 'sub-kuwari.vtt' },
-          { src: 'video-sedai.mp4', title: '世代で見る、大阪副首都構想（30秒）', caption: '子ども・子育て世代、現役・親世代、高齢世代それぞれにとっての良くなるポイントを紹介します。', poster: 'video-sedai-poster.jpg', vtt: 'sub-sedai.vtt' },
-          { src: 'video-mirai.mp4', title: '未来の大阪、まち歩き（29秒）', caption: '大阪城、うめきた、夢洲など、副首都・大阪が目指す未来の風景をめぐる紹介動画です。', poster: 'video-mirai-poster.jpg', vtt: 'sub-mirai.vtt' },
+          { src: 'video-kuwari.mp4', title: '4つの特別区を知ろう（25秒）', caption: '淀川・北・中央・天王寺の4特別区の区割りと、地域自治区として残る今の24区について紹介します。', poster: 'video-jisseki-poster.jpg', vtt: 'sub-kuwari.vtt' },
+          { src: 'video-sedai.mp4', title: '世代で見る、大阪副首都構想（30秒）', caption: '子ども・子育て世代、現役・親世代、高齢世代それぞれにとっての良くなるポイントを紹介します。', poster: 'video-agaru-poster.jpg', vtt: 'sub-sedai.vtt' },
+          { src: 'video-mirai.mp4', title: '未来の大阪、まち歩き（29秒）', caption: '大阪城、うめきた、夢洲など、副首都・大阪が目指す未来の風景をめぐる紹介動画です。', poster: 'video-jisseki-poster.jpg', vtt: 'sub-mirai.vtt' },
           { src: 'video-jisseki.mp4', title: '大阪の実績と、これから（25秒）', caption: '万博をはじめとする大阪の実績と、大阪副首都構想が描くこれからを紹介します。', poster: 'video-jisseki-poster.jpg', vtt: 'sub-jisseki.vtt' },
           { src: 'video-nijyu.mp4', title: '二重行政の実例（42秒）', caption: 'WTCとりんくうゲートタワーの高さ競争、淀川左岸線・なにわ筋線の停滞など、府と市が重なっていた仕事の実例を紹介します。', poster: 'video-nijyu-poster.jpg', vtt: 'sub-nijyu.vtt' },
-          { src: 'video-zaisei.mp4', title: '財政の話（39秒）', caption: '府と市の二重行政を整理し、生まれた力を住民サービスへ回す、財政の考え方を紹介します。税金の行き先と財政調整交付金の仕組みもあわせてどうぞ。', poster: 'video-zaisei-poster.jpg', vtt: 'sub-zaisei.vtt' },
+          { src: 'video-zaisei.mp4', title: '財政の話（39秒）', caption: '府と市の二重行政を整理し、生まれた力を住民サービスへ回す、財政の考え方を紹介します。税金の行き先と財政調整交付金の仕組みもあわせてどうぞ。', poster: 'video-bousai-poster.jpg', vtt: 'sub-zaisei.vtt' },
           { src: 'video-bousai.mp4', title: '防災と副首都（39秒）', caption: '首都に何かあったときに大阪が代わりを担う副首都の考え方と、広域の防災は府、身近な避難所は特別区という役割分担を紹介します。防災に強い大阪への賛成理由にもつながる動画です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-bousai.vtt' },
-          { src: 'video-kosodate.mp4', title: '子育て支援の中身（39秒）', caption: '給食の無償化や高校授業料の無償化など、大阪で実施されている子育て支援の中身を紹介します。身近な特別区が担うことで、地域に合った支援を続けていく考え方も紹介します。', poster: 'video-kosodate-poster.jpg', vtt: 'sub-kosodate.vtt' },
-          { src: 'video-naniwa.mp4', title: 'なにわ筋線とインフラ（41秒）', caption: 'なにわ筋線や森之宮の新しい駅など、府と市が協力して進めるインフラ整備を紹介します。広域の仕事を府がまとめるからこそ進む、まちの成長の実例です。', poster: 'video-naniwa-poster.jpg', vtt: 'sub-naniwa.vtt' },
-          { src: 'video-kangen.mp4', title: '成長の果実の還元先（41秒）', caption: 'まちの成長で生まれた力を、子育て・福祉・防災などの住民サービスへ還元する考え方を紹介します。マンガ第15話「成長の果実って、なんのこと？」とあわせて見ると分かりやすい内容です。', poster: 'video-kangen-poster.jpg', vtt: 'sub-kangen.vtt' },
-          { src: 'video-kucho.mp4', title: '区長選挙の話（42秒）', caption: '今の行政区の区長は市長が任命する職員ですが、特別区になれば区長も区議会議員も住民の直接選挙で選ばれます。身近なことは身近な選挙で決める、仕組みの変化を紹介します。', poster: 'video-kucho-poster.jpg', vtt: 'sub-kucho.vtt' },
-          { src: 'video-gokai.mp4', title: 'よくある誤解を正す（50秒）', caption: '「住所が消える」「市民税がなくなる」「窓口が遠くなる」――よくある3つの誤解を、協定書案とQ&Aで確認できた事実で、1つずつ短く正していく動画です。新しい「誤解バスター」のカードとあわせてどうぞ。', poster: 'video-gokai-poster.jpg', vtt: 'sub-gokai.vtt' },
-          { src: 'video-zeikin.mp4', title: '税金の話（48秒）', caption: '個人市民税は特別区の税として身近なサービスへ、法人市民税・固定資産税は府の税として広域の仕事へ。府の税収の約75%は財政調整交付金として特別区に配られる試算も紹介します。', poster: 'video-zeikin-poster.jpg', vtt: 'sub-zeikin.vtt' },
+          { src: 'video-kosodate.mp4', title: '子育て支援の中身（39秒）', caption: '給食の無償化や高校授業料の無償化など、大阪で実施されている子育て支援の中身を紹介します。身近な特別区が担うことで、地域に合った支援を続けていく考え方も紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kosodate.vtt' },
+          { src: 'video-naniwa.mp4', title: 'なにわ筋線とインフラ（41秒）', caption: 'なにわ筋線や森之宮の新しい駅など、府と市が協力して進めるインフラ整備を紹介します。広域の仕事を府がまとめるからこそ進む、まちの成長の実例です。', poster: 'video-agaru-poster.jpg', vtt: 'sub-naniwa.vtt' },
+          { src: 'video-kangen.mp4', title: '成長の果実の還元先（41秒）', caption: 'まちの成長で生まれた力を、子育て・福祉・防災などの住民サービスへ還元する考え方を紹介します。マンガ第15話「成長の果実って、なんのこと？」とあわせて見ると分かりやすい内容です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kangen.vtt' },
+          { src: 'video-kucho.mp4', title: '区長選挙の話（42秒）', caption: '今の行政区の区長は市長が任命する職員ですが、特別区になれば区長も区議会議員も住民の直接選挙で選ばれます。身近なことは身近な選挙で決める、仕組みの変化を紹介します。', poster: 'video-agaru-poster.jpg', vtt: 'sub-kucho.vtt' },
+          { src: 'video-gokai.mp4', title: 'よくある誤解を正す（50秒）', caption: '「住所が消える」「市民税がなくなる」「窓口が遠くなる」――よくある3つの誤解を、協定書案とQ&Aで確認できた事実で、1つずつ短く正していく動画です。新しい「誤解バスター」のカードとあわせてどうぞ。', poster: 'video-agaru-poster.jpg', vtt: 'sub-gokai.vtt' },
+          { src: 'video-zeikin.mp4', title: '税金の話（48秒）', caption: '個人市民税は特別区の税として身近なサービスへ、法人市民税・固定資産税は府の税として広域の仕事へ。府の税収の約75%は財政調整交付金として特別区に配られる試算も紹介します。', poster: 'video-agaru-poster.jpg', vtt: 'sub-zeikin.vtt' },
           { src: 'video-agaru.mp4', title: '税金が上がる？への答え（74秒）', caption: '「税金が上がる」という声への答えです。税率は法律と条例で決まるため、制度が変わった当日に自動で上がる仕組みではありません。個人市民税は特別区の税として残り、法人市民税・固定資産税など府の税収の75.1%は特別区財政調整交付金として特別区に配られ、財政調整で特別区どうしの1人当たり税収の差は約2.3倍から約1.1倍に縮まる試算です。将来の税率を決めるのは、選挙で選ばれる区議会です。', poster: 'video-agaru-poster.jpg', vtt: 'sub-agaru.vtt' },
-          { src: 'video-kuyakusho.mp4', title: '区役所はどうなる？（69秒）', caption: '今の区役所は特別区の区役所として、場所も窓口もそのまま残ります。子育て・福祉・見守りなど身近なサービスは特別区が担い、広域の仕事は府に一本化。区長は選挙で選べます。', poster: 'video-kuyakusho-poster.jpg', vtt: 'sub-kuyakusho.vtt' }
+          { src: 'video-kuyakusho.mp4', title: '区役所はどうなる？（69秒）', caption: '今の区役所は特別区の区役所として、場所も窓口もそのまま残ります。子育て・福祉・見守りなど身近なサービスは特別区が担い、広域の仕事は府に一本化。区長は選挙で選べます。', poster: 'video-agaru-poster.jpg', vtt: 'sub-kuyakusho.vtt' }
         ]
       };
 
@@ -1973,6 +2005,88 @@ head.appendChild(wrap);
   window.addEventListener('resize', onScroll);
   document.addEventListener('click', function () { setTimeout(update, 400); });
   update();
+})();
+</script>
+<script>
+/* ========= とこカイ最新動画（v3.71） =========
+   チャンネル「とこカイ」（@tokousou2027）の「アップロード済み動画」プレイリストを
+   埋め込むので、サイトを編集しなくても常に新しい順に並びます。
+   ページを開いただけでは動画を読み込まず、サムネイルをタップしたときに初めて
+   youtube-nocookie の iframe を読み込みます。 */
+(function () {
+  var btn = document.getElementById('tokokai-play');
+  var facade = document.getElementById('tokokai-facade');
+  if (!btn || !facade) return;
+  btn.addEventListener('click', function () {
+    var wrap = document.createElement('div');
+    wrap.className = 'tokokai-frame';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UU3Zs99RjGYDcNsyD-qRONXA&autoplay=1&rel=0';
+    f.title = 'とこカイ最新動画（YouTube）';
+    f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    wrap.appendChild(f);
+    facade.replaceChildren(wrap);
+  });
+})();
+</script>
+<script>
+/* ========= 内部リンクの開閉連動（v3.71で強化） =========
+   目次・カード・ボタンなどのページ内リンク（#…）を押したとき、
+   リンク先が閉じたセクション／道具／項目の中にあれば、先に開いてから移動します。
+   開いた直後はレイアウトが動き続けるため、タイミングをずらして数回、
+   対象の位置へ合わせ直します（実機で「開くのに飛ばない」ことがあった対策）。
+   ページを開いたときに #… が付いていた場合も、同じ手順で開いて移動します。 */
+(function () {
+  function openTarget(el) {
+    if (!el) return;
+    var sec = el.tagName === 'SECTION' ? el : (el.closest ? el.closest('section') : null);
+    if (sec) {
+      var panel = sec.querySelector('.acc-panel');
+      if (panel && panel.hidden) {
+        var btn = sec.querySelector('.acc-toggle');
+        if (btn) btn.click();
+      }
+    }
+    var fold = el.classList && el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+    if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+    if (el.id && typeof window.__selectViewerItem === 'function') {
+      try { window.__selectViewerItem(el.id, false); } catch (e) {}
+    }
+    if (el.tagName === 'BUTTON' && el.classList && (el.classList.contains('manga-tab') || el.classList.contains('video-tab') || el.classList.contains('gif-tab'))) el.click();
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.length < 2) return;
+    var id = href.slice(1);
+    var el = document.getElementById(id);
+    if (!el) return;
+    openTarget(el);
+    [150, 450, 900].forEach(function (ms) {
+      setTimeout(function () {
+        var t = document.getElementById(id) || el;
+        if (!t || !t.getClientRects().length) return;
+        var r = t.getBoundingClientRect();
+        if (r.top < -120 || r.top > window.innerHeight * 0.6) scrollToEl(t);
+      }, ms);
+    });
+  }, false);
+  if (window.location.hash) {
+    var h = window.location.hash.slice(1);
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var el = document.getElementById(h);
+        if (el) { openTarget(el); scrollToEl(el); }
+      }, 350);
+    });
+  }
 })();
 </script>
 </body>
