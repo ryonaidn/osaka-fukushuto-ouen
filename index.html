@@ -19,7 +19,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/site.css" />
-  </head>
+      <!-- Google tag (gtag.js) : GitHub Pages only, injected by apply_pages_extras.py -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-116560TLS8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-116560TLS8');
+    </script>
+</head>
 <body>
 
     <!-- 非公式の明記（上部） -->
@@ -334,6 +342,189 @@
         <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
         <p class="note-small">※ 住民投票の日程は現時点の予定です。このサイトは非公式の応援サイトであり、呼びかけは個人の意見として掲載しています。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
       </div>
+      <!-- pages-extra-voices: みんなの声 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="voices">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">VOICES</span>
+          <h2>みんなの声</h2>
+          <p>この応援サイトに寄せられた、大阪副首都構想への応援の声を紹介します。寄せられた声は、内容を確認のうえで掲載しています。あなたの声もぜひ聞かせてください。</p>
+        </div>
+        <div class="voices-cloud" id="voices-cloud" aria-label="声によく出てくる言葉"></div>
+        <div class="voices-list" id="voices-list"></div>
+        <p class="voices-empty" id="voices-empty" hidden>まだ声が届いていません。最初の声をお待ちしています。</p>
+        <div class="voices-cta">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdcJfmRkMITajhxhx5kAMuq3k1MgAJ0P9t4rMph2E_fMQFLGQ/viewform" target="_blank" rel="noopener">声を投稿する（Googleフォーム）</a>
+          <p class="note-small">投稿フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
+        </div>
+        <style>
+          #voices .voices-cloud { display: flex; flex-wrap: wrap; gap: 0.35em 0.75em; align-items: baseline; justify-content: center; padding: 22px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; line-height: 1.5; text-align: center; }
+          #voices .voices-cloud span { font-weight: 700; white-space: nowrap; }
+          #voices .voices-list { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 18px; }
+          @media (min-width: 640px) { #voices .voices-list { grid-template-columns: 1fr 1fr; } }
+          #voices .voice-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+          #voices .voice-card .voice-name { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
+          #voices .voice-card .voice-text { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #voices .voices-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
+          #voices .voices-cta { text-align: center; }
+          #voices .voices-cta .note-small { margin-top: 10px; }
+        </style>
+        <script>
+          (function () {
+            var section = document.getElementById('voices');
+            if (!section) return;
+            fetch('voices.json', { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
+              .then(function (voices) {
+                if (!Array.isArray(voices)) voices = [];
+                var list = document.getElementById('voices-list');
+                var cloud = document.getElementById('voices-cloud');
+                var empty = document.getElementById('voices-empty');
+                if (voices.length === 0) {
+                  cloud.style.display = 'none';
+                  list.style.display = 'none';
+                  empty.hidden = false;
+                  return;
+                }
+                voices.forEach(function (v) {
+                  var card = document.createElement('article');
+                  card.className = 'voice-card';
+                  var name = document.createElement('p');
+                  name.className = 'voice-name';
+                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
+                  name.textContent = rawName ? rawName : '匿名';
+                  var text = document.createElement('p');
+                  text.className = 'voice-text';
+                  text.textContent = (v && v.text != null) ? String(v.text) : '';
+                  card.appendChild(name);
+                  card.appendChild(text);
+                  list.appendChild(card);
+                });
+                // ワードクラウド: 簡易トークナイズで頻出語を数える
+                var stopWords = {};
+                ['です', 'ます', 'こと', 'もの', 'ため', 'よう', 'これ', 'それ', 'あれ', 'この', 'その', 'あの', 'ここ', 'そこ', 'とき', 'ところ', 'さん', 'たち', 'だけ', 'ほど', 'など', 'なん', 'かも', 'でも', 'けど', 'ので', 'から', 'まで', 'より', 'して', 'した', 'する', 'なる', 'ある', 'いる', '思う', '思い', 'たい', 'ない', 'れる', 'られる', 'せる', 'させる', 'てい', 'では', 'には', 'とは', 'ても', 'てもら', 'てほし'].forEach(function (w) { stopWords[w] = true; });
+                var counts = {};
+                voices.forEach(function (v) {
+                  var t = (v && v.text != null) ? String(v.text) : '';
+                  var tokens = t.split(/[^\p{L}\p{N}]+/u);
+                  var words = [];
+                  tokens.forEach(function (tok) {
+                    if (!tok) return;
+                    if (tok.length > 4) {
+                      tok.split(/(?:は|が|を|の|と|も)/).forEach(function (p) { if (p) words.push(p); });
+                    } else {
+                      words.push(tok);
+                    }
+                  });
+                  words.forEach(function (w) {
+                    w = w.replace(/(です|でした|ます|ました|ください|思います|ほしい|したい|ている|ていた|して|した|する|なる|ある|いる)+$/g, '');
+                    if (w.length < 2) return;
+                    if (stopWords[w]) return;
+                    if (/^[0-9]+$/.test(w)) return;
+                    counts[w] = (counts[w] || 0) + 1;
+                  });
+                });
+                var entries = Object.keys(counts).map(function (k) { return [k, counts[k]]; });
+                entries.sort(function (a, b) { return b[1] - a[1]; });
+                entries = entries.slice(0, 30);
+                if (entries.length === 0) { cloud.style.display = 'none'; return; }
+                var max = entries[0][1];
+                var min = entries[entries.length - 1][1];
+                var colors = ['var(--green)', 'var(--blue)', 'var(--cyan)', 'var(--orange)', 'var(--ink-soft)'];
+                entries.forEach(function (e, i) {
+                  var span = document.createElement('span');
+                  var ratio = (max === min) ? 1 : (e[1] - min) / (max - min);
+                  span.style.fontSize = (0.95 + ratio * 1.35).toFixed(2) + 'rem';
+                  span.style.color = colors[i % colors.length];
+                  if (ratio > 0.66) span.style.fontWeight = '800';
+                  span.textContent = e[0];
+                  cloud.appendChild(span);
+                });
+              })
+              .catch(function () {
+                section.style.display = 'none';
+              });
+          })();
+        </script>
+      </section>
+
+      <!-- pages-extra-qabox: 質問箱 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qabox">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">Q&amp;A BOX</span>
+          <h2>質問箱</h2>
+          <p>構想のこと、サイトの内容への質問はこちらから。いただいた質問への回答は、このページの「質問への回答」に掲載します。</p>
+        </div>
+        <div class="qabox-cta">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSceCeBYsz924Hkg0AZYEJBz9QtptAFMJ-Eria9uPDxLeAnfJQ/viewform" target="_blank" rel="noopener">質問する（Googleフォーム）</a>
+          <p class="note-small">質問フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
+        </div>
+        <style>
+          #qabox .qabox-cta { text-align: center; }
+          #qabox .qabox-cta .note-small { margin-top: 10px; }
+        </style>
+      </section>
+
+      <!-- pages-extra-qaanswers: 質問への回答 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qa-answers">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">ANSWERS</span>
+          <h2>質問への回答</h2>
+          <p>質問箱に寄せられた質問への回答を、ここに掲載します。</p>
+        </div>
+        <div class="qa-list" id="qa-list"></div>
+        <p class="qa-empty" id="qa-empty" hidden>まだ回答はありません。質問箱から質問をお寄せください。</p>
+        <style>
+          #qa-answers .qa-list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+          #qa-answers .qa-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+          #qa-answers .qa-card .qa-meta { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
+          #qa-answers .qa-card .qa-q { margin: 0 0 8px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-q::before { content: "Q. "; font-weight: 800; color: var(--green); }
+          #qa-answers .qa-card .qa-a { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-a::before { content: "A. "; font-weight: 800; color: var(--orange); }
+          #qa-answers .qa-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
+        </style>
+        <script>
+          (function () {
+            var section = document.getElementById('qa-answers');
+            if (!section) return;
+            fetch('qa-answers.json', { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
+              .then(function (items) {
+                if (!Array.isArray(items)) items = [];
+                var list = document.getElementById('qa-list');
+                var empty = document.getElementById('qa-empty');
+                if (items.length === 0) {
+                  list.style.display = 'none';
+                  empty.hidden = false;
+                  return;
+                }
+                items.forEach(function (v) {
+                  var card = document.createElement('article');
+                  card.className = 'qa-card';
+                  var meta = document.createElement('p');
+                  meta.className = 'qa-meta';
+                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
+                  var rawDate = (v && v.date != null) ? String(v.date).trim() : '';
+                  meta.textContent = (rawName ? rawName : '匿名') + (rawDate ? '（' + rawDate + '）' : '');
+                  var q = document.createElement('p');
+                  q.className = 'qa-q';
+                  q.textContent = (v && v.question != null) ? String(v.question) : '';
+                  var a = document.createElement('p');
+                  a.className = 'qa-a';
+                  a.textContent = (v && v.answer != null) ? String(v.answer) : '';
+                  card.appendChild(meta);
+                  card.appendChild(q);
+                  card.appendChild(a);
+                  list.appendChild(card);
+                });
+              })
+              .catch(function () {
+                section.style.display = 'none';
+              });
+          })();
+        </script>
+      </section>
+
 <div class="hub-strip reveal">
         <h2>最新情報を追うならここ</h2>
         <p>このサイトは、大阪副首都構想・大阪都構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で、動きは報道で追い、意見は公式アンケートから届けられます。</p>

@@ -166,12 +166,35 @@ VOICES_SNIPPET = """      <!-- pages-extra-voices: みんなの声 (GitHub Pages
 """
 
 
+# ---------------------------------------------------------------------------
+# 共通アンカー: 「最新情報を追うならここ」(情報ハブ) セクションの開始タグ。
+# v3.49 のページ分割でトップページのマークアップが変わり、旧アンカーの
+# コメント <!-- 情報ハブ導線（最新情報を追うならここ） --> は無くなった。
+# 代わりに hub-strip コンテナの開始タグを使う。reveal クラスの有無で
+# 壊れないよう、候補を2つ用意する。
+# 「みんなの声」「質問箱」「質問への回答」は、このアンカーの直前に
+# EXTRAS の順序で注入され、結果として 声 → 質問箱 → 回答 → 情報ハブ
+# の並びになる。
+# ---------------------------------------------------------------------------
+
+HUB_ANCHORS = (
+    '<div class="hub-strip reveal">',
+    '<div class="hub-strip">',
+)
+
+
+def hub_anchor_index(html: str, feature: str) -> int:
+    """情報ハブセクションの開始位置を返す。見つからなければ ValueError。"""
+    for anchor in HUB_ANCHORS:
+        idx = html.find(anchor)
+        if idx != -1:
+            return idx
+    raise ValueError(f"情報ハブのアンカーが見つからないため「{feature}」を注入できません")
+
+
 def inject_voices(html: str) -> str:
-    """「みんなの声」セクションを、末尾の情報ハブ導線の直前に注入する。"""
-    anchor = "      <!-- 情報ハブ導線（最新情報を追うならここ） -->"
-    idx = html.find(anchor)
-    if idx == -1:
-        raise ValueError("情報ハブ導線のアンカーが見つからないため「みんなの声」を注入できません")
+    """「みんなの声」セクションを、情報ハブ (最新情報を追うならここ) の直前に注入する。"""
+    idx = hub_anchor_index(html, "みんなの声")
     return html[:idx] + VOICES_SNIPPET + html[idx:]
 
 
@@ -207,10 +230,7 @@ QABOX_SNIPPET = f"""      <!-- pages-extra-qabox: 質問箱 (GitHub Pages only, 
 
 def inject_qabox(html: str) -> str:
     """「質問箱」ブロックを、「みんなの声」と同じアンカーの直前 (= 声セクションの直後) に注入する。"""
-    anchor = "      <!-- 情報ハブ導線（最新情報を追うならここ） -->"
-    idx = html.find(anchor)
-    if idx == -1:
-        raise ValueError("情報ハブ導線のアンカーが見つからないため「質問箱」を注入できません")
+    idx = hub_anchor_index(html, "質問箱")
     return html[:idx] + QABOX_SNIPPET + html[idx:]
 
 
@@ -291,10 +311,7 @@ QAANSWERS_SNIPPET = """      <!-- pages-extra-qaanswers: 質問への回答 (Git
 
 def inject_qaanswers(html: str) -> str:
     """「質問への回答」セクションを、「みんなの声」「質問箱」と同じアンカーの直前 (= 質問箱の直後) に注入する。"""
-    anchor = "      <!-- 情報ハブ導線（最新情報を追うならここ） -->"
-    idx = html.find(anchor)
-    if idx == -1:
-        raise ValueError("情報ハブ導線のアンカーが見つからないため「質問への回答」を注入できません")
+    idx = hub_anchor_index(html, "質問への回答")
     return html[:idx] + QAANSWERS_SNIPPET + html[idx:]
 
 
