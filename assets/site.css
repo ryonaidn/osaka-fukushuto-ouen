@@ -1226,6 +1226,21 @@
       }
       .hub-sns-links a:hover { border-color: var(--cyan); color: var(--blue); }
 
+      /* ハブ内の「このサイトのTikTok」欄（サイト自身の発信アカウント） */
+      .site-tiktok { margin-top: 20px; border-top: 2px dashed var(--line); padding-top: 18px; }
+      .site-tiktok h3 { margin: 0 0 6px; font-size: 1.05rem; }
+      .site-tiktok > p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.92rem; }
+      .site-tiktok-card { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+      .site-tiktok-card > strong { display: block; font-size: 1rem; margin-bottom: 6px; }
+      .site-tiktok-card > p { margin: 0 0 12px; font-size: 0.92rem; color: var(--ink-soft); }
+      .site-tiktok-link {
+        display: inline-flex; align-items: center; min-height: 2.5rem;
+        padding: 6px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700;
+        text-decoration: none; background: var(--ink); color: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .site-tiktok-link:hover { opacity: 0.85; }
+
       /* 中心メッセージの対比バンド（冒頭の次に置く） */
       .contrast-band {
         margin-top: 38px; background: var(--surface); border-radius: 22px;
