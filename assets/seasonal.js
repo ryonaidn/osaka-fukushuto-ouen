@@ -1,5 +1,5 @@
-/* 季節演出（v3.81）：端末の日付で自動で切り替わる期間限定の演出。
-   〜12/25 クリスマス（雪＋装飾＋画面の上の方に常駐するサンタとトナカイ）／12/26〜31 坊さんが走る師走／1/1〜15 正月（獅子舞）／
+/* 季節演出（v3.82）：端末の日付で自動で切り替わる期間限定の演出。
+   〜12/25 クリスマス（雪＋装飾＋約3分に1回、画面の上の方を横切って飛ぶサンタとトナカイ。ソリから小さなプレゼントも落とす）／12/26〜31 坊さんが走る師走／1/1〜15 正月（獅子舞）／
    1/16〜31 干支の羊が走る／2/1〜3 節分（豆から逃げる鬼）／2/4〜2月末 雪／3/1〜31 桜の花びら。
    雪の期間（クリスマスと2月の雪）は画面の隅に小さな雪だるまも置く。
    期間外は何も表示しない。演出は軽量に保ち、雪・花びら・サンタ・雪だるまはクリック透過、
@@ -374,7 +374,7 @@
 
   if (runnerCfg && !reduced) scheduleNext(true);
 
-  /* ---------- サンタとトナカイの常駐表示（クリスマス期間のみ） ---------- */
+  /* ---------- サンタとトナカイの飛行（クリスマス期間のみ） ---------- */
   var SANTA_SVG =
     '<svg viewBox="0 0 170 64" role="img" aria-label="空を飛ぶサンタとトナカイ">' +
     '<g class="fly-bob">' +
@@ -414,17 +414,96 @@
     '<circle cx="160.5" cy="19.5" r="2.7" fill="#e0342f"/>' +
     "</g></svg>";
 
-  /* クリスマス期間中は画面の上の方にずっと表示する（位置とゆっくりした上下の揺れはCSS側）。
-     常駐表示なのでタイマーや横断アニメーションは持たず、動きを減らす設定のときは静止表示にする。 */
-  if (season === "xmas") {
+  /* クリスマス期間中、約3分に1回だけ画面の上の方を左から右へ横切って飛ぶ。
+     ページを開いてすぐ（数秒以内）に1回飛び、以降は約3分間隔。
+     飛んでいる間、ソリから小さなプレゼントを数個だけ落とす（下の方でフェードして消える）。
+     レイヤー全体がクリック透過。動きを減らす設定のときは飛ばさない。 */
+  var flyAnim = null;
+  if (season === "xmas" && !reduced) {
     var flyLayer = document.createElement("div");
     flyLayer.className = "season-fly-layer";
     flyLayer.setAttribute("aria-hidden", "true");
     var flyGroup = document.createElement("div");
     flyGroup.className = "season-fly-group";
+    flyGroup.style.opacity = "0";
     flyGroup.innerHTML = SANTA_SVG;
     flyLayer.appendChild(flyGroup);
     document.body.appendChild(flyLayer);
+
+    var PRESENT_COLORS = ["#c1272d", "#2e7d46", "#2456a6", "#b8860b"];
+    var presentCount = 0;
+    var presentTimer = null;
+    var flightTimer = null;
+
+    function dropPresent() {
+      if (!flyAnim || document.hidden || presentCount >= 4) return;
+      var lr = flyLayer.getBoundingClientRect();
+      var gr = flyGroup.getBoundingClientRect();
+      if (gr.width === 0 || gr.right < 30 || gr.left > window.innerWidth - 30) return;
+      presentCount++;
+      var c = PRESENT_COLORS[presentCount % PRESENT_COLORS.length];
+      var p = document.createElement("span");
+      p.className = "season-present";
+      p.innerHTML =
+        '<svg viewBox="0 0 20 20" aria-hidden="true">' +
+        '<rect x="2.5" y="8" width="15" height="10" rx="1.4" fill="' + c + '"/>' +
+        '<rect x="1.5" y="4.6" width="17" height="4" rx="1.4" fill="' + c + '"/>' +
+        '<rect x="8.6" y="4.6" width="2.8" height="13.4" fill="#f2d06b"/>' +
+        '<path d="M10 4.6 C6.5 1 3.4 2.6 4.6 4.6 C5.4 5.9 8.4 5.4 10 4.6 C11.6 5.4 14.6 5.9 15.4 4.6 C16.6 2.6 13.5 1 10 4.6 Z" fill="#f2d06b"/>' +
+        "</svg>";
+      /* ソリ（SVGの左寄り）の真下あたりから落とす */
+      p.style.left = (gr.left - lr.left + gr.width * 0.16) + "px";
+      p.style.top = (gr.bottom - lr.top - 4) + "px";
+      flyLayer.appendChild(p);
+      var fall = Math.round(window.innerHeight * 0.52);
+      var drift = Math.round((Math.random() - 0.5) * 26);
+      var spin = (Math.random() < 0.5 ? -1 : 1) * Math.round(24 + Math.random() * 30);
+      var anim = p.animate([
+        { transform: "translate(0px, 0px) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + Math.round(drift * 0.6) + "px, " + Math.round(fall * 0.7) + "px) rotate(" + Math.round(spin * 0.7) + "deg)", opacity: 1, offset: 0.72 },
+        { transform: "translate(" + drift + "px, " + fall + "px) rotate(" + spin + "deg)", opacity: 0 }
+      ], { duration: 2300 + Math.random() * 500, easing: "cubic-bezier(.45,.05,.75,.6)", fill: "forwards" });
+      var cleanup = function () { if (p.parentNode) p.parentNode.removeChild(p); };
+      if (anim.finished && anim.finished.then) anim.finished.then(cleanup, cleanup);
+      else anim.onfinish = cleanup;
+    }
+
+    function scheduleFlight(delay) {
+      if (flightTimer !== null) return;
+      flightTimer = window.setTimeout(function () {
+        flightTimer = null;
+        flySanta();
+      }, delay);
+    }
+
+    function flySanta() {
+      if (flyAnim) return;
+      if (document.hidden) { scheduleFlight(15000); return; }
+      presentCount = 0;
+      flyGroup.style.opacity = "1";
+      var endX = window.innerWidth + 80;
+      var frames = [
+        { transform: "translate(-230px, 0px)" },
+        { transform: "translate(" + Math.round(endX * 0.25) + "px, -7px)", offset: 0.25 },
+        { transform: "translate(" + Math.round(endX * 0.5) + "px, 2px)", offset: 0.5 },
+        { transform: "translate(" + Math.round(endX * 0.75) + "px, -6px)", offset: 0.75 },
+        { transform: "translate(" + endX + "px, 0px)" }
+      ];
+      var anim = flyGroup.animate(frames, { duration: 9500, easing: "linear", fill: "forwards" });
+      flyAnim = anim;
+      presentTimer = window.setInterval(dropPresent, 1700);
+      var done = function () {
+        if (presentTimer !== null) { window.clearInterval(presentTimer); presentTimer = null; }
+        if (flyAnim === anim) flyAnim = null;
+        flyGroup.style.opacity = "0";
+        scheduleFlight(168000 + Math.random() * 24000);
+      };
+      if (anim.finished && anim.finished.then) anim.finished.then(done, done);
+      else anim.onfinish = done;
+    }
+
+    /* 開いてすぐ1回目（1〜2.5秒後） */
+    scheduleFlight(1000 + Math.random() * 1500);
   }
 
   /* ---------- 雪だるま（雪の期間：クリスマス＋2月の雪） ---------- */
@@ -459,9 +538,11 @@
     if (document.hidden) {
       if (stopCanvas) stopCanvas();
       if (currentAnim) currentAnim.pause();
+      if (flyAnim) flyAnim.pause();
     } else {
       if (startCanvas) startCanvas();
       if (currentAnim) currentAnim.play();
+      if (flyAnim) flyAnim.play();
     }
   });
 })();
