@@ -118,12 +118,17 @@
         <div class="sub-block" id="break-bgm-sec">
           <div class="sub-head">
             <h3 class="sub-title">休憩室のBGM</h3>
-            <p>このサイトの動画で流れている曲を、そのまま休憩室でも。ボタンで再生／停止できます（自動では流れません）。</p>
+            <p>落ち着いた3曲から選んで流せます。曲名のボタンを押すと曲が切り替わり、再生／停止ボタンで流したり止めたりできます（自動では流れません）。</p>
           </div>
           <div class="break-bgm">
-            <p class="break-bgm-info">♪ 夏休みの探検<small>フリーBGM素材「甘茶の音楽工房」の楽曲です。ループ再生・音量は控えめにしてあります。</small></p>
+            <p class="break-bgm-info">♪ <span id="break-bgm-now">静寂の星空</span><small>フリーBGM素材「甘茶の音楽工房」の楽曲です。ループ再生・音量は控えめにしてあります。</small></p>
+            <div class="break-bgm-tracks" role="group" aria-label="BGMの曲を選ぶ">
+              <button type="button" class="break-bgm-track is-active" data-bgm-src="bgm-breakroom1.mp3" data-bgm-title="静寂の星空" aria-pressed="true">静寂の星空</button>
+              <button type="button" class="break-bgm-track" data-bgm-src="bgm-breakroom2.mp3" data-bgm-title="静止した宇宙" aria-pressed="false">静止した宇宙</button>
+              <button type="button" class="break-bgm-track" data-bgm-src="bgm-breakroom3.mp3" data-bgm-title="AM2:00" aria-pressed="false">AM2:00</button>
+            </div>
             <button type="button" class="btn btn-primary" id="break-bgm-btn" aria-pressed="false">BGMを再生する</button>
-            <audio id="break-bgm-audio" src="bgm-amacha-natsuyasuminotanken.mp3" loop preload="none"></audio>
+            <audio id="break-bgm-audio" src="bgm-breakroom1.mp3" loop preload="none"></audio>
           </div>
           <p class="break-bgm-status" id="break-bgm-status" aria-live="polite">いまは止まっています。のんびりしたいときにどうぞ。</p>
         </div>
@@ -194,11 +199,13 @@
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
-        <p>BGMについて：動画と休憩室のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
-        <p class="footer-updated">最終更新：2026年11月30日</p>
+        <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています。休憩室のBGMには、同じく甘茶の音楽工房の「静寂の星空」「静止した宇宙」「AM2:00」の3曲を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
+        <p class="footer-updated">最終更新：2026年12月1日</p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年12月1日 ― v3.73：休憩室のBGMを、落ち着いた3曲から選んで切り替えられる形に差し替えました（甘茶の音楽工房「静寂の星空」「静止した宇宙」「AM2:00」。曲名のボタンを押すと切り替わり、開いたときの初期選択は「静寂の星空」です。タップで再生・自動再生なし・ループ・控えめな音量という仕様は従来どおりです）。これまでの休憩室BGM「夏休みの探検」は休憩室のプレイヤーからは外しました（動画のBGMとしては引き続き使用しています）。あわせて、大阪さんぽ動画 第1回のBGMも新しい曲に差し替えたファイルに更新しました</li>
+            <li>2026年11月30日 ― v3.72：トップページの公式動画は、開いたときまず音声つきでの自動再生を試みるようにしました。ブラウザに止められた場合はこれまでどおりミュートで自動再生し、動画のそばに大きな「音を出す」ボタンを出して、1タップで音声を出せるようにしています。あわせて、サイト内の他の動画（自作動画・大阪さんぽ動画・資料庫の動画・とこカイのYouTube埋め込み）も、タップして再生したときは音声ありで再生されるようにそろえました。あわせて、画像を作る道具（応援カード・Q&amp;A画像カード・賛成理由カード・カウントダウン画像・30秒まとめカード・チラシ・SNSヘッダー・応援フレーム・輪っかフレーム・「変わらないこと」一覧カードなど）のXボタンを見直しました。対応している端末では、作った画像と投稿文を共有シートからXアプリなどへ直接渡せるようにし、対応していない場合は従来どおり画像を保存して投稿画面を開く形で、ボタンの近くに手順（保存した画像を投稿画面の写真アイコンから選ぶ）を表示するようにしました。ボタンの文言も環境に合わせて「画像つきでシェア」「画像を保存して投稿」に切り替わります</li>
             <li>2026年11月30日 ― v3.71：休憩室の日常マンガコーナーに「あかりとしおりの おさんぽ日記」第1話「商店街は宝箱や 〜休憩室の4コマ〜」を掲載しました（「近日公開」カードを外し、他のマンガコーナーと同じくタイトルボタンのすぐ下にその場で開く形・遅延読み込みで、今後の話数は一覧に1件足すだけで追加できます）。休憩室の「大阪さんぽ動画」コーナーには、第1回「大阪さんぽ 〜休憩室から〜」（2分07秒）を掲載しました（ポスター表示で、タップしたときだけ読み込んで再生します。大阪の名所の写真14点のクレジットをページ末尾の一覧に追加しています）。応援ツールの「輪っかフレーム」は、外部アプリへのリンクから、サイト内で完結する「輪っかフレームメーカー」に作り替えました（写真が円いっぱい・外側は真っ白・PNG保存。処理は端末のブラウザ内だけで、写真が外部に送信されることはありません）。メディアページの動画エリアには、公式チャンネル「とこカイ」の最新動画コーナーを追加しました（「アップロード済み動画」のプレイリスト埋め込みで常に新しい順に並び、タップしたときだけ読み込みます）。あわせて、目次やページ内リンクを押したとき、リンク先が閉じていれば先に開いてから移動するよう全ページで直しました。軽量化として、Q&amp;A回答内の図解GIF7枚を遅延読み込みにし、内容が同一だった動画ポスター11枚（約433KB）の重複を実ファイル3枚への参照統一で解消し、どこからも参照されていない画像12件（約3.0MB）を削除しました</li>
             <li>2026年11月30日 ― v3.70：休憩室に、BGMの再生／停止ボタンを追加しました（サイトの動画と同じ、甘茶の音楽工房「夏休みの探検」をループ・控えめな音量で再生します。自動再生はせず、タップで流す形です）。あわせて、新作「大阪紹介」動画専用コーナー「大阪さんぽ動画」と、あかりとしおりの日常マンガコーナーの枠を用意しました（どちらも近日公開で、第1作のファイルが届いたらそのまま差し込める構造にしています）。「大阪の小ネタ・豆知識」は、定番ネタから、うめきたの変化・なにわ筋線・森之宮・夢洲・船場や中之島の歴史など、大阪人でも意外と知らない深めの話題12件に差し替え、文体も関西弁の語り口にそろえました</li>
                         <li>2026年11月30日 ― v3.69：休憩室を専用ページとして独立させ、全ページのタブナビに大見出し「休憩室」を追加しました。休憩室ページは、暖色系の専用カラー（タイトル帯・見出しも専用色）と、のれん風の入り口の看板で「特別な小部屋」の雰囲気にし、大阪の小ネタ・豆知識をボタンで1つずつ見られる仕掛けも追加しました（あかりとしおりの雑談10本・大阪の写真・今日のひとことは従来どおり全部入りです）。メディアページには、休憩室が専用ページへ移ったことが分かる案内リンクを残しています</li>
@@ -315,7 +322,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.71</p>
+        <p class="version">バージョン v3.73</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1049,11 +1056,15 @@ head.appendChild(wrap);
 })();
 </script>
 <script>
-/* 休憩室のBGM（v3.70）：タップで再生／停止。自動再生はしない。ループ・音量は控えめ */
+/* 休憩室のBGM（v3.70で追加、v3.73で3曲から選べる形に差し替え）：
+   タップで再生／停止。自動再生はしない。ループ・音量は控えめ。
+   曲名のボタンを押すと、その曲に切り替わります（再生中なら続けて流れます） */
 (function () {
   var btn = document.getElementById('break-bgm-btn');
   var audio = document.getElementById('break-bgm-audio');
   var status = document.getElementById('break-bgm-status');
+  var now = document.getElementById('break-bgm-now');
+  var tracks = document.querySelectorAll('.break-bgm-track');
   if (!btn || !audio) return;
   audio.volume = 0.35;
   function setUI(playing) {
@@ -1073,6 +1084,25 @@ head.appendChild(wrap);
   });
   audio.addEventListener('pause', function () { setUI(false); });
   audio.addEventListener('play', function () { setUI(true); });
+  for (var i = 0; i < tracks.length; i++) {
+    tracks[i].addEventListener('click', function () {
+      var t = this;
+      if (t.classList.contains('is-active')) return;
+      for (var j = 0; j < tracks.length; j++) {
+        tracks[j].classList.remove('is-active');
+        tracks[j].setAttribute('aria-pressed', 'false');
+      }
+      t.classList.add('is-active');
+      t.setAttribute('aria-pressed', 'true');
+      var wasPlaying = !audio.paused;
+      audio.src = t.getAttribute('data-bgm-src');
+      if (now) now.textContent = t.getAttribute('data-bgm-title');
+      if (wasPlaying) {
+        var p2 = audio.play();
+        if (p2 && p2.catch) p2.catch(function () { setUI(false); });
+      }
+    });
+  }
 })();
 </script>
 <script>
@@ -1424,6 +1454,16 @@ head.appendChild(wrap);
     });
   }
 })();
+</script>
+<script>
+/* 動画は再生が始まったら音声ありにする（v3.72）：
+   どの動画も、再生が始まった時点でミュート指定が残っていれば外します
+   （一時停止のためのタップなど、再生開始以外の操作では音声状態を変えません）。
+   トップの公式動画ヒーローだけは自動再生まわりの専用処理があるため対象外です。 */
+document.addEventListener('play', function (e) {
+  var v = e.target;
+  if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
+}, true);
 </script>
 </body>
 </html>

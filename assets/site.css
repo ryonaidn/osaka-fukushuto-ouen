@@ -1570,6 +1570,22 @@
       .hero-video-bar .ov-source { margin: 0; font-size: 0.85rem; opacity: 0.9; }
       .hero-video-bar .ov-source a { color: #ffd98a; }
       .hero-video-bar .mute-btn { margin-left: auto; }
+      /* 公式動画の「音を出す」ボタン（v3.72）：音声つき自動再生がブラウザに止められたときだけ表示する大きなボタン */
+      .sound-cta {
+        display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
+        min-height: 3rem; padding: 10px 26px; border-radius: 999px; cursor: pointer;
+        background: var(--yellow); color: #4a3400; border: 2px solid #4a3400;
+        font-family: inherit; font-weight: 800; font-size: 1.08rem; line-height: 1.3;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      }
+      .sound-cta[hidden] { display: none; }
+      .sound-cta svg { width: 22px; height: 22px; flex: none; }
+      .sound-cta:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      .hero-video-bar .sound-cta:not([hidden]) ~ .mute-btn { margin-left: 0; }
+      @media (prefers-reduced-motion: no-preference) {
+        .sound-cta { animation: sound-cta-pulse 1.6s ease-in-out infinite; }
+        @keyframes sound-cta-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+      }
       /* 現在地表示（v3.54）：今開いているページのタブを緑で塗って強調する */
       .topnav .navlink[aria-current="page"] {
         background: var(--blue); color: #fff; font-weight: 800;
@@ -1742,6 +1758,9 @@
         nav.topnav .wrap { padding-top: 4px; padding-bottom: 4px; }
         .navlink { font-size: 0.82rem; padding: 3px 9px; }
         .font-switch button { padding: 3px 9px; font-size: 0.82rem; }
+        /* 文字サイズ切替の右端が、右下固定の「トップへ」ボタンに隠れないよう、
+           スマホ幅では切替ピルの右にボタンの幅ぶんの余白を空け、入りきらない分はピル内で折り返す */
+        .font-switch { margin-right: 8.5rem; flex-wrap: wrap; }
         .to-top { padding: 6px 11px; font-size: 0.8rem; }
       }
 
@@ -1762,6 +1781,16 @@
       .break-bgm-info { flex: 1 1 220px; margin: 0; font-weight: 700; }
       .break-bgm-info small { display: block; margin-top: 4px; font-weight: 500; color: var(--ink-soft); }
       .break-bgm-status { margin: 10px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+
+      /* 休憩室のBGM 曲の切り替えボタン（v3.73）：選んでいる曲は塗りつぶしで示す */
+      .break-bgm-tracks { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+      .break-bgm-track {
+        font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 999px; padding: 7px 16px;
+      }
+      .break-bgm-track:hover { border-color: var(--ink-soft); }
+      .break-bgm-track.is-active { background: #b3541e; border-color: #b3541e; color: #fff; }
 
       /* 休憩室の「近日公開」案内カード（v3.70）：動画・日常マンガ共通。
          ファイルが届いたら、この枠の中身をプレーヤー／画像に差し替える */
