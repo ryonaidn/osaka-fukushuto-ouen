@@ -1580,6 +1580,23 @@
           <li>府と市で重なっていた仕事を整理し、<strong class="hl">無駄をなくして、浮いた分を暮らしに返します</strong>。</li>
           <li>窓口は<strong class="hl-g">今の区役所のまま</strong>。決めるのは<strong class="hl">2027年4月（予定）の住民投票</strong>です。</li>
         </ol>
+        <div class="form-row">
+          <label>カード画像の背景（写真は本人撮影です）
+            <select id="summary30-bg">
+              <option value="none">背景なし（白）</option>
+              <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+              <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+              <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+              <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+              <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+              <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+              <option value="upload">自分の写真（右の欄からアップロード）</option>
+            </select>
+          </label>
+          <label>自分の写真をアップロード
+            <input type="file" id="summary30-file" accept="image/*" />
+          </label>
+        </div>
         <div class="summary30-actions">
           <button type="button" class="share-btn img" id="summary30-img"><span>画像で保存（おすすめ）</span></button>
           <a class="share-btn x" id="summary30-x" target="_blank" rel="noopener"><span>Xに投稿</span></a>
@@ -1589,7 +1606,7 @@
           <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
         </div>
         <p class="share-status" id="summary30-status" aria-live="polite"></p>
-        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
+        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。上の欄で背景の写真も選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
         <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 
@@ -2069,6 +2086,23 @@
             <p>住民投票は選挙と同じ仕組みで行われ、投票所はこれまでの選挙と同じように地域の施設に設けられます。過去2回の住民投票でも、選挙と同じ投票所が使われました。</p>
           </article>
         </div>
+        <div class="form-row" style="margin-top: 18px;">
+          <label>一覧カードの背景（写真は本人撮影です）
+            <select id="kawaranai-bg">
+              <option value="none">背景なし（白）</option>
+              <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+              <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+              <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+              <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+              <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+              <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+              <option value="upload">自分の写真（下の欄からアップロード）</option>
+            </select>
+          </label>
+          <label>自分の写真をアップロード
+            <input type="file" id="kawaranai-file" accept="image/*" />
+          </label>
+        </div>
         <div class="tool-actions" style="margin-top: 18px;">
           <button type="button" class="share-btn img" id="kawaranai-img"><span>一覧カードを画像で保存</span></button>
           <button type="button" class="share-btn x x-post" id="kawaranai-x"><span>Xで投稿する</span></button>
@@ -2089,6 +2123,21 @@
         <div class="form-row">
           <label>今お住まいの区（大阪市24区から選んでください）
             <select id="myward-select" aria-label="今お住まいの区"></select>
+          </label>
+          <label>結果カードの背景（写真は本人撮影です）
+            <select id="myward-bg">
+              <option value="none">背景なし（白）</option>
+              <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+              <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+              <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+              <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+              <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+              <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+              <option value="upload">自分の写真（下の欄からアップロード）</option>
+            </select>
+          </label>
+          <label>自分の写真をアップロード
+            <input type="file" id="myward-file" accept="image/*" />
           </label>
         </div>
         <div class="myward-result" id="myward-result" aria-live="polite"></div>
@@ -3224,10 +3273,11 @@
 
         <div class="tool-block reveal" id="tool-poster">
           <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
-          <p>写真の上に大きな見出しを載せた、ポスター風の応援カード（応援メッセージカード）を作れます。旧「画像カード作成機」はこの作成機に統合しました。SNS投稿向けの画像カードは、サイズで横長（1200×630・X投稿向け）を選ぶと作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで、テーマ別の候補（旧・画像カード作成機のテーマ文案を含みます）を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。見出しの文字色は、プリセット（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）から選ぶか、カラーピッカーで自由に選べます。帯は白帯が基本で、「自動」では明るい文字色のときに濃緑の帯へ切り替わり、読みにくい組み合わせにならないようにしています。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援カード（応援メッセージカード）を作れます。旧「画像カード作成機」はこの作成機に統合しました。SNS投稿向けの画像カードは、サイズで横長（1200×630・X投稿向け）を選ぶと作れます。見出しもサブ情報も、自分の言葉で自由に入力できます。文案が思いつかないときは、「文案を自動生成」ボタンで、テーマ別の候補（旧・画像カード作成機のテーマ文案を含みます）を作ることもできます（候補は下書きの補助で、選んだあとも自由に手直しできます）。見出しの文字色は、プリセット（緑・濃緑・白・黒・黄色・赤・青・オレンジ・ピンク）から選ぶか、カラーピッカーで自由に選べます。帯は白帯が基本で、「自動」では明るい文字色のときに濃緑の帯へ切り替わり、読みにくい組み合わせにならないようにしています。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます（「背景なし（白）」も選べます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="poster-photo">
+                <option value="none">背景なし（白）</option>
                 <option value="assets/umekita-night4.jpg">うめきたの夜景</option>
                 <option value="assets/osaka-castle-wide.jpg">大阪城</option>
                 <option value="assets/expo-ring-night2.jpg">大屋根リングの夜景</option>
@@ -3338,6 +3388,7 @@
           <div class="form-row">
             <label>背景
               <select id="cdimg-bg">
+                <option value="none">背景なし（白）</option>
                 <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
                 <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
                 <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
@@ -3366,7 +3417,7 @@
 
         <div class="tool-block reveal" id="tool-reason">
           <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>「私が大阪副首都構想に賛成な理由は…」の形で、自分の理由を伝えるカード画像を作れます。理由は候補から選ぶか、自由に書けます。名前・地域は任意入力で、空欄のままでも作れます。入力した内容はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
+          <p>「私が大阪副首都構想に賛成な理由は…」の形で、自分の理由を伝えるカード画像を作れます。理由は候補から選ぶか、自由に書けます。名前・地域は任意入力で、空欄のままでも作れます。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。入力した内容とアップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="form-row">
             <label>賛成な理由
               <select id="reason-select">
@@ -3394,6 +3445,23 @@
               <input type="text" id="reason-area" maxlength="20" placeholder="例：大阪市内在住" />
             </label>
           </div>
+          <div class="form-row">
+            <label>背景（写真は本人撮影です）
+              <select id="reason-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="reason-file" accept="image/*" />
+            </label>
+          </div>
           <canvas id="reason-canvas" class="canvas-preview" width="1200" height="630" aria-label="賛成な理由カードのプレビュー"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="reason-download">PNGで保存</button>
@@ -3406,10 +3474,25 @@
 
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
-          <p>「よくある質問と答え（Q&amp;A）」の全22項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
+          <p>「よくある質問と答え（Q&amp;A）」の全22項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
+            </label>
+            <label>背景（写真は本人撮影です）
+              <select id="qacard-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="qacard-file" accept="image/*" />
             </label>
           </div>
           <canvas id="qacard-canvas" class="canvas-preview" width="1200" height="630" aria-label="Q&amp;Aカードのプレビュー"></canvas>
@@ -3424,10 +3507,11 @@
 
         <div class="tool-block reveal" id="tool-header">
           <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>Xのヘッダーサイズ（1500×500）で、写真と応援の見出し文字入りのバナーを作れます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p>Xのヘッダーサイズ（1500×500）で、写真と応援の見出し文字入りのバナーを作れます。写真はサイト内の本人撮影写真から選ぶか、自分の写真をアップロードできます（「背景なし（白）」も選べます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。画像の隅には「非公式の応援画像です」と小さく入ります。</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="header-photo">
+                <option value="none">背景なし（白）</option>
                 <option value="assets/umekita-night4.jpg">うめきたの夜景</option>
                 <option value="assets/osaka-castle-wide.jpg">大阪城</option>
                 <option value="assets/expo-ring-night2.jpg">大屋根リングの夜景</option>
@@ -3465,7 +3549,7 @@
 
         <div class="tool-block reveal" id="tool-wallpaper">
           <h3>スマホ壁紙メーカー <span class="new-badge">新着 11/29</span></h3>
-          <p>渦巻きの輪と応援メッセージ入りの、スマホ壁紙サイズ（1170×2532）の画像を作れます。</p>
+          <p>渦巻きの輪と応援メッセージ入りの、スマホ壁紙サイズ（1170×2532）の画像を作れます。背景は、本人撮影の写真6点・自分の写真のアップロード・シンプルな色から選べます。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="form-row">
             <label>メッセージ
               <select id="wp-message">
@@ -3479,11 +3563,18 @@
             <label>背景
               <select id="wp-bg">
                 <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
-                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
                 <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
                 <option value="color:#00693a">シンプル（濃緑）</option>
                 <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
               </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="wp-file" accept="image/*" />
             </label>
           </div>
           <canvas id="wp-canvas" class="canvas-preview wp-preview" width="1170" height="2532" aria-label="壁紙のプレビュー"></canvas>
@@ -3498,7 +3589,7 @@
 
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
-          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景は、本人撮影の写真（うめきた・大阪城・大屋根リングなど）から選べます。写真を選ぶと、全体に重ねる白はごく薄くして写真がしっかり見えるようにし、文字が乗る部分だけに白いパネルを敷いて、濃い文字のまま読みやすく保ちます（「背景なし（白）」も選べます）。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。背景は画像として焼き込むので、印刷でもプレビュー通りに出ます。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
+          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景は、本人撮影の写真（うめきた・大阪城・大屋根リングなど）から選ぶか、自分の写真をアップロードできます（アップロードした写真はあなたの端末の中だけで処理され、サーバーへ保存・送信はしません）。写真を選ぶと、全体に重ねる白はごく薄くして写真がしっかり見えるようにし、文字が乗る部分だけに白いパネルを敷いて、濃い文字のまま読みやすく保ちます（「背景なし（白）」も選べます）。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。背景は画像として焼き込むので、印刷でもプレビュー通りに出ます。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
           <div class="form-row">
             <label>テンプレート
               <select id="flyer-template">
@@ -3522,7 +3613,11 @@
                 <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
                 <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
                 <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
               </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="flyer-file" accept="image/*" />
             </label>
           </div>
           <div class="form-row">
@@ -3550,7 +3645,7 @@
 
         <div class="tool-block reveal" id="tool-shindan">
           <h3>賛成理由診断 <span class="new-badge">新着 11/30</span></h3>
-          <p>3つの質問に答えると、あなたに合った「賛成な理由」が診断されて、そのままSNSでシェアできる画像カードになります。理由の文面は、このサイトの3つのビジョンと「私が賛成な理由」カードの候補に基づいています。</p>
+          <p>3つの質問に答えると、あなたに合った「賛成な理由」が診断されて、そのままSNSでシェアできる画像カードになります。理由の文面は、このサイトの3つのビジョンと「私が賛成な理由」カードの候補に基づいています。結果カードの背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="sd-q" data-q="0">
             <p><strong>Q1. 暮らしの中で、いちばん大事にしたいのは？</strong></p>
             <div class="gen-themes">
@@ -3577,6 +3672,23 @@
           </div>
           <button type="button" class="btn btn-primary gen-btn" id="shindan-go">診断する</button>
           <p class="share-status" id="shindan-status" aria-live="polite"></p>
+          <div class="form-row">
+            <label>結果カードの背景（写真は本人撮影です）
+              <select id="shindan-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="shindan-file" accept="image/*" />
+            </label>
+          </div>
           <canvas id="shindan-canvas" class="canvas-preview myward-canvas" width="1200" height="630" aria-label="賛成理由診断の結果カード"></canvas>
           <div class="tool-actions">
             <button type="button" class="btn btn-primary" id="shindan-download">PNGで保存</button>
@@ -3589,10 +3701,25 @@
 
         <div class="tool-block reveal" id="tool-myth">
           <h3>誤解バスター（画像カード） <span class="new-badge">新着 11/30</span></h3>
-          <p>よくある誤解を、短い言葉で正す画像カードです。Q&amp;Aが文章でくわしく答えるのに対して、こちらは誤解を1枚で正してSNSで回すためのもの。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。</p>
+          <p>よくある誤解を、短い言葉で正す画像カードです。Q&amp;Aが文章でくわしく答えるのに対して、こちらは誤解を1枚で正してSNSで回すためのもの。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="form-row">
             <label>誤解を選ぶ
               <select id="myth-select"></select>
+            </label>
+            <label>背景（写真は本人撮影です）
+              <select id="myth-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="myth-file" accept="image/*" />
             </label>
           </div>
           <canvas id="myth-canvas" class="canvas-preview myward-canvas" width="1200" height="630" aria-label="誤解バスターのカード"></canvas>
@@ -3607,8 +3734,25 @@
 
         <div class="tool-block reveal" id="tool-warddetail">
           <h3>特別区ごとの詳細 <span class="new-badge">新着 11/30</span></h3>
-          <p>4つの特別区ごとに、人口・議員定数・本庁舎・含まれる地域自治区（今の24行政区）・特徴をまとめました。数値は協定書案の内容で、上の「協定書案の中身」や「わたしの区はどうなる？」と同じです。各区の内容は、画像カードでそのまま共有できます。</p>
+          <p>4つの特別区ごとに、人口・議員定数・本庁舎・含まれる地域自治区（今の24行政区）・特徴をまとめました。数値は協定書案の内容で、上の「協定書案の中身」や「わたしの区はどうなる？」と同じです。各区の内容は、画像カードでそのまま共有できます。カードの背景は、本人撮影の写真6点・自分の写真のアップロード・「背景なし」から選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。</p>
           <div class="gen-themes" id="warddetail-tabs" role="group" aria-label="特別区を選ぶ"></div>
+          <div class="form-row">
+            <label>カードの背景（写真は本人撮影です）
+              <select id="warddetail-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+                <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="warddetail-file" accept="image/*" />
+            </label>
+          </div>
           <div class="myward-result" id="warddetail-result"></div>
           <canvas id="warddetail-canvas" class="canvas-preview myward-canvas" width="1200" height="630" aria-label="特別区の詳細カード"></canvas>
           <div class="tool-actions">
@@ -3857,6 +4001,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.24：画像を作る道具すべてに、チラシ作成機と同じ背景画像の選択肢を持たせました。対象は、誤解バスター・賛成理由診断の結果カード・特別区ごとの詳細カード・「わたしの区はどうなる？」の結果カード・「変わらないこと」一覧カード・「30秒まとめ」のカード画像・「私が賛成な理由」カード・Q&amp;A画像カード（Q&amp;A各項目の共有用カードにも、Q&amp;A画像カードで選んだ背景が反映されます）・応援カード作成機・カウントダウン画像・SNSヘッダー画像メーカー・スマホ壁紙メーカー・チラシ作成機です。背景候補は、本人撮影の写真6点（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）と「背景なし（白）」に加えて、自分の写真のアップロードも選べます。アップロードした写真は、その場の生成だけに使い、端末の中だけで処理してサーバーへ保存・送信はしません。見せ方はチラシ作成機にそろえ、写真の上に重ねる白はごく薄く（16%）して写真をしっかり見せ、文字が乗る部分には白いパネル（95%）を敷いて読みやすさを保ちます</li>
             <li>2026年11月30日 ― v3.23：Xでシェアしたときに、投稿文の上に余分な一文が付いてしまうことがある問題を修正しました。原因は、Q&amp;A画像カード・動画輪っかメーカー・「変わらないこと」一覧カードのXボタンが共有シート（Web Share）経由だったことで、シート経由では端末・アプリ側の都合で、投稿文の上にページタイトルなどの一文が足されてしまうことがありました。サイト内のXボタンはすべて、共有シートを使わず「画像・動画を保存＋投稿文をコピー＋投稿文が入った状態でXの投稿画面を直接開く」経路に統一しました（Instagram・TikTokボタンは従来どおりです）</li>
             <li>2026年11月30日 ― v3.22：チラシ作成機の背景写真が見えにくかった問題を改善しました。全面に重ねていた白（72%）を16%まで薄くして写真がしっかり見えるようにし、読みやすさは、リード文・本文とフッター（QRコード・注記）が乗る部分だけに白いパネル（95%）を敷く形で保ちます。パネルの高さは本文の量に合わせて変わるため、項目の少ないテンプレートでは写真がより広く見えます</li>
             <li>2026年11月30日 ― v3.21：政府が11月27日に副首都整備の「基本的考え方」を決定した動きを反映しました。ロードマップに「2027年10〜11月に副首都を指定、2028年4月ごろ運用開始」という想定スケジュールを追加し、報道欄に読売新聞（11月28日）の記事を追加しました</li>
@@ -3921,7 +4066,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.23</p>
+        <p class="version">バージョン v3.24</p>
       </div>
     </footer>
 
@@ -5591,14 +5736,17 @@ if (copy) {
 copy.setAttribute('data-copy', text);
 copy.setAttribute('data-orig', copy.innerHTML);
 }
+var s30Bg = cardBgState(document.getElementById('summary30-bg'), document.getElementById('summary30-file'), function () {});
 var imgBtn = document.getElementById('summary30-img');
 if (imgBtn) imgBtn.addEventListener('click', function () {
 var canvas = document.createElement('canvas');
 canvas.width = 1200; canvas.height = 630;
 var ctx = canvas.getContext('2d');
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
 loadImgCached('assets/ring-frame.png').then(function (ring) {
 ctx.drawImage(ring, 760, 105, 420, 420);
+if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
 ctx.fillStyle = '#00693a';
 ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
 ctx.fillText('30秒まとめ', 60, 105);
@@ -5627,8 +5775,10 @@ var canvas = document.createElement('canvas');
 canvas.width = 1200; canvas.height = 630;
 var ctx = canvas.getContext('2d');
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
 loadImgCached('assets/ring-frame.png').then(function (ring) {
 ctx.drawImage(ring, 760, 105, 420, 420);
+if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
 ctx.fillStyle = '#00693a';
 ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
 ctx.fillText('30秒まとめ', 60, 105);
@@ -5669,8 +5819,10 @@ var canvas = document.createElement('canvas');
 canvas.width = 1200; canvas.height = 630;
 var ctx = canvas.getContext('2d');
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
 loadImgCached('assets/ring-frame.png').then(function (ring) {
 ctx.drawImage(ring, 760, 105, 420, 420);
+if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
 ctx.fillStyle = '#00693a';
 ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
 ctx.fillText('30秒まとめ', 60, 105);
@@ -5976,11 +6128,13 @@ list.appendChild(row);
 (function () {
 var msgSel = document.getElementById('wp-message');
 var bgSel = document.getElementById('wp-bg');
+var fileInput = document.getElementById('wp-file');
 var canvas = document.getElementById('wp-canvas');
 var dl = document.getElementById('wp-download');
 if (!msgSel ||!bgSel ||!canvas ||!dl) return;
 var ctx = canvas.getContext('2d');
 var W = 1170, H = 2532;
+var wpUploadImg = null;
 function draw() {
 var bg = bgSel.value;
 var msg = msgSel.value;
@@ -6002,6 +6156,19 @@ if (bg.indexOf('color:') === 0) {
 var col = bg.slice(6);
 ctx.fillStyle = col; ctx.fillRect(0, 0, W, H);
 overlay(col === '#f7f7f4');
+} else if (bg === 'upload') {
+if (wpUploadImg) {
+drawCover(ctx, wpUploadImg, 0, 0, W, H);
+ctx.fillStyle = 'rgba(10, 20, 12, 0.38)'; ctx.fillRect(0, 0, W, H);
+overlay(false);
+} else {
+ctx.fillStyle = '#dfe5d2'; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = '#46523c';
+ctx.font = '700 44px "Noto Sans JP", sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('自分の写真をアップロードしてください', W / 2, H / 2);
+ctx.textAlign = 'left';
+}
 } else {
 loadImgCached(bg).then(function (img) {
 drawCover(ctx, img, 0, 0, W, H);
@@ -6012,6 +6179,13 @@ overlay(false);
 }
 msgSel.addEventListener('change', draw);
 bgSel.addEventListener('change', draw);
+if (fileInput) fileInput.addEventListener('change', function () {
+var f = fileInput.files && fileInput.files[0];
+if (!f) return;
+var im = new Image();
+im.onload = function () { wpUploadImg = im; bgSel.value = 'upload'; draw(); };
+im.src = URL.createObjectURL(f);
+});
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-wallpaper.png');});
 wireCanvasShare(document.getElementById('wp-x-post'), document.getElementById('wp-ig-share'), document.getElementById('wp-share-status'), canvas, 'osaka-fukushuto-wallpaper.png', function () {
 return toolPostText('スマホ壁紙メーカー', '「' + msgSel.value + '」の応援メッセージ入り壁紙です。', ITEM_SHARE_BASE + '#tool-wallpaper');
@@ -6062,6 +6236,7 @@ return size;
 }
 function drawPhotoArea(x, y, w, h) {
 if (photo) { drawCover(ctx, photo, x, y, w, h); return;}
+if (photoSel.value === 'none') { ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h); return;}
 ctx.fillStyle = '#dfe5d2'; ctx.fillRect(x, y, w, h);
 ctx.fillStyle = '#46523c';
 ctx.font = '700 ' + Math.max(22, Math.round(w * 0.045)) + 'px ' + BODY_FONT;
@@ -6240,7 +6415,8 @@ function loadSite(src) {
 loadImgCached(src).then(function (im) { photo = im; draw();}).catch(function () { photo = null; draw();});
 }
 photoSel.addEventListener('change', function () {
-if (photoSel.value !== 'upload') loadSite(photoSel.value);
+if (photoSel.value === 'none') { photo = null; draw(); }
+else if (photoSel.value !== 'upload') loadSite(photoSel.value);
 else draw();
 });
 fileInput.addEventListener('change', function () {
@@ -6512,6 +6688,45 @@ im.src = URL.createObjectURL(f);
 if (sel && sel.value !== 'upload' && sel.value.indexOf('color:') !== 0) load(sel.value);
 return state;
 }
+/* ---------- 画像カード共通の背景選択（v3.24） ----------
+   チラシ作成機と同じ候補（本人撮影の写真6点＋自分の写真のアップロード＋背景なし）を、
+   画像を作る道具すべてで使えるようにする共通処理です。アップロードした写真は
+   端末の中だけで処理し、サーバーへ保存・送信はしません。
+   見せ方もチラシ作成機にそろえ、写真の上に重ねる白はごく薄く（16%）して写真を
+   しっかり見せ、文字が乗る部分には白いパネル（95%）を敷いて読みやすさを保ちます。 */
+function cardBgState(sel, fileInput, draw) {
+var state = { img: null };
+function load(src) {
+loadImgCached(src).then(function (im) { state.img = im; draw(); }).catch(function () { state.img = null; draw(); });
+}
+if (sel) sel.addEventListener('change', function () {
+var v = sel.value;
+if (v === 'upload') { draw(); }
+else if (v === 'none' || v.indexOf('color:') === 0) { state.img = null; draw(); }
+else load(v);
+});
+if (fileInput) fileInput.addEventListener('change', function () {
+var f = fileInput.files && fileInput.files[0];
+if (!f) return;
+var im = new Image();
+im.onload = function () { state.img = im; if (sel) sel.value = 'upload'; draw(); };
+im.src = URL.createObjectURL(f);
+});
+if (sel && sel.value !== 'upload' && sel.value !== 'none' && sel.value.indexOf('color:') !== 0) load(sel.value);
+return state;
+}
+function drawCardBg(ctx, state, W, H) {
+if (!state || !state.img) return false;
+drawCover(ctx, state.img, 0, 0, W, H);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fillRect(0, 0, W, H);
+return true;
+}
+function cardPanel(ctx, x, y, w, h) {
+ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+ctx.beginPath();
+if (ctx.roundRect) ctx.roundRect(x, y, w, h, 20); else ctx.rect(x, y, w, h);
+ctx.fill();
+}
 function imgDaysToVote() {
 var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
 var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -6535,8 +6750,10 @@ function draw() {
 var days = imgDaysToVote();
 if (label) label.textContent = String(days);
 var v = bgSel.value;
-var light = v === 'color:#f7f7f4';
-if (v.indexOf('color:') === 0) {
+var light = v === 'color:#f7f7f4' || v === 'none';
+if (v === 'none') {
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+} else if (v.indexOf('color:') === 0) {
 ctx.fillStyle = v.slice(6); ctx.fillRect(0, 0, W, H);
 } else if (state && state.img) {
 drawCover(ctx, state.img, 0, 0, W, H);
@@ -6606,10 +6823,13 @@ var dl = document.getElementById('reason-download');
 if (!sel || !canvas || !dl) return;
 var ctx = canvas.getContext('2d');
 var W = 1200, H = 630;
+var bgState = null;
 function draw() {
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+var hasBg = drawCardBg(ctx, bgState, W, H);
 ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 118);
 ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 118, W, 8);
+if (hasBg) cardPanel(ctx, 32, 142, W - 64, H - 142 - 20);
 ctx.fillStyle = '#ffffff';
 ctx.font = '800 42px ' + IMG_HEAD_FONT;
 ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -6634,6 +6854,7 @@ if (!el) return;
 el.addEventListener('input', draw);
 el.addEventListener('change', draw);
 });
+bgState = cardBgState(document.getElementById('reason-bg'), document.getElementById('reason-file'), draw);
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-reason.png'); });
 wireCanvasShare(document.getElementById('reason-x-post'), document.getElementById('reason-ig-share'), document.getElementById('reason-share-status'), canvas, 'osaka-fukushuto-reason.png', function () {
 var reason = (free.value || '').trim() || sel.value;
@@ -6703,11 +6924,14 @@ o.value = String(i);
 o.textContent = item.q;
 sel.appendChild(o);
 });
+var bgState = null;
 function draw() {
 var item = QA_CARDS[parseInt(sel.value, 10) || 0];
 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+var hasBg = drawCardBg(ctx, bgState, W, H);
 ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
 ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
+if (hasBg) cardPanel(ctx, 32, 115, W - 64, H - 115 - 16);
 ctx.fillStyle = '#ffffff';
 ctx.font = '800 34px ' + IMG_HEAD_FONT;
 ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -6737,6 +6961,8 @@ xBtn.href = xIntentUrl(text);
 }
 }
 sel.addEventListener('change', draw);
+bgState = cardBgState(document.getElementById('qacard-bg'), document.getElementById('qacard-file'), draw);
+window.__qacardBgState = bgState;
 dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-qa-card.png'); });
 wireCanvasShare(null, document.getElementById('qacard-ig-share'), document.getElementById('qacard-share-status'), canvas, 'osaka-fukushuto-qa-card.png', function () {
 var item = QA_CARDS[parseInt(sel.value, 10) || 0];
@@ -6758,7 +6984,9 @@ var ctx = canvas.getContext('2d');
 var W = 1500, H = 500;
 var state = null;
 function draw() {
-if (state && state.img) {
+if (photoSel.value === 'none') {
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+} else if (state && state.img) {
 drawCover(ctx, state.img, 0, 0, W, H);
 } else {
 ctx.fillStyle = '#dfe5d2'; ctx.fillRect(0, 0, W, H);
@@ -7395,8 +7623,10 @@ head.appendChild(wrap);
           var ctx = canvas.getContext('2d');
           var W = 1200, H = 630;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          var qaHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, window.__qacardBgState, W, H);
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
           ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
+          if (qaHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 115, W - 64, H - 115 - 16);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 34px ' + IMG_HEAD_FONT;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -7635,12 +7865,17 @@ head.appendChild(wrap);
         });
         var status = document.getElementById('kawaranai-status');
         var text = contentPostText('kawaranai', '窓口は今の区役所のまま、引っ越しは不要、市民税も廃止されません。暮らしの土台は、今のまま続きます。', ITEM_SHARE_BASE + '#kawaranai');
+        var kwBg = (typeof cardBgState === 'function')
+          ? cardBgState(document.getElementById('kawaranai-bg'), document.getElementById('kawaranai-file'), function () {})
+          : { img: null };
         function buildCard(cb) {
           var canvas = document.createElement('canvas');
           canvas.width = 1200; canvas.height = 630;
           var ctx = canvas.getContext('2d');
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+          var kwHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, kwBg, 1200, 630);
           ctx.fillStyle = '#00693a'; ctx.fillRect(0, 0, 1200, 104);
+          if (kwHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 122, 1200 - 64, 630 - 122 - 16);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 44px "M PLUS Rounded 1c", sans-serif';
           ctx.fillText('変わらないこと', 56, 68);
@@ -7748,13 +7983,18 @@ head.appendChild(wrap);
             var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
             return contentPostText('myward', w + 'は特別区「' + nk + '」になります。本庁舎は' + d.hall + '。窓口は今の区役所のまま使えます。', ITEM_SHARE_BASE + '#myward');
           }
+          var mwBg = (typeof cardBgState === 'function')
+            ? cardBgState(document.getElementById('myward-bg'), document.getElementById('myward-file'), function () { drawMyward(); })
+            : { img: null };
           function drawMyward() {
             var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
             var ctx = mwCanvas.getContext('2d');
             var W = 1200, H = 630;
             ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+            var mwHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, mwBg, W, H);
             ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 104);
             ctx.fillStyle = d.color; ctx.fillRect(0, 104, W, 10);
+            if (mwHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 130, W - 64, H - 130 - 16);
             ctx.fillStyle = '#ffffff';
             ctx.font = '800 42px ' + IMG_HEAD_FONT;
             ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -7916,11 +8156,14 @@ head.appendChild(wrap);
         var fItems = document.getElementById('flyer-items');
         var fStatus = document.getElementById('flyer-status');
         var fBg = document.getElementById('flyer-bg');
-        /* 背景写真（本人撮影のみ）。読み込み完了後に再描画します */
+        var fFile = document.getElementById('flyer-file');
+        /* 背景写真（本人撮影の写真、または利用者がアップロードした写真）。
+           アップロードした写真は端末の中だけで処理し、保存・送信はしません */
         var flyerBgImg = null;
         var flyerBgSrc = '';
         function loadFlyerBg() {
           var src = fBg ? fBg.value : 'none';
+          if (src === 'upload') { if (flyerBgSrc !== 'upload') flyerBgImg = null; drawFlyer(); return; }
           if (!src || src === 'none') { flyerBgImg = null; flyerBgSrc = ''; drawFlyer(); return; }
           flyerBgSrc = src;
           if (typeof loadImgCached === 'function') {
@@ -8066,7 +8309,7 @@ head.appendChild(wrap);
             'このチラシは非公式の応援チラシです。大阪維新の会の公式サイトではありません。',
             '内容は2026年の特別区設置協定書案などに基づきます。日程には予定・目標を含みます。'
           ];
-          if (flyerBgImg) notes.push('背景写真：本人撮影（このサイトに掲載している写真です）');
+          if (flyerBgImg) notes.push(flyerBgSrc === 'upload' ? '背景写真：利用者がアップロードした写真です' : '背景写真：本人撮影（このサイトに掲載している写真です）');
           notes.forEach(function (ln, i) { ctx.fillText(ln, tx, fy + 168 + i * 38); });
         }
         function applyFlyerTemplate() {
@@ -8079,6 +8322,13 @@ head.appendChild(wrap);
         if (fCanvas && fTpl && fHead && fLead && fItems) {
           fTpl.addEventListener('change', applyFlyerTemplate);
           if (fBg) fBg.addEventListener('change', loadFlyerBg);
+          if (fFile) fFile.addEventListener('change', function () {
+            var f = fFile.files && fFile.files[0];
+            if (!f) return;
+            var im = new Image();
+            im.onload = function () { flyerBgImg = im; flyerBgSrc = 'upload'; if (fBg) fBg.value = 'upload'; drawFlyer(); };
+            im.src = URL.createObjectURL(f);
+          });
           [fHead, fLead, fItems].forEach(function (el) { el.addEventListener('input', drawFlyer); });
           applyFlyerTemplate();
           var fDl = document.getElementById('flyer-download');
@@ -8178,13 +8428,18 @@ head.appendChild(wrap);
         var sdCanvas = document.getElementById('shindan-canvas');
         var sdStatus = document.getElementById('shindan-status');
         var sdKey = null;
+        var sdBg = (typeof cardBgState === 'function')
+          ? cardBgState(document.getElementById('shindan-bg'), document.getElementById('shindan-file'), function () { drawShindan(); })
+          : { img: null };
         function drawShindan() {
           if (!sdCanvas) return;
           var ctx = sdCanvas.getContext('2d');
           var W = 1200, H = 630;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          var sdHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, sdBg, W, H);
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 118);
           ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 118, W, 8);
+          if (sdHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 142, W - 64, H - 142 - 20);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 40px ' + IMG_HEAD_FONT;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -8246,6 +8501,9 @@ head.appendChild(wrap);
         ];
         var mSel = document.getElementById('myth-select');
         var mCanvas = document.getElementById('myth-canvas');
+        var mBg = (typeof cardBgState === 'function')
+          ? cardBgState(document.getElementById('myth-bg'), document.getElementById('myth-file'), function () { drawMyth(); })
+          : { img: null };
         function mythItem() { return MYTHS[parseInt(mSel.value, 10) || 0]; }
         function drawMyth() {
           if (!mCanvas || !mSel) return;
@@ -8253,8 +8511,10 @@ head.appendChild(wrap);
           var ctx = mCanvas.getContext('2d');
           var W = 1200, H = 630;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          var mHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, mBg, W, H);
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
           ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
+          if (mHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 115, W - 64, H - 115 - 16);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 34px ' + IMG_HEAD_FONT;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -8318,6 +8578,9 @@ head.appendChild(wrap);
         var wdCanvas = document.getElementById('warddetail-canvas');
         var wdStatus = document.getElementById('warddetail-status');
         var wdIdx = 0;
+        var wdBg = (typeof cardBgState === 'function')
+          ? cardBgState(document.getElementById('warddetail-bg'), document.getElementById('warddetail-file'), function () { drawWard(); })
+          : { img: null };
         function wdShareText() {
           var d = WARDS[wdIdx];
           return toolPostText('特別区ごとの詳細', '特別区「' + d.name + '」は人口' + d.pop + '、議員定数' + d.seats + '人、本庁舎は' + d.hall + 'です。', ITEM_SHARE_BASE + '#tool-warddetail');
@@ -8347,8 +8610,10 @@ head.appendChild(wrap);
           var ctx = wdCanvas.getContext('2d');
           var W = 1200, H = 630;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          var wdHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, wdBg, W, H);
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 104);
           ctx.fillStyle = d.color; ctx.fillRect(0, 104, W, 10);
+          if (wdHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 130, W - 64, H - 130 - 16);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 42px ' + IMG_HEAD_FONT;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
