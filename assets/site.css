@@ -1620,4 +1620,112 @@
       .break-msg.alt { flex-direction: row-reverse; }
       .break-msg.alt p strong { color: var(--green); }
       .break-hitokoto { font-size: 1.15rem; font-weight: 800; text-align: center; background: var(--surface-2); border: 2px dashed var(--line); border-radius: 14px; padding: 16px; }
+
+      /* 休憩室タブのアクセント（v3.69・全ページ共通）：暖色で他のタブと区別する */
+      .topnav .navlink-break { background: #fdf0dc; color: #8a4b12; box-shadow: inset 0 0 0 1.5px #e3a75c; }
+      .topnav .navlink-break:hover { background: #fbe2ba; color: #8a4b12; }
+      .topnav .navlink-break[aria-current="page"] { background: #b3541e; color: #fff; box-shadow: 0 0 0 2.5px var(--yellow), 0 4px 14px rgba(179, 84, 30, 0.45); }
+      .topnav .navlink-break[aria-current="page"]:hover { background: #b3541e; color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .topnav .navlink-break { background: #3a2a1a; color: #f2c184; box-shadow: inset 0 0 0 1.5px #8a5a28; }
+        .topnav .navlink-break:hover { background: #4a3420; color: #f2c184; }
+        .topnav .navlink-break[aria-current="page"] { background: #a85a1e; color: #fff; box-shadow: 0 0 0 2.5px var(--yellow), 0 4px 14px rgba(0, 0, 0, 0.5); }
+        .topnav .navlink-break[aria-current="page"]:hover { background: #a85a1e; color: #fff; }
+      }
+
+      /* 休憩室ページ専用テーマ（v3.69）：柔らかい暖色の小部屋。タイトル帯・見出しも専用色にする */
+      body.page-break {
+        --blue: #a34d14;
+        --cyan: #bd6a1e;
+        --green: #a34d14;
+        --bg: #fdf7ee;
+        --surface: #fffdf8;
+        --surface-2: #fbeed8;
+        --line: #ecd6b8;
+        --ink: #3d2b18;
+        --ink-soft: #71563c;
+        --band-a: #fffdf8;
+        --band-b: #fbeed8;
+        background: linear-gradient(180deg, #f6dfba 0, var(--bg) 420px, var(--bg));
+      }
+      body.page-break .notice-bar { background: linear-gradient(90deg, #a34d14, #bd6a1e); }
+      body.page-break .page-band { background: #a34d14; }
+      body.page-break .sec-head h2,
+      body.page-break .sub-head .sub-title { color: #8f4210; }
+      @media (prefers-color-scheme: dark) {
+        body.page-break {
+          --blue: #f0a35e;
+          --cyan: #e08b3e;
+          --green: #f0a35e;
+          --bg: #211712;
+          --surface: #2d2016;
+          --surface-2: #3a2a1b;
+          --line: #5d4630;
+          --ink: #f7ecdd;
+          --ink-soft: #d9c3a5;
+          --band-a: #2d2016;
+          --band-b: #271b12;
+          background: linear-gradient(180deg, #33241a 0, var(--bg) 420px, var(--bg));
+        }
+        body.page-break .notice-bar { background: linear-gradient(90deg, #6e3a16, #7d4a1c); }
+        body.page-break .page-band { background: #6e3a16; }
+        body.page-break .sec-head h2,
+        body.page-break .sub-head .sub-title { color: #f2b183; }
+        body.page-break .btn-primary,
+        body.page-break .acc-toggle { background: #a85a1e; border-color: #a85a1e; color: #fff; }
+        body.page-break .btn-primary:hover,
+        body.page-break .acc-toggle:hover { background: #bd6c26; border-color: #bd6c26; }
+        body.page-break .tag-green { background: #a85a1e; }
+        body.page-break .page-toc a.is-current { background: #a85a1e; border-color: #a85a1e; }
+        body.page-break .share-btn.native { background: #a85a1e; border-color: #a85a1e; }
+      }
+
+      /* 休憩室の入り口（v3.69）：のれん風の看板で「特別な小部屋」の入口らしく */
+      .break-entrance {
+        margin: 22px 0 26px; text-align: center; border-radius: 20px;
+        background: linear-gradient(180deg, #fff6e8, var(--surface-2));
+        border: 2px solid var(--line); padding: 0 18px 22px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .break-noren { display: flex; gap: 6px; margin: 0 auto 16px; max-width: 430px; }
+      .break-noren span { flex: 1; height: 28px; border-radius: 0 0 10px 10px; background: #b3541e; }
+      .break-noren span:nth-child(2) { background: #cf7433; }
+      .break-entrance-title {
+        font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+        font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 800;
+        color: #8f4210; margin: 0 0 6px; letter-spacing: 0.14em; line-height: 1.3;
+      }
+      .break-entrance p { margin: 0 auto; max-width: 34em; color: var(--ink-soft); font-weight: 700; }
+      .break-welcome { display: flex; justify-content: center; gap: 14px; margin-top: 16px; }
+      .break-welcome img {
+        width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+        border: 3px solid #fff; box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .break-entrance { background: linear-gradient(180deg, #3a2a1b, var(--surface-2)); }
+        .break-noren span { background: #a85a1e; }
+        .break-noren span:nth-child(2) { background: #c47a35; }
+        .break-entrance-title { color: #f2b183; }
+      }
+
+      /* スマホ幅の詰め調整（v3.69）：タブが増えた分、ナビの最終行（文字サイズ切替）が
+         右下固定の「トップへ」ボタンに重ならないよう、ヘッダーまわりを少し詰める */
+      @media (max-width: 640px) {
+        .notice-bar { padding: 6px 0; }
+        .site-header-inner { padding-top: 7px; padding-bottom: 7px; }
+        .site-brand-mark { width: 38px; height: 38px; }
+        .site-brand-name { font-size: 1.08rem; }
+        nav.topnav .wrap { padding-top: 4px; padding-bottom: 4px; }
+        .navlink { font-size: 0.82rem; padding: 3px 9px; }
+        .font-switch button { padding: 3px 9px; font-size: 0.82rem; }
+        .to-top { padding: 6px 11px; font-size: 0.8rem; }
+      }
+
+      /* 大阪の小ネタ・豆知識（v3.69） */
+      .break-trivia {
+        font-size: 1.12rem; font-weight: 700; text-align: center;
+        background: var(--surface-2); border: 2px dashed var(--line);
+        border-radius: 14px; padding: 16px; margin: 0 0 14px;
+      }
+      .break-trivia-title { display: block; font-size: 0.85rem; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
     
