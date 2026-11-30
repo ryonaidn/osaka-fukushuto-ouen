@@ -127,6 +127,11 @@
       .sns-btn:hover { border-color: var(--blue); color: var(--blue); }
       .sns-btn.sns-x { background: #111111; border-color: #111111; color: #fff; }
       .sns-btn.sns-x:hover { background: #333333; border-color: #333333; color: #fff; }
+      .sns-btn.sns-line { background: #06c755; border-color: #06c755; color: #fff; }
+      .sns-btn.sns-line:hover { background: #05a847; border-color: #05a847; color: #fff; }
+      /* 公式LINE（友だち追加）：オープンチャット（塗りつぶし）と区別できるよう、LINEグリーンの輪郭ボタンにする */
+      .sns-btn.sns-line-official { background: #ffffff; border-color: #06c755; color: #04963e; }
+      .sns-btn.sns-line-official:hover { background: #06c755; border-color: #06c755; color: #fff; }
       @media (max-width: 560px) {
         .site-brand-name { font-size: 1.02rem; }
         .site-brand-mark { width: 38px; height: 38px; }
@@ -1307,6 +1312,7 @@
         border: 2px solid var(--ink);
       }
       .site-tiktok-link:hover { opacity: 0.85; }
+      .site-tiktok-link.line-add { background: #06c755; border-color: #06c755; color: #fff; }
 
       /* 中心メッセージの対比バンド（冒頭の次に置く） */
       .contrast-band {
