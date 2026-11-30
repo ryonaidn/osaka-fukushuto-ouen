@@ -4339,6 +4339,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.28：「チャットで質問」の窓口にも、ほかの応援ツールと同じ「このツールを紹介する」シェア行を追加しました。投稿文は道具系の6行形式（1行目は「チャット窓口で作れる大阪副首都構想📣」）で、紹介文は「チャットで質問すると、サイトの内容からその場で答えが返ってきます。」、リンクはチャット窓口へのアンカー（#qachat）、ハッシュタグは標準の3つ（#大阪副首都構想 #都構想 #大阪）です。ボタンはX・LINE・Instagram・TikTok・文面コピーで、Xの文字数自動調整（280字・リンク23字換算）も含め、既存ツールと同一の仕様です</li>
             <li>2026年11月30日 ― v3.27：Q&amp;Aの手前に「チャットで質問」を追加しました。質問を入力して送信すると、吹き出し形式でその場で答えが返ります。答えは生成AIが作るのではなく、このサイトに載っている内容（Q&amp;A全23項目・「変わらないこと」・ロードマップ・ヒストリー・区割りなど）だけから、質問文とキーワードの一致度でいちばん近い項目を自動で探して返す仕組みで、その旨を窓口に明記しています。「市民税は？」のような短い質問や表記ゆれでも拾えるよう各項目に言い回しのキーワードを付け、答えには詳しい掲載場所へのリンクを添えています。サイトに載っていない質問には答えを作らず、近い候補の質問チップと、質問箱から送れば後日「質問への回答」でお答えする旨の案内を出します。処理はすべて端末の中で行い、外部通信はありません</li>
             <li>2026年11月30日 ― v3.26：「ヒストリー（都構想の歩み）」を新設しました。都構想が言い出された背景（東京一極集中への危機感、大阪経済の低迷、二重行政の問題、2008年の橋下知事就任からの財政再建の流れ、構想の狙い）から、2010年の提唱・大阪維新の会の結成、2011年のダブル選挙、2012年の大都市法成立、法定協議会での協定書づくり、過去2回の住民投票（2015年5月17日・2020年11月1日。案の内容、賛成・反対の票数と得票率、票差、投票率、結果、直後の動きまで詳しく記録）、否決後の総合区検討や広域行政一元化条例、2023年の横山市長就任、副首都関連法の成立を経て、2026年11月26日の協定書案決定までを、事実の記録として年表でたどれるようにしました。ナビとサイト内検索からもたどれるようにし、ロードマップ内の「これまでの住民投票」からもリンクしています</li>
             <li>2026年11月30日 ― v3.25：Q&amp;A（よくある質問と答え）に「住民投票が否決されたら、副首都構想はどうなるの？」を追加しました（全23項目）。住民投票で問われるのは「副首都に賛成か」ではなく、府と特別区の役割分担の設計図（特別区設置協定書）への賛否であること、否決されれば設計図どおりの再編は成立せず大阪市は存続すること、国の副首都指定は住民投票の対象ではないため法律上は指定を目指すこと自体は止まらないものの、府市一体の体制が作れない以上は構想が大きく後退すること、過去2回（2015年・2020年）の否決後の経緯をまとめています。Q&amp;A画像カードの候補と、チラシ作成機の項目数表記（全23項目）もあわせて更新しました</li>
@@ -4407,7 +4408,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.27</p>
+        <p class="version">バージョン v3.28</p>
       </div>
     </footer>
 
@@ -8744,6 +8745,41 @@ head.appendChild(wrap);
           var panel = block.querySelector('.tool-panel');
           (panel || block).appendChild(row);
         });
+
+        /* ---------- チャット窓口の紹介シェア（v3.28） ----------
+           「チャットで質問」の窓口にも、ほかの応援ツールと同じ
+           「このツールを紹介する」シェア行を付けます。作りは紹介シェアと同一で、
+           投稿文は道具系の6行形式（toolPostText）を使い、リンクは
+           チャット窓口へのアンカー（#qachat）にします。 */
+        (function () {
+          var block = document.getElementById('qachat');
+          if (!block || typeof toolPostText !== 'function') return;
+          var name = 'チャット窓口';
+          var url = ITEM_SHARE_BASE + '#qachat';
+          var text = toolPostText(name, 'チャットで質問すると、サイトの内容からその場で答えが返ってきます。', url);
+          var row = document.createElement('div');
+          row.className = 'share-row tool-intro-share';
+          var lab = document.createElement('span');
+          lab.className = 'share-label';
+          lab.textContent = 'このツールを紹介する';
+          row.appendChild(lab);
+          var x = document.createElement('a');
+          x.className = 'share-btn x';
+          x.target = '_blank'; x.rel = 'noopener';
+          x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+          x.innerHTML = ICON_X + '<span>Xでシェア</span>';
+          row.appendChild(x);
+          var line = document.createElement('a');
+          line.className = 'share-btn line';
+          line.target = '_blank'; line.rel = 'noopener';
+          line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
+          line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
+          row.appendChild(line);
+          if (typeof makeIgTextButton === 'function') row.appendChild(makeIgTextButton(text, row));
+          if (typeof makeTtTextButton === 'function') row.appendChild(makeTtTextButton(text, row));
+          if (typeof makeCaptionCopyButton === 'function') row.appendChild(makeCaptionCopyButton(text));
+          block.appendChild(row);
+        })();
       })();
     </script>
     <script>
