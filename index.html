@@ -2942,11 +2942,12 @@
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
-          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram・TikTok用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagram・TikTokで共有するボタンが付きます。</p>
+          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram・TikTok用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagram・TikTokで共有するボタンが付きます。投稿文はXの文字数制限（280字・日本語は2字、リンクは23字として換算）に収まる長さで作られ、作った文面の下にX換算の文字数が出ます。</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
           <button type="button" class="btn btn-primary gen-btn" id="gen-btn">文章を作る</button>
           <div class="gen-output">
             <p class="gen-text" id="gen-text">テーマを選んで、「文章を作る」を押してください。</p>
+            <p class="share-status" id="gen-xcount" aria-live="polite"></p>
             <div class="gen-actions" id="gen-actions"></div>
             <div class="gen-gif" id="gen-gif" hidden>
               <img id="gen-gif-img" alt="テーマに合った図解GIF" />
@@ -3462,6 +3463,7 @@
             <p id="share-point"></p>
             <p class="share-draft-label">投稿文案（この文面で広められます）</p>
             <p class="share-draft" id="share-draft"></p>
+            <p class="share-status" id="share-xcount" aria-live="polite"></p>
             <div class="share-actions" id="share-actions"></div>
           </div>
         </div>
@@ -3653,6 +3655,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.15：X投稿が文字数オーバーにならないようにしました。投稿文をXの数え方（上限280字・リンクは23字・日本語や絵文字は2字換算）で測り、上限を超える場合はリンクとハッシュタグを残したまま紹介文を自動で短くします（30秒まとめ・Q&amp;A・「変わらないこと」・各応援ツールなど、サイト全体のX投稿が対象）。SNS投稿文ジェネレーターとテーマ別シェアには、作った文面のX換算の文字数（○/280字）も表示するようにしました</li>
             <li>2026年11月30日 ― v3.14：TikTok共有をサイト全体に追加しました（X・Instagramと同じ場所にTikTokボタンを置き、対応環境では共有シートで動画・画像とキャプションを渡し、非対応環境では保存＋キャプションコピー＋TikTokを開く形。投稿文はマンガ・動画と同じ型で、先頭に空行が入る不具合もあわせて修正し、Xボタンは押してその場で投稿直前まで進む形にそろえました）。Q&amp;Aに選挙・住民投票の手続き／区長の決まり方／税金の使い道／独自施策／特別区の強みなど8項目を追加（全22項目）。Q&amp;Aの前には、窓口・住所・税金・身近なサービスの継続をまとめた「変わらないこと」セクション（項目ごとのシェアと一覧カード画像つき）を新設。公式リンク集には、大阪府・大阪市の公式ホームページ（府章・市章の画像つき、府→市の順）と、吉村洋文知事・横山英幸市長の公式リンク（公式HP・TikTok・Facebook・公式ブログ・府市のプロフィールページなど、公式に確認できたもの）を追加しました</li>
             <li>2026年11月30日 ― v3.13：動画の輪っかを差し替えました。冒頭と最後に出る真ん中の輪っか（5色の区切り輪）を、青・緑・オレンジの3色の渦巻きに変更し、輪っかは真ん中の1つだけにしました（v3.12で足した右上の輪っかは廃止）。ポスター画像の真ん中の輪っかも同じ渦巻きに差し替え済みです。あわせて、縦スクロールを減らすため、Q&amp;A（全14問）・3つのビジョン・未来の大阪ギャラリー・世代で見る・家族で話すネタ集・市内のプロジェクトを、マンガ・動画と同じ「タイトル一覧（常時表示）＋選んだ項目だけ表示」のビューア形式に統一し、各項目にX／Instagramのシェアボタンを付けました（Q&amp;AのInstagram共有は、その項目のQ&amp;A画像カードを渡します）。実績カード（二重行政の実例・維新の改革実績）は横並びのまま、項目ごとのシェアだけ追加。内容は減らしていません</li>
             <li>2026年11月30日 ― v3.12：動画の輪っかを、写真と同じ仕様に揃えました。輪っかは「青・緑・オレンジの3色の渦巻き」に統一し（写真用フレームの説明も3色表記に統一）、サイト内の自作動画では右上の輪っかが再生に合わせてくるくる回り、止めると止まるようにしました。あわせて応援ツールに「動画輪っかメーカー」を追加：サイト内の動画か自分の動画を選び、大きさ・位置・速さを決めて書き出すと、回転する輪っかを焼き込んだ動画ファイル（対応環境ではMP4／それ以外はWebM）を作れます。動画ビューアの各動画にも「輪っか付きで書き出す」ボタンを付けました</li>
@@ -3705,7 +3708,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.14</p>
+        <p class="version">バージョン v3.15</p>
       </div>
     </footer>
 
@@ -4063,6 +4066,87 @@
          投稿文の組み立て・コピー・Web Share の全経路で共通して通します。 */
       function cleanShareText(s) { return String(s == null ? '' : s).replace(/^\uFEFF/, '').replace(/^\s+/, ''); }
       var POST_HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
+      /* Xの文字数ルール（上限280字）：URLは実際の長さによらず23字、
+         日本語・漢字・絵文字は2字、半角英数などは1字として数えます（X公式の数え方）。
+         投稿文が上限を超える場合は、リンクとハッシュタグを残したまま、
+         本文（いちばん長い行＝紹介文）を「…」付きで自動的に短くして収めます。 */
+      var X_LIMIT = 280;
+      var X_URL_WEIGHT = 23;
+      function xCharWeight(cp) {
+        return (cp <= 0x10FF || (cp >= 0x2000 && cp <= 0x200D) || (cp >= 0x2010 && cp <= 0x201F) || (cp >= 0x2032 && cp <= 0x2037)) ? 1 : 2;
+      }
+      function xWeightedLength(s) {
+        s = String(s == null ? '' : s);
+        var total = 0, last = 0, m;
+        var re = /https?:\/\/[^\s]+/g;
+        function addPlain(t) {
+          for (var i = 0; i < t.length; i++) {
+            var cp = t.codePointAt(i);
+            if (cp > 0xFFFF) i++;
+            total += xCharWeight(cp);
+          }
+        }
+        while ((m = re.exec(s)) !== null) { addPlain(s.slice(last, m.index)); total += X_URL_WEIGHT; last = m.index + m[0].length; }
+        addPlain(s.slice(last));
+        return total;
+      }
+      function truncateToXWeight(s, maxW) {
+        if (xWeightedLength(s) <= maxW) return s;
+        var out = '', w = 0;
+        for (var i = 0; i < s.length; i++) {
+          var cp = s.codePointAt(i);
+          var cw = xCharWeight(cp);
+          if (w + cw > maxW) break;
+          out += cp > 0xFFFF ? s.slice(i, i + 2) : s.charAt(i);
+          if (cp > 0xFFFF) i++;
+          w += cw;
+        }
+        return out;
+      }
+      function fitForX(text, separateUrl) {
+        text = cleanShareText(text);
+        var budget = X_LIMIT - (separateUrl ? X_URL_WEIGHT + 1 : 0);
+        if (xWeightedLength(text) <= budget) return text;
+        var lines = text.split('\n');
+        var suffix = '', suffixSep = '';
+        var tail = [];
+        while (lines.length > 1) {
+          var lt = lines[lines.length - 1].trim();
+          if (/^https?:\/\/\S+$/.test(lt) || lt.charAt(0) === '#') tail.unshift(lines.pop());
+          else break;
+        }
+        if (tail.length) { suffix = tail.join('\n'); suffixSep = '\n'; }
+        if (!suffix && lines.length) {
+          var li = lines.length - 1;
+          var hm = lines[li].match(/^(.*?)(\s+#[^\s#]+(?:\s+#[^\s#]+)*)$/);
+          if (hm && hm[1]) { lines[li] = hm[1]; suffix = hm[2].replace(/^\s+/, ''); suffixSep = ' '; }
+        }
+        var suffixW = suffix ? xWeightedLength(suffix) + 1 : 0;
+        var bodyBudget = budget - suffixW;
+        var longest = -1, longestW = 0, othersW = 0;
+        lines.forEach(function (ln, i) { var w = xWeightedLength(ln); if (w > longestW) { longestW = w; longest = i; } });
+        lines.forEach(function (ln, i) { if (i !== longest) othersW += xWeightedLength(ln) + 1; });
+        var result = null;
+        if (longest >= 0) {
+          var room = bodyBudget - othersW - 2;
+          if (room > 10) {
+            var copyLines = lines.slice();
+            copyLines[longest] = truncateToXWeight(copyLines[longest], room) + '…';
+            var joined = copyLines.join('\n');
+            if (xWeightedLength(joined) <= bodyBudget) result = joined;
+          }
+        }
+        if (result === null) result = truncateToXWeight(lines.join('\n'), Math.max(0, bodyBudget - 2)) + '…';
+        return cleanShareText(result + (suffix ? suffixSep + suffix : ''));
+      }
+      function xIntentUrl(text, url) {
+        if (url) return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(fitForX(text, true)) + '&url=' + encodeURIComponent(url);
+        return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(fitForX(text, false));
+      }
+      function xCountLabel(text, separateUrl) {
+        var n = xWeightedLength(cleanShareText(text)) + (separateUrl ? X_URL_WEIGHT + 1 : 0);
+        return 'X換算 ' + n + ' / ' + X_LIMIT + '字' + (n <= X_LIMIT ? '（制限内です）' : '（投稿時は自動で制限内に短くします）');
+      }
       function resolveText(t) { return typeof t === 'function' ? t() : t; }
       function contentPostText(kind, intro, url) {
         var meta = {
@@ -4085,10 +4169,11 @@
           generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
         };
         var m = meta[kind] || meta.generic;
-        return cleanShareText([m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n'));
+        /* Xの上限（280字）に必ず収まる形で返す（紹介文が長い項目は自動で短縮） */
+        return fitForX([m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n'));
       }
       function toolPostText(tool, intro, url) {
-        return cleanShareText([tool + 'で広げよう、大阪副首都構想📣', '応援サイト（非公式）の' + tool + 'で作りました！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n'));
+        return fitForX([tool + 'で広げよう、大阪副首都構想📣', '応援サイト（非公式）の' + tool + 'で作りました！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n'));
       }
       function copyTextAuto(text) {
         text = cleanShareText(text);
@@ -4244,14 +4329,14 @@
         b.addEventListener('click', function () {
           var tx = resolveText(text);
           getBlob(function (blob) {
-            if (!blob) { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(cleanShareText(tx)), '_blank', 'noopener'); return; }
+            if (!blob) { window.open(xIntentUrl(tx), '_blank', 'noopener'); return; }
             shareBlobOrFallback(blob, filename, tx, {
               onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Xでは、画像と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。'); },
               onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
               fallback: function () {
                 downloadBlob(blob, filename);
                 copyTextAuto(tx);
-                window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(cleanShareText(tx)), '_blank', 'noopener');
+                window.open(xIntentUrl(tx), '_blank', 'noopener');
                 setShareStatusAfter(statusHost, '画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
               }
             });
@@ -4283,7 +4368,7 @@
           }, 'image/png');
         }
         if (xBtn) xBtn.addEventListener('click', function () {
-          go(function (t) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t); },
+          go(function (t) { return xIntentUrl(t); },
             '共有シートを開きました。Xでは、画像と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
             '画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
         });
@@ -4321,7 +4406,7 @@
         x.className = 'share-btn x';
         x.target = '_blank';
         x.rel = 'noopener';
-        x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+        x.href = xIntentUrl(text, url);
         x.innerHTML = ICON_X + '<span>Xでシェア</span>';
         row.appendChild(x);
 
@@ -4953,6 +5038,8 @@
           lastKey = key;
           var text = t.open[oi] + t.body[bi] + t.close[ci] + '\n' + t.tags;
           textEl.textContent = text;
+          var xc = document.getElementById('gen-xcount');
+          if (xc) xc.textContent = xCountLabel(text, true) + '（リンク分を含みます）';
           var gifWrap = document.getElementById('gen-gif');
           var gifImg = document.getElementById('gen-gif-img');
           var gifDl = document.getElementById('gen-gif-download');
@@ -4976,7 +5063,7 @@
           x.className = 'share-btn x';
           x.target = '_blank';
           x.rel = 'noopener';
-          x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+          x.href = xIntentUrl(text, OFFICIAL_SHARE_URL);
           x.innerHTML = ICON_X + '<span>Xに投稿</span>';
           actions.appendChild(x);
           var lineB = document.createElement('a');
@@ -5050,12 +5137,14 @@
           titleEl.textContent = t.title;
           pointEl.textContent = t.point;
           draftEl.textContent = t.text;
+          var xc2 = document.getElementById('share-xcount');
+          if (xc2) xc2.textContent = xCountLabel(t.text, true) + '（リンク分を含みます）';
           actions.innerHTML = '';
           var x = document.createElement('a');
           x.className = 'share-btn x';
           x.target = '_blank';
           x.rel = 'noopener';
-          x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t.text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+          x.href = xIntentUrl(t.text, OFFICIAL_SHARE_URL);
           x.innerHTML = ICON_X + '<span>Xで投稿する</span>';
           actions.appendChild(x);
           var lineS = document.createElement('a');
@@ -5585,6 +5674,12 @@ var strong = document.createElement('strong');
 strong.textContent = item.label + '：';
 p.appendChild(strong);
 p.appendChild(document.createTextNode(item.text));
+if (item.label.indexOf('X用') === 0) {
+var cnt = document.createElement('span');
+cnt.className = 'note-small';
+cnt.textContent = '（' + xCountLabel(item.text, false) + '）';
+p.appendChild(cnt);
+}
 var b = document.createElement('button');
 b.type = 'button';
 b.className = 'share-btn copy share-copy';
@@ -5911,14 +6006,14 @@ var intro;
 if (head) intro = '「' + head + '」と伝える応援カードです。';
 else if (sub) intro = '「' + sub + '」と伝える応援カードです。';
 else intro = '写真とメッセージで、大阪副首都構想への応援を伝えるカードです。';
-return [
+return fitForX([
 '応援カードで広げよう、大阪副首都構想📣',
 '応援サイト（非公式）のカード作成機で作りました！',
 intro,
 '応援ツールはこちら👇',
 POSTER_TOOL_URL,
 '#大阪副首都構想 #都構想 #大阪'
-].join('\n').replace(/^\s+/, '');
+].join('\n'));
 }
 function setShareStatus(msg) { if (shareStatus) shareStatus.textContent = msg; }
 function copyPosterText(text) {
@@ -6365,7 +6460,7 @@ ctx.fillText('大阪副首都構想 応援サイト（非公式）', 48, H - 30)
 imgNote(ctx, W, H, true);
 if (xBtn) {
 var text = item.q + '\n' + item.a + ' #大阪副首都構想 #大阪都構想';
-xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(OFFICIAL_SHARE_URL);
+xBtn.href = xIntentUrl(text, OFFICIAL_SHARE_URL);
 }
 }
 sel.addEventListener('change', draw);
@@ -6752,7 +6847,7 @@ setStatus(fallbackMsg);
 }
 var xBtn = document.getElementById('vr-x-post');
 if (xBtn) xBtn.addEventListener('click', function () {
-shareExported(function (t) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t); },
+shareExported(function (t) { return xIntentUrl(t); },
 '共有シートを開きました。Xでは、書き出した動画と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
 '書き出した動画を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した動画を添付してから投稿してください。');
 });
