@@ -3857,6 +3857,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.23：Xでシェアしたときに、投稿文の上に余分な一文が付いてしまうことがある問題を修正しました。原因は、Q&amp;A画像カード・動画輪っかメーカー・「変わらないこと」一覧カードのXボタンが共有シート（Web Share）経由だったことで、シート経由では端末・アプリ側の都合で、投稿文の上にページタイトルなどの一文が足されてしまうことがありました。サイト内のXボタンはすべて、共有シートを使わず「画像・動画を保存＋投稿文をコピー＋投稿文が入った状態でXの投稿画面を直接開く」経路に統一しました（Instagram・TikTokボタンは従来どおりです）</li>
             <li>2026年11月30日 ― v3.22：チラシ作成機の背景写真が見えにくかった問題を改善しました。全面に重ねていた白（72%）を16%まで薄くして写真がしっかり見えるようにし、読みやすさは、リード文・本文とフッター（QRコード・注記）が乗る部分だけに白いパネル（95%）を敷く形で保ちます。パネルの高さは本文の量に合わせて変わるため、項目の少ないテンプレートでは写真がより広く見えます</li>
             <li>2026年11月30日 ― v3.21：政府が11月27日に副首都整備の「基本的考え方」を決定した動きを反映しました。ロードマップに「2027年10〜11月に副首都を指定、2028年4月ごろ運用開始」という想定スケジュールを追加し、報道欄に読売新聞（11月28日）の記事を追加しました</li>
             <li>2026年11月30日 ― v3.20：応援ツールに「賛成理由診断」「誤解バスター」「特別区ごとの詳細」を追加。マンガは第11話「二重行政って、そんなに無駄なん？」から第16話「特別区って『村以下』なん？」まで6話、動画は「区長選挙の話」「よくある誤解を正す」「税金の話」の3本を追加しました（動画の音声は、Gemini TTSが混雑のため、Microsoft Edgeの読み上げ音声で統一して制作）。図解GIF「特別区の強み」と「変わらないこと」のイラストも追加し、大事な数字・日程・結論にはマーカー風の強調を入れました。既存のマンガ・動画・GIFの紹介文も、内容が伝わるよう少し厚くしました</li>
@@ -3920,7 +3921,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.22</p>
+        <p class="version">バージョン v3.23</p>
       </div>
     </footer>
 
@@ -4544,8 +4545,10 @@
         });
         return b;
       }
-      /* Xに画像つきで一発シェアするボタン：押すとその場で共有シート（画像＋投稿文）か、
-         非対応環境では画像保存＋投稿文コピー＋文面入りの投稿画面までを1回の操作で行います。 */
+      /* Xに画像つきでシェアするボタン：Xへは共有シート（Web Share）を使いません。
+         共有シート経由でXに渡すと、端末・アプリ側の都合で投稿文の上にページタイトル
+         などの余分な一文が足されてしまうことがあるため、他のXボタンと同じく
+         「画像を保存＋投稿文をコピー＋文面入りの投稿画面を直接開く」経路に統一します。 */
       function makeXFileButton(getBlob, filename, text, statusHost) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -4555,23 +4558,17 @@
           var tx = resolveText(text);
           getBlob(function (blob) {
             if (!blob) { window.open(xIntentUrl(tx), '_blank', 'noopener'); return; }
-            shareBlobOrFallback(blob, filename, tx, {
-              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Xでは、画像と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。'); },
-              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
-              fallback: function () {
-                downloadBlob(blob, filename);
-                copyTextAuto(tx);
-                window.open(xIntentUrl(tx), '_blank', 'noopener');
-                setShareStatusAfter(statusHost, '画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
-              }
-            });
+            downloadBlob(blob, filename);
+            copyTextAuto(tx);
+            window.open(xIntentUrl(tx), '_blank', 'noopener');
+            setShareStatusAfter(statusHost, '画像を保存し、投稿文が入った状態でXの投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください（投稿文は念のためコピーもしてあります）。');
           });
         });
         return b;
       }
       /* canvas系の道具（応援カード作成機と同じ挙動）：
-         Xボタン＝対応環境では画像＋投稿文を共有シートで投稿作成画面へ、
-         非対応では画像保存＋投稿文コピー＋文面入りの投稿画面を開く。
+         Xボタン＝共有シートを使わず、画像保存＋投稿文コピー＋文面入りの投稿画面を
+         直接開く（共有シート経由だと投稿文の上に余分な一文が付くことがあるため）。
          Instagramボタン＝対応環境では共有シートでアプリへ、
          非対応では画像保存＋キャプションコピー＋Instagramを開く。 */
       function wireCanvasShare(xBtn, igBtn, statusEl, canvas, filename, getText, ttBtn) {
@@ -7123,9 +7120,17 @@ setStatus(fallbackMsg);
 }
 var xBtn = document.getElementById('vr-x-post');
 if (xBtn) xBtn.addEventListener('click', function () {
-shareExported(function (t) { return xIntentUrl(t); },
-'共有シートを開きました。Xでは、書き出した動画と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
-'書き出した動画を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した動画を添付してから投稿してください。');
+/* Xへは共有シート（Web Share）を使いません。共有シート経由でXに渡すと、
+   端末・アプリ側の都合で投稿文の上にページタイトルなどの余分な一文が
+   足されてしまうことがあるため、Xでは必ず「動画を保存＋投稿文をコピー＋
+   文面入りの投稿画面を直接開く」経路に統一します。 */
+var t = vrPostText();
+if (exportedBlob) downloadBlob(exportedBlob, exportedName);
+copyTextAuto(t);
+window.open(xIntentUrl(t), '_blank', 'noopener');
+setStatus(exportedBlob
+? '書き出した動画を保存し、投稿文が入った状態でXの投稿画面を開きました。投稿画面で、保存した動画を添付してから投稿してください（投稿文は念のためコピーもしてあります）。'
+: 'まだ書き出していないため、投稿文だけを準備しました。先に「輪っか付き動画を書き出す」で動画を作ると、その動画ファイルも一緒に共有できます。');
 });
 var igBtn = document.getElementById('vr-ig-share');
 if (igBtn) igBtn.addEventListener('click', function () {
@@ -7677,9 +7682,16 @@ head.appendChild(wrap);
         }
         var xb = document.getElementById('kawaranai-x');
         if (xb) xb.addEventListener('click', function () {
-          shareTo('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text),
-            '共有シートを開きました。Xでは、一覧カードと投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
-            '一覧カードを保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
+          /* Xへは共有シート（Web Share）を使いません。共有シート経由でXに渡すと、
+             端末・アプリ側の都合で投稿文の上にページタイトルなどの余分な一文が
+             足されてしまうことがあるため、Xでは必ず「画像を保存＋投稿文をコピー＋
+             文面入りの投稿画面を直接開く」経路に統一します。 */
+          buildCard(function (blob) {
+            if (blob) downloadBlob(blob, 'osaka-fukushuto-kawaranai.png');
+            copyTextAuto(text);
+            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
+            if (status) status.textContent = '一覧カードを保存し、投稿文が入った状態でXの投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください（投稿文は念のためコピーもしてあります）。';
+          });
         });
         var igb = document.getElementById('kawaranai-ig');
         if (igb) igb.addEventListener('click', function () {
