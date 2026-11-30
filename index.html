@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>大阪副首都構想 応援サイト</title>
-    <meta name="description" content="大阪副首都構想を応援する非公式サイト。4つの特別区・区割りの仕組み・実績・Q&Aを、図解GIF・動画・マンガで分かりやすくまとめています。決めるのは2027年4月（予定）の住民投票です。" />
+    <meta name="description" content="大阪副首都構想を応援する非公式サイト。4つの特別区・区割りの仕組み・実績・Q&Aを、図解GIF・動画・マンガで分かりやすくまとめています。決めるのは2027年4月11日（予定）の住民投票です。" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="大阪副首都構想 応援サイト（非公式）" />
     <meta property="og:description" content="無駄をなくして、暮らしに返す。大阪市を4つの特別区に作り替える大阪副首都構想を、図解・動画・マンガで分かりやすく応援する非公式サイトです。" />
     <meta property="og:image" content="assets/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="大阪副首都構想 応援サイト（非公式）" />
-    <meta name="twitter:description" content="無駄をなくして、暮らしに返す。決めるのは2027年4月（予定）の住民投票です。" />
+    <meta name="twitter:description" content="無駄をなくして、暮らしに返す。決めるのは2027年4月11日（予定）の住民投票です。" />
     <meta name="twitter:image" content="assets/og-image.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,6 +52,7 @@
           <span class="site-sns-label">応援アカウント</span>
           <a class="sns-btn sns-x" href="https://x.com/kenken77600759" target="_blank" rel="noopener" aria-label="X（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>X</span></a>
           <a class="sns-btn" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener" aria-label="TikTok（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg><span>TikTok</span></a>
+          <a class="sns-btn" href="https://note.com/kenken77600759" target="_blank" rel="noopener" aria-label="note（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 20.5v-17h3.1v2.1c.8-1.4 2.3-2.3 4.2-2.3 3.2 0 5.2 2.2 5.2 5.7v11.5h-3.4V10.1c0-2-1-3.2-2.8-3.2-2 0-3 1.4-3 3.6v10z"/></svg><span>note</span></a>
         </div>
       </div>
     </header>
@@ -90,6 +91,24 @@
       </div>
     </nav>
 
+    <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
+    <div class="now-here" aria-label="現在のページ">
+      <div class="wrap">いまここ：<strong>トップ</strong></div>
+    </div>
+
+    <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
+    <nav class="page-toc" aria-label="このページの内容">
+      <div class="wrap">
+        <span class="page-toc-title">このページの内容</span>
+        <a href="#hitokoto">ひとことで言うと</a>
+        <a href="#summary30">30秒まとめ</a>
+        <a href="#press">発表記者会見</a>
+        <a href="#live">制度設計の生配信</a>
+        <a href="#cta">住民投票へ</a>
+        <a href="#hub">最新情報を追うならここ</a>
+      </div>
+    </nav>
+
     <!-- 1. ヒーロー -->
     
 <header class="hero">
@@ -99,7 +118,7 @@
             <span class="hero-badge">非公式・応援サイト</span>
             <h1>大阪<span class="hl-blue">副首都</span>構想、<br />はじまる。</h1>
             <p class="lead">
-              目指すのは、東京ひとつだけに頼らない国づくり。大阪都構想で府と市の役割を整理し、大阪の成長を生み、その成果を住民サービスとして地域に還元（＝地域に返す）する——それが「大阪副首都構想」です。2027年春には、その是非を問う住民投票（住んでいる人が直接「賛成・反対」を決める投票）が予定されています。
+              大阪市を4つの特別区に作り替え、府と市の重なりをなくして、浮いた分を暮らしに返す——それが「大阪副首都構想」です。是非を決めるのは、2027年4月11日（予定）の住民投票です。
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="assets/concept.html#change">何が変わる？を見る</a>
@@ -249,7 +268,7 @@
         <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
         <div class="search-results" id="search-results" hidden></div>
       </div>
-<div class="contrast-band reveal">
+<div class="contrast-band reveal" id="hitokoto">
         <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す</h2>
         <p>大阪副首都構想の中心は、この「今」と「これから」の違いです。</p>
         <div class="contrast-grid">
@@ -275,7 +294,7 @@
         <ol class="summary30-list" id="summary30-list">
           <li>大阪市を、淀川・北・中央・天王寺の<strong class="hl-g">4つの特別区</strong>に作り替える提案です。</li>
           <li>府と市で重なっていた仕事を整理し、<strong class="hl">無駄をなくして、浮いた分を暮らしに返します</strong>。</li>
-          <li>窓口は<strong class="hl-g">今の区役所のまま</strong>。決めるのは<strong class="hl">2027年4月（予定）の住民投票</strong>です。</li>
+          <li>窓口は<strong class="hl-g">今の区役所のまま</strong>。決めるのは<strong class="hl">2027年4月11日（予定）の住民投票</strong>です。</li>
         </ol>
         <div class="form-row">
           <label>カード画像の背景（写真は本人撮影です）
@@ -294,6 +313,7 @@
             <input type="file" id="summary30-file" accept="image/*" />
           </label>
         </div>
+        <canvas id="summary30-canvas" class="canvas-preview" width="1200" height="630" aria-label="30秒まとめカードのプレビュー"></canvas>
         <div class="summary30-actions">
           <button type="button" class="share-btn img" id="summary30-img"><span>画像で保存（おすすめ）</span></button>
           <a class="share-btn x" id="summary30-x" target="_blank" rel="noopener"><span>Xに投稿</span></a>
@@ -303,13 +323,13 @@
           <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
         </div>
         <p class="share-status" id="summary30-status" aria-live="polite"></p>
-        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。上の欄で背景の写真も選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
+        <p class="note-small">上のプレビューが、そのまま保存・共有されるカード画像（1200×630）です。プレビュー上の文字はドラッグ（タッチ・マウス）で動かせます。微調整ボタンと「位置をリセット」ボタンも使え、動かした位置は保存・共有する画像にもそのまま反映されます。上の欄で背景の写真も選べます（写真を選ぶと、文字が乗る部分に白いパネルを敷いて読みやすく保ちます）。アップロードした写真はあなたの端末の中だけで処理され、外部に送られることはありません。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
         <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="assets/qa.html#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 <div class="slot-grid video-embed" id="video-slot-intro"></div>
 <div class="live-grid">
       <!-- 記者会見のライブ配信（YouTube「とこカイ」公式埋め込み） -->
-      <div class="press-video reveal">
+      <div class="press-video reveal" id="press">
         <h2>大阪副首都構想 発表記者会見（2026年11月27日）</h2>
         <p class="pv-lead">大阪副首都構想の協定書案が発表された、大阪維新の会の記者会見のライブ配信です。発表の場の様子を、そのままご覧いただけます。</p>
         <div class="pv-player">
@@ -321,7 +341,7 @@
       </div>
 
       <!-- 吉村洋文チャンネルの生配信（YouTube公式埋め込み） -->
-      <div class="press-video reveal">
+      <div class="press-video reveal" id="live">
         <h2>新しい大阪の制度設計・今後の方向性（2026年11月27日 生配信）</h2>
         <p class="pv-lead">吉村洋文・大阪府知事が、大阪副首都構想の制度設計と今後の方向性について語る生配信です。記者会見とあわせてご覧ください。</p>
         <div class="pv-player">
@@ -338,8 +358,8 @@
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
 <div class="cta-box reveal" id="cta">
-        <h2>2027年4月、住民投票へ。<br />未来の大阪を、一緒に選びましょう</h2>
-        <p>大阪副首都構想の是非は、2027年4月予定の住民投票で、大阪市に住むみなさんの一票で決まります。変わるのは仕組みだけではありません。成長の力を、身近な暮らしの良さに変えていくための選択です。</p>
+        <h2>2027年4月11日（予定）、住民投票へ。<br />未来の大阪を、一緒に選びましょう</h2>
+        <p>大阪副首都構想の是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。変わるのは仕組みだけではありません。成長の力を、身近な暮らしの良さに変えていくための選択です。</p>
         <div class="cta-points">
           <div class="cta-point">
             <strong>ムダをなくし、成長へ集中</strong>
@@ -354,7 +374,7 @@
             <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
           </div>
         </div>
-        <button type="button" class="btn btn-ghost ics-btn">投票日（目標日：2027年4月11日）をカレンダーに登録</button>
+        <button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button>
         <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
         <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
         <p class="note-small">※ 住民投票の日程は現時点の予定です。このサイトは非公式の応援サイトであり、呼びかけは個人の意見として掲載しています。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
@@ -542,7 +562,7 @@
         </script>
       </section>
 
-<div class="hub-strip reveal">
+<div class="hub-strip reveal" id="hub">
         <h2>最新情報を追うならここ</h2>
         <p>このサイトは、大阪副首都構想・大阪都構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で、動きは報道で追い、意見は公式アンケートから届けられます。</p>
         <p class="note-small">各セクションは、見出しの下にある大きな「内容を開く」ボタンで開いて読めます。</p>
@@ -577,14 +597,24 @@
             <strong>YouTubeチャンネル「とこカイ」</strong>
             <span>大阪副首都構想をどこよりも丁寧に解説・発信するチャンネル（法定協議会の様子や一問一答など）</span>
           </a>
+          <a class="hub-link" href="assets/media.html#library">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/></svg></span>
+            <strong>資料庫</strong>
+            <span>図解GIF・画像資料・動画など、サイトの素材をまとめて見られて、ダウンロードもできます</span>
+          </a>
         </div>
         <div class="site-tiktok">
-          <h3>このサイトのTikTok</h3>
-          <p>この応援サイト（非公式）自身の発信用アカウントです。大阪維新の会や知事・市長の公式アカウントとは別の、このサイトのTikTokとして開設しました。</p>
+          <h3>このサイトのTikTokとnote</h3>
+          <p>この応援サイト（非公式）自身の発信用アカウントです。大阪維新の会や知事・市長の公式アカウントとは別の、このサイトのTikTokとnoteとして開設しました。</p>
           <div class="site-tiktok-card">
             <strong>TikTok ― このサイトの動画も発信中</strong>
             <p>このサイトで公開している動画は、このTikTokでもそのまま発信しています。アカウント名は、このサイトのXの応援アカウントと同じ @kenken77600759 です。</p>
             <a class="site-tiktok-link" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener">TikTok @kenken77600759 を開く</a>
+          </div>
+          <div class="site-tiktok-card" style="margin-top:12px">
+            <strong>note ― 記事でも発信中</strong>
+            <p>このサイトの内容や応援の取り組みを、noteでも記事として発信しています。アカウント名は、X・TikTokの応援アカウントと同じ @kenken77600759 です。</p>
+            <a class="site-tiktok-link" href="https://note.com/kenken77600759" target="_blank" rel="noopener">note @kenken77600759 を開く</a>
           </div>
         </div>
         <div class="hub-sns">
@@ -628,6 +658,11 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.66：トップページの「30秒まとめ」カード画像メーカーにも、他の画像作成ツールと同じ文字位置の調整機能を追加しました。カードのプレビューを表示し、プレビュー上の文字をドラッグ（タッチ・マウス）で動かせるようにしました（微調整ボタンと「位置をリセット」ボタンつき）。文案は固定文のままですが位置調整だけはでき、動かした位置はPNG保存・Instagram／TikTok共有用の画像にもそのまま反映されます。あわせて、サイトで使っている素材を1か所に集めた「資料庫」をマンガ・動画・図解ページに追加しました（図解GIF全10点・区割り図などの画像資料・自作動画全16本・公式動画を種類別に一覧表示し、名前付きのサムネイル／プレビューからその場で見られて、ダウンロードもできます。既存の素材ファイルをそのまま参照し、サムネイルは遅延読み込みです。トップページの案内欄とサイト内検索からもたどれるようにしました）</li>
+            <li>2026年11月30日 ― v3.65：画像を作る道具すべてに、文字の位置をプレビュー上でドラッグして動かせる機能を追加しました（指でもマウスでも操作でき、微調整ボタンと「位置をリセット」ボタンつき。動かした位置は、PNG保存・共有用の画像にもそのまま反映されます）。あわせて、文字を入れる道具すべてで、文章を複数行の入力欄で自由に編集でき、入力した改行位置がそのままプレビューとPNGに反映されるようにしました（候補を選んだあとも、欄の中で編集・改行調整ができます。SNS投稿文ジェネレーター・テーマ別シェア・文面コピペ集も、作った文面をその場で直して、その文面のまま投稿・コピーできます）。さらに「特別区ごとの詳細」を拡充し、職員数（2026年協定書案）・本庁舎の詳しい場所・エリアの特徴と見どころ・暮らしのポイント・関係するQ&amp;Aへのリンクを追加し、「わたしの区はどうなる？」の結果から、その特別区の詳しい紹介へ飛べる導線も付けました</li>
+            <li>2026年11月30日 ― v3.55：住民投票の日付の表記を、全ページで「2027年4月11日（予定）」に統一しました。これまで「2027年4月（予定）」「2027年4月予定」「目標日」などと書いていた箇所（ロードマップ・カレンダー登録・カウントダウン・Q&amp;Aの回答文・シェア文など）を、原則としてこの表記に置き換えています。あわせて、日程はまだ正式には決まっていない旨の説明（正式な投票日は今後決まること）は、従来どおり残しています</li>
+            <li>2026年11月30日 ― v3.54：全10ページに「今どこを見ているか」が分かる案内を追加し、冒頭の紹介文を短くしました。タブナビでは今開いているページのタブを緑色で塗って太字＋黄色い丸印で強調し（Q&amp;Aページでは赤系のまま濃く強調）、タブナビの直下に「いまここ：ページ名」の表示と、そのページの小見出しを並べた「このページの内容」一覧を入れました（一覧の項目をタップすると、閉じているセクションは先に開いてから、その見出しの位置へ移動します。固定バーではありません）。あわせて、トップページの大見出し下の紹介文など、各ページ冒頭の長い紹介文を2〜3行に短くしました（非公式の明記は冒頭・末尾とも従来どおりです）</li>
+            <li>2026年11月30日 ― v3.53：このサイト自身のnoteアカウント（@kenken77600759）へのリンクを追加しました。全ページ共通ヘッダー右上のSNSリンクに、X・TikTokと並べてnoteボタンを追加し、トップページの案内欄の紹介ブロック（「このサイトのTikTokとnote」）にもnoteの案内を加えました。大阪維新の会や知事・市長の公式リンク集とは分けて、このサイト自身の発信アカウントとして掲載しています。アカウント名は、X・TikTokの応援アカウントと同じです</li>
             <li>2026年11月30日 ― v3.52：トップページ上部の並びを変更しました。一番上にサイト名を置くヘッダーを新設し（左上にサイト名、右上にこのサイトの応援アカウント @kenken77600759 のSNSリンク＝XとTikTok）、その下に公式動画ヒーロー、さらにその下にタブ項目（各ページへのナビゲーション）が来る順番にしました。ヘッダーはサブページにも同じ形で揃えています。非公式の注意書き（上部・フッター）と、動画の仕様（ミュート自動再生・ループ・インライン再生・ポスター先行表示・タップで音声可）は従来どおりです</li>
             <li>2026年11月30日 ― v3.51：このサイト自身のTikTokアカウント（@kenken77600759）へのリンクを、トップページの案内欄（「最新情報を追うならここ」）に「このサイトのTikTok」として追加しました。大阪維新の会や知事・市長の公式リンク集とは分けて掲載し、このサイトの動画をTikTokでもそのまま発信している旨を添えています。アカウント名は、このサイトのXの応援アカウントと同じです</li>
             <li>2026年11月30日 ― v3.50：マンガ第17話「学校って、どう変わるん？」（あかりと母・由美の教育の話）と、動画16本目「区役所はどうなる？（69秒）」を追加しました。今の区役所は特別区の区役所として場所も窓口もそのまま残ること、身近なサービスは特別区が担い、広域の仕事は府に一本化すること、区長は選挙で選べることを伝える内容で、字幕・ポスターつきです。動画の本数表記も「自作動画は全16本」に更新しました</li>
@@ -721,7 +756,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.52</p>
+        <p class="version">バージョン v3.66</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -811,7 +846,7 @@
       var MEDIA = {
         gif: [
           { src: 'assets/gif-nijyu-vs-seiri.gif', title: '二重行政を整理すると', caption: '府と市で重なっていた広域の仕事を分け、府は広域行政に、特別区は身近なサービスに。' },
-          { src: 'assets/gif-roadmap.gif', title: '住民投票までの歩み', caption: '協定書案の決定から両議会の承認、2027年4月の住民投票、2031年1月の特別区スタートまで。' },
+          { src: 'assets/gif-roadmap.gif', title: '住民投票までの歩み', caption: '協定書案の決定から両議会の承認、2027年4月11日（予定）の住民投票、2031年1月の特別区スタートまで。' },
           { src: 'assets/gif-kuwari.gif', title: '区割りの仕組み', caption: '今の大阪市（24区）が4つの特別区に作り替わり、窓口は今の区役所のまま使えます。' },
           { src: 'assets/gif-jisseki.gif', title: '実績の積み重ね', caption: '無償化や民営化、財政の立て直し、万博の成功という実績の上に、副首都構想があります。' },
           { src: 'assets/gif-sedai.gif', title: '世代ごとに「良くなること」', caption: '子ども・子育て世代、現役・親世代、高齢世代、それぞれの良くなることです。' },
@@ -1503,12 +1538,73 @@ setTimeout(function () { URL.revokeObjectURL(a.href); a.remove();}, 500);
 }, 'image/png');
 }
 
+/* ---------- 文字の位置ドラッグ（v3.66で「30秒まとめ」にも追加） ----------
+   他の画像作成ツール（応援ツールページ）と同じ共通の仕組みです。
+   プレビュー（canvas）を指やマウスでドラッグすると、その道具の文字の
+   まとまりが動きます。各道具は off = { x: 0, y: 0 } を持ち、draw の中で
+   文字の描画に ctx.translate(off.x, off.y) を重ねます。PNG保存・共有は
+   プレビューと同じ canvas を使うため、動かした位置がそのまま画像に
+   反映されます。canvas の直下には、微調整ボタン（←↑↓→）と
+   「位置をリセット」ボタンの操作バーが自動で付きます。 */
+function attachTextDrag(canvas, off, redraw) {
+if (!canvas || !off || typeof redraw !== 'function') return;
+canvas.style.touchAction = 'none';
+canvas.style.cursor = 'grab';
+var drag = null;
+function toCanvas(e) {
+var r = canvas.getBoundingClientRect();
+return {
+x: (e.clientX - r.left) * (canvas.width / Math.max(1, r.width)),
+y: (e.clientY - r.top) * (canvas.height / Math.max(1, r.height))
+};
+}
+canvas.addEventListener('pointerdown', function (e) {
+var p = toCanvas(e);
+drag = { sx: p.x, sy: p.y, ox: off.x, oy: off.y };
+try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+canvas.style.cursor = 'grabbing';
+e.preventDefault();
+});
+canvas.addEventListener('pointermove', function (e) {
+if (!drag) return;
+var p = toCanvas(e);
+off.x = Math.round(drag.ox + (p.x - drag.sx));
+off.y = Math.round(drag.oy + (p.y - drag.sy));
+redraw();
+});
+function endDrag() { drag = null; canvas.style.cursor = 'grab'; }
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+var bar = document.createElement('div');
+bar.className = 'text-drag-bar';
+var label = document.createElement('span');
+label.className = 'tdb-label';
+label.textContent = '文字の位置：プレビューをドラッグで移動できます';
+bar.appendChild(label);
+[['←', -5, 0, '左'], ['↑', 0, -5, '上'], ['↓', 0, 5, '下'], ['→', 5, 0, '右']].forEach(function (cfg) {
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'tdb-btn';
+b.textContent = cfg[0];
+b.setAttribute('aria-label', '文字を' + cfg[3] + 'へ少し動かす');
+b.addEventListener('click', function () { off.x += cfg[1]; off.y += cfg[2]; redraw(); });
+bar.appendChild(b);
+});
+var reset = document.createElement('button');
+reset.type = 'button';
+reset.className = 'tdb-btn tdb-reset';
+reset.textContent = '位置をリセット';
+reset.addEventListener('click', function () { off.x = 0; off.y = 0; redraw(); });
+bar.appendChild(reset);
+if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
+}
+
 /* ---------- サイト内検索 ---------- */
 (function () {
 var input = document.getElementById('site-search-input');
 var box = document.getElementById('search-results');
 if (!input ||!box) return;
-var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html"};
+var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/media.html"};
 var INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1542,7 +1638,8 @@ var INDEX = [
 { label: '応援ツール（クイズ・フレーム・壁紙・カード・チラシ）', keys: 'ツール クイズ フレーム 壁紙 カード カウントダウン チェッカー チラシ 印刷', target: 'tool'},
 { label: '家族で話すネタ集', keys: '家族 話す 祖父母 親 世代 会話', target: 'family'},
 { label: '公式リンク・公式アンケート', keys: '公式リンク サイト アンケート 意見', target: 'official'},
-{ label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'}
+{ label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'},
+{ label: '資料庫（素材の一覧・ダウンロード）', keys: '資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'}
 ];
 input.addEventListener('input', function () {
 var q = input.value.trim();
@@ -1574,7 +1671,7 @@ box.hidden = false;
 
 /* ---------- 30秒まとめ ---------- */
 (function () {
-var plain = '大阪市を淀川・北・中央・天王寺の4つの特別区に作り替える提案です。府と市で重なっていた仕事を整理し、無駄をなくして浮いた分を暮らしに返します。窓口は今の区役所のまま。決めるのは2027年4月（予定）の住民投票です。';
+var plain = '大阪市を淀川・北・中央・天王寺の4つの特別区に作り替える提案です。府と市で重なっていた仕事を整理し、無駄をなくして浮いた分を暮らしに返します。窓口は今の区役所のまま。決めるのは2027年4月11日（予定）の住民投票です。';
 var text = contentPostText('summary', plain, ITEM_SHARE_BASE + '#summary30');
 var x = document.getElementById('summary30-x');
 var line = document.getElementById('summary30-line');
@@ -1585,67 +1682,53 @@ if (copy) {
 copy.setAttribute('data-copy', text);
 copy.setAttribute('data-orig', copy.innerHTML);
 }
-var s30Bg = cardBgState(document.getElementById('summary30-bg'), document.getElementById('summary30-file'), function () {});
+var canvas = document.getElementById('summary30-canvas');
+var status30 = document.getElementById('summary30-status');
+if (!canvas) return;
+var ctx = canvas.getContext('2d');
+/* 文字の位置（v3.66）：文案は固定文のまま、位置だけを調整できます。
+   プレビューと同じ canvas を保存・共有に使うため、動かした位置は
+   PNG保存・Instagram／TikTok共有の画像にもそのまま反映されます。 */
+var s30Off = { x: 0, y: 0 };
+var ringImg = null;
+var S30_LINES = [
+'大阪市を、4つの特別区に',
+'作り替える提案です。',
+'無駄をなくして、浮いた分を',
+'暮らしに返します。',
+'窓口は今の区役所のまま。',
+'決めるのは2027年4月11日（予定）の',
+'住民投票です。'
+];
+function drawSummary30() {
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
+if (ringImg) ctx.drawImage(ringImg, 760, 105, 420, 420);
+if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
+ctx.save();
+ctx.translate(s30Off.x, s30Off.y);
+ctx.fillStyle = '#00693a';
+ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
+ctx.fillText('30秒まとめ', 60, 105);
+ctx.fillStyle = '#1d2417';
+ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
+S30_LINES.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
+ctx.fillStyle = '#46523c';
+ctx.font = '400 25px "Noto Sans JP", sans-serif';
+ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
+ctx.restore();
+}
+var s30Bg = cardBgState(document.getElementById('summary30-bg'), document.getElementById('summary30-file'), drawSummary30);
+loadImgCached('assets/ring-frame.png').then(function (ring) { ringImg = ring; drawSummary30(); }).catch(function () { drawSummary30(); });
+drawSummary30();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawSummary30(); });
+attachTextDrag(canvas, s30Off, drawSummary30);
 var imgBtn = document.getElementById('summary30-img');
 if (imgBtn) imgBtn.addEventListener('click', function () {
-var canvas = document.createElement('canvas');
-canvas.width = 1200; canvas.height = 630;
-var ctx = canvas.getContext('2d');
-ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
-var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
-loadImgCached('assets/ring-frame.png').then(function (ring) {
-ctx.drawImage(ring, 760, 105, 420, 420);
-if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
-ctx.fillStyle = '#00693a';
-ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
-ctx.fillText('30秒まとめ', 60, 105);
-ctx.fillStyle = '#1d2417';
-ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
-var lines = [
-'大阪市を、4つの特別区に',
-'作り替える提案です。',
-'無駄をなくして、浮いた分を',
-'暮らしに返します。',
-'窓口は今の区役所のまま。',
-'決めるのは2027年4月（予定）の',
-'住民投票です。'
-];
-lines.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
-ctx.fillStyle = '#46523c';
-ctx.font = '400 25px "Noto Sans JP", sans-serif';
-ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
 downloadCanvas(canvas, 'osaka-fukushuto-30sec.png');
 });
-});
 var igBtn30 = document.getElementById('summary30-ig');
-var status30 = document.getElementById('summary30-status');
 if (igBtn30) igBtn30.addEventListener('click', function () {
-var canvas = document.createElement('canvas');
-canvas.width = 1200; canvas.height = 630;
-var ctx = canvas.getContext('2d');
-ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
-var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
-loadImgCached('assets/ring-frame.png').then(function (ring) {
-ctx.drawImage(ring, 760, 105, 420, 420);
-if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
-ctx.fillStyle = '#00693a';
-ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
-ctx.fillText('30秒まとめ', 60, 105);
-ctx.fillStyle = '#1d2417';
-ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
-var lines = [
-'大阪市を、4つの特別区に',
-'作り替える提案です。',
-'無駄をなくして、浮いた分を',
-'暮らしに返します。',
-'窓口は今の区役所のまま。',
-'決めるのは2027年4月（予定）の',
-'住民投票です。'
-];
-lines.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
-ctx.fillStyle = '#46523c';
-ctx.font = '400 25px "Noto Sans JP", sans-serif';
-ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
 canvas.toBlob(function (blob) {
 if (!blob) return;
 shareBlobOrFallback(blob, 'osaka-fukushuto-30sec.png', text, {
@@ -1660,36 +1743,8 @@ if (status30) status30.textContent = '画像を保存し、キャプションを
 });
 }, 'image/png');
 });
-});
 var ttBtn30 = document.getElementById('summary30-tt');
-var status30 = document.getElementById('summary30-status');
 if (ttBtn30) ttBtn30.addEventListener('click', function () {
-var canvas = document.createElement('canvas');
-canvas.width = 1200; canvas.height = 630;
-var ctx = canvas.getContext('2d');
-ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
-var s30HasBg = drawCardBg(ctx, s30Bg, 1200, 630);
-loadImgCached('assets/ring-frame.png').then(function (ring) {
-ctx.drawImage(ring, 760, 105, 420, 420);
-if (s30HasBg) cardPanel(ctx, 32, 48, 700, 630 - 48 - 16);
-ctx.fillStyle = '#00693a';
-ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
-ctx.fillText('30秒まとめ', 60, 105);
-ctx.fillStyle = '#1d2417';
-ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
-var lines = [
-'大阪市を、4つの特別区に',
-'作り替える提案です。',
-'無駄をなくして、浮いた分を',
-'暮らしに返します。',
-'窓口は今の区役所のまま。',
-'決めるのは2027年4月（予定）の',
-'住民投票です。'
-];
-lines.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
-ctx.fillStyle = '#46523c';
-ctx.font = '400 25px "Noto Sans JP", sans-serif';
-ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
 canvas.toBlob(function (blob) {
 if (!blob) return;
 shareBlobOrFallback(blob, 'osaka-fukushuto-30sec.png', text, {
@@ -1703,7 +1758,6 @@ if (status30) status30.textContent = '画像を保存し、キャプションを
 }
 });
 }, 'image/png');
-});
 });
 })();
 /* ---------- 画像カード共通の背景選択（v3.24） ----------

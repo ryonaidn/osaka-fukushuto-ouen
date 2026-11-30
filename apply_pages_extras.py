@@ -178,6 +178,7 @@ VOICES_SNIPPET = """      <!-- pages-extra-voices: みんなの声 (GitHub Pages
 # ---------------------------------------------------------------------------
 
 HUB_ANCHORS = (
+    '<div class="hub-strip reveal" id="hub">',
     '<div class="hub-strip reveal">',
     '<div class="hub-strip">',
 )
