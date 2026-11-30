@@ -668,6 +668,35 @@
       .kawaranai-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
       .kawaranai-card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
       #kawaranai { border-top-color: #357a0d; }
+      /* わたしの区はどうなる？（v3.16） */
+      #myward { border-top-color: #5c940d; }
+      .myward-result {
+        background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 20px 22px; margin: 14px 0; border-top: 6px solid var(--green);
+      }
+      .myward-result:empty { display: none; }
+      .myward-result h3 { margin: 0 0 10px; font-size: 1.25rem; }
+      .myward-result h4 { margin: 16px 0 6px; font-size: 1rem; font-family: "M PLUS Rounded 1c", sans-serif; }
+      .myward-result p { margin: 0 0 8px; color: var(--ink-soft); }
+      .myward-result ul { margin: 0; padding-left: 1.25em; color: var(--ink-soft); }
+      .myward-result .ward-chip {
+        display: inline-block; color: #fff; font-weight: 800; border-radius: 999px;
+        padding: 1px 14px; font-family: "M PLUS Rounded 1c", sans-serif;
+      }
+      .myward-canvas { max-width: 640px; }
+      .flyer-canvas { max-width: 520px; }
+      /* ツール紹介シェア行（v3.16） */
+      .tool-intro-share {
+        margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--line);
+      }
+      /* 印刷用チラシだけをA4で印刷する（v3.16） */
+      #flyer-print-area { display: none; }
+      @media print {
+        body.flyer-print-ready > *:not(#flyer-print-area) { display: none !important; }
+        body.flyer-print-ready #flyer-print-area { display: block !important; }
+        body.flyer-print-ready #flyer-print-area img { width: 100%; height: auto; }
+        @page { size: A4; margin: 8mm; }
+      }
 
       /* フッター */
       footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); }
@@ -1321,6 +1350,7 @@
         <a class="navlink" href="#concept">構想の中身</a>
         <a class="navlink" href="#jisseki">実績と課題</a>
         <a class="navlink" href="#kawaranai">変わらないこと</a>
+        <a class="navlink" href="#myward">わたしの区</a>
         <a class="navlink navlink-qa" href="#qa">よくある質問と答え（Q&amp;A）</a>
         <a class="navlink" href="#staff">職員はどうなる？</a>
         <a class="navlink" href="#glossary">言葉の解説</a>
@@ -2026,6 +2056,30 @@
         </div>
         <p class="share-status" id="kawaranai-status" aria-live="polite"></p>
         <p class="note-small">「一覧カード」は、このセクションの要点を1枚（1200×630）にまとめた画像です。各項目のボタンからは、その項目だけを、マンガ・動画と同じ型の投稿文（簡単な文章＋リンク＋ハッシュタグ）で広められます。</p>
+      </section>
+
+      <!-- わたしの区はどうなる？（v3.16） -->
+      <section id="myward">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">わたしの区</span>
+          <h2>わたしの区はどうなる？</h2>
+          <p>今お住まいの行政区を選ぶと、2026年の協定書案ではどの特別区になるか、本庁舎はどこか、変わること・変わらないことの要点が分かります。結果は画像カードにして、X・Instagram・TikTokで共有できます。</p>
+        </div>
+        <div class="form-row">
+          <label>今お住まいの区（大阪市24区から選んでください）
+            <select id="myward-select" aria-label="今お住まいの区"></select>
+          </label>
+        </div>
+        <div class="myward-result" id="myward-result" aria-live="polite"></div>
+        <canvas id="myward-canvas" class="canvas-preview myward-canvas" width="1200" height="630" aria-label="わたしの区の結果カードのプレビュー"></canvas>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="myward-download">結果カードをPNGで保存</button>
+          <button type="button" class="share-btn x x-post" id="myward-x"><span>Xで投稿する</span></button>
+          <button type="button" class="share-btn ig" id="myward-ig"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="myward-tt"><span>TikTok用に共有／保存</span></button>
+        </div>
+        <p class="share-status" id="myward-status" aria-live="polite"></p>
+        <p class="note-small">区割り・人口・議員定数・本庁舎は、特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。本庁舎はいずれも今ある庁舎を活用する計画です。</p>
       </section>
 
       <section id="qa">
@@ -2938,9 +2992,9 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・動画輪っかメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。どの道具で作った画像にも、Xで投稿するボタンとInstagram・TikTokボタンがあり、応援カード作成機と同じ型の、簡単な文章＋リンク＋ハッシュタグ入りの投稿文が付きます。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・動画輪っかメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・チラシ作成機・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。どの道具で作った画像にも、Xで投稿するボタンとInstagram・TikTokボタンがあり、応援カード作成機と同じ型の、簡単な文章＋リンク＋ハッシュタグ入りの投稿文が付きます。各道具には、その道具自体を紹介するシェアボタン（「このツールを紹介する」）も付けました。道具へのリンクと紹介文・ハッシュタグ入りの投稿文で、道具そのものを広められます。</p>
         </div>
-        <div class="tool-gen reveal">
+        <div class="tool-gen reveal" id="tool-gen">
           <h3>SNS投稿文ジェネレーター</h3>
           <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram・TikTok用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagram・TikTokで共有するボタンが付きます。投稿文はXの文字数制限（280字・日本語は2字、リンクは23字として換算）に収まる長さで作られ、作った文面の下にX換算の文字数が出ます。</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
@@ -3102,9 +3156,11 @@
 
         <div class="tool-block reveal" id="tool-countdown">
           <h3>住民投票カウントダウン <span class="new-badge">新着 11/29</span></h3>
-          <p>住民投票は<strong>2027年4月（予定）</strong>です。</p>
+          <p>住民投票は<strong>2027年4月（予定）</strong>です。目標日の2027年4月11日を、スマホのカレンダーに登録しておけます（正式な投票日は今後決まるため、カレンダーには「目標日」として登録されます）。</p>
           <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
           <div class="tool-actions">
+            <button type="button" class="share-btn dl ics-btn"><span>カレンダーに登録（.ics）</span></button>
+            <a class="share-btn" id="countdown-gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE"><span>Googleカレンダーに登録</span></a>
             <a class="share-btn x" id="countdown-x" target="_blank" rel="noopener"><span>Xで広める</span></a>
             <button type="button" class="share-btn ig" id="countdown-ig"><span>Instagram用にコピー</span></button>
           <button type="button" class="share-btn tt" id="countdown-tt"><span>TikTok用にコピーして開く</span></button>
@@ -3408,15 +3464,41 @@
         </div>
 
         <div class="tool-block reveal" id="tool-flyer">
-          <h3>印刷用チラシ（A4・1枚）</h3>
-          <p>サイトの要点と中心メッセージをまとめたA4チラシです。公式ページへのQRコードと、このサイトが非公式の応援サイトである旨が入っています。家族や知人に渡すときにどうぞ。</p>
+          <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
+          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
+          <div class="form-row">
+            <label>テンプレート
+              <select id="flyer-template">
+                <option value="kawaranai">変わらないこと（11項目）</option>
+                <option value="basic">構想の基本</option>
+                <option value="qa">Q&amp;A抜粋</option>
+                <option value="message">応援メッセージ</option>
+              </select>
+            </label>
+            <label>見出し
+              <input type="text" id="flyer-headline" maxlength="40" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>リード文（見出しの下の一文）
+              <textarea id="flyer-lead" rows="2" maxlength="140"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>本文（1行に1項目。「見出し：本文」の形で書くと、見出しが太字になります）
+              <textarea id="flyer-items" rows="10"></textarea>
+            </label>
+          </div>
+          <canvas id="flyer-canvas" class="canvas-preview flyer-canvas" width="1240" height="1754" aria-label="チラシのプレビュー"></canvas>
           <div class="tool-actions">
-            <a class="btn btn-primary" href="assets/flyer-a4.png" download="osaka-fukushuto-flyer.png">チラシをダウンロード（PNG）</a>
-            <a class="share-btn x" id="flyer-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
-            <button type="button" class="share-btn ig" id="flyer-ig"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="flyer-tt"><span>TikTok用に共有／保存</span></button>
+            <button type="button" class="btn btn-primary" id="flyer-download">PNGで保存</button>
+            <button type="button" class="btn btn-ghost" id="flyer-print">印刷／PDFで保存</button>
+            <button type="button" class="share-btn x x-post" id="flyer-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="flyer-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="flyer-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="flyer-status" aria-live="polite"></p>
+          <p class="note-small">「印刷／PDFで保存」を押してからブラウザの印刷を開くと、チラシだけがA4で印刷できます（PDFにしたい場合は、印刷画面で「PDFとして保存」を選んでください）。これまでの要点まとめチラシ（固定版）は、<a href="assets/flyer-a4.png" download="osaka-fukushuto-flyer.png">こちらからダウンロード</a>できます。</p>
         </div>
       </section>
 
@@ -3440,6 +3522,7 @@
             <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
           </div>
         </div>
+        <button type="button" class="btn btn-ghost ics-btn">投票日（目標日：2027年4月11日）をカレンダーに登録</button>
         <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
         <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
         <p class="note-small">※ 住民投票の日程は現時点の予定です。このサイトは非公式の応援サイトであり、呼びかけは個人の意見として掲載しています。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
@@ -3655,6 +3738,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.16：「わたしの区はどうなる？」を追加しました（今の24区から選ぶと、協定書案での特別区・本庁舎・人口・議員定数と、変わること／変わらないことの要点が分かり、結果を画像カードでX・Instagram・TikTokに共有できます）。印刷用チラシは「チラシ作成機」に発展させました（テンプレート4種＝変わらないこと／構想の基本／Q&amp;A抜粋／応援メッセージ、見出し・本文は編集可、A4印刷／PDF保存とPNG保存の両対応、サイトURLのQRコードと非公式の注記は必ず入ります）。住民投票カウントダウンと呼びかけ欄に、目標日（2027年4月11日）をスマホのカレンダーへ登録できるボタン（.icsダウンロード／Googleカレンダー）を追加（日程は「目標日」と明記）。各応援ツールには、その道具自体を紹介するシェアボタン（X／LINE／Instagram／TikTok／文面コピー、紹介1文＋その道具へのリンク＋ハッシュタグ、X換算280字以内）を付け、道具を開いた状態で渡せるようにしました</li>
             <li>2026年11月30日 ― v3.15：X投稿が文字数オーバーにならないようにしました。投稿文をXの数え方（上限280字・リンクは23字・日本語や絵文字は2字換算）で測り、上限を超える場合はリンクとハッシュタグを残したまま紹介文を自動で短くします（30秒まとめ・Q&amp;A・「変わらないこと」・各応援ツールなど、サイト全体のX投稿が対象）。SNS投稿文ジェネレーターとテーマ別シェアには、作った文面のX換算の文字数（○/280字）も表示するようにしました</li>
             <li>2026年11月30日 ― v3.14：TikTok共有をサイト全体に追加しました（X・Instagramと同じ場所にTikTokボタンを置き、対応環境では共有シートで動画・画像とキャプションを渡し、非対応環境では保存＋キャプションコピー＋TikTokを開く形。投稿文はマンガ・動画と同じ型で、先頭に空行が入る不具合もあわせて修正し、Xボタンは押してその場で投稿直前まで進む形にそろえました）。Q&amp;Aに選挙・住民投票の手続き／区長の決まり方／税金の使い道／独自施策／特別区の強みなど8項目を追加（全22項目）。Q&amp;Aの前には、窓口・住所・税金・身近なサービスの継続をまとめた「変わらないこと」セクション（項目ごとのシェアと一覧カード画像つき）を新設。公式リンク集には、大阪府・大阪市の公式ホームページ（府章・市章の画像つき、府→市の順）と、吉村洋文知事・横山英幸市長の公式リンク（公式HP・TikTok・Facebook・公式ブログ・府市のプロフィールページなど、公式に確認できたもの）を追加しました</li>
             <li>2026年11月30日 ― v3.13：動画の輪っかを差し替えました。冒頭と最後に出る真ん中の輪っか（5色の区切り輪）を、青・緑・オレンジの3色の渦巻きに変更し、輪っかは真ん中の1つだけにしました（v3.12で足した右上の輪っかは廃止）。ポスター画像の真ん中の輪っかも同じ渦巻きに差し替え済みです。あわせて、縦スクロールを減らすため、Q&amp;A（全14問）・3つのビジョン・未来の大阪ギャラリー・世代で見る・家族で話すネタ集・市内のプロジェクトを、マンガ・動画と同じ「タイトル一覧（常時表示）＋選んだ項目だけ表示」のビューア形式に統一し、各項目にX／Instagramのシェアボタンを付けました（Q&amp;AのInstagram共有は、その項目のQ&amp;A画像カードを渡します）。実績カード（二重行政の実例・維新の改革実績）は横並びのまま、項目ごとのシェアだけ追加。内容は減らしていません</li>
@@ -3708,7 +3792,7 @@
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.15</p>
+        <p class="version">バージョン v3.16</p>
       </div>
     </footer>
 
@@ -4161,6 +4245,7 @@
           checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
           qa: ['Q&A', '💡', '応援サイト（非公式）でQ&Aを公開中！', 'Q&Aはこちら'],
           kawaranai: ['変わらないこと', '✅', '応援サイト（非公式）で「変わらないこと」を公開中！', '「変わらないこと」はこちら'],
+          myward: ['わたしの区', '🏠', '応援サイト（非公式）で「わたしの区はどうなる？」を公開中！', '「わたしの区」はこちら'],
           vision: ['ビジョン', '🌱', '応援サイト（非公式）で、3つのビジョンを公開中！', 'ビジョンはこちら'],
           generation: ['世代別の話', '👥', '応援サイト（非公式）で、世代別の良くなることを公開中！', '世代別の話はこちら'],
           gallery: ['未来の大阪ギャラリー', '📷', '応援サイト（非公式）で、未来の大阪ギャラリーを公開中！', 'ギャラリーはこちら'],
@@ -5268,6 +5353,7 @@ var INDEX = [
 { label: 'マンガ庫', keys: 'マンガ まんが あかり しおり 家族', target: 'manga'},
 { label: '動画でわかる', keys: '動画 ムービー ナレーション', target: 'movie'},
 { label: '動画輪っかメーカー', keys: '動画 輪っか わっか 回転 渦巻き 書き出し フレーム', target: 'tool-videoring'},
+{ label: 'わたしの区はどうなる？', keys: 'わたしの区 区 特別区 どこ 本庁舎 区役所 わたし', target: 'myward'},
 { label: '応援ツール（クイズ・フレーム・壁紙・カード・チラシ）', keys: 'ツール クイズ フレーム 壁紙 カード カウントダウン チェッカー チラシ 印刷', target: 'tool'},
 { label: '家族で話すネタ集', keys: '家族 話す 祖父母 親 世代 会話', target: 'family'},
 { label: '公式リンク・公式アンケート', keys: '公式リンク サイト アンケート 意見', target: 'official'},
@@ -7420,6 +7506,389 @@ head.appendChild(wrap);
         var sv = document.getElementById('kawaranai-img');
         if (sv) sv.addEventListener('click', function () {
           buildCard(function (blob) { if (blob) downloadBlob(blob, 'osaka-fukushuto-kawaranai.png'); });
+        });
+      })();
+    </script>
+
+    <div id="flyer-print-area" hidden><img id="flyer-print-img" alt="印刷用チラシ" /></div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script>
+      /* ========= v3.16：わたしの区／チラシ作成機／カレンダー登録／ツール紹介シェア ========= */
+      (function () {
+        if (typeof contentPostText !== 'function' || typeof fitForX !== 'function') return;
+        var SITE_URL = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/';
+
+        /* ---------- 1. わたしの区はどうなる？ ---------- */
+        var WARD_MAP = {
+          '此花区': '淀川区', '西淀川区': '淀川区', '淀川区': '淀川区', '東淀川区': '淀川区',
+          '北区': '北区', '都島区': '北区', '福島区': '北区', '旭区': '北区', '城東区': '北区', '鶴見区': '北区',
+          '中央区': '中央区', '西区': '中央区', '港区': '中央区', '大正区': '中央区', '浪速区': '中央区', '住之江区': '中央区', '西成区': '中央区',
+          '天王寺区': '天王寺区', '東成区': '天王寺区', '生野区': '天王寺区', '阿倍野区': '天王寺区', '住吉区': '天王寺区', '東住吉区': '天王寺区', '平野区': '天王寺区'
+        };
+        var SPECIAL = {
+          '淀川区': { color: '#9dc41a', pop: '約53万人', seats: 13, hall: '淀川区十三東', members: '此花・西淀川・淀川・東淀川の4区' },
+          '北区': { color: '#2e9e6b', pop: '約71万人', seats: 17, hall: '北区中之島', members: '北・都島・福島・旭・城東・鶴見の6区' },
+          '中央区': { color: '#e07b24', pop: '約68万人', seats: 18, hall: '中央区久太郎町', members: '中央・西・港・大正・浪速・住之江・西成の7区' },
+          '天王寺区': { color: '#e9bc1c', pop: '約88万人', seats: 22, hall: '天王寺区真法院町', members: '天王寺・東成・生野・阿倍野・住吉・東住吉・平野の7区' }
+        };
+        var mwSel = document.getElementById('myward-select');
+        var mwResult = document.getElementById('myward-result');
+        var mwCanvas = document.getElementById('myward-canvas');
+        var mwStatus = document.getElementById('myward-status');
+        var mwText = '';
+        if (mwSel && mwResult && mwCanvas) {
+          Object.keys(WARD_MAP).forEach(function (w) {
+            var o = document.createElement('option');
+            o.value = w; o.textContent = w;
+            mwSel.appendChild(o);
+          });
+          function mwShareText() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            return contentPostText('myward', w + 'は特別区「' + nk + '」になります。本庁舎は' + d.hall + '。窓口は今の区役所のまま使えます。', ITEM_SHARE_BASE + '#myward');
+          }
+          function drawMyward() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            var ctx = mwCanvas.getContext('2d');
+            var W = 1200, H = 630;
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 104);
+            ctx.fillStyle = d.color; ctx.fillRect(0, 104, W, 10);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 42px ' + IMG_HEAD_FONT;
+            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText('わたしの区はどうなる？', 56, 68);
+            ctx.font = '700 26px ' + IMG_BODY_FONT;
+            ctx.textAlign = 'right';
+            ctx.fillText('大阪副首都構想', 1144, 66);
+            ctx.textAlign = 'left';
+            var head = imgFitWrap(ctx, w + 'は、特別区「' + nk + '」になります', '800', IMG_HEAD_FONT, 1088, 160, 58, 34, 1.3);
+            ctx.fillStyle = IMG_INK;
+            ctx.font = '800 ' + head.size + 'px ' + IMG_HEAD_FONT;
+            head.lines.forEach(function (ln, i) { ctx.fillText(ln, 56, 196 + i * head.size * 1.3); });
+            var y = 196 + head.lines.length * head.size * 1.3 + 26;
+            ctx.font = '700 31px ' + IMG_BODY_FONT;
+            var lines = [
+              '本庁舎：' + d.hall + '（既存の庁舎を活用する計画）',
+              '人口 ' + d.pop + ' ／ 特別区議会議員の定数 ' + d.seats + '人',
+              '窓口は、今の区役所のまま使えます（地域自治区として残ります）',
+              '引っ越しは不要です（変わるのは住所の表記だけ）'
+            ];
+            lines.forEach(function (ln) {
+              wrapTextLines(ctx, ln, 1088).forEach(function (wl) { ctx.fillText(wl, 56, y); y += 46; });
+            });
+            ctx.fillStyle = '#46523c';
+            ctx.font = '400 24px ' + IMG_BODY_FONT;
+            ctx.fillText('大阪副首都構想 応援サイト（非公式）｜特別区設置協定書案（2026年）に基づく', 56, 586);
+            mwText = mwShareText();
+          }
+          function renderMyward() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            mwResult.innerHTML = '';
+            var h = document.createElement('h3');
+            h.innerHTML = '<strong>' + w + '</strong>にお住まいのあなたは、新しい特別区 <span class="ward-chip" style="background:' + d.color + '; color:#1d2417;">' + nk + '</span> になります';
+            mwResult.appendChild(h);
+            var p1 = document.createElement('p');
+            p1.textContent = '特別区「' + nk + '」は、今の' + d.members + 'で構成されます。人口は' + d.pop + '、特別区議会議員の定数は' + d.seats + '人です（協定書案）。';
+            mwResult.appendChild(p1);
+            var p2 = document.createElement('p');
+            p2.innerHTML = '本庁舎は<strong>' + d.hall + '</strong>です（新しく建てるのではなく、今ある庁舎を活用する計画です）。';
+            mwResult.appendChild(p2);
+            var hC = document.createElement('h4'); hC.textContent = '変わること';
+            mwResult.appendChild(hC);
+            var ulC = document.createElement('ul');
+            ['区長が、住民の選挙で選ばれるようになります（今の行政区長は市長の任命）',
+             '住所の表記に特別区の名前が付きます（今の区名も住所の中に残ります）',
+             '個人市民税は、住んでいる特別区に納めるようになります'].forEach(function (t) {
+              var li = document.createElement('li'); li.textContent = t; ulC.appendChild(li);
+            });
+            mwResult.appendChild(ulC);
+            var hN = document.createElement('h4'); hN.textContent = '変わらないこと';
+            mwResult.appendChild(hN);
+            var ulN = document.createElement('ul');
+            ['窓口は今の区役所のままです（今の24区は「地域自治区」として残ります）',
+             '引っ越しは不要です（変わるのは住所の表記だけ）',
+             'ごみ収集・保育・学校・福祉など、身近なサービスは続きます'].forEach(function (t) {
+              var li = document.createElement('li'); li.textContent = t; ulN.appendChild(li);
+            });
+            mwResult.appendChild(ulN);
+            drawMyward();
+          }
+          mwSel.addEventListener('change', renderMyward);
+          renderMyward();
+          var mwDl = document.getElementById('myward-download');
+          if (mwDl) mwDl.addEventListener('click', function () { downloadCanvas(mwCanvas, 'osaka-fukushuto-myward.png'); });
+          if (typeof wireCanvasShare === 'function') {
+            wireCanvasShare(document.getElementById('myward-x'), document.getElementById('myward-ig'), mwStatus, mwCanvas, 'osaka-fukushuto-myward.png', function () { return mwText; }, document.getElementById('myward-tt'));
+          }
+        }
+
+        /* ---------- 2. 住民投票日（目標日）のカレンダー登録 ---------- */
+        function downloadICS() {
+          var ics = [
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//osaka-fukushuto-ouen//vote-reminder//JP',
+            'BEGIN:VEVENT',
+            'UID:osaka-fukushuto-vote-20270411@ryonaidn.github.io',
+            'DTSTAMP:20261130T000000Z',
+            'DTSTART;VALUE=DATE:20270411', 'DTEND;VALUE=DATE:20270412',
+            'SUMMARY:大阪副首都構想 住民投票（目標日）',
+            'DESCRIPTION:住民投票の目標日（2027年4月11日）です。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。（非公式の応援サイトからの登録です）',
+            'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:明日は住民投票の目標日です', 'END:VALARM',
+            'END:VEVENT', 'END:VCALENDAR'
+          ].join('\r\n');
+          downloadBlob(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), 'osaka-fukushuto-vote-20270411.ics');
+        }
+        document.querySelectorAll('.ics-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            downloadICS();
+            var st = document.getElementById('countdown-status');
+            if (st && b.closest && b.closest('#tool-countdown')) {
+              st.textContent = 'カレンダー用ファイル（.ics）を保存しました。開くと、2027年4月11日（目標日）で予定を登録できます。';
+            } else if (typeof setShareStatusAfter === 'function') {
+              setShareStatusAfter(b, 'カレンダー用ファイル（.ics）を保存しました。開くと、2027年4月11日（目標日）で予定を登録できます。');
+            }
+          });
+        });
+        var gcal = document.getElementById('countdown-gcal');
+        if (gcal) {
+          gcal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+            encodeURIComponent('大阪副首都構想 住民投票（目標日）') +
+            '&dates=20270411/20270412&details=' +
+            encodeURIComponent('住民投票の目標日（2027年4月11日）です。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。');
+        }
+
+        /* ---------- 3. チラシ作成機 ---------- */
+        var FLYER_TEMPLATES = {
+          kawaranai: {
+            headline: '特別区になっても、変わらないこと',
+            lead: '大阪市が4つの特別区に作り替わっても、毎日の暮らしの土台は今のまま続きます（2026年の特別区設置協定書案に基づくまとめです）。',
+            items: [
+              ['窓口は、今の区役所のまま', '今の24区は「地域自治区」として残り、事務所は今の区役所の場所のままです。'],
+              ['引っ越しは不要', '変わるのは住所の表記だけで、今の区名も住所の中に残ります。'],
+              ['住民票や証明書の手続き', '今の区役所（地域自治区の事務所）で、これまで通り続けられます。'],
+              ['市民税は廃止されない', '個人市民税は特別区の税として残り、住んでいる特別区に納めます。'],
+              ['ごみ収集', '毎日の身近なサービスは、身近な特別区が続けます。'],
+              ['保育所・子育て支援', '入所手続きの窓口は今の区役所のまま。子育て支援は特別区が担います。'],
+              ['学校', '通っている小・中学校がなくなるわけではありません。'],
+              ['高齢者福祉・見守り', '地域に密着した福祉サービスは、身近な特別区が担います。'],
+              ['消防・救急', '消防は府が1つにまとめて担う設計で、サービスそのものは続きます。'],
+              ['公園・図書館などの施設', '今ある施設がそのまま使えます。'],
+              ['選挙の投票所', '住民投票も選挙と同じ仕組みで、投票所はこれまでと同じ地域の施設です。']
+            ]
+          },
+          basic: {
+            headline: '大阪副首都構想って、なに？',
+            lead: '大阪市を4つの特別区に作り替え、広域の仕事は府に、身近なことは特別区に分ける提案です。',
+            items: [
+              ['4つの特別区', '淀川・北・中央・天王寺。人口は約53万〜88万人です（協定書案）。'],
+              ['役割の整理', '広域（大阪全体のこと）は府が、身近な暮らしのことは特別区が担います。二重行政をなくす仕組みです。'],
+              ['区長は選挙で選ぶ', '特別区の区長と区議会の議員は、住民の選挙で選ばれます。'],
+              ['窓口はそのまま', '今の24区は地域自治区として残り、窓口は今の区役所のままです。引っ越しも不要です。'],
+              ['決めるのは住民投票', '2027年4月（目標）の住民投票で賛成が多数なら、2031年1月1日に特別区がスタートする想定です。']
+            ]
+          },
+          qa: {
+            headline: 'よくある質問と答え（抜粋）',
+            lead: '不安の多い点を抜粋しました。全文はサイトの「よくある質問と答え」（全22項目）で読めます。',
+            items: [
+              ['Q. 特別区は「村以下」になるのでは？', 'A. 区長は選挙で選ばれ、条例も予算も自分たちで決められます。今より権限は大きくなります。'],
+              ['Q. 市民税は廃止ですか？', 'A. いいえ。個人市民税は特別区の税として残り、住んでいる特別区に納めます。'],
+              ['Q. 引っ越しが必要になる？', 'A. 不要です。変わるのは住所の表記だけで、今の区名も住所の中に残ります。'],
+              ['Q. 住民投票は誰が投票できる？', 'A. 大阪市に住み、選挙人名簿に登録されている人です（日本国民で18歳以上などの要件があります）。'],
+              ['Q. 可決・否決はどう決まる？', 'A. 賛成が有効投票の半数を超えれば設置へ進みます。投票率の下限の決まりはありません。']
+            ]
+          },
+          message: {
+            headline: '大阪副首都構想を応援しています',
+            lead: '無駄をなくして、暮らしに返す。決めるのは、2027年4月（予定）の住民投票です。',
+            items: [
+              ['私が賛成な理由', '子育て・教育・福祉など、身近な暮らしに力を回せる仕組みだと思うからです（ここは自分の言葉に書き換えてください）。'],
+              ['まず知ることから', '仕組みや区割り、よくある質問と答えはサイトにまとめています。下のQRコードから読めます。'],
+              ['家族や知人と話そう', '暮らしに直結する話です。このチラシをきっかけに、ぜひ話してみてください。']
+            ]
+          }
+        };
+        var fCanvas = document.getElementById('flyer-canvas');
+        var fTpl = document.getElementById('flyer-template');
+        var fHead = document.getElementById('flyer-headline');
+        var fLead = document.getElementById('flyer-lead');
+        var fItems = document.getElementById('flyer-items');
+        var fStatus = document.getElementById('flyer-status');
+        function drawQR(ctx, x, y, size) {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, size, size);
+          var ok = false;
+          if (typeof qrcode === 'function') {
+            try {
+              var qr = qrcode(0, 'M');
+              qr.addData(SITE_URL);
+              qr.make();
+              var n = qr.getModuleCount();
+              var cell = size / n;
+              ctx.fillStyle = '#111111';
+              for (var r = 0; r < n; r++) {
+                for (var c = 0; c < n; c++) {
+                  if (qr.isDark(r, c)) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+                }
+              }
+              ok = true;
+            } catch (e) { ok = false; }
+          }
+          if (!ok) {
+            ctx.strokeStyle = '#46523c'; ctx.lineWidth = 3; ctx.strokeRect(x + 2, y + 2, size - 4, size - 4);
+            ctx.fillStyle = '#46523c';
+            ctx.font = '700 30px ' + IMG_BODY_FONT;
+            ctx.textAlign = 'center';
+            ctx.fillText('QRコード', x + size / 2, y + size / 2 + 11);
+            ctx.textAlign = 'left';
+          }
+        }
+        function parseFlyerItems() {
+          return fItems.value.split('\n').map(function (ln) { return ln.trim(); }).filter(function (ln) { return ln; }).map(function (ln) {
+            var i = ln.indexOf('：');
+            if (i > 0) return { t: ln.slice(0, i), b: ln.slice(i + 1) };
+            return { t: '', b: ln };
+          });
+        }
+        function drawFlyer() {
+          if (!fCanvas) return;
+          var ctx = fCanvas.getContext('2d');
+          var W = 1240, H = 1754, M = 84, CW = W - M * 2;
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+          /* 見出し帯 */
+          ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 250);
+          ctx.fillStyle = IMG_YELLOW; ctx.fillRect(0, 250, W, 10);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 30px ' + IMG_BODY_FONT;
+          ctx.fillText('大阪副首都構想 ― 非公式の応援チラシ', M, 76);
+          var head = imgFitWrap(ctx, fHead.value || '大阪副首都構想', '800', IMG_HEAD_FONT, CW, 128, 64, 38, 1.3);
+          ctx.font = '800 ' + head.size + 'px ' + IMG_HEAD_FONT;
+          head.lines.forEach(function (ln, i) { ctx.fillText(ln, M, 152 + i * head.size * 1.3); });
+          /* リード文 */
+          var y = 250 + 78;
+          ctx.fillStyle = '#46523c';
+          ctx.font = '400 33px ' + IMG_BODY_FONT;
+          wrapTextLines(ctx, fLead.value || '', CW).forEach(function (ln) { ctx.fillText(ln, M, y); y += 52; });
+          y += 18;
+          /* 本文（収まる大きさを選ぶ） */
+          var items = parseFlyerItems();
+          var footerTop = H - 320;
+          var sizes = [[38, 32], [34, 29], [31, 27], [28, 24]];
+          var chosen = sizes[sizes.length - 1];
+          for (var s = 0; s < sizes.length; s++) {
+            var ts = sizes[s][0], bs = sizes[s][1], total = 0;
+            ctx.font = '700 ' + bs + 'px ' + IMG_BODY_FONT;
+            items.forEach(function (it) {
+              total += ts * 1.3 + wrapTextLines(ctx, it.b, CW - 8).length * bs * 1.55 + 30;
+            });
+            if (y + total <= footerTop) { chosen = sizes[s]; break; }
+          }
+          var ts2 = chosen[0], bs2 = chosen[1];
+          items.forEach(function (it) {
+            if (y > footerTop - 60) return;
+            if (it.t) {
+              ctx.fillStyle = IMG_DEEP;
+              ctx.font = '800 ' + ts2 + 'px ' + IMG_HEAD_FONT;
+              ctx.fillText('■ ' + it.t, M, y + ts2);
+              y += ts2 * 1.3 + 6;
+            }
+            ctx.fillStyle = IMG_INK;
+            ctx.font = '400 ' + bs2 + 'px ' + IMG_BODY_FONT;
+            wrapTextLines(ctx, it.b, CW - 8).forEach(function (ln) { ctx.fillText(ln, M + 8, y + bs2); y += bs2 * 1.55; });
+            y += 24;
+          });
+          /* フッター（QR＋非公式注記は固定） */
+          var fy = H - 300;
+          ctx.fillStyle = IMG_DEEP; ctx.fillRect(M, fy, CW, 4);
+          drawQR(ctx, M, fy + 34, 190);
+          var tx = M + 224;
+          ctx.fillStyle = IMG_INK;
+          ctx.font = '800 34px ' + IMG_HEAD_FONT;
+          ctx.fillText('詳しくはサイトで ― QRコードかURLから', tx, fy + 76);
+          ctx.font = '700 29px ' + IMG_BODY_FONT;
+          ctx.fillText(SITE_URL, tx, fy + 122);
+          ctx.fillStyle = '#46523c';
+          ctx.font = '400 26px ' + IMG_BODY_FONT;
+          var notes = [
+            'このチラシは非公式の応援チラシです。大阪維新の会の公式サイトではありません。',
+            '内容は2026年の特別区設置協定書案などに基づきます。日程には予定・目標を含みます。'
+          ];
+          notes.forEach(function (ln, i) { ctx.fillText(ln, tx, fy + 168 + i * 38); });
+        }
+        function applyFlyerTemplate() {
+          var t = FLYER_TEMPLATES[fTpl.value] || FLYER_TEMPLATES.kawaranai;
+          fHead.value = t.headline;
+          fLead.value = t.lead;
+          fItems.value = t.items.map(function (it) { return it[0] + '：' + it[1]; }).join('\n');
+          drawFlyer();
+        }
+        if (fCanvas && fTpl && fHead && fLead && fItems) {
+          fTpl.addEventListener('change', applyFlyerTemplate);
+          [fHead, fLead, fItems].forEach(function (el) { el.addEventListener('input', drawFlyer); });
+          applyFlyerTemplate();
+          var fDl = document.getElementById('flyer-download');
+          if (fDl) fDl.addEventListener('click', function () { downloadCanvas(fCanvas, 'osaka-fukushuto-flyer-custom.png'); });
+          var fPrint = document.getElementById('flyer-print');
+          if (fPrint) fPrint.addEventListener('click', function () {
+            var img = document.getElementById('flyer-print-img');
+            if (img) img.src = fCanvas.toDataURL('image/png');
+            var on = document.body.classList.toggle('flyer-print-ready');
+            if (fStatus) fStatus.textContent = on
+              ? '印刷の準備ができました。このあと、ブラウザの印刷（メニューの「印刷」、または Ctrl+P／⌘+P）を開くと、チラシだけがA4で印刷できます。PDFにしたい場合は、印刷画面で「PDFとして保存」を選んでください。もう一度ボタンを押すと、通常の印刷に戻ります。'
+              : '通常の印刷に戻しました。';
+          });
+          if (typeof wireCanvasShare === 'function') {
+            wireCanvasShare(document.getElementById('flyer-x-post'), document.getElementById('flyer-ig-share'), fStatus, fCanvas, 'osaka-fukushuto-flyer-custom.png', function () {
+              return toolPostText('チラシ作成機', 'テンプレートから選んで編集したA4チラシです。QRコードと非公式の注記入りです。', ITEM_SHARE_BASE + '#tool-flyer');
+            }, document.getElementById('flyer-tt-share'));
+          }
+        }
+
+        /* ---------- 4. 各ツールの紹介シェア ---------- */
+        var TOOL_INTROS = {
+          'tool-gen': ['SNS投稿文ジェネレーター', 'テーマを選ぶだけで、大阪副首都構想の応援投稿文が自動で作れます。'],
+          'tool-frame': ['応援フレームメーカー', '写真に青・緑・オレンジ3色の渦巻き輪っかフレームを付けて、応援画像が作れます。'],
+          'tool-videoring': ['動画輪っかメーカー', '動画に回る輪っかを焼き込んで、応援動画が作れます。'],
+          'tool-checker': ['暮らしチェッカー', '住んでいる区と世代を選ぶと、特別区で暮らしがどうなるか分かります。'],
+          'tool-countdown': ['住民投票カウントダウン', '住民投票の目標日（2027年4月11日）までの残り日数が分かります。カレンダー登録ボタンつきです。'],
+          'tool-quiz': ['大阪副首都構想クイズ', '構想のクイズに挑戦して、結果をシェアできます。'],
+          'tool-copy': ['ハッシュタグ・文面コピペ集', 'SNS投稿にそのまま使える、応援文面とハッシュタグのコピペ集です。'],
+          'tool-poster': ['応援カード作成機', '写真と見出しを選んで応援カード画像が作れます。文案の自動生成つきです。'],
+          'tool-cdimg': ['カウントダウン画像メーカー', '住民投票まで「あと○日」を大きく表示した画像が作れます。'],
+          'tool-reason': ['「私が賛成な理由」カードメーカー', '賛成な理由をカード画像にしてシェアできます。'],
+          'tool-qacard': ['Q&A画像カード', 'よくある質問と答えを、画像カードにしてシェアできます。'],
+          'tool-header': ['SNSヘッダー画像メーカー', 'Xなどのプロフィールに使えるヘッダー画像が作れます。'],
+          'tool-wallpaper': ['スマホ壁紙メーカー', '応援デザインのスマホ壁紙が作れます。'],
+          'tool-flyer': ['チラシ作成機', 'テンプレートから選んで編集し、A4チラシを印刷・PNG保存できます。QRコードと非公式の注記入りです。']
+        };
+        Object.keys(TOOL_INTROS).forEach(function (id) {
+          var block = document.getElementById(id);
+          if (!block) return;
+          var name = TOOL_INTROS[id][0], intro = TOOL_INTROS[id][1];
+          var url = ITEM_SHARE_BASE + '#' + id;
+          var text = fitForX([name + 'で分かる大阪副首都構想📣', '応援サイト（非公式）で' + name + 'を公開中！', intro, name + 'はこちら👇', url, POST_HASHTAGS].join('\n'));
+          var row = document.createElement('div');
+          row.className = 'share-row tool-intro-share';
+          var lab = document.createElement('span');
+          lab.className = 'share-label';
+          lab.textContent = 'このツールを紹介する';
+          row.appendChild(lab);
+          var x = document.createElement('a');
+          x.className = 'share-btn x';
+          x.target = '_blank'; x.rel = 'noopener';
+          x.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+          x.innerHTML = ICON_X + '<span>Xでシェア</span>';
+          row.appendChild(x);
+          var line = document.createElement('a');
+          line.className = 'share-btn line';
+          line.target = '_blank'; line.rel = 'noopener';
+          line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
+          line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
+          row.appendChild(line);
+          if (typeof makeIgTextButton === 'function') row.appendChild(makeIgTextButton(text, row));
+          if (typeof makeTtTextButton === 'function') row.appendChild(makeTtTextButton(text, row));
+          if (typeof makeCaptionCopyButton === 'function') row.appendChild(makeCaptionCopyButton(text));
+          var panel = block.querySelector('.tool-panel');
+          (panel || block).appendChild(row);
         });
       })();
     </script>
