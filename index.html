@@ -3498,7 +3498,7 @@
 
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
-          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景は、本人撮影の写真（うめきた・大阪城・大屋根リングなど）から選べます。写真を選んでも、文字の部分には薄い白を重ねて濃い文字のまま読みやすく保ちます（「背景なし（白）」も選べます）。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。背景は画像として焼き込むので、印刷でもプレビュー通りに出ます。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
+          <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景は、本人撮影の写真（うめきた・大阪城・大屋根リングなど）から選べます。写真を選ぶと、全体に重ねる白はごく薄くして写真がしっかり見えるようにし、文字が乗る部分だけに白いパネルを敷いて、濃い文字のまま読みやすく保ちます（「背景なし（白）」も選べます）。仕上がりはA4サイズ（1240×1754）で、PNG保存と、印刷／PDF保存の両方に対応しています。背景は画像として焼き込むので、印刷でもプレビュー通りに出ます。サイトURLのQRコードと「非公式の応援サイトです」の注記は、どのテンプレートでも必ず入ります（外すことはできません）。家族や知人に渡すときにどうぞ。</p>
           <div class="form-row">
             <label>テンプレート
               <select id="flyer-template">
@@ -3857,6 +3857,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.22：チラシ作成機の背景写真が見えにくかった問題を改善しました。全面に重ねていた白（72%）を16%まで薄くして写真がしっかり見えるようにし、読みやすさは、リード文・本文とフッター（QRコード・注記）が乗る部分だけに白いパネル（95%）を敷く形で保ちます。パネルの高さは本文の量に合わせて変わるため、項目の少ないテンプレートでは写真がより広く見えます</li>
             <li>2026年11月30日 ― v3.21：政府が11月27日に副首都整備の「基本的考え方」を決定した動きを反映しました。ロードマップに「2027年10〜11月に副首都を指定、2028年4月ごろ運用開始」という想定スケジュールを追加し、報道欄に読売新聞（11月28日）の記事を追加しました</li>
             <li>2026年11月30日 ― v3.20：応援ツールに「賛成理由診断」「誤解バスター」「特別区ごとの詳細」を追加。マンガは第11話「二重行政って、そんなに無駄なん？」から第16話「特別区って『村以下』なん？」まで6話、動画は「区長選挙の話」「よくある誤解を正す」「税金の話」の3本を追加しました（動画の音声は、Gemini TTSが混雑のため、Microsoft Edgeの読み上げ音声で統一して制作）。図解GIF「特別区の強み」と「変わらないこと」のイラストも追加し、大事な数字・日程・結論にはマーカー風の強調を入れました。既存のマンガ・動画・GIFの紹介文も、内容が伝わるよう少し厚くしました</li>
             <li>2026年11月30日 ― v3.19：チラシ作成機に、背景画像を選べる機能を追加しました。背景候補は本人撮影の写真6点（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち。他の作成機で使っている写真と同じもの）で、「背景なし（白）」も選べます。写真を選んでも、全面に薄い白を重ね、本文エリアには白のパネルを置いて、濃い文字の読みやすさを保ちます。背景はチラシ画像に焼き込むため、PNG保存・A4印刷でもプレビュー通りに出ます。背景を使った場合は、チラシ末尾にも「背景写真：本人撮影」と入ります</li>
@@ -3919,7 +3920,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.21</p>
+        <p class="version">バージョン v3.22</p>
       </div>
     </footer>
 
@@ -7960,16 +7961,55 @@ head.appendChild(wrap);
           if (!fCanvas) return;
           var ctx = fCanvas.getContext('2d');
           var W = 1240, H = 1754, M = 84, CW = W - M * 2;
+          var footerTop = H - 320;
+          var fy = H - 300;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-          /* 背景写真：全面に敷き、薄い白を重ねてから、本文エリアには
-             さらに白のパネルを置き、濃い文字のコントラストを保ちます。
-             背景はキャンバスに焼き込むので、PNG保存・印刷でも崩れません */
-          if (flyerBgImg && typeof drawCover === 'function') {
+          /* 背景写真：全面に敷きます。全体に重ねる白はごく薄く（16%）して
+             写真がしっかり見えるようにし、読みやすさは「文字が乗る部分だけ」
+             白いパネル（95%）を敷いて保ちます。パネルの高さは本文の量に
+             合わせて変わるので、項目の少ないテンプレートでは写真が広く
+             見えます。背景はキャンバスに焼き込むので、PNG保存・印刷でも崩れません */
+          var hasBg = !!(flyerBgImg && typeof drawCover === 'function');
+          if (hasBg) {
             drawCover(ctx, flyerBgImg, 0, 0, W, H);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)'; ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.93)'; ctx.fillRect(40, 282, W - 80, H - 322);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fillRect(0, 0, W, H);
           }
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+          /* パネルの高さを決めるため、リード文と本文の量を先に測ります */
+          var items = parseFlyerItems();
+          ctx.font = '400 33px ' + IMG_BODY_FONT;
+          var leadLines = wrapTextLines(ctx, fLead.value || '', CW);
+          var sizes = [[38, 32], [34, 29], [31, 27], [28, 24]];
+          var chosen = sizes[sizes.length - 1];
+          var leadBottom = 250 + 78 + leadLines.length * 52 + 18;
+          for (var s = 0; s < sizes.length; s++) {
+            var ts = sizes[s][0], bs = sizes[s][1], total = 0;
+            ctx.font = '700 ' + bs + 'px ' + IMG_BODY_FONT;
+            items.forEach(function (it) {
+              total += ts * 1.3 + wrapTextLines(ctx, it.b, CW - 8).length * bs * 1.55 + 30;
+            });
+            if (leadBottom + total <= footerTop) { chosen = sizes[s]; break; }
+          }
+          var ts2 = chosen[0], bs2 = chosen[1];
+          var simY = leadBottom;
+          ctx.font = '400 ' + bs2 + 'px ' + IMG_BODY_FONT;
+          items.forEach(function (it) {
+            if (simY > footerTop - 60) return;
+            if (it.t) simY += ts2 * 1.3 + 6;
+            simY += wrapTextLines(ctx, it.b, CW - 8).length * bs2 * 1.55;
+            simY += 24;
+          });
+          if (hasBg) {
+            var panelX = 48, panelW = W - 96;
+            var mainBottom = Math.min(simY + 26, footerTop - 26);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(panelX, 276, panelW, mainBottom - 276, 26); else ctx.rect(panelX, 276, panelW, mainBottom - 276);
+            ctx.fill();
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(panelX, fy - 26, panelW, H - 44 - (fy - 26), 26); else ctx.rect(panelX, fy - 26, panelW, H - 44 - (fy - 26));
+            ctx.fill();
+          }
           /* 見出し帯 */
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 250);
           ctx.fillStyle = IMG_YELLOW; ctx.fillRect(0, 250, W, 10);
@@ -7983,22 +8023,9 @@ head.appendChild(wrap);
           var y = 250 + 78;
           ctx.fillStyle = '#46523c';
           ctx.font = '400 33px ' + IMG_BODY_FONT;
-          wrapTextLines(ctx, fLead.value || '', CW).forEach(function (ln) { ctx.fillText(ln, M, y); y += 52; });
+          leadLines.forEach(function (ln) { ctx.fillText(ln, M, y); y += 52; });
           y += 18;
-          /* 本文（収まる大きさを選ぶ） */
-          var items = parseFlyerItems();
-          var footerTop = H - 320;
-          var sizes = [[38, 32], [34, 29], [31, 27], [28, 24]];
-          var chosen = sizes[sizes.length - 1];
-          for (var s = 0; s < sizes.length; s++) {
-            var ts = sizes[s][0], bs = sizes[s][1], total = 0;
-            ctx.font = '700 ' + bs + 'px ' + IMG_BODY_FONT;
-            items.forEach(function (it) {
-              total += ts * 1.3 + wrapTextLines(ctx, it.b, CW - 8).length * bs * 1.55 + 30;
-            });
-            if (y + total <= footerTop) { chosen = sizes[s]; break; }
-          }
-          var ts2 = chosen[0], bs2 = chosen[1];
+          /* 本文（文字サイズは上の計測で決定済み） */
           items.forEach(function (it) {
             if (y > footerTop - 60) return;
             if (it.t) {
@@ -8013,7 +8040,6 @@ head.appendChild(wrap);
             y += 24;
           });
           /* フッター（QR＋非公式注記は固定） */
-          var fy = H - 300;
           ctx.fillStyle = IMG_DEEP; ctx.fillRect(M, fy, CW, 4);
           drawQR(ctx, M, fy + 34, 190);
           var tx = M + 224;
