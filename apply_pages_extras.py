@@ -190,7 +190,7 @@ QABOX_SNIPPET = f"""      <!-- pages-extra-qabox: 質問箱 (GitHub Pages only, 
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">Q&amp;A BOX</span>
           <h2>質問箱</h2>
-          <p>構想のこと、サイトの内容への質問はこちらから。返信先（メールアドレスかXのアカウント名）を書いてもらえたら、直接お返事します。返信先の記入がない場合は、サイトの「よくある質問と答え」でお答えすることがあります。</p>
+          <p>構想のこと、サイトの内容への質問はこちらから。いただいた質問への回答は、このページの「質問への回答」に掲載します。</p>
         </div>
         <div class="qabox-cta">
           <a class="btn btn-primary" href="{QABOX_FORM_URL}" target="_blank" rel="noopener">質問する（Googleフォーム）</a>
@@ -215,6 +215,90 @@ def inject_qabox(html: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# 追加要素 4: 「質問への回答」セクション (2026-11-30 追加)
+# 質問箱に寄せられた質問への回答は、返信先へ返すのではなくサイトに掲載
+# する形になった (Ryo の意向変更)。回答は qa-answers.json に置き、
+# 「みんなの声」と同じ流儀で fetch してカード表示する。
+# 1件の形式: {"date": "2026-11-30", "name": "ニックネーム (任意)",
+#            "question": "質問文", "answer": "回答文"}
+# ---------------------------------------------------------------------------
+
+QAANSWERS_MARKER = "pages-extra-qaanswers"
+
+QAANSWERS_SNIPPET = """      <!-- pages-extra-qaanswers: 質問への回答 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qa-answers">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">ANSWERS</span>
+          <h2>質問への回答</h2>
+          <p>質問箱に寄せられた質問への回答を、ここに掲載します。</p>
+        </div>
+        <div class="qa-list" id="qa-list"></div>
+        <p class="qa-empty" id="qa-empty" hidden>まだ回答はありません。質問箱から質問をお寄せください。</p>
+        <style>
+          #qa-answers .qa-list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+          #qa-answers .qa-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+          #qa-answers .qa-card .qa-meta { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
+          #qa-answers .qa-card .qa-q { margin: 0 0 8px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-q::before { content: "Q. "; font-weight: 800; color: var(--green); }
+          #qa-answers .qa-card .qa-a { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-a::before { content: "A. "; font-weight: 800; color: var(--orange); }
+          #qa-answers .qa-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
+        </style>
+        <script>
+          (function () {
+            var section = document.getElementById('qa-answers');
+            if (!section) return;
+            fetch('qa-answers.json', { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
+              .then(function (items) {
+                if (!Array.isArray(items)) items = [];
+                var list = document.getElementById('qa-list');
+                var empty = document.getElementById('qa-empty');
+                if (items.length === 0) {
+                  list.style.display = 'none';
+                  empty.hidden = false;
+                  return;
+                }
+                items.forEach(function (v) {
+                  var card = document.createElement('article');
+                  card.className = 'qa-card';
+                  var meta = document.createElement('p');
+                  meta.className = 'qa-meta';
+                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
+                  var rawDate = (v && v.date != null) ? String(v.date).trim() : '';
+                  meta.textContent = (rawName ? rawName : '匿名') + (rawDate ? '（' + rawDate + '）' : '');
+                  var q = document.createElement('p');
+                  q.className = 'qa-q';
+                  q.textContent = (v && v.question != null) ? String(v.question) : '';
+                  var a = document.createElement('p');
+                  a.className = 'qa-a';
+                  a.textContent = (v && v.answer != null) ? String(v.answer) : '';
+                  card.appendChild(meta);
+                  card.appendChild(q);
+                  card.appendChild(a);
+                  list.appendChild(card);
+                });
+              })
+              .catch(function () {
+                section.style.display = 'none';
+              });
+          })();
+        </script>
+      </section>
+
+"""
+
+
+def inject_qaanswers(html: str) -> str:
+    """「質問への回答」セクションを、「みんなの声」「質問箱」と同じアンカーの直前 (= 質問箱の直後) に注入する。"""
+    anchor = "      <!-- 情報ハブ導線（最新情報を追うならここ） -->"
+    idx = html.find(anchor)
+    if idx == -1:
+        raise ValueError("情報ハブ導線のアンカーが見つからないため「質問への回答」を注入できません")
+    return html[:idx] + QAANSWERS_SNIPPET + html[idx:]
+
+
+# ---------------------------------------------------------------------------
 # 追加要素の登録簿: (表示名, 既存判定マーカー, 注入関数)
 # 将来の Pages 専用要素はここへ追加する。
 # ---------------------------------------------------------------------------
@@ -223,6 +307,7 @@ EXTRAS = [
     ("Google Analytics (GA4)", GA4_MEASUREMENT_ID, inject_ga4),
     ("みんなの声セクション", VOICES_MARKER, inject_voices),
     ("質問箱ブロック", QABOX_MARKER, inject_qabox),
+    ("質問への回答セクション", QAANSWERS_MARKER, inject_qaanswers),
 ]
 
 
