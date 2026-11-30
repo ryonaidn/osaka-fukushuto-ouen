@@ -86,6 +86,7 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#break-share-sec">休憩室を広める</a>
         <a href="#break-bgm-sec">休憩室のBGM</a>
         <a href="#break-chat-sec">あかりとしおりの雑談</a>
         <a href="#break-trivia-sec">大阪の小ネタ・豆知識</a>
@@ -115,6 +116,17 @@
           <h2>休憩室 ― ひと息つく場所</h2>
           <p>真面目な解説の合間に、あかりとしおりの雑談と大阪の写真でひと息どうぞ。</p>
         </div>
+        <div class="sub-block" id="break-share-sec">
+          <div class="sub-head">
+            <h3 class="sub-title">休憩室を広める</h3>
+            <p>この小部屋が気に入ったら、友達にも教えてあげてください。Xへの投稿、LINEで送る、URLのコピーができます。各コーナーのシェアボタンからは、その内容そのものも投稿できます。</p>
+          </div>
+          <div class="share-row" id="break-share-actions">
+            <a class="share-btn x" id="break-share-x" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg><span>Xで投稿する</span></a>
+            <a class="share-btn line" id="break-share-line" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg><span>LINEで送る</span></a>
+            <button type="button" class="share-btn copy share-copy" id="break-share-copy" data-copy="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/breakroom.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg><span>URLをコピー</span></button>
+          </div>
+        </div>
         <div class="sub-block" id="break-bgm-sec">
           <div class="sub-head">
             <h3 class="sub-title">休憩室のBGM</h3>
@@ -140,6 +152,7 @@
           <p class="break-topic" id="break-chat-topic"></p>
           <div class="break-chat" id="break-chat" aria-live="polite"></div>
           <button type="button" class="btn btn-primary" id="break-chat-btn" style="margin-top: 14px;">次の雑談を見る</button>
+          <div id="break-chat-share"></div>
         </div>
         <div class="sub-block" id="break-trivia-sec">
           <div class="sub-head">
@@ -148,6 +161,7 @@
           </div>
           <p class="break-trivia" id="break-trivia"><span class="break-trivia-title">小ネタ</span><span id="break-trivia-text" aria-live="polite">（まだ押されてへんよ）</span></p>
           <button type="button" class="btn btn-primary" id="break-trivia-btn">小ネタを見る</button>
+          <div id="break-trivia-share"></div>
         </div>
         <div class="sub-block" id="break-video-sec">
           <div class="sub-head">
@@ -185,6 +199,7 @@
           </div>
           <p class="break-hitokoto" id="break-hitokoto">（まだ押されてへんよ）</p>
           <button type="button" class="btn btn-primary" id="break-hitokoto-btn">ひとことを見る</button>
+          <div id="break-hitokoto-share"></div>
         </div>
         <div class="sub-block" id="break-family">
           <div class="sub-head">
@@ -204,6 +219,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年12月1日 ― v3.74：休憩室を拡散できるようにしました。休憩室ページに「休憩室を広める」シェアエリア（Xで投稿する／LINEで送る／URLをコピー）を追加し、雑談・大阪の小ネタ・今日のひとことには、表示中の内容をそのまま投稿できるシェアボタン（X／LINE／文面コピー）を付けました。日常マンガ「おさんぽ日記」と大阪さんぽ動画には、画像・動画つきで共有できるボタンを付けています（対応端末では共有シートで直接シェア、非対応では保存＋手順表示で、v3.72の方式にそろえました）。応援ツールのテーマ別シェアにも「休憩室」テーマを追加し、休憩室ページへのシェア文が作れるようにしました。あわせて応援ツールに3つの道具を追加しました。「PC壁紙メーカー」（1920×1080などの16:9横長サイズが選べて、渦巻きとメッセージを右側に寄せた、デスクトップのアイコンと重ならないレイアウト）、「動画作成キット」（自分の写真のスライドショー動画にテロップとBGM〈甘茶の音楽工房の曲〉を付けられ、ブラウザの録画機能で保存できます。保存形式は端末・ブラウザによって変わるため、実際に書き出された形式とサイズを書き出し後に表示します）、「GIF作成キット」（自分の写真からパラパラ切り替わるアニメーションGIFを作れて、ファイルサイズと750KBの目安を表示します）。動画作成キット・GIF作成キットの処理はすべてブラウザ内で行い、写真を外部に送信することはありません</li>
             <li>2026年12月1日 ― v3.73：休憩室のBGMを、落ち着いた3曲から選んで切り替えられる形に差し替えました（甘茶の音楽工房「静寂の星空」「静止した宇宙」「AM2:00」。曲名のボタンを押すと切り替わり、開いたときの初期選択は「静寂の星空」です。タップで再生・自動再生なし・ループ・控えめな音量という仕様は従来どおりです）。これまでの休憩室BGM「夏休みの探検」は休憩室のプレイヤーからは外しました（動画のBGMとしては引き続き使用しています）。あわせて、大阪さんぽ動画 第1回のBGMも新しい曲に差し替えたファイルに更新しました</li>
             <li>2026年11月30日 ― v3.72：トップページの公式動画は、開いたときまず音声つきでの自動再生を試みるようにしました。ブラウザに止められた場合はこれまでどおりミュートで自動再生し、動画のそばに大きな「音を出す」ボタンを出して、1タップで音声を出せるようにしています。あわせて、サイト内の他の動画（自作動画・大阪さんぽ動画・資料庫の動画・とこカイのYouTube埋め込み）も、タップして再生したときは音声ありで再生されるようにそろえました。あわせて、画像を作る道具（応援カード・Q&amp;A画像カード・賛成理由カード・カウントダウン画像・30秒まとめカード・チラシ・SNSヘッダー・応援フレーム・輪っかフレーム・「変わらないこと」一覧カードなど）のXボタンを見直しました。対応している端末では、作った画像と投稿文を共有シートからXアプリなどへ直接渡せるようにし、対応していない場合は従来どおり画像を保存して投稿画面を開く形で、ボタンの近くに手順（保存した画像を投稿画面の写真アイコンから選ぶ）を表示するようにしました。ボタンの文言も環境に合わせて「画像つきでシェア」「画像を保存して投稿」に切り替わります</li>
             <li>2026年11月30日 ― v3.71：休憩室の日常マンガコーナーに「あかりとしおりの おさんぽ日記」第1話「商店街は宝箱や 〜休憩室の4コマ〜」を掲載しました（「近日公開」カードを外し、他のマンガコーナーと同じくタイトルボタンのすぐ下にその場で開く形・遅延読み込みで、今後の話数は一覧に1件足すだけで追加できます）。休憩室の「大阪さんぽ動画」コーナーには、第1回「大阪さんぽ 〜休憩室から〜」（2分07秒）を掲載しました（ポスター表示で、タップしたときだけ読み込んで再生します。大阪の名所の写真14点のクレジットをページ末尾の一覧に追加しています）。応援ツールの「輪っかフレーム」は、外部アプリへのリンクから、サイト内で完結する「輪っかフレームメーカー」に作り替えました（写真が円いっぱい・外側は真っ白・PNG保存。処理は端末のブラウザ内だけで、写真が外部に送信されることはありません）。メディアページの動画エリアには、公式チャンネル「とこカイ」の最新動画コーナーを追加しました（「アップロード済み動画」のプレイリスト埋め込みで常に新しい順に並び、タップしたときだけ読み込みます）。あわせて、目次やページ内リンクを押したとき、リンク先が閉じていれば先に開いてから移動するよう全ページで直しました。軽量化として、Q&amp;A回答内の図解GIF7枚を遅延読み込みにし、内容が同一だった動画ポスター11枚（約433KB）の重複を実ファイル3枚への参照統一で解消し、どこからも参照されていない画像12件（約3.0MB）を削除しました</li>
@@ -322,7 +338,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.73</p>
+        <p class="version">バージョン v3.74</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -622,6 +638,82 @@
           });
         });
         return b;
+      }
+
+      /* ========= 休憩室のシェア用ヘルパー（v3.74で追加） =========
+         ICON_LINE と xIntentUrl、画像・動画つきXボタン（makeXFileButton）は、
+         他のページ（応援ツール・マンガ／動画ページ）と同じ実装にそろえています。
+         makeXFileButton は v3.72 の方式：対応環境では画像／動画と投稿文を
+         共有シート（Web Share）で直接渡し、非対応環境では「保存＋投稿文コピー＋
+         文面入りの投稿画面を開く」経路にして、手順も表示します。 */
+      var ICON_LINE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg>';
+      function xIntentUrl(text, url) {
+        if (url) return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(fitForX(text, true)) + '&url=' + encodeURIComponent(url);
+        return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(fitForX(text, false));
+      }
+      function makeXFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn x';
+        var xSupported = false;
+        try {
+          var testFile = new File(['x'], 'test.png', { type: 'image/png' });
+          xSupported = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [testFile], text: resolveText(text) }));
+        } catch (e) { xSupported = false; }
+        b.innerHTML = ICON_X + '<span>' + (xSupported ? '画像つきでシェア' : '画像を保存して投稿') + '</span>';
+        b.addEventListener('click', function () {
+          var tx = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) { window.open(xIntentUrl(tx), '_blank', 'noopener'); return; }
+            shareBlobOrFallback(blob, filename, tx, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Xなどの送り先では、画像／動画と投稿文が入った状態で開きます。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(tx);
+                window.open(xIntentUrl(tx), '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '画像／動画を保存し、投稿文が入った状態でXの投稿画面を開きました。手順：①ファイルはこの端末に保存されています ②投稿画面の写真アイコンから、保存したファイルを選んで添付してください（投稿文は念のためコピーもしてあります）。');
+              }
+            });
+          });
+        });
+        return b;
+      }
+      /* テキスト系コンテンツ（雑談・小ネタ・今日のひとこと）用のシェア行。
+         getText は関数で渡し、押した時点の表示内容から投稿文を取り直します。 */
+      function makeBreakTextShareRow(getText) {
+        var row = document.createElement('div');
+        row.className = 'share-row small';
+        var lab = document.createElement('span');
+        lab.className = 'share-label';
+        lab.textContent = 'シェアする';
+        row.appendChild(lab);
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'share-btn x';
+        x.innerHTML = ICON_X + '<span>Xでシェア</span>';
+        x.addEventListener('click', function () {
+          window.open(xIntentUrl(resolveText(getText)), '_blank', 'noopener');
+        });
+        row.appendChild(x);
+        var line = document.createElement('button');
+        line.type = 'button';
+        line.className = 'share-btn line';
+        line.innerHTML = ICON_LINE + '<span>LINEで送る</span>';
+        line.addEventListener('click', function () {
+          window.open('https://line.me/R/msg/text/?' + encodeURIComponent(resolveText(getText)), '_blank', 'noopener');
+        });
+        row.appendChild(line);
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'share-btn copy';
+        copy.innerHTML = ICON_LINK + '<span>文面をコピー</span>';
+        copy.addEventListener('click', function () {
+          copyTextAuto(resolveText(getText));
+          setShareStatusAfter(row, '投稿文をコピーしました。SNSに貼り付けて投稿してください。');
+        });
+        row.appendChild(copy);
+        return row;
       }
 
       /* リンクコピー（完了表示つき） */
@@ -995,7 +1087,9 @@ head.appendChild(wrap);
     ]}
   ];
   var last = -1;
+  var currentText = '';
   function render(talk) {
+    currentText = 'あかりとしおりの雑談「' + talk.topic + '」\n' + talk.lines.map(function (l) { return l[0] + '：' + l[1]; }).join('\n');
     if (topicEl) topicEl.textContent = '― ' + talk.topic + ' ―';
     box.innerHTML = '';
     talk.lines.forEach(function (line) {
@@ -1024,6 +1118,8 @@ head.appendChild(wrap);
   }
   btn.addEventListener('click', next);
   next();
+  /* シェア用：いま表示している雑談の本文を外へ渡します（v3.74） */
+  window.__breakChatText = function () { return currentText; };
 })();
 </script>
 <script>
@@ -1047,12 +1143,16 @@ head.appendChild(wrap);
     'キタとミナミって、同じ大阪市内やのに空気全然ちゃうよな。どっちが好きかで、その人の大阪観が分かれる気がするわ。'
   ];
   var last = -1;
+  var currentNote = '';
   btn.addEventListener('click', function () {
     var i = Math.floor(Math.random() * NOTES.length);
     if (NOTES.length > 1 && i === last) i = (i + 1) % NOTES.length;
     last = i;
+    currentNote = NOTES[i];
     box.textContent = NOTES[i];
   });
+  /* シェア用：いま表示している小ネタを外へ渡します（v3.74） */
+  window.__breakTriviaText = function () { return currentNote; };
 })();
 </script>
 <script>
@@ -1124,12 +1224,54 @@ head.appendChild(wrap);
     'ひと息ついたら、また続きを読もか。'
   ];
   var last = -1;
+  var currentLine = '';
   btn.addEventListener('click', function () {
     var i = Math.floor(Math.random() * LINES.length);
     if (LINES.length > 1 && i === last) i = (i + 1) % LINES.length;
     last = i;
+    currentLine = LINES[i];
     box.textContent = LINES[i];
   });
+  /* シェア用：いま表示しているひとことを外へ渡します（v3.74） */
+  window.__breakHitokotoText = function () { return currentLine; };
+})();
+</script>
+<script>
+/* 休憩室のシェア配線（v3.74）：
+   「休憩室を広める」エリアのX／LINEリンクに投稿文を入れ、
+   雑談・小ネタ・今日のひとことに、表示中の内容をそのまま投稿できる
+   シェア行（X／LINE／文面コピー）を付けます。リンク先はすべて
+   Web版の休憩室ページ（ITEM_SHARE_BASE）です。 */
+(function () {
+  function breakPost(body, anchor) {
+    return fitForX([body, '休憩室はこちら👇', ITEM_SHARE_BASE + (anchor ? '#' + anchor : ''), POST_HASHTAGS].join('\n'));
+  }
+  /* 広めるエリア */
+  var areaText = fitForX(['大阪副首都構想 応援サイト（非公式）の「休憩室」☕', '真面目な話の合間にひと息。大阪の雑談・小ネタ・ほのぼのマンガ「おさんぽ日記」・大阪さんぽ動画が楽しめる、のんびりした小部屋です。', '休憩室はこちら👇', ITEM_SHARE_BASE, POST_HASHTAGS].join('\n'));
+  var ax = document.getElementById('break-share-x');
+  if (ax) ax.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(areaText);
+  var al = document.getElementById('break-share-line');
+  if (al) al.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(areaText);
+  var ac = document.getElementById('break-share-copy');
+  if (ac) ac.setAttribute('data-orig', ac.innerHTML);
+  /* 雑談 */
+  var chatSlot = document.getElementById('break-chat-share');
+  if (chatSlot) chatSlot.appendChild(makeBreakTextShareRow(function () {
+    var t = (window.__breakChatText && window.__breakChatText()) || 'あかりとしおりの雑談が楽しめる、休憩室のコーナーです。';
+    return breakPost(t, 'break-chat-sec');
+  }));
+  /* 小ネタ */
+  var triviaSlot = document.getElementById('break-trivia-share');
+  if (triviaSlot) triviaSlot.appendChild(makeBreakTextShareRow(function () {
+    var n = (window.__breakTriviaText && window.__breakTriviaText()) || '';
+    return breakPost(n ? '大阪の小ネタ・豆知識\n' + n : '大阪の小ネタ・豆知識が楽しめる、休憩室のコーナーです。', 'break-trivia-sec');
+  }));
+  /* 今日のひとこと */
+  var hitoSlot = document.getElementById('break-hitokoto-share');
+  if (hitoSlot) hitoSlot.appendChild(makeBreakTextShareRow(function () {
+    var h = (window.__breakHitokotoText && window.__breakHitokotoText()) || '';
+    return breakPost(h ? '今日のひとこと\n「' + h + '」' : 'ボタンを押すと出る「今日のひとこと」が楽しめる、休憩室のコーナーです。', 'break-hitokoto-sec');
+  }));
 })();
 </script>
 <script>
@@ -1170,6 +1312,23 @@ head.appendChild(wrap);
     var p = document.createElement('p');
     p.textContent = ep.caption;
     meta.appendChild(p);
+    /* この話のシェアボタン（v3.74）：画像つき共有は v3.72 の Web Share 方式にそろえます */
+    var bActions = document.createElement('div');
+    bActions.className = 'item-actions';
+    var bUrl = ITEM_SHARE_BASE + '#break-manga-ep' + (i + 1);
+    var bText = fitForX(['日常マンガでひと息つく大阪副首都構想📚', '応援サイト（非公式）の休憩室で、ほのぼの日常マンガを公開中！', ep.no + '「' + ep.title + '」― ' + ep.caption, '日常マンガはこちら👇', bUrl, POST_HASHTAGS].join('\n'));
+    var bFile = ep.src.split('/').pop();
+    bActions.appendChild(makeXFileButton(function (cb) { urlBlob(ep.src, cb); }, bFile, bText, bActions));
+    bActions.appendChild(makeIgFileButton(function (cb) { urlBlob(ep.src, cb); }, bFile, bText, bActions));
+    bActions.appendChild(makeTtFileButton(function (cb) { urlBlob(ep.src, cb); }, bFile, bText, bActions));
+    bActions.appendChild(makeCaptionCopyButton(bText));
+    var bDl = document.createElement('a');
+    bDl.className = 'share-btn dl';
+    bDl.href = ep.src;
+    bDl.setAttribute('download', '');
+    bDl.innerHTML = ICON_DL + '<span>画像を保存</span>';
+    bActions.appendChild(bDl);
+    meta.appendChild(bActions);
     viewer.appendChild(meta);
     panel.appendChild(viewer);
   }
@@ -1247,6 +1406,23 @@ head.appendChild(wrap);
     var p = document.createElement('p');
     p.textContent = ep.caption;
     meta.appendChild(p);
+    /* この回のシェアボタン（v3.74）：動画つき共有は v3.72 の Web Share 方式にそろえます */
+    var vActions = document.createElement('div');
+    vActions.className = 'item-actions';
+    var vUrl = ITEM_SHARE_BASE + '#break-video-' + (i + 1);
+    var vText = fitForX(['大阪さんぽ動画でひと息つく大阪副首都構想🎬', '応援サイト（非公式）の休憩室で、大阪さんぽ動画を公開中！', ep.no + '「' + ep.title + '」― ' + ep.caption, '動画はこちら👇', vUrl, POST_HASHTAGS].join('\n'));
+    var vFile = ep.src.split('/').pop();
+    vActions.appendChild(makeXFileButton(function (cb) { urlBlob(ep.src, cb); }, vFile, vText, vActions));
+    vActions.appendChild(makeIgFileButton(function (cb) { urlBlob(ep.src, cb); }, vFile, vText, vActions));
+    vActions.appendChild(makeTtFileButton(function (cb) { urlBlob(ep.src, cb); }, vFile, vText, vActions));
+    vActions.appendChild(makeCaptionCopyButton(vText));
+    var vDl = document.createElement('a');
+    vDl.className = 'share-btn dl';
+    vDl.href = ep.src;
+    vDl.setAttribute('download', '');
+    vDl.innerHTML = ICON_DL + '<span>動画を保存</span>';
+    vActions.appendChild(vDl);
+    meta.appendChild(vActions);
     viewer.appendChild(meta);
     panel.appendChild(viewer);
   }

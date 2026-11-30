@@ -90,6 +90,8 @@
         <a href="#tool-ring">輪っかフレームメーカー</a>
         <a href="#tool-frame">応援フレームメーカー</a>
         <a href="#tool-videoring">動画輪っかメーカー</a>
+        <a href="#tool-videokit">動画作成キット</a>
+        <a href="#tool-gifkit">GIF作成キット</a>
         <a href="#tool-checker">暮らしチェッカー</a>
         <a href="#tool-vote">投票できる？チェック</a>
         <a href="#tool-countdown">住民投票カウントダウン</a>
@@ -101,6 +103,7 @@
         <a href="#tool-qacard">Q&amp;A画像カード</a>
         <a href="#tool-header">SNSヘッダー作成機</a>
         <a href="#tool-wallpaper">スマホ壁紙メーカー</a>
+        <a href="#tool-pcwallpaper">PC壁紙メーカー</a>
         <a href="#tool-flyer">チラシ作成機</a>
         <a href="#tool-shindan">賛成理由診断</a>
         <a href="#tool-myth">誤解バスター</a>
@@ -240,6 +243,106 @@
             </div>
           </div>
           <p class="note-small">※ 書き出しは動画を再生しながら記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。形式は対応環境ではMP4、そうでない環境ではWebMです。</p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-videokit">
+          <h3>動画作成キット <span class="new-badge">新着 12/1</span></h3>
+          <p>自分の写真を複数枚アップロードすると、写真スライドショー形式の応援動画が作れます。テロップ（文字）と、BGM（フリーBGM素材「甘茶の音楽工房」の曲）を付けられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <div class="form-row">
+            <label>写真（複数選べます）
+              <input type="file" id="vk-file" accept="image/*" multiple />
+            </label>
+            <label>1枚あたりの表示
+              <select id="vk-sec">
+                <option value="2">2秒</option>
+                <option value="3" selected>3秒</option>
+                <option value="4">4秒</option>
+                <option value="5">5秒</option>
+              </select>
+            </label>
+            <label>BGM（甘茶の音楽工房）
+              <select id="vk-bgm">
+                <option value="">なし</option>
+                <option value="bgm-amacha-natsuyasuminotanken.mp3">夏休みの探検</option>
+                <option value="bgm-breakroom1.mp3">静寂の星空</option>
+                <option value="bgm-breakroom2.mp3">静止した宇宙</option>
+                <option value="bgm-breakroom3.mp3">AM2:00</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>テロップの文字（任意・写真の下に出ます）
+              <input type="text" id="vk-text" maxlength="40" placeholder="例：無駄をなくして、暮らしに返す" />
+            </label>
+            <label>締めの文字（任意・最後の画面に出ます）
+              <input type="text" id="vk-endtext" maxlength="40" placeholder="例：決めるのは、2027年4月11日（予定）の住民投票" />
+            </label>
+          </div>
+          <canvas id="vk-canvas" class="vr-canvas" width="960" height="540" aria-label="スライドショー動画のプレビュー"></canvas>
+          <p class="note-small" id="vk-meta">写真を選ぶと、ここにプレビューが出ます。切り替えはフェードでつながります。</p>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-ghost" id="vk-play">プレビュー再生／止める</button>
+            <button type="button" class="btn btn-primary" id="vk-export">動画を書き出す</button>
+            <button type="button" class="share-btn x x-post" id="vk-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="vk-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="vk-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="vk-status" aria-live="polite"></p>
+          <div id="vk-result" hidden>
+            <p><strong>書き出した動画</strong> ― <span id="vk-result-meta"></span></p>
+            <div id="vk-result-slot"></div>
+            <div class="tool-actions">
+              <a class="btn btn-primary" id="vk-download" download="osaka-fukushuto-slideshow.webm">書き出した動画を保存</a>
+            </div>
+          </div>
+          <p class="note-small">※ 書き出しは、スライドショーを再生しながらブラウザの録画機能で記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。保存形式は端末・ブラウザによって変わります（対応環境ではMP4、そうでない環境ではWebM）。実際に書き出された形式とファイルサイズは、書き出し後に正直に表示します。録画機能のないブラウザでは使えません（その旨を表示します）。</p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-gifkit">
+          <h3>GIF作成キット <span class="new-badge">新着 12/1</span></h3>
+          <p>自分の写真を複数枚アップロードすると、パラパラ切り替わるアニメーションGIFが作れます。切り替え間隔とサイズが選べて、応援メッセージの文字も入れられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <div class="form-row">
+            <label>写真（複数選べます・12枚まで）
+              <input type="file" id="gk-file" accept="image/*" multiple />
+            </label>
+            <label>切り替え間隔
+              <select id="gk-interval">
+                <option value="30">0.3秒</option>
+                <option value="50" selected>0.5秒</option>
+                <option value="80">0.8秒</option>
+                <option value="100">1秒</option>
+                <option value="200">2秒</option>
+              </select>
+            </label>
+            <label>サイズ（横幅）
+              <select id="gk-size">
+                <option value="480">480px（軽い）</option>
+                <option value="640" selected>640px（ふつう）</option>
+                <option value="800">800px（大きめ）</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>入れる文字（任意・下の帯に出ます）
+              <input type="text" id="gk-text" maxlength="30" placeholder="例：無駄をなくして、暮らしに返す" />
+            </label>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="gk-make">GIFを作る</button>
+          </div>
+          <p class="share-status" id="gk-status" aria-live="polite">写真を選んで「GIFを作る」を押してください。</p>
+          <div id="gk-result" hidden>
+            <p><strong>作ったGIF</strong> ― <span id="gk-result-meta"></span></p>
+            <img id="gk-img" class="canvas-preview" alt="作ったアニメーションGIFのプレビュー" />
+            <div class="tool-actions">
+              <a class="btn btn-primary" id="gk-download" download="osaka-fukushuto.gif">GIFを保存</a>
+              <button type="button" class="share-btn x" id="gk-x-share"><span>Xでシェア</span></button>
+              <button type="button" class="share-btn ig" id="gk-ig-share"><span>Instagramで共有</span></button>
+              <button type="button" class="share-btn tt" id="gk-tt-share"><span>TikTok用に共有／保存</span></button>
+            </div>
+            <p class="note-small" id="gk-advice"></p>
+          </div>
+          <p class="note-small">※ ファイルサイズの目安は750KB以下です（SNSに上げやすい大きさ）。写真の枚数が多い・サイズが大きいとファイルも重くなります。重くなりすぎたときは、サイズを小さくするか、写真の枚数を減らして作り直すのがおすすめです。作成には少し時間がかかることがあります。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-checker">
@@ -658,6 +761,59 @@
           <p class="share-status" id="wp-share-status" aria-live="polite"></p>
         </div>
 
+        <div class="tool-block reveal" id="tool-pcwallpaper">
+          <h3>PC壁紙メーカー <span class="new-badge">新着 12/1</span></h3>
+          <p>PCのデスクトップ用に、横長の応援壁紙を作れます。渦巻きの輪と応援メッセージは右側に寄せてあるので、左側にアイコンが並んでも文字と重ならず、読みやすいレイアウトです。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
+          <div class="form-row">
+            <label>サイズ
+              <select id="pcwp-size">
+                <option value="1920x1080">1920×1080（フルHD・16:9）</option>
+                <option value="2560x1440">2560×1440（WQHD・16:9）</option>
+                <option value="3840x2160">3840×2160（4K・16:9）</option>
+                <option value="1366x768">1366×768（ノートPC）</option>
+              </select>
+            </label>
+            <label>メッセージ
+              <select id="pcwp-message">
+                <option>無駄をなくして、暮らしに返す</option>
+                <option>決めるのは、住民投票</option>
+                <option>窓口は、今の区役所のまま</option>
+                <option>大阪の成長を、暮らしの豊かさへ</option>
+                <option>4つの特別区で、新しい大阪へ</option>
+              </select>
+            </label>
+            <label>背景
+              <select id="pcwp-bg">
+                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="umekita-park.jpg">写真：うめきた公園</option>
+                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="color:#00693a">シンプル（濃緑）</option>
+                <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="pcwp-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
+              <textarea id="pcwp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
+            </label>
+          </div>
+          <canvas id="pcwp-canvas" class="canvas-preview" width="1920" height="1080" aria-label="PC壁紙のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="pcwp-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="pcwp-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="pcwp-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="pcwp-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="pcwp-share-status" aria-live="polite"></p>
+        </div>
+
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
           <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景はサイト内の写真から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。</p>
@@ -973,6 +1129,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年12月1日 ― v3.74：休憩室を拡散できるようにしました。休憩室ページに「休憩室を広める」シェアエリア（Xで投稿する／LINEで送る／URLをコピー）を追加し、雑談・大阪の小ネタ・今日のひとことには、表示中の内容をそのまま投稿できるシェアボタン（X／LINE／文面コピー）を付けました。日常マンガ「おさんぽ日記」と大阪さんぽ動画には、画像・動画つきで共有できるボタンを付けています（対応端末では共有シートで直接シェア、非対応では保存＋手順表示で、v3.72の方式にそろえました）。応援ツールのテーマ別シェアにも「休憩室」テーマを追加し、休憩室ページへのシェア文が作れるようにしました。あわせて応援ツールに3つの道具を追加しました。「PC壁紙メーカー」（1920×1080などの16:9横長サイズが選べて、渦巻きとメッセージを右側に寄せた、デスクトップのアイコンと重ならないレイアウト）、「動画作成キット」（自分の写真のスライドショー動画にテロップとBGM〈甘茶の音楽工房の曲〉を付けられ、ブラウザの録画機能で保存できます。保存形式は端末・ブラウザによって変わるため、実際に書き出された形式とサイズを書き出し後に表示します）、「GIF作成キット」（自分の写真からパラパラ切り替わるアニメーションGIFを作れて、ファイルサイズと750KBの目安を表示します）。動画作成キット・GIF作成キットの処理はすべてブラウザ内で行い、写真を外部に送信することはありません</li>
             <li>2026年12月1日 ― v3.73：休憩室のBGMを、落ち着いた3曲から選んで切り替えられる形に差し替えました（甘茶の音楽工房「静寂の星空」「静止した宇宙」「AM2:00」。曲名のボタンを押すと切り替わり、開いたときの初期選択は「静寂の星空」です。タップで再生・自動再生なし・ループ・控えめな音量という仕様は従来どおりです）。これまでの休憩室BGM「夏休みの探検」は休憩室のプレイヤーからは外しました（動画のBGMとしては引き続き使用しています）。あわせて、大阪さんぽ動画 第1回のBGMも新しい曲に差し替えたファイルに更新しました</li>
             <li>2026年11月30日 ― v3.72：トップページの公式動画は、開いたときまず音声つきでの自動再生を試みるようにしました。ブラウザに止められた場合はこれまでどおりミュートで自動再生し、動画のそばに大きな「音を出す」ボタンを出して、1タップで音声を出せるようにしています。あわせて、サイト内の他の動画（自作動画・大阪さんぽ動画・資料庫の動画・とこカイのYouTube埋め込み）も、タップして再生したときは音声ありで再生されるようにそろえました。あわせて、画像を作る道具（応援カード・Q&amp;A画像カード・賛成理由カード・カウントダウン画像・30秒まとめカード・チラシ・SNSヘッダー・応援フレーム・輪っかフレーム・「変わらないこと」一覧カードなど）のXボタンを見直しました。対応している端末では、作った画像と投稿文を共有シートからXアプリなどへ直接渡せるようにし、対応していない場合は従来どおり画像を保存して投稿画面を開く形で、ボタンの近くに手順（保存した画像を投稿画面の写真アイコンから選ぶ）を表示するようにしました。ボタンの文言も環境に合わせて「画像つきでシェア」「画像を保存して投稿」に切り替わります</li>
             <li>2026年11月30日 ― v3.71：休憩室の日常マンガコーナーに「あかりとしおりの おさんぽ日記」第1話「商店街は宝箱や 〜休憩室の4コマ〜」を掲載しました（「近日公開」カードを外し、他のマンガコーナーと同じくタイトルボタンのすぐ下にその場で開く形・遅延読み込みで、今後の話数は一覧に1件足すだけで追加できます）。休憩室の「大阪さんぽ動画」コーナーには、第1回「大阪さんぽ 〜休憩室から〜」（2分07秒）を掲載しました（ポスター表示で、タップしたときだけ読み込んで再生します。大阪の名所の写真14点のクレジットをページ末尾の一覧に追加しています）。応援ツールの「輪っかフレーム」は、外部アプリへのリンクから、サイト内で完結する「輪っかフレームメーカー」に作り替えました（写真が円いっぱい・外側は真っ白・PNG保存。処理は端末のブラウザ内だけで、写真が外部に送信されることはありません）。メディアページの動画エリアには、公式チャンネル「とこカイ」の最新動画コーナーを追加しました（「アップロード済み動画」のプレイリスト埋め込みで常に新しい順に並び、タップしたときだけ読み込みます）。あわせて、目次やページ内リンクを押したとき、リンク先が閉じていれば先に開いてから移動するよう全ページで直しました。軽量化として、Q&amp;A回答内の図解GIF7枚を遅延読み込みにし、内容が同一だった動画ポスター11枚（約433KB）の重複を実ファイル3枚への参照統一で解消し、どこからも参照されていない画像12件（約3.0MB）を削除しました</li>
@@ -1091,7 +1248,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.73</p>
+        <p class="version">バージョン v3.74</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1423,6 +1580,7 @@
           gif: ['図解GIF', '🎞️', '応援サイト（非公式）で図解GIFを公開中！', 'GIFはこちら'],
           family: ['家族で話すネタ', '💬', '応援サイト（非公式）で、家族で話すネタ集を公開中！', 'ネタ集はこちら'],
           theme: ['テーマ別シェア', '📣', '応援サイト（非公式）で、テーマ別に紹介中！', 'くわしくはこちら'],
+          breakroom: ['休憩室', '☕', '応援サイト（非公式）で、休憩室を公開中！', '休憩室はこちら'],
           summary: ['30秒まとめ', '⏱️', '応援サイト（非公式）で、30秒まとめを公開中！', 'まとめはこちら'],
           countdown: ['カウントダウン', '⏳', '応援サイト（非公式）で、住民投票までの日数を公開中！', 'カウントダウンはこちら'],
           quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
@@ -2012,7 +2170,8 @@
         { tab: '4区の区割り', title: '4区の区割り ― 淀川・北・中央・天王寺', img: 'map-kuwari-final3.jpg', alt: '国土交通省 国土数値情報をもとにした正確な区の形で、大阪市24区を4つの特別区に色分けした区割り図', capTitle: '図：4つの特別区の区割り（2026年協定書案）', cap: '正確な区の形をもとに、4特別区で色分けした図です。', point: '新しい特別区は、淀川（約53万人）・北（約71万人）・中央（約68万人）・天王寺（約88万人）の4区。区議会の定数は4区あわせて70人です（2026年協定書案）。', text: '新しい特別区は淀川・北・中央・天王寺の4区。人口は約53万〜88万人、区議会の定数は4区あわせて70人です（2026年協定書案）。 #大阪都構想 #特別区' },
         { tab: '世代別の恩恵', title: '世代別の恩恵 ― 誰に、どう良くなる？', img: 'mimamori.jpg', alt: 'イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子', capTitle: 'イラスト：地域の見守り', cap: '世代をこえて支え合う暮らしのイメージです。', point: '子ども・子育て世代には学びと支援の充実、現役世代には未来産業と雇用、高齢世代には見守りネットワーク。良くなるポイントは、世代ごとに用意されています。', text: '子育て支援の継続、未来産業による雇用、見守りネットワークの拡充。世代ごとに「良くなること」が描かれているのが、大阪副首都構想です。 #大阪副首都構想' },
         { tab: 'よくある質問と答え', title: 'よくある質問と答え', img: 'theme-qa.jpg', alt: 'イラスト：疑問符の吹き出しを浮かべて質問する女性と、落ち着いて答える女性', capTitle: 'イラスト：疑問に、1つずつ答える', cap: '「同じ政党なら問題ないのでは？」など、8つの疑問への答えをまとめました。', point: '「同じ政党の知事・市長なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある質問への答えは、このサイトのQ&Aにまとめています。', text: '「同じ政党なら問題ないのでは？」への答えは、人間関係ではなく制度で解決する、ということ。よくある質問への答えをまとめました。 #大阪都構想 #大阪副首都構想' },
-        { tab: '住民投票までの流れ', title: '住民投票までの流れ ― 決めるのは、あなたの一票', img: 'gif-roadmap.gif', alt: '図解アニメーション：協定書案の決定から両議会の承認、2027年4月11日（予定）の住民投票、2031年1月の特別区スタートまでのタイムライン', capTitle: '図解：住民投票までの歩み', cap: '2027年4月11日（予定）の住民投票に向けた流れです。', point: '協定書案は2026年11月に法定協議会で決まり、総務省への報告・意見聴取の段階へ進んでいます。この先は両議会の承認を経て、2027年4月11日（予定）の住民投票で、大阪市民が決めます。', text: '大阪副首都構想の住民投票は2027年4月11日（予定）。決めるのは、あなたの一票です。 #住民投票 #大阪副首都構想' }
+        { tab: '住民投票までの流れ', title: '住民投票までの流れ ― 決めるのは、あなたの一票', img: 'gif-roadmap.gif', alt: '図解アニメーション：協定書案の決定から両議会の承認、2027年4月11日（予定）の住民投票、2031年1月の特別区スタートまでのタイムライン', capTitle: '図解：住民投票までの歩み', cap: '2027年4月11日（予定）の住民投票に向けた流れです。', point: '協定書案は2026年11月に法定協議会で決まり、総務省への報告・意見聴取の段階へ進んでいます。この先は両議会の承認を経て、2027年4月11日（予定）の住民投票で、大阪市民が決めます。', text: '大阪副首都構想の住民投票は2027年4月11日（予定）。決めるのは、あなたの一票です。 #住民投票 #大阪副首都構想' },
+        { tab: '休憩室', title: '休憩室 ― ひと息つく小部屋', img: 'osaka-castle-wide.jpg', alt: '写真：大阪城の天守閣と公園の緑', capTitle: '写真：大阪城', cap: '休憩室の「大阪の写真でひと息」に載っている、大阪城の写真です。', point: '真面目な解説の合間にひと息つける小部屋です。あかりとしおりの雑談、大阪の小ネタ・豆知識、ほのぼの日常マンガ「おさんぽ日記」、大阪さんぽ動画と大阪の写真が楽しめます。副首都の話はひと休みして、のんびりどうぞ。', text: '応援サイト（非公式）の休憩室は、大阪の雑談・小ネタ・ほのぼのマンガ・大阪さんぽ動画が楽しめる、ひと息つくための小部屋です。 #大阪副首都構想 #大阪', kind: 'breakroom', url: 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/breakroom.html' }
       ];
 
       (function () {
@@ -2037,7 +2196,7 @@
           /* テーマ別シェアの文案も、マンガ・動画と同じ型（6行）にそろえます。
              紹介1文は、テーマごとの文案からハッシュタグを取り除いて使います */
           var intro = t.text.replace(/#\S+/g, '').replace(/\s+/g, ' ').trim();
-          var text = contentPostText('theme', intro, OFFICIAL_SHARE_URL);
+          var text = contentPostText(t.kind || 'theme', intro, t.url || OFFICIAL_SHARE_URL);
           draftEl.value = text;
           buildShareActions();
           var tabs = tabsWrap.querySelectorAll('.share-tab');
@@ -4657,6 +4816,8 @@ head.appendChild(wrap);
           'tool-ring': ['輪っかフレームメーカー', '写真に青・緑・オレンジ3色の渦巻き輪っかを付けて、円いっぱい・外側は真っ白の応援アイコンが作れます。'],
           'tool-frame': ['応援フレームメーカー', '写真に青・緑・オレンジ3色の渦巻き輪っかフレームを付けて、応援画像が作れます。'],
           'tool-videoring': ['動画輪っかメーカー', '動画に回る輪っかを焼き込んで、応援動画が作れます。'],
+          'tool-videokit': ['動画作成キット', '自分の写真でスライドショー形式の応援動画が作れます。テロップとBGM入りで、処理はブラウザ内だけです。'],
+          'tool-gifkit': ['GIF作成キット', '自分の写真から、パラパラ切り替わるアニメーションGIFが作れます。処理はブラウザ内だけです。'],
           'tool-checker': ['暮らしチェッカー', '住んでいる区と世代を選ぶと、特別区で暮らしがどうなるか分かります。'],
           'tool-countdown': ['住民投票カウントダウン', '住民投票（2027年4月11日（予定））までの残り日数が分かります。カレンダー登録ボタンつきです。'],
           'tool-quiz': ['大阪副首都構想クイズ', '構想のクイズに挑戦して、結果をシェアできます。'],
@@ -4667,6 +4828,7 @@ head.appendChild(wrap);
           'tool-qacard': ['Q&A画像カード', 'よくある質問と答えを、画像カードにしてシェアできます。'],
           'tool-header': ['SNSヘッダー画像メーカー', 'Xなどのプロフィールに使えるヘッダー画像が作れます。'],
           'tool-wallpaper': ['スマホ壁紙メーカー', '応援デザインのスマホ壁紙が作れます。'],
+          'tool-pcwallpaper': ['PC壁紙メーカー', 'PCのデスクトップ用に、横長の応援壁紙が作れます。アイコンと重ならない右寄せレイアウトです。'],
           'tool-flyer': ['チラシ作成機', 'テンプレートから選んで編集し、A4チラシを印刷・PNG保存できます。QRコードと非公式の注記入りです。'],
           'tool-shindan': ['賛成理由診断', '3つの質問に答えると、自分に合った賛成理由が診断されて、画像カードでシェアできます。'],
           'tool-myth': ['誤解バスター', 'よくある誤解を短く正す画像カードです。住所・税金・窓口などの誤解を1枚で正せます。'],
@@ -5497,6 +5659,684 @@ head.appendChild(wrap);
       }, 350);
     });
   }
+})();
+</script>
+<script>
+/* ========= v3.74で追加：PC壁紙メーカー／動画作成キット／GIF作成キット ========= */
+
+/* ---------- PC壁紙メーカー ----------
+   スマホ壁紙メーカーと同じ流儀（背景の選択肢・渦巻きの輪・応援メッセージ）で、
+   横長（16:9など）のPC用レイアウトにしています。渦巻きとメッセージは
+   右側のパネルに寄せ、左側はデスクトップのアイコン置き場として空けます。 */
+(function () {
+  var sizeSel = document.getElementById('pcwp-size');
+  var msgSel = document.getElementById('pcwp-message');
+  var msgText = document.getElementById('pcwp-text');
+  var bgSel = document.getElementById('pcwp-bg');
+  var fileInput = document.getElementById('pcwp-file');
+  var canvas = document.getElementById('pcwp-canvas');
+  var dl = document.getElementById('pcwp-download');
+  if (!sizeSel || !msgSel || !bgSel || !canvas || !dl) return;
+  var ctx = canvas.getContext('2d');
+  var uploadImg = null;
+  var off = { x: 0, y: 0 };
+  function pcRoundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function currentMsg() {
+    return (msgText && msgText.value.trim()) ? msgText.value : msgSel.value;
+  }
+  function draw() {
+    var parts = sizeSel.value.split('x');
+    var W = parseInt(parts[0], 10), H = parseInt(parts[1], 10);
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    var u = W / 1920;
+    var bg = bgSel.value;
+    var msg = currentMsg();
+    function overlay(lightBg) {
+      loadImgCached('ring-frame.png').then(function (ring) {
+        ctx.save();
+        ctx.translate(off.x, off.y);
+        var pw = W * 0.40, ph = H * 0.80;
+        var px = W - 72 * u - pw, py = (H - ph) / 2;
+        ctx.fillStyle = lightBg ? 'rgba(255,255,255,0.88)' : 'rgba(6,26,15,0.55)';
+        pcRoundRect(ctx, px, py, pw, ph, 28 * u);
+        ctx.fill();
+        var cx = px + pw / 2;
+        var ringSize = Math.min(pw * 0.52, ph * 0.42);
+        ctx.drawImage(ring, cx - ringSize / 2, py + 52 * u, ringSize, ringSize);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = lightBg ? '#1d2417' : '#ffffff';
+        var lines = msg.split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+        if (!lines.length) lines = [msgSel.value];
+        var mSize = 92 * u;
+        ctx.font = '700 ' + mSize + 'px "M PLUS Rounded 1c", sans-serif';
+        while (mSize > 30 * u) {
+          var ok = true;
+          for (var i = 0; i < lines.length; i++) { if (ctx.measureText(lines[i]).width > pw - 72 * u) { ok = false; break; } }
+          if (ok) break;
+          mSize -= 4 * u;
+          ctx.font = '700 ' + mSize + 'px "M PLUS Rounded 1c", sans-serif';
+        }
+        var startY = py + 52 * u + ringSize + mSize * 1.55;
+        lines.forEach(function (ln, i) { ctx.fillText(ln, cx, startY + i * mSize * 1.35); });
+        ctx.font = '400 ' + (32 * u) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillStyle = lightBg ? '#46523c' : 'rgba(255,255,255,0.92)';
+        ctx.fillText('大阪副首都構想 応援サイト（非公式）', cx, py + ph - 44 * u);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      });
+    }
+    if (bg.indexOf('color:') === 0) {
+      var col = bg.slice(6);
+      ctx.fillStyle = col;
+      ctx.fillRect(0, 0, W, H);
+      overlay(col === '#f7f7f4');
+    } else if (bg === 'upload') {
+      if (uploadImg) {
+        drawCover(ctx, uploadImg, 0, 0, W, H);
+        ctx.fillStyle = 'rgba(10, 20, 12, 0.25)';
+        ctx.fillRect(0, 0, W, H);
+        overlay(false);
+      } else {
+        ctx.fillStyle = '#dfe5d2';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#46523c';
+        ctx.font = '700 ' + (40 * u) + 'px "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('自分の写真をアップロードしてください', W / 2, H / 2);
+        ctx.textAlign = 'left';
+      }
+    } else {
+      loadImgCached(bg).then(function (img) {
+        drawCover(ctx, img, 0, 0, W, H);
+        ctx.fillStyle = 'rgba(10, 20, 12, 0.25)';
+        ctx.fillRect(0, 0, W, H);
+        overlay(false);
+      });
+    }
+  }
+  sizeSel.addEventListener('change', draw);
+  msgSel.addEventListener('change', function () { if (msgText) msgText.value = msgSel.value; draw(); });
+  if (msgText) msgText.addEventListener('input', draw);
+  bgSel.addEventListener('change', draw);
+  if (fileInput) fileInput.addEventListener('change', function () {
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    var im = new Image();
+    im.onload = function () { uploadImg = im; bgSel.value = 'upload'; draw(); };
+    im.src = URL.createObjectURL(f);
+  });
+  dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-pc-wallpaper.png'); });
+  wireCanvasShare(document.getElementById('pcwp-x-post'), document.getElementById('pcwp-ig-share'), document.getElementById('pcwp-share-status'), canvas, 'osaka-fukushuto-pc-wallpaper.png', function () {
+    return toolPostText('PC壁紙メーカー', '「' + currentMsg().replace(/\n/g, ' ') + '」の応援メッセージ入り、PC用（横長）の壁紙です。', ITEM_SHARE_BASE + '#tool-pcwallpaper');
+  });
+  attachTextDrag(canvas, off, draw);
+  draw();
+})();
+
+/* ---------- 動画作成キット ----------
+   自分の写真をスライドショー（フェード切り替え）にして、テロップと
+   BGM（甘茶の音楽工房の曲）を付け、ブラウザの録画機能（MediaRecorder）で
+   動画ファイルにします。処理はすべてブラウザ内で、写真は外部に送りません。
+   保存形式は端末・ブラウザで変わるため、実際に書き出された形式を表示します。 */
+(function () {
+  var fileInput = document.getElementById('vk-file');
+  var secSel = document.getElementById('vk-sec');
+  var bgmSel = document.getElementById('vk-bgm');
+  var textInput = document.getElementById('vk-text');
+  var endInput = document.getElementById('vk-endtext');
+  var canvas = document.getElementById('vk-canvas');
+  var meta = document.getElementById('vk-meta');
+  var playBtn = document.getElementById('vk-play');
+  var exportBtn = document.getElementById('vk-export');
+  var status = document.getElementById('vk-status');
+  var resultBox = document.getElementById('vk-result');
+  var resultSlot = document.getElementById('vk-result-slot');
+  var resultMeta = document.getElementById('vk-result-meta');
+  var dlLink = document.getElementById('vk-download');
+  if (!fileInput || !canvas || !exportBtn) return;
+  var ctx = canvas.getContext('2d');
+  var W = 960, H = 540;
+  var imgs = [];
+  var ringImg = null;
+  var exportedBlob = null;
+  var exportedName = 'osaka-fukushuto-slideshow.webm';
+  var playing = false, recording = false, rafId = null, startAt = 0;
+  loadImgCached('ring-frame.png').then(function (im) { ringImg = im; drawAt(0); });
+  function setStatus(m) { if (status) status.textContent = m; }
+  function secPer() { return parseFloat(secSel.value) || 3; }
+  function hasEnd() { return !!(endInput && endInput.value.trim()); }
+  function totalSlides() { return imgs.length + (hasEnd() ? 1 : 0); }
+  function duration() { return totalSlides() * secPer(); }
+  function updateMeta() {
+    if (!meta) return;
+    if (!imgs.length) { meta.textContent = '写真を選ぶと、ここにプレビューが出ます。切り替えはフェードでつながります。'; return; }
+    meta.textContent = '写真' + imgs.length + '枚・1枚' + secPer() + '秒' + (hasEnd() ? '＋締めの画面' : '') + 'で、合計約' + Math.round(duration()) + '秒の動画になります。';
+  }
+  function drawEndCard(alpha) {
+    ctx.save();
+    if (alpha != null) ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#00693a';
+    ctx.fillRect(0, 0, W, H);
+    if (ringImg) ctx.drawImage(ringImg, W / 2 - 110, 80, 220, 220);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 42px "M PLUS Rounded 1c", sans-serif';
+    var lines = wrapTextLines(ctx, endInput.value.trim(), W - 160).slice(0, 3);
+    lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, 396 + i * 54); });
+    ctx.font = '400 24px "Noto Sans JP", sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText('大阪副首都構想 応援サイト（非公式）', W / 2, H - 28);
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+  function drawPhoto(im, alpha) {
+    if (!im || !im.width) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    drawCover(ctx, im, 0, 0, W, H);
+    ctx.restore();
+  }
+  function drawAt(t) {
+    ctx.fillStyle = '#0b1f12';
+    ctx.fillRect(0, 0, W, H);
+    if (!imgs.length) {
+      ctx.fillStyle = '#cfe0c8';
+      ctx.font = '700 28px "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('写真を選ぶと、ここにプレビューが出ます', W / 2, H / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
+    var sec = secPer(), n = imgs.length, total = totalSlides();
+    var dur = Math.max(0.1, total * sec);
+    var tt = ((t % dur) + dur) % dur;
+    var idx = Math.floor(tt / sec);
+    if (idx >= total) idx = total - 1;
+    var into = tt - idx * sec;
+    var fade = Math.min(0.6, sec * 0.3);
+    if (idx < n) {
+      drawPhoto(imgs[idx], 1);
+      if (into > sec - fade) {
+        var a = (into - (sec - fade)) / fade;
+        if (idx + 1 < n) drawPhoto(imgs[idx + 1], a);
+        else if (hasEnd()) drawEndCard(a);
+      }
+      var telop = textInput ? textInput.value.trim() : '';
+      if (telop) {
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(0, H - 92, W, 92);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        var fs = 40;
+        ctx.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif';
+        while (fs > 20 && ctx.measureText(telop).width > W - 80) { fs -= 2; ctx.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif'; }
+        ctx.fillText(telop, W / 2, H - 36);
+        ctx.textAlign = 'left';
+      }
+    } else {
+      drawEndCard(1);
+    }
+  }
+  function loop() {
+    if (!playing && !recording) return;
+    drawAt((performance.now() - startAt) / 1000);
+    rafId = requestAnimationFrame(loop);
+  }
+  function startLoop() {
+    startAt = performance.now();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+  function stopLoop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  fileInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    imgs = [];
+    if (!files.length) { updateMeta(); drawAt(0); return; }
+    var remain = files.length;
+    files.forEach(function (f) {
+      var im = new Image();
+      im.onload = im.onerror = function () { remain--; if (remain <= 0) { updateMeta(); drawAt(0); } };
+      im.src = URL.createObjectURL(f);
+      imgs.push(im);
+    });
+    updateMeta();
+  });
+  secSel.addEventListener('change', function () { updateMeta(); drawAt(0); });
+  if (textInput) textInput.addEventListener('input', function () { if (!playing && !recording) drawAt(0); });
+  if (endInput) endInput.addEventListener('input', function () { updateMeta(); if (!playing && !recording) drawAt(0); });
+  if (playBtn) playBtn.addEventListener('click', function () {
+    if (recording) return;
+    if (!imgs.length) { setStatus('先に写真を選んでください。'); return; }
+    playing = !playing;
+    if (playing) startLoop(); else stopLoop();
+  });
+  function pickMime() {
+    var cands = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    for (var i = 0; i < cands.length; i++) {
+      try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
+    }
+    return '';
+  }
+  exportBtn.addEventListener('click', function () {
+    if (recording) return;
+    if (!imgs.length) { setStatus('先に写真を選んでください。'); return; }
+    if (!window.MediaRecorder || !canvas.captureStream) {
+      setStatus('この環境では動画の書き出しに対応していません（ブラウザの録画機能がありません）。別のブラウザで試してください。');
+      return;
+    }
+    playing = false;
+    stopLoop();
+    var mime = pickMime();
+    var chunks = [];
+    var stream = canvas.captureStream(30);
+    var audio = null, actx = null;
+    var bgm = bgmSel ? bgmSel.value : '';
+    if (bgm) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        actx = new AC();
+        audio = new Audio();
+        audio.src = bgm;
+        audio.loop = true;
+        var srcNode = actx.createMediaElementSource(audio);
+        var dest = actx.createMediaStreamDestination();
+        srcNode.connect(dest);
+        srcNode.connect(actx.destination);
+        dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+      } catch (e) { audio = null; actx = null; }
+    }
+    var rec = null;
+    try {
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(stream);
+    } catch (e) {
+      setStatus('書き出しを開始できませんでした。別のブラウザで試してください。');
+      return;
+    }
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    rec.onstop = function () {
+      recording = false;
+      exportBtn.disabled = false;
+      stopLoop();
+      if (audio) { try { audio.pause(); } catch (e) {} }
+      if (actx) { try { actx.close(); } catch (e) {} }
+      var type = mime ? mime.split(';')[0] : ((rec.mimeType || 'video/webm').split(';')[0]);
+      var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      exportedName = 'osaka-fukushuto-slideshow.' + ext;
+      exportedBlob = new Blob(chunks, { type: type });
+      var url = URL.createObjectURL(exportedBlob);
+      if (resultSlot) {
+        resultSlot.innerHTML = '';
+        var rv = document.createElement('video');
+        rv.className = 'vr-result-video';
+        rv.controls = true;
+        rv.playsInline = true;
+        rv.src = url;
+        resultSlot.appendChild(rv);
+      }
+      if (dlLink) { dlLink.href = url; dlLink.setAttribute('download', exportedName); }
+      if (resultMeta) {
+        var kb = exportedBlob.size / 1024;
+        resultMeta.textContent = '形式：' + (ext === 'mp4' ? 'MP4' : 'WebM') + '（' + type + '）／サイズ：約' + (kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : Math.max(1, Math.round(kb)) + 'KB') + '／長さ：約' + Math.round(duration()) + '秒';
+      }
+      if (resultBox) resultBox.hidden = false;
+      setStatus('書き出しが終わりました。下のプレビューで確認して、「書き出した動画を保存」からファイルを受け取ってください。');
+      drawAt(0);
+    };
+    recording = true;
+    exportBtn.disabled = true;
+    setStatus('書き出し中です。スライドショーを再生しながら記録しています（終わるまでこのページを閉じないでください）…');
+    rec.start(250);
+    if (audio) {
+      if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+      var ap = audio.play();
+      if (ap && ap.catch) ap.catch(function () {});
+    }
+    startLoop();
+    setTimeout(function () {
+      if (rec && rec.state !== 'inactive') rec.stop();
+    }, duration() * 1000 + 200);
+  });
+  function vkText() {
+    return toolPostText('動画作成キット', '自分の写真で作った、写真スライドショーの応援動画です。テロップとBGM入りです。', ITEM_SHARE_BASE + '#tool-videokit');
+  }
+  function vkShareFile(openUrl, sharedMsg, fallbackMsg) {
+    var t = vkText();
+    if (!exportedBlob) {
+      copyTextAuto(t);
+      window.open(openUrl(t), '_blank', 'noopener');
+      setStatus('まだ書き出していないため、投稿文だけを準備しました。先に「動画を書き出す」で動画を作ると、その動画ファイルも一緒に共有できます。');
+      return;
+    }
+    shareBlobOrFallback(exportedBlob, exportedName, t, {
+      onShared: function () { setStatus(sharedMsg); },
+      onAbort: function () { setStatus('共有はキャンセルされました。'); },
+      fallback: function () {
+        downloadBlob(exportedBlob, exportedName);
+        copyTextAuto(t);
+        window.open(openUrl(t), '_blank', 'noopener');
+        setStatus(fallbackMsg);
+      }
+    });
+  }
+  var xBtn = document.getElementById('vk-x-post');
+  if (xBtn) xBtn.addEventListener('click', function () {
+    var t = vkText();
+    if (exportedBlob) downloadBlob(exportedBlob, exportedName);
+    copyTextAuto(t);
+    window.open(xIntentUrl(t), '_blank', 'noopener');
+    setStatus(exportedBlob
+      ? '書き出した動画を保存し、投稿文が入った状態でXの投稿画面を開きました。投稿画面で、保存した動画を添付してから投稿してください（投稿文は念のためコピーもしてあります）。'
+      : 'まだ書き出していないため、投稿文だけを準備しました。先に「動画を書き出す」で動画を作ると、その動画ファイルも一緒に共有できます。');
+  });
+  var igBtn = document.getElementById('vk-ig-share');
+  if (igBtn) igBtn.addEventListener('click', function () {
+    vkShareFile(function () { return 'https://www.instagram.com/'; },
+      '共有シートを開きました。Instagramでは、動画とキャプションが入った状態で開きます。',
+      '動画を保存し、キャプションをコピーしてInstagramを開きました。保存した動画を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+  });
+  var ttBtn = document.getElementById('vk-tt-share');
+  if (ttBtn) ttBtn.addEventListener('click', function () {
+    vkShareFile(function () { return TIKTOK_URL; },
+      '共有シートを開きました。TikTokでは、動画とキャプションが入った状態で開きます。',
+      '動画を保存し、キャプションをコピーしてTikTokを開きました。保存した動画を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+  });
+  if (!window.MediaRecorder || !canvas.captureStream) {
+    setStatus('この環境では動画の書き出しに対応していません（ブラウザの録画機能がありません）。写真のプレビューだけ表示できます。');
+  }
+  updateMeta();
+  drawAt(0);
+})();
+
+/* ---------- GIF作成キット ----------
+   自分の写真から、パラパラ切り替わるアニメーションGIFを作ります。
+   エンコーダーはこのページ内に置いた最小実装（メディアンカットで
+   最大256色のパレットを作り、GIF形式のLZW圧縮をかける）で、
+   外部ライブラリも外部送信も使いません。 */
+(function () {
+  var fileInput = document.getElementById('gk-file');
+  var intervalSel = document.getElementById('gk-interval');
+  var sizeSel = document.getElementById('gk-size');
+  var textInput = document.getElementById('gk-text');
+  var makeBtn = document.getElementById('gk-make');
+  var status = document.getElementById('gk-status');
+  var resultBox = document.getElementById('gk-result');
+  var resultMeta = document.getElementById('gk-result-meta');
+  var imgEl = document.getElementById('gk-img');
+  var dlLink = document.getElementById('gk-download');
+  var advice = document.getElementById('gk-advice');
+  if (!fileInput || !makeBtn) return;
+  var imgs = [];
+  var gifBlob = null;
+  var MAX_PHOTOS = 12;
+  function setStatus(m) { if (status) status.textContent = m; }
+  fileInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    imgs = [];
+    gifBlob = null;
+    if (resultBox) resultBox.hidden = true;
+    if (!files.length) { setStatus('写真を選んで「GIFを作る」を押してください。'); return; }
+    var note = '';
+    if (files.length > MAX_PHOTOS) { note = '（' + MAX_PHOTOS + '枚まで使うため、先頭の' + MAX_PHOTOS + '枚だけ使います）'; files = files.slice(0, MAX_PHOTOS); }
+    var remain = files.length;
+    files.forEach(function (f) {
+      var im = new Image();
+      im.onload = im.onerror = function () {
+        remain--;
+        if (remain <= 0) setStatus('写真' + imgs.length + '枚を読み込みました。「GIFを作る」を押してください。' + note);
+      };
+      im.src = URL.createObjectURL(f);
+      imgs.push(im);
+    });
+    setStatus('写真を読み込んでいます…');
+  });
+
+  /* --- パレット作成（メディアンカット） --- */
+  function buildPalette(frames) {
+    var samples = [];
+    var totalPx = 0;
+    frames.forEach(function (f) { totalPx += f.width * f.height; });
+    var step = Math.max(1, Math.floor(totalPx / 50000));
+    frames.forEach(function (f) {
+      var d = f.data;
+      var n = f.width * f.height;
+      for (var p = 0; p < n; p += step) {
+        var i = p * 4;
+        samples.push([d[i], d[i + 1], d[i + 2]]);
+      }
+    });
+    if (!samples.length) samples.push([0, 0, 0]);
+    function rangeOf(box) {
+      var mn = [255, 255, 255], mx = [0, 0, 0];
+      for (var i = 0; i < box.length; i++) {
+        for (var c = 0; c < 3; c++) {
+          if (box[i][c] < mn[c]) mn[c] = box[i][c];
+          if (box[i][c] > mx[c]) mx[c] = box[i][c];
+        }
+      }
+      return [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]];
+    }
+    var boxes = [samples];
+    while (boxes.length < 256) {
+      var bi = -1, bch = 0, brange = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].length < 2) continue;
+        var r = rangeOf(boxes[i]);
+        var m = Math.max(r[0], r[1], r[2]);
+        if (m > brange) { brange = m; bi = i; bch = r.indexOf(m); }
+      }
+      if (bi < 0) break;
+      var box = boxes.splice(bi, 1)[0];
+      box.sort(function (a, b) { return a[bch] - b[bch]; });
+      var mid = box.length >> 1;
+      boxes.push(box.slice(0, mid));
+      boxes.push(box.slice(mid));
+    }
+    var palette = [];
+    boxes.forEach(function (box) {
+      var sr = 0, sg = 0, sb = 0;
+      box.forEach(function (px) { sr += px[0]; sg += px[1]; sb += px[2]; });
+      var n = Math.max(1, box.length);
+      palette.push([Math.round(sr / n), Math.round(sg / n), Math.round(sb / n)]);
+    });
+    while (palette.length < 256) palette.push([0, 0, 0]);
+    return palette;
+  }
+  function makeMapper(palette) {
+    var cache = {};
+    return function (r, g, b) {
+      var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+      var hit = cache[key];
+      if (hit !== undefined) return hit;
+      var best = 0, bd = Infinity;
+      for (var i = 0; i < palette.length; i++) {
+        var dr = r - palette[i][0], dg = g - palette[i][1], db = b - palette[i][2];
+        var dd = dr * dr + dg * dg + db * db;
+        if (dd < bd) { bd = dd; best = i; if (dd === 0) break; }
+      }
+      cache[key] = best;
+      return best;
+    };
+  }
+  /* --- GIF形式のLZW圧縮 --- */
+  function lzwGif(indices, minCode) {
+    var out = [];
+    var bitBuf = 0, bitCnt = 0, curBits = minCode + 1;
+    function emit(code) {
+      bitBuf |= code << bitCnt;
+      bitCnt += curBits;
+      while (bitCnt >= 8) { out.push(bitBuf & 0xff); bitBuf >>= 8; bitCnt -= 8; }
+    }
+    var clear = 1 << minCode;
+    var eoi = clear + 1;
+    var freeEnt = eoi + 1;
+    var maxcode = (1 << curBits) - 1;
+    var dict = {};
+    emit(clear);
+    var ent = indices[0];
+    for (var i = 1; i < indices.length; i++) {
+      var k = indices[i];
+      var key = ent * 256 + k;
+      if (dict[key] !== undefined) { ent = dict[key]; continue; }
+      emit(ent);
+      ent = k;
+      if (freeEnt < 4096) {
+        dict[key] = freeEnt++;
+        if (freeEnt > maxcode && curBits < 12) { curBits++; maxcode = (1 << curBits) - 1; }
+      } else {
+        emit(clear);
+        dict = {};
+        freeEnt = eoi + 1;
+        curBits = minCode + 1;
+        maxcode = (1 << curBits) - 1;
+      }
+    }
+    emit(ent);
+    emit(eoi);
+    if (bitCnt > 0) out.push(bitBuf & 0xff);
+    return out;
+  }
+  function encodeGif(frames, delayCs) {
+    var W = frames[0].width, H = frames[0].height;
+    var palette = buildPalette(frames);
+    var mapper = makeMapper(palette);
+    var bytes = [];
+    function pushStr(s) { for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+    function push16(v) { bytes.push(v & 0xff, (v >> 8) & 0xff); }
+    pushStr('GIF89a');
+    push16(W); push16(H);
+    bytes.push(0xf7, 0, 0);
+    for (var i = 0; i < 256; i++) { var c = palette[i]; bytes.push(c[0], c[1], c[2]); }
+    bytes.push(0x21, 0xff, 11);
+    pushStr('NETSCAPE2.0');
+    bytes.push(3, 1, 0, 0);
+    frames.forEach(function (f) {
+      bytes.push(0x21, 0xf9, 4, 0, delayCs & 0xff, (delayCs >> 8) & 0xff, 0, 0);
+      bytes.push(0x2c);
+      push16(0); push16(0); push16(W); push16(H);
+      bytes.push(0);
+      var d = f.data;
+      var n = f.width * f.height;
+      var indices = new Uint8Array(n);
+      for (var p = 0; p < n; p++) {
+        var j = p * 4;
+        indices[p] = mapper(d[j], d[j + 1], d[j + 2]);
+      }
+      var comp = lzwGif(indices, 8);
+      bytes.push(8);
+      for (var s = 0; s < comp.length; s += 255) {
+        var chunk = comp.slice(s, s + 255);
+        bytes.push(chunk.length);
+        for (var q = 0; q < chunk.length; q++) bytes.push(chunk[q]);
+      }
+      bytes.push(0);
+    });
+    bytes.push(0x3b);
+    return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+  }
+
+  makeBtn.addEventListener('click', function () {
+    if (!imgs.length) { setStatus('先に写真を選んでください。'); return; }
+    var ready = imgs.every(function (im) { return im.width > 0; });
+    if (!ready) { setStatus('写真の読み込みが終わっていません。少し待ってから、もう一度押してください。'); return; }
+    makeBtn.disabled = true;
+    setStatus('作成中です。写真の枚数やサイズによっては、少し時間がかかります…');
+    setTimeout(function () {
+      try {
+        var W = parseInt(sizeSel.value, 10) || 640;
+        var first = imgs[0];
+        var H = Math.round(W * (first.height / first.width));
+        if (H < 120) H = 120;
+        if (H > Math.round(W * 1.25)) H = Math.round(W * 1.25);
+        var cvs = document.createElement('canvas');
+        cvs.width = W; cvs.height = H;
+        var c2 = cvs.getContext('2d');
+        var text = textInput ? textInput.value.trim() : '';
+        var frames = [];
+        imgs.forEach(function (im) {
+          drawCover(c2, im, 0, 0, W, H);
+          if (text) {
+            var bh = Math.max(36, Math.round(H * 0.13));
+            c2.fillStyle = 'rgba(0,0,0,0.55)';
+            c2.fillRect(0, H - bh, W, bh);
+            c2.fillStyle = '#ffffff';
+            c2.textAlign = 'center';
+            var fs = Math.round(bh * 0.52);
+            c2.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif';
+            while (fs > 12 && c2.measureText(text).width > W - 24) { fs -= 2; c2.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif'; }
+            c2.fillText(text, W / 2, H - bh / 2 + fs * 0.36);
+            c2.textAlign = 'left';
+          }
+          frames.push(c2.getImageData(0, 0, W, H));
+        });
+        gifBlob = encodeGif(frames, parseInt(intervalSel.value, 10) || 50);
+        var url = URL.createObjectURL(gifBlob);
+        if (imgEl) imgEl.src = url;
+        if (dlLink) dlLink.href = url;
+        var kb = gifBlob.size / 1024;
+        if (resultMeta) resultMeta.textContent = '大きさ：' + W + '×' + H + 'px／' + frames.length + '枚／ファイルサイズ：約' + (kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : Math.round(kb) + 'KB');
+        if (advice) advice.textContent = kb <= 750
+          ? '目安の750KB以下に収まっています。SNSにも上げやすい大きさです。'
+          : '目安の750KBを超えています。サイズを小さくするか、写真の枚数を減らして作り直すと軽くなります（切り替え間隔を変えても、ファイルサイズはあまり変わりません）。';
+        if (resultBox) resultBox.hidden = false;
+        setStatus('GIFができました。下のプレビューで確認して、「GIFを保存」からファイルを受け取ってください。');
+      } catch (e) {
+        setStatus('GIFの作成に失敗しました。写真の枚数やサイズを減らして、もう一度試してください。');
+      }
+      makeBtn.disabled = false;
+    }, 60);
+  });
+  function gkText() {
+    return toolPostText('GIF作成キット', '自分の写真で作った、パラパラ切り替わるアニメーションGIFです。', ITEM_SHARE_BASE + '#tool-gifkit');
+  }
+  function gkShare(openUrl, sharedMsg, fallbackMsg) {
+    var t = gkText();
+    if (!gifBlob) {
+      copyTextAuto(t);
+      window.open(openUrl(t), '_blank', 'noopener');
+      setStatus('まだGIFを作っていないため、投稿文だけを準備しました。先に「GIFを作る」でGIFを作ると、そのファイルも一緒に共有できます。');
+      return;
+    }
+    shareBlobOrFallback(gifBlob, 'osaka-fukushuto.gif', t, {
+      onShared: function () { setStatus(sharedMsg); },
+      onAbort: function () { setStatus('共有はキャンセルされました。'); },
+      fallback: function () {
+        downloadBlob(gifBlob, 'osaka-fukushuto.gif');
+        copyTextAuto(t);
+        window.open(openUrl(t), '_blank', 'noopener');
+        setStatus(fallbackMsg);
+      }
+    });
+  }
+  var gx = document.getElementById('gk-x-share');
+  if (gx) gx.addEventListener('click', function () {
+    gkShare(function (t) { return xIntentUrl(t); },
+      '共有シートを開きました。Xなどの送り先では、GIFと投稿文が入った状態で開きます。',
+      'GIFを保存し、投稿文が入った状態でXの投稿画面を開きました。手順：①GIFはこの端末に保存されています ②投稿画面の写真アイコンから、保存したGIFを選んで添付してください（投稿文は念のためコピーもしてあります）。');
+  });
+  var gi = document.getElementById('gk-ig-share');
+  if (gi) gi.addEventListener('click', function () {
+    gkShare(function () { return 'https://www.instagram.com/'; },
+      '共有シートを開きました。Instagramでは、GIFとキャプションが入った状態で開きます。',
+      'GIFを保存し、キャプションをコピーしてInstagramを開きました。保存したGIFを選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+  });
+  var gt = document.getElementById('gk-tt-share');
+  if (gt) gt.addEventListener('click', function () {
+    gkShare(function () { return TIKTOK_URL; },
+      '共有シートを開きました。TikTokでは、GIFとキャプションが入った状態で開きます。',
+      'GIFを保存し、キャプションをコピーしてTikTokを開きました。保存したGIFを選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+  });
 })();
 </script>
 <script>
