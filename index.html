@@ -358,6 +358,8 @@
         width: 100%; max-width: 300px; height: auto; margin: 0 auto; display: block;
         border-radius: 50%; box-shadow: var(--shadow); background: #fff;
       }
+      .hero { overflow-x: clip; }
+      @media (max-width: 480px) { .ring-swirl { max-width: 250px; } }
       @media (prefers-reduced-motion: no-preference) {
         .ring-swirl { animation: spin 40s linear infinite; }
       }
@@ -659,6 +661,13 @@
       }
       .official-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
       .official-card p { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
+      .gov-emblem { width: 92px; height: 92px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin-bottom: 12px; }
+      .kawaranai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 720px) { .kawaranai-grid { grid-template-columns: 1fr; } }
+      .kawaranai-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; border-top: 6px solid var(--green); }
+      .kawaranai-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+      .kawaranai-card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      #kawaranai { border-top-color: #357a0d; }
 
       /* フッター */
       footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); }
@@ -1213,6 +1222,7 @@
       .summary30-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .share-btn.img { background: var(--green); color: #fff; border: none; cursor: pointer; font: inherit; }
       .share-btn.ig { background: #a6266d; border-color: #a6266d; color: #fff; cursor: pointer; font: inherit; }
+      .share-btn.tt { background: #161823; border-color: #161823; color: #fff; cursor: pointer; font: inherit; }
       .tool-actions .share-status, .summary30-actions + .share-status { flex: 1 1 100%; }
       .share-status-auto { font-size: 0.88rem; color: var(--ink-soft); margin: 8px 0 0; }
       .share-status-auto:empty { display: none; }
@@ -1310,6 +1320,7 @@
       <div class="wrap">
         <a class="navlink" href="#concept">構想の中身</a>
         <a class="navlink" href="#jisseki">実績と課題</a>
+        <a class="navlink" href="#kawaranai">変わらないこと</a>
         <a class="navlink navlink-qa" href="#qa">よくある質問と答え（Q&amp;A）</a>
         <a class="navlink" href="#staff">職員はどうなる？</a>
         <a class="navlink" href="#glossary">言葉の解説</a>
@@ -1533,9 +1544,10 @@
           <a class="share-btn line" id="summary30-line" target="_blank" rel="noopener"><span>LINEで送る</span></a>
           <button type="button" class="share-btn copy share-copy" id="summary30-copy"><span>文面をコピー</span></button>
           <button type="button" class="share-btn ig" id="summary30-ig"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
         </div>
         <p class="share-status" id="summary30-status" aria-live="polite"></p>
-        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。X・Instagramの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagramは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋Instagramを開きます。</p>
+        <p class="note-small">画像で保存すると、渦巻きの輪とまとめ文が入ったカード画像（1200×630）を作れます。X・Instagram・TikTokの投稿文は、マンガ・動画の紹介投稿と同じ型（簡単な文章＋リンク＋ハッシュタグ）で作られます。Instagram・TikTokは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋アプリを開きます。</p>
         <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
       </div>
 
@@ -1953,12 +1965,75 @@
       </section>
 
       <!-- よくある質問と答え -->
+      <!-- 変わらないこと（不安解消のまとめ） -->
+      <section id="kawaranai">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">安心</span>
+          <h2>変わらないこと ― 暮らしは、今のまま続きます</h2>
+          <p>特別区になっても、毎日の暮らしの土台は変わりません。不安の大きい点を、協定書案と公式情報で確認できた範囲でまとめました。「協定書案では」と書いたものは、2026年の協定書案に基づく内容です。確認できないことは、ここには入れていません。</p>
+        </div>
+        <div class="kawaranai-grid">
+          <article class="kawaranai-card reveal" id="kawaranai-1">
+            <h3>窓口は、今の区役所の場所のまま</h3>
+            <p>協定書案では、今の24行政区は「地域自治区」として残り、事務所は今の区役所の場所のままです。手続きの窓口が急に遠くなることはありません。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-2">
+            <h3>引っ越しは不要</h3>
+            <p>住む場所はそのままです。変わるのは住所の「表記」だけで、今の区名も住所の中に残ります（協定書案で示された方針）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-3">
+            <h3>住民票や証明書の手続き</h3>
+            <p>住民票・戸籍などの窓口手続きは、今の区役所（地域自治区の事務所）で、これまで通り続けられます（協定書案）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-4">
+            <h3>市民税は廃止されない</h3>
+            <p>税金がなくなるわけではありません。個人市民税は特別区の税として残り、住んでいる特別区に納めます。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-5">
+            <h3>ごみ収集</h3>
+            <p>ごみの収集のような毎日の身近なサービスは、特別区が担う仕事です。暮らしに近いサービスは、身近な自治体が続けます（協定書案の事務分担）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-6">
+            <h3>保育所・子育て支援</h3>
+            <p>保育所の入所手続きの窓口は、今の区役所のままです。子育て支援など身近なサービスは、特別区が担います（協定書案）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-7">
+            <h3>学校</h3>
+            <p>通っている小・中学校がなくなるわけではありません。学校は、特別区が担う身近な教育として続きます（協定書案の設計）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-8">
+            <h3>高齢者福祉・見守り</h3>
+            <p>高齢者の見守りなど、地域に密着した福祉サービスは、身近な特別区が担います（協定書案）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-9">
+            <h3>消防・救急</h3>
+            <p>119番への通報や救急の体制がなくなるわけではありません。消防は広域の仕事として大阪府が1つにまとめて担う設計で、サービスそのものは続きます（協定書案）。担当は府に移りますが、助けが必要なときに来てくれる仕組みは変わりません。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-10">
+            <h3>公園・図書館などの地域の施設</h3>
+            <p>公園や図書館などの地域の施設は、身近な特別区が担い、今ある施設がそのまま使えます（協定書案の設計）。</p>
+          </article>
+          <article class="kawaranai-card reveal" id="kawaranai-11">
+            <h3>選挙の投票所</h3>
+            <p>住民投票は選挙と同じ仕組みで行われ、投票所はこれまでの選挙と同じように地域の施設に設けられます。過去2回の住民投票でも、選挙と同じ投票所が使われました。</p>
+          </article>
+        </div>
+        <div class="tool-actions" style="margin-top: 18px;">
+          <button type="button" class="share-btn img" id="kawaranai-img"><span>一覧カードを画像で保存</span></button>
+          <button type="button" class="share-btn x x-post" id="kawaranai-x"><span>Xで投稿する</span></button>
+          <button type="button" class="share-btn ig" id="kawaranai-ig"><span>Instagram用に共有／保存</span></button>
+          <button type="button" class="share-btn tt" id="kawaranai-tt"><span>TikTok用に共有／保存</span></button>
+        </div>
+        <p class="share-status" id="kawaranai-status" aria-live="polite"></p>
+        <p class="note-small">「一覧カード」は、このセクションの要点を1枚（1200×630）にまとめた画像です。各項目のボタンからは、その項目だけを、マンガ・動画と同じ型の投稿文（簡単な文章＋リンク＋ハッシュタグ）で広められます。</p>
+      </section>
+
       <section id="qa">
         <div class="sec-head reveal">
           <span class="sec-tag" style="background: #b3402a;">Q&amp;A</span>
           <h2>よくある質問と答え（Q&amp;A）</h2>
           <p>「ほんまに大丈夫なん？」という疑問に、1つずつ答えます。事実の部分は2026年の協定書案・公式資料に基づき、考え方の部分は応援サイトとしての意見として書いています。</p>
-          <p>質問のタイトルを押すと、その答えが開きます（タイトル一覧は常に表示されます）。各Q&amp;Aには、XやInstagramで広めるためのシェアボタンも付けました。</p>
+          <p>質問のタイトルを押すと、その答えが開きます（タイトル一覧は常に表示されます）。各Q&amp;Aには、X・Instagram・TikTokで広めるためのシェアボタンも付けました（Q&amp;A画像カードを、そのまま画像つきで共有できます）。</p>
         </div>
         <div class="qa-list">
           <article id="qa-1" class="qa-card reveal">
@@ -2055,6 +2130,54 @@
             <p class="qa-answer"><span class="qa-badge a">答え</span><strong>いいえ、税金がなくなるわけではありません。</strong></p>
             <p>大阪市という自治体はなくなりますが、個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％（2023〜2025年度の平均での試算）は「財政調整交付金」として各特別区に配られ、区のサービスに使われます。変わるのは「納める相手と配られ方」で、税金そのものが廃止されるわけではありません。</p>
           </article>
+          <article id="qa-15" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「住民投票と選挙はどう違うの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>選挙は「誰がやるか」を選ぶもの、住民投票は「やるかどうか」を決めるものです。</strong></p>
+            <p>選挙では、知事や市長、議員といった「人」を選びます。一方、今回の住民投票で問われるのは、特別区を設置するかどうかという「制度の是非」そのものです。大都市地域における特別区の設置に関する法律では、特別区の設置には関係市町村での住民投票が必須とされています。賛成が多数なら設置へ進み、反対が多数なら設置されません。</p>
+          </article>
+
+          <article id="qa-16" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「住民投票では誰が投票できるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>大阪市の選挙人名簿に登録されている人が対象です。</strong></p>
+            <p>住民投票は公職選挙法の選挙の例によって行われるため、対象は大阪市に住み、選挙人名簿に登録されている人です。選挙人名簿には、日本国民で18歳以上、引き続き3か月以上大阪市に住所がある人などが登録されます。大阪市以外に住んでいる人は、この住民投票には投票できません。投票所や期日前投票などの詳しい案内は、投票日が近づいたら大阪市の公式情報で確認してください。</p>
+          </article>
+
+          <article id="qa-17" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「決まるまでの手続きはどうなっているの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>法定協議会で協定書を作り、両議会の可決を経て、最後は住民投票で決まります。</strong></p>
+            <p>流れは法律で決まっています。①大阪府と大阪市が共同で置く「特別区設置協議会（法定協議会）」が、特別区設置協定書を作ります（協定書案は2026年11月26日に法定協議会で決まりました）。②協定書は総務大臣へ報告され、国の法制上の措置が必要な事項については、総務大臣との協議・承認の手続きを経ます。③大阪府議会と大阪市議会の両方で協定書が可決される必要があります（2027年2月の予定）。④そのうえで、大阪市民による住民投票が行われます（2027年4月が目標）。⑤賛成が多数なら、大阪市と大阪府が共同で総務大臣に特別区の設置を申請し、政令で設置が定められて、2031年1月1日に特別区がスタートする予定です。</p>
+          </article>
+
+          <article id="qa-18" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「可決・否決はどう決まるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>住民投票で、賛成が有効投票の過半数を超えれば前に進みます。</strong></p>
+            <p>法律では、関係する全ての市町村の住民投票で過半数の賛成があったときに、特別区の設置を申請できるとされています。今回、投票するのは大阪市だけなので、大阪市の住民投票で賛成が有効投票の半数を超えれば設置へ進み、超えなければ特別区は設置されません。投票率が何％以上ないと成立しないという下限の決まりはありません。2015年・2020年の住民投票も、この仕組みで行われました。</p>
+          </article>
+
+          <article id="qa-19" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「特別区の区長はどうやって決まるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>住民の選挙で選ばれる「公選」になります。今の行政区の区長とは仕組みが違います。</strong></p>
+            <p>今の大阪市の行政区（24区）の区長は、市長が任命する職員で、選挙はありません。特別区になると、区長は住民の直接選挙で選ばれるようになります。あわせて、特別区議会の議員も住民の選挙で選ばれます（議員定数は4区あわせて70人・協定書案）。「誰が地域を率いるか」を住民が選べるようになることが、今の行政区との大きな違いです。</p>
+          </article>
+
+          <article id="qa-20" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「税金はどこに納めて、何に使われるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>身近なサービスの財源は特別区へ、広域の仕事の財源は府へ。役割分担に合わせて分かれます。</strong></p>
+            <p>個人市民税などは特別区の税となり、子育て・福祉・ごみ収集といった身近なサービスの財源になります。法人市民税や固定資産税などは大阪府の税となり、広域の仕事に使われますが、その収入の一部は「財政調整交付金」として各特別区に配られ、区のサービスの財源にも回ります（法人市民税・固定資産税など府に移る税収の約75％が交付金になるという協定書案の試算があります）。「どこに納めるか」は変わっても、税金が住民の暮らしのために使われる仕組みは続きます。税金がなくなるわけではない点は、「市民税も廃止ですか？」の項目もあわせてご覧ください。</p>
+          </article>
+
+          <article id="qa-21" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「特別区ごとに独自の施策はできるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>できます。特別区は基礎自治体として、条例を作り、地域に合わせた独自施策を行う権限があります。</strong></p>
+            <p>特別区には区議会があり、条例の制定や予算の決定ができます。そのため、地域の実情に合わせた独自の施策も可能です。東京の特別区では、渋谷区が2015年にパートナーシップ証明の条例を全国の自治体で初めて制定した例があります。大阪の4つの特別区でも、区ごとの特色ある施策が考えられます（具体的な施策は、各区の区長と区議会が決めていくものです）。</p>
+          </article>
+
+          <article id="qa-22" class="qa-card reveal">
+            <h3><span class="qa-badge q">質問</span>「今の行政区と比べて、特別区になると何が強みになるの？」</h3>
+            <p class="qa-answer"><span class="qa-badge a">答え</span><strong>「自分たちで選んで、自分たちで決められる」ことが強みです。</strong></p>
+            <p>今の行政区は、区長が市長の任命する職員で、区の議会も、独自の条例も予算もありません。特別区になると、①区長と区議会議員を選挙で選べる、②条例を作れる、③自分たちで予算を組める、④住民に近い場所で物事を決められる、という自治の仕組みがそろいます。広域の仕事は府に任せて効率化し、身近なことは自分たちで決める。その「決められる範囲」が広がることが、特別区の強みです（反対意見への答えは、「特別区の権限は『村以下』になるのでは？」の項目にまとめています）。</p>
+          </article>
+
         </div>
 
         <figure class="media-figure reveal">
@@ -2461,6 +2584,20 @@
             <p>協定書案や協議会の議事録など、大阪府・大阪市が公表している一次資料へのリンクです。正確な内容は、まずここで確かめてください。</p>
           </div>
         <div class="official-grid">
+          <div class="official-card reveal">
+            <img class="gov-emblem" src="assets/emblem-osaka-pref.png" alt="大阪府章（千成びょうたんを図案化した府章）" width="402" height="289" loading="lazy" />
+            <h3>大阪府 公式ホームページ</h3>
+            <p>大阪府庁の公式サイトです。府政の最新情報や、知事のプロフィール・発言はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/" target="_blank" rel="noopener">大阪府公式HPを見る</a>
+            <a class="btn btn-ghost" href="https://www.pref.osaka.lg.jp/o020020/hisho/tijiprofile/index.html" target="_blank" rel="noopener">知事のプロフィール</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="gov-emblem" src="assets/emblem-osaka-city.jpg" alt="大阪市章（澪標を図案化した市章）" width="397" height="399" loading="lazy" />
+            <h3>大阪市 公式ホームページ</h3>
+            <p>大阪市役所の公式サイトです。市政の最新情報や、市長のプロフィール・会見はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/" target="_blank" rel="noopener">大阪市公式HPを見る</a>
+            <a class="btn btn-ghost" href="https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000013641.html" target="_blank" rel="noopener">市長のプロフィール</a>
+          </div>
                     <div class="official-card reveal">
             <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
             <h3>大阪市「副首都・大阪にふさわしい大都市制度協議会について」</h3>
@@ -2634,7 +2771,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">マンガ・動画・図解</span>
           <h2>マンガ・動画・図解でわかる大阪副首都構想</h2>
-          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品には、X・Instagram・文面コピー・保存のボタンを付けています。投稿文は「マンガで分かる大阪副首都構想📚」のように、簡単な文章＋その作品へのリンク＋ハッシュタグ3つの型で作られます。</p>
+          <p>文章だけでは伝わりにくい構想のポイントを、マンガ・動画・動く図解（GIF）で紹介します。各作品には、X・Instagram・TikTok・文面コピー・保存のボタンを付けています。投稿文は「マンガで分かる大阪副首都構想📚」のように、簡単な文章＋その作品へのリンク＋ハッシュタグ3つの型で作られます。</p>
         </div>
 
         <div class="sub-block" id="manga">
@@ -2801,11 +2938,11 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>応援ツール <span class="new-badge">新着 11/29</span></h2>
-          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・動画輪っかメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。どの道具で作った画像にも、Xで投稿するボタンとInstagramボタンがあり、応援カード作成機と同じ型の、簡単な文章＋リンク＋ハッシュタグ入りの投稿文が付きます。</p>
+          <p>大阪副首都構想を広めるための道具です。投稿文ジェネレーターと輪っかフレームに加えて、フレームメーカー・動画輪っかメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・スマホ壁紙メーカー・印刷用チラシ・応援カード作成機・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカーが入りました。画像カード作成機は応援カード作成機に統合しました（テーマ別の文案は、応援カード作成機の「文案を自動生成」で選べます）。各道具は名前（見出し）だけを一覧表示し、使いたい道具の「この道具を開く」ボタンを押すと中身が出てくる形式です。どの道具で作った画像にも、Xで投稿するボタンとInstagram・TikTokボタンがあり、応援カード作成機と同じ型の、簡単な文章＋リンク＋ハッシュタグ入りの投稿文が付きます。</p>
         </div>
         <div class="tool-gen reveal">
           <h3>SNS投稿文ジェネレーター</h3>
-          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagramで共有するボタンが付きます。</p>
+          <p>テーマを選んで「文章を作る」を押すと、大阪副首都構想で良くなることを伝える投稿文が作られます。押すたびに文章が変わります。そのままXに投稿するか、Instagram・TikTok用にコピーして開くこともできます。テーマに合った図解GIFにも、Instagram・TikTokで共有するボタンが付きます。</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
           <button type="button" class="btn btn-primary gen-btn" id="gen-btn">文章を作る</button>
           <div class="gen-output">
@@ -2831,6 +2968,7 @@
             <div class="item-actions">
               <a class="share-btn x" id="ringtool-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
               <button type="button" class="share-btn ig" id="ringtool-ig"><span>Instagram用にコピー</span></button>
+          <button type="button" class="share-btn tt" id="ringtool-tt"><span>TikTok用にコピーして開く</span></button>
               <button type="button" class="share-btn copy share-copy" id="ringtool-copy"><span>文面をコピー</span></button>
             </div>
             <p class="share-status" id="ringtool-status" aria-live="polite"></p>
@@ -2847,6 +2985,7 @@
             <button type="button" class="btn btn-primary" id="frame-download" disabled>PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="frame-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="frame-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="frame-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="frame-share-status" aria-live="polite"></p>
         </div>
@@ -2902,6 +3041,7 @@
             <button type="button" class="btn btn-primary" id="vr-export">輪っか付き動画を書き出す</button>
             <button type="button" class="share-btn x x-post" id="vr-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="vr-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="vr-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="vr-status" aria-live="polite"></p>
           <div id="vr-result" hidden>
@@ -2934,6 +3074,7 @@
           <div class="tool-actions" id="checker-actions">
             <a class="share-btn x" id="checker-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
             <button type="button" class="share-btn ig" id="checker-ig"><span>Instagram用にコピー</span></button>
+          <button type="button" class="share-btn tt" id="checker-tt"><span>TikTok用にコピーして開く</span></button>
             <button type="button" class="share-btn copy share-copy" id="checker-copy"><span>文面をコピー</span></button>
           </div>
           <p class="share-status" id="checker-status" aria-live="polite"></p>
@@ -2965,6 +3106,7 @@
           <div class="tool-actions">
             <a class="share-btn x" id="countdown-x" target="_blank" rel="noopener"><span>Xで広める</span></a>
             <button type="button" class="share-btn ig" id="countdown-ig"><span>Instagram用にコピー</span></button>
+          <button type="button" class="share-btn tt" id="countdown-tt"><span>TikTok用にコピーして開く</span></button>
             <button type="button" class="share-btn copy share-copy" id="countdown-copy"><span>文面をコピー</span></button>
           </div>
           <p class="share-status" id="countdown-status" aria-live="polite"></p>
@@ -2979,6 +3121,7 @@
           <div class="tool-actions">
             <a class="share-btn x" id="quiz-x" target="_blank" rel="noopener" hidden><span>結果をXでシェア</span></a>
             <button type="button" class="share-btn ig" id="quiz-ig" hidden><span>Instagram用にコピー</span></button>
+            <button type="button" class="share-btn tt" id="quiz-tt" hidden><span>TikTok用にコピーして開く</span></button>
           </div>
           <p class="share-status" id="quiz-status" aria-live="polite"></p>
         </div>
@@ -3090,10 +3233,12 @@
             <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="poster-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="poster-ig-share"><span>Instagram用に共有／保存</span></button>
+          <button type="button" class="share-btn tt" id="poster-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="poster-share-status" aria-live="polite"></p>
           <p class="note-small">※「Xで投稿する」：対応している環境では、共有シートから画像と投稿文をそのままXの投稿作成画面へ渡せます（あとは投稿ボタンを押すだけです）。非対応の環境では、画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きます。その場合は、投稿画面で保存した画像を添付してください。</p>
           <p class="note-small">※「Instagram用に共有／保存」：InstagramにはWebから直接投稿する仕組みがないため、対応している環境では共有シートでInstagramアプリへ画像とキャプションを渡し、非対応の環境では画像を保存し、キャプションをコピーしてInstagramを開きます（保存した画像を選んで、キャプションを貼り付けて投稿してください）。</p>
+          <p class="note-small">※「TikTok用に共有／保存」：TikTokにもWebから直接投稿する仕組みがないため、対応している環境では共有シートでTikTokアプリへ画像とキャプションを渡し、非対応の環境では画像を保存し、キャプションをコピーしてTikTokを開きます（保存した画像を選んで、キャプションを貼り付けて投稿してください）。</p>
           <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
         </div>
 
@@ -3123,6 +3268,7 @@
             <button type="button" class="btn btn-primary" id="cdimg-download">PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="cdimg-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="cdimg-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="cdimg-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="cdimg-share-status" aria-live="polite"></p>
           <p class="note-small">※ 2027年4月11日は目標日です。正式な投票日は今後決まります。</p>
@@ -3163,13 +3309,14 @@
             <button type="button" class="btn btn-primary" id="reason-download">PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="reason-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="reason-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="reason-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="reason-share-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
-          <p>「よくある質問と答え（Q&amp;A）」の全14項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
+          <p>「よくある質問と答え（Q&amp;A）」の全22項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます。保存して、SNSの投稿にそのまま添付できます。要約は、このサイトのQ&amp;Aの答えを短くしたもので、新しい主張や数字は足していません。</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
@@ -3180,6 +3327,7 @@
             <button type="button" class="btn btn-primary" id="qacard-download">PNGで保存</button>
             <a class="share-btn x" id="qacard-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
             <button type="button" class="share-btn ig" id="qacard-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="qacard-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="qacard-share-status" aria-live="polite"></p>
         </div>
@@ -3220,6 +3368,7 @@
             <button type="button" class="btn btn-primary" id="header-download">PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="header-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="header-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="header-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="header-share-status" aria-live="polite"></p>
         </div>
@@ -3252,6 +3401,7 @@
             <button type="button" class="btn btn-primary" id="wp-download">PNGで保存</button>
             <button type="button" class="share-btn x x-post" id="wp-x-post"><span>Xで投稿する</span></button>
             <button type="button" class="share-btn ig" id="wp-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="wp-tt-share"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="wp-share-status" aria-live="polite"></p>
         </div>
@@ -3263,6 +3413,7 @@
             <a class="btn btn-primary" href="assets/flyer-a4.png" download="osaka-fukushuto-flyer.png">チラシをダウンロード（PNG）</a>
             <a class="share-btn x" id="flyer-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
             <button type="button" class="share-btn ig" id="flyer-ig"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="flyer-tt"><span>TikTok用に共有／保存</span></button>
           </div>
           <p class="share-status" id="flyer-status" aria-live="polite"></p>
         </div>
@@ -3298,7 +3449,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">SHARE</span>
           <h2>テーマ別に、SNSで広める</h2>
-          <p>テーマを選ぶと、そのテーマの要点と、SNS投稿の文案が表示されます。Xでそのまま投稿するか、Instagram用に文案をコピーして開くこともできます。リンク先は公式サイトです。</p>
+          <p>テーマを選ぶと、そのテーマの要点と、SNS投稿の文案が表示されます。Xでそのまま投稿するか、Instagram・TikTok用に文案をコピーして開くこともできます。リンク先は公式サイトです。</p>
         </div>
         <div class="share-tabs" id="share-tabs" role="group" aria-label="テーマ一覧"></div>
         <div class="share-panel reveal">
@@ -3427,6 +3578,11 @@
         <p>このサイトは、大阪副首都構想・大阪都構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で、動きは報道で追い、意見は公式アンケートから届けられます。</p>
         <p class="note-small">各セクションは、見出しの下にある大きな「内容を開く」ボタンで開いて読めます。</p>
         <div class="hub-links">
+          <a class="hub-link" href="#kawaranai">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <strong>変わらないこと</strong>
+            <span>窓口・住所・税金・身近なサービスは、今のまま続きます</span>
+          </a>
           <a class="hub-link" href="#gov">
             <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
             <strong>大阪府・大阪市の公式情報</strong>
@@ -3454,23 +3610,30 @@
           </a>
         </div>
         <div class="hub-sns">
-          <h3>知事・市長の公式SNS</h3>
-          <p>大阪副首都構想を進める大阪府知事と大阪市長の公式アカウントです。日々の発信はこちらから追えます。</p>
+          <h3>知事・市長の公式リンク集</h3>
+          <p>大阪副首都構想を進める大阪府知事と大阪市長の公式リンクです。公式ホームページ・公式SNS・府市の公式プロフィールページをまとめました（本人の公式サイトや府・市の公式ページで確認できたものだけを載せています）。</p>
           <div class="hub-sns-grid">
             <div class="hub-sns-card">
               <img class="hub-sns-photo" src="assets/portrait-yoshimura.jpg" alt="吉村洋文 大阪府知事の顔写真" width="395" height="515" loading="lazy" /><br /><strong>吉村洋文 大阪府知事</strong>
               <div class="hub-sns-links">
+                <a href="https://www.yoshimura-hirofumi.com/" target="_blank" rel="noopener">公式HP</a>
                 <a href="https://www.youtube.com/@yoshimura-hirofumi" target="_blank" rel="noopener">YouTube</a>
                 <a href="https://x.com/hiroyoshimura" target="_blank" rel="noopener">X</a>
                 <a href="https://www.instagram.com/yoshimurahirofumi" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.tiktok.com/@yoshimura_hirofumi" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://www.facebook.com/p/Hirofumi-Yoshimura-100006063990187/" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.pref.osaka.lg.jp/o020020/hisho/tijiprofile/index.html" target="_blank" rel="noopener">大阪府「知事プロフィール」</a>
               </div>
             </div>
             <div class="hub-sns-card">
               <img class="hub-sns-photo" src="assets/portrait-yokoyama.jpg" alt="横山英幸 大阪市長の顔写真" width="500" height="667" loading="lazy" /><br /><strong>横山英幸 大阪市長</strong>
               <div class="hub-sns-links">
+                <a href="https://yokoyama-hideyuki.jp/" target="_blank" rel="noopener">公式HP</a>
                 <a href="https://youtube.com/@hideishin" target="_blank" rel="noopener">YouTube</a>
                 <a href="https://x.com/yokoyama_hide" target="_blank" rel="noopener">X</a>
                 <a href="https://www.instagram.com/yokoyama_hideyuki" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.ameba.jp/profile/ameba/yokoyama-hideyuki/" target="_blank" rel="noopener">公式ブログ（Ameba）</a>
+                <a href="https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000013641.html" target="_blank" rel="noopener">大阪市「市長プロフィール」</a>
               </div>
             </div>
           </div>
@@ -3490,6 +3653,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.14：TikTok共有をサイト全体に追加しました（X・Instagramと同じ場所にTikTokボタンを置き、対応環境では共有シートで動画・画像とキャプションを渡し、非対応環境では保存＋キャプションコピー＋TikTokを開く形。投稿文はマンガ・動画と同じ型で、先頭に空行が入る不具合もあわせて修正し、Xボタンは押してその場で投稿直前まで進む形にそろえました）。Q&amp;Aに選挙・住民投票の手続き／区長の決まり方／税金の使い道／独自施策／特別区の強みなど8項目を追加（全22項目）。Q&amp;Aの前には、窓口・住所・税金・身近なサービスの継続をまとめた「変わらないこと」セクション（項目ごとのシェアと一覧カード画像つき）を新設。公式リンク集には、大阪府・大阪市の公式ホームページ（府章・市章の画像つき、府→市の順）と、吉村洋文知事・横山英幸市長の公式リンク（公式HP・TikTok・Facebook・公式ブログ・府市のプロフィールページなど、公式に確認できたもの）を追加しました</li>
             <li>2026年11月30日 ― v3.13：動画の輪っかを差し替えました。冒頭と最後に出る真ん中の輪っか（5色の区切り輪）を、青・緑・オレンジの3色の渦巻きに変更し、輪っかは真ん中の1つだけにしました（v3.12で足した右上の輪っかは廃止）。ポスター画像の真ん中の輪っかも同じ渦巻きに差し替え済みです。あわせて、縦スクロールを減らすため、Q&amp;A（全14問）・3つのビジョン・未来の大阪ギャラリー・世代で見る・家族で話すネタ集・市内のプロジェクトを、マンガ・動画と同じ「タイトル一覧（常時表示）＋選んだ項目だけ表示」のビューア形式に統一し、各項目にX／Instagramのシェアボタンを付けました（Q&amp;AのInstagram共有は、その項目のQ&amp;A画像カードを渡します）。実績カード（二重行政の実例・維新の改革実績）は横並びのまま、項目ごとのシェアだけ追加。内容は減らしていません</li>
             <li>2026年11月30日 ― v3.12：動画の輪っかを、写真と同じ仕様に揃えました。輪っかは「青・緑・オレンジの3色の渦巻き」に統一し（写真用フレームの説明も3色表記に統一）、サイト内の自作動画では右上の輪っかが再生に合わせてくるくる回り、止めると止まるようにしました。あわせて応援ツールに「動画輪っかメーカー」を追加：サイト内の動画か自分の動画を選び、大きさ・位置・速さを決めて書き出すと、回転する輪っかを焼き込んだ動画ファイル（対応環境ではMP4／それ以外はWebM）を作れます。動画ビューアの各動画にも「輪っか付きで書き出す」ボタンを付けました</li>
             <li>2026年11月30日 ― v3.11：Instagram共有と「簡単な文章＋ハッシュタグ」の投稿文を、サイト全体に広げました。マンガ・動画・図解GIF・家族で話すネタ集・テーマ別シェア・30秒まとめ・報道記事のシェア行・SNS投稿文ジェネレーター（GIF付き）にInstagramボタンを追加し、応援フレームメーカー・暮らしチェッカー・住民投票カウントダウン・クイズ・文面コピペ集・カウントダウン画像メーカー・「私が賛成な理由」カード・Q&amp;A画像カード・SNSヘッダー画像メーカー・スマホ壁紙メーカー・印刷用チラシ・輪っかフレームにも、同じ型の投稿文で使えるXボタンとInstagramボタンを追加。投稿文はマンガ・動画の紹介投稿と同じ型（1行目「〜で分かる大阪副首都構想」＋2行目「応援サイト（非公式）で〜中！」＋紹介1文＋「〜はこちら👇」＋リンク＋ハッシュタグ3つ）に統一し、画像を作る道具は応援カード作成機と同じ型にそろえました。Instagramは、対応環境では共有シートで画像とキャプションをアプリへ渡し、非対応の環境では画像保存＋キャプションコピー＋Instagramを開く形です（Webから直接投稿する仕組みがないため）</li>
@@ -3535,11 +3699,13 @@
             <li>実績スライド「Osaka Metro（地下鉄の民営化）」の写真 ― 撮影：Tokumeigakarinoaoshima／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
             <li>実績スライド「財政の健全化」（大阪市役所）の写真 ― 撮影：螺钉／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
             <li>図「4つの特別区の区割り」の原図 ― Lincun『政令市区画図 27100』／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0（データ：国土交通省 国土数値情報）</li>
+            <li>大阪府章 ― 提供：Ryo（利用者提供の画像）。府章は1968年制定で、Wikimedia Commonsの同図版「Emblem of Osaka Prefecture.svg」はパブリックドメイン（PD-Japan-organization）として公開されています</li>
+            <li>大阪市章 ― 提供：Ryo（利用者提供の画像）。市章は1894年制定（澪標）で、Wikimedia Commonsの同図版「Emblem of Osaka, Osaka.svg」はパブリックドメインとして公開されています</li>
             <li>吉村洋文 大阪府知事の顔写真 ― 撮影：Noukei314／出典：<a href="https://commons.wikimedia.org/wiki/File:Hirofumi_Yoshimura_2022-6-26.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：CC BY-SA 4.0（顔まわりをトリミングして使用）</li>
             <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.13</p>
+        <p class="version">バージョン v3.14</p>
       </div>
     </footer>
 
@@ -3849,6 +4015,7 @@
             xa.innerHTML = ICON_X + '<span>' + (kind === 'gif' ? 'Xで広める' : 'Xでシェア') + '</span>';
             actions.appendChild(xa);
             actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), shareText, actions));
+            actions.appendChild(makeTtFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), shareText, actions));
             actions.appendChild(makeCaptionCopyButton(shareText));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
@@ -3890,6 +4057,11 @@
          画像保存＋キャプションコピー＋Instagramを開く形にします。
          文章だけの場所では、キャプションをコピーしてInstagramを開きます。 */
       var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>';
+      var ICON_TT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.5-2.6 5.8-5.7 5.8A5.4 5.4 0 0 1 5.2 15c0-3.2 2.8-5.6 6.1-5.3v3.1c-1.6-.4-3 .7-3 2.2 0 1.4 1.1 2.4 2.5 2.4 1.5 0 2.6-1.1 2.6-2.7V3h3.2z"/></svg>';
+      var TIKTOK_URL = 'https://www.tiktok.com/';
+      /* 投稿文の先頭に入った改行・空白を取り除く（Xシェアで1行目が空行になる不具合の修正）。
+         投稿文の組み立て・コピー・Web Share の全経路で共通して通します。 */
+      function cleanShareText(s) { return String(s == null ? '' : s).replace(/^\uFEFF/, '').replace(/^\s+/, ''); }
       var POST_HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
       function resolveText(t) { return typeof t === 'function' ? t() : t; }
       function contentPostText(kind, intro, url) {
@@ -3904,6 +4076,7 @@
           quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
           checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
           qa: ['Q&A', '💡', '応援サイト（非公式）でQ&Aを公開中！', 'Q&Aはこちら'],
+          kawaranai: ['変わらないこと', '✅', '応援サイト（非公式）で「変わらないこと」を公開中！', '「変わらないこと」はこちら'],
           vision: ['ビジョン', '🌱', '応援サイト（非公式）で、3つのビジョンを公開中！', 'ビジョンはこちら'],
           generation: ['世代別の話', '👥', '応援サイト（非公式）で、世代別の良くなることを公開中！', '世代別の話はこちら'],
           gallery: ['未来の大阪ギャラリー', '📷', '応援サイト（非公式）で、未来の大阪ギャラリーを公開中！', 'ギャラリーはこちら'],
@@ -3912,12 +4085,13 @@
           generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
         };
         var m = meta[kind] || meta.generic;
-        return [m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n');
+        return cleanShareText([m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n'));
       }
       function toolPostText(tool, intro, url) {
-        return [tool + 'で広げよう、大阪副首都構想📣', '応援サイト（非公式）の' + tool + 'で作りました！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n');
+        return cleanShareText([tool + 'で広げよう、大阪副首都構想📣', '応援サイト（非公式）の' + tool + 'で作りました！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n'));
       }
       function copyTextAuto(text) {
+        text = cleanShareText(text);
         function fb() {
           var ta = document.createElement('textarea');
           ta.value = text;
@@ -3944,6 +4118,7 @@
         st.textContent = msg;
       }
       function shareBlobOrFallback(blob, filename, text, opts) {
+        text = cleanShareText(text);
         opts = opts || {};
         var file = null;
         try { file = new File([blob], filename, { type: blob.type || 'image/png' }); } catch (e) { file = null; }
@@ -4019,12 +4194,78 @@
         });
         return b;
       }
+      function makeTtTextButton(text, statusHost, label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn tt';
+        b.innerHTML = ICON_TT + '<span>' + (label || 'TikTok用にコピーして開く') + '</span>';
+        b.addEventListener('click', function () {
+          copyTextAuto(resolveText(text));
+          window.open(TIKTOK_URL, '_blank', 'noopener');
+          setShareStatusAfter(statusHost, 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+        });
+        return b;
+      }
+      function makeTtFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn tt';
+        b.innerHTML = ICON_TT + '<span>TikTok用に共有／保存</span>';
+        b.addEventListener('click', function () {
+          var tx = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) {
+              copyTextAuto(tx);
+              window.open(TIKTOK_URL, '_blank', 'noopener');
+              setShareStatusAfter(statusHost, 'キャプションをコピーしてTikTokを開きました。動画や画像を選んで、キャプションを貼り付けて投稿してください。');
+              return;
+            }
+            shareBlobOrFallback(blob, filename, tx, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。TikTokでは、動画／画像とキャプションが入った状態で開きます。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(tx);
+                window.open(TIKTOK_URL, '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '動画／画像を保存し、キャプションをコピーしてTikTokを開きました。保存した動画／画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+              }
+            });
+          });
+        });
+        return b;
+      }
+      /* Xに画像つきで一発シェアするボタン：押すとその場で共有シート（画像＋投稿文）か、
+         非対応環境では画像保存＋投稿文コピー＋文面入りの投稿画面までを1回の操作で行います。 */
+      function makeXFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn x';
+        b.innerHTML = ICON_X + '<span>Xで画像つきシェア</span>';
+        b.addEventListener('click', function () {
+          var tx = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(cleanShareText(tx)), '_blank', 'noopener'); return; }
+            shareBlobOrFallback(blob, filename, tx, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Xでは、画像と投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(tx);
+                window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(cleanShareText(tx)), '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '画像を保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
+              }
+            });
+          });
+        });
+        return b;
+      }
       /* canvas系の道具（応援カード作成機と同じ挙動）：
          Xボタン＝対応環境では画像＋投稿文を共有シートで投稿作成画面へ、
          非対応では画像保存＋投稿文コピー＋文面入りの投稿画面を開く。
          Instagramボタン＝対応環境では共有シートでアプリへ、
          非対応では画像保存＋キャプションコピー＋Instagramを開く。 */
-      function wireCanvasShare(xBtn, igBtn, statusEl, canvas, filename, getText) {
+      function wireCanvasShare(xBtn, igBtn, statusEl, canvas, filename, getText, ttBtn) {
+        if (!ttBtn && igBtn && igBtn.id) ttBtn = document.getElementById(igBtn.id.replace('ig', 'tt'));
         function go(openUrl, sharedMsg, fallbackMsg) {
           var t = resolveText(getText);
           canvas.toBlob(function (blob) {
@@ -4051,9 +4292,15 @@
             '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。',
             '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
         });
+        if (ttBtn) ttBtn.addEventListener('click', function () {
+          go(function () { return TIKTOK_URL; },
+            '共有シートを開きました。TikTokでは、画像とキャプションが入った状態で開きます。',
+            '画像を保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+        });
       }
 
       function makeShareRow(text, url, opts) {
+        text = cleanShareText(text);
         opts = opts || {};
         var row = document.createElement('div');
         row.className = 'share-row' + (opts.small ? ' small' : '');
@@ -4087,6 +4334,7 @@
         row.appendChild(line);
 
         row.appendChild(makeIgTextButton(text + '\n' + url + '\n' + POST_HASHTAGS, row, 'Instagram用にコピー'));
+        row.appendChild(makeTtTextButton(text + '\n' + url + '\n' + POST_HASHTAGS, row, 'TikTok用にコピーして開く'));
 
         var copy = document.createElement('button');
         copy.type = 'button';
@@ -4140,6 +4388,7 @@
         row.appendChild(x);
 
         row.appendChild(makeIgTextButton(text, row, 'Instagram用にコピー'));
+        row.appendChild(makeTtTextButton(text, row, 'TikTok用にコピーして開く'));
         row.appendChild(makeCaptionCopyButton(text));
 
         slot.appendChild(row);
@@ -4305,6 +4554,7 @@
             mx.innerHTML = ICON_X + '<span>Xでシェア</span>';
             mActions.appendChild(mx);
             mActions.appendChild(makeIgFileButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions));
+            mActions.appendChild(makeTtFileButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions));
             mActions.appendChild(makeCaptionCopyButton(mText));
             var mdl = document.createElement('a');
             mdl.className = 'share-btn dl';
@@ -4397,6 +4647,7 @@
             xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
             actions.appendChild(xa);
             actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
+            actions.appendChild(makeTtFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
             actions.appendChild(makeCaptionCopyButton(text));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
@@ -4469,6 +4720,7 @@
             xa.innerHTML = ICON_X + '<span>Xで広める</span>';
             actions.appendChild(xa);
             actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
+            actions.appendChild(makeTtFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
             actions.appendChild(makeCaptionCopyButton(text));
             var dl = document.createElement('a');
             dl.className = 'share-btn dl';
@@ -4714,6 +4966,9 @@
               var igb = makeIgFileButton(function (cb) { urlBlob(gifDl.getAttribute('href'), cb); }, 'osaka-fukushuto.gif', function () { return textEl.textContent + '\n' + OFFICIAL_SHARE_URL; }, gifActions);
               igb.classList.add('ig-gen');
               gifActions.appendChild(igb);
+              var ttb = makeTtFileButton(function (cb) { urlBlob(gifDl.getAttribute('href'), cb); }, 'osaka-fukushuto.gif', function () { return textEl.textContent + '\n' + OFFICIAL_SHARE_URL; }, gifActions);
+              ttb.classList.add('tt-gen');
+              gifActions.appendChild(ttb);
             }
           }
           actions.innerHTML = '';
@@ -4739,6 +4994,7 @@
           copy.setAttribute('data-orig', copy.innerHTML);
           actions.appendChild(copy);
           actions.appendChild(makeIgTextButton(text + '\n' + OFFICIAL_SHARE_URL, actions, 'Instagram用にコピー'));
+          actions.appendChild(makeTtTextButton(text + '\n' + OFFICIAL_SHARE_URL, actions, 'TikTok用にコピーして開く'));
         }
         GEN_THEMES.forEach(function (t, i) {
           var b = document.createElement('button');
@@ -4817,6 +5073,7 @@
           copy.setAttribute('data-orig', copy.innerHTML);
           actions.appendChild(copy);
           actions.appendChild(makeIgTextButton(t.text + '\n' + OFFICIAL_SHARE_URL, actions, 'Instagram用にコピー'));
+          actions.appendChild(makeTtTextButton(t.text + '\n' + OFFICIAL_SHARE_URL, actions, 'TikTok用にコピーして開く'));
           var tabs = tabsWrap.querySelectorAll('.share-tab');
           tabs.forEach(function (tb, i) {
             tb.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
@@ -4902,6 +5159,7 @@ var INDEX = [
 { label: '何が変わる？（特別区・区割り・区役所）', keys: '特別区 区割り 区役所 変わる 淀川区 北区 中央区 天王寺区 窓口', target: 'change'},
 { label: '大阪の実績と課題（給食・万博・財政）', keys: '実績 課題 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
 { label: 'よくある質問と答え', keys: '質問 疑問 批判 反対 心配 デメリット', target: 'qa'},
+{ label: '変わらないこと（窓口・住所・税金・サービス）', keys: '変わらない 安心 窓口 住所 引っ越し 税金 ごみ 図書館 学校 保育 消防 救急 投票所 サービス', target: 'kawaranai'},
 { label: '職員はどうなる？（行き先・給与）', keys: '職員 給与 クビ 解雇 リストラ 配置 行き先 人事 手当 経過措置', target: 'staff'},
 { label: '言葉の解説（用語集）', keys: '用語 意味 わからない 言葉 解説', target: 'glossary'},
 { label: '用語：住民投票', keys: '住民投票 投票 決める 一票', target: 'glossary'},
@@ -5037,6 +5295,48 @@ if (status30) status30.textContent = '画像を保存し、キャプションを
 }, 'image/png');
 });
 });
+var ttBtn30 = document.getElementById('summary30-tt');
+var status30 = document.getElementById('summary30-status');
+if (ttBtn30) ttBtn30.addEventListener('click', function () {
+var canvas = document.createElement('canvas');
+canvas.width = 1200; canvas.height = 630;
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+loadImgCached('assets/ring-frame.png').then(function (ring) {
+ctx.drawImage(ring, 760, 105, 420, 420);
+ctx.fillStyle = '#00693a';
+ctx.font = '700 40px "M PLUS Rounded 1c", sans-serif';
+ctx.fillText('30秒まとめ', 60, 105);
+ctx.fillStyle = '#1d2417';
+ctx.font = '700 43px "M PLUS Rounded 1c", sans-serif';
+var lines = [
+'大阪市を、4つの特別区に',
+'作り替える提案です。',
+'無駄をなくして、浮いた分を',
+'暮らしに返します。',
+'窓口は今の区役所のまま。',
+'決めるのは2027年4月（予定）の',
+'住民投票です。'
+];
+lines.forEach(function (ln, i) { ctx.fillText(ln, 60, 185 + i * 56);});
+ctx.fillStyle = '#46523c';
+ctx.font = '400 25px "Noto Sans JP", sans-serif';
+ctx.fillText('大阪副首都構想 応援サイト（非公式）', 60, 580);
+canvas.toBlob(function (blob) {
+if (!blob) return;
+shareBlobOrFallback(blob, 'osaka-fukushuto-30sec.png', text, {
+onShared: function () { if (status30) status30.textContent = '共有シートを開きました。TikTokでは、画像とキャプションが入った状態で開きます。'; },
+onAbort: function () { if (status30) status30.textContent = '共有はキャンセルされました。'; },
+fallback: function () {
+downloadCanvas(canvas, 'osaka-fukushuto-30sec.png');
+copyTextAuto(text);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+if (status30) status30.textContent = '画像を保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
+}
+});
+}, 'image/png');
+});
+});
 })();
 
 /* ---------- 応援フレームメーカー ---------- */
@@ -5140,6 +5440,14 @@ var cst = document.getElementById('checker-status');
 if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
 });
 
+var checkerTt = document.getElementById('checker-tt');
+if (checkerTt) checkerTt.addEventListener('click', function () {
+copyTextAuto(checkerText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+var cst = document.getElementById('checker-status');
+if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
+});
+
 var city = document.getElementById('vote-city');
 var age = document.getElementById('vote-age');
 var vr = document.getElementById('vote-result');
@@ -5180,6 +5488,13 @@ window.open('https://www.instagram.com/', '_blank', 'noopener');
 var cst = document.getElementById('countdown-status');
 if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
 });
+var cdTt = document.getElementById('countdown-tt');
+if (cdTt) cdTt.addEventListener('click', function () {
+copyTextAuto(text);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+var cst = document.getElementById('countdown-status');
+if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
+});
 })();
 
 /* ---------- クイズ ---------- */
@@ -5195,6 +5510,14 @@ copyTextAuto(quizText);
 window.open('https://www.instagram.com/', '_blank', 'noopener');
 var qst = document.getElementById('quiz-status');
 if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
+var ttBtn = document.getElementById('quiz-tt');
+if (ttBtn) ttBtn.addEventListener('click', function () {
+if (!quizText) return;
+copyTextAuto(quizText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+var qst = document.getElementById('quiz-status');
+if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
 });
 if (!body ||!result) return;
 var QUIZ = [
@@ -5234,6 +5557,7 @@ xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(quizTe
 xBtn.hidden = false;
 }
 if (igBtn) igBtn.hidden = false;
+if (ttBtn) ttBtn.hidden = false;
 }
 });
 opts.appendChild(b);
@@ -5270,6 +5594,7 @@ b.setAttribute('data-orig', b.innerHTML);
 row.appendChild(p);
 row.appendChild(b);
 row.appendChild(makeIgTextButton(item.text, row, 'Instagram用にコピー'));
+row.appendChild(makeTtTextButton(item.text, row, 'TikTok用にコピーして開く'));
 list.appendChild(row);
 });
 })();
@@ -5593,7 +5918,7 @@ intro,
 '応援ツールはこちら👇',
 POSTER_TOOL_URL,
 '#大阪副首都構想 #都構想 #大阪'
-].join('\n');
+].join('\n').replace(/^\s+/, '');
 }
 function setShareStatus(msg) { if (shareStatus) shareStatus.textContent = msg; }
 function copyPosterText(text) {
@@ -5647,6 +5972,17 @@ window.open('https://www.instagram.com/', '_blank', 'noopener');
 downloadCanvas(canvas, 'osaka-fukushuto-poster.png');
 copyPosterText(text);
 setShareStatus('画像を保存し、キャプションをコピーして、Instagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+});
+});
+
+var ttBtnP = document.getElementById('poster-tt-share');
+if (ttBtnP) ttBtnP.addEventListener('click', function () {
+var text = posterShareText();
+sharePosterOrFallback(text, function () {
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+downloadCanvas(canvas, 'osaka-fukushuto-poster.png');
+copyPosterText(text);
+setShareStatus('画像を保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
 });
 });
 
@@ -5968,7 +6304,23 @@ var QA_CARDS = [
 { q: '「特別区の権限は「村以下」になるのでは？」',
   a: '今の大阪市の行政区は、区長が市長の任命する職員で、区の議会も独自の予算もありません。特別区になれば、区長は選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。広域で担う方が効率的な仕事は府、身近な仕事は特別区という役割分担です。' },
 { q: '「大阪市が廃止になったら、市民税も廃止ですか？」',
-  a: 'いいえ、税金がなくなるわけではありません。個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％（試算）は財政調整交付金として各特別区に配られ、区のサービスに使われます。' }
+  a: 'いいえ、税金がなくなるわけではありません。個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％（試算）は財政調整交付金として各特別区に配られ、区のサービスに使われます。' },
+{ q: '「住民投票と選挙はどう違うの？」',
+  a: '選挙は知事や市長、議員といった「人」を選ぶもの、住民投票は特別区を設置するかどうかという「制度の是非」を決めるものです。法律で、特別区の設置には関係市町村での住民投票が必須とされています。' },
+{ q: '「住民投票では誰が投票できるの？」',
+  a: '大阪市の選挙人名簿に登録されている人が対象です。住民投票は公職選挙法の選挙の例によって行われ、日本国民で18歳以上、引き続き3か月以上大阪市に住所がある人などが名簿に登録されます。大阪市以外に住んでいる人は投票できません。' },
+{ q: '「決まるまでの手続きはどうなっているの？」',
+  a: '法定協議会が協定書を作り（案は2026年11月26日に決定）、総務大臣への報告・協議を経て、大阪府議会と大阪市議会の両方で可決されたうえで、大阪市民の住民投票が行われます（2027年4月が目標）。賛成が多数なら総務大臣へ設置を申請し、政令で設置が定められて、2031年1月1日に特別区がスタートする予定です。' },
+{ q: '「可決・否決はどう決まるの？」',
+  a: '住民投票で、賛成が有効投票の過半数を超えれば設置へ進み、超えなければ特別区は設置されません。投票率の下限の決まりはありません。2015年・2020年の住民投票も、この仕組みで行われました。' },
+{ q: '「特別区の区長はどうやって決まるの？」',
+  a: '住民の選挙で選ばれる「公選」になります。今の行政区の区長は市長が任命する職員で選挙はありませんが、特別区では区長も区議会議員も住民の直接選挙で選ばれます（議員定数は4区あわせて70人・協定書案）。' },
+{ q: '「税金はどこに納めて、何に使われるの？」',
+  a: '個人市民税などは特別区の税となり、子育て・福祉・ごみ収集など身近なサービスの財源に。法人市民税や固定資産税などは府税となり広域の仕事に使われ、一部は財政調整交付金として特別区に配られます（法人市民税・固定資産税など府に移る税収の約75％が交付金になるという協定書案の試算があります）。' },
+{ q: '「特別区ごとに独自の施策はできるの？」',
+  a: 'できます。特別区には区議会があり、条例の制定や予算の決定ができるため、地域に合わせた独自施策が可能です。東京では、渋谷区が2015年にパートナーシップ証明の条例を全国で初めて制定した例があります。' },
+{ q: '「今の行政区と比べて、特別区になると何が強みになるの？」',
+  a: '区長と区議会議員を選挙で選べる、条例を作れる、自分たちで予算を組める、住民に近い場所で決められる、という自治の仕組みがそろうことです。広域の仕事は府、身近なことは自分たちで決める範囲が広がります。' }
 ];
 (function () {
 var sel = document.getElementById('qacard-select');
@@ -6110,6 +6462,28 @@ if (st) st.textContent = '画像を保存し、キャプションをコピーし
 });
 });
 });
+var ftt = document.getElementById('flyer-tt');
+if (ftt) ftt.addEventListener('click', function () {
+var st = document.getElementById('flyer-status');
+urlBlob('assets/flyer-a4.png', function (blob) {
+if (!blob) {
+copyTextAuto(flyerText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+if (st) st.textContent = 'キャプションをコピーしてTikTokを開きました。チラシの画像を選んで、キャプションを貼り付けて投稿してください。';
+return;
+}
+shareBlobOrFallback(blob, 'osaka-fukushuto-flyer.png', flyerText, {
+onShared: function () { if (st) st.textContent = '共有シートを開きました。TikTokでは、画像とキャプションが入った状態で開きます。'; },
+onAbort: function () { if (st) st.textContent = '共有はキャンセルされました。'; },
+fallback: function () {
+downloadBlob(blob, 'osaka-fukushuto-flyer.png');
+copyTextAuto(flyerText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+if (st) st.textContent = '画像を保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
+}
+});
+});
+});
 var ringText = contentPostText('generic', '写真の周りに青・緑・オレンジの3色の渦巻きの輪っかが付く、応援フレームです。', ITEM_SHARE_BASE + '#tool');
 var rx = document.getElementById('ringtool-x');
 if (rx) rx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ringText);
@@ -6121,6 +6495,13 @@ copyTextAuto(ringText);
 window.open('https://www.instagram.com/', '_blank', 'noopener');
 var st = document.getElementById('ringtool-status');
 if (st) st.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。フレームを付けた写真を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
+var rtt = document.getElementById('ringtool-tt');
+if (rtt) rtt.addEventListener('click', function () {
+copyTextAuto(ringText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+var st = document.getElementById('ringtool-status');
+if (st) st.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。フレームを付けた写真を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
 });
 })();
 
@@ -6380,6 +6761,12 @@ if (igBtn) igBtn.addEventListener('click', function () {
 shareExported(function () { return 'https://www.instagram.com/'; },
 '共有シートを開きました。Instagramでは、書き出した動画とキャプションが入った状態で開きます。',
 '書き出した動画を保存し、キャプションをコピーしてInstagramを開きました。保存した動画を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+});
+var ttBtn = document.getElementById('vr-tt-share');
+if (ttBtn) ttBtn.addEventListener('click', function () {
+shareExported(function () { return 'https://www.tiktok.com/'; },
+'共有シートを開きました。TikTokでは、書き出した動画とキャプションが入った状態で開きます。',
+'書き出した動画を保存し、キャプションをコピーしてTikTokを開きました。保存した動画を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
 });
 setSource(sel.value, sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : 'サイト内の動画');
 })();
@@ -6676,19 +7063,24 @@ head.appendChild(wrap);
           xa.target = '_blank'; xa.rel = 'noopener';
           xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
           xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
-          row.appendChild(xa);
+          if (cfg.ig !== 'qa') row.appendChild(xa);
           if (cfg.ig === 'qa') {
+            row.appendChild(makeXFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
             row.appendChild(makeIgFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
+            row.appendChild(makeTtFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
           } else if (cfg.ig === 'image') {
             var img = card.querySelector('img');
             if (img) {
               var src = img.getAttribute('src');
               row.appendChild(makeIgFileButton(function (cb) { urlBlob(src, cb); }, 'osaka-fukushuto-gallery.png', text, row));
+              row.appendChild(makeTtFileButton(function (cb) { urlBlob(src, cb); }, 'osaka-fukushuto-gallery.png', text, row));
             } else {
               row.appendChild(makeIgTextButton(text, row));
+              row.appendChild(makeTtTextButton(text, row));
             }
           } else {
             row.appendChild(makeIgTextButton(text, row));
+            row.appendChild(makeTtTextButton(text, row));
           }
           row.appendChild(makeCaptionCopyButton(text));
           card.appendChild(row);
@@ -6839,5 +7231,102 @@ head.appendChild(wrap);
         }
       })();
     </script>
-  </body>
+  
+    <script>
+      /* ========= v3.14：「変わらないこと」の項目別シェア＋一覧カード ========= */
+      (function () {
+        var sec = document.getElementById('kawaranai');
+        if (!sec || typeof contentPostText !== 'function') return;
+        sec.querySelectorAll('.kawaranai-card').forEach(function (card) {
+          var url = ITEM_SHARE_BASE + '#' + card.id;
+          var h = card.querySelector('h3');
+          var p = card.querySelector('p');
+          var intro = (h ? h.textContent : '') + ' ― ' + (p ? p.textContent.replace(/\s+/g, ' ').trim() : '');
+          if (intro.length > 110) intro = intro.slice(0, 110) + '…';
+          var text = contentPostText('kawaranai', intro, url);
+          var row = document.createElement('div');
+          row.className = 'item-actions';
+          var xa = document.createElement('a');
+          xa.className = 'share-btn x';
+          xa.target = '_blank'; xa.rel = 'noopener';
+          xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+          xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
+          row.appendChild(xa);
+          row.appendChild(makeIgTextButton(text, row));
+          row.appendChild(makeTtTextButton(text, row));
+          row.appendChild(makeCaptionCopyButton(text));
+          card.appendChild(row);
+        });
+        var status = document.getElementById('kawaranai-status');
+        var text = contentPostText('kawaranai', '窓口は今の区役所のまま、引っ越しは不要、市民税も廃止されません。暮らしの土台は、今のまま続きます。', ITEM_SHARE_BASE + '#kawaranai');
+        function buildCard(cb) {
+          var canvas = document.createElement('canvas');
+          canvas.width = 1200; canvas.height = 630;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 630);
+          ctx.fillStyle = '#00693a'; ctx.fillRect(0, 0, 1200, 104);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 44px "M PLUS Rounded 1c", sans-serif';
+          ctx.fillText('変わらないこと', 56, 68);
+          ctx.font = '700 26px "Noto Sans JP", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('大阪副首都構想', 1144, 66);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1d2417';
+          ctx.font = '700 33px "Noto Sans JP", sans-serif';
+          var lines = [
+            '・窓口は、今の区役所の場所のまま使えます',
+            '・引っ越しは不要（変わるのは住所の表記だけ）',
+            '・住民票などの手続きは、今の区役所で続けられます',
+            '・市民税は廃止されません',
+            '・ごみ収集・子育て・福祉は、特別区が続けます',
+            '・消防・救急のサービスは続きます'
+          ];
+          lines.forEach(function (ln, i) { ctx.fillText(ln, 56, 178 + i * 62); });
+          ctx.fillStyle = '#46523c';
+          ctx.font = '400 24px "Noto Sans JP", sans-serif';
+          ctx.fillText('大阪副首都構想 応援サイト（非公式）｜協定書案に基づくまとめ', 56, 586);
+          if (canvas.toBlob) canvas.toBlob(function (b) { cb(b, canvas); }, 'image/png');
+          else cb(null, canvas);
+        }
+        function shareTo(openUrl, sharedMsg, fallbackMsg) {
+          buildCard(function (blob) {
+            if (!blob) { copyTextAuto(text); window.open(openUrl, '_blank', 'noopener'); return; }
+            shareBlobOrFallback(blob, 'osaka-fukushuto-kawaranai.png', text, {
+              onShared: function () { if (status) status.textContent = sharedMsg; },
+              onAbort: function () { if (status) status.textContent = '共有はキャンセルされました。'; },
+              fallback: function () {
+                downloadBlob(blob, 'osaka-fukushuto-kawaranai.png');
+                copyTextAuto(text);
+                window.open(openUrl, '_blank', 'noopener');
+                if (status) status.textContent = fallbackMsg;
+              }
+            });
+          });
+        }
+        var xb = document.getElementById('kawaranai-x');
+        if (xb) xb.addEventListener('click', function () {
+          shareTo('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text),
+            '共有シートを開きました。Xでは、一覧カードと投稿文が入った状態で投稿作成画面が開きます。あとは投稿ボタンを押すだけです。',
+            '一覧カードを保存し、投稿文をコピーして、文面入りのX投稿画面を開きました。投稿画面で、保存した画像を添付してから投稿してください。');
+        });
+        var igb = document.getElementById('kawaranai-ig');
+        if (igb) igb.addEventListener('click', function () {
+          shareTo('https://www.instagram.com/',
+            '共有シートを開きました。Instagramでは、一覧カードとキャプションが入った状態で開きます。',
+            '一覧カードを保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+        });
+        var ttb = document.getElementById('kawaranai-tt');
+        if (ttb) ttb.addEventListener('click', function () {
+          shareTo(TIKTOK_URL,
+            '共有シートを開きました。TikTokでは、一覧カードとキャプションが入った状態で開きます。',
+            '一覧カードを保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+        });
+        var sv = document.getElementById('kawaranai-img');
+        if (sv) sv.addEventListener('click', function () {
+          buildCard(function (blob) { if (blob) downloadBlob(blob, 'osaka-fukushuto-kawaranai.png'); });
+        });
+      })();
+    </script>
+</body>
 </html>
