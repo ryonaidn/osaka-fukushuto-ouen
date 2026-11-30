@@ -176,6 +176,45 @@ def inject_voices(html: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# 追加要素 3: 「質問箱」導線 (2026-11-30 追加)
+# 質問専用フォームへの導線。「みんなの声」と同じアンカーの直前に注入する
+# ため、EXTRAS の順序で声セクションの直後に並ぶ。
+# ---------------------------------------------------------------------------
+
+QABOX_MARKER = "pages-extra-qabox"
+
+QABOX_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSceCeBYsz924Hkg0AZYEJBz9QtptAFMJ-Eria9uPDxLeAnfJQ/viewform"
+
+QABOX_SNIPPET = f"""      <!-- pages-extra-qabox: 質問箱 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qabox">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">Q&amp;A BOX</span>
+          <h2>質問箱</h2>
+          <p>構想のこと、サイトの内容への質問はこちらから。返信先（メールアドレスかXのアカウント名）を書いてもらえたら、直接お返事します。返信先の記入がない場合は、サイトの「よくある質問と答え」でお答えすることがあります。</p>
+        </div>
+        <div class="qabox-cta">
+          <a class="btn btn-primary" href="{QABOX_FORM_URL}" target="_blank" rel="noopener">質問する（Googleフォーム）</a>
+          <p class="note-small">質問フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
+        </div>
+        <style>
+          #qabox .qabox-cta {{ text-align: center; }}
+          #qabox .qabox-cta .note-small {{ margin-top: 10px; }}
+        </style>
+      </section>
+
+"""
+
+
+def inject_qabox(html: str) -> str:
+    """「質問箱」ブロックを、「みんなの声」と同じアンカーの直前 (= 声セクションの直後) に注入する。"""
+    anchor = "      <!-- 情報ハブ導線（最新情報を追うならここ） -->"
+    idx = html.find(anchor)
+    if idx == -1:
+        raise ValueError("情報ハブ導線のアンカーが見つからないため「質問箱」を注入できません")
+    return html[:idx] + QABOX_SNIPPET + html[idx:]
+
+
+# ---------------------------------------------------------------------------
 # 追加要素の登録簿: (表示名, 既存判定マーカー, 注入関数)
 # 将来の Pages 専用要素はここへ追加する。
 # ---------------------------------------------------------------------------
@@ -183,6 +222,7 @@ def inject_voices(html: str) -> str:
 EXTRAS = [
     ("Google Analytics (GA4)", GA4_MEASUREMENT_ID, inject_ga4),
     ("みんなの声セクション", VOICES_MARKER, inject_voices),
+    ("質問箱ブロック", QABOX_MARKER, inject_qabox),
 ]
 
 
