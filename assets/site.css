@@ -1815,3 +1815,155 @@
         .break-coming-badge { background: #a85a1e; }
       }
     
+      /* ===== 季節演出（v3.79）：日付で自動切替。期間外は body に season-* が付かず通常表示 ===== */
+      body.season-xmas    { --season-accent: #b3272d; --season-accent-2: #1e7d46; --season-mark: "❄"; --season-stripe: repeating-linear-gradient(90deg, #b3272d 0 16px, #e9bc1c 16px 32px, #1e7d46 32px 48px); }
+      body.season-shiwasu { --season-accent: #8a5a2b; --season-accent-2: #6b4e12; --season-mark: "💨"; --season-stripe: repeating-linear-gradient(90deg, #b98d43 0 16px, #efe6d2 16px 32px, #8a5a2b 32px 48px); }
+      body.season-newyear { --season-accent: #b3272d; --season-accent-2: #96700a; --season-mark: "❁"; --season-stripe: repeating-linear-gradient(90deg, #b3272d 0 16px, #ffffff 16px 32px, #c9a227 32px 48px); }
+      body.season-sheep   { --season-accent: #5d7a3a; --season-accent-2: #7a5a21; --season-mark: "🐑"; --season-stripe: repeating-linear-gradient(90deg, #7fa653 0 16px, #ffffff 16px 32px, #d9c98a 32px 48px); }
+      body.season-setsubun{ --season-accent: #c0392b; --season-accent-2: #8a5a2b; --season-mark: "🥜"; --season-stripe: repeating-linear-gradient(90deg, #c0392b 0 16px, #f2d06b 16px 32px, #8a5a2b 32px 48px); }
+      body.season-snow    { --season-accent: #5b84a6; --season-accent-2: #1e7d46; --season-mark: "❄"; --season-stripe: repeating-linear-gradient(90deg, #7fa8c9 0 16px, #ffffff 16px 32px, #bcd6ea 32px 48px); }
+      body.season-sakura  { --season-accent: #d96a8b; --season-accent-2: #7fa653; --season-mark: "❀"; --season-stripe: repeating-linear-gradient(90deg, #f2a7bc 0 16px, #ffffff 16px 32px, #cfe0ae 32px 48px); }
+
+      body.season-active .site-header { position: relative; }
+      body.season-active .site-header::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px;
+        background: var(--season-stripe); opacity: 0.9; pointer-events: none;
+      }
+      body.season-active .notice-bar { background: linear-gradient(90deg, var(--season-accent), var(--season-accent-2)); }
+      body.season-active .sec-head h2::before,
+      body.season-active .sub-head .sub-title::before {
+        content: var(--season-mark); color: var(--season-accent);
+        margin-right: 0.22em; font-size: 0.82em; vertical-align: 0.08em;
+      }
+      body.season-active .hero-badge::before { content: var(--season-mark); color: var(--season-accent); margin-right: 0.35em; }
+      body.season-active .site-brand-name::after {
+        content: var(--season-mark); color: var(--season-accent);
+        margin-left: 0.3em; font-size: 0.8em; vertical-align: 0.1em;
+      }
+      .season-pill {
+        display: inline-flex; align-items: center; min-height: 2rem;
+        padding: 3px 13px; border-radius: 999px; white-space: nowrap;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--season-accent, var(--line));
+        font-size: 0.8rem; font-weight: 800;
+      }
+      @media (max-width: 560px) { .season-pill { font-size: 0.74rem; padding: 2px 10px; } }
+
+      /* 休憩室（暖色）では季節色をくすませて馴染ませる */
+      body.page-break.season-xmas    { --season-accent: #a63a2e; --season-accent-2: #5d7a3a; }
+      body.page-break.season-newyear { --season-accent: #a63a2e; --season-accent-2: #a67c1e; }
+      body.page-break.season-sakura  { --season-accent: #c97b92; --season-accent-2: #8a9a5b; }
+      body.page-break.season-active .season-pill { background: #fff6e8; }
+      body.page-break.season-xmas .break-noren span:nth-child(1) { background: #a63a2e; }
+      body.page-break.season-xmas .break-noren span:nth-child(2) { background: #5d7a3a; }
+      body.page-break.season-xmas .break-noren span:nth-child(3) { background: #c98a2e; }
+      body.page-break.season-newyear .break-noren span:nth-child(1) { background: #a63a2e; }
+      body.page-break.season-newyear .break-noren span:nth-child(2) { background: #e3d3ac; }
+      body.page-break.season-newyear .break-noren span:nth-child(3) { background: #c9a227; }
+      body.page-break.season-sakura .break-noren span:nth-child(1) { background: #e59aab; }
+      body.page-break.season-sakura .break-noren span:nth-child(2) { background: #d97f96; }
+      body.page-break.season-sakura .break-noren span:nth-child(3) { background: #b7c48a; }
+      @media (prefers-color-scheme: dark) {
+        body.page-break.season-active .season-pill { background: #3a2a1b; }
+      }
+
+      /* 雪・桜のキャンバス（クリック透過） */
+      .season-canvas {
+        position: fixed; inset: 0; width: 100%; height: 100%;
+        pointer-events: none; z-index: 80;
+      }
+
+      /* 走るキャラ（レイヤーはクリック透過、キャラだけタップできる） */
+      .season-run-layer {
+        position: fixed; left: 0; right: 0; bottom: 64px; height: 96px;
+        z-index: 95; pointer-events: none; overflow: visible;
+      }
+      .season-run-group { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 5px; will-change: transform; }
+      .season-runner {
+        pointer-events: auto; position: relative; background: none; border: 0;
+        padding: 2px; margin: 0; cursor: pointer; min-height: 0;
+        -webkit-tap-highlight-color: transparent; font-family: inherit;
+      }
+      .season-runner:focus-visible { outline: 3px solid var(--season-accent, var(--blue)); outline-offset: 2px; border-radius: 10px; }
+      .season-runner .runner-art { display: block; }
+      .season-runner svg { width: 58px; height: auto; display: block; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.18)); }
+      .season-runner.is-follower svg { width: 45px; }
+      .season-bubble {
+        position: absolute; left: 50%; bottom: calc(100% + 5px);
+        transform: translate(-50%, 4px);
+        background: #ffffff; color: #33302a;
+        border: 1.5px solid rgba(90, 80, 60, 0.35); border-radius: 999px;
+        font-size: 0.72rem; font-weight: 800; line-height: 1.5;
+        padding: 1px 10px; white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+        opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+      }
+      .season-bubble::after {
+        content: ""; position: absolute; left: 50%; top: 100%;
+        transform: translateX(-50%);
+        border: 5px solid transparent; border-top-color: #ffffff;
+      }
+      .season-bubble.show { opacity: 1; transform: translate(-50%, 0); }
+      @media (prefers-color-scheme: dark) {
+        .season-bubble { background: #2d3626; color: #f4f6ef; border-color: rgba(255,255,255,0.3); }
+        .season-bubble::after { border-top-color: #2d3626; }
+      }
+      .season-bean {
+        width: 11px; height: 8px; align-self: center; flex: none;
+        background: #dcb26e; border: 1px solid #b98d43; border-radius: 50%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .season-runner .char-bob { animation: seasonBob 0.34s ease-in-out infinite alternate; transform-box: fill-box; }
+        @keyframes seasonBob { from { transform: translateY(0); } to { transform: translateY(-3.5px); } }
+        .season-runner.is-hopping svg { animation: seasonHop 0.45s ease; }
+        @keyframes seasonHop { 0% { transform: translateY(0); } 40% { transform: translateY(-17px); } 100% { transform: translateY(0); } }
+        .season-bean { animation: seasonBeanBounce 0.28s ease-in-out infinite alternate; }
+        @keyframes seasonBeanBounce { from { transform: translateY(0) rotate(-14deg); } to { transform: translateY(-7px) rotate(14deg); } }
+        .season-runner .shishi-jaw { animation: seasonChomp 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+        @keyframes seasonChomp { from { transform: rotate(0deg); } to { transform: rotate(9deg); } }
+      }
+      .season-runner .sheep-head { transition: transform 0.4s ease; transform-box: fill-box; transform-origin: 15% 60%; }
+      .season-runner.is-grazing .sheep-head { transform: rotate(34deg) translateY(5px); }
+      @media (prefers-reduced-motion: reduce) {
+        .season-run-layer { display: none; }
+      }
+
+      /* サンタとトナカイの空飛び（クリスマス期間のみ・全体がクリック透過） */
+      .season-fly-layer {
+        position: fixed; left: 0; right: 0; top: max(84px, 11vh); height: 84px;
+        z-index: 90; pointer-events: none; overflow: visible;
+      }
+      .season-fly-group { position: absolute; left: 0; top: 0; will-change: transform; }
+      .season-fly-group svg { width: 168px; height: auto; display: block; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.20)); }
+      @media (max-width: 560px) { .season-fly-group svg { width: 132px; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .season-fly-group .fly-bob { animation: seasonFlyBob 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+        @keyframes seasonFlyBob { from { transform: translateY(0) rotate(-1.2deg); } to { transform: translateY(-4px) rotate(1.2deg); } }
+        .season-fly-group .fly-star { animation: seasonFlyStar 1.1s ease-in-out infinite alternate; }
+        @keyframes seasonFlyStar { from { opacity: 0.25; } to { opacity: 1; } }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .season-fly-layer { display: none; }
+      }
+
+      /* 雪だるま（雪の期間のみ・左下の隅・クリック透過） */
+      .season-snowman {
+        position: fixed; left: 10px; bottom: 10px; z-index: 70;
+        width: 52px; pointer-events: none;
+      }
+      .season-snowman svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); }
+      @media (max-width: 560px) { .season-snowman { width: 44px; left: 7px; bottom: 7px; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .season-snowman .snowman-arm {
+          animation: seasonSnowmanWave 9s ease-in-out infinite;
+          transform-box: fill-box; transform-origin: 0% 100%;
+        }
+        @keyframes seasonSnowmanWave {
+          0%, 76%, 100% { transform: rotate(0deg); }
+          81% { transform: rotate(-26deg); }
+          85% { transform: rotate(8deg); }
+          89% { transform: rotate(-26deg); }
+          93% { transform: rotate(0deg); }
+        }
+      }
