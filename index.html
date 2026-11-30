@@ -38,6 +38,34 @@
       </div>
     </div>
 
+    <!-- サイトヘッダー（v3.52）：左上にサイト名、右上にSNSリンク -->
+    <header class="site-header">
+      <div class="wrap site-header-inner">
+        <a class="site-brand" href="index.html" aria-label="大阪副首都構想 応援サイト トップへ">
+          <img class="site-brand-mark" src="assets/ring-swirl.jpg" alt="" width="44" height="44" />
+          <span class="site-brand-text">
+            <span class="site-brand-name">大阪副首都構想 応援サイト</span>
+            <span class="site-brand-sub">非公式・応援サイト</span>
+          </span>
+        </a>
+        <div class="site-sns" aria-label="このサイトのSNS（応援アカウント @kenken77600759）">
+          <span class="site-sns-label">応援アカウント</span>
+          <a class="sns-btn sns-x" href="https://x.com/kenken77600759" target="_blank" rel="noopener" aria-label="X（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>X</span></a>
+          <a class="sns-btn" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener" aria-label="TikTok（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg><span>TikTok</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 公式動画ヒーロー：サイトヘッダーの下で自動再生（ミュート・ループ） -->
+    <div class="hero-video" id="hero-video">
+      <video id="official-video-el" autoplay muted loop playsinline controls preload="metadata" poster="assets/official-video-poster.jpg" src="assets/official-video.mp4"></video>
+      <div class="wrap hero-video-bar">
+        <p class="hero-video-title">大阪維新の会 公式動画 ― 大阪副首都構想の目指す姿</p>
+        <p class="ov-source">出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。音声はミュートボタンまたは再生バーの音量で出せます。</p>
+        <button type="button" class="mute-btn" id="official-mute" aria-pressed="false"></button>
+      </div>
+    </div>
+
     <nav class="topnav" aria-label="ページ内メニュー">
       <div class="wrap">
         <a class="navlink" href="index.html" aria-current="page">トップ</a>
@@ -61,17 +89,6 @@
         </div>
       </div>
     </nav>
-
-    
-<!-- 公式動画ヒーロー（v3.45）：トップページ最上部で自動再生（ミュート・ループ） -->
-    <div class="hero-video" id="hero-video">
-      <video id="official-video-el" autoplay muted loop playsinline controls preload="metadata" poster="assets/official-video-poster.jpg" src="assets/official-video.mp4"></video>
-      <div class="wrap hero-video-bar">
-        <p class="hero-video-title">大阪維新の会 公式動画 ― 大阪副首都構想の目指す姿</p>
-        <p class="ov-source">出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。音声はミュートボタンまたは再生バーの音量で出せます。</p>
-        <button type="button" class="mute-btn" id="official-mute" aria-pressed="false"></button>
-      </div>
-    </div>
 
     <!-- 1. ヒーロー -->
     
@@ -611,6 +628,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.52：トップページ上部の並びを変更しました。一番上にサイト名を置くヘッダーを新設し（左上にサイト名、右上にこのサイトの応援アカウント @kenken77600759 のSNSリンク＝XとTikTok）、その下に公式動画ヒーロー、さらにその下にタブ項目（各ページへのナビゲーション）が来る順番にしました。ヘッダーはサブページにも同じ形で揃えています。非公式の注意書き（上部・フッター）と、動画の仕様（ミュート自動再生・ループ・インライン再生・ポスター先行表示・タップで音声可）は従来どおりです</li>
             <li>2026年11月30日 ― v3.51：このサイト自身のTikTokアカウント（@kenken77600759）へのリンクを、トップページの案内欄（「最新情報を追うならここ」）に「このサイトのTikTok」として追加しました。大阪維新の会や知事・市長の公式リンク集とは分けて掲載し、このサイトの動画をTikTokでもそのまま発信している旨を添えています。アカウント名は、このサイトのXの応援アカウントと同じです</li>
             <li>2026年11月30日 ― v3.50：マンガ第17話「学校って、どう変わるん？」（あかりと母・由美の教育の話）と、動画16本目「区役所はどうなる？（69秒）」を追加しました。今の区役所は特別区の区役所として場所も窓口もそのまま残ること、身近なサービスは特別区が担い、広域の仕事は府に一本化すること、区長は選挙で選べることを伝える内容で、字幕・ポスターつきです。動画の本数表記も「自作動画は全16本」に更新しました</li>
             <li>2026年11月30日 ― v3.49：サイトをタブごとの独立したHTMLファイルへ完全分割しました。トップ（index.html）・構想の中身（concept.html）・実績と課題（jisseki.html）・変わらないこと（kawaranai.html）・チャット・Q&amp;A（qa.html）・ビジョン（vision.html）・公式情報（info.html）・マンガ／動画／図解（media.html）・長編マンガ（longmanga.html）・応援ツール（tool.html）の10ページ構成で、各ページはそのページの内容だけを読み込みます。共通のナビ・フッターは全ページに揃え、Q&amp;A項目へのリンクは qa.html の該当項目が開いた状態で着地します。</li>
@@ -703,7 +721,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.51</p>
+        <p class="version">バージョン v3.52</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
