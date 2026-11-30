@@ -405,6 +405,7 @@
       #gallery { border-top-color: #00796b; }
       #generations { border-top-color: #357a0d; }
       #roadmap { border-top-color: #d9a400; }
+      #history { border-top-color: #a67c00; }
       #news { border-top-color: #2e9e6b; }
       #gov { border-top-color: #00693a; }
       #projects { border-top-color: #2e9e6b; }
@@ -578,6 +579,32 @@
       }
       .history-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
       .history-card p { margin: 0; color: var(--ink-soft); }
+
+      /* ヒストリー（都構想の歩み）：背景説明と住民投票の結果ボックス */
+      .hist-bg {
+        background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 22px 24px; margin-bottom: 28px; border-top: 6px solid #a67c00;
+      }
+      .hist-bg h3 { margin: 0 0 14px; font-size: 1.12rem; }
+      .hist-bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 720px) { .hist-bg-grid { grid-template-columns: 1fr; } }
+      .hist-bg-item { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+      .hist-bg-item h4 { margin: 0 0 6px; font-size: 1rem; font-family: "M PLUS Rounded 1c", sans-serif; }
+      .hist-bg-item p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .vote-box {
+        background: var(--surface); border: 2px solid var(--orange); border-radius: 14px;
+        padding: 14px 16px; margin: 12px 0;
+      }
+      .vote-box .vote-result {
+        display: inline-block; font-weight: 800; background: #b3402a; color: #fff;
+        border-radius: 999px; padding: 1px 14px; font-size: 0.85rem; margin-bottom: 10px;
+      }
+      .vote-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 720px) { .vote-stats { grid-template-columns: 1fr 1fr; } }
+      .vote-stat { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; }
+      .vote-stat span { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+      .vote-stat strong { display: block; font-size: 1.05rem; font-family: "M PLUS Rounded 1c", sans-serif; line-height: 1.45; }
+      .vote-stat strong small { font-size: 0.8rem; color: var(--ink-soft); font-weight: 700; }
 
       /* メディア差し替えスロット */
       .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -1360,6 +1387,7 @@
     <nav class="topnav" aria-label="ページ内メニュー">
       <div class="wrap">
         <a class="navlink" href="#concept">構想の中身</a>
+        <a class="navlink" href="#history">ヒストリー（都構想の歩み）</a>
         <a class="navlink" href="#jisseki">実績と課題</a>
         <a class="navlink" href="#kawaranai">変わらないこと</a>
         <a class="navlink" href="#myward">わたしの区</a>
@@ -1921,9 +1949,124 @@
         </figure>
         <div class="history-card reveal">
           <h3>これまでの住民投票</h3>
-          <p>大阪都構想をめぐる住民投票は、過去に2回行われています。2015年5月の投票では僅差で否決、2020年11月の投票でも僅差で否決となりました。今回の構想は、副首都法という国の制度を土台に、改めて成長と還元の仕組みとして示されているものです。</p>
+          <p>大阪都構想をめぐる住民投票は、過去に2回行われています。2015年5月の投票では僅差で否決、2020年11月の投票でも僅差で否決となりました。今回の構想は、副首都法という国の制度を土台に、改めて成長と還元の仕組みとして示されているものです。構想が言い出された背景から2回の住民投票の経過・結果・その後まで、詳しい記録は「<a href="#history">ヒストリー（都構想の歩み）</a>」にまとめています。</p>
         </div>
         </div>
+      </section>
+
+      <!-- ヒストリー：都構想の歩み（年表） -->
+      <section id="history">
+        <div class="sec-head reveal">
+          <span class="sec-tag" style="background: #a67c00;">ヒストリー</span>
+          <h2>ヒストリー ― 都構想の歩み</h2>
+          <p>大阪都構想は、2010年に提唱されてから、2回の住民投票での否決を経て、現在のかたちに至っています。ここでは、構想が言い出された背景から現在までを、事実の記録として年表でたどります。賛否の評価ではなく、「何が起きて、その後どうなったか」を残すための欄です。</p>
+        </div>
+
+        <div class="hist-bg reveal">
+          <h3>なぜ都構想が言い出されたのか ― 2010年までの大阪</h3>
+          <div class="hist-bg-grid">
+            <div class="hist-bg-item">
+              <h4>東京一極集中と大阪経済の低迷</h4>
+              <p>本社機能を首都圏へ移す企業が相次ぐなど東京一極集中が進み、大阪では経済の地盤沈下と閉塞感が強まっていました。このままでは大阪が衰退するという危機感が、構想の背景にありました。</p>
+            </div>
+            <div class="hist-bg-item">
+              <h4>「二重行政」のムダへの問題意識</h4>
+              <p>大阪府と大阪市が連携せず、似たような施設や事業を別々に持つ「二重行政」が、ムダの象徴として問題視されていました。具体例は「<a href="#jisseki">大阪の実績と課題</a>」で紹介しています。</p>
+            </div>
+            <div class="hist-bg-item">
+              <h4>財政再建から、役割の見直しへ</h4>
+              <p>2008年に橋下徹氏が大阪府知事に就任すると、「財政非常事態宣言」が出され、財政再建プログラムによる歳出の見直しが進められました。その流れの中で、府と市の役割の重なりそのものを見直す議論が強まっていきました。</p>
+            </div>
+            <div class="hist-bg-item">
+              <h4>構想の狙い</h4>
+              <p>広域の仕事は一つの政府（府）が担い、身近な住民サービスは特別区が担う体制に作り替え、意思決定を一本化して大阪の成長につなげる――これが、都構想の狙いとして掲げられたものでした。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item done">
+            <div class="tl-date">2010年</div>
+            <h3>都構想の提唱と、大阪維新の会の結成</h3>
+            <p>橋下徹大阪府知事（当時）が、大阪市を廃止して特別区に再編し、府と市の役割を整理する「大阪都構想」を提唱しました。同年、地域政党「大阪維新の会」が結成され、構想を進める政治的な受け皿ができました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2011年11月</div>
+            <h3>ダブル選挙で、構想が本格的に動き出す</h3>
+            <p>大阪府知事・大阪市長のダブル選挙が行われ、橋下氏が大阪市長に、松井一郎氏が大阪府知事に当選しました。知事と市長がともに構想の推進側となり、都構想は本格的に動き出しました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2012年</div>
+            <h3>大都市法が成立し、住民投票の仕組みが整う</h3>
+            <p>「大都市地域における特別区の設置に関する法律」（大都市法）が成立しました。政令市を廃止して特別区を置くには住民投票で賛成多数が必要だという法的な仕組みが整い、構想は法律に基づく手続きへと進みました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2013〜2014年</div>
+            <h3>法定協議会での協定書づくりと、議会との紆余曲折</h3>
+            <p>2013年に、府・市などの代表でつくる法定協議会が設置され、区割りや財政調整を定める協定書づくりが始まりました。一方で議会では協定書案への反対も強く、2014年には橋下市長が辞職して出直しの市長選挙に臨む（再選）など、住民投票の実施に至るまでには紆余曲折がありました。</p>
+          </div>
+          <div class="tl-item vote">
+            <div class="tl-date">2015年5月17日</div>
+            <h3>第1回 住民投票 ― 僅差で否決</h3>
+            <p>問われた案は、大阪市を廃止し、現在の24行政区を北区・湾岸区・東区・南区・中央区の5つの特別区に再編するもので、広域行政は府に一元化し、特別区の設置は2017年4月とされていました。2015年2月に大阪府議会・大阪市会で協定書が承認され、住民投票の実施が決まりました。</p>
+            <div class="vote-box">
+              <span class="vote-result">結果：否決（大阪市は存続）</span>
+              <div class="vote-stats">
+                <div class="vote-stat"><span>賛成</span><strong>694,844票 <small>（49.62％）</small></strong></div>
+                <div class="vote-stat"><span>反対</span><strong>705,585票 <small>（50.38％）</small></strong></div>
+                <div class="vote-stat"><span>票差</span><strong>10,741票</strong></div>
+                <div class="vote-stat"><span>投票率</span><strong>66.83％</strong></div>
+              </div>
+            </div>
+            <p>反対が賛成を10,741票上回り、案は否決されました。橋下市長は投票日の夜に政界からの引退を表明し、同年12月の任期満了まで市長を務めました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2015〜2018年</div>
+            <h3>否決後の大阪 ― 総合区の検討と副首都推進</h3>
+            <p>2015年11月のダブル選挙で吉村洋文氏が大阪市長に当選し（松井知事は再選）、橋下市長は任期満了で退任しました。都構想はいったん退き、大阪市では、市を残したまま区の権限を強める「総合区」制度の検討が進められました。あわせて、府市による副首都化に向けた取り組みも進められました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2019年</div>
+            <h3>出直しダブル選挙と、再挑戦の動き</h3>
+            <p>2019年4月、松井知事と吉村市長が辞職し、立場を入れ替えて立候補する出直しダブル選挙が行われ、松井氏が大阪市長に、吉村氏が大阪府知事に当選しました。都構想への再挑戦が掲げられ、法定協議会が再開されました。</p>
+          </div>
+          <div class="tl-item vote">
+            <div class="tl-date">2020年11月1日</div>
+            <h3>第2回 住民投票 ― 再び否決</h3>
+            <p>問われた案は、大阪市を廃止し、24行政区を淀川区・北区・中央区・天王寺区の4つの特別区に再編するもので、特別区の設置は2025年1月1日とされていました。前回と異なり、このときは公明党も賛成に回りました。</p>
+            <div class="vote-box">
+              <span class="vote-result">結果：否決（大阪市は存続）</span>
+              <div class="vote-stats">
+                <div class="vote-stat"><span>賛成</span><strong>675,829票 <small>（49.37％）</small></strong></div>
+                <div class="vote-stat"><span>反対</span><strong>692,996票 <small>（50.63％）</small></strong></div>
+                <div class="vote-stat"><span>票差</span><strong>17,167票</strong></div>
+                <div class="vote-stat"><span>投票率</span><strong>62.35％</strong></div>
+              </div>
+            </div>
+            <p>反対が賛成を17,167票上回り、2回目も否決となりました。吉村知事は「僕が3度目に挑戦することはありません」と述べ、松井市長は2023年4月の任期満了での引退を表明しました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2021年〜</div>
+            <h3>都構想によらない府市連携 ― 広域行政一元化条例</h3>
+            <p>2021年3月、府市両議会で「大阪府及び大阪市における一体的な行政運営の推進に関する条例」（広域行政一元化条例）が制定され、同年4月に施行されました。特別区を置かずに、成長戦略などの広域行政を府市で一体的に進める仕組みが作られ、副首都化の取り組みはこの形で続けられました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2023年4月</div>
+            <h3>横山英幸氏が大阪市長に就任</h3>
+            <p>統一地方選挙で横山英幸氏が大阪市長に当選し、就任しました。松井市長は任期満了で引退しました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2025〜2026年</div>
+            <h3>副首都関連法の成立と、3度目の挑戦へ</h3>
+            <p>国で副首都に関する法律が成立し、大阪が副首都の候補となる制度が整いました。状況の変化を受け、2026年2月には、吉村知事と横山市長が出直しダブル選挙を経て、3度目の住民投票を目指すことが掲げられました。</p>
+          </div>
+          <div class="tl-item done">
+            <div class="tl-date">2026年11月26日<span class="plan done-badge">実施済み</span></div>
+            <h3>協定書案が決定 ― 住民投票へ</h3>
+            <p>法定協議会で、4つの特別区（淀川・北・中央・天王寺）への再編を定めた特別区設置協定書案が決定しました。この先は、2027年2月の大阪府議会・大阪市会での承認を経て、住民投票（目標：2027年4月11日）へ進み、可決されれば2031年1月1日に特別区が設置される流れです。詳しい日程は「<a href="#roadmap">実現への歩み（ロードマップ）</a>」にまとめています。</p>
+          </div>
+        </div>
+        <p class="note-small">住民投票の票数・投票率・得票率は、大阪市選挙管理委員会の公表結果に基づきます。</p>
       </section>
 
       <!-- 実績：二重行政の弊害と、改革の実績 -->
@@ -4089,6 +4232,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.26：「ヒストリー（都構想の歩み）」を新設しました。都構想が言い出された背景（東京一極集中への危機感、大阪経済の低迷、二重行政の問題、2008年の橋下知事就任からの財政再建の流れ、構想の狙い）から、2010年の提唱・大阪維新の会の結成、2011年のダブル選挙、2012年の大都市法成立、法定協議会での協定書づくり、過去2回の住民投票（2015年5月17日・2020年11月1日。案の内容、賛成・反対の票数と得票率、票差、投票率、結果、直後の動きまで詳しく記録）、否決後の総合区検討や広域行政一元化条例、2023年の横山市長就任、副首都関連法の成立を経て、2026年11月26日の協定書案決定までを、事実の記録として年表でたどれるようにしました。ナビとサイト内検索からもたどれるようにし、ロードマップ内の「これまでの住民投票」からもリンクしています</li>
             <li>2026年11月30日 ― v3.25：Q&amp;A（よくある質問と答え）に「住民投票が否決されたら、副首都構想はどうなるの？」を追加しました（全23項目）。住民投票で問われるのは「副首都に賛成か」ではなく、府と特別区の役割分担の設計図（特別区設置協定書）への賛否であること、否決されれば設計図どおりの再編は成立せず大阪市は存続すること、国の副首都指定は住民投票の対象ではないため法律上は指定を目指すこと自体は止まらないものの、府市一体の体制が作れない以上は構想が大きく後退すること、過去2回（2015年・2020年）の否決後の経緯をまとめています。Q&amp;A画像カードの候補と、チラシ作成機の項目数表記（全23項目）もあわせて更新しました</li>
             <li>2026年11月30日 ― v3.24：画像を作る道具すべてに、チラシ作成機と同じ背景画像の選択肢を持たせました。対象は、誤解バスター・賛成理由診断の結果カード・特別区ごとの詳細カード・「わたしの区はどうなる？」の結果カード・「変わらないこと」一覧カード・「30秒まとめ」のカード画像・「私が賛成な理由」カード・Q&amp;A画像カード（Q&amp;A各項目の共有用カードにも、Q&amp;A画像カードで選んだ背景が反映されます）・応援カード作成機・カウントダウン画像・SNSヘッダー画像メーカー・スマホ壁紙メーカー・チラシ作成機です。背景候補は、本人撮影の写真6点（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）と「背景なし（白）」に加えて、自分の写真のアップロードも選べます。アップロードした写真は、その場の生成だけに使い、端末の中だけで処理してサーバーへ保存・送信はしません。見せ方はチラシ作成機にそろえ、写真の上に重ねる白はごく薄く（16%）して写真をしっかり見せ、文字が乗る部分には白いパネル（95%）を敷いて読みやすさを保ちます</li>
             <li>2026年11月30日 ― v3.23：Xでシェアしたときに、投稿文の上に余分な一文が付いてしまうことがある問題を修正しました。原因は、Q&amp;A画像カード・動画輪っかメーカー・「変わらないこと」一覧カードのXボタンが共有シート（Web Share）経由だったことで、シート経由では端末・アプリ側の都合で、投稿文の上にページタイトルなどの一文が足されてしまうことがありました。サイト内のXボタンはすべて、共有シートを使わず「画像・動画を保存＋投稿文をコピー＋投稿文が入った状態でXの投稿画面を直接開く」経路に統一しました（Instagram・TikTokボタンは従来どおりです）</li>
@@ -4155,7 +4299,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.25</p>
+        <p class="version">バージョン v3.26</p>
       </div>
     </footer>
 
@@ -5772,6 +5916,7 @@ var INDEX = [
 { label: '3つのビジョン', keys: 'ビジョン 将来 未来 姿', target: 'vision'},
 { label: '世代で見る恩恵', keys: '世代 子育て 高齢 若者 恩恵 見守り', target: 'generations'},
 { label: '実現への歩み（ロードマップ）', keys: '流れ スケジュール いつ ロードマップ 設置 議会', target: 'roadmap'},
+{ label: 'ヒストリー（都構想の歩み・過去2回の住民投票）', keys: 'ヒストリー 歴史 年表 歩み 過去 住民投票 2015 2020 否決 橋下 吉村 松井 なぜ 提唱 背景', target: 'history'},
 { label: '報道で見る大阪副首都構想', keys: '報道 ニュース 新聞 記事 日経 産経 時事', target: 'news'},
 { label: '公式情報（大阪府・大阪市）・協定書', keys: '公式 協定書 議事録 一次資料 府 市', target: 'gov'},
 { label: '大阪市内で進むプロジェクト', keys: 'プロジェクト なにわ筋線 森之宮 リニア 空飛ぶクルマ 御堂筋 うめきた', target: 'projects'},
