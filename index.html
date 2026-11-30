@@ -1054,6 +1054,78 @@
         .qa-waste strong { color: #ff9d85; }
       }
 
+      /* チャット式の質問窓口（v3.27） */
+      .qachat-box {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .qachat-log {
+        display: flex; flex-direction: column; gap: 10px;
+        padding: 18px 16px; max-height: 430px; overflow-y: auto;
+        background: var(--band-b);
+      }
+      .qachat-msg {
+        max-width: 88%; padding: 10px 14px; border-radius: 16px;
+        font-size: 0.98rem; line-height: 1.65; overflow-wrap: anywhere;
+      }
+      .qachat-msg p { margin: 0; }
+      .qachat-msg.bot {
+        align-self: flex-start; background: var(--surface);
+        border: 1px solid var(--line); border-bottom-left-radius: 4px;
+      }
+      .qachat-msg.user {
+        align-self: flex-end; background: #00693a; color: #fff;
+        border-bottom-right-radius: 4px;
+      }
+      .qachat-msg .qachat-more {
+        display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.9rem;
+      }
+      .qachat-msg .qachat-chips { margin-top: 10px; }
+      .qachat-typing { display: inline-flex; gap: 5px; align-items: center; padding: 4px 2px; }
+      .qachat-typing span {
+        width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft);
+        animation: qachat-blink 1.1s infinite;
+      }
+      .qachat-typing span:nth-child(2) { animation-delay: 0.18s; }
+      .qachat-typing span:nth-child(3) { animation-delay: 0.36s; }
+      @keyframes qachat-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .qachat-typing span { animation: none; opacity: 0.6; }
+      }
+      .qachat-suggest { padding: 12px 16px 4px; border-top: 1px solid var(--line); }
+      .qachat-suggest-label { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+      .qachat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .qachat-chip {
+        border: 1.5px solid var(--blue); background: var(--surface); color: var(--blue);
+        border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.9rem;
+        font-weight: 700; cursor: pointer; min-height: 2.25rem;
+      }
+      .qachat-chip:hover { background: var(--surface-2); }
+      .qachat-chip:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        .qachat-chip { color: var(--ink); }
+      }
+      .qachat-form {
+        display: flex; gap: 8px; padding: 12px 16px 16px; align-items: stretch;
+      }
+      .qachat-form input {
+        flex: 1; min-width: 0; padding: 10px 14px; font-family: inherit; font-size: 1rem;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+      }
+      .qachat-form input:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+      .qachat-send {
+        border: 0; border-radius: 12px; padding: 0 22px; cursor: pointer;
+        background: #00693a; color: #fff; font-family: inherit; font-weight: 800; font-size: 1rem;
+        min-height: 2.75rem;
+      }
+      .qachat-send:hover { background: #00512d; }
+      .qachat-send:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      .qachat-sr {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+
       /* テーマ別シェア */
       .share-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
       .share-tab {
@@ -1391,6 +1463,7 @@
         <a class="navlink" href="#jisseki">実績と課題</a>
         <a class="navlink" href="#kawaranai">変わらないこと</a>
         <a class="navlink" href="#myward">わたしの区</a>
+        <a class="navlink" href="#qachat">チャットで質問</a>
         <a class="navlink navlink-qa" href="#qa">よくある質問と答え（Q&amp;A）</a>
         <a class="navlink" href="#staff">職員はどうなる？</a>
         <a class="navlink" href="#glossary">言葉の解説</a>
@@ -2293,6 +2366,40 @@
         </div>
         <p class="share-status" id="myward-status" aria-live="polite"></p>
         <p class="note-small">区割り・人口・議員定数・本庁舎は、特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。本庁舎はいずれも今ある庁舎を活用する計画です。</p>
+      </section>
+
+      <!-- チャット式の質問窓口（v3.27）：サイト内データだけから自動で探して答える -->
+      <section id="qachat">
+        <div class="sec-head reveal">
+          <span class="sec-tag" style="background: #b3402a;">チャット</span>
+          <h2>チャットで質問 ― その場でお答えします</h2>
+          <p>気になることを、下の入力欄に書いて送ってください。このサイトに載っている内容の中から、いちばん近い答えをその場でお返しします。「市民税は？」のような短い文でも大丈夫です。</p>
+          <p><strong>この窓口は、サイトに載っている内容から自動で探して答える仕組みです。</strong>生成AIが文章を作っているわけではなく、答えはすべて、このサイトのQ&amp;A・「変わらないこと」・ロードマップなどに掲載している内容です。サイトに載っていないことには答えられません。そのときは、近い候補の質問をお出しします。</p>
+        </div>
+        <div class="qachat-box reveal">
+          <div class="qachat-log" id="qachat-log" aria-live="polite" aria-label="チャットのやり取り">
+            <div class="qachat-msg bot"><p>こんにちは。大阪副首都構想について、知りたいことを聞いてください。下の候補をタップするか、入力欄に書いて送信してください。</p></div>
+          </div>
+          <div class="qachat-suggest">
+            <p class="qachat-suggest-label">よく聞かれる質問（タップでも聞けます）</p>
+            <div class="qachat-chips" id="qachat-chips">
+              <button type="button" class="qachat-chip" data-q="市民税はどうなる？">市民税はどうなる？</button>
+              <button type="button" class="qachat-chip" data-q="住所は変わる？">住所は変わる？</button>
+              <button type="button" class="qachat-chip" data-q="住民投票はいつ？">住民投票はいつ？</button>
+              <button type="button" class="qachat-chip" data-q="否決されたらどうなるの？">否決されたらどうなるの？</button>
+              <button type="button" class="qachat-chip" data-q="特別区はいくつできる？">特別区はいくつできる？</button>
+              <button type="button" class="qachat-chip" data-q="区役所はどうなる？">区役所はどうなる？</button>
+              <button type="button" class="qachat-chip" data-q="職員はクビになる？">職員はクビになる？</button>
+              <button type="button" class="qachat-chip" data-q="誰が投票できるの？">誰が投票できるの？</button>
+            </div>
+          </div>
+          <form class="qachat-form" id="qachat-form">
+            <label class="qachat-sr" for="qachat-input">質問を入力</label>
+            <input type="text" id="qachat-input" placeholder="質問を入力（例：住所は変わる？）" autocomplete="off" maxlength="200" />
+            <button type="submit" class="qachat-send">送信</button>
+          </form>
+        </div>
+        <p class="note-small">入力した質問が外部に送信されることはありません。探す処理は、すべてあなたの端末の中で行われます。ここで答えられなかった質問は、質問箱から送ってもらえたら、後日このサイトの「質問への回答」でお答えします。</p>
       </section>
 
       <section id="qa">
@@ -4232,6 +4339,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+            <li>2026年11月30日 ― v3.27：Q&amp;Aの手前に「チャットで質問」を追加しました。質問を入力して送信すると、吹き出し形式でその場で答えが返ります。答えは生成AIが作るのではなく、このサイトに載っている内容（Q&amp;A全23項目・「変わらないこと」・ロードマップ・ヒストリー・区割りなど）だけから、質問文とキーワードの一致度でいちばん近い項目を自動で探して返す仕組みで、その旨を窓口に明記しています。「市民税は？」のような短い質問や表記ゆれでも拾えるよう各項目に言い回しのキーワードを付け、答えには詳しい掲載場所へのリンクを添えています。サイトに載っていない質問には答えを作らず、近い候補の質問チップと、質問箱から送れば後日「質問への回答」でお答えする旨の案内を出します。処理はすべて端末の中で行い、外部通信はありません</li>
             <li>2026年11月30日 ― v3.26：「ヒストリー（都構想の歩み）」を新設しました。都構想が言い出された背景（東京一極集中への危機感、大阪経済の低迷、二重行政の問題、2008年の橋下知事就任からの財政再建の流れ、構想の狙い）から、2010年の提唱・大阪維新の会の結成、2011年のダブル選挙、2012年の大都市法成立、法定協議会での協定書づくり、過去2回の住民投票（2015年5月17日・2020年11月1日。案の内容、賛成・反対の票数と得票率、票差、投票率、結果、直後の動きまで詳しく記録）、否決後の総合区検討や広域行政一元化条例、2023年の横山市長就任、副首都関連法の成立を経て、2026年11月26日の協定書案決定までを、事実の記録として年表でたどれるようにしました。ナビとサイト内検索からもたどれるようにし、ロードマップ内の「これまでの住民投票」からもリンクしています</li>
             <li>2026年11月30日 ― v3.25：Q&amp;A（よくある質問と答え）に「住民投票が否決されたら、副首都構想はどうなるの？」を追加しました（全23項目）。住民投票で問われるのは「副首都に賛成か」ではなく、府と特別区の役割分担の設計図（特別区設置協定書）への賛否であること、否決されれば設計図どおりの再編は成立せず大阪市は存続すること、国の副首都指定は住民投票の対象ではないため法律上は指定を目指すこと自体は止まらないものの、府市一体の体制が作れない以上は構想が大きく後退すること、過去2回（2015年・2020年）の否決後の経緯をまとめています。Q&amp;A画像カードの候補と、チラシ作成機の項目数表記（全23項目）もあわせて更新しました</li>
             <li>2026年11月30日 ― v3.24：画像を作る道具すべてに、チラシ作成機と同じ背景画像の選択肢を持たせました。対象は、誤解バスター・賛成理由診断の結果カード・特別区ごとの詳細カード・「わたしの区はどうなる？」の結果カード・「変わらないこと」一覧カード・「30秒まとめ」のカード画像・「私が賛成な理由」カード・Q&amp;A画像カード（Q&amp;A各項目の共有用カードにも、Q&amp;A画像カードで選んだ背景が反映されます）・応援カード作成機・カウントダウン画像・SNSヘッダー画像メーカー・スマホ壁紙メーカー・チラシ作成機です。背景候補は、本人撮影の写真6点（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）と「背景なし（白）」に加えて、自分の写真のアップロードも選べます。アップロードした写真は、その場の生成だけに使い、端末の中だけで処理してサーバーへ保存・送信はしません。見せ方はチラシ作成機にそろえ、写真の上に重ねる白はごく薄く（16%）して写真をしっかり見せ、文字が乗る部分には白いパネル（95%）を敷いて読みやすさを保ちます</li>
@@ -4299,7 +4407,7 @@
             <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
           </ul>
         </div>
-        <p class="version">バージョン v3.26</p>
+        <p class="version">バージョン v3.27</p>
       </div>
     </footer>
 
@@ -5903,6 +6011,7 @@ var INDEX = [
 { label: '何が変わる？（特別区・区割り・区役所）', keys: '特別区 区割り 区役所 変わる 淀川区 北区 中央区 天王寺区 窓口', target: 'change'},
 { label: '大阪の実績と課題（給食・万博・財政）', keys: '実績 課題 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
 { label: 'よくある質問と答え', keys: '質問 疑問 批判 反対 心配 デメリット', target: 'qa'},
+{ label: 'チャットで質問（その場で自動回答）', keys: 'チャット 質問窓口 自動回答 聞く 尋ねる その場', target: 'qachat'},
 { label: '変わらないこと（窓口・住所・税金・サービス）', keys: '変わらない 安心 窓口 住所 引っ越し 税金 ごみ 図書館 学校 保育 消防 救急 投票所 サービス', target: 'kawaranai'},
 { label: '職員はどうなる？（行き先・給与）', keys: '職員 給与 クビ 解雇 リストラ 配置 行き先 人事 手当 経過措置', target: 'staff'},
 { label: '言葉の解説（用語集）', keys: '用語 意味 わからない 言葉 解説', target: 'glossary'},
@@ -7714,7 +7823,7 @@ head.appendChild(wrap);
          「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
       (function () {
-        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true };
+        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true, qachat: true };
         var accSetters = [];
         var sections = document.querySelectorAll('main section');
         sections.forEach(function (sec) {
@@ -8892,6 +9001,196 @@ head.appendChild(wrap);
           var wdDl = document.getElementById('warddetail-download');
           if (wdDl) wdDl.addEventListener('click', function () { downloadCanvas(wdCanvas, 'osaka-fukushuto-warddetail.png'); });
           wireCanvasShare(document.getElementById('warddetail-x'), document.getElementById('warddetail-ig'), wdStatus, wdCanvas, 'osaka-fukushuto-warddetail.png', function () { return wdShareText(); }, document.getElementById('warddetail-tt'));
+        }
+      })();
+    </script>
+    <script>
+      /* ========= チャット式の質問窓口（v3.27） =========
+         答えは、このサイトに掲載している内容だけから探します。
+         生成AIは使わず、外部通信も行いません。見つからなければ、
+         候補の質問を提示し、質問箱への案内を出します（答えは作りません）。 */
+      (function () {
+        var form = document.getElementById('qachat-form');
+        var input = document.getElementById('qachat-input');
+        var log = document.getElementById('qachat-log');
+        var chipsBox = document.getElementById('qachat-chips');
+        if (!form || !input || !log) return;
+
+        /* 知識ベース：q＝代表の質問文、keys＝利用者が使いそうな言い回し、
+           a＝サイト掲載内容に基づく要点、link＝詳しい掲載場所 */
+        var KB = [
+          { q: '同じ政党の人が知事・市長なら、問題ないのでは？', keys: ['同じ政党', '政党が同じ', '知事と市長', '仲が良い', '人間関係', '属人的'], a: '人同士の仲の良さに頼る解決は、長続きしません。今うまくいっているのは知事と市長が協力できているからで、意見がぶつかれば二重行政が表に出てしまいます。広域は府、身近なことは特別区と、仕組みで分けることが恒久的な解決になります。', link: '#qa-1', label: 'Q&A「同じ政党なら問題ないのでは？」' },
+          { q: '住民サービスが低下するのでは？', keys: ['サービス', '低下', '遠くなる', '不便'], a: '窓口は今の区役所のまま残ります。今の24行政区は「地域自治区」として残り、住民票・戸籍・保育所の入所などの手続きはこれまで通り続けられます。子育てや福祉など身近なサービスは特別区が担うので、サービスが遠くなる設計ではありません。', link: '#qa-2', label: 'Q&A「住民サービスが低下するのでは？」' },
+          { q: '過去2回、住民投票で否決されたのに？', keys: ['否決されたのに', '過去2回', '二回否決', '2回否決', 'またやる', '三度目', '3度目'], a: '2015年と2020年の住民投票は、いずれも僅差で否決になりました。今回は、大阪副首都構想の成長ビジョンと「成長の果実を住民サービスへ還元する」仕組みを組み込んだ新しい設計で、2026年11月に協定書案が法定協議会で決まっています。', link: '#qa-3', label: 'Q&A「過去2回、否決されたのに？」' },
+          { q: '移行にコストがかかるのでは？', keys: ['コスト', '移行費用', '費用', 'お金がかかる', '経費'], a: '庁舎の移転やシステムの変更など、一定のコストがかかるのは事実です。ただし、二重行政を制度としてなくせば、将来にわたって重複した事業や投資を防げます。「今の無駄を払い続けるか、一度きりの移行費用で仕組みを直すか」という考え方です。具体的な金額は、このサイトでは断定せず、協定書や公式資料で確認してください。', link: '#qa-4', label: 'Q&A「移行にコストがかかるのでは？」' },
+          { q: '議員や職員が増えて、無駄になるのでは？', keys: ['議員が増える', '議員数', '定数', '庁舎が増える', '役所が増える'], a: '特別区議会の議員定数は、4区あわせて70人です（協定書案）。特別区の本庁舎は新しく建てるのではなく、今ある庁舎を活用する計画です。広域の仕事は府へ一元化して重複をなくすので、「役所が増えて仕事が二重になる」方向ではありません。', link: '#qa-5', label: 'Q&A「議員や職員が増えて、無駄になるのでは？」' },
+          { q: '職員がクビになったり、給与が下がったりするのでは？', keys: ['クビ', '解雇', '失業', '給与', '給料', '職員はどうなる', 'リストラ'], a: '仕事と窓口は残り、職員は業務に沿って特別区や大阪府へ移ります（協定書案では、4つの特別区あわせて約12,800人の職員配置が示されています）。給与は条例と人事委員会勧告に基づいて決まるもので、再編を理由に一方的に切り下げる仕組みではありません。', link: '#qa-6', label: 'Q&A「職員がクビになったり、給与が下がったりするのでは？」' },
+          { q: '大阪市がなくなってしまうのでは？', keys: ['大阪市がなくなる', '大阪市はどうなる', 'なくなる', '消える', '市が廃止'], a: '変わるのは行政の仕組みです。「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域のまとまりも続きます。まちや、暮らしの場所が消えるわけではありません。', link: '#qa-7', label: 'Q&A「大阪市がなくなってしまうのでは？」' },
+          { q: '住所が変わってしまうのでは？ 引っ越しが必要になるの？', keys: ['住所', '引っ越し', '引越し', '引っ越す', '住所変更', '表記'], a: '引っ越しは不要です。家も今の場所のまま。変わるのは住所の「表記」だけで、特別区の名前の後に今の行政区の名前を続けるのが原則です。たとえば「大阪市浪速区日本橋」は「中央区浪速日本橋」となり、今の区名が住所の中に残ります。', link: '#qa-8', label: 'Q&A「住所が変わってしまうのでは？」' },
+          { q: '東京の真似では？', keys: ['東京の真似', '真似', '二番煎じ', '東京みたい'], a: '目的は、東京一極集中をやわらげることです。真似ではありません。副首都には、首都直下地震のような非常時に、首都機能の代替・バックアップを担う役割があり、協定書案にも明記されています。', link: '#qa-9', label: 'Q&A「東京の真似では？」' },
+          { q: '消防や広域のインフラはどうなるの？', keys: ['消防', 'インフラ', '水道', '警察', '広域'], a: '消防のような広域の仕事は、大阪府が1つにまとめて担います。協定書案には、「大阪消防庁」「大阪警視庁」（いずれも仮称）の整備を国に提起することも書かれています。市域を越える仕事ほど、1つの司令塔で進める形になります。', link: '#qa-10', label: 'Q&A「消防や広域のインフラはどうなるの？」' },
+          { q: '都構想と副首都は別の制度なのに、一緒に問うのは混乱では？', keys: ['別の制度', '一緒にする', '混乱', '都構想と副首都', '分けて'], a: '住民投票で問われるのは、特別区を設置するかどうか、そのものです。副首都の将来像は、その先に目指す姿として一体で示されているものです。なお、副首都指定の要件には、特別区の設置のほかに「連携協約」という方法もあり、特別区の設置が必須というわけではありません。', link: '#qa-11', label: 'Q&A「都構想と副首都は別の制度なのに？」' },
+          { q: '副首都になるのに都構想は必要ないのでは？', keys: ['必要ない', '都構想なし', '連携協約', '特別区なしで'], a: '副首都の指定そのものに、特別区が法的に必須なわけではありません。ただ、副首都の役目は、首都に何かあったときに機能を引き受けることです。そのためには、広域の仕事を一つの司令塔で決められる体制が要ります。府と市の約束事である「連携協約」では、首長が替われば揺らいでしまいます。', link: '#qa-12', label: 'Q&A「副首都になるのに都構想は必要ないのでは？」' },
+          { q: '特別区の権限は「村以下」になるのでは？', keys: ['村以下', '権限が弱い', '権限', '小さい自治体'], a: 'まず、今の大阪市の行政区と比べてください。今の区長は市長が任命する職員で、区の議会も、独自の予算もありません。特別区になれば、区長は選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。人口53万〜88万人の自治体で、今より権限ははるかに大きくなります。', link: '#qa-13', label: 'Q&A「特別区の権限は『村以下』になるのでは？」' },
+          { q: '大阪市が廃止になったら、市民税も廃止ですか？', keys: ['市民税', '税金がなくなる', '税金'], a: 'いいえ、税金がなくなるわけではありません。大阪市という自治体はなくなりますが、個人の市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は大阪府の税になりますが、その収入の約75％は「財政調整交付金」として各特別区に配られ、区のサービスに使われます。変わるのは「納める相手と配られ方」です。', link: '#qa-14', label: 'Q&A「市民税も廃止ですか？」' },
+          { q: '住民投票と選挙はどう違うの？', keys: ['選挙と住民投票', '選挙との違い', '住民投票とは', '住民投票って', '違い'], a: '選挙は「誰がやるか」を選ぶもの、住民投票は「やるかどうか」を決めるものです。選挙では知事や市長、議員といった「人」を選びますが、今回の住民投票で問われるのは、特別区を設置するかどうかという「制度の是非」そのものです。', link: '#qa-15', label: 'Q&A「住民投票と選挙はどう違うの？」' },
+          { q: '住民投票では誰が投票できるの？', keys: ['誰が投票', '投票できる人', '投票の対象', '18歳', '大阪市以外', '有権者'], a: '大阪市の選挙人名簿に登録されている人が対象です。選挙人名簿には、日本国民で18歳以上、引き続き3か月以上大阪市に住所がある人などが登録されます。大阪市以外に住んでいる人は、この住民投票には投票できません。', link: '#qa-16', label: 'Q&A「住民投票では誰が投票できるの？」' },
+          { q: '決まるまでの手続きはどうなっているの？', keys: ['手続き', '決まるまで', '流れ', '順番', '協定書'], a: '流れは法律で決まっています。①法定協議会が協定書を作る（協定書案は2026年11月26日に決定）→②総務大臣への報告・協議→③大阪府議会と大阪市議会の両方で可決（2027年2月の予定）→④大阪市民による住民投票（2027年4月が目標）→⑤賛成が多数なら総務大臣へ設置を申請し、2031年1月1日に特別区がスタートする予定です。', link: '#qa-17', label: 'Q&A「決まるまでの手続きは？」' },
+          { q: '可決・否決はどう決まるの？', keys: ['過半数', '決まり方', '成立', '投票率の条件', '何票'], a: '住民投票で、賛成が有効投票の過半数を超えれば設置へ進み、超えなければ特別区は設置されません。投票率が何％以上ないと成立しないという、下限の決まりはありません。2015年・2020年の住民投票も、この仕組みで行われました。', link: '#qa-18', label: 'Q&A「可決・否決はどう決まるの？」' },
+          { q: '特別区の区長はどうやって決まるの？', keys: ['区長', '公選', '区長選挙'], a: '特別区の区長は、住民の選挙で選ばれる「公選」になります。今の大阪市の行政区の区長は、市長が任命する職員で、選挙はありません。あわせて、特別区議会の議員も住民の選挙で選ばれます（議員定数は4区あわせて70人・協定書案）。', link: '#qa-19', label: 'Q&A「特別区の区長はどうやって決まるの？」' },
+          { q: '税金はどこに納めて、何に使われるの？', keys: ['どこに納める', '納める相手', '何に使われる', '財政調整', '固定資産税', '法人市民税'], a: '個人市民税などは特別区の税となり、子育て・福祉・ごみ収集といった身近なサービスの財源になります。法人市民税や固定資産税などは大阪府の税となり広域の仕事に使われますが、その収入の約75％は「財政調整交付金」として各特別区に配られます。「どこに納めるか」は変わっても、税金が住民の暮らしのために使われる仕組みは続きます。', link: '#qa-20', label: 'Q&A「税金はどこに納めて、何に使われるの？」' },
+          { q: '特別区ごとに独自の施策はできるの？', keys: ['独自', '施策', '区ごと', '条例'], a: 'できます。特別区は基礎自治体として、区議会があり、条例の制定や予算の決定ができます。そのため、地域の実情に合わせた独自の施策も可能です。東京の特別区では、渋谷区が2015年にパートナーシップ証明の条例を、全国の自治体で初めて制定した例があります。', link: '#qa-21', label: 'Q&A「特別区ごとに独自の施策はできるの？」' },
+          { q: '今の行政区と比べて、特別区になると何が強みになるの？', keys: ['強み', 'メリット', '良くなる', '何がいい', '利点'], a: '「自分たちで選んで、自分たちで決められる」ことが強みです。①区長と区議会議員を選挙で選べる、②条例を作れる、③自分たちで予算を組める、④住民に近い場所で物事を決められる。今の行政区にはない自治の仕組みがそろい、「決められる範囲」が広がります。', link: '#qa-22', label: 'Q&A「特別区になると何が強みになるの？」' },
+          { q: '住民投票が否決されたら、副首都構想はどうなるの？', keys: ['否決されたら', '否決', 'ダメだったら', '落ちたら', '反対が多かったら'], a: 'この住民投票で問われるのは「副首都に賛成か」そのものではなく、副首都を動かす体制――府と特別区の役割分担の設計図（特別区設置協定書）への賛否です。否決されれば、その設計図どおりの再編は成立せず、大阪市は存続し、役割分担は今の府・市が並立する形のままになります。国の副首都指定は住民投票の対象ではないため、法律の上では指定を目指すこと自体は止まりませんが、構想は大きく後退します。過去2回の否決後は、いずれも都構想は取り下げられました。', link: '#qa-23', label: 'Q&A「否決されたら、副首都構想はどうなるの？」' },
+          { q: '窓口は今の区役所のまま使えるの？', keys: ['区役所', '窓口', '手続きの場所'], a: '窓口は、今の区役所の場所のままです。協定書案では、今の24行政区は「地域自治区」として残り、事務所は今の区役所のままです。手続きの窓口が急に遠くなることはありません。', link: '#kawaranai-1', label: '「変わらないこと」窓口は今の区役所のまま' },
+          { q: '住民票や証明書の手続きはどうなるの？', keys: ['住民票', '戸籍', '証明書', 'マイナンバー'], a: '住民票・戸籍などの窓口手続きは、今の区役所（地域自治区の事務所）で、これまで通り続けられます（協定書案）。', link: '#kawaranai-3', label: '「変わらないこと」住民票や証明書の手続き' },
+          { q: 'ごみ収集はどうなるの？', keys: ['ごみ', 'ゴミ', '収集'], a: 'ごみの収集のような毎日の身近なサービスは、特別区が担う仕事です。暮らしに近いサービスは、身近な自治体が続けます（協定書案の事務分担）。', link: '#kawaranai-5', label: '「変わらないこと」ごみ収集' },
+          { q: '保育所・子育て支援はどうなるの？', keys: ['保育所', '保育園', '子育て', '幼稚園'], a: '保育所の入所手続きの窓口は、今の区役所のままです。子育て支援など身近なサービスは、特別区が担います（協定書案）。', link: '#kawaranai-6', label: '「変わらないこと」保育所・子育て支援' },
+          { q: '学校はどうなるの？', keys: ['学校', '小学校', '中学校', '通学', '教育'], a: '通っている小・中学校がなくなるわけではありません。学校は、特別区が担う身近な教育として続きます（協定書案の設計）。', link: '#kawaranai-7', label: '「変わらないこと」学校' },
+          { q: '高齢者福祉・見守りはどうなるの？', keys: ['高齢者', '見守り', '介護', '福祉'], a: '高齢者の見守りなど、地域に密着した福祉サービスは、身近な特別区が担います（協定書案）。', link: '#kawaranai-8', label: '「変わらないこと」高齢者福祉・見守り' },
+          { q: '救急や119番はどうなるの？', keys: ['救急', '119', '救急車'], a: '119番への通報や救急の体制がなくなるわけではありません。消防は広域の仕事として大阪府が1つにまとめて担う設計で、サービスそのものは続きます。担当は府に移りますが、助けが必要なときに来てくれる仕組みは変わりません。', link: '#kawaranai-9', label: '「変わらないこと」消防・救急' },
+          { q: '公園・図書館などの施設はどうなるの？', keys: ['公園', '図書館', '施設', 'プール'], a: '公園や図書館などの地域の施設は、身近な特別区が担い、今ある施設がそのまま使えます（協定書案の設計）。', link: '#kawaranai-10', label: '「変わらないこと」公園・図書館などの施設' },
+          { q: '投票所はどうなるの？', keys: ['投票所', 'どこで投票', '投票する場所'], a: '住民投票は選挙と同じ仕組みで行われ、投票所はこれまでの選挙と同じように地域の施設に設けられます。過去2回の住民投票でも、選挙と同じ投票所が使われました。', link: '#kawaranai-11', label: '「変わらないこと」選挙の投票所' },
+          { q: '住民投票はいつあるの？', keys: ['住民投票はいつ', 'いつ投票', '投票日', '4月11日', '投票の時期'], a: '住民投票は2027年4月が目標で、統一地方選挙と同日の実施が想定されています（目標日は2027年4月11日）。その前に、2027年2月に大阪府議会・大阪市議会での協定書の承認が必要です。日程は現時点の予定・想定です。', link: '#roadmap', label: 'ロードマップ「実現への歩み」' },
+          { q: '特別区はいくつできるの？', keys: ['特別区はいくつ', 'いくつできる', '特別区の数', '何区', '区の名前', '4つの特別区'], a: '特別区は4つです。淀川区・北区・中央区・天王寺区で、今の24行政区がこの4つに再編されます。今の24区は地域自治区として残り、窓口は今の区役所のまま使えます。', link: '#change', label: '構想の中身「何が変わる？」' },
+          { q: '自分の区は、どの特別区に入るの？', keys: ['自分の区', 'わたしの区', '何区になる', '区割り', 'どの特別区'], a: '今の24行政区が、どの特別区に入るかは区割りで決まっています。たとえば、此花・西淀川・淀川・東淀川の4区は「淀川区」に、中央・西・港・大正・浪速・住之江・西成の7区は「中央区」に入ります。お住まいの区を選ぶと結果が分かるコーナーもあります。', link: '#myward', label: '「わたしの区はどうなる？」' },
+          { q: '特別区はいつから始まるの？', keys: ['いつから', '設置日', '2031', 'スタート', '始まる'], a: '住民投票で可決された場合、準備期間を経て、2031年1月1日に淀川・北・中央・天王寺の4特別区へ移行する想定です。', link: '#roadmap', label: 'ロードマップ「実現への歩み」' },
+          { q: '副首都の指定はいつ決まるの？', keys: ['副首都の指定', '国の指定', '指定はいつ'], a: '国の副首都指定については、政府の「基本的考え方」で、2027年6月以降に申請を受け付け、2027年10〜11月に指定、2028年4月ごろに運用を始めるという想定スケジュールが示されています。', link: '#roadmap', label: 'ロードマップ「実現への歩み」' },
+          { q: '大阪副首都構想って、そもそも何なの？', keys: ['副首都構想とは', '副首都構想って', '副首都構想', '都構想とは', '都構想って', '副首都とは', '特別区とは', '特別区って', 'そもそも', '簡単に言うと', '何なの'], a: '大阪市を、淀川・北・中央・天王寺の4つの特別区に作り替え、広域の仕事は大阪府に一本化する提案です。あわせて、首都に何かあったときに首都機能の代替・バックアップを担う「副首都」として、国に指定されることを目指します。二重行政の無駄をなくし、成長の果実を住民サービスへ返すことが狙いです。', link: '#concept', label: '構想の中身' },
+          { q: '二重行政って何なの？', keys: ['二重行政', '無駄', '重複'], a: '二重行政とは、大阪府と大阪市が似たような仕事を重ねて行い、無駄や対立が生まれる状態です。過去には、WTCとりんくうゲートタワービルの高さ競争（両方とも破綻）などの例がありました。この構想では、広域は府、身近なことは特別区と役割を分けて、この重なりを仕組みとしてなくします。', link: '#concept', label: '構想の中身' },
+          { q: 'なぜ都構想が言い出されたの？', keys: ['なぜ言い出した', '言い出した理由', '始まり', 'きっかけ', '橋下', '経緯'], a: '背景には、東京一極集中への危機感、大阪経済の低迷、そして府と市の二重行政の無駄がありました。2008年に橋下徹氏が大阪府知事に就任し、財政再建を進める流れの中で、2010年に都構想が提唱されました。構想が出てきたところからの記録は「ヒストリー（都構想の歩み）」にまとめています。', link: '#history', label: 'ヒストリー（都構想の歩み）' },
+          { q: '過去の住民投票の結果はどうだったの？', keys: ['過去の結果', '投票結果', '票数', '投票率', '2015年', '2020年', '前回の結果'], a: '過去の住民投票は、2回とも僅差の否決でした。2015年は賛成694,844票（49.62%）・反対705,585票（50.38%）で、差は10,741票、投票率は66.83%。2020年は賛成675,829票（49.37%）・反対692,996票（50.63%）で、差は17,167票、投票率は62.35%でした（大阪市選挙管理委員会の公表結果）。', link: '#history', label: 'ヒストリー（都構想の歩み）' },
+          { q: '議会の承認はいつあるの？', keys: ['両議会', '府議会', '市議会', '議会の承認'], a: '協定書は、2027年2月に大阪府議会と大阪市会の両方で承認を得る必要があります。そのうえで、大阪市民による住民投票（2027年4月が目標）で最終的に決まります。', link: '#roadmap', label: 'ロードマップ「実現への歩み」' }
+        ];
+        var FALLBACK_CHIP_QUESTIONS = ['市民税はどうなる？', '住民投票はいつ？', '特別区はいくつできる？'];
+
+        /* 表記ゆれを吸収する：空白・句読点・記号を除き、カタカナをひらがなにそろえる */
+        function normalize(s) {
+          s = String(s || '').toLowerCase();
+          s = s.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+          s = s.replace(/[\s　、。・,.？?！!「」『』（）()【】[\]：:；;／/〜~…―ー]/g, '');
+          return s;
+        }
+        function bigrams(s) {
+          var set = {}, i;
+          for (i = 0; i + 1 < s.length; i++) set[s.substr(i, 2)] = true;
+          return set;
+        }
+        /* キーワード一致（長い語ほど重く）と、質問文との2文字の重なりで採点する */
+        function scoreEntry(entry, normInput, inputBigrams) {
+          var score = 0, hit = false, i, k;
+          for (i = 0; i < entry.keys.length; i++) {
+            k = normalize(entry.keys[i]);
+            if (k && normInput.indexOf(k) !== -1) { score += k.length * 2 + 2; hit = true; }
+          }
+          var target = bigrams(normalize(entry.q + ' ' + entry.keys.join(' ')));
+          var bg = 0;
+          for (var g in inputBigrams) { if (target[g]) bg++; }
+          score += bg * 0.5;
+          return { score: score, hit: hit };
+        }
+        function findAnswer(text) {
+          var normInput = normalize(text);
+          if (!normInput) return null;
+          var inputBigrams = bigrams(normInput);
+          var ranked = KB.map(function (entry) {
+            var r = scoreEntry(entry, normInput, inputBigrams);
+            return { entry: entry, score: r.score, hit: r.hit };
+          }).sort(function (x, y) { return y.score - x.score; });
+          var best = ranked[0];
+          if (best && best.hit && best.score >= 6) return { entry: best.entry, ranked: ranked };
+          return { entry: null, ranked: ranked };
+        }
+
+        function scrollLog() { log.scrollTop = log.scrollHeight; }
+        function addUserMsg(text) {
+          var div = document.createElement('div');
+          div.className = 'qachat-msg user';
+          var p = document.createElement('p');
+          p.textContent = text;
+          div.appendChild(p);
+          log.appendChild(div);
+          scrollLog();
+        }
+        function addBotMsg(build) {
+          var div = document.createElement('div');
+          div.className = 'qachat-msg bot';
+          build(div);
+          log.appendChild(div);
+          scrollLog();
+          return div;
+        }
+        function makeChip(label, question) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qachat-chip';
+          b.textContent = label;
+          b.addEventListener('click', function () { ask(question); });
+          return b;
+        }
+        function showAnswer(entry) {
+          addBotMsg(function (div) {
+            var p = document.createElement('p');
+            p.textContent = entry.a;
+            div.appendChild(p);
+            var a = document.createElement('a');
+            a.className = 'qachat-more';
+            a.href = entry.link;
+            a.textContent = '詳しくは「' + entry.label + '」へ →';
+            div.appendChild(a);
+          });
+        }
+        function showFallback(ranked) {
+          addBotMsg(function (div) {
+            var p = document.createElement('p');
+            p.textContent = 'すみません、その質問への答えは、このサイトに載っている内容の中から見つけられませんでした。この窓口は、サイトに載っている内容から自動で探して答える仕組みなので、載っていないことにはお答えできません。よければ、近い候補の質問から選んでみてください。それでも分からないときは、質問箱から送ってもらえたら、後日このサイトの「質問への回答」でお答えします。';
+            div.appendChild(p);
+            var chips = document.createElement('div');
+            chips.className = 'qachat-chips';
+            var picked = [];
+            if (ranked) {
+              for (var i = 0; i < ranked.length && picked.length < 3; i++) {
+                if (ranked[i].score > 0) picked.push(ranked[i].entry.q);
+              }
+            }
+            if (!picked.length) picked = FALLBACK_CHIP_QUESTIONS.slice();
+            picked.forEach(function (q) { chips.appendChild(makeChip(q, q)); });
+            div.appendChild(chips);
+          });
+        }
+        var busy = false;
+        function ask(rawText) {
+          var text = String(rawText || '').trim();
+          if (!text || busy) return;
+          busy = true;
+          addUserMsg(text);
+          var result = findAnswer(text);
+          var typing = addBotMsg(function (div) {
+            var t = document.createElement('span');
+            t.className = 'qachat-typing';
+            t.setAttribute('aria-label', '回答を探しています');
+            t.innerHTML = '<span></span><span></span><span></span>';
+            div.appendChild(t);
+          });
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.setTimeout(function () {
+            typing.remove();
+            if (result && result.entry) showAnswer(result.entry);
+            else showFallback(result ? result.ranked : null);
+            busy = false;
+          }, reduce ? 60 : 550);
+        }
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var v = input.value;
+          input.value = '';
+          ask(v);
+          input.focus();
+        });
+        if (chipsBox) {
+          chipsBox.querySelectorAll('.qachat-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () { ask(chip.getAttribute('data-q') || chip.textContent); });
+          });
         }
       })();
     </script>
