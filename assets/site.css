@@ -2170,3 +2170,59 @@
         .nav-ico svg { width: 12px; height: 12px; }
         .navlink { gap: 5px; }
       }
+
+/* ===== 大阪ニュース：ニュースタブ＋テロップバナー＋ニュース一覧（v4.56） =====
+   テロップは本文とは独立した帯状バナー。文字だけ・画像なしの軽いCSSアニメーションで、
+   同じ見出しを2つ並べて translateX(-50%) で継ぎ目なく流し続ける方式 */
+.nav-news { --tab-accent: #0b7285; }
+@media (prefers-color-scheme: dark) {
+  .nav-news { --tab-accent: #66d9e8; }
+}
+.news-ticker {
+  display: flex; align-items: stretch; width: 100%;
+  background: #0b4f3a; color: #ffffff; text-decoration: none;
+  border-top: 2px solid #083d2c; border-bottom: 2px solid #083d2c;
+  overflow: hidden;
+}
+.news-ticker-label {
+  flex: none; display: flex; align-items: center;
+  background: #b3402a; color: #ffffff;
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em;
+  padding: 8px 12px; white-space: nowrap;
+}
+.news-ticker-view { flex: 1 1 auto; display: flex; align-items: center; overflow: hidden; }
+.news-ticker-track {
+  display: inline-flex; white-space: nowrap;
+  animation: news-ticker-scroll 60s linear infinite;
+  will-change: transform;
+}
+.news-ticker-item { display: inline-block; padding: 8px 3em 8px 1em; font-size: 0.9rem; font-weight: 700; color: #ffffff; }
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-visible .news-ticker-track { animation-play-state: paused; }
+@keyframes news-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-ticker-track { animation: none; }
+  .news-ticker-view { overflow-x: auto; }
+}
+/* ニュースページの一覧 */
+.news-list { display: grid; gap: 18px; }
+.news-item {
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 20px 22px;
+}
+.news-item h3 { margin: 0 0 10px; line-height: 1.5; }
+.news-item p { line-height: 1.8; }
+.news-date { margin: 0 0 6px; font-weight: 800; color: #1668b4; }
+.news-source { font-size: 0.88rem; font-weight: 700; }
+.news-more { margin-bottom: 0; }
+@media (prefers-color-scheme: dark) {
+  .news-date { color: #6ea8e0; }
+}
+@media (max-width: 640px) {
+  .news-ticker-label { font-size: 0.72rem; padding: 7px 9px; }
+  .news-ticker-item { font-size: 0.84rem; }
+  .news-item { padding: 16px; }
+}
