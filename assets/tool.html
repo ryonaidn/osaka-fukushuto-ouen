@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=557" />
+    <link rel="stylesheet" href="site.css?v=567" />
   </head>
 <body>
 
@@ -786,7 +786,7 @@
 
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
-          <p>Q&amp;A全103項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます（要約はサイトのQ&amp;Aの答えを短くしたものです）。背景は写真6点・自分の写真・「背景なし」から選べます。写真は端末の中だけで処理されます。</p>
+          <p>Q&amp;A全104項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます（要約はサイトのQ&amp;Aの答えを短くしたものです）。背景は写真6点・自分の写真・「背景なし」から選べます。写真は端末の中だけで処理されます。</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
@@ -1446,6 +1446,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v5.67：Q&amp;Aに1項目を追加し、全104項目になりました（住民投票：特別区と副首都は、分けて問うべきでは？）。Q&amp;A画像カードの選択肢・チャット窓口の知識ベース・件数に連動する表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v5.57：全13ページのフッターに、そのページ自身を広める共通の拡散ボタン（Xで投稿する／LINEで送る／URLをコピー）を追加しました。休憩室にあった従来のシェア欄は、この共通ボタンに統一しています。あわせて休憩室に「大阪観光ガイド」を新設しました。大阪府全域の観光地30スポットをエリア別に紹介し、観光地マップ（模式図）、モデル経路3コース（Googleマップの公共交通リンクつき）、神社仏閣めぐりの案内をまとめています</li>
                         <li>2026年12月1日 ― v5.47：大阪ニュースに「咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化」（再開発タイムズ）を追加し、全ページのテロップの最新ニュース見出しも差し替えました</li>
                         <li>2026年12月1日 ― v5.37：休憩室の「大阪さんぽ動画」に第2回「大阪さんぽ 〜休憩室から〜」（2分06秒）を追加しました。大阪城・森之宮・天神橋筋商店街・御堂筋・てんしば・夢洲など、大阪の名所の写真14点をめぐるおさんぽ動画です（写真はWikimedia Commons、BGMは甘茶の音楽工房の楽曲です）</li>
@@ -1637,7 +1638,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v5.57</p>
+        <p class="version">バージョン v5.67</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -4236,7 +4237,9 @@ var QA_CARDS = [
 { q: '「住民投票は何回までやれるの？ 法律に回数制限や冷却期間はある？」',
   a: '法律に回数の上限や冷却期間の定めはありません。今回が3回目の挑戦になるのはそのためです。ただし実施のたびに、法定協議会での協定書づくりと両議会の承認という重い手続きをすべて踏む必要があります。' },
 { q: '「大阪市以外の周辺市も特別区になれるの？」',
-  a: '仕組みの上では可能です。隣接する指定都市が申請する場合に限り、関係市町村も特別区の設置を申請できます。ただし今回の対象は大阪市だけで、堺市や東大阪市などが自動的に巻き込まれることはありません。' }
+  a: '仕組みの上では可能です。隣接する指定都市が申請する場合に限り、関係市町村も特別区の設置を申請できます。ただし今回の対象は大阪市だけで、堺市や東大阪市などが自動的に巻き込まれることはありません。' },
+{ q: '「特別区と副首都は、分けて問うべきでは？」',
+  a: '分けて問う形にはなりません。住民投票で問われるのは特別区設置協定書への賛否で、副首都の指定は国が別の手続きで決める話です。住民投票で副首都への賛否を問う仕組み自体が法律にありません。特別区の設置は、副首都を安定的に進めるための一つの道です。' }
 ];
 (function () {
 var sel = document.getElementById('qacard-select');
@@ -5164,7 +5167,7 @@ head.appendChild(wrap);
           },
           qa: {
             headline: 'よくある質問と答え（抜粋）',
-            lead: '不安の多い点を抜粋しました。全文はサイトの「よくある質問と答え」（全103項目）で読めます。',
+            lead: '不安の多い点を抜粋しました。全文はサイトの「よくある質問と答え」（全104項目）で読めます。',
             items: [
               ['Q. 特別区は「村以下」になるのでは？', 'A. 区長は選挙で選ばれ、条例も予算も自分たちで決められます。今より権限は大きくなります。'],
               ['Q. 市民税は廃止ですか？', 'A. いいえ。個人市民税は特別区の税として残り、住んでいる特別区に納めます。'],
@@ -6707,8 +6710,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=557"></script>
-<script src="page-share.js?v=557"></script>
-<script src="gururin-hunt.js?v=557"></script>
+<script src="seasonal.js?v=567"></script>
+<script src="page-share.js?v=567"></script>
+<script src="gururin-hunt.js?v=567"></script>
 </body>
 </html>
