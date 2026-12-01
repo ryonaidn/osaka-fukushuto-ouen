@@ -2426,3 +2426,38 @@
 }
 @media (prefers-color-scheme: dark) { .gururin-sec-title { color: #f2b183; } }
 #gururin-hunt-progress { font-weight: 800; }
+
+      /* 大阪観光ガイド（実地図・選択・経路プラン） */
+      .tour-map-real { height: 420px; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; background: var(--surface-2); z-index: 0; }
+      @media (max-width: 540px) { .tour-map-real { height: 320px; } }
+      .tour-map-note { font-size: 0.85rem; }
+      .tour-map-fail { padding: 16px; font-size: 0.9rem; }
+      .tour-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+      .tour-ward { font-weight: 400; font-size: 0.85em; }
+      .tour-group { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px 12px 12px; }
+      .tour-group summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 10px 2px; font-size: 1rem; }
+      .tour-card.picked { outline: 3px solid #c05e1e; outline-offset: -3px; }
+      .tour-card.flash { animation: tourflash 1.6s ease; }
+      @keyframes tourflash { 0%, 60% { background: #ffe9c9; } 100% { background: var(--surface-2); } }
+      .tour-pick { margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid #c05e1e; background: #fff; color: #a04e14; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+      .tour-pick.on { background: #c05e1e; color: #fff; }
+      .tour-search { margin-top: 12px; }
+      .tour-search input[type="search"] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 1rem; background: #fff; color: var(--ink); box-sizing: border-box; }
+      .tour-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .tour-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; font-size: 0.85rem; }
+      .tour-chip.active { background: #c05e1e; border-color: #c05e1e; color: #fff; font-weight: 700; }
+      #tour-count { font-size: 0.85rem; margin-top: 8px; }
+      .tour-planner { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+      .tour-sel-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .tour-sel-empty { font-size: 0.9rem; }
+      .tour-sel-chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 6px 5px 12px; font-size: 0.88rem; }
+      .tour-sel-chip button { border: none; background: none; cursor: pointer; font-size: 1rem; color: #a04e14; padding: 0 4px; }
+      .tour-planner-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .tour-btn-main { padding: 10px 20px; border-radius: 999px; border: none; background: #c05e1e; color: #fff; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+      .tour-btn-sub { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; font-size: 0.9rem; }
+      #tour-sel-count { font-size: 0.9rem; font-weight: 700; }
+      .tour-route-box { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+      .tour-route-box h5 { margin: 0 0 6px; font-size: 1rem; color: var(--ink); }
+      .tour-route-box ol { margin: 6px 0; padding-left: 1.3em; }
+      .tour-leg { font-size: 0.85rem; }
+      .tour-route-note, .tour-route-warn { font-size: 0.88rem; }
