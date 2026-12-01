@@ -2193,7 +2193,7 @@
 .news-ticker-view { flex: 1 1 auto; display: flex; align-items: center; overflow: hidden; }
 .news-ticker-track {
   display: inline-flex; white-space: nowrap;
-  animation: news-ticker-scroll 60s linear infinite;
+  animation: news-ticker-scroll 30s linear infinite;
   will-change: transform;
 }
 .news-ticker-item { display: inline-block; padding: 8px 3em 8px 1em; font-size: 0.9rem; font-weight: 700; color: #ffffff; }
