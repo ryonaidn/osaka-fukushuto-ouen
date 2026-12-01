@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=628" />
+    <link rel="stylesheet" href="site.css?v=638" />
   </head>
 <body class="page-break">
 
@@ -265,17 +265,6 @@
             <h3 class="sub-title">大阪観光ガイド</h3>
             <p>大阪の観光地を全247件（大阪市内176件・大阪府内71件）まとめました。実物の地図とモデル経路つきで、行きたい場所を選ぶと効率よく回る順番（経路プラン）も作れます。おでかけの計画にどうぞ。</p>
           </div>
-          <h4 class="tour-area-title">行きたい場所を選んで経路プラン</h4>
-          <div class="tour-planner" id="tour-planner">
-            <p>気になる場所の「＋ 選ぶ」を押すと、ここに集まります。2つ以上選んで「最適経路を作る」を押すと、大阪駅に一番近い場所を出発点にして、効率よく回る順番を計算します。</p>
-            <div id="tour-sel-list" class="tour-sel-list"></div>
-            <div class="tour-planner-btns">
-              <button type="button" id="tour-route-btn" class="tour-btn-main">最適経路を作る</button>
-              <button type="button" id="tour-clear-btn" class="tour-btn-sub">選択をすべて解除</button>
-              <span id="tour-sel-count"></span>
-            </div>
-            <div id="tour-route-result"></div>
-          </div>
           <h4 class="tour-area-title">観光地マップ</h4>
           <div id="tour-map" class="tour-map-real"></div>
           <p class="tour-map-note">地図：© OpenStreetMap contributors。色はエリア別です。ピンを押すと場所の名前が出て、「カードを見る」で下の一覧へ移動します。地図が表示されないときは <a href="https://www.google.com/maps/search/%E5%A4%A7%E9%98%AA+%E8%A6%B3%E5%85%89%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88" target="_blank" rel="noopener">Googleマップで大阪の観光スポットを開く</a> からどうぞ。</p>
@@ -334,6 +323,17 @@
             <li><strong>観心寺</strong>（河内長野市）：国宝の金堂がある、山あいの静かな古刹。</li>
             <li><strong>道明寺天満宮</strong>（藤井寺市）：菅原道真ゆかりの天満宮で、梅の季節が見どころ。</li>
           </ul>
+          <h4 class="tour-area-title">行きたい場所を選んで経路プラン</h4>
+          <div class="tour-planner" id="tour-planner">
+            <p>気になる場所の「＋ 選ぶ」を押すと、ここに集まります。2つ以上選んで「最適経路を作る」を押すと、大阪駅に一番近い場所を出発点にして、効率よく回る順番を計算します。</p>
+            <div id="tour-sel-list" class="tour-sel-list"></div>
+            <div class="tour-planner-btns">
+              <button type="button" id="tour-route-btn" class="tour-btn-main">最適経路を作る</button>
+              <button type="button" id="tour-clear-btn" class="tour-btn-sub">選択をすべて解除</button>
+              <span id="tour-sel-count"></span>
+            </div>
+            <div id="tour-route-result"></div>
+          </div>
           <div class="share-row small corner-share">
             <span class="share-label">このコーナーをシェアする</span>
             <a class="share-btn x" href="https://twitter.com/intent/tweet?text=%E3%80%8C%E5%A4%A7%E9%98%AA%E8%A6%B3%E5%85%89%E3%82%AC%E3%82%A4%E3%83%89%E3%80%8D%EF%BD%9C%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%0A%E5%A4%A7%E9%98%AA%E3%81%AE%E8%A6%B3%E5%85%89%E5%9C%B0%20%E5%85%A8247%E4%BB%B6%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%E5%86%85176%E4%BB%B6%E3%83%BB%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%86%8571%E4%BB%B6%EF%BC%89%E3%82%92%E3%80%81%E5%AE%9F%E7%89%A9%E3%81%AE%E5%9C%B0%E5%9B%B3%E3%81%A8%E7%B5%8C%E8%B7%AF%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A7%E7%B4%B9%E4%BB%8B%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%80%82%0Ahttps%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fbreakroom.html%23break-tour%0A%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg><span>Xでシェア</span></a>
@@ -368,6 +368,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v6.38：休憩室「大阪観光ガイド」の経路プランの配置を見直しました。「行きたい場所を選んで経路プラン」の欄をガイドの一番下へ移し、一覧や地図で場所を選んだあと、そのまま下で「最適経路を作る」を押せるようにしました（選んだ場所の表示・経路の計算方法は従来どおりです）</li>
                         <li>2026年12月1日 ― v6.28：休憩室「大阪観光ガイド」のモデルコースを大幅に増やしました。エリア別17コース（大阪市内5エリア・大阪府内4エリア、半日コース中心）と、テーマ別4コース（歴史・史跡／神社仏閣／自然・公園／水辺・ベイエリアの各1日コース）を追加し、既存の3コースと合わせて全24コースになりました。各コースには訪問順・スポット間の合計距離の目安・Googleマップ（公共交通）リンクが付き、スポット名からガイド内のカードへ移動できます</li>
 <li>2026年12月1日 ― v6.18：「記者会見」ページを、日付ごとに区切って、その日の知事・市長の会見を分けて表示する形に作り替えました。各会見には、都構想・副首都構想に関する発言部分だけを再生できる動画（各動画の字幕で確認した時刻の範囲）を付けています。あわせて、隠れキャラ探しのコンプリート特典「ぐるりん応援カード」のイラストを、タキシードを着てトロフィーを持った特別バージョンに差し替えました</li>
                         <li>2026年12月1日 ― v6.08：隠れキャラ探し「ぐるりん探し」の進み具合が分かりやすくなりました。ぐるりんの部屋に、対象13ページのチェックリスト（見つけた／まだ＋各ページへのリンク）を追加し、全ページのフッター近くにも「ぐるりん探し n／13」の小さな表示を出しています。あわせて、ブックマークのお願い（閉じると次からは出ません）と、ぐるりんの部屋・大阪観光ガイドのシェアボタンを追加しました</li>
@@ -781,7 +782,7 @@
                       <li>大阪観光ガイドの写真「エキスポシティ（吹田）」― 撮影：Kei.t14／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.28</p>
+        <p class="version">バージョン v6.38</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2102,12 +2103,12 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=628"></script>
-<script src="page-share.js?v=628"></script>
-<script src="bookmark-hint.js?v=628"></script>
-<script src="gururin-hunt.js?v=628"></script>
-<script src="gururin-room.js?v=628"></script>
-<script src="tour-guide.js?v=628"></script>
+<script src="seasonal.js?v=638"></script>
+<script src="page-share.js?v=638"></script>
+<script src="bookmark-hint.js?v=638"></script>
+<script src="gururin-hunt.js?v=638"></script>
+<script src="gururin-room.js?v=638"></script>
+<script src="tour-guide.js?v=638"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>
