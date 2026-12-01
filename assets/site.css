@@ -291,7 +291,7 @@
       .card-icon.orange { background: #fdf0e2; color: #c25e10; }
       .card-icon.cyan { background: #e2f4f8; color: #177e94; }
       .card-icon.purple { background: #f0eafa; color: #6a4bc4; }
-      .news-item { display: flex; gap: 14px; align-items: flex-start; }
+      .news-item:has(> .news-thumb) { display: flex; gap: 14px; align-items: flex-start; }
       .news-thumb {
         flex: none; width: 76px; height: 76px; border-radius: 14px;
         display: flex; align-items: center; justify-content: center; color: #fff;
@@ -2215,6 +2215,9 @@
 }
 .news-item h3 { margin: 0 0 10px; line-height: 1.5; }
 .news-item p { line-height: 1.8; }
+/* 大阪ニュースページの記事は縦積みレイアウト（報道リスト用の横並びflexを打ち消す） */
+#news-list .news-item { display: block; }
+#news-list .news-headline { font-size: 1.18rem; line-height: 1.55; margin: 0 0 10px; }
 .news-date { margin: 0 0 6px; font-weight: 800; color: #1668b4; }
 .news-source { font-size: 0.88rem; font-weight: 700; }
 .news-more { margin-bottom: 0; }
