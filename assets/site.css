@@ -2198,6 +2198,11 @@
 @media (prefers-color-scheme: dark) {
   .nav-news { --tab-accent: #66d9e8; }
 }
+/* 記者会見タブ（v5.98） */
+.nav-kaiken { --tab-accent: #a61e4d; }
+@media (prefers-color-scheme: dark) {
+  .nav-kaiken { --tab-accent: #f783ac; }
+}
 .news-ticker {
   display: flex; align-items: stretch; width: 100%;
   background: #0b4f3a; color: #ffffff; text-decoration: none;
