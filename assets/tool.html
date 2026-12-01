@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=416" />
+    <link rel="stylesheet" href="site.css?v=426" />
   </head>
 <body>
 
@@ -62,6 +62,7 @@
         <a class="navlink" href="media.html">マンガ・動画・図解・家族</a>
         <a class="navlink" href="longmanga.html">長編マンガ</a>
         <a class="navlink" href="tool.html" aria-current="page">応援ツール・シェア</a>
+        <a class="navlink navlink-quiz" href="quiz.html">クイズ</a>
         <a class="navlink navlink-break" href="breakroom.html">休憩室</a>
         <a class="navlink" href="../index.html#cta">住民投票へ</a>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
@@ -95,7 +96,7 @@
         <a href="#tool-checker">暮らしチェッカー</a>
         <a href="#tool-vote">投票できる？チェック</a>
         <a href="#tool-countdown">住民投票カウントダウン</a>
-        <a href="#tool-quiz">クイズ</a>
+        <a href="#tool-quiz">クイズ（専用ページへ）</a>
         <a href="#tool-copy">ハッシュタグ・文面コピペ集</a>
         <a href="#tool-poster">応援カード作成機</a>
         <a href="#tool-cdimg">カウントダウン画像メーカー</a>
@@ -507,16 +508,11 @@
         </div>
 
         <div class="tool-block reveal" id="tool-quiz">
-          <h3>大阪副首都構想クイズ <span class="new-badge">拡充 12/1</span></h3>
-          <p>全40問の問題プールから、毎回ランダムに10問を出題します。出題順も選択肢の並びも、プレイするたびにシャッフルされます。答えを選ぶと、すぐに正解かどうかが分かります。かかった時間も測っていて、全問正解すると最速タイムが「ベストタイム」として、この端末に記録されます。</p>
-          <div id="quiz-body"></div>
-          <div class="checker-result" id="quiz-result" aria-live="polite"></div>
+          <h3>大阪副首都構想クイズ <span class="new-badge">専用ページへ移転 12/1</span></h3>
+          <p>クイズは、専用ページに移りました。全40問の問題プールから毎回ランダムに10問を出題し、出題順も選択肢の並びもシャッフルされる仕様、時間計測とベストタイム記録は、専用ページでもそのまま使えます。</p>
           <div class="tool-actions">
-            <a class="share-btn x" id="quiz-x" target="_blank" rel="noopener" hidden><span>結果をXでシェア</span></a>
-            <button type="button" class="share-btn ig" id="quiz-ig" hidden><span>Instagram用にコピー</span></button>
-            <button type="button" class="share-btn tt" id="quiz-tt" hidden><span>TikTok用にコピーして開く</span></button>
+            <a class="btn btn-primary" href="quiz.html">クイズ専用ページで挑戦する</a>
           </div>
-          <p class="share-status" id="quiz-status" aria-live="polite"></p>
         </div>
 
         <div class="tool-block reveal" id="tool-copy">
@@ -1427,6 +1423,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v4.26：「大阪副首都構想クイズ」を、応援ツール（tool.html）の中から独立した専用ページ（quiz.html）に移しました。問題プール全40問から毎回ランダムに10問を出題し、出題順と選択肢の並びをシャッフルする仕様、時間計測、全問正解時のベストタイム記録（この端末に保存）は、これまでどおり引き継いでいます。専用ページはクイズ番組のような装飾にし、サイト全体のタブナビゲーションに「クイズ」のタブを追加しました（全ページに反映）。tool.html には、専用ページへの案内を残しています</li>
                         <li>2026年12月1日 ― v4.16：応援ツールの「大阪副首都構想クイズ」を拡充しました。これまでの5問固定から、問題プールを全40問に増やし（特別区設置協定書案・副首都法・4区の区割りと本庁舎・住民投票の仕組み・過去2回の住民投票の結果など、サイトに掲載している裏取り済みの事実から出題）、毎回ランダムに10問を出題する形にしました。出題はプール全体をシャッフルして重なりなく選ぶ方式で、出題順も選択肢の並びもプレイするたびにシャッフルされるため、同じ問題が続けて出たり、出題に偏りが出たりしません。あわせて時間の計測を入れ、クイズ中は経過時間を表示し、結果画面では正解数と所要時間を示すようにしました。全問正解したときの最速タイムは「ベストタイム」として端末内に記録され、スタート画面と結果画面に表示されます</li>
                         <li>2026年12月1日 ― v4.06：Q&amp;Aに「天王寺区と淀川区は中之島庁舎を使うの？」を追加しました（全93項目・テーマは「制度」）。淀川区と天王寺区は区域内の今の庁舎だけでは執務スペースがそれぞれ約1万3千㎡不足し、不足分は中之島庁舎（今の大阪市役所本庁舎）で確保する計画で、新しい庁舎は建てない整理であること（第11回法定協議会資料）。ただし、住民が手続きをする窓口は今の区役所の場所（地域自治区の事務所）に残り、中之島に置かれるのは本庁機能側の執務スペースであること。北区と中央区は区域内の庁舎で足りる設計で、中之島を使うのは淀川区と天王寺区だけであること。資料には、将来の庁舎のあり方について特別区長や区議会を拘束するものではないという注記があることも明記しました。あわせて「特別区ごとの詳細」に4区の本庁舎まとめ（場所・公式評価・職員数）を追加し、本庁舎と窓口（地域自治区の事務所）を分けて紹介する「本庁舎と窓口の紹介」を新設しました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・件数に連動する表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.96：マンガ第18話「お年寄りの見守り、どう変わるん？」（あかりと祖父母フミ・清の見守りの話）と、動画17本目「副首都で、一番変わること（71秒）」を追加しました。決める場所が暮らしに近づくこと、広域の仕事は府に一本化すること、区長は選挙で選べること、窓口は今の区役所のままであることを伝える内容で、字幕・ポスターつきです。動画の本数表記も「自作動画は全17本」に更新しました。長編マンガ「あかりとしおりの まち日記」第2話「調べてみたら、もっとモヤモヤ」（8コマ）も追加しました。休憩室の雑談に「中之島の話」を1本追加しました（全11本）。あわせて、応援ツールの素材スロット（MEDIA.video）に16本目「区役所はどうなる？」の登録漏れがあったため、16本目と17本目を登録しました。</li>
@@ -1559,7 +1556,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v4.16</p>
+        <p class="version">バージョン v4.26</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3066,227 +3063,6 @@ window.open('https://www.tiktok.com/', '_blank', 'noopener');
 var cst = document.getElementById('countdown-status');
 if (cst) cst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
 });
-})();
-
-/* ---------- クイズ ---------- */
-(function () {
-var body = document.getElementById('quiz-body');
-var result = document.getElementById('quiz-result');
-var xBtn = document.getElementById('quiz-x');
-var igBtn = document.getElementById('quiz-ig');
-var quizText = '';
-if (igBtn) igBtn.addEventListener('click', function () {
-if (!quizText) return;
-copyTextAuto(quizText);
-window.open('https://www.instagram.com/', '_blank', 'noopener');
-var qst = document.getElementById('quiz-status');
-if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
-});
-var ttBtn = document.getElementById('quiz-tt');
-if (ttBtn) ttBtn.addEventListener('click', function () {
-if (!quizText) return;
-copyTextAuto(quizText);
-window.open('https://www.tiktok.com/', '_blank', 'noopener');
-var qst = document.getElementById('quiz-status');
-if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
-});
-if (!body ||!result) return;
-/* 問題プール（全40問）。サイトに掲載している裏取り済みの事実だけから出題します。
-   毎回、プール全体をシャッフルして重なりなく10問を選び、出題順も選択肢の並びもシャッフルします。 */
-var POOL = [
-{ q: '大阪市は、いくつの特別区に作り替わる？', opts: ['2つ', '4つ', '24つ'], ans: 1},
-{ q: '特別区になっても、今の区役所はどうなる？', opts: ['全部なくなる', '今の場所のまま使える', '市役所に集約される'], ans: 1},
-{ q: '大阪副首都構想の是非を決めるのは？', opts: ['知事の判断', '国会の議決', '住民投票'], ans: 2},
-{ q: '特別区の設置（スタート）は、いつ予定？', opts: ['2027年4月11日', '2028年4月ごろ', '2031年1月1日'], ans: 2},
-{ q: '4つの特別区の議員定数は、合計何人？', opts: ['50人', '70人', '100人'], ans: 1},
-{ q: '特別区設置協定書案が、法定協議会で決定したのはいつ？', opts: ['2026年11月26日', '2026年11月27日', '2027年4月11日'], ans: 0},
-{ q: '協定書案を決めた「法定協議会」とは、どんな場？', opts: ['国会の委員会', '総務省の内部会議', '府と市の代表が集まって決める公式の話し合いの場'], ans: 2},
-{ q: '協定書案で示された、4特別区あわせての職員配置は約何人？', opts: ['約5,000人', '約12,800人', '約30,000人'], ans: 1},
-{ q: '特別区の区長は、どうやって決まる？', opts: ['大阪府知事が任命する', '区議会が互選する', '住民の選挙で選ばれる'], ans: 2},
-{ q: '協定書案で、国に整備を提起するとされた機関は？', opts: ['副首都推進局', '「大阪警視庁」「大阪消防庁」（いずれも仮称）', '大阪港湾局'], ans: 1},
-{ q: '人口が最も多い特別区はどれ？', opts: ['淀川区（約53万人）', '中央区（約68万人）', '天王寺区（約88万人）'], ans: 2},
-{ q: '議員定数が最も多い特別区はどれ？', opts: ['北区（17人）', '中央区（18人）', '天王寺区（22人）'], ans: 2},
-{ q: '淀川区は、今のいくつの行政区で構成される？', opts: ['4つ', '6つ', '7つ'], ans: 0},
-{ q: '北区の本庁舎になるのは？', opts: ['今の北区役所', '今の大阪市役所本庁舎（中之島）', '新しく建てる庁舎'], ans: 1},
-{ q: '中央区の本庁舎（今の中央区役所）は、堺筋本町駅からどれくらい？', opts: ['約100m', '約500m', '約2km'], ans: 0},
-{ q: '天王寺区の本庁舎（今の天王寺区役所）の最寄り駅は？', opts: ['天王寺駅', '四天王寺前夕陽ケ丘駅', '阿倍野駅'], ans: 1},
-{ q: '執務スペースの不足分を中之島庁舎で確保する計画なのは、どの特別区？', opts: ['北区と中央区', '淀川区と天王寺区', '4区すべて'], ans: 1},
-{ q: '4つの特別区の本庁舎は、どうやって用意する？', opts: ['全部、新しく建てる', '今ある庁舎を活用する', '民間のビルを借りる'], ans: 1},
-{ q: '職員が最も多い特別区はどれ？', opts: ['北区（約3,100人）', '中央区（約3,300人）', '天王寺区（約4,000人）'], ans: 2},
-{ q: '区議会の最初の選挙区は、どういう単位で設計されている？', opts: ['今の24行政区の単位', '4特別区をさらに細かく割った単位', '大阪府議会と同じ単位'], ans: 0},
-{ q: '今の24行政区は、特別区になっても何として残る？', opts: ['総合区', '地域自治区', '出張所'], ans: 1},
-{ q: '住民投票で投票できるのは？', opts: ['大阪府民全員', '大阪市民（選挙人名簿に登録されている人）', '関西に住む人全員'], ans: 1},
-{ q: '住民投票で、特別区の設置へ進む条件は？', opts: ['賛成が有効投票の過半数を超えること', '投票率が50％以上で、賛成が多数になること', '賛成が3分の2以上になること'], ans: 0},
-{ q: '住民投票には「投票率が何％以上ないと成立しない」という下限の決まりは？', opts: ['ある（50％）', 'ある（30％）', 'ない'], ans: 2},
-{ q: '特別区の設置に住民投票を必須としている法律は？', opts: ['大都市法（大都市地域における特別区の設置に関する法律）', '副首都法', '地方自治法'], ans: 0},
-{ q: '住民投票の日程（予定）は？', opts: ['2026年11月26日', '2027年4月11日', '2031年1月1日'], ans: 1},
-{ q: '住民投票と同日の実施が想定されているのは？', opts: ['衆議院選挙', '統一地方選挙', '参議院選挙'], ans: 1},
-{ q: '住民投票で賛成が多数になったら、その後はどう進む？', opts: ['その日から特別区が始まる', '府と市が共同で総務大臣に設置を申請する', '国会でもう一度議決する'], ans: 1},
-{ q: '大阪都構想をめぐる住民投票は、これまで何回行われた？', opts: ['1回', '2回', '3回'], ans: 1},
-{ q: '2015年の第1回住民投票の結果は？', opts: ['賛成多数で可決', '大差で否決', '僅差で否決'], ans: 2},
-{ q: '2015年の投票で問われたのは、いくつの特別区への再編案？', opts: ['4つ', '5つ', '8つ'], ans: 1},
-{ q: '2020年の第2回住民投票の、賛成と反対の票差はおよそ？', opts: ['約1,000票', '約1万7千票', '約17万票'], ans: 1},
-{ q: '2020年の住民投票で、前回と違って賛成に回った政党は？', opts: ['公明党', '自民党', '共産党'], ans: 0},
-{ q: '「副首都法」が施行されたのはいつ？', opts: ['2026年2月', '2026年10月', '2026年11月'], ans: 1},
-{ q: '副首都の候補に名乗りをあげているのは、大阪のほかにどこ？', opts: ['福岡・名古屋・北海道', '京都・神戸・奈良', '仙台・広島・熊本'], ans: 0},
-{ q: '副首都の指定に、数や先着の定めは？', opts: ['先着で1か所だけ', '最大で2か所まで', '数や先着の定めはない'], ans: 2},
-{ q: '副首都指定の運用が始まる想定時期は？', opts: ['2027年6月以降', '2028年4月ごろ', '2031年1月1日'], ans: 1},
-{ q: '2021年に制定された、特別区を置かずに広域行政を府市一体で進める条例は？', opts: ['広域行政一元化条例', '副首都条例', '大阪都条例'], ans: 0},
-{ q: '協定書案に明記されている、非常時の体制づくりとは？', opts: ['首都機能を代替できる体制づくり', '自衛隊の常駐', '避難所の数を倍にする計画'], ans: 0},
-{ q: '大阪市の人口はおよそ？', opts: ['約88万人', '約140万人', '270万人超'], ans: 2}
-];
-var PER_RUN = 10;
-var BEST_KEY = 'osaka-fukushuto-quiz-best-time';
-var memBest = null;
-var score = 0, answered = 0, total = 0, startAt = 0, timerId = null, playing = false;
-function shuffle(arr) {
-for (var i = arr.length - 1; i > 0; i--) {
-var j = Math.floor(Math.random() * (i + 1));
-var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-}
-return arr;
-}
-function fmtTime(ms) {
-var sec = ms / 1000;
-if (sec < 60) return sec.toFixed(1) + '秒';
-var m = Math.floor(sec / 60);
-var s = sec - m * 60;
-return m + '分' + s.toFixed(1) + '秒';
-}
-function loadBest() {
-try {
-var v = window.localStorage.getItem(BEST_KEY);
-if (v !== null && v !== '') { var n = parseInt(v, 10); if (!isNaN(n)) return n; }
-} catch (e) {}
-return memBest;
-}
-function saveBest(ms) {
-memBest = ms;
-try { window.localStorage.setItem(BEST_KEY, String(ms)); } catch (e) {}
-}
-function stopTimer() {
-if (timerId !== null) { clearInterval(timerId); timerId = null; }
-}
-function hideShare() {
-quizText = '';
-if (xBtn) xBtn.hidden = true;
-if (igBtn) igBtn.hidden = true;
-if (ttBtn) ttBtn.hidden = true;
-}
-function showStart() {
-stopTimer();
-playing = false;
-body.innerHTML = '';
-result.textContent = '';
-hideShare();
-var best = loadBest();
-var info = document.createElement('p');
-info.className = 'quiz-best';
-info.textContent = best !== null
-? 'ベストタイム（全問正解の最速記録）：' + fmtTime(best)
-: '全問正解すると、かかった時間がベストタイムとして、この端末に記録されます。';
-body.appendChild(info);
-var btn = document.createElement('button');
-btn.type = 'button';
-btn.className = 'btn btn-primary';
-btn.textContent = 'クイズをはじめる（' + PER_RUN + '問）';
-btn.addEventListener('click', startQuiz);
-body.appendChild(btn);
-}
-function startQuiz() {
-stopTimer();
-score = 0; answered = 0; playing = true;
-result.textContent = '';
-hideShare();
-body.innerHTML = '';
-/* プール全体をシャッフルして先頭から選ぶ＝重なりなし・均等な抽選 */
-var picked = shuffle(POOL.slice()).slice(0, PER_RUN);
-total = picked.length;
-var meta = document.createElement('div');
-meta.className = 'quiz-meta';
-var timerEl = document.createElement('span');
-timerEl.className = 'quiz-timer';
-timerEl.textContent = '経過時間 0.0秒';
-var progEl = document.createElement('span');
-progEl.className = 'quiz-progress';
-progEl.textContent = '回答 0 / ' + total;
-meta.appendChild(timerEl);
-meta.appendChild(progEl);
-body.appendChild(meta);
-startAt = Date.now();
-timerId = setInterval(function () {
-timerEl.textContent = '経過時間 ' + fmtTime(Date.now() - startAt);
-}, 100);
-picked.forEach(function (item, qi) {
-var wrap = document.createElement('div');
-wrap.className = 'quiz-q';
-var p = document.createElement('p');
-p.textContent = 'Q' + (qi + 1) + '．' + item.q;
-wrap.appendChild(p);
-var opts = document.createElement('div');
-opts.className = 'quiz-opts';
-var order = shuffle(item.opts.map(function (label, oi) { return { label: label, ok: oi === item.ans }; }));
-order.forEach(function (o) {
-var b = document.createElement('button');
-b.type = 'button';
-b.textContent = o.label;
-b.addEventListener('click', function () {
-if (!playing) return;
-var btns = opts.querySelectorAll('button');
-btns.forEach(function (bb, bi) {
-bb.disabled = true;
-if (order[bi].ok) bb.classList.add('correct');
-});
-if (o.ok) { score++; }
-else { b.classList.add('wrong'); }
-answered++;
-progEl.textContent = '回答 ' + answered + ' / ' + total;
-if (answered === total) finishQuiz(timerEl);
-});
-opts.appendChild(b);
-});
-wrap.appendChild(opts);
-body.appendChild(wrap);
-});
-}
-function finishQuiz(timerEl) {
-playing = false;
-stopTimer();
-var elapsed = Date.now() - startAt;
-if (timerEl) timerEl.textContent = '経過時間 ' + fmtTime(elapsed) + '（終了）';
-var msg = '結果：' + total + '問中 ' + score + ' 問正解でした。所要時間は ' + fmtTime(elapsed) + ' でした。';
-if (score === total) {
-var prev = loadBest();
-if (prev === null || elapsed < prev) {
-saveBest(elapsed);
-msg += '全問正解です！' + (prev === null ? 'ベストタイムを記録しました。' : 'ベストタイム更新です！（これまでの記録：' + fmtTime(prev) + '）');
-} else {
-msg += '全問正解です！ベストタイムは ' + fmtTime(prev) + ' です。';
-}
-} else {
-msg += '気になった問題は、このサイトの各セクションで確かめられます。';
-var cur = loadBest();
-if (cur !== null) msg += 'ベストタイム（全問正解）：' + fmtTime(cur);
-}
-result.textContent = msg;
-quizText = contentPostText('quiz', '「大阪副首都構想クイズ」で' + total + '問中' + score + '問正解でした！（所要時間 ' + fmtTime(elapsed) + '）', ITEM_SHARE_BASE + '#tool-quiz');
-if (xBtn) {
-xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(quizText);
-xBtn.hidden = false;
-}
-if (igBtn) igBtn.hidden = false;
-if (ttBtn) ttBtn.hidden = false;
-var retry = document.createElement('div');
-retry.className = 'quiz-retry';
-var rb = document.createElement('button');
-rb.type = 'button';
-rb.className = 'btn btn-ghost';
-rb.textContent = 'もう一度挑戦する（問題はシャッフルされます）';
-rb.addEventListener('click', startQuiz);
-retry.appendChild(rb);
-body.appendChild(retry);
-}
-showStart();
 })();
 
 /* ---------- ハッシュタグ・文面コピペ集 ---------- */
@@ -5528,7 +5304,7 @@ if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand =
           'tool-gifkit': ['GIF作成キット', '自分の写真から、パラパラ切り替わるアニメーションGIFが作れます。処理はブラウザ内だけです。'],
           'tool-checker': ['暮らしチェッカー', '住んでいる区と世代を選ぶと、特別区で暮らしがどうなるか分かります。'],
           'tool-countdown': ['住民投票カウントダウン', '住民投票（2027年4月11日（予定））までの残り日数が分かります。カレンダー登録ボタンつきです。'],
-          'tool-quiz': ['大阪副首都構想クイズ', '構想のクイズに挑戦して、結果をシェアできます。'],
+          'tool-quiz': ['大阪副首都構想クイズ', 'クイズは専用ページに移りました。専用ページで挑戦して、結果をシェアできます。'],
           'tool-copy': ['ハッシュタグ・文面コピペ集', 'SNS投稿にそのまま使える、応援文面とハッシュタグのコピペ集です。'],
           'tool-poster': ['応援カード作成機', '写真と見出しを選んで応援カード画像が作れます。文案の自動生成つきです。'],
           'tool-cdimg': ['カウントダウン画像メーカー', '住民投票まで「あと○日」を大きく表示した画像が作れます。'],
@@ -6830,6 +6606,6 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=416"></script>
+<script src="seasonal.js?v=426"></script>
 </body>
 </html>
