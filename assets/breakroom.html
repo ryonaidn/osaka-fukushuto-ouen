@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=648" />
+    <link rel="stylesheet" href="site.css?v=658" />
   </head>
 <body class="page-break">
 
@@ -112,6 +112,7 @@
         <a href="#break-manga-sec">日常マンガ</a>
         <a href="#break-photo">大阪の写真でひと息</a>
         <a href="#break-tour">大阪観光ガイド</a>
+        <a href="#break-shrine">大阪の神社お寺</a>
         <a href="#break-hitokoto-sec">今日のひとこと</a>
         <a href="#break-family">家族で話すネタ集への案内</a>
         <a href="media.html">マンガ・動画・図解（別のページ）</a>
@@ -265,19 +266,20 @@
         <div class="sub-block" id="break-tour">
           <div class="sub-head">
             <h3 class="sub-title">大阪観光ガイド</h3>
-            <p>大阪の観光地を全247件（大阪市内176件・大阪府内71件）まとめました。実物の地図とモデル経路つきで、行きたい場所を選ぶと効率よく回る順番（経路プラン）も作れます。あわせて、神社・お寺も全1,537件（大阪府内・奈良県）を収録しています。おでかけの計画にどうぞ。</p>
+            <p>大阪の観光地を全247件（大阪市内176件・大阪府内71件）まとめました。実物の地図とモデル経路つきで、行きたい場所を選ぶと効率よく回る順番（経路プラン）も作れます。あわせて、大阪の神社・お寺も全1,440件（大阪府内）を収録しています。おでかけの計画にどうぞ。</p>
           </div>
-          <h4 class="tour-area-title">観光地マップ</h4>
+          <h4 class="tour-group-title">観光スポット（全247件）</h4>
+          <h5 class="tour-area-title">観光地マップ</h5>
           <div id="tour-map" class="tour-map-real"></div>
           <p class="tour-map-note">地図：© OpenStreetMap contributors。色はエリア別です。ピンを押すと場所の名前が出て、「カードを見る」で下の一覧へ移動します。地図が表示されないときは <a href="https://www.google.com/maps/search/%E5%A4%A7%E9%98%AA+%E8%A6%B3%E5%85%89%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88" target="_blank" rel="noopener">Googleマップで大阪の観光スポットを開く</a> からどうぞ。</p>
-          <h4 class="tour-area-title">観光地一覧（全247件）</h4>
+          <h5 class="tour-area-title">観光地一覧（全247件）</h5>
           <div class="tour-search">
             <input type="search" id="tour-q" placeholder="場所の名前・駅名で検索" />
             <div class="tour-chips" id="tour-chips"></div>
             <p id="tour-count"></p>
           </div>
           <div id="tour-groups"></div>
-          <h4 class="tour-area-title">モデル経路（おすすめの回り方）</h4>
+          <h5 class="tour-area-title">モデル経路（おすすめの回り方）</h5>
           <p>移動は電車・バス・徒歩が中心です。正確な路線・時刻は、各コースのGoogleマップ（公共交通）リンクで確認してください。</p>
           <div class="tour-route">
             <h4>半日コース：大阪城と中之島、水の都さんぽ</h4>
@@ -307,14 +309,14 @@
             </ol>
             <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85&destination=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85&waypoints=%E6%97%A7%E5%A0%BA%E7%87%88%E5%8F%B0%7C%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%7C%E5%A4%A7%E4%BB%99%E5%8F%A4%E5%A2%B3&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
           </div>
-          <h4 class="tour-area-title">エリア別モデルコース</h4>
+          <h5 class="tour-area-title">エリア別モデルコース</h5>
           <p>エリアごとに、半日で回れるコースを中心にまとめました。スポット名を押すと、このガイド下の一覧のカードへ移動します。距離はスポットどうしの直線距離の目安です。</p>
           <div id="tour-courses-area"></div>
-          <h4 class="tour-area-title">テーマ別モデルコース（1日）</h4>
+          <h5 class="tour-area-title">テーマ別モデルコース（1日）</h5>
           <p>エリアをまたいで、テーマでめぐる1日コースです。</p>
           <div id="tour-courses-theme"></div>
-          <h4 class="tour-area-title">神社・お寺（全1,537件）</h4>
-          <p>姉妹アプリ<strong>「神社・お寺マップ」</strong>に収録した社寺データを、このサイトの中でも探せるように取り込みました。大阪府内1,440件・奈良県97件を、小さな社寺まで収録しています。気になる社寺は「＋ 選ぶ」で、下の「経路プラン」にも入れられます。</p>
+          <h4 class="tour-group-title">大阪の神社お寺（全1,440件）</h4>
+          <p>大阪府内の神社・お寺を、小さな社寺まで全1,440件収録しています。名前・場所・ご利益で探せて、気になる社寺は「＋ 選ぶ」で、下の「経路プラン」にも入れられます。</p>
           <div id="break-shrine">
             <h5 class="shrine-h">今日のおすすめ神社仏閣（<span id="shrine-today-label">季節のおすすめ</span>）</h5>
             <div id="shrine-today-list"><p>読み込み中…</p></div>
@@ -328,7 +330,7 @@
             <div id="shrine-results"><p>読み込み中…</p></div>
             <p><button type="button" id="shrine-more" class="tour-btn-sub" hidden>もっと見る</button></p>
           </div>
-          <h4 class="tour-area-title">行きたい場所を選んで経路プラン</h4>
+          <h4 class="tour-group-title">行きたい場所を選んで経路プラン</h4>
           <div class="tour-planner" id="tour-planner">
             <p>気になる場所の「＋ 選ぶ」を押すと、ここに集まります。2つ以上選んで「最適経路を作る」を押すと、大阪駅に一番近い場所を出発点にして、効率よく回る順番を計算します。</p>
             <div id="tour-sel-list" class="tour-sel-list"></div>
@@ -787,7 +789,7 @@
                       <li>大阪観光ガイドの写真「エキスポシティ（吹田）」― 撮影：Kei.t14／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.48</p>
+        <p class="version">バージョン v6.58</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2108,13 +2110,13 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=648"></script>
-<script src="page-share.js?v=648"></script>
-<script src="bookmark-hint.js?v=648"></script>
-<script src="gururin-hunt.js?v=648"></script>
-<script src="gururin-room.js?v=648"></script>
-<script src="tour-guide.js?v=648"></script>
-<script src="shrine-guide.js?v=648"></script>
+<script src="seasonal.js?v=658"></script>
+<script src="page-share.js?v=658"></script>
+<script src="bookmark-hint.js?v=658"></script>
+<script src="gururin-hunt.js?v=658"></script>
+<script src="gururin-room.js?v=658"></script>
+<script src="tour-guide.js?v=658"></script>
+<script src="shrine-guide.js?v=658"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>

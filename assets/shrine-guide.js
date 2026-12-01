@@ -1,6 +1,6 @@
-/* 大阪観光ガイド「神社・お寺」セクション：
-   姉妹アプリ「神社・お寺マップ」の収録データ（大阪府1,440件・奈良県97件＝全1,537件）を
-   取り込んだ一覧。データ本体（shrine-data.js）はセクションが見えた時点で遅延読み込みする。
+/* 大阪観光ガイド「大阪の神社お寺」セクション：
+   社寺データ（大阪府1,440件）の一覧。データ本体（shrine-data.js）は
+   セクションが見えた時点で遅延読み込みする。
    あわせて「今日のおすすめ神社仏閣」（季節寄せ・約10件）と、ぐるりんの部屋の
    応援おみくじ向け「今日のおすすめスポット＋即席モデルコース」（window.__omikujiExtras）を提供する。 */
 (function () {
@@ -8,9 +8,9 @@
 
   var REGIONS = {
     city: '大阪市内', sakai: '堺市', hokusetsu: '北摂・北河内', chukawachi: '中河内',
-    minamikawachi: '南河内', senshu: '泉州', nara: '奈良県'
+    minamikawachi: '南河内', senshu: '泉州'
   };
-  var REGION_ORDER = ['city', 'sakai', 'hokusetsu', 'chukawachi', 'minamikawachi', 'senshu', 'nara'];
+  var REGION_ORDER = ['city', 'sakai', 'hokusetsu', 'chukawachi', 'minamikawachi', 'senshu'];
   var TAG_LABEL = { sakura: '桜', kouyou: '紅葉', ume: '梅', ajisai: 'あじさい', midori: '新緑', botan: '牡丹', fuji: '藤', shakunage: '石楠花' };
   var PAGE = 60;
 
@@ -34,7 +34,7 @@
     if (loading) return loading;
     loading = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'shrine-data.js?v=648';
+      s.src = 'shrine-data.js?v=658';
       s.onload = function () { DATA = window.SHRINE_DATA; if (DATA) res(DATA); else rej(new Error('no data')); };
       s.onerror = rej;
       document.head.appendChild(s);
