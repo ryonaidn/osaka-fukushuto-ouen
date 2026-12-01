@@ -18,11 +18,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=608" />
+    <link rel="stylesheet" href="site.css?v=618" />
       <style>
       .kaiken-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
       .kaiken-points li { margin-bottom: 4px; }
       .kaiken-note { margin-top: 18px; line-height: 1.8; }
+      .kaiken-day { display: grid; gap: 12px; }
+      .kaiken-day-title { font-size: 1.3rem; margin: 16px 0 2px; padding: 6px 0 6px 12px; border-left: 7px solid #a61e4d; }
+      @media (prefers-color-scheme: dark) { .kaiken-day-title { border-left-color: #f783ac; } }
+      .kaiken-clips { margin: 4px 0 12px; }
+      .kaiken-clips-title { font-weight: 700; margin: 10px 0 6px; }
+      .kaiken-clip { margin-bottom: 12px; }
+      .kaiken-clip-label { margin: 0 0 4px; font-weight: 600; }
+      .kaiken-facade { max-width: 640px; margin: 4px 0 6px; }
     </style>
   </head>
 <body>
@@ -109,13 +117,11 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#kaiken-list">記者会見一覧</a>
-        <a href="#kaiken-1">12月1日 知事</a>
-        <a href="#kaiken-2">12月1日 市長</a>
-        <a href="#kaiken-3">11月30日 市長</a>
-        <a href="#kaiken-4">11月27日 知事</a>
-        <a href="#kaiken-5">11月27日 市長</a>
-        <a href="#kaiken-6">11月26日 市長</a>
-        <a href="#kaiken-7">11月20日 知事</a>
+        <a href="#kaiken-day-20261201">12月1日</a>
+        <a href="#kaiken-day-20261130">11月30日</a>
+        <a href="#kaiken-day-20261127">11月27日</a>
+        <a href="#kaiken-day-20261126">11月26日</a>
+        <a href="#kaiken-day-20261120">11月20日</a>
       </div>
     </nav>
 
@@ -125,10 +131,12 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">記者会見</span>
           <h2>記者会見まとめ</h2>
-          <p>吉村知事と横山市長の記者会見から、都構想・副首都構想に関する発言だけを切り取ったまとめです。要約は、各動画の字幕で実際に確認できた発言だけをもとにしています。</p>
+          <p>吉村知事と横山市長の記者会見から、都構想・副首都構想に関する発言だけを切り取ったまとめです。日付ごとに分け、各会見には関連する発言部分だけを再生できる動画も付けています。要約は、各動画の字幕で実際に確認できた発言だけをもとにしています。</p>
         </div>
         <div class="news-list">
-          <article id="kaiken-1" class="news-item reveal">
+          <section class="kaiken-day" id="kaiken-day-20261201" aria-label="2026年12月1日（火）の会見">
+            <h3 class="kaiken-day-title"><time datetime="2026-12-01">2026年12月1日（火）</time></h3>
+<article id="kaiken-1" class="news-item reveal">
             <p class="news-date"><time datetime="2026-12-01">2026年12月1日</time>｜吉村洋文 大阪府知事・囲み会見</p>
             <h3 class="news-headline">還元策は住民投票までに決める／副首都は都構想で一度に決まる</h3>
           <ul class="kaiken-points">
@@ -140,15 +148,51 @@
             <li>特別区の設置（2031年1月）までの間に連携協約を結ぶかどうかは、肯定も否定もしなかった。</li>
             <li>住民投票の投票権について、前日に外国籍の住民の団体から要望が出されたことに対し、日本国籍を持つ大阪市民が判断するものだという認識を示した。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（10:18〜13:50）：還元策の財源と、住民投票までに決めること</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="CzsDxu8j6FI" data-start="618" data-end="830" aria-label="発言部分を再生する（10:18〜13:50）">
+                  <img src="https://i.ytimg.com/vi/CzsDxu8j6FI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（13:54〜14:38）：住民投票の投票権の範囲について</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="CzsDxu8j6FI" data-start="834" data-end="878" aria-label="発言部分を再生する（13:54〜14:38）">
+                  <img src="https://i.ytimg.com/vi/CzsDxu8j6FI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（16:40〜23:24）：副首都は都構想で一度に決まる／一緒に問うことへの受け止め</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="CzsDxu8j6FI" data-start="1000" data-end="1404" aria-label="発言部分を再生する（16:40〜23:24）">
+                  <img src="https://i.ytimg.com/vi/CzsDxu8j6FI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：日本維新の会 公式YouTube「2026年12月1日(火) 吉村洋文大阪府知事 囲み会見」（<a href="https://www.youtube.com/watch?v=CzsDxu8j6FI" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-2" class="news-item reveal">
+<article id="kaiken-2" class="news-item reveal">
             <p class="news-date"><time datetime="2026-12-01">2026年12月1日</time>｜横山英幸 大阪市長・囲み会見</p>
             <h3 class="news-headline">横山英幸 大阪市長 囲み会見</h3>
           <p>この日の会見では、都構想・副首都構想に関する発言はありませんでした（動画の字幕で確認）。</p>
             <p class="news-source">出典：大阪維新の会 公式YouTube「2026年12月1日(火) 横山英幸大阪市長 囲み会見」（<a href="https://www.youtube.com/watch?v=93XXrIsA3jc" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-3" class="news-item reveal">
+          </section>
+          <section class="kaiken-day" id="kaiken-day-20261130" aria-label="2026年11月30日（月）の会見">
+            <h3 class="kaiken-day-title"><time datetime="2026-11-30">2026年11月30日（月）</time></h3>
+<article id="kaiken-3" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-30">2026年11月30日</time>｜横山英幸 大阪市長・囲み会見</p>
             <h3 class="news-headline">還元策の立て付けを説明／投票権をめぐる提訴への受け止め</h3>
           <ul class="kaiken-points">
@@ -158,9 +202,55 @@
             <li>還元策は、特別区を設置した場合の成長シミュレーションと、それで実現できる政策に絞った形になる見通しで、1つか複数かはまだ決まっていないとした。</li>
             <li>還元策を公表する時期は、まだ示せる段階にない。アンケートや街角で意見を聞く時期を経て、集約して決めていくという進め方を示した。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（0:11〜1:36）：投票権をめぐる提訴への受け止め</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="-Z5CqMv78EI" data-start="11" data-end="96" aria-label="発言部分を再生する（0:11〜1:36）">
+                  <img src="https://i.ytimg.com/vi/-Z5CqMv78EI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（14:42〜17:31）：還元策の立て付け（市域の外は各自治体のビジョンで）</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="-Z5CqMv78EI" data-start="882" data-end="1051" aria-label="発言部分を再生する（14:42〜17:31）">
+                  <img src="https://i.ytimg.com/vi/-Z5CqMv78EI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（17:40〜20:10）：還元策は1つか複数か、まだ決まっていない</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="-Z5CqMv78EI" data-start="1060" data-end="1210" aria-label="発言部分を再生する（17:40〜20:10）">
+                  <img src="https://i.ytimg.com/vi/-Z5CqMv78EI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（20:49〜24:10）：府民への還元と、公表の時期について</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="-Z5CqMv78EI" data-start="1249" data-end="1450" aria-label="発言部分を再生する（20:49〜24:10）">
+                  <img src="https://i.ytimg.com/vi/-Z5CqMv78EI/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：大阪維新の会 公式YouTube「2026年11月30日(月) 横山英幸大阪市長 囲み会見」（<a href="https://www.youtube.com/watch?v=-Z5CqMv78EI" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-4" class="news-item reveal">
+          </section>
+          <section class="kaiken-day" id="kaiken-day-20261127" aria-label="2026年11月27日（金）の会見">
+            <h3 class="kaiken-day-title"><time datetime="2026-11-27">2026年11月27日（金）</time></h3>
+<article id="kaiken-4" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-27">2026年11月27日</time>｜吉村洋文 大阪府知事・囲み会見</p>
             <h3 class="news-headline">副首都の「基本的考え方」が公表／可決されれば副首都は決まる</h3>
           <ul class="kaiken-points">
@@ -172,9 +262,52 @@
             <li>バックアップの面では、大阪消防庁や大阪警視庁など危機管理の体制を強くできる。「第1副首都」を目指すのは順位ではなく役割の重さからで、他の指定地域とも連携していく考えを示した。</li>
             <li>最終的に決めるのは知事・市長でも議会でもなく大阪市民だとし、国の手続きと両議会の審議・議決を経て住民投票になるという流れを説明した。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（5:18〜8:48）：申請の時期と、副首都にふさわしい体制</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="GwtjGsvYKRE" data-start="318" data-end="528" aria-label="発言部分を再生する（5:18〜8:48）">
+                  <img src="https://i.ytimg.com/vi/GwtjGsvYKRE/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（8:54〜12:46）：第1副首都を目指す理由／決めるのは市民</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="GwtjGsvYKRE" data-start="534" data-end="766" aria-label="発言部分を再生する（8:54〜12:46）">
+                  <img src="https://i.ytimg.com/vi/GwtjGsvYKRE/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（12:55〜17:13）：連携協約は「半人前の副首都」</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="GwtjGsvYKRE" data-start="775" data-end="1033" aria-label="発言部分を再生する（12:55〜17:13）">
+                  <img src="https://i.ytimg.com/vi/GwtjGsvYKRE/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（17:21〜22:33）：効力発生までの間の扱いは住民投票の後に検討</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="GwtjGsvYKRE" data-start="1041" data-end="1353" aria-label="発言部分を再生する（17:21〜22:33）">
+                  <img src="https://i.ytimg.com/vi/GwtjGsvYKRE/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：日本維新の会 公式YouTube「2026年11月27日(金) 吉村洋文大阪府知事 囲み会見」（<a href="https://www.youtube.com/watch?v=GwtjGsvYKRE" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-5" class="news-item reveal">
+<article id="kaiken-5" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-27">2026年11月27日</time>｜横山英幸 大阪市長・囲み会見</p>
             <h3 class="news-headline">特別区の設置で副首都を目指す／指定の効力発生は設置の日になる</h3>
           <ul class="kaiken-points">
@@ -183,9 +316,55 @@
             <li>政府の公表内容では、特別区設置のルートでは、副首都指定の効力発生日が特別区の設置がなされた日になるため、効力の発生は2031年1月以降になる。申請自体は、それより前にできる可能性があるとした。</li>
             <li>申請の進め方について正式な協議をしている段階ではなく、まずは特別区の設置に集中するとした。連携協約を先に結んでおく選択肢も、まだ検討していないとした。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（6:20〜9:47）：まずは特別区の設置による副首都指定を目指す</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="puTk_0bI2TA" data-start="380" data-end="587" aria-label="発言部分を再生する（6:20〜9:47）">
+                  <img src="https://i.ytimg.com/vi/puTk_0bI2TA/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（10:24〜11:45）：安定性・継続性の点で特別区設置が優れている</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="puTk_0bI2TA" data-start="624" data-end="705" aria-label="発言部分を再生する（10:24〜11:45）">
+                  <img src="https://i.ytimg.com/vi/puTk_0bI2TA/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（11:48〜17:00）：指定の効力発生日は、特別区の設置がなされた日</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="puTk_0bI2TA" data-start="708" data-end="1020" aria-label="発言部分を再生する（11:48〜17:00）">
+                  <img src="https://i.ytimg.com/vi/puTk_0bI2TA/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（19:50〜21:22）：効力発生の時期がずれる点について</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="puTk_0bI2TA" data-start="1190" data-end="1282" aria-label="発言部分を再生する（19:50〜21:22）">
+                  <img src="https://i.ytimg.com/vi/puTk_0bI2TA/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：大阪維新の会 公式YouTube「2026年11月27日(金) 横山英幸大阪市長 囲み会見」（<a href="https://www.youtube.com/watch?v=puTk_0bI2TA" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-6" class="news-item reveal">
+          </section>
+          <section class="kaiken-day" id="kaiken-day-20261126" aria-label="2026年11月26日（木）の会見">
+            <h3 class="kaiken-day-title"><time datetime="2026-11-26">2026年11月26日（木）</time></h3>
+<article id="kaiken-6" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-26">2026年11月26日</time>｜横山英幸 大阪市長・囲み会見</p>
             <h3 class="news-headline">協定書案が決定／還元策は住民投票までに方向性を示す</h3>
           <ul class="kaiken-points">
@@ -194,9 +373,35 @@
             <li>還元を行う時期（特別区への移行の前か後か）も含めて協議する。制度が移る前は、大阪市長が方向性を定める役割だという説明だった。</li>
             <li>協定書案の議論については、法定協議会で、過去2回と比べても建設的な議論ができたという認識を示した。他の会派が参加しなかったことは残念だという趣旨の発言もあった。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（5:47〜8:32）：還元策は住民投票までに方向性を示す</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="i8Xd4QCjKUg" data-start="347" data-end="512" aria-label="発言部分を再生する（5:47〜8:32）">
+                  <img src="https://i.ytimg.com/vi/i8Xd4QCjKUg/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（8:38〜10:55）：協定書案の議論は建設的だった</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="i8Xd4QCjKUg" data-start="518" data-end="655" aria-label="発言部分を再生する（8:38〜10:55）">
+                  <img src="https://i.ytimg.com/vi/i8Xd4QCjKUg/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：大阪維新の会 公式YouTube「2026年11月26日(木) 横山英幸大阪市長 囲み会見」（<a href="https://www.youtube.com/watch?v=i8Xd4QCjKUg" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
-          <article id="kaiken-7" class="news-item reveal">
+          </section>
+          <section class="kaiken-day" id="kaiken-day-20261120" aria-label="2026年11月20日（金）の会見">
+            <h3 class="kaiken-day-title"><time datetime="2026-11-20">2026年11月20日（金）</time></h3>
+<article id="kaiken-7" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-20">2026年11月20日</time>｜吉村洋文 大阪府知事・囲み会見</p>
             <h3 class="news-headline">住民投票と選挙の同時実施を目指す／投票資格者の範囲は変えない</h3>
           <ul class="kaiken-points">
@@ -204,10 +409,34 @@
             <li>大都市法には同時実施ができると明記されており、同時実施を禁じる法案は参議院で否決された。春の統一地方選挙に合わせれば、投票所を開くコストや労力を抑えられ、有権者も投票しやすくなるとして、同時実施を目指す考えに変わりはないとした。付帯決議の趣旨は尊重し、選挙と住民投票は別のものとして丁寧に説明していくと。</li>
             <li>住民投票の投票資格者の範囲について、外国籍の住民に広げる考えはないと述べた。主権者である国民、日本国籍を持つ大阪市民が決めるべきもので、過去2回の住民投票と同じだという説明だった。</li>
           </ul>
+          <div class="kaiken-clips">
+            <p class="kaiken-clips-title">都構想・副首都構想に関する発言部分の動画</p>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（9:34〜12:52）：住民投票と選挙の同時実施を目指す</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="2UdDwji3oHc" data-start="574" data-end="772" aria-label="発言部分を再生する（9:34〜12:52）">
+                  <img src="https://i.ytimg.com/vi/2UdDwji3oHc/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+            <div class="kaiken-clip">
+              <p class="kaiken-clip-label">発言部分を見る（17:16〜23:52）：投票資格者の範囲は変えない</p>
+              <div class="tokokai-facade kaiken-facade">
+                <button type="button" class="tokokai-play kaiken-play" data-vid="2UdDwji3oHc" data-start="1036" data-end="1432" aria-label="発言部分を再生する（17:16〜23:52）">
+                  <img src="https://i.ytimg.com/vi/2UdDwji3oHc/hqdefault.jpg" alt="記者会見動画のサムネイル" width="480" height="360" loading="lazy" />
+                  <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                  <span class="tokokai-play-label">この部分を再生する</span>
+                </button>
+              </div>
+            </div>
+          </div>
             <p class="news-source">出典：日本維新の会 公式YouTube「2026年11月20日(金) 吉村洋文大阪府知事 囲み会見」（<a href="https://www.youtube.com/watch?v=2UdDwji3oHc" target="_blank" rel="noopener">元の動画を見る</a>）</p>
           </article>
+          </section>
         </div>
-        <p class="kaiken-note">このページの要約は、各動画の字幕（自動字幕）で確認できた発言をもとに作成しています。発言の正確な内容は、リンク先の元の動画でご確認ください。新しい会見が公開され次第、関連する発言を追加していきます。</p>
+        <p class="kaiken-note">このページの要約は、各動画の字幕（自動字幕）で確認できた発言をもとに作成しています。発言の正確な内容は、リンク先の元の動画でご確認ください。各会見の動画は、関連する発言の部分だけを再生できるようにしています（範囲は字幕で確認した時刻です）。新しい会見が公開され次第、関連する発言を追加していきます。</p>
       </section>
 </main>
 <footer>
@@ -220,6 +449,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v6.18：「記者会見」ページを、日付ごとに区切って、その日の知事・市長の会見を分けて表示する形に作り替えました。各会見には、都構想・副首都構想に関する発言部分だけを再生できる動画（各動画の字幕で確認した時刻の範囲）を付けています。あわせて、隠れキャラ探しのコンプリート特典「ぐるりん応援カード」のイラストを、タキシードを着てトロフィーを持った特別バージョンに差し替えました</li>
                         <li>2026年12月1日 ― v6.08：隠れキャラ探し「ぐるりん探し」の進み具合が分かりやすくなりました。ぐるりんの部屋に、対象13ページのチェックリスト（見つけた／まだ＋各ページへのリンク）を追加し、全ページのフッター近くにも「ぐるりん探し n／13」の小さな表示を出しています。あわせて、ブックマークのお願い（閉じると次からは出ません）と、ぐるりんの部屋・大阪観光ガイドのシェアボタンを追加しました</li>
                         <li>2026年12月1日 ― v5.98：「記者会見」ページ（kaiken.html）を新設し、全ページのタブ「知る」グループに「記者会見」タブを追加しました（全14ページ）。吉村知事・横山市長の記者会見から、都構想・副首都構想に関する発言だけを切り取り、会見ごとに日付・発言者・要約・元の動画へのリンクを新しい順にまとめています（初回は知事3件・市長4件）。要約は、各動画の字幕で実際に確認できた発言だけをもとにしています</li>
                         <li>2026年12月1日 ― v5.88：休憩室の「大阪観光ガイド」を大幅に作り替えました。掲載スポットは大阪市内176件・大阪府内71件の全247件になり、地図は実物の地図（OpenStreetMap）に差し替えました。行きたい場所を選ぶと、効率よく回る順番を出す「経路プラン」機能も追加しています</li>
@@ -417,7 +647,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.08</p>
+        <p class="version">バージョン v6.18</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1754,9 +1984,29 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=608"></script>
-<script src="page-share.js?v=608"></script>
-<script src="bookmark-hint.js?v=608"></script>
-<script src="gururin-hunt.js?v=608"></script>
+<script>
+/* 記者会見クリップ（v6.18）：サムネイルをタップしたときだけ、発言部分の
+   YouTube 埋め込み（youtube-nocookie、start/end つき）を読み込みます。
+   再生が始まったら音声ありにします。 */
+document.querySelectorAll('.kaiken-play').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var wrap = document.createElement('div');
+    wrap.className = 'tokokai-frame';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-vid') +
+      '?start=' + btn.getAttribute('data-start') + '&end=' + btn.getAttribute('data-end') +
+      '&autoplay=1&rel=0&mute=0';
+    f.title = '記者会見の発言部分';
+    f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture');
+    f.setAttribute('allowfullscreen', '');
+    wrap.appendChild(f);
+    btn.parentNode.replaceChildren(wrap);
+  });
+});
+</script>
+<script src="seasonal.js?v=618"></script>
+<script src="page-share.js?v=618"></script>
+<script src="bookmark-hint.js?v=618"></script>
+<script src="gururin-hunt.js?v=618"></script>
 </body>
 </html>

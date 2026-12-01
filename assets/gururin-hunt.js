@@ -1,4 +1,4 @@
-/* かくれぐるりん（隠れキャラ探し）v5.17／進捗表示の改善 v6.08
+/* かくれぐるりん（隠れキャラ探し）v5.17／進捗表示の改善 v6.08／特典カード特別イラスト v6.18
    全13ページに1体ずつ隠れた公式マスコット「ぐるりん」を見つける共通スクリプト。
    進捗は localStorage（gururinHunt.v1）に「ページキー → 1」で保存し、ページをまたいで保持する。
    季節演出（seasonal.js）とは独立に動作する。
@@ -138,6 +138,13 @@
     return 'gururin-base.webp';
   }
 
+  /* 特典カード専用の特別イラスト（v6.18：タキシードを着てトロフィーを持ったぐるりん） */
+  function specialImgSrc() {
+    var s = baseImgSrc();
+    if (s.indexOf('gururin-base.webp') !== -1) return s.replace('gururin-base.webp', 'gururin-trophy.webp');
+    return 'gururin-trophy.webp';
+  }
+
   /* 特典カードを 1200×675 のキャンバスに描いて PNG で返す（画像の読み込み完了を待つ） */
   function drawCard(callback) {
     var canvas = document.createElement('canvas');
@@ -164,6 +171,9 @@
     ctx.font = '400 34px "Noto Sans JP", sans-serif';
     ctx.fillText('大阪の空から、いつも応援してるよ。', 110, 360);
     ctx.fillText('大阪副首都構想 応援サイト（非公式）', 110, 420);
+    ctx.font = '700 30px "Noto Sans JP", sans-serif';
+    ctx.fillStyle = '#a8741a';
+    ctx.fillText('★ コンプリート特典イラスト ★', 110, 480);
     ctx.font = '400 28px "Noto Sans JP", sans-serif';
     ctx.fillStyle = '#8a6a4a';
     ctx.fillText('公式マスコット ぐるりん', 110, 560);
@@ -177,11 +187,11 @@
       } else { callback(null); }
     }
     img.onload = function () {
-      try { ctx.drawImage(img, 760, 120, 340, 354); } catch (e) {}
+      try { ctx.drawImage(img, 752, 126, 352, 363); } catch (e) {}
       finish();
     };
     img.onerror = finish;
-    img.src = baseImgSrc();
+    img.src = specialImgSrc();
     setTimeout(finish, 2500);
   }
 
@@ -197,9 +207,9 @@
     var inner = document.createElement('div');
     inner.className = 'gururin-card-inner';
     var img = document.createElement('img');
-    img.src = baseImgSrc();
-    img.alt = 'ぐるりん';
-    img.width = 150; img.height = 156;
+    img.src = specialImgSrc();
+    img.alt = 'タキシードを着てトロフィーを持つぐるりん';
+    img.width = 150; img.height = 155;
     var title = document.createElement('p');
     title.className = 'gururin-card-title';
     title.textContent = 'ぐるりん応援カード';
