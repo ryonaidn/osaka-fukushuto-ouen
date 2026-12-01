@@ -2273,3 +2273,136 @@
   background: var(--surface); border: 1.5px dashed var(--line); border-radius: 16px;
   padding: 20px 22px; margin: 0; color: var(--ink-soft);
 }
+
+/* ===== ぐるりんの部屋・応援おみくじ・たこ焼きキャッチ・隠れキャラ探し（v5.17） =====
+   休憩室の温かみ（クリーム＋テラコッタ）に合わせた配色。動きは軽いトランジションだけ。 */
+.gururin-btn {
+  display: inline-block; border: none; cursor: pointer;
+  background: #b3541e; color: #fff; font-weight: 800;
+  font-size: 1rem; padding: 11px 26px; border-radius: 999px;
+  box-shadow: var(--shadow); transition: transform 0.15s, opacity 0.15s;
+}
+.gururin-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.gururin-btn:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+.gururin-btn-sub { background: var(--surface-2); color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
+
+.gururin-profile {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+  background: linear-gradient(180deg, #fff6e8, var(--surface-2));
+  border: 2px solid #ecd6b8; border-radius: 18px; padding: 18px;
+}
+.gururin-profile img { width: 132px; height: auto; flex: none; }
+.gururin-profile-body { flex: 1 1 260px; min-width: 240px; }
+.gururin-profile dl {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 10px;
+}
+.gururin-profile dt { font-weight: 800; color: #8f4210; white-space: nowrap; }
+.gururin-profile dd { margin: 0; font-weight: 700; }
+.gururin-hitokoto {
+  margin: 0; background: #fff; border: 2px dashed #cf7433; border-radius: 14px;
+  padding: 10px 14px; font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+  .gururin-profile { background: linear-gradient(180deg, #3a2a1b, var(--surface-2)); border-color: #6b4a26; }
+  .gururin-profile dt { color: #f2b183; }
+  .gururin-hitokoto { background: rgba(255, 255, 255, 0.06); }
+}
+.gururin-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px; margin-top: 14px;
+}
+.gururin-gallery figure {
+  margin: 0; background: #fff; border: 2px solid #ecd6b8; border-radius: 14px;
+  padding: 10px 10px 8px; text-align: center;
+}
+.gururin-gallery img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.gururin-gallery figcaption { margin-top: 7px; font-size: 0.88rem; font-weight: 700; color: #8f4210; }
+@media (prefers-color-scheme: dark) {
+  .gururin-gallery figure { background: rgba(255, 255, 255, 0.05); border-color: #6b4a26; }
+  .gururin-gallery figcaption { color: #f2b183; }
+}
+
+.omikuji-box { text-align: center; margin-top: 8px; }
+.omikuji-box > img { width: 96px; height: auto; }
+.omikuji-result {
+  margin: 14px auto 0; max-width: 430px; text-align: center;
+  background: #fff; border: 2.5px solid #b3541e; border-radius: 16px; padding: 16px 18px;
+}
+.omikuji-result .omikuji-fortune {
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: 2.2rem; font-weight: 800; color: #b3541e; margin: 0 0 4px; letter-spacing: 0.2em;
+}
+.omikuji-result p { margin: 4px 0; font-weight: 700; }
+.omikuji-result .omikuji-lucky { color: #8f4210; }
+.omikuji-result.is-pop { animation: gururin-pop 0.35s ease-out; }
+@media (prefers-color-scheme: dark) {
+  .omikuji-result { background: rgba(255, 255, 255, 0.06); }
+  .omikuji-result .omikuji-fortune { color: #f2b183; }
+  .omikuji-result .omikuji-lucky { color: #f2b183; }
+}
+@keyframes gururin-pop {
+  0% { transform: scale(0.92); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tako-game { text-align: center; margin-top: 8px; }
+.tako-game canvas {
+  width: 100%; max-width: 360px; aspect-ratio: 3 / 4; height: auto;
+  display: block; margin: 0 auto; border-radius: 16px;
+  border: 2.5px solid #b3541e; touch-action: none; background: #fff8ec;
+}
+.tako-hud {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center;
+  margin: 10px 0 4px; font-weight: 800;
+}
+.tako-hud .tako-best { color: var(--ink-soft); font-weight: 700; }
+.tako-message { margin: 6px 0 10px; font-weight: 700; color: var(--ink-soft); }
+
+/* 隠れキャラ探し：各ページの本文に紛れる小さなぐるりん */
+.gururin-spot { padding: 4px 12px; }
+.gururin-hidden {
+  position: relative; background: none; border: none; padding: 2px; cursor: pointer;
+  line-height: 0; border-radius: 50%; opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.gururin-hidden img { width: 40px; height: auto; display: block; }
+.gururin-hidden:hover, .gururin-hidden:focus-visible { opacity: 1; transform: scale(1.15) rotate(-5deg); }
+.gururin-hidden.is-found { opacity: 1; }
+.gururin-hidden.is-found::after {
+  content: "✓"; position: absolute; right: -4px; top: -6px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #2e7d32; color: #fff; font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.gururin-toast {
+  position: fixed; left: 50%; bottom: 96px; z-index: 90;
+  transform: translateX(-50%) translateY(16px);
+  background: #8f4210; color: #fff; font-weight: 800; font-size: 0.95rem;
+  padding: 10px 20px; border-radius: 999px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s;
+  max-width: min(92vw, 480px); text-align: center;
+}
+.gururin-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.gururin-card-overlay {
+  position: fixed; inset: 0; z-index: 120; background: rgba(40, 24, 8, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.gururin-card {
+  background: linear-gradient(180deg, #fff6e8, #ffe3c2);
+  border: 4px solid #b3541e; border-radius: 22px; padding: 22px;
+  max-width: 430px; width: 100%; text-align: center; box-shadow: var(--shadow);
+}
+.gururin-card-inner img { width: 130px; height: auto; }
+.gururin-card-title {
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: 1.6rem; font-weight: 800; color: #8f4210; margin: 8px 0 4px;
+}
+.gururin-card-msg { font-weight: 700; color: #5b3a1e; margin: 0 0 6px; }
+.gururin-card-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.gururin-sec-title {
+  font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  font-size: 1.15rem; font-weight: 800; color: #8f4210;
+  margin: 22px 0 8px;
+}
+@media (prefers-color-scheme: dark) { .gururin-sec-title { color: #f2b183; } }
+#gururin-hunt-progress { font-weight: 800; }

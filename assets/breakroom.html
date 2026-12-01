@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=507" />
+    <link rel="stylesheet" href="site.css?v=517" />
   </head>
 <body class="page-break">
 
@@ -102,6 +102,7 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#gururin-room">ぐるりんの部屋</a>
         <a href="#break-share-sec">休憩室を広める</a>
         <a href="#break-bgm-sec">休憩室のBGM</a>
         <a href="#break-chat-sec">あかりとしおりの雑談</a>
@@ -131,6 +132,56 @@
           <span class="sec-tag tag-green">BREAK</span>
           <h2>休憩室 ― ひと息つく場所</h2>
           <p>真面目な解説の合間に、あかりとしおりの雑談と大阪の写真でひと息どうぞ。</p>
+        </div>
+        <div class="sub-block" id="gururin-room">
+          <div class="sub-head">
+            <h3 class="sub-title">ぐるりんの部屋</h3>
+            <p>このサイトの公式マスコット「ぐるりん」の小部屋です。プロフィールとイラスト集、おみくじとミニゲームで、ひと息つきながら遊べます。</p>
+          </div>
+          <div class="gururin-profile">
+            <img src="gururin-base.webp" alt="公式マスコット「ぐるりん」" width="132" height="137" loading="lazy" />
+            <div class="gururin-profile-body">
+              <dl>
+                <dt>名前</dt><dd>ぐるりん</dd>
+                <dt>性別</dt><dd>なし（妖精なので）</dd>
+                <dt>年齢</dt><dd>ひみつ</dd>
+                <dt>出身</dt><dd>大阪市の空</dd>
+                <dt>役割</dt><dd>なんでも知ってる役（漫画・動画・図解の解説役）</dd>
+              </dl>
+              <p class="gururin-hitokoto">「大阪のことは、ぐるっと何でも知ってるで。分からんことがあったら、なんでも聞いてな」</p>
+            </div>
+          </div>
+          <h4 class="gururin-sec-title">ぐるりんのイラスト集</h4>
+          <div class="gururin-gallery">
+            <figure><img src="gururin-base.webp" alt="基本のぐるりん" loading="lazy" /><figcaption>基本のぐるりん</figcaption></figure>
+            <figure><img src="gururin-baseball.webp" alt="野球をするぐるりん" loading="lazy" /><figcaption>野球ぐるりん</figcaption></figure>
+            <figure><img src="gururin-takoyaki.webp" alt="たこ焼きを食べるぐるりん" loading="lazy" /><figcaption>たこ焼きぐるりん</figcaption></figure>
+            <figure><img src="gururin-sleep.webp" alt="お昼寝するぐるりん" loading="lazy" /><figcaption>お昼寝ぐるりん</figcaption></figure>
+            <figure><img src="gururin-walk.webp" alt="大阪の空をおさんぽするぐるりん" loading="lazy" /><figcaption>おさんぽぐるりん</figcaption></figure>
+          </div>
+          <h4 class="gururin-sec-title">応援おみくじ（1日1回）</h4>
+          <p>今日の運勢と応援メッセージ、ラッキー区が出ます。引けるのは1日1回までで、結果はその日ずっと同じです。</p>
+          <div class="omikuji-box">
+            <img src="gururin-base.webp" alt="" width="96" height="100" loading="lazy" />
+            <div><button type="button" class="gururin-btn" id="omikuji-btn">おみくじを引く</button></div>
+            <div class="omikuji-result" id="omikuji-result" hidden>
+              <p class="omikuji-fortune" id="omikuji-fortune"></p>
+              <p id="omikuji-message"></p>
+              <p class="omikuji-lucky">ラッキー区：<span id="omikuji-ward"></span></p>
+            </div>
+          </div>
+          <h4 class="gururin-sec-title">ミニゲーム「たこ焼きキャッチ」</h4>
+          <p>30秒間、落ちてくるたこ焼きをぐるりんでキャッチ！ たこ焼きは+10点、鉄板を取ると−20点です。ぐるりんはドラッグ（スマホは指でスライド）で左右に動きます。</p>
+          <div class="tako-game">
+            <canvas id="tako-canvas" width="360" height="480" aria-label="たこ焼きキャッチのゲーム画面"></canvas>
+            <div class="tako-hud"><span id="tako-score">スコア：0</span><span id="tako-time">のこり 30 秒</span><span class="tako-best" id="tako-best">ベストスコア：0</span></div>
+            <p class="tako-message" id="tako-message" aria-live="polite">ボタンを押すと始まります。</p>
+            <button type="button" class="gururin-btn" id="tako-start">ゲームをはじめる</button>
+          </div>
+          <h4 class="gururin-sec-title">隠れキャラ探し</h4>
+          <p>このサイトの全13ページに、小さなぐるりんが1体ずつ隠れています。見つけたらタップしてみてください。全部集めると、特典の「ぐるりん応援カード」が出ます。</p>
+          <p id="gururin-hunt-progress" aria-live="polite">読み込み中…</p>
+          <p><button type="button" class="gururin-btn" id="gururin-card-btn" hidden>ぐるりん応援カードを見る</button></p>
         </div>
         <div class="sub-block" id="break-share-sec">
           <div class="sub-head">
@@ -197,7 +248,8 @@
                BREAK_MANGA_EPISODES から自動で作られます（話の追加は一覧に1件足すだけ） -->
           <div class="manga-tabs" id="break-manga-tabs" role="group" aria-label="日常マンガの話数一覧"></div>
         </div>
-        <div class="sub-block" id="break-photo">
+        <div class="gururin-spot" style="text-align:left"><button type="button" class="gururin-hidden" data-gururin-page="breakroom" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
+<div class="sub-block" id="break-photo">
           <div class="sub-head">
             <h3 class="sub-title">大阪の写真でひと息</h3>
           </div>
@@ -235,6 +287,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v5.17：休憩室に公式マスコット「ぐるりんの部屋」ができました。プロフィールとイラスト集に加えて、1日1回の「応援おみくじ」と、落ちてくるたこ焼きをキャッチするミニゲーム「たこ焼きキャッチ」で遊べます。あわせて、全13ページに小さなぐるりんが1体ずつ隠れる「隠れキャラ探し」も始まりました（全部見つけると特典の応援カードが出ます）</li>
                         <li>2026年12月1日 ― v5.07：Q&amp;Aに10項目を追加し、全103項目になりました（暮らし：天王寺動物園などの大きな施設の行き先／高校／市営住宅／児童相談所／大阪メトロ、財政：財産と借金の分け方／設置コスト、住民投票：投票率の条件（成立要件）／実施回数の制限、制度：周辺市も特別区になれるか）。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・件数に連動する表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v4.97：4コマ漫画に第19話「協定書案って、なんのこと？」と第20話「お父さんの仕事、どう変わるん？」を追加し（全20話）、自作動画に18本目「協定書案って何？（66秒）」と19本目「副首都に指定されるまで（80秒）」を追加しました（全19本。19本目は公式マスコット「ぐるりん」が解説役で登場します）。長編マンガ「あかりとしおりの まち日記」第3話「図書館で調べてみた」も追加しました。あわせて図解GIF4点（財政調整交付金の流れ／住所表記の変わり方／副首都指定までの国の手続き／成長の果実の還元）を新しく作り、Q&amp;Aの回答内（qa-25・qa-8・qa-91）と「構想の中身」ページに埋め込み、保管庫の図解GIFにも追加しました（全14点）</li>
                         <li>2026年12月1日 ― v4.87：トップページに「いま注目の3つ」（大阪ニュース・クイズ・新着の4コマ漫画と動画への近道）を追加しました。あわせて、大阪ニュースページにキーワード検索と月別アーカイブ（月ごとの見出しと月別の一覧）を追加しました。また、全ページで共通CSS（site.css）と季節演出JS（seasonal.js）のキャッシュ回避クエリの数字がずれている箇所があったため、両方を487に統一しました</li>
@@ -377,7 +430,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v5.07</p>
+        <p class="version">バージョン v5.17</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1687,6 +1740,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=507"></script>
+<script src="seasonal.js?v=517"></script>
+<script src="gururin-hunt.js?v=517"></script>
+<script src="gururin-room.js?v=517"></script>
 </body>
 </html>
