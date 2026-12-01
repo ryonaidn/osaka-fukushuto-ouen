@@ -2515,3 +2515,6 @@
       }
 
 .tool-howto { background: #eef6f0; border-left: 4px solid #2e7d4f; padding: 8px 12px; border-radius: 6px; font-size: .92em; margin: 10px 0; line-height: 1.7; }
+
+details.tour-course summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1rem; }
+details.tour-course summary:hover { text-decoration: underline; }

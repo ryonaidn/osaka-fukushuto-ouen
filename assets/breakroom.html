@@ -281,26 +281,26 @@
           <div id="tour-groups"></div>
           <h5 class="tour-area-title">モデル経路（おすすめの回り方）</h5>
           <p>移動は電車・バス・徒歩が中心です。正確な路線・時刻は、各コースのGoogleマップ（公共交通）リンクで確認してください。</p>
-          <div class="tour-route">
-            <h4>半日コース：大阪城と中之島、水の都さんぽ</h4>
+          <details class="tour-route tour-course">
+            <summary>半日コース：大阪城と中之島、水の都さんぽ</summary>
             <ol>
               <li>大阪城公園駅 → 大阪城天守閣（公園を散策しながら）</li>
               <li>森ノ宮駅から地下鉄で淀屋橋駅へ → 中之島（中央公会堂・中之島公園）</li>
               <li>なにわ橋駅から京阪で大阪天満宮駅へ → 天神橋筋商店街をぶらぶら</li>
             </ol>
             <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92%E9%A7%85&destination=%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97&waypoints=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3%7C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
-          </div>
-          <div class="tour-route">
-            <h4>1日コース：北摂の自然と万博めぐり</h4>
+          </details>
+          <details class="tour-route tour-course">
+            <summary>1日コース：北摂の自然と万博めぐり</summary>
             <ol>
               <li>梅田から阪急で箕面駅へ → 滝道を歩いて箕面大滝</li>
               <li>足をのばすなら、箕面萱野駅からバスで勝尾寺へ</li>
               <li>阪急と大阪モノレールを乗り継いで万博記念公園駅へ → 万博記念公園・太陽の塔</li>
             </ol>
             <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E7%AE%95%E9%9D%A2%E9%A7%85&destination=%E4%B8%87%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92%E9%A7%85&waypoints=%E7%AE%95%E9%9D%A2%E5%A4%A7%E6%BB%9D&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
-          </div>
-          <div class="tour-route">
-            <h4>1日コース：堺・古墳と下町めぐり</h4>
+          </details>
+          <details class="tour-route tour-course">
+            <summary>1日コース：堺・古墳と下町めぐり</summary>
             <ol>
               <li>なんば駅から南海本線で堺駅へ → 旧堺燈台</li>
               <li>阪堺電車で住吉大社へ（太鼓橋を渡って参拝）</li>
@@ -308,7 +308,7 @@
               <li>JR阪和線で天王寺へ → あべのハルカスと四天王寺で締めくくり</li>
             </ol>
             <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85&destination=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85&waypoints=%E6%97%A7%E5%A0%BA%E7%87%88%E5%8F%B0%7C%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%7C%E5%A4%A7%E4%BB%99%E5%8F%A4%E5%A2%B3&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
-          </div>
+          </details>
           <h5 class="tour-area-title">エリア別モデルコース</h5>
           <p>エリアごとに、半日で回れるコースを中心にまとめました。スポット名を押すと、このガイド下の一覧のカードへ移動します。距離はスポットどうしの直線距離の目安です。</p>
           <div id="tour-courses-area"></div>
@@ -316,11 +316,13 @@
           <p>エリアをまたいで、テーマでめぐる1日コースです。</p>
           <div id="tour-courses-theme"></div>
           <h4 class="tour-group-title">大阪の神社お寺（全1,440件）</h4>
-          <p>大阪府内の神社・お寺を、小さな社寺まで全1,440件収録しています。名前・場所・ご利益で探せて、気になる社寺は「＋ 選ぶ」で、下の「経路プラン」にも入れられます。</p>
+          <p>大阪府内の神社・お寺を、小さな社寺まで全1,440件収録しています。名前・場所・ご利益で探せて、気になる社寺は「＋ 選ぶ」で、下の「経路プラン」にも入れられます。一覧は「社寺の一覧を開く」を押すと表示されます。</p>
           <div id="break-shrine">
             <h5 class="shrine-h">今日のおすすめ神社仏閣（<span id="shrine-today-label">季節のおすすめ</span>）</h5>
             <div id="shrine-today-list"><p>読み込み中…</p></div>
             <h5 class="shrine-h">社寺を探す</h5>
+            <p><button type="button" id="shrine-open-btn" class="tour-btn-main" aria-expanded="false" aria-controls="shrine-browser">社寺の一覧を開く（検索・絞り込み）</button></p>
+            <div id="shrine-browser" hidden>
             <div class="tour-search">
               <input type="search" id="shrine-q" placeholder="社寺の名前・場所・ご利益で検索" />
               <div class="tour-chips" id="shrine-kind-chips"></div>
@@ -329,6 +331,7 @@
             </div>
             <div id="shrine-results"><p>読み込み中…</p></div>
             <p><button type="button" id="shrine-more" class="tour-btn-sub" hidden>もっと見る</button></p>
+            </div>
           </div>
           <h4 class="tour-group-title">行きたい場所を選んで経路プラン</h4>
           <div class="tour-planner" id="tour-planner">
@@ -375,7 +378,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                        <li>2026年12月1日 ― v6.68：「分からないを無くす」を基準に、内容の総点検と強化を行いました。構想ページに「住民投票で決まること・決まらないこと」「副首都に指定されるまで」を追加し、ビジョンと「変わらないこと」に具体例と数字を足しました。Q&amp;Aは過去2回の住民投票の票数や設置コスト624億円などを補い、用語集は全30語に拡充。応援ツールには全点に「使い方」を表示しました</li>
+                        <li>2026年12月1日 ― v6.68：「分からないを無くす」を基準に、内容の総点検と強化を行いました。構想ページに「住民投票で決まること・決まらないこと」「副首都に指定されるまで」を追加し、ビジョンと「変わらないこと」に具体例と数字を足しました。Q&amp;Aは過去2回の住民投票の票数や設置コスト624億円などを補い、用語集は全30語に拡充。応援ツールには全点に「使い方」を表示しました。休憩室の観光ガイドは、エリア別一覧・モデルコース・神社お寺の一覧を初期表示では閉じた状態にし、選んだものだけ開く形にしました</li>
             <li>2026年12月1日 ― v6.38：休憩室「大阪観光ガイド」の経路プランの配置を見直しました。「行きたい場所を選んで経路プラン」の欄をガイドの一番下へ移し、一覧や地図で場所を選んだあと、そのまま下で「最適経路を作る」を押せるようにしました（選んだ場所の表示・経路の計算方法は従来どおりです）</li>
                         <li>2026年12月1日 ― v6.28：休憩室「大阪観光ガイド」のモデルコースを大幅に増やしました。エリア別17コース（大阪市内5エリア・大阪府内4エリア、半日コース中心）と、テーマ別4コース（歴史・史跡／神社仏閣／自然・公園／水辺・ベイエリアの各1日コース）を追加し、既存の3コースと合わせて全24コースになりました。各コースには訪問順・スポット間の合計距離の目安・Googleマップ（公共交通）リンクが付き、スポット名からガイド内のカードへ移動できます</li>
 <li>2026年12月1日 ― v6.18：「記者会見」ページを、日付ごとに区切って、その日の知事・市長の会見を分けて表示する形に作り替えました。各会見には、都構想・副首都構想に関する発言部分だけを再生できる動画（各動画の字幕で確認した時刻の範囲）を付けています。あわせて、隠れキャラ探しのコンプリート特典「ぐるりん応援カード」のイラストを、タキシードを着てトロフィーを持った特別バージョンに差し替えました</li>

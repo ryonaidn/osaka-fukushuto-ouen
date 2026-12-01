@@ -34,7 +34,7 @@
     if (loading) return loading;
     loading = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'shrine-data.js?v=658';
+      s.src = 'shrine-data.js?v=668';
       s.onload = function () { DATA = window.SHRINE_DATA; if (DATA) res(DATA); else rej(new Error('no data')); };
       s.onerror = rej;
       document.head.appendChild(s);
@@ -186,7 +186,6 @@
       } catch (e) {}
       renderToday();
       renderChips();
-      renderList();
       var qEl = document.getElementById('shrine-q');
       if (qEl) qEl.addEventListener('input', function () { curQ = qEl.value; shown = PAGE; renderList(); });
       var moreBtn = document.getElementById('shrine-more');
@@ -282,5 +281,20 @@
       }, { rootMargin: '400px' });
       io.observe(sec);
     } else { init(); }
+    var tgl = document.getElementById('shrine-open-btn');
+    var brw = document.getElementById('shrine-browser');
+    if (tgl && brw) {
+      tgl.addEventListener('click', function () {
+        var open = brw.hidden;
+        brw.hidden = !open;
+        tgl.textContent = open ? '社寺の一覧を閉じる' : '社寺の一覧を開く（検索・絞り込み）';
+        tgl.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          init();
+          if (DATA) renderList();
+          else loadData().then(function () { renderList(); });
+        }
+      });
+    }
   });
 })();

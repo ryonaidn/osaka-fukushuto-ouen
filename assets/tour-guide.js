@@ -28,7 +28,7 @@
     ORDER.forEach(function (z, gi) {
       var list = SPOTS.filter(function (s) { return s.z === z; });
       if (!list.length) return;
-      html += '<details class="tour-group" data-zone="' + z + '"' + (gi === 0 ? " open" : "") + '><summary><span class="tour-dot" style="background:' + ZONES[z].color + '"></span>' + esc(ZONES[z].label) + '（' + list.length + '件）</summary><div class="tour-grid">';
+      html += '<details class="tour-group" data-zone="' + z + '"' + "" + '><summary><span class="tour-dot" style="background:' + ZONES[z].color + '"></span>' + esc(ZONES[z].label) + '（' + list.length + '件）</summary><div class="tour-grid">';
       list.forEach(function (s) {
         html += '<article class="tour-card" id="tour-card-' + s.id + '" data-zone="' + z + '" data-search="' + esc((s.n + " " + s.w + " " + s.st).toLowerCase()) + '">'
           + (s.im ? '<img src="' + s.im + '" alt="写真：' + esc(s.n) + '" width="640" loading="lazy" />' : "")
@@ -169,7 +169,7 @@
     }).join("");
     var names = pts.map(function (s) { return encodeURIComponent(s.n); });
     var gurl = "https://www.google.com/maps/dir/?api=1&origin=" + names[0] + "&destination=" + names[names.length - 1] + (names.length > 2 ? "&waypoints=" + names.slice(1, -1).join("%7C") : "") + "&travelmode=transit";
-    return "<div class=\"tour-route\"><h4><span class=\"tour-course-dur\">" + c.d + "コース</span>" + esc(c.t) + "</h4><ol>" + lis + "</ol><p class=\"tour-course-meta\">スポット間の合計 約" + total.toFixed(1) + "km（直線距離の目安です。所要時間は移動手段によって変わります）</p><p><a href=\"" + gurl + "\" target=\"_blank\" rel=\"noopener\">Googleマップで経路を確認する（公共交通）</a></p></div>";
+    return "<details class=\"tour-route tour-course\"><summary><span class=\"tour-course-dur\">" + c.d + "コース</span>" + esc(c.t) + "</summary><ol>" + lis + "</ol><p class=\"tour-course-meta\">スポット間の合計 約" + total.toFixed(1) + "km（直線距離の目安です。所要時間は移動手段によって変わります）</p><p><a href=\"" + gurl + "\" target=\"_blank\" rel=\"noopener\">Googleマップで経路を確認する（公共交通）</a></p></details>";
   }
   function renderCourses(elId, kind) {
     var el = document.getElementById(elId);
