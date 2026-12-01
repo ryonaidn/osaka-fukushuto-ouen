@@ -135,6 +135,55 @@
   });
   refreshSelUI();
 
+  /* ---------- モデルコース（エリア別・テーマ別） ---------- */
+  var COURSES = [
+    { g: "大阪市内・キタ", k: "area", d: "半日", t: "中之島のレトロ建築と川辺さんぽ", ids: [5,4,10,144,143,21] },
+    { g: "大阪市内・キタ", k: "area", d: "半日", t: "梅田から天満へ、天神橋筋商店街ぶらり", ids: [8,9,162,18,12,31,19] },
+    { g: "大阪市内・中央", k: "area", d: "半日", t: "ミナミ・難波のにぎわいめぐり", ids: [17,68,72,32,33,6,148,67] },
+    { g: "大阪市内・中央", k: "area", d: "半日", t: "新世界から天王寺・あべのへ", ids: [73,34,2,35,36,20,13,3] },
+    { g: "大阪市内・中央", k: "area", d: "半日", t: "大阪城・森之宮から京橋へ", ids: [86,1,152,22,63,78,66] },
+    { g: "大阪市内・東部", k: "area", d: "半日", t: "鶴橋・生野と鶴見緑地", ids: [37,77,113,28,110] },
+    { g: "大阪市内・南部", k: "area", d: "半日", t: "住吉大社と帝塚山の社めぐり", ids: [14,109,107,108,105] },
+    { g: "大阪市内・南部", k: "area", d: "半日", t: "長居公園と平野の下町さんぽ", ids: [27,85,139,247,103,246] },
+    { g: "大阪市内・湾岸", k: "area", d: "半日", t: "ベイエリア・天保山から夢洲へ", ids: [53,23,24,62,121,124] },
+    { g: "北摂・北河内", k: "area", d: "半日", t: "池田の城跡と伊丹空港の飛行機見学", ids: [223,190,189,240,187] },
+    { g: "北摂・北河内", k: "area", d: "半日", t: "枚方・高槻の城下町と古墳", ids: [218,184,183,226,241,194] },
+    { g: "大阪府・東部", k: "area", d: "半日", t: "石切・枚岡の神社と花園ラグビー場", ids: [179,180,217,181,182] },
+    { g: "堺・南河内", k: "area", d: "半日", t: "堺の旧市街と古墳めぐり", ids: [178,239,176,177,216,174] },
+    { g: "堺・南河内", k: "area", d: "半日", t: "藤井寺・羽曳野の古墳と天満宮", ids: [201,200,199,198] },
+    { g: "堺・南河内", k: "area", d: "半日", t: "河内長野の山寺めぐり", ids: [203,202,230] },
+    { g: "泉州", k: "area", d: "半日", t: "水間寺から泉南の海辺へ", ids: [211,234,232,233] },
+    { g: "泉州", k: "area", d: "1日", t: "岸和田城下町から関西空港へ", ids: [206,207,234,209,208] },
+    { g: "歴史・史跡", k: "theme", d: "1日", t: "大阪の歴史をたどる1日", ids: [1,22,15,13,14,174] },
+    { g: "神社仏閣", k: "theme", d: "1日", t: "大阪の社寺をめぐる1日", ids: [12,63,15,13,14] },
+    { g: "自然・公園", k: "theme", d: "1日", t: "緑と公園のリフレッシュ1日", ids: [5,30,188,185,219,186] },
+    { g: "水辺・ベイエリア", k: "theme", d: "1日", t: "水の都・川から海へ1日", ids: [29,51,5,88,23,24,124] }
+  ];
+  function courseHTML(c) {
+    var pts = c.ids.map(function (id) { return byId[id]; }).filter(Boolean);
+    if (pts.length < 2) return "";
+    var total = 0;
+    var lis = pts.map(function (s, i) {
+      var leg = i ? hav(pts[i - 1], s) : 0; total += leg;
+      return "<li><a href=\"#tour-card-" + s.id + "\" onclick=\"window.__tourGoto(" + s.id + "); return false;\">" + esc(s.n) + "</a>" + (i ? " <span class=\"tour-leg\">（前から約" + leg.toFixed(1) + "km）</span>" : "") + "</li>";
+    }).join("");
+    var names = pts.map(function (s) { return encodeURIComponent(s.n); });
+    var gurl = "https://www.google.com/maps/dir/?api=1&origin=" + names[0] + "&destination=" + names[names.length - 1] + (names.length > 2 ? "&waypoints=" + names.slice(1, -1).join("%7C") : "") + "&travelmode=transit";
+    return "<div class=\"tour-route\"><h4><span class=\"tour-course-dur\">" + c.d + "コース</span>" + esc(c.t) + "</h4><ol>" + lis + "</ol><p class=\"tour-course-meta\">スポット間の合計 約" + total.toFixed(1) + "km（直線距離の目安です。所要時間は移動手段によって変わります）</p><p><a href=\"" + gurl + "\" target=\"_blank\" rel=\"noopener\">Googleマップで経路を確認する（公共交通）</a></p></div>";
+  }
+  function renderCourses(elId, kind) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    var html = "", lastG = null;
+    COURSES.filter(function (c) { return c.k === kind; }).forEach(function (c) {
+      if (c.g !== lastG) { html += "<h5 class=\"tour-course-group\">" + esc(c.g) + "</h5>"; lastG = c.g; }
+      html += courseHTML(c);
+    });
+    el.innerHTML = html;
+  }
+  renderCourses("tour-courses-area", "area");
+  renderCourses("tour-courses-theme", "theme");
+
   /* ---------- 地図（見えた時点で読み込む） ---------- */
   var mapEl = document.getElementById("tour-map");
   var mapStarted = false;
