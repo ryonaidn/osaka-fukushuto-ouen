@@ -18,7 +18,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=668" />
+    <link rel="stylesheet" href="site.css?v=678" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   </head>
 <body>
 
@@ -296,6 +299,7 @@
           <h3>更新履歴</h3>
           <ul>
                         <li>2026年12月1日 ― v6.68：「分からないを無くす」を基準に、内容の総点検と強化を行いました。構想ページに「住民投票で決まること・決まらないこと」「副首都に指定されるまで」を追加し、ビジョンと「変わらないこと」に具体例と数字を足しました。Q&amp;Aは過去2回の住民投票の票数や設置コスト624億円などを補い、用語集は全30語に拡充。応援ツールには全点に「使い方」を表示しました。休憩室の観光ガイドは、エリア別一覧・モデルコース・神社お寺の一覧を初期表示では閉じた状態にし、選んだものだけ開く形にしました</li>
+                        <li>2026年12月1日 ― v6.78：4コマ漫画・長編マンガ・図解GIFに、その話の画像を丸ごと1枚でシェアできるボタンを追加しました（対応端末では画像ファイル自体を共有シートで渡し、非対応の端末では画像を保存してから投稿画面を開く2ステップ案内を表示します）。あわせて、ブラウザのタブに表示されるファビコン（公式マスコット「ぐるりん」の顔と渦巻きの絵柄）を全ページに設定しました</li>
             <li>2026年12月1日 ― v6.38：休憩室「大阪観光ガイド」の経路プランの配置を見直しました。「行きたい場所を選んで経路プラン」の欄をガイドの一番下へ移し、一覧や地図で場所を選んだあと、そのまま下で「最適経路を作る」を押せるようにしました（選んだ場所の表示・経路の計算方法は従来どおりです）</li>
                         <li>2026年12月1日 ― v6.28：休憩室「大阪観光ガイド」のモデルコースを大幅に増やしました。エリア別17コース（大阪市内5エリア・大阪府内4エリア、半日コース中心）と、テーマ別4コース（歴史・史跡／神社仏閣／自然・公園／水辺・ベイエリアの各1日コース）を追加し、既存の3コースと合わせて全24コースになりました。各コースには訪問順・スポット間の合計距離の目安・Googleマップ（公共交通）リンクが付き、スポット名からガイド内のカードへ移動できます</li>
 <li>2026年12月1日 ― v6.18：「記者会見」ページを、日付ごとに区切って、その日の知事・市長の会見を分けて表示する形に作り替えました。各会見には、都構想・副首都構想に関する発言部分だけを再生できる動画（各動画の字幕で確認した時刻の範囲）を付けています。あわせて、隠れキャラ探しのコンプリート特典「ぐるりん応援カード」のイラストを、タキシードを着てトロフィーを持った特別バージョンに差し替えました</li>
@@ -496,7 +500,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.68</p>
+        <p class="version">バージョン v6.78</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -728,6 +732,7 @@
       var ICON_LINE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg>';
       var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
       var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>';
+      var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8 15.2 6.7"/><path d="M8.3 13.2l6.9 4.1"/></svg>';
       /* アイテムごとのシェアリンクの土台（このサイトの公開URL＋アイテムのアンカー）。
          末尾に #gif-1 などのアンカーを付け、そのアイテムの位置に直接着地させます。 */
       var ITEM_SHARE_BASE = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/media.html';
@@ -932,6 +937,36 @@
           copyTextAuto(resolveText(text));
           window.open('https://www.instagram.com/', '_blank', 'noopener');
           setShareStatusAfter(statusHost, 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+        });
+        return b;
+      }
+      /* 丸ごとシェア：その話・図解の画像ファイル自体を、切り抜いたりせず1枚のまま共有します。
+         対応端末では Web Share API で画像ファイルと投稿文をそのまま渡し、非対応の端末では
+         「画像を保存＋投稿文をコピー＋投稿文入りの投稿画面を開く」形にして、2ステップの手順を表示します。 */
+      function makeWholeShareButton(getBlob, filename, text, statusHost, label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn whole';
+        b.innerHTML = ICON_SHARE + '<span>' + label + '</span>';
+        b.addEventListener('click', function () {
+          var t = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) {
+              copyTextAuto(t);
+              setShareStatusAfter(statusHost, '画像を取得できませんでした。投稿文だけコピーしました。');
+              return;
+            }
+            shareBlobOrFallback(blob, filename, t, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。画像は丸ごと1枚、そのままの形で渡ります。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(t);
+                window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t), '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '手順：①画像をこの端末に保存しました ②投稿文が入った状態でXの投稿画面を開きました。投稿画面の写真アイコンから、保存した画像を選んで添付してください（投稿文は念のためコピーもしてあります）。');
+              }
+            });
+          });
         });
         return b;
       }
@@ -1295,6 +1330,7 @@
           mx.rel = 'noopener';
           mx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(mText);
           mx.innerHTML = ICON_X + '<span>Xでシェア</span>';
+          mActions.appendChild(makeWholeShareButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions, 'この話を丸ごとシェア'));
           mActions.appendChild(mx);
           mActions.appendChild(makeIgFileButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions));
           mActions.appendChild(makeTtFileButton(function (cb) { urlBlob(ep.src, cb); }, ep.src.split('/').pop(), mText, mActions));
@@ -1510,6 +1546,7 @@
           xa.rel = 'noopener';
           xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
           xa.innerHTML = ICON_X + '<span>Xで広める</span>';
+          actions.appendChild(makeWholeShareButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions, 'この図解を丸ごとシェア'));
           actions.appendChild(xa);
           actions.appendChild(makeIgFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
           actions.appendChild(makeTtFileButton(function (cb) { urlBlob(item.src, cb); }, item.src.split('/').pop(), text, actions));
@@ -2250,9 +2287,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=668"></script>
-<script src="page-share.js?v=668"></script>
-<script src="bookmark-hint.js?v=668"></script>
-<script src="gururin-hunt.js?v=668"></script>
+<script src="seasonal.js?v=678"></script>
+<script src="page-share.js?v=678"></script>
+<script src="bookmark-hint.js?v=678"></script>
+<script src="gururin-hunt.js?v=678"></script>
 </body>
 </html>

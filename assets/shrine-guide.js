@@ -34,7 +34,7 @@
     if (loading) return loading;
     loading = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'shrine-data.js?v=668';
+      s.src = 'shrine-data.js?v=678';
       s.onload = function () { DATA = window.SHRINE_DATA; if (DATA) res(DATA); else rej(new Error('no data')); };
       s.onerror = rej;
       document.head.appendChild(s);
