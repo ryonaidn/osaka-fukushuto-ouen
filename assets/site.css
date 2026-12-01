@@ -2466,3 +2466,24 @@
       .tour-route-box ol { margin: 6px 0; padding-left: 1.3em; }
       .tour-leg { font-size: 0.85rem; }
       .tour-route-note, .tour-route-warn { font-size: 0.88rem; }
+
+      /* ぐるりん探し：全ページ共通の進捗チップ＆部屋のチェックリスト（v6.08） */
+      .gururin-hunt-chip { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 1020px; margin: 28px auto 0; padding: 10px 20px; box-sizing: border-box; font-weight: 700; font-size: 0.92rem; color: #8f4210; text-decoration: none; }
+      .gururin-hunt-chip:hover { text-decoration: underline; }
+      .gururin-hunt-chip img { width: 22px; height: auto; display: block; }
+      .gururin-checklist { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
+      .gururin-check-item { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 0.9rem; }
+      .gururin-check-item .gururin-check-mark { font-weight: 800; color: #b3541e; flex: none; width: 1em; text-align: center; }
+      .gururin-check-item.is-found .gururin-check-mark { color: #3d8b1e; }
+      .gururin-check-item a { color: var(--ink); font-weight: 700; text-decoration: none; flex: 1; }
+      .gururin-check-item a:hover { text-decoration: underline; }
+      .gururin-check-item .gururin-check-status { flex: none; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+      .gururin-check-item.is-found .gururin-check-status { color: #3d8b1e; }
+
+      /* ブックマークのお願い（v6.08） */
+      .bookmark-hint { display: flex; align-items: flex-start; gap: 10px; max-width: 1020px; margin: 14px auto 0; padding: 12px 20px; box-sizing: border-box; }
+      .bookmark-hint-body { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+      .bookmark-hint-title { margin: 0 0 4px; font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+      .bookmark-hint-text { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+      .bookmark-hint-close { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 1.05rem; line-height: 1; cursor: pointer; }
+      .bookmark-hint-close:hover { color: var(--ink); }

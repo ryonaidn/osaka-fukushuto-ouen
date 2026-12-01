@@ -1,11 +1,98 @@
-/* かくれぐるりん（隠れキャラ探し）v5.17
+/* かくれぐるりん（隠れキャラ探し）v5.17／進捗表示の改善 v6.08
    全13ページに1体ずつ隠れた公式マスコット「ぐるりん」を見つける共通スクリプト。
    進捗は localStorage（gururinHunt.v1）に「ページキー → 1」で保存し、ページをまたいで保持する。
-   季節演出（seasonal.js）とは独立に動作し、追加するDOMはトーストと特典カードのモーダルだけ。 */
+   季節演出（seasonal.js）とは独立に動作する。
+   v6.08：全ページのフッター手前に進捗チップ（n/13＋チェックリストへのリンク）を共通描画し、
+   ぐるりんの部屋には13ページ分のチェックリストを描画する。 */
 (function () {
   'use strict';
   var TOTAL = 13;
   var KEY = 'gururinHunt.v1';
+
+  /* 探しの対象13ページ（キー・表示名・ファイル名）。kaiken.html は対象外。 */
+  var PAGES = [
+    { key: 'index', name: 'トップページ', file: 'index.html' },
+    { key: 'concept', name: '構想の中身・ヒストリー', file: 'concept.html' },
+    { key: 'jisseki', name: '実績と課題', file: 'jisseki.html' },
+    { key: 'kawaranai', name: '変わらないこと・わたしの区', file: 'kawaranai.html' },
+    { key: 'vision', name: 'ビジョン・未来・世代', file: 'vision.html' },
+    { key: 'news', name: '大阪ニュース', file: 'news.html' },
+    { key: 'qa', name: 'チャット・Q&A', file: 'qa.html' },
+    { key: 'media', name: 'マンガ・動画・図解・家族', file: 'media.html' },
+    { key: 'longmanga', name: '長編マンガ', file: 'longmanga.html' },
+    { key: 'quiz', name: 'クイズ', file: 'quiz.html' },
+    { key: 'breakroom', name: '休憩室', file: 'breakroom.html' },
+    { key: 'tool', name: '応援ツール・シェア', file: 'tool.html' },
+    { key: 'info', name: '公式情報・プロジェクト', file: 'info.html' }
+  ];
+
+  /* いま assets/ 配下のページにいるかどうか（リンクと画像の相対パス解決用） */
+  function inAssets() {
+    return /\/assets\/[^\/]+\.html$/.test(location.pathname);
+  }
+  function roomUrl() {
+    if (/breakroom\.html$/.test(location.pathname)) return '#gururin-room';
+    return inAssets() ? 'breakroom.html#gururin-room' : 'assets/breakroom.html#gururin-room';
+  }
+  function pageHref(file) {
+    /* チェックリストは休憩室（assets/内）で描画される前提の相対リンク */
+    return file === 'index.html' ? '../index.html' : file;
+  }
+
+  /* 全ページ共通：フッター手前の進捗チップ */
+  function renderChip(state) {
+    var footer = document.querySelector('footer');
+    if (!footer || !footer.parentNode) return;
+    var n = count(state);
+    var chip = document.getElementById('gururin-hunt-chip');
+    if (!chip) {
+      chip = document.createElement('a');
+      chip.id = 'gururin-hunt-chip';
+      chip.className = 'gururin-hunt-chip';
+      chip.href = roomUrl();
+      var img = document.createElement('img');
+      img.src = inAssets() ? 'gururin-mini.png' : 'assets/gururin-mini.png';
+      img.alt = '';
+      img.width = 22; img.height = 23;
+      img.loading = 'lazy';
+      chip.appendChild(img);
+      var label = document.createElement('span');
+      label.className = 'gururin-hunt-chip-label';
+      chip.appendChild(label);
+      footer.parentNode.insertBefore(chip, footer);
+    }
+    var labelEl = chip.querySelector('.gururin-hunt-chip-label');
+    if (labelEl) {
+      labelEl.textContent = (n >= TOTAL)
+        ? 'ぐるりん探し 全13体コンプリート！（チェックリスト）'
+        : 'ぐるりん探し ' + n + '／13 体（チェックリスト）';
+    }
+  }
+
+  /* ぐるりんの部屋専用：13ページ分のチェックリスト */
+  function renderChecklist(state) {
+    var list = document.getElementById('gururin-hunt-checklist');
+    if (!list) return;
+    list.innerHTML = '';
+    PAGES.forEach(function (p) {
+      var found = !!state[p.key];
+      var li = document.createElement('li');
+      li.className = 'gururin-check-item' + (found ? ' is-found' : '');
+      var mark = document.createElement('span');
+      mark.className = 'gururin-check-mark';
+      mark.textContent = found ? '✓' : '・';
+      li.appendChild(mark);
+      var a = document.createElement('a');
+      a.href = pageHref(p.file);
+      a.textContent = p.name;
+      li.appendChild(a);
+      var st = document.createElement('span');
+      st.className = 'gururin-check-status';
+      st.textContent = found ? '見つけた' : 'まだ';
+      li.appendChild(st);
+      list.appendChild(li);
+    });
+  }
 
   function load() {
     try {
@@ -173,6 +260,8 @@
     }
     var btn = document.getElementById('gururin-card-btn');
     if (btn) btn.hidden = n < TOTAL;
+    renderChip(state);
+    renderChecklist(state);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
