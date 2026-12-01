@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=547" />
+    <link rel="stylesheet" href="site.css?v=557" />
   </head>
 <body class="page-break">
 
@@ -103,13 +103,14 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#gururin-room">ぐるりんの部屋</a>
-        <a href="#break-share-sec">休憩室を広める</a>
+        <a href="#page-share">このページを広める</a>
         <a href="#break-bgm-sec">休憩室のBGM</a>
         <a href="#break-chat-sec">あかりとしおりの雑談</a>
         <a href="#break-trivia-sec">大阪の小ネタ・豆知識</a>
         <a href="#break-video-sec">大阪さんぽ動画</a>
         <a href="#break-manga-sec">日常マンガ</a>
         <a href="#break-photo">大阪の写真でひと息</a>
+        <a href="#break-tour">大阪観光ガイド</a>
         <a href="#break-hitokoto-sec">今日のひとこと</a>
         <a href="#break-family">家族で話すネタ集への案内</a>
         <a href="media.html">マンガ・動画・図解（別のページ）</a>
@@ -183,17 +184,6 @@
           <p id="gururin-hunt-progress" aria-live="polite">読み込み中…</p>
           <p><button type="button" class="gururin-btn" id="gururin-card-btn" hidden>ぐるりん応援カードを見る</button></p>
         </div>
-        <div class="sub-block" id="break-share-sec">
-          <div class="sub-head">
-            <h3 class="sub-title">休憩室を広める</h3>
-            <p>この小部屋が気に入ったら、友達にも教えてあげてください。Xへの投稿、LINEで送る、URLのコピーができます。各コーナーのシェアボタンからは、その内容そのものも投稿できます。</p>
-          </div>
-          <div class="share-row" id="break-share-actions">
-            <a class="share-btn x" id="break-share-x" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg><span>Xで投稿する</span></a>
-            <a class="share-btn line" id="break-share-line" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg><span>LINEで送る</span></a>
-            <button type="button" class="share-btn copy share-copy" id="break-share-copy" data-copy="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/breakroom.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg><span>URLをコピー</span></button>
-          </div>
-        </div>
         <div class="sub-block" id="break-bgm-sec">
           <div class="sub-head">
             <h3 class="sub-title">休憩室のBGM</h3>
@@ -260,6 +250,187 @@
             <div class="lib-item"><img src="umekita-night4.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景" loading="lazy" /><div class="lib-meta"><strong>うめきたの夜景</strong></div></div>
           </div>
         </div>
+        <div class="sub-block" id="break-tour">
+          <div class="sub-head">
+            <h3 class="sub-title">大阪観光ガイド</h3>
+            <p>大阪府内の観光地をエリア別にまとめました。観光地マップとモデル経路（おすすめの回り方）つきです。おでかけの計画にどうぞ。</p>
+          </div>
+          <h4 class="tour-area-title">観光地マップ（模式図）</h4>
+          <div class="tour-map"><svg viewBox="0 0 760 700" role="img" aria-label="大阪府の観光地マップ（模式図）" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="760" height="700" fill="#eef4f6"/>
+<polygon points="375.9,240.0 417.1,200.7 450.0,98.6 499.4,75.0 540.6,130.0 524.1,177.1 606.5,161.4 705.3,185.0 688.8,263.6 647.6,318.6 590.0,365.7 548.8,397.1 573.5,460.0 524.1,522.9 557.1,577.9 507.6,617.1 441.8,640.7 342.9,664.3 260.6,656.4 178.2,632.9 95.9,601.4 128.8,554.3 194.7,507.1 235.9,444.3 219.4,381.4 170.0,357.9 112.4,334.3 161.8,318.6 260.6,287.1 342.9,271.4" fill="#fdf3e0" stroke="#c05e1e" stroke-width="2.5"/>
+<text x="52" y="330" font-size="17" fill="#2e6f8e" font-weight="bold">大阪湾</text>
+<text x="596" y="52" font-size="13" fill="#8a6a4a">北 ↑</text>
+<ellipse cx="443.4" cy="324.9" rx="62" ry="52" fill="none" stroke="#c05e1e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="385.4" y="266.9" font-size="13" fill="#c05e1e" font-weight="bold">大阪市</text>
+<circle cx="463.1" cy="312.8" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="463.1" y="317.3" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="442.8" cy="327.4" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="442.8" y="331.9" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="447.0" cy="340.2" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="447.0" y="344.7" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="453.1" cy="345.3" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="453.1" y="349.8" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="442.5" cy="307.7" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="442.5" y="312.2" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<circle cx="438.4" cy="301.0" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="438.4" y="305.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<circle cx="383.2" cy="338.6" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="383.2" y="343.1" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+<text x="369.2" y="342.6" font-size="12.5" fill="#4a2e1b" text-anchor="end">海遊館・天保山</text>
+<circle cx="455.1" cy="338.8" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="455.1" y="343.3" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+<circle cx="436.0" cy="371.4" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="436.0" y="375.9" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
+<text x="450.0" y="375.4" font-size="12.5" fill="#4a2e1b">住吉大社</text>
+<circle cx="452.1" cy="305.1" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="452.1" y="309.6" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+<circle cx="386.0" cy="330.0" r="11" fill="#c05e1e" stroke="#ffffff" stroke-width="2"/>
+<text x="386.0" y="334.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">11</text>
+<circle cx="470.9" cy="216.8" r="11" fill="#5d7a3a" stroke="#ffffff" stroke-width="2"/>
+<text x="470.9" y="221.3" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">12</text>
+<text x="484.9" y="220.8" font-size="12.5" fill="#4a2e1b">万博記念公園</text>
+<circle cx="418.5" cy="190.0" r="11" fill="#5d7a3a" stroke="#ffffff" stroke-width="2"/>
+<text x="418.5" y="194.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">13</text>
+<text x="432.5" y="194.0" font-size="12.5" fill="#4a2e1b">箕面大滝</text>
+<circle cx="434.4" cy="172.7" r="11" fill="#5d7a3a" stroke="#ffffff" stroke-width="2"/>
+<text x="434.4" y="177.2" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">14</text>
+<circle cx="381.0" cy="210.1" r="11" fill="#5d7a3a" stroke="#ffffff" stroke-width="2"/>
+<text x="381.0" y="214.6" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">15</text>
+<circle cx="555.3" cy="218.2" r="11" fill="#5d7a3a" stroke="#ffffff" stroke-width="2"/>
+<text x="555.3" y="222.7" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">16</text>
+<text x="569.3" y="222.2" font-size="12.5" fill="#4a2e1b">ひらかたパーク</text>
+<circle cx="571.4" cy="314.9" r="11" fill="#7a5aa0" stroke="#ffffff" stroke-width="2"/>
+<text x="571.4" y="319.4" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">17</text>
+<text x="585.4" y="318.9" font-size="12.5" fill="#4a2e1b">石切劔箭神社</text>
+<circle cx="558.4" cy="310.0" r="11" fill="#7a5aa0" stroke="#ffffff" stroke-width="2"/>
+<text x="558.4" y="314.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">18</text>
+<circle cx="546.2" cy="327.4" r="11" fill="#7a5aa0" stroke="#ffffff" stroke-width="2"/>
+<text x="546.2" y="331.9" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">19</text>
+<text x="560.2" y="331.4" font-size="12.5" fill="#4a2e1b">花園ラグビー場</text>
+<circle cx="431.2" cy="409.5" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="431.2" y="414.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">20</text>
+<text x="445.2" y="413.5" font-size="12.5" fill="#4a2e1b">大仙古墳</text>
+<circle cx="423.6" cy="416.0" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="423.6" y="420.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">21</text>
+<circle cx="417.8" cy="385.8" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="417.8" y="390.3" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">22</text>
+<text x="431.8" y="389.8" font-size="12.5" fill="#4a2e1b">旧堺燈台</text>
+<circle cx="526.6" cy="414.4" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="526.6" y="418.9" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">23</text>
+<text x="540.6" y="418.4" font-size="12.5" fill="#4a2e1b">古市古墳群</text>
+<circle cx="540.6" cy="405.0" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="540.6" y="409.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">24</text>
+<circle cx="500.2" cy="509.5" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="500.2" y="514.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">25</text>
+<text x="514.2" y="513.5" font-size="12.5" fill="#4a2e1b">観心寺</text>
+<circle cx="484.6" cy="463.9" r="11" fill="#a67c1e" stroke="#ffffff" stroke-width="2"/>
+<text x="484.6" y="468.4" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">26</text>
+<text x="498.6" y="467.9" font-size="12.5" fill="#4a2e1b">狭山池</text>
+<circle cx="336.3" cy="492.5" r="11" fill="#2e6f8e" stroke="#ffffff" stroke-width="2"/>
+<text x="336.3" y="497.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">27</text>
+<text x="350.3" y="496.5" font-size="12.5" fill="#4a2e1b">岸和田城</text>
+<circle cx="277.1" cy="531.5" r="11" fill="#2e6f8e" stroke="#ffffff" stroke-width="2"/>
+<text x="277.1" y="536.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">28</text>
+<text x="263.1" y="535.5" font-size="12.5" fill="#4a2e1b" text-anchor="end">りんくうタウン</text>
+<circle cx="230.9" cy="511.9" r="11" fill="#2e6f8e" stroke="#ffffff" stroke-width="2"/>
+<text x="230.9" y="516.4" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">29</text>
+<text x="244.9" y="515.9" font-size="12.5" fill="#4a2e1b">関西国際空港</text>
+<circle cx="345.4" cy="533.1" r="11" fill="#2e6f8e" stroke="#ffffff" stroke-width="2"/>
+<text x="345.4" y="537.6" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">30</text>
+<text x="359.4" y="537.1" font-size="12.5" fill="#4a2e1b">水間寺</text>
+</svg></div>
+          <p>ピンの番号は下の観光地一覧と対応しています。色はエリア別（<span style="color:#c05e1e;font-weight:700">大阪市内</span>／<span style="color:#5d7a3a;font-weight:700">北摂・北河内</span>／<span style="color:#7a5aa0;font-weight:700">東部</span>／<span style="color:#a67c1e;font-weight:700">南部</span>／<span style="color:#2e6f8e;font-weight:700">泉州</span>）で、位置はおおよその目安です。</p>
+          <p style="font-size:0.85rem">大阪市内：1 大阪城天守閣／2 道頓堀／3 通天閣・新世界／4 あべのハルカス／5 中之島／6 梅田スカイビル・大阪駅／7 海遊館・天保山／8 四天王寺／9 住吉大社／10 大阪天満宮・天神橋筋商店街／11 ユニバーサル・スタジオ・ジャパン<br />北摂・北河内：12 万博記念公園・太陽の塔／13 箕面大滝／14 勝尾寺／15 カップヌードルミュージアム大阪池田／16 ひらかたパーク<br />東部：17 石切劔箭神社／18 枚岡神社／19 花園ラグビー場<br />南部（堺・南河内）：20 大仙古墳（仁徳天皇陵古墳）／21 堺市博物館／22 旧堺燈台／23 古市古墳群／24 道明寺天満宮／25 観心寺／26 狭山池<br />泉州：27 岸和田城／28 りんくうタウン／29 関西国際空港／30 水間寺</p>
+          <h4 class="tour-area-title">大阪市内</h4>
+          <div class="tour-grid">
+            <div class="tour-card"><img src="tour-osakajo.jpg" alt="写真：大阪城天守閣" width="640" loading="lazy" /><p class="tour-name">1. 大阪城天守閣</p><p class="tour-station">最寄り駅：大阪城公園駅（JR環状線）・森ノ宮駅（Osaka Metro）</p><p class="tour-point">豊臣秀吉が築いた大阪城の天守閣。最上階から市内を一望でき、広い公園は散策や花見にも人気です。</p></div>
+            <div class="tour-card"><img src="tour-dotonbori.jpg" alt="写真：道頓堀" width="640" loading="lazy" /><p class="tour-name">2. 道頓堀</p><p class="tour-station">最寄り駅：なんば駅（Osaka Metro・南海・近鉄）</p><p class="tour-point">グリコサインで知られる繁華街。川沿いの遊歩道を歩きながら、大阪らしい看板と食を楽しめます。</p></div>
+            <div class="tour-card"><img src="tour-tsutenkaku.jpg" alt="写真：通天閣・新世界" width="640" loading="lazy" /><p class="tour-name">3. 通天閣・新世界</p><p class="tour-station">最寄り駅：恵美須町駅（Osaka Metro）・新今宮駅（JR・南海）</p><p class="tour-point">大阪のシンボルの展望塔と、串カツ店が並ぶ新世界の町並み。レトロな雰囲気の散策にどうぞ。</p></div>
+            <div class="tour-card"><img src="tour-harukas.jpg" alt="写真：あべのハルカス" width="640" loading="lazy" /><p class="tour-name">4. あべのハルカス</p><p class="tour-station">最寄り駅：天王寺駅（JR・Osaka Metro）</p><p class="tour-point">高さ300mの超高層ビル。展望台や美術館、百貨店が入り、天王寺エリアのランドマークです。</p></div>
+            <div class="tour-card"><img src="tour-nakanoshima.jpg" alt="写真：中之島" width="640" loading="lazy" /><p class="tour-name">5. 中之島</p><p class="tour-station">最寄り駅：淀屋橋駅・なにわ橋駅（Osaka Metro・京阪）</p><p class="tour-point">中央公会堂や府立中之島図書館など、レトロな建物が残る水の都の中心。川沿いの公園散策が気持ちいい場所です。</p></div>
+            <div class="tour-card"><img src="tour-umeda.jpg" alt="写真：梅田スカイビル・大阪駅" width="640" loading="lazy" /><p class="tour-name">6. 梅田スカイビル・大阪駅</p><p class="tour-station">最寄り駅：大阪駅（JR）・梅田駅（Osaka Metro・阪急・阪神）</p><p class="tour-point">空中庭園展望台で知られる梅田スカイビルと、大阪駅・グランフロント大阪の買い物エリアです。</p></div>
+            <div class="tour-card"><img src="tour-kaiyukan.jpg" alt="写真：海遊館・天保山" width="640" loading="lazy" /><p class="tour-name">7. 海遊館・天保山</p><p class="tour-station">最寄り駅：大阪港駅（Osaka Metro中央線）</p><p class="tour-point">ジンベエザメが泳ぐ大水槽が見どころの大型水族館。隣の天保山大観覧車とあわせて回れます。</p></div>
+            <div class="tour-card"><img src="tour-shitennoji.jpg" alt="写真：四天王寺" width="640" loading="lazy" /><p class="tour-name">8. 四天王寺</p><p class="tour-station">最寄り駅：四天王寺前夕陽ケ丘駅（Osaka Metro谷町線）</p><p class="tour-point">聖徳太子ゆかりと伝わる古い寺院。中心伽藍や五重塔があり、毎月21日・22日には市が立ちます。</p></div>
+            <div class="tour-card"><img src="tour-sumiyoshi.jpg" alt="写真：住吉大社" width="640" loading="lazy" /><p class="tour-name">9. 住吉大社</p><p class="tour-station">最寄り駅：住吉大社駅（南海）・住吉鳥居前駅（阪堺）</p><p class="tour-point">全国の住吉神社の総本社とされる神社。太鼓橋（反橋）が名物で、初詣の参拝者でにぎわいます。</p></div>
+            <div class="tour-card"><img src="tour-tenmangu.jpg" alt="写真：大阪天満宮・天神橋筋商店街" width="640" loading="lazy" /><p class="tour-name">10. 大阪天満宮・天神橋筋商店街</p><p class="tour-station">最寄り駅：大阪天満宮駅（JR東西線）・南森町駅（Osaka Metro）</p><p class="tour-point">天神祭で知られる神社と、アーケードが長く続く商店街。食べ歩きや買い物の散策にどうぞ。</p></div>
+            <div class="tour-card"><img src="tour-usj.jpg" alt="写真：ユニバーサル・スタジオ・ジャパン" width="640" loading="lazy" /><p class="tour-name">11. ユニバーサル・スタジオ・ジャパン</p><p class="tour-station">最寄り駅：ユニバーサルシティ駅（JRゆめ咲線）</p><p class="tour-point">映画の世界をテーマにしたテーマパーク。季節ごとのイベントも人気です。</p></div>
+          </div>
+          <h4 class="tour-area-title">北摂・北河内</h4>
+          <div class="tour-grid">
+            <div class="tour-card"><img src="tour-banpaku.jpg" alt="写真：万博記念公園・太陽の塔" width="640" loading="lazy" /><p class="tour-name">12. 万博記念公園・太陽の塔</p><p class="tour-station">最寄り駅：万博記念公園駅（大阪モノレール）</p><p class="tour-point">1970年の万博会場跡の広大な公園。岡本太郎の太陽の塔がシンボルで、日本庭園や季節の花も楽しめます。</p></div>
+            <div class="tour-card"><img src="tour-minoh.jpg" alt="写真：箕面大滝" width="640" loading="lazy" /><p class="tour-name">13. 箕面大滝</p><p class="tour-station">最寄り駅：箕面駅（阪急箕面線）から滝道を徒歩</p><p class="tour-point">箕面公園の奥にある滝。駅から滝道を歩くハイキングが人気で、紅葉の季節は特ににぎわいます。</p></div>
+            <div class="tour-card"><img src="tour-katsuoji.jpg" alt="写真：勝尾寺" width="640" loading="lazy" /><p class="tour-name">14. 勝尾寺</p><p class="tour-station">最寄り駅：箕面萱野駅（北大阪急行）から阪急バス</p><p class="tour-point">境内にたくさんの勝ちダルマが並ぶお寺。勝運の寺として知られ、受験や勝負事の参拝に訪れる人が多い場所です。</p></div>
+            <div class="tour-card"><img src="tour-cupnoodles.jpg" alt="写真：カップヌードルミュージアム大阪池田" width="640" loading="lazy" /><p class="tour-name">15. カップヌードルミュージアム大阪池田</p><p class="tour-station">最寄り駅：池田駅（阪急宝塚線）</p><p class="tour-point">インスタントラーメン発祥の地・池田にある博物館。オリジナルのカップヌードル作りを体験できます。</p></div>
+            <div class="tour-card"><img src="tour-hirakapark.jpg" alt="写真：ひらかたパーク" width="640" loading="lazy" /><p class="tour-name">16. ひらかたパーク</p><p class="tour-station">最寄り駅：枚方公園駅（京阪本線）</p><p class="tour-point">枚方市の遊園地。アトラクションに加えて季節の花のエリアもあり、家族連れに人気です。</p></div>
+          </div>
+          <h4 class="tour-area-title">東部</h4>
+          <div class="tour-grid">
+            <div class="tour-card"><img src="tour-ishikiri.jpg" alt="写真：石切劔箭神社" width="640" loading="lazy" /><p class="tour-name">17. 石切劔箭神社</p><p class="tour-station">最寄り駅：石切駅（近鉄奈良線）</p><p class="tour-point">「石切さん」の名で親しまれ、病気平癒の参拝で知られる神社。参道の商店街もにぎやかです。</p></div>
+            <div class="tour-card"><img src="tour-hiraoka.jpg" alt="写真：枚岡神社" width="640" loading="lazy" /><p class="tour-name">18. 枚岡神社</p><p class="tour-station">最寄り駅：枚岡駅（近鉄奈良線）</p><p class="tour-point">河内国一之宮とされる神社。秋の秋郷祭では、布団太鼓が氏地を巡行します。</p></div>
+            <div class="tour-card"><img src="tour-hanazono.jpg" alt="写真：花園ラグビー場" width="640" loading="lazy" /><p class="tour-name">19. 花園ラグビー場</p><p class="tour-station">最寄り駅：東花園駅（近鉄奈良線）</p><p class="tour-point">ラグビーの聖地と呼ばれるスタジアム。高校ラグビーの全国大会の会場として知られます。</p></div>
+          </div>
+          <h4 class="tour-area-title">南部（堺・南河内）</h4>
+          <div class="tour-grid">
+            <div class="tour-card"><img src="tour-daisen.jpg" alt="写真：大仙古墳（仁徳天皇陵古墳）" width="640" loading="lazy" /><p class="tour-name">20. 大仙古墳（仁徳天皇陵古墳）</p><p class="tour-station">最寄り駅：百舌鳥駅（JR阪和線）</p><p class="tour-point">世界文化遺産「百舌鳥・古市古墳群」の代表的な前方後円墳。周囲の遊歩道を歩きながら、大きさを感じられます。</p></div>
+            <div class="tour-card"><img src="tour-sakai-museum.jpg" alt="写真：堺市博物館" width="640" loading="lazy" /><p class="tour-name">21. 堺市博物館</p><p class="tour-station">最寄り駅：百舌鳥駅（JR阪和線）・大仙公園内</p><p class="tour-point">大仙公園の中にあり、百舌鳥古墳群や堺の歴史を紹介する博物館。古墳めぐりの最初の一歩にどうぞ。</p></div>
+            <div class="tour-card"><img src="tour-sakai-lighthouse.jpg" alt="写真：旧堺燈台" width="640" loading="lazy" /><p class="tour-name">22. 旧堺燈台</p><p class="tour-station">最寄り駅：堺駅（南海本線）から徒歩・バス</p><p class="tour-point">明治時代に建てられた木造の灯台で、堺旧港のシンボル。海沿いの散策とあわせてどうぞ。</p></div>
+            <div class="tour-card"><img src="tour-furuichi.jpg" alt="写真：古市古墳群" width="640" loading="lazy" /><p class="tour-name">23. 古市古墳群</p><p class="tour-station">最寄り駅：古市駅（近鉄南大阪線・長野線）周辺</p><p class="tour-point">羽曳野・藤井寺に広がる古墳の集まりで、世界文化遺産の構成資産。誉田御廟山古墳などが残ります。</p></div>
+            <div class="tour-card"><img src="tour-domyoji.jpg" alt="写真：道明寺天満宮" width="640" loading="lazy" /><p class="tour-name">24. 道明寺天満宮</p><p class="tour-station">最寄り駅：道明寺駅（近鉄南大阪線）</p><p class="tour-point">菅原道真ゆかりの天満宮。梅の季節が見どころで、宝物館には道真ゆかりの品が収められています。</p></div>
+            <div class="tour-card"><img src="tour-kanshinji.jpg" alt="写真：観心寺" width="640" loading="lazy" /><p class="tour-name">25. 観心寺</p><p class="tour-station">最寄り駅：河内長野駅（南海高野線・近鉄長野線）からバス</p><p class="tour-point">河内長野の山あいにある古刹。国宝の金堂があり、静かな境内でゆっくり参拝できます。</p></div>
+            <div class="tour-card"><img src="tour-sayamaike.jpg" alt="写真：狭山池" width="640" loading="lazy" /><p class="tour-name">26. 狭山池</p><p class="tour-station">最寄り駅：大阪狭山市駅（南海高野線）</p><p class="tour-point">古くからあるため池で、周囲は公園として整備されています。池を一周する散策路が気持ちいい場所です。</p></div>
+          </div>
+          <h4 class="tour-area-title">泉州</h4>
+          <div class="tour-grid">
+            <div class="tour-card"><img src="tour-kishiwada.jpg" alt="写真：岸和田城" width="640" loading="lazy" /><p class="tour-name">27. 岸和田城</p><p class="tour-station">最寄り駅：岸和田駅（南海本線）</p><p class="tour-point">だんじり祭で知られる岸和田の城。再建された天守から、庭園や市街を見渡せます。</p></div>
+            <div class="tour-card"><img src="tour-rinku.jpg" alt="写真：りんくうタウン" width="640" loading="lazy" /><p class="tour-name">28. りんくうタウン</p><p class="tour-station">最寄り駅：りんくうタウン駅（JR関西空港線・南海空港線）</p><p class="tour-point">関西国際空港の対岸にあるショッピング・レジャーエリア。アウトレットや観覧車、海沿いの公園があります。</p></div>
+            <div class="tour-card"><img src="tour-kix.jpg" alt="写真：関西国際空港" width="640" loading="lazy" /><p class="tour-name">29. 関西国際空港</p><p class="tour-station">最寄り駅：関西空港駅（JR・南海）</p><p class="tour-point">海上空港として知られる国際空港。展望ホールから、飛行機の離着陸を間近に見られます。</p></div>
+            <div class="tour-card"><img src="tour-mizuma.jpg" alt="写真：水間寺" width="640" loading="lazy" /><p class="tour-name">30. 水間寺</p><p class="tour-station">最寄り駅：水間観音駅（水間鉄道）</p><p class="tour-point">「水間観音」の名で親しまれるお寺。水間鉄道の終点・水間観音駅からすぐの場所にあります。</p></div>
+          </div>
+          <h4 class="tour-area-title">モデル経路（おすすめの回り方）</h4>
+          <p>移動は電車・バス・徒歩が中心です。正確な路線・時刻は、各コースのGoogleマップ（公共交通）リンクで確認してください。</p>
+          <div class="tour-route">
+            <h4>半日コース：大阪城と中之島、水の都さんぽ</h4>
+            <ol>
+              <li>大阪城公園駅 → 大阪城天守閣（公園を散策しながら）</li>
+              <li>森ノ宮駅から地下鉄で淀屋橋駅へ → 中之島（中央公会堂・中之島公園）</li>
+              <li>なにわ橋駅から京阪で大阪天満宮駅へ → 天神橋筋商店街をぶらぶら</li>
+            </ol>
+            <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92%E9%A7%85&destination=%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97&waypoints=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3%7C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
+          </div>
+          <div class="tour-route">
+            <h4>1日コース：北摂の自然と万博めぐり</h4>
+            <ol>
+              <li>梅田から阪急で箕面駅へ → 滝道を歩いて箕面大滝</li>
+              <li>足をのばすなら、箕面萱野駅からバスで勝尾寺へ</li>
+              <li>阪急と大阪モノレールを乗り継いで万博記念公園駅へ → 万博記念公園・太陽の塔</li>
+            </ol>
+            <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E7%AE%95%E9%9D%A2%E9%A7%85&destination=%E4%B8%87%E5%8D%9A%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92%E9%A7%85&waypoints=%E7%AE%95%E9%9D%A2%E5%A4%A7%E6%BB%9D&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
+          </div>
+          <div class="tour-route">
+            <h4>1日コース：堺・古墳と下町めぐり</h4>
+            <ol>
+              <li>なんば駅から南海本線で堺駅へ → 旧堺燈台</li>
+              <li>阪堺電車で住吉大社へ（太鼓橋を渡って参拝）</li>
+              <li>南海・JRに乗り換えて百舌鳥駅へ → 大仙古墳・堺市博物館</li>
+              <li>JR阪和線で天王寺へ → あべのハルカスと四天王寺で締めくくり</li>
+            </ol>
+            <p><a href="https://www.google.com/maps/dir/?api=1&origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85&destination=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85&waypoints=%E6%97%A7%E5%A0%BA%E7%87%88%E5%8F%B0%7C%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%7C%E5%A4%A7%E4%BB%99%E5%8F%A4%E5%A2%B3&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を確認する（公共交通）</a></p>
+            <img class="tour-gif" src="gif-tour-route.gif" alt="図解：堺・古墳と下町コースの流れ（なんば駅→旧堺燈台→住吉大社→大仙古墳・堺市博物館→天王寺）" width="800" height="600" loading="lazy" />
+          </div>
+          <h4 class="tour-area-title">神社仏閣めぐり</h4>
+          <p>神社やお寺を巡るなら、姉妹アプリ<strong>「神社・お寺マップ」</strong>がそのまま使えます。大阪府内の社寺を小さなところまで網羅していて、複数の社寺を巡る最適ルートの検索もできます（移動手段は電車・バス／歩き／自転車）。このガイドの中では、たとえば次の社寺が代表どころです。</p>
+          <ul>
+            <li><strong>住吉大社</strong>（大阪市住吉区）：太鼓橋が名物の、全国の住吉神社の総本社とされる神社。</li>
+            <li><strong>四天王寺</strong>（大阪市天王寺区）：聖徳太子ゆかりと伝わる古刹。中心伽藍と五重塔が見どころ。</li>
+            <li><strong>大阪天満宮</strong>（大阪市北区）：天神祭で知られる神社。商店街とあわせて散策できます。</li>
+            <li><strong>石切劔箭神社</strong>（東大阪市）：「石切さん」で親しまれる、病気平癒の参拝で知られた神社。</li>
+            <li><strong>枚岡神社</strong>（東大阪市）：河内国一之宮とされる神社で、秋郷祭の布団太鼓が見どころ。</li>
+            <li><strong>勝尾寺</strong>（箕面市）：勝ちダルマが境内に並ぶ、勝運の寺。</li>
+            <li><strong>観心寺</strong>（河内長野市）：国宝の金堂がある、山あいの静かな古刹。</li>
+            <li><strong>道明寺天満宮</strong>（藤井寺市）：菅原道真ゆかりの天満宮で、梅の季節が見どころ。</li>
+          </ul>
+        </div>
         <div class="sub-block" id="break-hitokoto-sec">
           <div class="sub-head">
             <h3 class="sub-title">今日のひとこと</h3>
@@ -287,6 +458,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v5.57：全13ページのフッターに、そのページ自身を広める共通の拡散ボタン（Xで投稿する／LINEで送る／URLをコピー）を追加しました。休憩室にあった従来のシェア欄は、この共通ボタンに統一しています。あわせて休憩室に「大阪観光ガイド」を新設しました。大阪府全域の観光地30スポットをエリア別に紹介し、観光地マップ（模式図）、モデル経路3コース（Googleマップの公共交通リンクつき）、神社仏閣めぐりの案内をまとめています</li>
                         <li>2026年12月1日 ― v5.47：大阪ニュースに「咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化」（再開発タイムズ）を追加し、全ページのテロップの最新ニュース見出しも差し替えました</li>
                         <li>2026年12月1日 ― v5.37：休憩室の「大阪さんぽ動画」に第2回「大阪さんぽ 〜休憩室から〜」（2分06秒）を追加しました。大阪城・森之宮・天神橋筋商店街・御堂筋・てんしば・夢洲など、大阪の名所の写真14点をめぐるおさんぽ動画です（写真はWikimedia Commons、BGMは甘茶の音楽工房の楽曲です）</li>
                         <li>2026年12月1日 ― v5.27：4コマ漫画に第21話「過去2回、否決されてるのに、またやるん？」を追加し（全21話）、長編マンガ「あかりとしおりの まち日記」第4話「図書館で、はじめて知ったこと」と、自作動画20本目「都構想に、1,340億円？（66秒）」を追加しました（全20本）。図解GIF「財政調整で、区の差はここまで縮まる」をQ&amp;A（qa-41）の回答内と保管庫に追加し（全15点）、休憩室の日常マンガ「あかりとしおりの おさんぽ日記」第2話「喫茶店のミックスジュース」も追加しました</li>
@@ -445,9 +617,39 @@
             <li>大阪さんぽ動画（第2回）で使った写真「夢洲・大屋根リング」― 撮影：LondonArchitectureGuide／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
             <li>大阪さんぽ動画（第2回）で使った写真「夢洲・大屋根リング」― 撮影：Bea Phi／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
             <li>大阪さんぽ動画（第2回）で使った写真「梅田」― 撮影：Ludovic Lubeigt／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
-          </ul>
+                      <li>大阪観光ガイドの写真「大阪城天守閣」― 撮影：Dick Thomas Johnson／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪観光ガイドの写真「道頓堀」― 撮影：DXR／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「通天閣」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「あべのハルカス」― 撮影：Laitche／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「大阪市中央公会堂」― 撮影：Daniel Lu／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「梅田スカイビル」― 撮影：Ferthewriter／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「海遊館」― 撮影：At by At／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪観光ガイドの写真「四天王寺」― 撮影：George N／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪観光ガイドの写真「住吉大社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「大阪天満宮」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「ユニバーサル・スタジオ・ジャパン」― 撮影：Rebirth10／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「万博記念公園」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY 2.5</li>
+            <li>大阪観光ガイドの写真「箕面大滝」― 撮影：Otto Domes／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「勝尾寺」― 撮影：Don Ramey Logan／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「カップヌードルミュージアム大阪池田」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「ひらかたパーク」― 撮影：Japan Maik／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪観光ガイドの写真「石切劔箭神社」― 撮影：Naokijp／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「枚岡神社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「花園ラグビー場」― 撮影：Kst01／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「大仙古墳（仁徳天皇陵古墳）」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「堺市博物館」― 撮影：Wei-Te Wong／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪観光ガイドの写真「旧堺燈台」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「古市古墳群」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「道明寺天満宮」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「観心寺」― 撮影：dlovins99／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「狭山池」― 撮影：Hyppolyte de Saint-Rambert／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪観光ガイドの写真「岸和田城」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「りんくうタウン」― 撮影：brian25_tw／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪観光ガイドの写真「関西国際空港」― 撮影：Ankou1192／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+</ul>
         </div>
-        <p class="version">バージョン v5.47</p>
+        <p class="version">バージョン v5.57</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1768,8 +1970,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=547"></script>
-<script src="gururin-hunt.js?v=547"></script>
-<script src="gururin-room.js?v=547"></script>
+<script src="seasonal.js?v=557"></script>
+<script src="page-share.js?v=557"></script>
+<script src="gururin-hunt.js?v=557"></script>
+<script src="gururin-room.js?v=557"></script>
 </body>
 </html>
