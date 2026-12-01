@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=658" />
+    <link rel="stylesheet" href="site.css?v=668" />
   </head>
 <body>
 
@@ -141,6 +141,7 @@
         <div class="tool-gen reveal" id="tool-gen">
           <h3>SNS投稿文ジェネレーター</h3>
           <p>テーマを選んで「文章を作る」を押すと投稿文が作られます（押すたびに変わります）。そのままXに投稿でき、Instagram・TikTok用にコピーもできます。文字数はXの制限に収まる長さで作られ、下にX換算の文字数が出ます。</p>
+          <p class="tool-howto">使い方：①テーマを選ぶ　②「文章を作る」を押す　③出てきた文章を、そのまま投稿するか、直してからコピーする</p>
           <div class="gen-themes" id="gen-themes" role="group" aria-label="投稿のテーマを選ぶ"></div>
           <button type="button" class="btn btn-primary gen-btn" id="gen-btn">文章を作る</button>
           <div class="gen-output">
@@ -160,6 +161,7 @@
         <div class="tool-block reveal" id="tool-frame">
           <h3>輪っかフレームメーカー <span class="new-badge">統合・強化 12/1</span></h3>
           <p>写真に渦巻きの輪っかフレームを付ける画像メーカーです。デザインは3種類から選べます。「輪っかだけ（円形）」は、写真が円いっぱいに入って外側は真っ白になる、SNSアイコン向けの仕様です。輪っかと帯の色は、プリセットのほかカラーピッカーで自由に変えられます。帯の文字は自由に入力でき、写真はドラッグやピンチで位置・大きさを調整できます。処理はすべて端末のブラウザの中で完結し、写真が外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①写真を選ぶ　②デザイン（3種類）と色を選び、写真の位置や大きさを合わせる　③「保存」か「共有」で投稿する</p>
           <div class="form-row">
             <label>写真を選ぶ <input type="file" id="frame-file" accept="image/*" /></label>
             <label>デザイン
@@ -244,6 +246,7 @@
         <div class="tool-block reveal" id="tool-videoring">
           <h3>動画輪っかメーカー <span class="new-badge">新着 11/30</span></h3>
           <p>動画にも3色の渦巻き輪っかを付けられます。「輪っか付き動画を書き出す」を押すと、回転する輪っかを焼き込んだファイルを作れます。動画は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①動画を選ぶ　②輪っかの色を決める　③「輪っか付き動画を書き出す」を押して保存する</p>
           <div class="form-row">
             <label>動画（サイト内から選ぶ）
               <select id="vr-source">
@@ -326,6 +329,7 @@
         <div class="tool-block reveal" id="tool-videokit">
           <h3>動画作成キット <span class="new-badge">新着 12/1</span></h3>
           <p>自分の写真を複数枚アップロードすると、写真スライドショー形式の応援動画が作れます。テロップ（文字）と、BGM（フリーBGM素材「甘茶の音楽工房」の曲）を付けられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①写真を複数枚アップロードする　②テロップ（文字）とBGMを決める　③書き出して保存・共有する</p>
           <div class="form-row">
             <label>写真（複数選べます）
               <input type="file" id="vk-file" accept="image/*" multiple />
@@ -397,6 +401,7 @@
         <div class="tool-block reveal" id="tool-gifkit">
           <h3>GIF作成キット <span class="new-badge">新着 12/1</span></h3>
           <p>自分の写真を複数枚アップロードすると、パラパラ切り替わるアニメーションGIFが作れます。切り替え間隔とサイズが選べて、応援メッセージの文字も入れられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①写真を複数枚アップロードする　②切り替え間隔とサイズ、入れる文字を決める　③書き出して保存・共有する</p>
           <div class="form-row">
             <label>写真（複数選べます・12枚まで）
               <input type="file" id="gk-file" accept="image/*" multiple />
@@ -464,6 +469,7 @@
         <div class="tool-block reveal" id="tool-checker">
           <h3>暮らしチェッカー <span class="new-badge">新着 11/29</span></h3>
           <p>今住んでいる区と世代・立場を選ぶと、特別区の設計で「あなたの暮らし」がどう関わるかを表示します（2026年協定書案をもとにしています）。</p>
+          <p class="tool-howto">使い方：①今住んでいる区を選ぶ　②世代・立場を選ぶ　③あなたの暮らしとの関わりが表示されます</p>
           <div class="form-row">
             <label>今の区
               <select id="checker-ward"></select>
@@ -486,6 +492,7 @@
           </div>
           <p class="share-status" id="checker-status" aria-live="polite"></p>
           <h4 class="tool-subhead" id="tool-vote">投票できる？チェック</h4>
+          <p class="tool-howto">使い方：①「大阪市に住んでいる」と「投票日時点で18歳以上」に答える　②その場で目安が表示されます</p>
           <div class="form-row">
             <label>大阪市に住んでいる
               <select id="vote-city">
@@ -509,6 +516,7 @@
         <div class="tool-block reveal" id="tool-countdown">
           <h3>住民投票カウントダウン <span class="new-badge">新着 11/29</span></h3>
           <p>住民投票は2027年4月11日（予定）です。その日をスマホのカレンダーに登録しておけます（正式な日は今後決まるため、「（予定）」として登録されます）。</p>
+          <p class="tool-howto">使い方：①残り日数を確認する　②ボタンを押して、スマホのカレンダーに登録する</p>
           <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
           <div class="tool-actions">
             <button type="button" class="share-btn dl ics-btn"><span>カレンダーに登録（.ics）</span></button>
@@ -533,12 +541,14 @@
         <div class="tool-block reveal" id="tool-copy">
           <h3>ハッシュタグ・文面コピペ集 <span class="new-badge">新着 11/29</span></h3>
           <p>そのまま使える応援文面です。コピーして、XやLINEに貼って使えます。</p>
+          <p class="tool-howto">使い方：①使いたい文面を選ぶ　②「コピー」を押す　③XやLINEに貼り付ける</p>
           <div class="copy-list" id="copy-list"></div>
         </div>
 
         <div class="tool-block reveal" id="tool-poster">
           <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
           <p>写真の上に大きな見出しを載せた、ポスター風の応援カードを作れます。見出しもサブ情報も自由に入力でき、「文案を自動生成」でテーマ別の候補も作れます。サイズで横長（1200×630）を選ぶと、SNS投稿向けの画像カードになります。</p>
+          <p class="tool-howto">使い方：①写真を選ぶ　②見出しとサブ情報を入れる（「文案を自動生成」でも作れます）　③サイズを選んで保存・共有する</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="poster-photo">
@@ -650,6 +660,7 @@
         <div class="tool-block reveal" id="tool-cdimg">
           <h3>「あと○日」カウントダウン画像メーカー <span class="new-badge">新着 11/30</span></h3>
           <p>住民投票（2027年4月11日（予定））までの残り日数を自動で計算して大きく表示する画像を作れます。背景はサイト内の写真・色から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ（自分の写真も使えます）　②残り日数は自動で入ります　③保存して投稿する</p>
           <div class="form-row">
             <label>背景
               <select id="cdimg-bg">
@@ -713,6 +724,7 @@
         <div class="tool-block reveal" id="tool-reason">
           <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
           <p>「私が賛成な理由」を伝えるカード画像を作れます。理由は候補から選ぶか自由に書けます（名前・地域は任意）。背景は写真6点・自分の写真・「背景なし」から選べます。入力内容と写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①賛成な理由を選ぶか、自分で書く　②背景を選ぶ　③カードを保存して投稿する</p>
           <div class="form-row">
             <label>賛成な理由
               <select id="reason-select">
@@ -788,6 +800,7 @@
         <div class="tool-block reveal" id="tool-qacard">
           <h3>Q&amp;A画像カード <span class="new-badge">新着 11/30</span></h3>
           <p>Q&amp;A全104項目から1つ選ぶと、質問と答えの要約を1枚のカード画像にできます（要約はサイトのQ&amp;Aの答えを短くしたものです）。背景は写真6点・自分の写真・「背景なし」から選べます。写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①カードにしたいQ&amp;Aを選ぶ　②背景を選ぶ　③保存して投稿する</p>
           <div class="form-row">
             <label>質問を選ぶ
               <select id="qacard-select"></select>
@@ -849,6 +862,7 @@
         <div class="tool-block reveal" id="tool-header">
           <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
           <p>Xのヘッダーサイズ（1500×500）で、写真と見出し文字入りのバナーを作れます。写真はサイト内の写真から選ぶか、自分の写真をアップロードできます。隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p class="tool-howto">使い方：①写真を選ぶ　②見出しの文字を入れる　③Xのヘッダーサイズで保存する</p>
           <div class="form-row">
             <label>写真（サイト内から選ぶ）
               <select id="header-photo">
@@ -906,6 +920,7 @@
         <div class="tool-block reveal" id="tool-wallpaper">
           <h3>スマホ壁紙メーカー <span class="new-badge">新着 11/29</span></h3>
           <p>渦巻きの輪と応援メッセージ入りのスマホ壁紙（1170×2532）を作れます。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ　②メッセージを確認する　③保存して、スマホの壁紙に設定する</p>
           <div class="form-row">
             <label>メッセージ
               <select id="wp-message">
@@ -965,6 +980,7 @@
         <div class="tool-block reveal" id="tool-pcwallpaper">
           <h3>PC壁紙メーカー <span class="new-badge">新着 12/1</span></h3>
           <p>PCのデスクトップ用に、横長の応援壁紙を作れます。渦巻きの輪と応援メッセージは右側に寄せてあるので、左側にアイコンが並んでも文字と重ならず、読みやすいレイアウトです。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ　②メッセージを確認する　③保存して、PCの壁紙に設定する</p>
           <div class="form-row">
             <label>サイズ
               <select id="pcwp-size">
@@ -1032,6 +1048,7 @@
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
           <p>テンプレートを選ぶと中身が入り、見出し・リード文・本文は自由に直せます。背景はサイト内の写真から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。</p>
+          <p class="tool-howto">使い方：①テンプレートを選ぶ　②見出し・リード文・本文を直す　③保存して印刷する</p>
           <div class="form-row">
             <label>テンプレート
               <select id="flyer-template">
@@ -1106,6 +1123,7 @@
         <div class="tool-block reveal" id="tool-shindan">
           <h3>賛成理由診断 <span class="new-badge">新着 11/30</span></h3>
           <p>3つの質問に答えると、あなたに合った「賛成な理由」を診断し、そのままシェアできる画像カードになります。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
+          <p class="tool-howto">使い方：①3つの質問に答える　②診断結果のカードが出ます　③そのままシェアできます</p>
           <div class="sd-q" data-q="0">
             <p><strong>Q1. 暮らしの中で、いちばん大事にしたいのは？</strong></p>
             <div class="gen-themes">
@@ -1162,6 +1180,7 @@
         <div class="tool-block reveal" id="tool-myth">
           <h3>誤解バスター（画像カード） <span class="new-badge">新着 11/30</span></h3>
           <p>よくある誤解を、短い言葉で正す画像カードです。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
+          <p class="tool-howto">使い方：①正したい誤解を選ぶ　②背景を選ぶ　③カードを保存して投稿する</p>
           <div class="form-row">
             <label>誤解を選ぶ
               <select id="myth-select"></select>
@@ -1205,6 +1224,7 @@
         <div class="tool-block reveal" id="tool-warddetail">
           <h3>特別区ごとの詳細 <span class="new-badge">新着 11/30</span></h3>
           <p>4つの特別区ごとに、人口・議員定数・本庁舎・職員数・見どころ・暮らしのポイント・関連Q&amp;Aへのリンクをまとめました。数値は2026年の協定書案の内容です。各区の内容は画像カードで共有できます。</p>
+          <p class="tool-howto">使い方：①知りたい特別区を選ぶ　②人口・本庁舎・暮らしのポイントが表示されます　③画像カードで共有もできます</p>
           <h4>4区の本庁舎まとめ</h4>
           <ul>
             <li><strong>淀川区</strong>：本庁舎は現・淀川区役所（十三東2丁目）。公式評価は交通の利便性5.0点・都市の中心性5.0点の合計10.0点。職員は約2,400人。執務スペースの不足分は中之島庁舎で確保する計画です。</li>
@@ -1245,6 +1265,7 @@
         <div class="tool-block reveal" id="tool-hallintro">
           <h3>本庁舎と窓口の紹介 <span class="new-badge">新着 12/1</span></h3>
           <p>特別区の役所は、区の中心となる<strong>本庁舎</strong>（特別区ごとに1か所）と、住民の手続き窓口となる<strong>地域自治区の事務所</strong>（今の区役所の場所にそのまま残ります）の2つでできています。混同しやすいので、特別区ごとに分けて紹介します。本庁舎の場所とアクセスは、2026年の協定書案・法定協議会資料に基づきます。</p>
+          <p class="tool-howto">使い方：①知りたい特別区を選ぶ　②本庁舎と窓口（今の区役所）の場所が分かります</p>
 
           <div class="role-card" style="margin-top:14px;">
             <h4><span class="ward-chip" style="background:#9dc41a; color:#1d2417;">淀川区</span> の本庁舎と窓口</h4>
@@ -1448,7 +1469,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                        <li>2026年12月1日 ― v6.38：休憩室「大阪観光ガイド」の経路プランの配置を見直しました。「行きたい場所を選んで経路プラン」の欄をガイドの一番下へ移し、一覧や地図で場所を選んだあと、そのまま下で「最適経路を作る」を押せるようにしました（選んだ場所の表示・経路の計算方法は従来どおりです）</li>
+                        <li>2026年12月1日 ― v6.68：「分からないを無くす」を基準に、内容の総点検と強化を行いました。構想ページに「住民投票で決まること・決まらないこと」「副首都に指定されるまで」を追加し、ビジョンと「変わらないこと」に具体例と数字を足しました。Q&amp;Aは過去2回の住民投票の票数や設置コスト624億円などを補い、用語集は全30語に拡充。応援ツールには全点に「使い方」を表示しました</li>
+            <li>2026年12月1日 ― v6.38：休憩室「大阪観光ガイド」の経路プランの配置を見直しました。「行きたい場所を選んで経路プラン」の欄をガイドの一番下へ移し、一覧や地図で場所を選んだあと、そのまま下で「最適経路を作る」を押せるようにしました（選んだ場所の表示・経路の計算方法は従来どおりです）</li>
                         <li>2026年12月1日 ― v6.28：休憩室「大阪観光ガイド」のモデルコースを大幅に増やしました。エリア別17コース（大阪市内5エリア・大阪府内4エリア、半日コース中心）と、テーマ別4コース（歴史・史跡／神社仏閣／自然・公園／水辺・ベイエリアの各1日コース）を追加し、既存の3コースと合わせて全24コースになりました。各コースには訪問順・スポット間の合計距離の目安・Googleマップ（公共交通）リンクが付き、スポット名からガイド内のカードへ移動できます</li>
 <li>2026年12月1日 ― v6.18：「記者会見」ページを、日付ごとに区切って、その日の知事・市長の会見を分けて表示する形に作り替えました。各会見には、都構想・副首都構想に関する発言部分だけを再生できる動画（各動画の字幕で確認した時刻の範囲）を付けています。あわせて、隠れキャラ探しのコンプリート特典「ぐるりん応援カード」のイラストを、タキシードを着てトロフィーを持った特別バージョンに差し替えました</li>
                         <li>2026年12月1日 ― v6.08：隠れキャラ探し「ぐるりん探し」の進み具合が分かりやすくなりました。ぐるりんの部屋に、対象13ページのチェックリスト（見つけた／まだ＋各ページへのリンク）を追加し、全ページのフッター近くにも「ぐるりん探し n／13」の小さな表示を出しています。あわせて、ブックマークのお願い（閉じると次からは出ません）と、ぐるりんの部屋・大阪観光ガイドのシェアボタンを追加しました</li>
@@ -1648,7 +1670,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.58</p>
+        <p class="version">バージョン v6.68</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -6720,9 +6742,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=658"></script>
-<script src="page-share.js?v=658"></script>
-<script src="bookmark-hint.js?v=658"></script>
-<script src="gururin-hunt.js?v=658"></script>
+<script src="seasonal.js?v=668"></script>
+<script src="page-share.js?v=668"></script>
+<script src="bookmark-hint.js?v=668"></script>
+<script src="gururin-hunt.js?v=668"></script>
 </body>
 </html>
