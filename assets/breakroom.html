@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=638" />
+    <link rel="stylesheet" href="site.css?v=648" />
   </head>
 <body class="page-break">
 
@@ -170,6 +170,8 @@
               <p class="omikuji-fortune" id="omikuji-fortune"></p>
               <p id="omikuji-message"></p>
               <p class="omikuji-lucky">ラッキー区：<span id="omikuji-ward"></span></p>
+              <p class="omikuji-spot" id="omikuji-spot" hidden></p>
+              <div class="omikuji-course" id="omikuji-course" hidden></div>
             </div>
           </div>
           <h4 class="gururin-sec-title">ミニゲーム「たこ焼きキャッチ」</h4>
@@ -263,7 +265,7 @@
         <div class="sub-block" id="break-tour">
           <div class="sub-head">
             <h3 class="sub-title">大阪観光ガイド</h3>
-            <p>大阪の観光地を全247件（大阪市内176件・大阪府内71件）まとめました。実物の地図とモデル経路つきで、行きたい場所を選ぶと効率よく回る順番（経路プラン）も作れます。おでかけの計画にどうぞ。</p>
+            <p>大阪の観光地を全247件（大阪市内176件・大阪府内71件）まとめました。実物の地図とモデル経路つきで、行きたい場所を選ぶと効率よく回る順番（経路プラン）も作れます。あわせて、神社・お寺も全1,537件（大阪府内・奈良県）を収録しています。おでかけの計画にどうぞ。</p>
           </div>
           <h4 class="tour-area-title">観光地マップ</h4>
           <div id="tour-map" class="tour-map-real"></div>
@@ -311,18 +313,21 @@
           <h4 class="tour-area-title">テーマ別モデルコース（1日）</h4>
           <p>エリアをまたいで、テーマでめぐる1日コースです。</p>
           <div id="tour-courses-theme"></div>
-          <h4 class="tour-area-title">神社仏閣めぐり</h4>
-          <p>神社やお寺を巡るなら、姉妹アプリ<strong>「神社・お寺マップ」</strong>がそのまま使えます。大阪府内の社寺を小さなところまで網羅していて、複数の社寺を巡る最適ルートの検索もできます（移動手段は電車・バス／歩き／自転車）。このガイドの中では、たとえば次の社寺が代表どころです。</p>
-          <ul>
-            <li><strong>住吉大社</strong>（大阪市住吉区）：太鼓橋が名物の、全国の住吉神社の総本社とされる神社。</li>
-            <li><strong>四天王寺</strong>（大阪市天王寺区）：聖徳太子ゆかりと伝わる古刹。中心伽藍と五重塔が見どころ。</li>
-            <li><strong>大阪天満宮</strong>（大阪市北区）：天神祭で知られる神社。商店街とあわせて散策できます。</li>
-            <li><strong>石切劔箭神社</strong>（東大阪市）：「石切さん」で親しまれる、病気平癒の参拝で知られた神社。</li>
-            <li><strong>枚岡神社</strong>（東大阪市）：河内国一之宮とされる神社で、秋郷祭の布団太鼓が見どころ。</li>
-            <li><strong>勝尾寺</strong>（箕面市）：勝ちダルマが境内に並ぶ、勝運の寺。</li>
-            <li><strong>観心寺</strong>（河内長野市）：国宝の金堂がある、山あいの静かな古刹。</li>
-            <li><strong>道明寺天満宮</strong>（藤井寺市）：菅原道真ゆかりの天満宮で、梅の季節が見どころ。</li>
-          </ul>
+          <h4 class="tour-area-title">神社・お寺（全1,537件）</h4>
+          <p>姉妹アプリ<strong>「神社・お寺マップ」</strong>に収録した社寺データを、このサイトの中でも探せるように取り込みました。大阪府内1,440件・奈良県97件を、小さな社寺まで収録しています。気になる社寺は「＋ 選ぶ」で、下の「経路プラン」にも入れられます。</p>
+          <div id="break-shrine">
+            <h5 class="shrine-h">今日のおすすめ神社仏閣（<span id="shrine-today-label">季節のおすすめ</span>）</h5>
+            <div id="shrine-today-list"><p>読み込み中…</p></div>
+            <h5 class="shrine-h">社寺を探す</h5>
+            <div class="tour-search">
+              <input type="search" id="shrine-q" placeholder="社寺の名前・場所・ご利益で検索" />
+              <div class="tour-chips" id="shrine-kind-chips"></div>
+              <div class="tour-chips" id="shrine-region-chips"></div>
+              <p id="shrine-count"></p>
+            </div>
+            <div id="shrine-results"><p>読み込み中…</p></div>
+            <p><button type="button" id="shrine-more" class="tour-btn-sub" hidden>もっと見る</button></p>
+          </div>
           <h4 class="tour-area-title">行きたい場所を選んで経路プラン</h4>
           <div class="tour-planner" id="tour-planner">
             <p>気になる場所の「＋ 選ぶ」を押すと、ここに集まります。2つ以上選んで「最適経路を作る」を押すと、大阪駅に一番近い場所を出発点にして、効率よく回る順番を計算します。</p>
@@ -782,7 +787,7 @@
                       <li>大阪観光ガイドの写真「エキスポシティ（吹田）」― 撮影：Kei.t14／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v6.38</p>
+        <p class="version">バージョン v6.48</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2103,12 +2108,13 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=638"></script>
-<script src="page-share.js?v=638"></script>
-<script src="bookmark-hint.js?v=638"></script>
-<script src="gururin-hunt.js?v=638"></script>
-<script src="gururin-room.js?v=638"></script>
-<script src="tour-guide.js?v=638"></script>
+<script src="seasonal.js?v=648"></script>
+<script src="page-share.js?v=648"></script>
+<script src="bookmark-hint.js?v=648"></script>
+<script src="gururin-hunt.js?v=648"></script>
+<script src="gururin-room.js?v=648"></script>
+<script src="tour-guide.js?v=648"></script>
+<script src="shrine-guide.js?v=648"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>

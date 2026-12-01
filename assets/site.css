@@ -2490,3 +2490,25 @@
       .bookmark-hint-text { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
       .bookmark-hint-close { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 1.05rem; line-height: 1; cursor: pointer; }
       .bookmark-hint-close:hover { color: var(--ink); }
+
+      /* ===== 神社・お寺セクション（v6.48で追加） ===== */
+      .shrine-h { margin: 18px 0 8px; font-size: 1.02rem; color: var(--ink); }
+      .shrine-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+      .shrine-item .tour-name { margin-top: 0; }
+      .shrine-kind { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; margin-right: 6px; vertical-align: 2px; }
+      .shrine-kind.s { background: #b03a2e; }
+      .shrine-kind.t { background: #7a5aa0; }
+      .shrine-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fdeeda; color: #a04e14; border: 1px solid #ecc9a3; margin-left: 6px; vertical-align: 2px; }
+      .shrine-sub { font-size: 0.82rem; color: var(--ink-soft); margin: 4px 0 0; }
+      .shrine-btns { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .shrine-btns .tour-pick { margin-top: 0; }
+      .shrine-maplink { font-size: 0.88rem; font-weight: 700; }
+      #shrine-today-list .shrine-item { border-color: #ecc9a3; }
+      .omikuji-result .omikuji-spot { color: #8f4210; }
+      .omikuji-course { text-align: left; margin-top: 8px; font-weight: 400; }
+      .omikuji-course .omikuji-course-title { font-weight: 700; color: #8f4210; }
+      .omikuji-course ol { margin: 6px 0; padding-left: 22px; }
+      @media (prefers-color-scheme: dark) {
+        .omikuji-result .omikuji-spot { color: #f2b183; }
+        .omikuji-course .omikuji-course-title { color: #f2b183; }
+      }

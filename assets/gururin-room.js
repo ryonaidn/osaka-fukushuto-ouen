@@ -71,6 +71,12 @@
       fEl.textContent = result.fortune;
       mEl.textContent = result.message;
       wEl.textContent = result.ward;
+      /* 今日のおすすめスポット＋即席モデルコース（shrine-guide.js が提供。読み込みは遅延） */
+      var sEl = document.getElementById('omikuji-spot');
+      var cEl = document.getElementById('omikuji-course');
+      if (window.__omikujiExtras && sEl && cEl) {
+        try { window.__omikujiExtras(today, { spot: sEl, course: cEl }); } catch (e) {}
+      }
       box.hidden = false;
       box.classList.remove('is-pop');
       void box.offsetWidth;

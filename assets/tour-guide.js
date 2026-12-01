@@ -92,7 +92,7 @@
       if (!sel.size) { selListEl.innerHTML = '<span class="tour-sel-empty">まだ選ばれていません。上の一覧や地図から「選ぶ」を押してください。</span>'; }
       else {
         selListEl.innerHTML = Array.from(sel).map(function (id) {
-          return '<span class="tour-sel-chip"><span class="tour-dot" style="background:' + ZONES[byId[id].z].color + '"></span>' + esc(byId[id].n) + ' <button type="button" data-unpick="' + id + '" aria-label="選択を解除">×</button></span>';
+          return '<span class="tour-sel-chip"><span class="tour-dot" style="background:' + (ZONES[byId[id].z] || { color: "#b3541e" }).color + '"></span>' + esc(byId[id].n) + ' <button type="button" data-unpick="' + id + '" aria-label="選択を解除">×</button></span>';
         }).join("");
       }
     }
@@ -215,6 +215,26 @@
     document.head.appendChild(sc);
   }
   window.__tourPickFromMap = function (id) { sel.has(id) ? sel.delete(id) : sel.add(id); saveSel(); refreshSelUI(); };
+
+  /* ---------- 神社・お寺データ（shrine-guide.js）との連携 ---------- */
+  window.__TOUR_SPOTS = SPOTS;
+  window.__tourHav = hav;
+  /* 外部スポット（id は 100000 番台）を経路プランの選択に登録・切替する */
+  window.__tourExtToggle = function (s) {
+    byId[s.id] = s;
+    if (sel.has(s.id)) sel.delete(s.id); else sel.add(s.id);
+    saveSel(); refreshSelUI();
+    return sel.has(s.id);
+  };
+  window.__tourExtHas = function (id) { return sel.has(id); };
+  /* 再読み込み時に、保存済みの外部スポット選択を復元する */
+  window.__tourExtRegister = function (s) {
+    byId[s.id] = s;
+    try {
+      (JSON.parse(localStorage.getItem("osaka-tour-sel") || "[]")).forEach(function (id) { if (id === s.id) sel.add(id); });
+    } catch (e) {}
+    refreshSelUI();
+  };
   if (mapEl) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { initMap(); io.disconnect(); } }); }, { rootMargin: "300px" });
