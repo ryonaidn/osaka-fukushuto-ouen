@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=517" />
+    <link rel="stylesheet" href="site.css?v=527" />
   </head>
 <body class="page-break">
 
@@ -287,6 +287,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v5.27：4コマ漫画に第21話「過去2回、否決されてるのに、またやるん？」を追加し（全21話）、長編マンガ「あかりとしおりの まち日記」第4話「図書館で、はじめて知ったこと」と、自作動画20本目「都構想に、1,340億円？（66秒）」を追加しました（全20本）。図解GIF「財政調整で、区の差はここまで縮まる」をQ&amp;A（qa-41）の回答内と保管庫に追加し（全15点）、休憩室の日常マンガ「あかりとしおりの おさんぽ日記」第2話「喫茶店のミックスジュース」も追加しました</li>
                         <li>2026年12月1日 ― v5.17：休憩室に公式マスコット「ぐるりんの部屋」ができました。プロフィールとイラスト集に加えて、1日1回の「応援おみくじ」と、落ちてくるたこ焼きをキャッチするミニゲーム「たこ焼きキャッチ」で遊べます。あわせて、全13ページに小さなぐるりんが1体ずつ隠れる「隠れキャラ探し」も始まりました（全部見つけると特典の応援カードが出ます）</li>
                         <li>2026年12月1日 ― v5.07：Q&amp;Aに10項目を追加し、全103項目になりました（暮らし：天王寺動物園などの大きな施設の行き先／高校／市営住宅／児童相談所／大阪メトロ、財政：財産と借金の分け方／設置コスト、住民投票：投票率の条件（成立要件）／実施回数の制限、制度：周辺市も特別区になれるか）。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・件数に連動する表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v4.97：4コマ漫画に第19話「協定書案って、なんのこと？」と第20話「お父さんの仕事、どう変わるん？」を追加し（全20話）、自作動画に18本目「協定書案って何？（66秒）」と19本目「副首都に指定されるまで（80秒）」を追加しました（全19本。19本目は公式マスコット「ぐるりん」が解説役で登場します）。長編マンガ「あかりとしおりの まち日記」第3話「図書館で調べてみた」も追加しました。あわせて図解GIF4点（財政調整交付金の流れ／住所表記の変わり方／副首都指定までの国の手続き／成長の果実の還元）を新しく作り、Q&amp;Aの回答内（qa-25・qa-8・qa-91）と「構想の中身」ページに埋め込み、保管庫の図解GIFにも追加しました（全14点）</li>
@@ -430,7 +431,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v5.17</p>
+        <p class="version">バージョン v5.27</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1390,6 +1391,12 @@ head.appendChild(wrap);
       src: 'manga-break-ep1.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第1話「商店街は宝箱や 〜休憩室の4コマ〜」。晩ごはんの買い出しに商店街へ出かけたあかりとしおりが、八百屋で立派な大根をおまけにもらい、揚げたてコロッケを追加で買って、夕方の帰り道を歩くほのぼの4コマ',
       caption: '連載スタート。晩ごはんの買い出しは商店街へ。おまけの大根と揚げたてコロッケで、歩くだけで楽しい、ええ休日です。'
+    },
+    {
+      no: '第2話', title: '喫茶店のミックスジュース 〜休憩室の4コマ〜', date: '2026年12月1日',
+      src: 'manga-break-ep2.jpg', width: 1071, height: 2982,
+      alt: 'あかりとしおりの おさんぽ日記 第2話「喫茶店のミックスジュース」〜休憩室の4コマ〜。商店街のレトロな喫茶店に入ってミックスジュースと玉子サンドを分け合い、窓の外を眺めてひと息つく、政治色なしのほのぼの4コマ',
+      caption: '商店街のレトロな喫茶店でひと息。ミックスジュースと玉子サンドを分け合って、窓の外をのんびり眺める。なんでもない時間が、ええもんです。'
     }
   ];
   var items = [];
@@ -1740,8 +1747,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=517"></script>
-<script src="gururin-hunt.js?v=517"></script>
-<script src="gururin-room.js?v=517"></script>
+<script src="seasonal.js?v=527"></script>
+<script src="gururin-hunt.js?v=527"></script>
+<script src="gururin-room.js?v=527"></script>
 </body>
 </html>
