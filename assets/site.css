@@ -1542,6 +1542,11 @@
       .quiz-opts button.correct { border-color: var(--green); background: #eef6e0; font-weight: 700; }
       .quiz-opts button.wrong { border-color: #b3402a; background: #fbeae6; }
       .quiz-opts button:disabled { cursor: default; opacity: 0.85; }
+      .quiz-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+      .quiz-timer { font-weight: 800; color: var(--green); background: var(--surface-2); border-radius: 999px; padding: 6px 14px; font-variant-numeric: tabular-nums; }
+      .quiz-progress { font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .quiz-best { font-weight: 700; color: var(--ink); margin: 0 0 12px; }
+      .quiz-retry { margin-top: 8px; }
       .copy-list { display: flex; flex-direction: column; gap: 10px; }
       .copy-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
       .copy-item p { margin: 0; flex: 1; color: var(--ink); line-height: 1.7; }
