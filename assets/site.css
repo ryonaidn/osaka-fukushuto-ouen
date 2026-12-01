@@ -2066,3 +2066,107 @@
           93% { transform: rotate(0deg); }
         }
       }
+
+      /* ===== タブナビのジャンル分け＋タブごとの特色（v4.36） =====
+         4グループ（知る／疑問に答える／楽しむ／参加する・広める）を見出しピル＋枠で区切り、
+         各タブには固有のアクセントカラー（--tab-accent）と小さな線アイコンを持たせる。
+         文字色は従来どおり濃い色のままにして、色はアイコンの地と枠・ホバーにだけ使う */
+      nav.topnav .wrap { gap: 8px 10px; align-items: flex-start; }
+      .nav-group {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+        padding: 6px; border: 1.5px solid var(--line); border-radius: 16px;
+        background: var(--surface-2);
+      }
+      .nav-group-know { border-color: #b9d2ec; border-color: color-mix(in srgb, #1668b4 32%, var(--line)); }
+      .nav-group-qa   { border-color: #eec5ba; border-color: color-mix(in srgb, #b3402a 32%, var(--line)); }
+      .nav-group-fun  { border-color: #eec7d8; border-color: color-mix(in srgb, #a6265e 30%, var(--line)); }
+      .nav-group-join { border-color: #bfe0cd; border-color: color-mix(in srgb, #00693a 32%, var(--line)); }
+      .nav-group-label {
+        font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; line-height: 1.5;
+        color: #fff; border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+      }
+      .nav-group-know .nav-group-label { background: #1668b4; }
+      .nav-group-qa .nav-group-label { background: #b3402a; }
+      .nav-group-fun .nav-group-label { background: #a6265e; }
+      .nav-group-join .nav-group-label { background: #00693a; }
+      /* タブ共通：白地＋グレーの枠に変え、タブ色はホバーとアイコンで見せる */
+      .navlink { border: 1.5px solid var(--line); background: var(--surface); gap: 6px; }
+      .navlink:hover {
+        border-color: var(--tab-accent, var(--blue));
+        background: var(--surface-2);
+        background: color-mix(in srgb, var(--tab-accent, #00693a) 9%, var(--surface));
+      }
+      .nav-ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 21px; height: 21px; border-radius: 6px; flex: none;
+        color: var(--tab-accent, var(--blue));
+        background: var(--surface-2);
+        background: color-mix(in srgb, var(--tab-accent, #00693a) 14%, var(--surface));
+      }
+      .nav-ico svg { width: 13px; height: 13px; }
+      /* タブごとのアクセントカラー */
+      .nav-top { --tab-accent: #00693a; }
+      .nav-concept { --tab-accent: #1668b4; }
+      .nav-jisseki { --tab-accent: #0f766e; }
+      .nav-kawaranai { --tab-accent: #5c940d; }
+      .nav-vision { --tab-accent: #6a4bc4; }
+      .nav-qa { --tab-accent: #b3402a; }
+      .nav-media { --tab-accent: #b02a5e; }
+      .nav-longmanga { --tab-accent: #935116; }
+      .nav-quiz { --tab-accent: #8a6d00; }
+      .nav-break { --tab-accent: #b3541e; }
+      .nav-tool { --tab-accent: #c25e10; }
+      .nav-info { --tab-accent: #177e94; }
+      .nav-vote { --tab-accent: #c81e1e; }
+      @media (prefers-color-scheme: dark) {
+        .nav-top { --tab-accent: #7fce4f; }
+        .nav-concept { --tab-accent: #6ea8e0; }
+        .nav-jisseki { --tab-accent: #5ec9bd; }
+        .nav-kawaranai { --tab-accent: #a5cc4a; }
+        .nav-vision { --tab-accent: #b3a0e8; }
+        .nav-qa { --tab-accent: #f0a08c; }
+        .nav-media { --tab-accent: #ec8fb8; }
+        .nav-longmanga { --tab-accent: #e0aa60; }
+        .nav-quiz { --tab-accent: #f2b705; }
+        .nav-break { --tab-accent: #f2c184; }
+        .nav-tool { --tab-accent: #f0aa5c; }
+        .nav-info { --tab-accent: #63c3d9; }
+        .nav-vote { --tab-accent: #f28b8b; }
+        .nav-group-label { color: #171b13; }
+        .nav-group-know .nav-group-label { background: #6ea8e0; }
+        .nav-group-qa .nav-group-label { background: #e88a76; }
+        .nav-group-fun .nav-group-label { background: #e58bb2; }
+        .nav-group-join .nav-group-label { background: #7fce4f; }
+      }
+      /* 塗りつぶしタブ（Q&A＝赤／クイズ＝金／休憩室＝暖色）は従来の地色を保ち、アイコンは半透明の白地に */
+      .navlink-qa { background: #b3402a; color: #fff; border-color: #b3402a; }
+      .navlink-qa .nav-ico { background: rgba(255, 255, 255, 0.28); color: #fff; }
+      .navlink-qa:hover { background: #9c3521; color: #fff; border-color: #9c3521; }
+      .navlink-quiz { background: #f2b705; color: #3d2c00; border-color: #d9a400; }
+      .navlink-quiz .nav-ico { background: rgba(61, 44, 0, 0.16); color: #3d2c00; }
+      .navlink-quiz:hover { background: #dfa800; color: #3d2c00; border-color: #b88900; }
+      .topnav .navlink-break { border: 1.5px solid #e3a75c; }
+      .topnav .navlink-break .nav-ico { background: rgba(179, 84, 30, 0.16); color: #8a4b12; }
+      @media (prefers-color-scheme: dark) {
+        .topnav .navlink-break { border-color: #8a5a28; }
+        .topnav .navlink-break .nav-ico { background: rgba(242, 193, 132, 0.2); color: #f2c184; }
+      }
+      /* 住民投票へ：投票箱アイコン＋赤系の枠で「決める場所」として目立たせる */
+      .nav-vote { border-color: #e3a3a3; border-color: color-mix(in srgb, #c81e1e 42%, var(--line)); font-weight: 800; }
+      /* 現在地：従来どおり緑＋黄色の輪＋丸印。アイコンは白地半透明で乗せる */
+      .topnav .navlink[aria-current="page"] .nav-ico { background: rgba(255, 255, 255, 0.26); color: #fff; }
+      /* クイズが現在地のときは金色のまま濃くして強調する（Q&A・休憩室と同じ扱い） */
+      .topnav .navlink-quiz[aria-current="page"] {
+        background: #d9a400; color: #3d2c00;
+        box-shadow: 0 0 0 2.5px #00693a, 0 4px 14px rgba(217, 164, 0, 0.45);
+      }
+      .topnav .navlink-quiz[aria-current="page"]:hover { background: #d9a400; color: #3d2c00; }
+      .topnav .navlink-quiz[aria-current="page"]::before { background: #3d2c00; }
+      .topnav .navlink-quiz[aria-current="page"] .nav-ico { background: rgba(61, 44, 0, 0.2); color: #3d2c00; }
+      @media (max-width: 640px) {
+        .nav-group { padding: 4px; border-radius: 14px; }
+        .nav-group-label { font-size: 0.66rem; padding: 2px 8px; }
+        .nav-ico { width: 19px; height: 19px; border-radius: 5px; }
+        .nav-ico svg { width: 12px; height: 12px; }
+        .navlink { gap: 5px; }
+      }
