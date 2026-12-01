@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=477" />
+    <link rel="stylesheet" href="assets/site.css?v=497" />
       <!-- Google tag (gtag.js) : GitHub Pages only, injected by apply_pages_extras.py -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-116560TLS8"></script>
     <script>
@@ -283,6 +283,27 @@
       </div>
     </header>
 <main class="wrap">
+<div class="spotlight reveal" id="spotlight">
+        <h2>いま注目の3つ</h2>
+        <p>初めての方は、まずここからどうぞ。このサイトでよく見られている3つへの近道です。</p>
+        <div class="spotlight-links">
+          <a class="hub-link" href="assets/news.html">
+            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+            <strong>大阪ニュース</strong>
+            <span>森之宮アリーナなど、大阪のまちの動きを日付と出典つきでまとめています</span>
+          </a>
+          <a class="hub-link" href="assets/quiz.html">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.7.27-.9.9-.9 1.7"/><path d="M12 17h.01"/></svg></span>
+            <strong>副首都クイズ</strong>
+            <span>遊びながら構想のポイントが分かる、かんたんクイズに挑戦できます</span>
+          </a>
+          <a class="hub-link" href="assets/media.html">
+            <span class="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>
+            <strong>4コマ漫画・動画</strong>
+            <span>新着の4コマ漫画と、構想を分かりやすく伝える動画はこちら</span>
+          </a>
+        </div>
+      </div>
 <div class="site-search reveal">
         <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
         <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
@@ -710,6 +731,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v4.97：4コマ漫画に第19話「協定書案って、なんのこと？」と第20話「お父さんの仕事、どう変わるん？」を追加し（全20話）、自作動画に18本目「協定書案って何？（66秒）」と19本目「副首都に指定されるまで（80秒）」を追加しました（全19本。19本目は公式マスコット「ぐるりん」が解説役で登場します）。長編マンガ「あかりとしおりの まち日記」第3話「図書館で調べてみた」も追加しました。あわせて図解GIF4点（財政調整交付金の流れ／住所表記の変わり方／副首都指定までの国の手続き／成長の果実の還元）を新しく作り、Q&amp;Aの回答内（qa-25・qa-8・qa-91）と「構想の中身」ページに埋め込み、保管庫の図解GIFにも追加しました（全14点）</li>
+                        <li>2026年12月1日 ― v4.87：トップページに「いま注目の3つ」（大阪ニュース・クイズ・新着の4コマ漫画と動画への近道）を追加しました。あわせて、大阪ニュースページにキーワード検索と月別アーカイブ（月ごとの見出しと月別の一覧）を追加しました。また、全ページで共通CSS（site.css）と季節演出JS（seasonal.js）のキャッシュ回避クエリの数字がずれている箇所があったため、両方を487に統一しました</li>
                         <li>2026年12月1日 ― v4.77：大阪ニュースページの記事が細い縦カラムに崩れて読みにくくなっていた不具合を修正しました。共通CSSの報道リスト用レイアウト（サムネイルと本文の横並び）がニュース記事にも効いていたため、横並びはサムネイル付きの項目だけに限定し、ニュース記事は日付・見出し・本文・出典が上から順に読める縦積みレイアウトに戻しました。あわせてニュースの見出しを少し大きくしました（公式情報ページの報道リストの見た目は変更していません）</li>
                         <li>2026年12月1日 ― v4.76：全ページのヘッダー下にある流れるテロップ（ニュース・更新情報バナー）のスクロール速度を速くしました。アニメーションの時間を60秒から30秒に短縮し、約2倍の速さで流れるようにしました（バナーの内容・デザイン・設置場所は変更していません。流れる文字が読める範囲の速さに収めています）</li>
                         <li>2026年12月1日 ― v4.66：ヘッダー下のテロップバナーの中身を拡充し、最新のニュース見出しに加えて、直近の更新情報（更新履歴の新しい項目）も一緒に流れるようにしました。あわせて、大阪ニュースページの項目を、日付・見出し・出典の決まった形にそろえ、新しいニュースを先頭へ追記しやすい構造にしました（今後は定時チェックで拾ったニュースを追記していく運用にします）</li>
@@ -852,7 +875,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v4.77</p>
+        <p class="version">バージョン v4.97</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2331,6 +2354,6 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=476"></script>
+<script src="assets/seasonal.js?v=497"></script>
 </body>
 </html>

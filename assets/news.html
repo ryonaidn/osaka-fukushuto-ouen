@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=477" />
+    <link rel="stylesheet" href="site.css?v=497" />
   </head>
 <body>
 
@@ -103,6 +103,7 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#news-list">ニュース一覧</a>
+        <a href="#news-archive">月別アーカイブ</a>
         <a href="#news-1">森之宮地区のアリーナ開発</a>
       </div>
     </nav>
@@ -115,8 +116,20 @@
           <h2>大阪ニュース</h2>
           <p>大阪のまちづくり・開発・副首都構想に関わるニュースを、日付と出典つきで新しい順にまとめています。報道の事実だけを簡潔に載せています。</p>
         </div>
+        <div class="news-tools">
+          <div class="news-search">
+            <label for="news-search-input">ニュースをキーワードで絞り込む</label>
+            <input type="search" id="news-search-input" placeholder="例：アリーナ、森之宮、大阪メトロ…" autocomplete="off" />
+            <p class="news-search-count" id="news-search-count" aria-live="polite"></p>
+          </div>
+          <nav class="news-archive" id="news-archive" aria-label="月別アーカイブ">
+            <span class="news-archive-title">月別アーカイブ</span>
+            <a href="#news-2026-11">2026年11月（1件）</a>
+          </nav>
+        </div>
         <div class="news-list">
-          <!-- ニュース項目の追加方法（定時チェック用）：新しい項目は、この直下（先頭）に <article class="news-item"> を追加する。1項目の形は「日付＝.news-date の time datetime／見出し＝.news-headline／本文（事実のみ簡潔に）／出典＝.news-source（媒体名と日付を明記）」でそろえ、新しい順（日付の降順）に並べる。あわせて、全ページのテロップバナー（.news-ticker）の先頭項目も最新のニュース見出しに差し替えること。 -->
+          <!-- ニュース項目の追加方法（定時チェック用）：新しい項目は、この直下（先頭）に <article class="news-item"> を追加する。1項目の形は「日付＝.news-date の time datetime／見出し＝.news-headline／本文（事実のみ簡潔に）／出典＝.news-source（媒体名と日付を明記）」でそろえ、新しい順（日付の降順）に並べる。あわせて、全ページのテロップバナー（.news-ticker）の先頭項目も最新のニュース見出しに差し替えること。月が変わる場合は、その月の最初の項目の直前に <h3 class="news-month" id="news-YYYY-MM">YYYY年M月</h3> を置き、月別アーカイブ（.news-archive）にもその月へのリンク（件数つき）を追加すること。 -->
+          <h3 class="news-month" id="news-2026-11">2026年11月</h3>
           <article id="news-1" class="news-item reveal">
             <p class="news-date"><time datetime="2026-11-30">2026年11月30日</time></p>
             <h3 class="news-headline">森之宮地区のアリーナ開発、優先交渉権者が三菱地所を代表とする5社の共同事業体に決定</h3>
@@ -124,6 +137,7 @@
             <p class="news-source">出典：日本経済新聞 2026年11月30日（大阪メトロの発表として報道）</p>
             <p class="news-more"><a href="vision.html#vision-1">ビジョン「経済成長する大阪へ」でも紹介しています</a></p>
           </article>
+          <p class="news-empty" id="news-empty" hidden>「<span id="news-empty-word"></span>」に合うニュースは見つかりませんでした。キーワードを変えてお試しください。</p>
         </div>
       </section>
 </main>
@@ -137,6 +151,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月1日 ― v4.97：4コマ漫画に第19話「協定書案って、なんのこと？」と第20話「お父さんの仕事、どう変わるん？」を追加し（全20話）、自作動画に18本目「協定書案って何？（66秒）」と19本目「副首都に指定されるまで（80秒）」を追加しました（全19本。19本目は公式マスコット「ぐるりん」が解説役で登場します）。長編マンガ「あかりとしおりの まち日記」第3話「図書館で調べてみた」も追加しました。あわせて図解GIF4点（財政調整交付金の流れ／住所表記の変わり方／副首都指定までの国の手続き／成長の果実の還元）を新しく作り、Q&amp;Aの回答内（qa-25・qa-8・qa-91）と「構想の中身」ページに埋め込み、保管庫の図解GIFにも追加しました（全14点）</li>
+                        <li>2026年12月1日 ― v4.87：トップページに「いま注目の3つ」（大阪ニュース・クイズ・新着の4コマ漫画と動画への近道）を追加しました。あわせて、大阪ニュースページにキーワード検索と月別アーカイブ（月ごとの見出しと月別の一覧）を追加しました。また、全ページで共通CSS（site.css）と季節演出JS（seasonal.js）のキャッシュ回避クエリの数字がずれている箇所があったため、両方を487に統一しました</li>
                         <li>2026年12月1日 ― v4.77：大阪ニュースページの記事が細い縦カラムに崩れて読みにくくなっていた不具合を修正しました。共通CSSの報道リスト用レイアウト（サムネイルと本文の横並び）がニュース記事にも効いていたため、横並びはサムネイル付きの項目だけに限定し、ニュース記事は日付・見出し・本文・出典が上から順に読める縦積みレイアウトに戻しました。あわせてニュースの見出しを少し大きくしました（公式情報ページの報道リストの見た目は変更していません）</li>
                         <li>2026年12月1日 ― v4.76：全ページのヘッダー下にある流れるテロップ（ニュース・更新情報バナー）のスクロール速度を速くしました。アニメーションの時間を60秒から30秒に短縮し、約2倍の速さで流れるようにしました（バナーの内容・デザイン・設置場所は変更していません。流れる文字が読める範囲の速さに収めています）</li>
                         <li>2026年12月1日 ― v4.66：ヘッダー下のテロップバナーの中身を拡充し、最新のニュース見出しに加えて、直近の更新情報（更新履歴の新しい項目）も一緒に流れるようにしました。あわせて、大阪ニュースページの項目を、日付・見出し・出典の決まった形にそろえ、新しいニュースを先頭へ追記しやすい構造にしました（今後は定時チェックで拾ったニュースを追記していく運用にします）</li>
@@ -276,7 +292,7 @@
             <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
           </ul>
         </div>
-        <p class="version">バージョン v4.77</p>
+        <p class="version">バージョン v4.97</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1611,6 +1627,44 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=476"></script>
+<script>
+/* 大阪ニュースのキーワード絞り込み（v4.87）：
+   入力した言葉を含むニュース項目だけを表示します。月の見出しは、
+   その月に表示中の項目が1つもないときは一緒に隠します。 */
+(function () {
+  var input = document.getElementById('news-search-input');
+  var list = document.querySelector('#news-list .news-list');
+  if (!input || !list) return;
+  var count = document.getElementById('news-search-count');
+  var empty = document.getElementById('news-empty');
+  var emptyWord = document.getElementById('news-empty-word');
+  var items = list.querySelectorAll('.news-item');
+  function apply() {
+    var q = input.value.trim();
+    var shown = 0;
+    items.forEach(function (item) {
+      var hit = !q || item.textContent.indexOf(q) !== -1;
+      item.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    var heading = null, headingHasVisible = false;
+    Array.prototype.forEach.call(list.children, function (el) {
+      if (el.classList.contains('news-month')) {
+        if (heading) heading.style.display = headingHasVisible ? '' : 'none';
+        heading = el; headingHasVisible = false;
+      } else if (el.classList.contains('news-item') && el.style.display !== 'none') {
+        headingHasVisible = true;
+      }
+    });
+    if (heading) heading.style.display = headingHasVisible ? '' : 'none';
+    if (empty) empty.hidden = shown !== 0;
+    if (emptyWord) emptyWord.textContent = q;
+    if (count) count.textContent = q ? ('「' + q + '」に合うニュースは ' + shown + ' 件です') : ('全 ' + items.length + ' 件のニュースを表示しています');
+  }
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+<script src="seasonal.js?v=497"></script>
 </body>
 </html>
