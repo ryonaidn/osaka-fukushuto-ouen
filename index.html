@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=818" />
+    <link rel="stylesheet" href="assets/site.css?v=828" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -954,7 +954,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v8.18</p>
+        <p class="version">バージョン v8.28</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1832,7 +1832,7 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
 var input = document.getElementById('site-search-input');
 var box = document.getElementById('search-results');
 if (!input ||!box) return;
-var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html"};
+var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth-other": "assets/tool.html", "other-claim-0": "assets/tool.html", "other-claim-1": "assets/tool.html", "other-claim-2": "assets/tool.html", "other-claim-3": "assets/tool.html"};
 var INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1868,7 +1868,13 @@ var INDEX = [
 { label: '公式リンク・公式アンケート', keys: '公式リンク サイト アンケート 意見', target: 'official'},
 { label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'},
 { label: '保管庫（素材の一覧・ダウンロード）', keys: '保管庫 資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'},
-{ label: '休憩室（雑談・小ネタ・写真・今日のひとこと）', keys: '休憩室 雑談 つぶやき ひと息 写真 ひとこと あかり しおり ゆるい 小ネタ 豆知識', target: 'breakroom'}
+{ label: '休憩室（雑談・小ネタ・写真・今日のひとこと）', keys: '休憩室 雑談 つぶやき ひと息 写真 ひとこと あかり しおり ゆるい 小ネタ 豆知識', target: 'breakroom'},
+{ label: '大阪副首都構想以外の誤解（周辺テーマのデマに答える）', keys: '以外の誤解 周辺 デマ 誤解バスター カジノ 万博 夢洲 IR 税金', target: 'tool-myth-other'},
+{ label: '構想以外の誤解：カジノ業者に100億円払った？', keys: 'カジノ IR 100億 税金 夢洲 土地 液状化 業者 支払い ウソ', target: 'other-claim-0'},
+{ label: '構想以外の誤解：万博は大赤字だった？', keys: '万博 赤字 黒字 運営費 収支 EXPO 博覧会協会 建設費', target: 'other-claim-1'},
+{ label: '構想以外の誤解：IRで治安悪化・依存症が増える？', keys: 'IR カジノ 治安 依存症 ギャンブル 入場料 入場回数 マイナンバー 警察 懸念', target: 'other-claim-2'},
+{ label: '構想以外の誤解：夢洲のインフラ費は全部税金？', keys: '夢洲 インフラ 整備費 税金 地下鉄 中央線 延伸 事業者 負担', target: 'other-claim-3'},
+{ label: 'Q&A：IR（カジノ）の収入が前提で大丈夫？', keys: 'IR カジノ 収入 前提 納付金 財政試算', target: 'qa'}
 ];
 input.addEventListener('input', function () {
 var q = input.value.trim();
@@ -2433,9 +2439,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=818"></script>
-<script src="assets/page-share.js?v=818"></script>
-<script src="assets/bookmark-hint.js?v=818"></script>
-<script src="assets/gururin-hunt.js?v=818"></script>
+<script src="assets/seasonal.js?v=828"></script>
+<script src="assets/page-share.js?v=828"></script>
+<script src="assets/bookmark-hint.js?v=828"></script>
+<script src="assets/gururin-hunt.js?v=828"></script>
 </body>
 </html>
