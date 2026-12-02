@@ -1,6 +1,6 @@
 /* サイト内検索の索引データ（v8.38で index.html のインライン実装から分離）。
    全ページ共通ヘッダーの検索窓（site-search.js）が、入力開始時に遅延読み込みします。 */
-window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth-other": "assets/tool.html", "other-claim-0": "assets/tool.html", "other-claim-1": "assets/tool.html", "other-claim-2": "assets/tool.html", "other-claim-3": "assets/tool.html"};
+window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth-other": "assets/tool.html", "other-claim-0": "assets/tool.html", "other-claim-1": "assets/tool.html", "other-claim-2": "assets/tool.html", "other-claim-3": "assets/tool.html"};
 window.SITE_SEARCH_INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -19,6 +19,7 @@ window.SITE_SEARCH_INDEX = [
 { label: '用語：副首都', keys: '副首都 東京 バックアップ 首都機能', target: 'glossary'},
 { label: '用語：議員定数・公選区長', keys: '議員定数 定数 区長 選挙 公選', target: 'glossary'},
 { label: '用語：還元・一元化・設置日', keys: '還元 一元化 まとめる 設置日 スタート', target: 'glossary'},
+{ label: '副首都のメリット、まるごと図解', keys: 'メリット いいこと 利点 国全体 大阪 関西 暮らし 将来 世代 図解 動画 ぐるりん 副首都になると どんないいこと', target: 'merits'},
 { label: '3つのビジョン', keys: 'ビジョン 将来 未来 姿', target: 'vision'},
 { label: '世代で見る恩恵', keys: '世代 子育て 高齢 若者 恩恵 見守り', target: 'generations'},
 { label: '実現への歩み（ロードマップ）', keys: '流れ スケジュール いつ ロードマップ 設置 議会', target: 'roadmap'},

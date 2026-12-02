@@ -2553,3 +2553,73 @@
 
 details.tour-course summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1rem; }
 details.tour-course summary:hover { text-decoration: underline; }
+
+/* 副首都のメリット、まるごと図解（v9.48）：ほんわかした温かみのある専用配色。
+   クリーム色の帯に白いカードを浮かべ、文字は通常の濃さを保って読みやすくします。 */
+#merits { border-top-color: #e9a13b; background: #fff8ec; }
+@media (prefers-color-scheme: dark) {
+  #merits { background: #2c2617; }
+}
+.merit-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 6px; }
+@media (max-width: 900px) { .merit-summary-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .merit-summary-grid { grid-template-columns: 1fr; } }
+.merit-summary-card {
+  background: #fffdf6; border: 2px solid #efd9a7; border-radius: 14px; padding: 14px 16px;
+}
+@media (prefers-color-scheme: dark) {
+  .merit-summary-card { background: var(--surface); border-color: #6b5a2e; }
+}
+.merit-summary-card .merit-num {
+  display: inline-block; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+  font-size: 0.8rem; background: #e9a13b; color: #3d2a00; border-radius: 999px; padding: 1px 12px; margin-bottom: 8px;
+}
+.merit-summary-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.merit-summary-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+.merit-note {
+  background: #fdf0cd; border-radius: 12px; padding: 12px 18px; margin: 16px 0 0;
+  font-size: 0.95rem;
+}
+@media (prefers-color-scheme: dark) {
+  .merit-note { background: #3d3419; }
+}
+.merit-note strong { font-family: "M PLUS Rounded 1c", sans-serif; }
+.merit-card {
+  background: var(--surface); border: 2px solid #efd9a7; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 22px 24px; margin-top: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  .merit-card { border-color: #6b5a2e; }
+}
+@media (max-width: 720px) { .merit-card { padding: 18px; } }
+.merit-card-head { display: flex; gap: 16px; align-items: flex-start; }
+.merit-gururin { width: 76px; height: auto; border-radius: 14px; flex: none; background: #fff8ec; }
+.merit-card-head .vnum {
+  font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 0.85rem;
+  letter-spacing: 0.1em; color: #b06f00;
+}
+@media (prefers-color-scheme: dark) {
+  .merit-card-head .vnum { color: #f2c14e; }
+}
+.merit-card-head h3 { margin: 4px 0 6px; font-size: 1.25rem; }
+.merit-oneline { margin: 0; color: var(--ink-soft); }
+.merit-detail {
+  background: #fffdf6; border: 1px solid #ecd9ac; border-radius: 12px;
+  padding: 2px 16px 10px; margin-top: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  .merit-detail { background: var(--surface-2); border-color: #6b5a2e; }
+}
+.merit-detail summary {
+  cursor: pointer; font-weight: 700; color: var(--ink); padding: 10px 2px;
+  font-family: "M PLUS Rounded 1c", sans-serif; font-size: 1rem; min-height: 2.25rem;
+}
+.merit-detail summary:hover { text-decoration: underline; }
+.merit-detail p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.96rem; }
+.merit-detail ul { margin: 0 0 10px; padding-left: 1.3em; color: var(--ink-soft); font-size: 0.96rem; }
+.merit-detail li { margin: 4px 0; }
+.merit-figure { background: #fffdf6; }
+@media (prefers-color-scheme: dark) {
+  .merit-figure { background: var(--surface-2); }
+}
+.merit-links { margin: 14px 0 0; font-size: 0.92rem; }
+.merit-links a { font-weight: 700; }
