@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=718" />
+    <link rel="stylesheet" href="site.css?v=728" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -1181,8 +1181,22 @@
         </div>
 
         <div class="tool-block reveal" id="tool-myth">
-          <h3>誤解バスター（画像カード） <span class="new-badge">新着 11/30</span></h3>
-          <p>よくある誤解を、短い言葉で正す画像カードです。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
+          <h3>誤解バスター <span class="new-badge">拡充 12/2</span></h3>
+          <p>SNSなどで見かける主張に、事実で答えるための道具です。相手を言い負かすためではなく、読んだ人が判断できるように、根拠とあわせて短く説明します。よくある主張への説明文・根拠・図解を用意しました。誤解を正す画像カードも作れます。</p>
+          <h4 class="tool-subhead">主張から探す</h4>
+          <p class="tool-howto">使い方（主張から探す）：①気になる主張を選ぶ（キーワード検索もできます）　②説明文・根拠・図解や動画がその場に表示されます　③「文をコピー」「Xで投稿する」で、そのまま発信できます</p>
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="claim-search" placeholder="例：税金、住所、コスト、連携…" autocomplete="off" />
+            </label>
+          </div>
+          <div class="gen-themes" id="claim-chips" role="group" aria-label="よくある主張を選ぶ"></div>
+          <p class="note-small" id="claim-count" aria-live="polite"></p>
+          <div class="claim-result" id="claim-result" aria-live="polite">
+            <p class="note-small" style="margin:0;">主張を選ぶと、ここに説明文・根拠・図解や動画が表示されます。</p>
+          </div>
+          <h4 class="tool-subhead">画像カードを作る</h4>
+          <p>誤解を選んで、短く正す画像カードが作れます。内容はQ&amp;Aと協定書案で確認できた事実に基づいています。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
           <p class="tool-howto">使い方：①正したい誤解を選ぶ　②背景を選ぶ　③カードを保存して投稿する</p>
           <div class="form-row">
             <label>誤解を選ぶ
@@ -1483,6 +1497,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月2日 ― v7.28：応援ツール『誤解バスター』を拡充しました。SNSなどで見かける主張を選び（キーワード検索もできます）、その場で読める短い説明文・根拠の要点・詳しいQ&Aへのリンク・関連する図解GIFや動画を表示する『主張から探す』機能（全31件）を追加しました。説明文は『文をコピー』『Xで投稿する』でそのまま発信できます。従来の画像カード作成も引き続き使えます</li>
                         <li>2026年12月2日 ― v7.18：4コマ漫画に第23話「議員や職員って、増えるん？」・第24話「職員の仕事と給与って、どうなるん？」・第25話「特別区の名前、どうなるん？」を追加し（全25話）、長編マンガ「あかりとしおりの まち日記」第7話「投票日、どう決まるん？」と、自作動画に24本目「選挙と住民投票、同じ日でええの？（45秒）」・25本目「一度可決したら、元に戻せない？（67秒）」・26本目「財政調整で、区の差はここまで縮まる（86秒）」を追加しました（自作動画は全26本）。図解GIFを3点（職員は、仕事と一緒に4区へ／議員定数、81人から4区で70人に／2つのルート、連携協約と特別区の違い）追加し（全21点）、Q&A「職員が足りなくて、4区では仕事が回らないのでは？」「特別区になると、議員の数が半分ほどに減らされるのでは？」「連携協約ルートと特別区ルートは何が違う？」の回答内に埋め込みました。休憩室の日常マンガ「あかりとしおりの おさんぽ日記」第3話「商店街のたこ焼き」・第4話「帰り道のたい焼き」と、大阪さんぽ動画第3回、小ネタ2件も追加しました。ピクルくん制作の4コマ第22話は、再提出版が届いていないため組み込みを保留しています（届き次第、第26話として掲載します）。あわせて、応援ツールの素材スロット（MEDIA.video）に18〜23本目の動画の登録漏れがあったため、18本目から26本目までを登録しました</li>
                         <li>2026年12月2日 ― v7.08：図解GIFを3点（副首都指定への、2つの道／窓口は、今の区役所のまま／大阪市の財産と借金は、どう分ける？）と、自作動画を2本（22本目「副首都への、2つの道（82秒）」・23本目「職員はどうなるん？（75秒）」）追加しました。図解GIFは全18点、自作動画は全23本になりました。新しい図解GIFは、Q&A「連携協約の方が『早い・安い・うまい』と聞きましたが？」「大阪市の財産や借金（債務）はどう分けられる？」の回答内と、「変わらないこと」ページにも埋め込みました。動画2本は、冒頭から公式マスコット「ぐるりん」が解説役で登場します</li>
                         <li>2026年12月2日 ― v6.98：Q&amp;Aに1項目を追加し、全105項目になりました（副首都：連携協約の方が『早い・安い・うまい』と聞きましたが？）。Q&amp;A画像カードの選択肢・チャット窓口の知識ベース・件数に連動する表記もあわせて更新しました</li>
@@ -1689,7 +1704,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v7.18</p>
+        <p class="version">バージョン v7.28</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1838,7 +1853,13 @@
         'video-kangen.mp4': [[0, 7.5], [35.5, 9999]],
         'video-kucho.mp4': [[0, 8.4], [33.6, 9999]],
         'video-gokai.mp4': [[0, 7.9], [41.3, 9999]],
-        'video-zeikin.mp4': [[0, 7.7], [39.5, 9999]]
+        'video-zeikin.mp4': [[0, 7.7], [39.5, 9999]],
+        'video-jusho.mp4': [[0, 5.4], [47.8, 9999]],
+        'video-michi.mp4': [[0, 8.1], [72.1, 9999]],
+        'video-shokuin.mp4': [[0, 7.5], [65.8, 9999]],
+        'video-dojitsu.mp4': [[0, 4.6], [41.4, 9999]],
+        'video-modosenai.mp4': [[0, 7.4], [62.9, 9999]],
+        'video-zaisei2.mp4': [[0, 9.2], [76.1, 9999]]
       };
       function wrapVideoWithRing(vid) {
         if (!vid || vid.closest('.vr-wrap')) return null;
@@ -5481,7 +5502,7 @@ if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand =
           'tool-pcwallpaper': ['PC壁紙メーカー', 'PCのデスクトップ用に、横長の応援壁紙が作れます。アイコンと重ならない右寄せレイアウトです。'],
           'tool-flyer': ['チラシ作成機', 'テンプレートから選んで編集し、A4チラシを印刷・PNG保存できます。QRコードと非公式の注記入りです。'],
           'tool-shindan': ['賛成理由診断', '3つの質問に答えると、自分に合った賛成理由が診断されて、画像カードでシェアできます。'],
-          'tool-myth': ['誤解バスター', 'よくある誤解を短く正す画像カードです。住所・税金・窓口などの誤解を1枚で正せます。'],
+          'tool-myth': ['誤解バスター', 'よくある主張への説明文・根拠・図解を用意しました。誤解を正す画像カードも作れます。'],
           'tool-warddetail': ['特別区ごとの詳細', '4つの特別区ごとに、人口・議員定数・本庁舎・含まれる今の区・特徴が分かり、画像カードで共有できます。'],
           'tool-hallintro': ['本庁舎と窓口の紹介', '4つの特別区の本庁舎と、窓口になる今の区役所の一覧を、アクセスとあわせて分けて紹介します。']
         };
@@ -6772,9 +6793,193 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=718"></script>
-<script src="page-share.js?v=718"></script>
-<script src="bookmark-hint.js?v=718"></script>
-<script src="gururin-hunt.js?v=718"></script>
+<script>
+      /* ========= 誤解バスター「主張から探す」（v7.28） ========= */
+      (function () {
+        var CLAIMS = [
+          { claim: '政令市と知事も同じ。特別市になっても何も変わらない', keys: '政令市 特別市 知事 同じ', reply: '政令市は広域の権限も持つので、府と役割が重なります。その結果が、WTCとりんくうゲートタワーの高さ競争や、なにわ筋線の長年の停滞です。特別区は広域を府に・住民サービスを区に分けて重なりを無くす仕組み。特別市は府と同格の市が並ぶ形で、重なりは残ります。', points: ['政令市（大阪市）は都市計画やインフラなど広域の権限も持つため、大阪府と役割が重なります', 'WTCビルとりんくうゲートタワービルの高さ競争は両方とも経営が破綻し、なにわ筋線や淀川左岸線は長年停滞しました。重なりの実例です', '特別市は、府並みの権限を持つ市が府の中に並び立つ形で、広域を一元化する都構想とは逆方向です'], qa: 'qa-71', gif: { src: 'gif-nijyu-vs-seiri.gif', title: '二重行政を整理すると' }, video: { title: '二重行政の実例（42秒）', poster: 'video-nijyu-poster.jpg', anchor: 'video-6' } },
+          { claim: '大阪市がなくなる。住所も消えてしまうのでは', keys: '住所 消える 大阪市がなくなる', reply: '引っ越しは不要で、家も今の場所のままです。変わるのは住所の『表記』だけで、特別区の名前の後に今の行政区の名前を続けるのが原則です。たとえば『大阪市浪速区日本橋』は『中央区浪速日本橋』となり、今の区名が住所の中に残ります。', points: ['変わるのは住所の表記だけです', '今の区名は住所の中に残ります', '引っ越しは不要です'], qa: 'qa-8', gif: { src: 'gif-jusho.gif', title: '住所表記の変わり方' }, video: { title: '住所って、どう変わるん？（57秒）', poster: 'video-jusho-poster.jpg', anchor: 'video-21' } },
+          { claim: '市民税が廃止になってしまうのでは', keys: '市民税 廃止 税金', reply: '市民税がなくなることはありません。個人市民税は特別区の税として残り、住んでいる特別区に納めます。法人市民税や固定資産税は府税になりますが、その収入の約75%は財政調整交付金として各特別区に配られ、区のサービスに使われます。', points: ['個人市民税は特別区の税として残ります', '府税に移る分も、約75%（試算では75.1%）が交付金として特別区に配られます', '変わるのは『納める相手と配られ方』です'], qa: 'qa-14', gif: { src: 'gif-zaisei-flow.gif', title: '財政調整交付金の流れ' }, video: { title: '税金の話（48秒）', poster: 'video-agaru-poster.jpg', anchor: 'video-14' } },
+          { claim: '特別区は『村以下』の権限しかないのでは', keys: '村以下 権限 区長', reply: '今の行政区は、区長が市長の任命で、区の議会も独自の予算もありません。特別区になれば、区長は住民の選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。人口53万〜88万人の自治体で、今より権限は大きくなります。', points: ['区長は住民の選挙で選ばれ、区議会ができます', '条例も予算も自分たちで決められます', '今の行政区には、選挙で選ぶ区長も議会もありません'], qa: 'qa-13', gif: { src: 'gif-tsuyomi.gif', title: '特別区の強み' }, video: { title: '区長選挙の話（42秒）', poster: 'video-agaru-poster.jpg', anchor: 'video-12' } },
+          { claim: '窓口が遠くなって不便になるのでは', keys: '窓口 区役所 遠くなる 不便', reply: '今の24区は『地域自治区』として残り、事務所は今の区役所の場所のままで、窓口の手続きも続けられます。手続きのために遠くの本庁舎まで行く必要はありません。', points: ['今の24区は地域自治区として残ります', '事務所は今の区役所の場所のままです', '住民票・戸籍・保育などの窓口事務は続けられます'], qa: 'qa-24', gif: { src: 'gif-madoguchi.gif', title: '窓口は、今の区役所のまま' }, video: { title: '区役所はどうなる？（69秒）', poster: 'video-agaru-poster.jpg', anchor: 'video-16' } },
+          { claim: '議員や職員が増えて無駄になるのでは', keys: '議員 職員 増える 無駄', reply: '特別区議会の定数は4区あわせて70人で、今の大阪市議会の81人より少なくなります。本庁舎は新しく建てず、今ある庁舎を活用する計画です。広域の仕事は府へ一元化するので、役所が増えて仕事が二重になる方向ではありません。', points: ['議員定数は4区あわせて70人（淀川13・北17・中央18・天王寺22）', '本庁舎は新しく建てず、今ある庁舎を活用します', '広域の仕事は府へ一元化して重複をなくします'], qa: 'qa-5', gif: { src: 'gif-giin-teisu.gif', title: '議員定数、81人から4区で70人に' }, video: { title: '職員はどうなるん？（75秒）', poster: 'video-shokuin-poster.jpg', anchor: 'video-23' } },
+          { claim: '設置コストに624億円もかかるのでは', keys: 'コスト 624億 費用 設置', reply: '2026年の協定書案では、初期コスト624億円・毎年のランニングコスト80億円と試算されています。内訳はシステム改修561億円が約9割で、庁舎改修48億円などです。庁舎は新しく建てず、今ある庁舎を改修して使う計画です。', points: ['初期コストの約9割はシステム改修費です', '庁舎は新築せず、改修費48億円で対応します', '毎年のランニングコストは80億円の試算です'], qa: 'qa-100', gif: { src: 'gif-contrast.gif', title: '今とこれから ― 無駄をなくして、暮らしに返す' }, video: { title: '財政の話（39秒）', poster: 'video-bousai-poster.jpg', anchor: 'video-7' } },
+          { claim: '都構想には1,340億円かかるのでは', keys: '1340億 コスト 費用', reply: 'その『1,340億円』は、2020年の住民投票に向けた当時の案の初期費用として示された数字です。2026年に決まった新しい協定書案の初期コストは624億円で、別の数字です。移行にコストがかかること自体は事実ですが、数字は案ごとに確認が必要です。', points: ['1,340億円は2020年案の初期費用です', '2026年の協定書案の初期コストは624億円です', '比べるべきは、一度きりの移行費用と、二重行政の無駄を払い続けることです'], qa: 'qa-56', gif: null, video: { title: '都構想に、1,340億円？（66秒）', poster: 'video-1340-poster.jpg', anchor: 'video-20' } },
+          { claim: '過去2回も否決されたのに、なぜ3回目をやるのか', keys: '否決 2回 3回目 蒸し返し', reply: '2015年と2020年の住民投票は、いずれも僅差で否決になりました。今回は、副首都構想の成長ビジョンと『成長の果実を住民サービスへ還元する』仕組みを組み込んだ新しい設計で、2026年11月に協定書案が法定協議会で決まっています。', points: ['過去2回はいずれも僅差でした（2015年は約1万票差、2020年は約1.7万票差）', '今回は副首都構想と組み合わせた新しい設計です', '決めるのは、今回も住民投票です'], qa: 'qa-3', gif: { src: 'gif-roadmap.gif', title: '住民投票までの歩み' }, video: { title: '協定書案って何？（66秒）', poster: 'video-kyotei-poster.jpg', anchor: 'video-18' } },
+          { claim: 'バーチャル大阪都（今の府市連携）で十分では', keys: 'バーチャル大阪都 連携 十分', reply: '今の府市連携は、知事と市長が同じ方向を向いている間の運用で成り立っています。松井一郎氏自身、2025年に現状を『制度上の担保がない中で連携する体制で、人間関係による脆弱な運営』と表現しました。成果があるかどうかではなく、その成果を何が担保しているかが論点です。', points: ['府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままです', '府市一元化条例は、条例のレベルで変更できる仕組みです', '特別区の設置は、役割分担を法律上の制度として固定する変更です'], qa: 'qa-92', gif: { src: 'gif-nijyu-vs-seiri.gif', title: '二重行政を整理すると' }, video: { title: '動画でわかる大阪副首都構想', poster: 'video-poster.jpg', anchor: 'video-1' } },
+          { claim: '連携協約の方が『早い・安い・うまい』と聞いた', keys: '連携協約 早い 安い うまい', reply: '連携協約ルートは効力発生が2028年4月ごろの想定で、特別区ルートより早いのは事実です。ただ、副首都の指定に先着順や数の上限はなく、同時指定も想定されています。また協約が解消されれば指定が取り消されることもあります。比べるべきは、速さだけでなく、首長が替わっても続く体制かどうかです。', points: ['効力発生の早さは連携協約ルートが上です（2028年4月ごろの想定）', '指定に先着順や数の上限はなく、同時指定も想定されています', '協約が解消されるなどして要件を満たさなくなれば、指定は取り消されることがあります（副首都法第18条第6項）'], qa: 'qa-105', gif: { src: 'gif-two-routes.gif', title: '2つのルート、連携協約と特別区の違い' }, video: { title: '副首都への、2つの道（82秒）', poster: 'video-michi-poster.jpg', anchor: 'video-22' } },
+          { claim: '特別区だと副首都の効力発生が2031年で遅すぎるのでは', keys: '効力発生 2031 遅い 集中推進期間', reply: '特別区ルートでは効力発生が2031年1月1日になり、集中推進期間の残りが約3か月という計算は事実です。ただし、期間が終わっても指定は失効しません。指定が解除されるのは要件を満たさなくなった場合だけで、先着順や数の上限もありません。', points: ['残り約3か月という計算自体は事実です', '期間が過ぎた後も、政府が実施状況を検証して施策に反映させることになっています（副首都法 附則第3条第2項）', '指定の解除は、要件を満たさなくなった場合だけです（第18条第6項）'], qa: 'qa-91', gif: { src: 'gif-shitei.gif', title: '副首都指定までの国の手続き' }, video: { title: '副首都に指定されるまで（80秒）', poster: 'video-shitei-poster.jpg', anchor: 'video-19' } },
+          { claim: '特別区と副首都は、分けて問うべきでは', keys: '分けて問う 一括 住民投票 対象', reply: '住民投票で問われるのは、特別区設置協定書への賛否です。副首都の指定は副首都法に基づく国の手続きで、住民投票で副首都への賛否を問う仕組み自体が法律にありません。その上で、特別区の設置は、副首都を安定的に進めるための一つの道です。', points: ['住民投票の対象は協定書への賛否だけです', '副首都の指定は国の別の手続きで決まります', '連携協約の道は要件を失えば指定を取り消されることがありますが、特別区の道は制度として残ります'], qa: 'qa-104', gif: { src: 'gif-futatsu-michi.gif', title: '副首都指定への、2つの道' }, video: null },
+          { claim: '二重行政は連携でもう解消されているのでは', keys: '二重行政 解消 連携', reply: '連携で重なりの整理が進んだ部分があるのは事実です。ただ、それは制度として解消されたのではなく、今の知事と市長が同じ方向を向いている間、運用で抑えられている状態です。問題は『今うまくいっているか』ではなく『人が代わっても壊れない仕組みか』です。', points: ['府市一体条例も、条例レベルの取り決めです', '知事か市長が代わって方針が変われば、元に戻り得ます', '役割分担を制度として固定するのが特別区制度です'], qa: 'qa-69', gif: { src: 'gif-nijyu-vs-seiri.gif', title: '二重行政を整理すると' }, video: { title: 'なにわ筋線とインフラ（41秒）', poster: 'video-agaru-poster.jpg', anchor: 'video-10' } },
+          { claim: '同じ政党の人が知事・市長なら、問題ないのでは', keys: '同じ政党 知事 市長 仲', reply: '人同士の仲の良さに頼る解決は、長続きしません。今うまくいっているのは知事と市長が協力できているからで、意見がぶつかれば二重行政が表に出てしまいます。広域は府、身近なことは特別区と、仕組みで分けることが恒久的な解決になります。', points: ['首長同士の関係は、選挙で変わります', '仕組みで分ければ、人が代わっても役割分担は続きます'], qa: 'qa-1', gif: null, video: { title: '副首都で、一番変わること（71秒）', poster: 'video-ichiban-poster.jpg', anchor: 'video-17' } },
+          { claim: '市を4つに分けると行政コストが増えるのでは', keys: '分割 コスト 増える 4つ', reply: '移行にコストがかかること自体は事実です。ただ、特別区の庁舎は新しく4つ建てるのではなく、今ある区役所などの庁舎を使い、職員も仕事と一緒に移る設計です。比べるべきは、一度きりの移行費用と、今の府市並立を続ける費用です。', points: ['庁舎は今ある庁舎を使います', '職員は、仕事と一緒に移ります', '広域の仕事は府へ集約し、重複をなくします'], qa: 'qa-84', gif: { src: 'gif-kuwari.gif', title: '区割りの仕組み' }, video: { title: '4つの特別区を知ろう（25秒）', poster: 'video-jisseki-poster.jpg', anchor: 'video-2' } },
+          { claim: '議員の数が半分に減らされるのでは', keys: '議員 半分 定数', reply: '数字で見ると、特別区議会の定数は4区あわせて70人で、今の大阪市議会の81人から『半分』にはなりません。特別区には選挙で選ばれる区長と区議会が置かれます。今の行政区には、選挙で選ばれる区長も議会もありません。', points: ['定数は4区あわせて70人です（淀川13・北17・中央18・天王寺22）', '今の大阪市議会の定数は81人です', '議員の総数だけでなく、自分たちの地域の代表を自分たちで選べるようになる変化とあわせて見てください'], qa: 'qa-74', gif: { src: 'gif-giin-teisu.gif', title: '議員定数、81人から4区で70人に' }, video: null },
+          { claim: '職員が足りなくて仕事が回らないのでは', keys: '職員 足りない 人手不足', reply: '協定書案では特別区ごとの職員配置の目安が示されています（4区あわせて約12,800人）。職員は仕事と一緒に移る設計で、広域の仕事は府へ移るため、特別区の仕事は身近なものに絞られます。設置は2031年1月1日で、準備期間も置かれています。', points: ['配置の目安は、淀川区約2,400人・北区約3,100人・中央区約3,300人・天王寺区約4,000人です', '職員は仕事と一緒に移る設計です', '住民投票から設置まで、約4年の準備期間があります'], qa: 'qa-63', gif: { src: 'gif-shokuin-haichi.gif', title: '職員は、仕事と一緒に4区へ' }, video: { title: '職員はどうなるん？（75秒）', poster: 'video-shokuin-poster.jpg', anchor: 'video-23' } },
+          { claim: '特別区の税金が府に吸い上げられて、他の市町村に使われるのでは', keys: '吸い上げ 税金 他の市町村', reply: '固定資産税などは、いったん府が受け取り『特別区財政調整交付金』として特別区に配分されます。この交付金は法律上、特別区にしか配れません。府に移った税が他の市町村の予算に回る仕組みではなく、試算では75.1%が交付金として特別区に戻る設計です。', points: ['財政調整交付金は、法律上、特別区にしか配れません', '75.1%は、2023〜2025年度の平均試算です', '配分は、人口などに応じて行われます'], qa: 'qa-25', gif: { src: 'gif-zaisei-flow.gif', title: '財政調整交付金の流れ' }, video: { title: '税金が上がる？への答え（74秒）', poster: 'video-agaru-poster.jpg', anchor: 'video-15' } },
+          { claim: '区によって税収に差があり、サービスに格差が出るのでは', keys: '格差 税収 財政調整 差', reply: '特別区同士では、人口1人当たりの税収に調整前で最大約2.3倍の差があると試算されています。偏りの大きい税収の一部を府に集めて配り直す財政調整で、差を最大約1.1倍まで縮める制度案が、法定協議会で了承されました。', points: ['調整前で最大約2.3倍の差が、調整後は最大約1.1倍まで縮まる試算です', '区同士が直接お金を渡し合うのではなく、府が間に入って調整します'], qa: 'qa-41', gif: { src: 'gif-zaisei-chosei.gif', title: '財政調整で、区の差はここまで縮まる' }, video: { title: '財政調整で、区の差はここまで縮まる（86秒）', poster: 'video-zaisei2-poster.jpg', anchor: 'video-26' } },
+          { claim: '大阪市の借金だけが特別区に押し付けられるのでは', keys: '借金 財産 債務 市債', reply: '協定書案の総括表では、財産12兆6,088億円のうち8兆9,617億円を4つの特別区と広域連合が、3兆6,471億円を府が引き継ぎます。市債の残高はほぼ全額を府が引き継ぎ、返済費用は特別区65%・府35%の負担です。', points: ['財産の行き先は、協定書案の総括表で示されています', '市債の残高2兆7,569億円のほぼ全額を、府が引き継ぎます', '負担割合は、2024年度の残高で算定されています'], qa: 'qa-99', gif: { src: 'gif-zaisan.gif', title: '大阪市の財産と借金は、どう分ける？' }, video: { title: '財政の話（39秒）', poster: 'video-bousai-poster.jpg', anchor: 'video-7' } },
+          { claim: '市民利用施設が廃止・縮減されるのでは', keys: '施設 廃止 縮減 17億', reply: '『17億円』という数字は、2020年案の改革効果額の内訳として当時示されたものです。制度が変わった瞬間に施設が一斉に廃止・縮減される決まりはなく、施設をどうするかは設置後の各特別区が地域の実情を見て決めることです。', points: ['2026年の協定書案に、施設の一斉廃止の決まりはありません', '施設の判断は、設置後の各特別区が行います', '窓口や身近な施設は、今の場所で続く前提で設計されています'], qa: 'qa-61', gif: null, video: null },
+          { claim: '子ども医療費助成や敬老パスは見直されるのでは', keys: '医療費 敬老パス 子ども 見直し', reply: '子ども医療費の助成や高齢者向けの支援は、特別区が担う身近なサービスの中心で、制度変更で自動的に廃止や見直しが決まるものではありません。財源は財政調整の仕組みで配られる設計で、続けるか見直すかを決めるのは、選挙で選ばれた区長と区議会です。', points: ['自動的に廃止や見直しが決まるものではありません', '財源は、財政調整の仕組みで配られる設計です', '決めるのは、選挙で選ばれた区長と区議会です'], qa: 'qa-62', gif: { src: 'gif-sedai.gif', title: '世代ごとに『良くなること』' }, video: { title: '子育て支援の中身（39秒）', poster: 'video-bousai-poster.jpg', anchor: 'video-9' } },
+          { claim: '水道料金が値上げされるのでは', keys: '水道 料金 値上げ', reply: '2020年の住民投票の際、読売新聞のファクトチェックは『水道料金は値上げ』という主張を『誤り』と判定しました。水道の供給体制は変わらず、大阪市水道局も『値上げされることはなく、特別区で料金のばらつきも生じない』と説明してきました。', points: ['ファクトチェックで『誤り』と判定されています（2020年・読売新聞）', '水道料金は、事業の経営状況によって決まるものです', '制度変更と料金の値上げを直接結びつけるのは、正確ではありません'], qa: 'qa-82', gif: null, video: null },
+          { claim: 'プールは24箇所から9箇所に減らされるのでは', keys: 'プール 統廃合 減る', reply: '『プールが24箇所から9箇所になる』という具体的な統廃合の計画が決まった事実はありません。この数字は、財政試算の歳出削減の見通しをめぐる議論から出てきたもので、読売新聞のファクトチェックも『削減されるとの主張は言い過ぎ』と判定しました。', points: ['統廃合の計画が決まった事実はありません', '数字の出どころは、2020年案の試算をめぐる議論です', '施設をどうするかは、設置後の各特別区が決めることです'], qa: 'qa-83', gif: null, video: null },
+          { claim: '災害対策本部は4箇所にしか置かれなくなるのでは', keys: '災害対策本部 防災 4箇所', reply: '2020年の住民投票の際、産経新聞のファクトチェックはこの主張を『根拠不明』と判定しました。法定協議会では、移行後も今と同じように24の区役所単位で災害対策本部を置く方針が確認されています。『4箇所にしか置かれない』と決まった事実はありません。', points: ['ファクトチェックで『根拠不明』と判定されています（2020年・産経新聞）', '24の区役所単位で置く方針が、法定協議会で確認されています', '最終的な置き方は、各特別区の地域防災計画で定まります'], qa: 'qa-81', gif: { src: 'gif-bousai.gif', title: 'いざという時の備え' }, video: { title: '防災と副首都（39秒）', poster: 'video-bousai-poster.jpg', anchor: 'video-8' } },
+          { claim: '一度可決したら元に戻せないのでは', keys: '元に戻せない 可決 不可逆', reply: '率直に言うと、特別区を元の政令市に戻すための法律は、現時点ではありません。だからこそ住民投票は重い判断です。一方で、制度は法律で定める以上、将来、国会が新しい法律を作れば変更自体は不可能ではありません。', points: ['現行法に、元に戻す仕組みはありません（2015年に総務大臣も国会で答弁しています）', '将来の国会が新しい法律を作れば、変更自体は不可能ではありません', '重い判断だからこそ、住民投票で問われます'], qa: 'qa-54', gif: { src: 'gif-roadmap.gif', title: '住民投票までの歩み' }, video: { title: '一度可決したら、元に戻せない？（67秒）', poster: 'video-modosenai-poster.jpg', anchor: 'video-25' } },
+          { claim: '副首都法は『維新のための法案』なのでは', keys: '副首都法 維新のため 党利党略', reply: '副首都法は大阪だけを対象にした法律ではなく、指定の要件と手続きを定めた一般の枠組み法です。候補には北海道・愛知・福岡も挙がっており、特別区の設置も必須とされていません。大阪市を廃止するかどうかは、この法律とは別に住民投票で決めることです。', points: ['指定の候補は、大阪に限られません', '政令市を残したままの連携協約ルートも認められています', '法律が決めるのは副首都の枠組みで、大阪市の廃止ではありません'], qa: 'qa-73', gif: { src: 'gif-shitei.gif', title: '副首都指定までの国の手続き' }, video: { title: '動画でわかる大阪副首都構想', poster: 'video-poster.jpg', anchor: 'video-1' } },
+          { claim: '『3度目はない』と言ったのに約束違反では', keys: '約束違反 3度目はない 吉村', reply: '2020年の否決後に吉村知事が『僕が3度目に挑戦することはありません』と述べたのは事実で、『約束と違う』という批判が出るのは無理のないことだと思います。その後、副首都法の成立など状況が変わりました。評価は有権者の判断に委ねられ、決めるのは今回も市民です。', points: ['発言があったことは、事実として認めます', 'その後、2025年に自民党と維新が副首都の法制定で合意し、副首都法が成立しました', '今回の住民投票で否決されれば、この協定書案は成立しません'], qa: 'qa-80', gif: null, video: null },
+          { claim: '南海トラフのリスクがあるのに、副首都で大丈夫？', keys: '南海トラフ 地震 リスク 防災', reply: '大阪に南海トラフ地震のリスクがあることは事実です。ただ、副首都の要件が『首都直下地震の想定区域の外』を求めるのは、副首都の役割が『東京が止まったときに代わりに機能すること』だからです。首都直下地震と南海トラフ地震は別の災害で、大阪自身の対策は別途進める課題です。', points: ['南海トラフのリスク自体は、否定しません', '要件の趣旨は『首都と同時に機能停止しない場所であること』です', '大阪自身の南海トラフ対策は、副首都であろうとなかろうと進める課題です'], qa: 'qa-76', gif: { src: 'gif-bousai.gif', title: 'いざという時の備え' }, video: { title: '防災と副首都（39秒）', poster: 'video-bousai-poster.jpg', anchor: 'video-8' } },
+          { claim: '都構想は今本当に必要なの？ 混乱するのでは', keys: '今 必要 混乱 なぜ今', reply: '『なぜ今か』の理由は、国が副首都整備のスケジュールを示し始めたことです。指定の手続きが2027年から動き出す見通しの中で、大阪が役割分担を示せるかが問われています。移行は2031年1月1日で、住民投票から約4年の準備期間が置かれています。', points: ['指定の申し出は、2027年6月以降という想定が示されています', '窓口は、今の区役所の場所で続きます', '移行まで約4年の準備期間があります'], qa: 'qa-65', gif: { src: 'gif-roadmap.gif', title: '住民投票までの歩み' }, video: { title: '協定書案って何？（66秒）', poster: 'video-kyotei-poster.jpg', anchor: 'video-18' } }
+        ];
+        var chipsWrap = document.getElementById('claim-chips');
+        var searchEl = document.getElementById('claim-search');
+        var countEl = document.getElementById('claim-count');
+        var resultEl = document.getElementById('claim-result');
+        if (!chipsWrap || !resultEl) return;
+        var currentIdx = -1;
+        var chipBtns = [];
+        CLAIMS.forEach(function (c, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gen-theme';
+          b.textContent = c.claim;
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function () { selectClaim(i); });
+          chipsWrap.appendChild(b);
+          chipBtns.push(b);
+        });
+        function selectClaim(i) {
+          currentIdx = i;
+          chipBtns.forEach(function (b, bi) { b.setAttribute('aria-pressed', bi === i ? 'true' : 'false'); });
+          var c = CLAIMS[i];
+          resultEl.innerHTML = '';
+          var title = document.createElement('p');
+          title.className = 'claim-title';
+          title.textContent = '主張：「' + c.claim + '」';
+          resultEl.appendChild(title);
+          var lab1 = document.createElement('span');
+          lab1.className = 'claim-label';
+          lab1.textContent = 'そのまま使える説明文';
+          resultEl.appendChild(lab1);
+          var replyBox = document.createElement('div');
+          replyBox.className = 'claim-reply';
+          replyBox.textContent = c.reply;
+          resultEl.appendChild(replyBox);
+          var lab2 = document.createElement('span');
+          lab2.className = 'claim-label';
+          lab2.textContent = '根拠の要点';
+          resultEl.appendChild(lab2);
+          var ul = document.createElement('ul');
+          ul.className = 'claim-points';
+          c.points.forEach(function (pt) {
+            var li = document.createElement('li');
+            li.textContent = pt;
+            ul.appendChild(li);
+          });
+          resultEl.appendChild(ul);
+          var lab3 = document.createElement('span');
+          lab3.className = 'claim-label';
+          lab3.textContent = '詳しくはこちら';
+          resultEl.appendChild(lab3);
+          var qaP = document.createElement('p');
+          qaP.style.margin = '0';
+          var qaA = document.createElement('a');
+          qaA.className = 'claim-qa';
+          qaA.href = 'qa.html#' + c.qa;
+          qaA.textContent = '詳しいQ&Aを見る（' + c.qa + '）';
+          qaP.appendChild(qaA);
+          resultEl.appendChild(qaP);
+          if (c.gif) {
+            var lab4 = document.createElement('span');
+            lab4.className = 'claim-label';
+            lab4.textContent = '図解で見る';
+            resultEl.appendChild(lab4);
+            var fig = document.createElement('figure');
+            fig.className = 'claim-gif';
+            fig.style.margin = '0';
+            var im = document.createElement('img');
+            im.src = c.gif.src;
+            im.alt = '図解アニメーション：' + c.gif.title;
+            im.loading = 'lazy';
+            fig.appendChild(im);
+            var cap = document.createElement('figcaption');
+            cap.textContent = '図解：' + c.gif.title;
+            fig.appendChild(cap);
+            resultEl.appendChild(fig);
+          }
+          if (c.video) {
+            var lab5 = document.createElement('span');
+            lab5.className = 'claim-label';
+            lab5.textContent = '動画で見る';
+            resultEl.appendChild(lab5);
+            var va = document.createElement('a');
+            va.className = 'claim-video';
+            va.href = 'media.html#' + c.video.anchor;
+            var vim = document.createElement('img');
+            vim.src = c.video.poster;
+            vim.alt = '';
+            vim.loading = 'lazy';
+            va.appendChild(vim);
+            var vspan = document.createElement('span');
+            vspan.textContent = c.video.title + '（動画ページで開きます）';
+            va.appendChild(vspan);
+            resultEl.appendChild(va);
+          }
+          var actions = document.createElement('div');
+          actions.className = 'tool-actions';
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-primary';
+          copyBtn.textContent = '文をコピー';
+          var xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'share-btn x';
+          xBtn.innerHTML = '<span>Xで投稿する</span>';
+          actions.appendChild(copyBtn);
+          actions.appendChild(xBtn);
+          resultEl.appendChild(actions);
+          var status = document.createElement('p');
+          status.className = 'share-status';
+          status.setAttribute('aria-live', 'polite');
+          resultEl.appendChild(status);
+          copyBtn.addEventListener('click', function () {
+            var text = c.reply;
+            function done() { status.textContent = 'コピーしました'; }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) { status.textContent = 'コピーできませんでした。説明文を選択してコピーしてください。'; }
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, fallback);
+            } else { fallback(); }
+          });
+          xBtn.addEventListener('click', function () {
+            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(c.reply), '_blank', 'noopener');
+          });
+        }
+        function applyFilter() {
+          var q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+          var shown = 0;
+          CLAIMS.forEach(function (c, i) {
+            var hay = (c.claim + ' ' + c.keys + ' ' + c.reply).toLowerCase();
+            var hit = !q || hay.indexOf(q) !== -1;
+            chipBtns[i].style.display = hit ? '' : 'none';
+            if (hit) shown++;
+          });
+          if (countEl) countEl.textContent = '全' + CLAIMS.length + '件中 ' + shown + '件を表示しています。' + (shown === 0 ? ' 別の言葉で探してみてください。' : '');
+        }
+        if (searchEl) searchEl.addEventListener('input', applyFilter);
+        applyFilter();
+        selectClaim(0);
+      })();
+    </script>
+<script src="seasonal.js?v=728"></script>
+<script src="page-share.js?v=728"></script>
+<script src="bookmark-hint.js?v=728"></script>
+<script src="gururin-hunt.js?v=728"></script>
 </body>
 </html>

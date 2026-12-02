@@ -2516,6 +2516,26 @@
       }
 
 .tool-howto { background: #eef6f0; border-left: 4px solid #2e7d4f; padding: 8px 12px; border-radius: 6px; font-size: .92em; margin: 10px 0; line-height: 1.7; }
+@media (prefers-color-scheme: dark) { .tool-howto { background: #243324; } }
+/* 誤解バスター「主張から探す」（v7.28） */
+#claim-search { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-weight: 400; width: 100%; box-sizing: border-box; }
+.claim-result { background: var(--surface-2); border-radius: 12px; padding: 16px 18px; margin-top: 12px; line-height: 1.75; }
+.claim-result:empty { display: none; }
+.claim-title { margin: 0 0 10px; font-size: 1.05rem; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; line-height: 1.5; }
+.claim-label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink-soft); margin: 14px 0 6px; }
+.claim-label:first-of-type { margin-top: 0; }
+.claim-reply { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; line-height: 1.8; color: var(--ink); }
+.claim-points { margin: 0; padding-left: 1.3em; color: var(--ink-soft); }
+.claim-points li { margin: 4px 0; }
+.claim-qa { font-weight: 700; }
+.claim-gif { margin: 0; }
+.claim-gif img { width: 100%; max-width: 560px; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.claim-gif figcaption { margin-top: 6px; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.claim-video { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-decoration: none; color: var(--ink); max-width: 560px; }
+.claim-video:hover { border-color: var(--green); }
+.claim-video img { width: 132px; height: auto; border-radius: 8px; flex: none; background: #fff; }
+.claim-video span { font-weight: 700; line-height: 1.55; font-size: 0.95rem; }
+@media (max-width: 540px) { .claim-video img { width: 104px; } }
 
 details.tour-course summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1rem; }
 details.tour-course summary:hover { text-decoration: underline; }
