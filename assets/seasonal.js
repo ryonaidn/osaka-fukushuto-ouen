@@ -675,7 +675,7 @@
     var footer = document.querySelector('footer');
     if (!footer) return;
     var url = pageUrl();
-    var text = ['「' + pageLabel() + '」｜大阪副首都構想 応援サイト（非公式）', url, HASHTAGS].join('\n');
+    var text = ['📣「' + pageLabel() + '」｜大阪副首都構想 応援サイト（非公式）', url, HASHTAGS].join('\n');
 
     var sec = document.createElement('div');
     sec.className = 'page-share-sec';
@@ -796,6 +796,7 @@
     return t + '｜大阪副首都構想 応援サイト（非公式）\n' + url + '\n' + HASHTAGS;
   }
   function copyText(text) {
+    text = String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/^\s+/, '');
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -1324,7 +1325,7 @@
 ;
 /* サイト内検索の索引データ（v8.38で index.html のインライン実装から分離）。
    全ページ共通ヘッダーの検索窓（site-search.js）が、入力開始時に遅延読み込みします。 */
-window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth-other": "assets/tool.html", "other-claim-0": "assets/tool.html", "other-claim-1": "assets/tool.html", "other-claim-2": "assets/tool.html", "other-claim-3": "assets/tool.html"};
+window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html"};
 window.SITE_SEARCH_INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1349,7 +1350,8 @@ window.SITE_SEARCH_INDEX = [
 { label: '実現への歩み（ロードマップ）', keys: '流れ スケジュール いつ ロードマップ 設置 議会', target: 'roadmap'},
 { label: '連携協約という『対案』について', keys: '連携協約 対案 十分 大阪市 残す 協約 首長 合意 指定 取り消し 取消し 二重行政 調整会議 弱いところ 問題点', target: 'renkei-mondai'},
 { label: '地域未来戦略という『対案』について', keys: '地域未来戦略 対案 経済成長 経済 発展 産業振興 国費 別枠予算 提言 どっち 上 基本的考え方 両立', target: 'chiiki-mondai'},
-{ label: 'その対案で大丈夫？（対案の穴）', keys: '対案 穴 本当に大丈夫 連携協約 地域未来戦略 道州制 広域連合 まとめ', target: 'taian'},
+{ label: 'うそ？ほんと？判定所（対案の穴）', keys: '対案 穴 本当に大丈夫 連携協約 地域未来戦略 道州制 広域連合 まとめ 判定所 うそ ほんと 誤解バスター', target: 'taian'},
+{ label: 'うそ？ほんと？判定所（主張から探す）', keys: 'うそ ほんと 判定所 誤解バスター 主張 反論 デマ 事実 確かめる', target: 'tool-myth'},
 { label: '道州制という『対案』について', keys: '道州制 州 本筋 関西州 分権 地方制度調査会 都道府県 廃止', target: 'doshusei-mondai'},
 { label: '広域連合・一部事務組合という『対案』について', keys: '広域連合 一部事務組合 共同処理 関西広域連合 組合 介護保険', target: 'koiki-mondai'},
 { label: '連携協約という『対案』について ― 要点', keys: '連携協約 対案 要点 まとめ 問題点 首長 合意 指定取消し 二重行政', target: 'renkei-youten'},
@@ -1368,7 +1370,7 @@ window.SITE_SEARCH_INDEX = [
 { label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'},
 { label: '保管庫（素材の一覧・ダウンロード）', keys: '保管庫 資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'},
 { label: '休憩室（雑談・小ネタ・写真・今日のひとこと）', keys: '休憩室 雑談 つぶやき ひと息 写真 ひとこと あかり しおり ゆるい 小ネタ 豆知識', target: 'breakroom'},
-{ label: '大阪副首都構想以外の誤解（周辺テーマのデマに答える）', keys: '以外の誤解 周辺 デマ 誤解バスター カジノ 万博 夢洲 IR 税金', target: 'tool-myth-other'},
+{ label: '大阪副首都構想以外の誤解（周辺テーマのデマに答える）', keys: '以外の誤解 周辺 デマ 誤解バスター うそ？ほんと？判定所 カジノ 万博 夢洲 IR 税金', target: 'tool-myth-other'},
 { label: '構想以外の誤解：カジノ業者に100億円払った？', keys: 'カジノ IR 100億 税金 夢洲 土地 液状化 業者 支払い ウソ', target: 'other-claim-0'},
 { label: '構想以外の誤解：万博は大赤字だった？', keys: '万博 赤字 黒字 運営費 収支 EXPO 博覧会協会 建設費', target: 'other-claim-1'},
 { label: '構想以外の誤解：IRで治安悪化・依存症が増える？', keys: 'IR カジノ 治安 依存症 ギャンブル 入場料 入場回数 マイナンバー 警察 懸念', target: 'other-claim-2'},
