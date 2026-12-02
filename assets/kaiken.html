@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=828" />
+    <link rel="stylesheet" href="site.css?v=838" />
       <style>
       .kaiken-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
       .kaiken-points li { margin-bottom: 4px; }
@@ -65,6 +65,14 @@
         </div>
       </div>
     </header>
+    <!-- サイト内検索（v8.38）：全ページ共通・サイトヘッダー（SNSリンク）のすぐ下＝上から3段目 -->
+    <div class="wrap">
+      <div class="site-search site-search-head">
+        <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
+        <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+    </div>
     <a class="news-ticker" href="news.html" aria-label="大阪ニュースを開く（ニュースと更新情報）"><span class="news-ticker-label">ニュース・更新情報</span><span class="news-ticker-view"><span class="news-ticker-track"><span class="news-ticker-item">【ニュース】2026年12月1日｜咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化（再開発タイムズ）</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span><span class="news-ticker-item" aria-hidden="true">【ニュース】2026年12月1日｜咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化（再開発タイムズ）</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span></span></span></a>
 
     <nav class="topnav" aria-label="ページ内メニュー">
@@ -452,6 +460,11 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月2日 ― v8.38：サイト内検索の検索窓を、全ページ共通ヘッダーの直下（SNSリンクのすぐ下＝上から3段目）へ移しました。これまでトップページの中ほどにだけあった検索窓が、全14ページの同じ位置から使えるようになりました。検索の索引データは、入力が始まった時点で読み込む方式にして、ページの初期表示が重くならないようにしています</li>
+                        <li>2026年12月2日 ― v8.28：新区分『大阪副首都構想以外の誤解』に3件追加しました（全4件）。『万博は大赤字だったのでは？』（運営収支は協会公表で320億〜370億円の黒字見通し。建設費とは別枠組みで、最終確定は精算後）／『IRができると、治安が悪化したり、ギャンブル依存が増えたりするのでは？』（入場料6,000円・入場回数制限・本人確認など、IR整備法と府市の計画で決まっている対策を公式資料で確認）／『夢洲のインフラ整備費は、全部税金なのでは？』（国・大阪市・鉄道事業者・IR事業者の負担の切り分けを大阪府の公表資料で確認）。あわせて、トップページのサイト内検索でも、この新区分の項目が検索できるようにしました（検索結果から各項目へ直接たどれる）</li>
+                        <li>2026年12月2日 ― v8.18：Q&amp;A全105項目のうち、図解GIF・関連動画のどちらも無かった残り15項目（図書館の貸し借り／IR収入が前提か／外国籍住民の投票権／改革効果額の内訳／イノベーションでの解決／自民党の立場／副首都整備の国費／名称変更の抱き合わせ／大阪会議／総合区／政令市プラン／特別市／2020年の対案／本庁舎と中之島庁舎／周辺市と特別区）に、内容に合う図解GIFを15点新規制作して回答内に埋め込みました。これでQ&amp;A全105項目に図解GIFまたは関連動画が入りました（図解GIFは全49点、保管庫にも登録）</li>
+                        <li>2026年12月2日 ― v8.08：誤解バスターに新区分『大阪副首都構想以外の誤解』を新設し、『大阪市がカジノ業者に100億円払った。「税金は使わない」と言ったのはウソでは？』への説明を1件追加しました（新区分は全1件。本体の『主張から探す』とは分けて数えます）</li>
+                        <li>2026年12月2日 ― v7.98：誤解バスター『主張から探す』に『区長に権限が残るなら、二重行政も残るのでは？』を追加しました（全35件）。図解GIF『「住民に近い」は、場所ではなく仕事の話』と、関連Q&Aへのリンクを付けています</li>
                         <li>2026年12月2日 ― v7.88：誤解バスター『主張から探す』に『住民に近いところは大阪府域ではないのでは？』を追加しました（全34件）。広域と住民に近い仕事の区別を示す図解GIF『「住民に近い」は、場所ではなく仕事の話』を新規制作し（図解GIFは全34点）、保管庫にも登録しました</li>
                         <li>2026年12月2日 ― v7.78：誤解バスター『主張から探す』に『特別区長は知事の傀儡では？』を追加しました（全33件）。今の行政区長と特別区長の違いを対比する図解GIF『区長は、誰が選ぶ？』を新規制作し（図解GIFは全33点）、保管庫にも登録しました</li>
                         <li>2026年12月2日 ― v7.68：誤解バスター『主張から探す』に『堺市も政令市なのに、なぜ堺市は問題にならないの？』を追加しました（全32件）。大阪市と堺市の違いを対比する図解GIF『なぜ大阪市だけが問題になるの？』を新規制作し（図解GIFは全32点）、Q&amp;A『堺市や他の府内市町村にも影響はある？』の回答内にも埋め込みました。あわせて、誤解バスターの動画リンク4件（施設・水道・プール・『3度目はない』）の形式を修正しました</li>
@@ -665,7 +678,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v8.28</p>
+        <p class="version">バージョン v8.38</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2022,9 +2035,10 @@ document.querySelectorAll('.kaiken-play').forEach(function (btn) {
   });
 });
 </script>
-<script src="seasonal.js?v=828"></script>
-<script src="page-share.js?v=828"></script>
-<script src="bookmark-hint.js?v=828"></script>
-<script src="gururin-hunt.js?v=828"></script>
+<script src="seasonal.js?v=838"></script>
+<script src="page-share.js?v=838"></script>
+<script src="bookmark-hint.js?v=838"></script>
+<script src="gururin-hunt.js?v=838"></script>
+<script src="site-search.js?v=838"></script>
 </body>
 </html>

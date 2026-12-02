@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=828" />
+    <link rel="stylesheet" href="assets/site.css?v=838" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -60,6 +60,14 @@
         </div>
       </div>
     </header>
+    <!-- サイト内検索（v8.38）：全ページ共通・サイトヘッダー（SNSリンク）のすぐ下＝上から3段目 -->
+    <div class="wrap">
+      <div class="site-search site-search-head">
+        <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
+        <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+    </div>
     <a class="news-ticker" href="assets/news.html" aria-label="大阪ニュースを開く（ニュースと更新情報）"><span class="news-ticker-label">ニュース・更新情報</span><span class="news-ticker-view"><span class="news-ticker-track"><span class="news-ticker-item">【ニュース】2026年12月1日｜咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化（再開発タイムズ）</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span><span class="news-ticker-item" aria-hidden="true">【ニュース】2026年12月1日｜咲洲のリゾナーレ大阪が運営を終了し、グランドプリンスホテル大阪ベイに一本化（再開発タイムズ）</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span></span></span></a>
 
     <!-- 公式動画ヒーロー：サイトヘッダーの下で自動再生（まず音声つきを試し、ブラウザに止められたらミュート再生＋「音を出す」ボタン・ループ） -->
@@ -307,11 +315,6 @@
             <span>新着の4コマ漫画と、構想を分かりやすく伝える動画はこちら</span>
           </a>
         </div>
-      </div>
-<div class="site-search reveal">
-        <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
-        <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
-        <div class="search-results" id="search-results" hidden></div>
       </div>
 <div class="contrast-band reveal" id="hitokoto">
         <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す</h2>
@@ -736,6 +739,11 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月2日 ― v8.38：サイト内検索の検索窓を、全ページ共通ヘッダーの直下（SNSリンクのすぐ下＝上から3段目）へ移しました。これまでトップページの中ほどにだけあった検索窓が、全14ページの同じ位置から使えるようになりました。検索の索引データは、入力が始まった時点で読み込む方式にして、ページの初期表示が重くならないようにしています</li>
+                        <li>2026年12月2日 ― v8.28：新区分『大阪副首都構想以外の誤解』に3件追加しました（全4件）。『万博は大赤字だったのでは？』（運営収支は協会公表で320億〜370億円の黒字見通し。建設費とは別枠組みで、最終確定は精算後）／『IRができると、治安が悪化したり、ギャンブル依存が増えたりするのでは？』（入場料6,000円・入場回数制限・本人確認など、IR整備法と府市の計画で決まっている対策を公式資料で確認）／『夢洲のインフラ整備費は、全部税金なのでは？』（国・大阪市・鉄道事業者・IR事業者の負担の切り分けを大阪府の公表資料で確認）。あわせて、トップページのサイト内検索でも、この新区分の項目が検索できるようにしました（検索結果から各項目へ直接たどれる）</li>
+                        <li>2026年12月2日 ― v8.18：Q&amp;A全105項目のうち、図解GIF・関連動画のどちらも無かった残り15項目（図書館の貸し借り／IR収入が前提か／外国籍住民の投票権／改革効果額の内訳／イノベーションでの解決／自民党の立場／副首都整備の国費／名称変更の抱き合わせ／大阪会議／総合区／政令市プラン／特別市／2020年の対案／本庁舎と中之島庁舎／周辺市と特別区）に、内容に合う図解GIFを15点新規制作して回答内に埋め込みました。これでQ&amp;A全105項目に図解GIFまたは関連動画が入りました（図解GIFは全49点、保管庫にも登録）</li>
+                        <li>2026年12月2日 ― v8.08：誤解バスターに新区分『大阪副首都構想以外の誤解』を新設し、『大阪市がカジノ業者に100億円払った。「税金は使わない」と言ったのはウソでは？』への説明を1件追加しました（新区分は全1件。本体の『主張から探す』とは分けて数えます）</li>
+                        <li>2026年12月2日 ― v7.98：誤解バスター『主張から探す』に『区長に権限が残るなら、二重行政も残るのでは？』を追加しました（全35件）。図解GIF『「住民に近い」は、場所ではなく仕事の話』と、関連Q&Aへのリンクを付けています</li>
                         <li>2026年12月2日 ― v7.88：誤解バスター『主張から探す』に『住民に近いところは大阪府域ではないのでは？』を追加しました（全34件）。広域と住民に近い仕事の区別を示す図解GIF『「住民に近い」は、場所ではなく仕事の話』を新規制作し（図解GIFは全34点）、保管庫にも登録しました</li>
                         <li>2026年12月2日 ― v7.78：誤解バスター『主張から探す』に『特別区長は知事の傀儡では？』を追加しました（全33件）。今の行政区長と特別区長の違いを対比する図解GIF『区長は、誰が選ぶ？』を新規制作し（図解GIFは全33点）、保管庫にも登録しました</li>
                         <li>2026年12月2日 ― v7.68：誤解バスター『主張から探す』に『堺市も政令市なのに、なぜ堺市は問題にならないの？』を追加しました（全32件）。大阪市と堺市の違いを対比する図解GIF『なぜ大阪市だけが問題になるの？』を新規制作し（図解GIFは全32点）、Q&amp;A『堺市や他の府内市町村にも影響はある？』の回答内にも埋め込みました。あわせて、誤解バスターの動画リンク4件（施設・水道・プール・『3度目はない』）の形式を修正しました</li>
@@ -954,7 +962,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v8.28</p>
+        <p class="version">バージョン v8.38</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1827,82 +1835,9 @@ bar.appendChild(reset);
 if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
 }
 
-/* ---------- サイト内検索 ---------- */
-(function () {
-var input = document.getElementById('site-search-input');
-var box = document.getElementById('search-results');
-if (!input ||!box) return;
-var SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth-other": "assets/tool.html", "other-claim-0": "assets/tool.html", "other-claim-1": "assets/tool.html", "other-claim-2": "assets/tool.html", "other-claim-3": "assets/tool.html"};
-var INDEX = [
-{ label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
-{ label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
-{ label: '公式情報とリンク', keys: '公式情報 リンク 報道 公式発表 一次資料 まとめて', target: 'info'},
-{ label: '何が変わる？（特別区・区割り・区役所）', keys: '特別区 区割り 区役所 変わる 淀川区 北区 中央区 天王寺区 窓口', target: 'change'},
-{ label: '大阪の実績と課題（給食・万博・財政）', keys: '実績 課題 給食 無償化 万博 財政 地下鉄 民営化', target: 'jisseki'},
-{ label: 'よくある質問と答え', keys: '質問 疑問 批判 反対 心配 デメリット', target: 'qa'},
-{ label: 'チャットで質問（その場で自動回答）', keys: 'チャット 質問窓口 自動回答 聞く 尋ねる その場', target: 'qachat'},
-{ label: '変わらないこと（窓口・住所・税金・サービス）', keys: '変わらない 安心 窓口 住所 引っ越し 税金 ごみ 図書館 学校 保育 消防 救急 投票所 サービス', target: 'kawaranai'},
-{ label: '職員はどうなる？（行き先・給与）', keys: '職員 給与 クビ 解雇 リストラ 配置 行き先 人事 手当 経過措置', target: 'staff'},
-{ label: '言葉の解説（用語集）', keys: '用語 意味 わからない 言葉 解説', target: 'glossary'},
-{ label: '用語：住民投票', keys: '住民投票 投票 決める 一票', target: 'glossary'},
-{ label: '用語：二重行政', keys: '二重行政 無駄 重なり 競い合い', target: 'glossary'},
-{ label: '用語：協定書・法定協議会', keys: '協定書 法定協議会 協議会 設計図', target: 'glossary'},
-{ label: '用語：地域自治区', keys: '地域自治区 区役所 残る 窓口', target: 'glossary'},
-{ label: '用語：副首都', keys: '副首都 東京 バックアップ 首都機能', target: 'glossary'},
-{ label: '用語：議員定数・公選区長', keys: '議員定数 定数 区長 選挙 公選', target: 'glossary'},
-{ label: '用語：還元・一元化・設置日', keys: '還元 一元化 まとめる 設置日 スタート', target: 'glossary'},
-{ label: '3つのビジョン', keys: 'ビジョン 将来 未来 姿', target: 'vision'},
-{ label: '世代で見る恩恵', keys: '世代 子育て 高齢 若者 恩恵 見守り', target: 'generations'},
-{ label: '実現への歩み（ロードマップ）', keys: '流れ スケジュール いつ ロードマップ 設置 議会', target: 'roadmap'},
-{ label: 'ヒストリー（都構想の歩み・過去2回の住民投票）', keys: 'ヒストリー 歴史 年表 歩み 過去 住民投票 2015 2020 否決 橋下 吉村 松井 なぜ 提唱 背景', target: 'history'},
-{ label: '報道で見る大阪副首都構想', keys: '報道 ニュース 新聞 記事 日経 産経 時事', target: 'news'},
-{ label: '公式情報（大阪府・大阪市）・協定書', keys: '公式 協定書 議事録 一次資料 府 市', target: 'gov'},
-{ label: '大阪市内で進むプロジェクト', keys: 'プロジェクト なにわ筋線 森之宮 リニア 空飛ぶクルマ 御堂筋 うめきた', target: 'projects'},
-{ label: '図解GIF', keys: '図解 GIF アニメーション 動く', target: 'gif'},
-{ label: 'マンガ庫', keys: 'マンガ まんが あかり しおり 家族', target: 'manga'},
-{ label: '動画でわかる', keys: '動画 ムービー ナレーション', target: 'movie'},
-{ label: '動画輪っかメーカー', keys: '動画 輪っか わっか 回転 渦巻き 書き出し フレーム', target: 'tool-videoring'},
-{ label: 'わたしの区はどうなる？', keys: 'わたしの区 区 特別区 どこ 本庁舎 区役所 わたし', target: 'myward'},
-{ label: '応援ツール（クイズ・フレーム・壁紙・カード・チラシ）', keys: 'ツール クイズ フレーム 壁紙 カード カウントダウン チェッカー チラシ 印刷', target: 'tool'},
-{ label: '家族で話すネタ集', keys: '家族 話す 祖父母 親 世代 会話', target: 'family'},
-{ label: '公式リンク・公式アンケート', keys: '公式リンク サイト アンケート 意見', target: 'official'},
-{ label: 'テーマ別シェア', keys: 'シェア 投稿 広める X LINE 文案', target: 'share'},
-{ label: '保管庫（素材の一覧・ダウンロード）', keys: '保管庫 資料庫 素材 ダウンロード 保存 GIF 動画 画像 地図 写真 まとめて', target: 'library'},
-{ label: '休憩室（雑談・小ネタ・写真・今日のひとこと）', keys: '休憩室 雑談 つぶやき ひと息 写真 ひとこと あかり しおり ゆるい 小ネタ 豆知識', target: 'breakroom'},
-{ label: '大阪副首都構想以外の誤解（周辺テーマのデマに答える）', keys: '以外の誤解 周辺 デマ 誤解バスター カジノ 万博 夢洲 IR 税金', target: 'tool-myth-other'},
-{ label: '構想以外の誤解：カジノ業者に100億円払った？', keys: 'カジノ IR 100億 税金 夢洲 土地 液状化 業者 支払い ウソ', target: 'other-claim-0'},
-{ label: '構想以外の誤解：万博は大赤字だった？', keys: '万博 赤字 黒字 運営費 収支 EXPO 博覧会協会 建設費', target: 'other-claim-1'},
-{ label: '構想以外の誤解：IRで治安悪化・依存症が増える？', keys: 'IR カジノ 治安 依存症 ギャンブル 入場料 入場回数 マイナンバー 警察 懸念', target: 'other-claim-2'},
-{ label: '構想以外の誤解：夢洲のインフラ費は全部税金？', keys: '夢洲 インフラ 整備費 税金 地下鉄 中央線 延伸 事業者 負担', target: 'other-claim-3'},
-{ label: 'Q&A：IR（カジノ）の収入が前提で大丈夫？', keys: 'IR カジノ 収入 前提 納付金 財政試算', target: 'qa'}
-];
-input.addEventListener('input', function () {
-var q = input.value.trim();
-box.innerHTML = '';
-if (!q) { box.hidden = true; return;}
-var hits = INDEX.filter(function (e) {
-return e.label.indexOf(q) >= 0 || e.keys.indexOf(q) >= 0;
-}).slice(0, 8);
-if (!hits.length) {
-var none = document.createElement('span');
-none.className = 'sr-none';
-none.textContent = '見つかりませんでした。別の言葉で試してみてください。';
-box.appendChild(none);
-}
-hits.forEach(function (e) {
-var a = document.createElement('a');
-a.href = (SEARCH_PAGE_FILES[e.target] ? SEARCH_PAGE_FILES[e.target] + '#' + e.target : '#' + e.target);
-a.textContent = e.label;
-a.addEventListener('click', function (ev) {
-ev.preventDefault();
-var sf = SEARCH_PAGE_FILES[e.target];
-if (sf) { window.location.assign(sf + '#' + e.target); } else { openSectionById(e.target); }
-});
-box.appendChild(a);
-});
-box.hidden = false;
-});
-})();
+/* ---------- サイト内検索 ----------
+   v8.38：検索窓は全ページ共通ヘッダーの直下へ移動しました。
+   実装は assets/site-search.js ＋ assets/search-index.js（遅延読み込み）です。 */
 
 /* ---------- 30秒まとめ ---------- */
 (function () {
@@ -2439,9 +2374,10 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=828"></script>
-<script src="assets/page-share.js?v=828"></script>
-<script src="assets/bookmark-hint.js?v=828"></script>
-<script src="assets/gururin-hunt.js?v=828"></script>
+<script src="assets/seasonal.js?v=838"></script>
+<script src="assets/page-share.js?v=838"></script>
+<script src="assets/bookmark-hint.js?v=838"></script>
+<script src="assets/gururin-hunt.js?v=838"></script>
+<script src="assets/site-search.js?v=838"></script>
 </body>
 </html>

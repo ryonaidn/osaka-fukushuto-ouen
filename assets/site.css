@@ -1487,6 +1487,8 @@
       .search-results a { display: block; padding: 10px 14px; background: var(--surface-2); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 500; }
       .search-results a:hover { background: var(--sky); }
       .search-results .sr-none { color: var(--ink-soft); padding: 6px 2px; }
+      /* v8.38：ヘッダー直下の検索窓（全ページ共通・上から3段目） */
+      .site-search-head { margin-top: 16px; margin-bottom: 22px; }
       .summary30 { background: #eef6e0; border: 2px solid var(--green); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 30px; }
       @media (prefers-color-scheme: dark) { .summary30 { background: #2d3626; } }
       .summary30 h2 { margin: 0 0 12px; font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 800; }
