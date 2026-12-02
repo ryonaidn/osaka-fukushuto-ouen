@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=798" />
+    <link rel="stylesheet" href="site.css?v=808" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -126,6 +126,7 @@
         <a href="#tool-flyer">チラシ作成機</a>
         <a href="#tool-shindan">賛成理由診断</a>
         <a href="#tool-myth">誤解バスター</a>
+        <a href="#tool-myth-other">大阪副首都構想以外の誤解</a>
         <a href="#tool-warddetail">特別区ごとの詳細</a>
         <a href="#tool-hallintro">本庁舎と窓口の紹介</a>
         <a href="#share">テーマ別シェア</a>
@@ -1238,6 +1239,22 @@
           <p class="share-status" id="myth-share-status" aria-live="polite"></p>
         </div>
 
+        <div class="tool-block tool-block-other reveal" id="tool-myth-other">
+          <h3>大阪副首都構想以外の誤解 <span class="new-badge">新設 12/2</span></h3>
+          <p>副首都構想そのものではなく、その周辺のテーマ（IR・万博・大阪のまちづくりなど）をめぐって広がる誤解やデマに、事実で答える区分です。上の「誤解バスター」とは分けて、こちらに集めていきます。</p>
+          <p class="tool-howto">使い方：①気になる主張を選ぶ（キーワード検索もできます）　②説明文・根拠がその場に表示されます　③「文をコピー」「Xで投稿する」で、そのまま発信できます</p>
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="other-claim-search" placeholder="例：カジノ、税金、万博…" autocomplete="off" />
+            </label>
+          </div>
+          <div class="gen-themes" id="other-claim-chips" role="group" aria-label="副首都構想以外の主張を選ぶ"></div>
+          <p class="note-small" id="other-claim-count" aria-live="polite"></p>
+          <div class="claim-result" id="other-claim-result" aria-live="polite">
+            <p class="note-small" style="margin:0;">主張を選ぶと、ここに説明文と根拠が表示されます。</p>
+          </div>
+        </div>
+
         <div class="tool-block reveal" id="tool-warddetail">
           <h3>特別区ごとの詳細 <span class="new-badge">新着 11/30</span></h3>
           <p>4つの特別区ごとに、人口・議員定数・本庁舎・職員数・見どころ・暮らしのポイント・関連Q&amp;Aへのリンクをまとめました。数値は2026年の協定書案の内容です。各区の内容は画像カードで共有できます。</p>
@@ -1514,6 +1531,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月2日 ― v8.08：誤解バスターに新区分『大阪副首都構想以外の誤解』を新設し、『大阪市がカジノ業者に100億円払った。「税金は使わない」と言ったのはウソでは？』への説明を1件追加しました（新区分は全1件。本体の『主張から探す』とは分けて数えます）</li>
                         <li>2026年12月2日 ― v7.98：誤解バスター『主張から探す』に『区長に権限が残るなら、二重行政も残るのでは？』を追加しました（全35件）。図解GIF『「住民に近い」は、場所ではなく仕事の話』と、関連Q&Aへのリンクを付けています</li>
                         <li>2026年12月2日 ― v7.88：誤解バスター『主張から探す』に『住民に近いところは大阪府域ではないのでは？』を追加しました（全34件）。広域と住民に近い仕事の区別を示す図解GIF『「住民に近い」は、場所ではなく仕事の話』を新規制作し（図解GIFは全34点）、保管庫にも登録しました</li>
                         <li>2026年12月2日 ― v7.78：誤解バスター『主張から探す』に『特別区長は知事の傀儡では？』を追加しました（全33件）。今の行政区長と特別区長の違いを対比する図解GIF『区長は、誰が選ぶ？』を新規制作し（図解GIFは全33点）、保管庫にも登録しました</li>
@@ -1728,7 +1746,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v7.98</p>
+        <p class="version">バージョン v8.08</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -5531,6 +5549,7 @@ if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand =
           'tool-flyer': ['チラシ作成機', 'テンプレートから選んで編集し、A4チラシを印刷・PNG保存できます。QRコードと非公式の注記入りです。'],
           'tool-shindan': ['賛成理由診断', '3つの質問に答えると、自分に合った賛成理由が診断されて、画像カードでシェアできます。'],
           'tool-myth': ['誤解バスター', 'よくある主張への説明文・根拠・図解を用意しました。誤解を正す画像カードも作れます。'],
+          'tool-myth-other': ['大阪副首都構想以外の誤解', '副首都構想そのものではなく、周辺のテーマ（IR・万博・まちづくりなど）をめぐる誤解やデマに、事実で答える区分です。'],
           'tool-warddetail': ['特別区ごとの詳細', '4つの特別区ごとに、人口・議員定数・本庁舎・含まれる今の区・特徴が分かり、画像カードで共有できます。'],
           'tool-hallintro': ['本庁舎と窓口の紹介', '4つの特別区の本庁舎と、窓口になる今の区役所の一覧を、アクセスとあわせて分けて紹介します。']
         };
@@ -7017,9 +7036,168 @@ document.addEventListener('play', function (e) {
         selectClaim(0);
       })();
     </script>
-<script src="seasonal.js?v=798"></script>
-<script src="page-share.js?v=798"></script>
-<script src="bookmark-hint.js?v=798"></script>
-<script src="gururin-hunt.js?v=798"></script>
+    <script>
+      (function () {
+        var OTHER_CLAIMS = [
+          { claim: '大阪市がカジノ業者に100億円払った。「税金は使わない」と言ったのはウソでは？', keys: 'カジノ IR 100億 税金 夢洲 土地 液状化 MGM', reply: '約100億円の支出はありましたが、中身は建物の建設費ではありません。夢洲の土地の液状化・土壌汚染などへの対策費で、地主の大阪市が負担する分です。『税金は使わない』の対象はIR施設の建設・運営費で、民間事業者が全額負担します。土地の改良費と建物の建設費は別の話です。', points: ['約100億円規模の支出があったことは、府市の公表資料で確認できます（2025年度の液状化対策・地中障害物撤去への支出です）', '中身は、夢洲の土地の土壌汚染・液状化・地中障害物への対策費です。大阪市は公式発表で「土地に起因する所有者としての責任」から、土地所有者として負担すると明記しています', '工事の実施は事業者が担う仕組みのため、支払いは事業者を通る形になります。「業者に払った」という形だけが切り取られています', '「税金は使わない」の対象は、IR施設そのものの建設・運営費です。初期投資（約1兆5,130億円）は民間事業者の資金でまかないます', '地主としての土地改良費と、施設の建設費は別の話です。この2つを混ぜるのが、この主張のすり替えです'], qa: 'qa-43', gif: null, video: null }
+        ];
+        var chipsWrap = document.getElementById('other-claim-chips');
+        var searchEl = document.getElementById('other-claim-search');
+        var countEl = document.getElementById('other-claim-count');
+        var resultEl = document.getElementById('other-claim-result');
+        if (!chipsWrap || !resultEl) return;
+        var chipBtns = [];
+        OTHER_CLAIMS.forEach(function (c, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gen-theme';
+          b.textContent = c.claim;
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function () { selectOtherClaim(i); });
+          chipsWrap.appendChild(b);
+          chipBtns.push(b);
+        });
+        function selectOtherClaim(i) {
+          chipBtns.forEach(function (b, bi) { b.setAttribute('aria-pressed', bi === i ? 'true' : 'false'); });
+          var c = OTHER_CLAIMS[i];
+          resultEl.innerHTML = '';
+          var title = document.createElement('p');
+          title.className = 'claim-title';
+          title.textContent = '主張：「' + c.claim + '」';
+          resultEl.appendChild(title);
+          var lab1 = document.createElement('span');
+          lab1.className = 'claim-label';
+          lab1.textContent = 'そのまま使える説明文';
+          resultEl.appendChild(lab1);
+          var replyBox = document.createElement('div');
+          replyBox.className = 'claim-reply';
+          replyBox.textContent = c.reply;
+          resultEl.appendChild(replyBox);
+          var lab2 = document.createElement('span');
+          lab2.className = 'claim-label';
+          lab2.textContent = '根拠の要点';
+          resultEl.appendChild(lab2);
+          var ul = document.createElement('ul');
+          ul.className = 'claim-points';
+          c.points.forEach(function (pt) {
+            var li = document.createElement('li');
+            li.textContent = pt;
+            ul.appendChild(li);
+          });
+          resultEl.appendChild(ul);
+          var lab3 = document.createElement('span');
+          lab3.className = 'claim-label';
+          lab3.textContent = '詳しくはこちら';
+          resultEl.appendChild(lab3);
+          var qaP = document.createElement('p');
+          qaP.style.margin = '0';
+          var qaA = document.createElement('a');
+          qaA.className = 'claim-qa';
+          qaA.href = 'qa.html#' + c.qa;
+          qaA.textContent = '詳しいQ&Aを見る（' + c.qa + '）';
+          qaP.appendChild(qaA);
+          if (c.qa2) {
+            qaP.appendChild(document.createTextNode('　'));
+            var qaA2 = document.createElement('a');
+            qaA2.className = 'claim-qa';
+            qaA2.href = 'qa.html#' + c.qa2;
+            qaA2.textContent = '詳しいQ&Aを見る（' + c.qa2 + '）';
+            qaP.appendChild(qaA2);
+          }
+          resultEl.appendChild(qaP);
+          if (c.gif) {
+            var lab4 = document.createElement('span');
+            lab4.className = 'claim-label';
+            lab4.textContent = '図解で見る';
+            resultEl.appendChild(lab4);
+            var fig = document.createElement('figure');
+            fig.className = 'claim-gif';
+            fig.style.margin = '0';
+            var im = document.createElement('img');
+            im.src = c.gif.src;
+            im.alt = '図解アニメーション：' + c.gif.title;
+            im.loading = 'lazy';
+            fig.appendChild(im);
+            var cap = document.createElement('figcaption');
+            cap.textContent = '図解：' + c.gif.title;
+            fig.appendChild(cap);
+            resultEl.appendChild(fig);
+          }
+          if (c.video) {
+            var lab5 = document.createElement('span');
+            lab5.className = 'claim-label';
+            lab5.textContent = '動画で見る';
+            resultEl.appendChild(lab5);
+            var va = document.createElement('a');
+            va.className = 'claim-video';
+            va.href = 'media.html#' + c.video.anchor;
+            var vim = document.createElement('img');
+            vim.src = c.video.poster;
+            vim.alt = '';
+            vim.loading = 'lazy';
+            va.appendChild(vim);
+            var vspan = document.createElement('span');
+            vspan.textContent = c.video.title + '（動画ページで開きます）';
+            va.appendChild(vspan);
+            resultEl.appendChild(va);
+          }
+          var actions = document.createElement('div');
+          actions.className = 'tool-actions';
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-primary';
+          copyBtn.textContent = '文をコピー';
+          var xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'share-btn x';
+          xBtn.innerHTML = '<span>Xで投稿する</span>';
+          actions.appendChild(copyBtn);
+          actions.appendChild(xBtn);
+          resultEl.appendChild(actions);
+          var status = document.createElement('p');
+          status.className = 'share-status';
+          status.setAttribute('aria-live', 'polite');
+          resultEl.appendChild(status);
+          copyBtn.addEventListener('click', function () {
+            var text = c.reply;
+            function done() { status.textContent = 'コピーしました'; }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) { status.textContent = 'コピーできませんでした。説明文を選択してコピーしてください。'; }
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, fallback);
+            } else { fallback(); }
+          });
+          xBtn.addEventListener('click', function () {
+            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(c.reply), '_blank', 'noopener');
+          });
+        }
+        function applyOtherFilter() {
+          var q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+          var shown = 0;
+          OTHER_CLAIMS.forEach(function (c, i) {
+            var hay = (c.claim + ' ' + c.keys + ' ' + c.reply).toLowerCase();
+            var hit = !q || hay.indexOf(q) !== -1;
+            chipBtns[i].style.display = hit ? '' : 'none';
+            if (hit) shown++;
+          });
+          if (countEl) countEl.textContent = 'この区分は全' + OTHER_CLAIMS.length + '件中 ' + shown + '件を表示しています。' + (shown === 0 ? ' 別の言葉で探してみてください。' : '');
+        }
+        if (searchEl) searchEl.addEventListener('input', applyOtherFilter);
+        applyOtherFilter();
+        selectOtherClaim(0);
+      })();
+    </script>
+<script src="seasonal.js?v=808"></script>
+<script src="page-share.js?v=808"></script>
+<script src="bookmark-hint.js?v=808"></script>
+<script src="gururin-hunt.js?v=808"></script>
 </body>
 </html>
