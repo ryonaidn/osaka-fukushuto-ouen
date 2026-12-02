@@ -2253,8 +2253,12 @@
 }
 /* 記者会見タブ（v5.98） */
 .nav-kaiken { --tab-accent: #a61e4d; }
+.nav-numbers { --tab-accent: #2f9e44; }
+.nav-kyotei { --tab-accent: #364fc7; }
 @media (prefers-color-scheme: dark) {
   .nav-kaiken { --tab-accent: #f783ac; }
+  .nav-numbers { --tab-accent: #69db7c; }
+  .nav-kyotei { --tab-accent: #91a7ff; }
 }
 .news-ticker {
   display: flex; align-items: stretch; width: 100%;

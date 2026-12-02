@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=1038" />
+    <link rel="stylesheet" href="site.css?v=1048" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -95,6 +95,8 @@
           <a class="navlink nav-vision" href="vision.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>ビジョン・未来・世代</a>
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
           <a class="navlink nav-kaiken" href="kaiken.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8.5 22h7"/></svg></span>記者会見</a>
+          <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
+          <a class="navlink nav-kyotei" href="kyotei.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 15.5h6"/></svg></span>協定書案の読み解き</a>
         </div>
         <div class="nav-group nav-group-qa">
           <span class="nav-group-label">疑問に答える</span>
@@ -142,6 +144,7 @@
         <a href="#tool-videoring">動画輪っかメーカー</a>
         <a href="#tool-videokit">動画作成キット</a>
         <a href="#tool-gifkit">GIF作成キット</a>
+        <a href="#tool-gifmaker">図解GIFメーカー</a>
         <a href="#tool-checker">暮らしチェッカー</a>
         <a href="#tool-vote">投票できる？チェック</a>
         <a href="#tool-countdown">住民投票カウントダウン</a>
@@ -499,6 +502,99 @@
             <p class="note-small" id="gk-advice"></p>
           </div>
           <p class="note-small">※ ファイルサイズの目安は750KB以下です（SNSに上げやすい大きさ）。写真の枚数が多い・サイズが大きいとファイルも重くなります。重くなりすぎたときは、サイズを小さくするか、写真の枚数を減らして作り直すのがおすすめです。作成には少し時間がかかることがあります。</p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-gifmaker">
+          <h3>図解GIFメーカー <span class="new-badge">新着 12/3</span></h3>
+          <p>タイトルと文章を入れるだけで、箱と矢印が1つずつ出てくる「図解GIF」が作れます。型は3つあります。流れ図型は手順や流れの説明に、比較型は「今」と「これから」の対比に、一問一答型は質問と答えの紹介に向いています。処理は端末の中だけで行われ、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①型を選ぶ　②タイトルと各箱の文を入れる（空欄の箱は飛ばされます）　③「プレビュー再生」で動きを確認して、「GIFを保存」か「Xで共有」を押す</p>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">型</span>
+              <div class="color-swatches" id="gm-type" role="group" aria-label="図解GIFの型">
+                <button type="button" class="color-swatch" data-type="flow" aria-pressed="true">流れ図型</button>
+                <button type="button" class="color-swatch" data-type="compare" aria-pressed="false">比較型</button>
+                <button type="button" class="color-swatch" data-type="qa" aria-pressed="false">一問一答型</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>タイトル
+              <input type="text" id="gm-title" maxlength="40" value="特別区になると、どうなる？" />
+            </label>
+          </div>
+          <div id="gm-fields-flow">
+            <div class="form-row">
+              <label>箱1<input type="text" id="gm-flow-1" maxlength="60" value="今の大阪市と大阪府で、仕事が重なっている" /></label>
+              <label>箱2<input type="text" id="gm-flow-2" maxlength="60" value="広域の仕事は府へ、身近な仕事は特別区へ" /></label>
+            </div>
+            <div class="form-row">
+              <label>箱3<input type="text" id="gm-flow-3" maxlength="60" value="決める人が近くなって、ムダが減る" /></label>
+              <label>箱4<input type="text" id="gm-flow-4" maxlength="60" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>箱5<input type="text" id="gm-flow-5" maxlength="60" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div id="gm-fields-compare" hidden>
+            <div class="form-row">
+              <label>左の見出し<input type="text" id="gm-cmp-lh" maxlength="12" value="今" /></label>
+              <label>右の見出し<input type="text" id="gm-cmp-rh" maxlength="12" value="これから" /></label>
+            </div>
+            <div class="form-row">
+              <label>左1<input type="text" id="gm-cmp-l1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
+              <label>右1<input type="text" id="gm-cmp-r1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
+            </div>
+            <div class="form-row">
+              <label>左2<input type="text" id="gm-cmp-l2" maxlength="40" placeholder="（任意）" /></label>
+              <label>右2<input type="text" id="gm-cmp-r2" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>左3<input type="text" id="gm-cmp-l3" maxlength="40" placeholder="（任意）" /></label>
+              <label>右3<input type="text" id="gm-cmp-r3" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>左4<input type="text" id="gm-cmp-l4" maxlength="40" placeholder="（任意）" /></label>
+              <label>右4<input type="text" id="gm-cmp-r4" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div id="gm-fields-qa" hidden>
+            <div class="form-row">
+              <label>質問<input type="text" id="gm-qa-q" maxlength="60" placeholder="例：区役所の窓口は、どうなるの？" /></label>
+            </div>
+            <div class="form-row">
+              <label>答え1<input type="text" id="gm-qa-a1" maxlength="80" placeholder="例：今の区役所の場所のまま、窓口は変わりません" /></label>
+            </div>
+            <div class="form-row">
+              <label>答え2<input type="text" id="gm-qa-a2" maxlength="80" placeholder="（任意）" /></label>
+              <label>答え3<input type="text" id="gm-qa-a3" maxlength="80" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">テーマカラー</span>
+              <div class="color-swatches" id="gm-swatches" role="group" aria-label="テーマカラーのプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>深緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#b3541e" aria-pressed="false"><span class="chip" style="background:#b3541e"></span>テラコッタ</button>
+                <button type="button" class="color-swatch" data-color="#6a4bc4" aria-pressed="false"><span class="chip" style="background:#6a4bc4"></span>紫</button>
+                <button type="button" class="color-swatch" data-color="#a61e4d" aria-pressed="false"><span class="chip" style="background:#a61e4d"></span>えんじ</button>
+              </div>
+            </div>
+            <label>色を直接選ぶ
+              <input type="color" id="gm-color" value="#00693a" />
+            </label>
+          </div>
+          <div class="form-row">
+            <button type="button" class="share-btn" id="gm-preview-btn"><span>プレビュー再生</span></button>
+          </div>
+          <canvas id="gm-canvas" width="800" height="460" style="width:100%;max-width:800px;height:auto;border:1px solid #dfe5e1;border-radius:12px;background:#fff;margin:6px 0"></canvas>
+          <div class="form-row">
+            <button type="button" class="share-btn save" id="gm-save"><span>GIFを保存</span></button>
+            <button type="button" class="share-btn x" id="gm-x-share"><span>Xで共有</span></button>
+          </div>
+          <p class="note-small" id="gm-status" role="status"></p>
+          <p class="note-small">※ 幅800pxで書き出します。ファイルサイズの目安は750KB以下です。重くなりすぎたときは、自動で幅を小さく（640px→520px）して作り直します。作成には少し時間がかかることがあります。</p>
         </div>
 
         <div class="tool-block reveal" id="tool-checker">
@@ -1547,10 +1643,11 @@
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
-        <p class="footer-updated">最終更新：2026年12月2日</p>
+        <p class="footer-updated">最終更新：2026年12月3日</p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月3日 ― v10.48：「数字で見る大阪」と「協定書案の読み解き」のページを新設し、全ページのタブ「知る」グループに追加しました。あわせて、応援ツールに「図解GIFメーカー」（流れ図・比較・一問一答の3つの型で図解GIFが作れる道具）を追加しました</li>
                         <li>2026年12月2日 ― v10.28：「誤解バスター」と「対案の穴」を合体し、『うそ？ほんと？判定所』として1つのページにまとめました（タブは「疑問に答える」へ移動）。主張から探す（全46件）と「大阪副首都構想以外の誤解」（全4件）の全項目に図解GIFが付き、公式情報ページにも図解GIF3点を追加しました（図解GIFは全79点）。画像カード作りは、テンプレート1種類のスリム版にして残しました。あわせて、拡散用の投稿文には絵文字も適度に入れるようにしました。</li>
                         <li>2026年12月2日 ― v10.18：対案タブ「対案の穴」の各セクションに図解GIFを追加しました。地域未来戦略・道州制・広域連合／一部事務組合の3点を新規制作して掲載し（図解GIFは全68点になりました）、誤解バスターの道州制・広域連合の項目にも図解GIFを付けました。</li>
                         <li>2026年12月2日 ― v10.08：対案シリーズを専用ページ『対案の穴』（その対案で大丈夫？）に集約し、『道州制』『広域連合・一部事務組合』の検証を追加しました。誤解バスターに5件追加（全46件）。構想ページのヒストリーにタウンミーティング（2026年4〜5月）のまとめと、『大阪市廃止』という表記を巡る動きを追加しました。</li>
@@ -1616,7 +1713,7 @@
                         <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
 <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
-                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1038／seasonal.js?v=1038）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
+                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1048／seasonal.js?v=1048）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.80：クリスマス期間（〜12月25日）の演出に、サンタとトナカイが画面の上の方をたまに横切って飛ぶ演出を追加しました。あわせて、雪の期間（クリスマス期間と2月4日〜2月末）には画面の隅に小さな雪だるまが現れて、たまに手を振ります。どちらも軽量でクリックを邪魔せず、本文の読みやすさはそのままです</li>
             <li>2026年12月1日 ― v3.79：日付で自動で切り替わる「季節演出」を入れました（〜12月25日は雪と赤・緑の装飾のクリスマス仕様、12月26日〜31日は吹き出しつきで走る坊さん〈たまに2人〉、1月1日〜15日は紅白・金の正月仕様〈獅子舞が横切ることも〉、1月16日〜31日は草を食べたり群れで渡ったりする2027年の干支の羊、2月1日〜3日は豆から逃げる鬼の節分仕様、2月4日〜2月末は雪、3月1日〜31日は桜の花びら。期間外は通常表示に戻ります）。いずれも軽量で、雪・花びらはクリックを邪魔せず、タブが非表示のときは止まります。走るキャラはタップすると跳ねて速くなります</li>
             <li>2026年12月1日 ― v3.78：公式情報ページに「発信リンク集」のセクションを追加しました。この応援サイト（非公式）の発信先であるX・note・TikTok・LINE公式アカウントの4つを、各アカウントのアイコン画像つきのカード形式で並べ（LINE公式は輪っか「Yes！都構想」のアイコン）、それぞれ何を扱っているかの説明（更新情報やマンガ・動画の紹介／解説記事と更新のお知らせ／解説動画の投稿／更新情報のLINE配信）を添えました。あわせて、トップページの案内欄（最新情報を追うならここ）から発信リンク集へ辿れるリンクを1つ追加しました。いずれもこのサイト自身の発信用アカウントで、大阪維新の会の公式アカウントではありません</li>
@@ -1786,7 +1883,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v10.38</p>
+        <p class="version">バージョン v10.48</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -5603,6 +5700,7 @@ if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand =
           'tool-videoring': ['動画輪っかメーカー', '動画に回る輪っかを焼き込んで、応援動画が作れます。'],
           'tool-videokit': ['動画作成キット', '自分の写真でスライドショー形式の応援動画が作れます。テロップとBGM入りで、処理はブラウザ内だけです。'],
           'tool-gifkit': ['GIF作成キット', '自分の写真から、パラパラ切り替わるアニメーションGIFが作れます。処理はブラウザ内だけです。'],
+          'tool-gifmaker': ['図解GIFメーカー', 'タイトルと文章を入れるだけで、流れ図・比較・一問一答の図解GIFが作れます。処理はブラウザ内だけです。'],
           'tool-checker': ['暮らしチェッカー', '住んでいる区と世代を選ぶと、特別区で暮らしがどうなるか分かります。'],
           'tool-countdown': ['住民投票カウントダウン', '住民投票（2027年4月11日（予定））までの残り日数が分かります。カレンダー登録ボタンつきです。'],
           'tool-quiz': ['大阪副首都構想クイズ', 'クイズは専用ページに移りました。専用ページで挑戦して、結果をシェアできます。'],
@@ -6679,7 +6777,7 @@ attachTextDrag(canvas, off, draw);
     for (var i = 0; i < 256; i++) { var c = palette[i]; bytes.push(c[0], c[1], c[2]); }
     bytes.push(0x21, 0xff, 11);
     pushStr('NETSCAPE2.0');
-    bytes.push(3, 1, 0, 0);
+    bytes.push(3, 1, 0, 0, 0);
     frames.forEach(function (f) {
       bytes.push(0x21, 0xf9, 4, 0, delayCs & 0xff, (delayCs >> 8) & 0xff, 0, 0);
       bytes.push(0x2c);
@@ -6796,6 +6894,269 @@ attachTextDrag(canvas, off, draw);
       '共有シートを開きました。TikTokでは、GIFとキャプションが入った状態で開きます。',
       'GIFを保存し、キャプションをコピーしてTikTokを開きました。保存したGIFを選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
   });
+  /* 図解GIFメーカー（v10.48）が、GIFエンコーダを共用できるように公開します */
+  window.__gifEncode = encodeGif;
+})();
+</script>
+<script>
+/* 図解GIFメーカー（v10.48）：タイトルと文章から、箱＋矢印の図解GIFを作る。
+   描画は canvas、GIF化は GIF作成キットのエンコーダ（window.__gifEncode）を共用。
+   処理はブラウザ内だけで完結し、外部送信はしません。 */
+(function () {
+  var root = document.getElementById('tool-gifmaker');
+  if (!root) return;
+  function $(id) { return document.getElementById(id); }
+  var canvas = $('gm-canvas'), ctx = canvas.getContext('2d');
+  var statusEl = $('gm-status');
+  var state = { type: 'flow', color: '#00693a', frames: [], timer: null, idx: 0 };
+  var FONT = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif';
+  var INK = '#22302a', SUB = '#5a625e';
+
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+  function hexRgb(hex) { var h = String(hex).replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function mix(hex, hex2, t) { var a = hexRgb(hex), b = hexRgb(hex2); return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function wrap(c, text, maxW) {
+    var lines = [], cur = '';
+    text = String(text || '');
+    for (var i = 0; i < text.length; i++) {
+      var t = cur + text[i];
+      if (cur && c.measureText(t).width > maxW) { lines.push(cur); cur = text[i]; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+  function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
+
+  function collect() {
+    var d = { title: val('gm-title'), type: state.type, color: state.color };
+    if (d.type === 'flow') {
+      d.boxes = [1, 2, 3, 4, 5].map(function (n) { return val('gm-flow-' + n); }).filter(Boolean);
+    } else if (d.type === 'compare') {
+      d.lh = val('gm-cmp-lh') || '今'; d.rh = val('gm-cmp-rh') || 'これから';
+      d.rows = [];
+      for (var i = 1; i <= 4; i++) { var l = val('gm-cmp-l' + i), r = val('gm-cmp-r' + i); if (l || r) d.rows.push([l, r]); }
+    } else {
+      d.q = val('gm-qa-q');
+      d.answers = [1, 2, 3].map(function (n) { return val('gm-qa-a' + n); }).filter(Boolean);
+    }
+    return d;
+  }
+  function validate(d) {
+    if (!d.title) return 'タイトルを入れてください。';
+    if (d.type === 'flow' && d.boxes.length < 2) return '流れ図型は、箱を2つ以上入れてください。';
+    if (d.type === 'compare' && !d.rows.length) return '比較型は、左か右の文を1組以上入れてください。';
+    if (d.type === 'qa' && !d.q) return '一問一答型は、質問を入れてください。';
+    if (d.type === 'qa' && !d.answers.length) return '一問一答型は、答えを1つ以上入れてください。';
+    return '';
+  }
+
+  /* レイアウト計算：全ステップ分の高さを求め、ステップごとに描く */
+  function buildFrames(W) {
+    var d = collect();
+    var err = validate(d);
+    if (err) return { error: err };
+    var S = W / 800;
+    var mc = document.createElement('canvas').getContext('2d');
+    var theme = d.color, tint = mix(theme, '#ffffff', 0.88);
+    /* タイトル */
+    mc.font = '800 ' + (40 * S) + 'px ' + FONT;
+    var titleLines = wrap(mc, d.title, W - 80 * S);
+    var titleH = titleLines.length * 40 * S * 1.3 + 58 * S;
+    var items = []; /* {kind, h, draw(c, y)} */
+    if (d.type === 'flow') {
+      var bw = Math.min(600 * S, W - 120 * S), bx = (W - bw) / 2;
+      d.boxes.forEach(function (text, i) {
+        mc.font = '700 ' + (28 * S) + 'px ' + FONT;
+        var lines = wrap(mc, text, bw - 44 * S);
+        var h = lines.length * 28 * S * 1.45 + 34 * S;
+        items.push({ h: h, draw: function (c, y) {
+          rr(c, bx, y, bw, h, 14 * S); c.fillStyle = tint; c.fill();
+          c.lineWidth = 3 * S; c.strokeStyle = theme; c.stroke();
+          c.font = '700 ' + (28 * S) + 'px ' + FONT; c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle';
+          lines.forEach(function (ln, j) { c.fillText(ln, W / 2, y + h / 2 + (j - (lines.length - 1) / 2) * 28 * S * 1.45); });
+          c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+        } });
+        if (i < d.boxes.length - 1) items.push({ h: 48 * S, arrow: true, draw: function (c, y) {
+          c.fillStyle = theme;
+          c.fillRect(W / 2 - 5 * S, y + 4 * S, 10 * S, 24 * S);
+          c.beginPath(); c.moveTo(W / 2 - 13 * S, y + 26 * S); c.lineTo(W / 2 + 13 * S, y + 26 * S); c.lineTo(W / 2, y + 44 * S); c.closePath(); c.fill();
+        } });
+      });
+    } else if (d.type === 'compare') {
+      var gap = 20 * S, colW = (W - 80 * S - gap) / 2, lx = 40 * S, rx = lx + colW + gap;
+      items.push({ h: 56 * S, draw: function (c, y) {
+        rr(c, lx, y, colW, 56 * S, 12 * S); c.fillStyle = '#6b7680'; c.fill();
+        rr(c, rx, y, colW, 56 * S, 12 * S); c.fillStyle = theme; c.fill();
+        c.font = '800 ' + (27 * S) + 'px ' + FONT; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(d.lh, lx + colW / 2, y + 29 * S); c.fillText(d.rh, rx + colW / 2, y + 29 * S);
+        c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      } });
+      d.rows.forEach(function (row) {
+        mc.font = '600 ' + (24 * S) + 'px ' + FONT;
+        var ll = wrap(mc, row[0], colW - 28 * S), rl = wrap(mc, row[1], colW - 28 * S);
+        var h = Math.max(ll.length, rl.length) * 24 * S * 1.45 + 26 * S;
+        items.push({ h: h + 12 * S, draw: function (c, y) {
+          var yy = y + 6 * S;
+          rr(c, lx, yy, colW, h, 12 * S); c.fillStyle = '#eef1ee'; c.fill();
+          rr(c, rx, yy, colW, h, 12 * S); c.fillStyle = tint; c.fill();
+          c.font = '600 ' + (24 * S) + 'px ' + FONT; c.fillStyle = INK; c.textBaseline = 'middle';
+          ll.forEach(function (ln, j) { c.fillText(ln, lx + 14 * S, yy + h / 2 + (j - (ll.length - 1) / 2) * 24 * S * 1.45); });
+          rl.forEach(function (ln, j) { c.fillText(ln, rx + 14 * S, yy + h / 2 + (j - (rl.length - 1) / 2) * 24 * S * 1.45); });
+          c.textBaseline = 'alphabetic';
+        } });
+      });
+    } else {
+      var qw = W - 80 * S, qx = 40 * S;
+      mc.font = '800 ' + (29 * S) + 'px ' + FONT;
+      var ql = wrap(mc, 'Q. ' + d.q, qw - 40 * S);
+      var qh = ql.length * 29 * S * 1.45 + 36 * S;
+      items.push({ h: qh, draw: function (c, y) {
+        rr(c, qx, y, qw, qh, 14 * S); c.fillStyle = theme; c.fill();
+        c.font = '800 ' + (29 * S) + 'px ' + FONT; c.fillStyle = '#fff'; c.textBaseline = 'middle';
+        ql.forEach(function (ln, j) { c.fillText(ln, qx + 20 * S, y + qh / 2 + (j - (ql.length - 1) / 2) * 29 * S * 1.45); });
+        c.textBaseline = 'alphabetic';
+      } });
+      d.answers.forEach(function (text) {
+        mc.font = '600 ' + (26 * S) + 'px ' + FONT;
+        var lines = wrap(mc, 'A. ' + text, qw - 40 * S);
+        var h = lines.length * 26 * S * 1.5 + 30 * S;
+        items.push({ h: h + 14 * S, draw: function (c, y) {
+          var yy = y + 7 * S;
+          rr(c, qx, yy, qw, h, 14 * S); c.fillStyle = '#fff'; c.fill();
+          c.lineWidth = 3 * S; c.strokeStyle = theme; c.stroke();
+          c.font = '600 ' + (26 * S) + 'px ' + FONT; c.fillStyle = INK; c.textBaseline = 'middle';
+          lines.forEach(function (ln, j) { c.fillText(ln, qx + 20 * S, yy + h / 2 + (j - (lines.length - 1) / 2) * 26 * S * 1.5); });
+          c.textBaseline = 'alphabetic';
+        } });
+      });
+    }
+    /* ステップ割り：flow=箱ごと、compare=行ごと、qa=答えごと */
+    var steps = [];
+    if (d.type === 'flow') { for (var i = 0; i < items.length; i++) if (!items[i].arrow) steps.push(i); }
+    else { for (var j = 0; j < items.length; j++) steps.push(j); }
+    var totalH = titleH + items.reduce(function (a, it) { return a + it.h; }, 0) + 52 * S;
+    totalH = Math.min(Math.ceil(totalH), Math.round(1100 * S));
+    var frames = steps.map(function (lastIdx) {
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = totalH;
+      var c = cv.getContext('2d');
+      c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, totalH);
+      c.font = '800 ' + (40 * S) + 'px ' + FONT; c.fillStyle = theme; c.textBaseline = 'middle';
+      titleLines.forEach(function (ln, k) { c.fillText(ln, 40 * S, 44 * S + k * 40 * S * 1.3); });
+      c.fillRect(40 * S, 30 * S + titleLines.length * 40 * S * 1.3, 120 * S, 6 * S);
+      c.textBaseline = 'alphabetic';
+      var y = titleH;
+      for (var n = 0; n <= lastIdx; n++) { items[n].draw(c, y); y += items[n].h; }
+      c.font = '500 ' + (19 * S) + 'px ' + FONT; c.fillStyle = SUB; c.textAlign = 'right';
+      c.fillText('大阪副首都構想 応援サイト（非公式）', W - 40 * S, totalH - 16 * S);
+      c.textAlign = 'left';
+      return cv;
+    });
+    if (frames.length === 1) frames.push(frames[0]);
+    return { frames: frames, title: d.title };
+  }
+
+  function stopPreview() { if (state.timer) { clearTimeout(state.timer); state.timer = null; } }
+  function playPreview(frames) {
+    stopPreview();
+    canvas.width = frames[0].width; canvas.height = frames[0].height;
+    state.idx = 0;
+    function tick() {
+      var cv = frames[state.idx];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cv, 0, 0);
+      var last = state.idx === frames.length - 1;
+      state.idx = (state.idx + 1) % frames.length;
+      state.timer = setTimeout(tick, last ? 2400 : 1100);
+    }
+    tick();
+  }
+  function refreshPreview(msg) {
+    var r = buildFrames(800);
+    if (r.error) { setStatus(r.error); return null; }
+    state.frames = r.frames;
+    playPreview(r.frames);
+    if (msg) setStatus(msg);
+    return r;
+  }
+
+  function makeGifBlob() {
+    if (typeof window.__gifEncode !== 'function') return { error: 'GIFの生成部品が読み込めていません。ページを再読み込みしてから、もう一度お試しください。' };
+    var widths = [800, 640, 520];
+    for (var i = 0; i < widths.length; i++) {
+      var r = buildFrames(widths[i]);
+      if (r.error) return r;
+      var datas = r.frames.map(function (cv) { return cv.getContext('2d').getImageData(0, 0, cv.width, cv.height); });
+      datas.push(datas[datas.length - 1], datas[datas.length - 1]); /* 最終コマを長く見せる */
+      var blob = window.__gifEncode(datas, 110);
+      if (blob.size <= 750 * 1024 || i === widths.length - 1) return { blob: blob, width: widths[i], frames: datas.length };
+    }
+  }
+
+  /* 型の切り替え */
+  var typeBox = $('gm-type');
+  if (typeBox) typeBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-type]'); if (!b) return;
+    state.type = b.getAttribute('data-type');
+    Array.prototype.forEach.call(typeBox.querySelectorAll('[data-type]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $('gm-fields-flow').hidden = state.type !== 'flow';
+    $('gm-fields-compare').hidden = state.type !== 'compare';
+    $('gm-fields-qa').hidden = state.type !== 'qa';
+    refreshPreview();
+  });
+  /* 色の切り替え */
+  function markSwatches() {
+    var box = $('gm-swatches'); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-color]'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-color') === state.color ? 'true' : 'false'); });
+  }
+  var sw = $('gm-swatches');
+  if (sw) sw.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-color]'); if (!b) return;
+    state.color = b.getAttribute('data-color');
+    var ci = $('gm-color'); if (ci) ci.value = state.color;
+    markSwatches(); refreshPreview();
+  });
+  var colorInput = $('gm-color');
+  if (colorInput) colorInput.addEventListener('input', function () { state.color = colorInput.value; markSwatches(); refreshPreview(); });
+  /* 入力のたびにプレビューを更新（軽いデバウンス） */
+  var deb = null;
+  root.addEventListener('input', function (e) { if (e.target === colorInput) return; clearTimeout(deb); deb = setTimeout(function () { refreshPreview(); }, 450); });
+  var prevBtn = $('gm-preview-btn');
+  if (prevBtn) prevBtn.addEventListener('click', function () { refreshPreview('プレビューを再生しています。'); });
+
+  var saveBtn = $('gm-save');
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    setStatus('GIFを作っています…');
+    setTimeout(function () {
+      var r = makeGifBlob();
+      if (!r || r.error) { setStatus(r ? r.error : 'GIFを作れませんでした。'); return; }
+      downloadBlob(r.blob, 'osaka-fukushuto-zukai.gif');
+      setStatus('GIFを保存しました（幅' + r.width + 'px／' + r.frames + 'コマ／約' + Math.round(r.blob.size / 1024) + 'KB）。');
+    }, 30);
+  });
+  var xBtn = $('gm-x-share');
+  if (xBtn) xBtn.addEventListener('click', function () {
+    setStatus('GIFを作っています…');
+    setTimeout(function () {
+      var r = makeGifBlob();
+      if (!r || r.error) { setStatus(r ? r.error : 'GIFを作れませんでした。'); return; }
+      var d = collect();
+      var text = (typeof toolPostText === 'function')
+        ? toolPostText('図解GIFメーカー', '「' + (d.title || '図解') + '」の図解GIFを作りました。', ITEM_SHARE_BASE + '#tool-gifmaker')
+        : '図解GIFを作りました #大阪副首都構想 #都構想';
+      shareBlobOrFallback(r.blob, 'osaka-fukushuto-zukai.gif', text, {
+        onShared: function () { setStatus('共有シートを開きました。GIFと投稿文が入った状態で開きます。'); },
+        fallback: function () {
+          downloadBlob(r.blob, 'osaka-fukushuto-zukai.gif');
+          if (typeof copyTextAuto === 'function') copyTextAuto(text);
+          if (typeof xIntentUrl === 'function') window.open(xIntentUrl(text, ''), '_blank');
+          setStatus('GIFを保存し、投稿文をコピーしてXの投稿画面を開きました。保存したGIFを添付して、投稿文を貼り付けて投稿してください。');
+        }
+      });
+    }, 30);
+  });
+
+  refreshPreview();
 })();
 </script>
 <script>
@@ -6808,6 +7169,6 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=1038"></script>
+    <script src="seasonal.js?v=1048"></script>
 </body>
 </html>

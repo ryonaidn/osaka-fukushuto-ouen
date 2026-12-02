@@ -1325,7 +1325,7 @@
 ;
 /* サイト内検索の索引データ（v8.38で index.html のインライン実装から分離）。
    全ページ共通ヘッダーの検索窓（site-search.js）が、入力開始時に遅延読み込みします。 */
-window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html"};
+window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html", "numbers": "assets/numbers.html", "numbers-suido": "assets/numbers.html", "numbers-okane": "assets/numbers.html", "numbers-jumin": "assets/numbers.html", "numbers-expo": "assets/numbers.html", "numbers-yonku": "assets/numbers.html", "kyotei": "assets/kyotei.html", "kyotei-items": "assets/kyotei.html", "kyotei-flow": "assets/kyotei.html", "kyotei-links": "assets/kyotei.html"};
 window.SITE_SEARCH_INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1375,7 +1375,16 @@ window.SITE_SEARCH_INDEX = [
 { label: '構想以外の誤解：万博は大赤字だった？', keys: '万博 赤字 黒字 運営費 収支 EXPO 博覧会協会 建設費', target: 'other-claim-1'},
 { label: '構想以外の誤解：IRで治安悪化・依存症が増える？', keys: 'IR カジノ 治安 依存症 ギャンブル 入場料 入場回数 マイナンバー 警察 懸念', target: 'other-claim-2'},
 { label: '構想以外の誤解：夢洲のインフラ費は全部税金？', keys: '夢洲 インフラ 整備費 税金 地下鉄 中央線 延伸 事業者 負担', target: 'other-claim-3'},
-{ label: 'Q&A：IR（カジノ）の収入が前提で大丈夫？', keys: 'IR カジノ 収入 前提 納付金 財政試算', target: 'qa'}
+{ label: 'Q&A：IR（カジノ）の収入が前提で大丈夫？', keys: 'IR カジノ 収入 前提 納付金 財政試算', target: 'qa'},
+{ label: '数字で見る大阪（数字と出典のまとめ）', keys: '数字 データ 出典 統計 グラフ 数字で見る まとめ', target: 'numbers'},
+{ label: '水道管の数字（老朽化率52.3%・事故0.9件）', keys: '水道 水道管 老朽化 経年化 事故 漏水 料金 古い', target: 'numbers-suido'},
+{ label: 'お金の数字（財政調整75.1%・財産・初期コスト624億円）', keys: '財政調整 75.1 財産 承継 市債 借金 初期コスト 624億 1340億 税源 配分 お金', target: 'numbers-okane'},
+{ label: '過去2回の住民投票の数字（賛否と投票率）', keys: '住民投票 結果 票数 賛成 反対 投票率 2015 2020 差 僅差', target: 'numbers-jumin'},
+{ label: '大阪・関西万博2025の数字（来場者・経済波及効果）', keys: '万博 来場者 経済波及効果 黒字 収支 2902万 EXPO', target: 'numbers-expo'},
+{ label: '4つの特別区の数字（人口・議員定数・職員）', keys: '特別区 人口 定数 議員 職員 区割り 淀川区 北区 中央区 天王寺区 何人', target: 'numbers-yonku'},
+{ label: '協定書案の読み解き（全35ページをやさしく解説）', keys: '協定書案 読み解き 解説 法定協議会 35ページ 協定書 中身', target: 'kyotei'},
+{ label: '協定書案の8つの項目（区割り・設置の日・定数・本庁舎・事務分担・財政調整・財産）', keys: '協定書 項目 名称 区域 設置日 設置の日 定数 本庁舎 事務所 事務分担 税源 財産 債務 その他 副首都の姿', target: 'kyotei-items'},
+{ label: '協定書案の一次資料（大阪市公式・原文PDF）', keys: '協定書 一次資料 原文 PDF 大阪市公式 法定協議会 資料', target: 'kyotei-links'}
 ];
 ;
 /* チャット窓口（チャットで質問）の知識ベース
