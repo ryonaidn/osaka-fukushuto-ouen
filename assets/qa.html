@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=838" />
+    <link rel="stylesheet" href="site.css?v=848" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -157,6 +157,10 @@
               <button type="button" class="qachat-chip" data-q="誰が投票できるの？">誰が投票できるの？</button>
             </div>
           </div>
+        </div>
+        <div class="qachat-share">
+          <p class="qachat-share-title">チャット窓口を広める</p>
+          <div class="share-row" id="qachat-share-row"></div>
         </div>
         <p class="note-small">入力した質問が外部に送信されることはありません（処理はすべて端末の中です）。答えられなかった質問は質問箱から送ってもらえたら、後日お答えします。</p>
       </section>
@@ -1465,6 +1469,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月2日 ― v8.48：「チャットで質問」の窓口も広められるようにしました。窓口のセクションに、Xで投稿する／LINEで送る／URLをコピーのシェア行を追加しました（リンクはチャット窓口へのアンカー、投稿文はチャット窓口の紹介＋共通ハッシュタグ入り）。あわせて、チャットの各回答にも「Xで投稿する」「文面をコピー」を付け、質問と答えの要旨をそのまま投稿文にできるようにしました</li>
                         <li>2026年12月2日 ― v8.38：サイト内検索の検索窓を、全ページ共通ヘッダーの直下（SNSリンクのすぐ下＝上から3段目）へ移しました。これまでトップページの中ほどにだけあった検索窓が、全14ページの同じ位置から使えるようになりました。検索の索引データは、入力が始まった時点で読み込む方式にして、ページの初期表示が重くならないようにしています</li>
                         <li>2026年12月2日 ― v8.28：新区分『大阪副首都構想以外の誤解』に3件追加しました（全4件）。『万博は大赤字だったのでは？』（運営収支は協会公表で320億〜370億円の黒字見通し。建設費とは別枠組みで、最終確定は精算後）／『IRができると、治安が悪化したり、ギャンブル依存が増えたりするのでは？』（入場料6,000円・入場回数制限・本人確認など、IR整備法と府市の計画で決まっている対策を公式資料で確認）／『夢洲のインフラ整備費は、全部税金なのでは？』（国・大阪市・鉄道事業者・IR事業者の負担の切り分けを大阪府の公表資料で確認）。あわせて、トップページのサイト内検索でも、この新区分の項目が検索できるようにしました（検索結果から各項目へ直接たどれる）</li>
                         <li>2026年12月2日 ― v8.18：Q&amp;A全105項目のうち、図解GIF・関連動画のどちらも無かった残り15項目（図書館の貸し借り／IR収入が前提か／外国籍住民の投票権／改革効果額の内訳／イノベーションでの解決／自民党の立場／副首都整備の国費／名称変更の抱き合わせ／大阪会議／総合区／政令市プラン／特別市／2020年の対案／本庁舎と中之島庁舎／周辺市と特別区）に、内容に合う図解GIFを15点新規制作して回答内に埋め込みました。これでQ&amp;A全105項目に図解GIFまたは関連動画が入りました（図解GIFは全49点、保管庫にも登録）</li>
@@ -1683,7 +1688,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v8.38</p>
+        <p class="version">バージョン v8.48</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1879,6 +1884,7 @@
           quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
           checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
           qa: ['Q&A', '💡', '応援サイト（非公式）でQ&Aを公開中！', 'Q&Aはこちら'],
+          chat: ['チャット窓口', '💭', '応援サイト（非公式）で、質問にその場で答えるチャット窓口を公開中！', 'チャット窓口はこちら'],
           kawaranai: ['変わらないこと', '✅', '応援サイト（非公式）で「変わらないこと」を公開中！', '「変わらないこと」はこちら'],
           myward: ['わたしの区', '🏠', '応援サイト（非公式）で「わたしの区はどうなる？」を公開中！', '「わたしの区」はこちら'],
           vision: ['ビジョン', '🌱', '応援サイト（非公式）で、3つのビジョンを公開中！', 'ビジョンはこちら'],
@@ -3059,6 +3065,13 @@ head.appendChild(wrap);
           b.addEventListener('click', function () { ask(question); });
           return b;
         }
+        /* v8.48：回答ごとのシェア文（質問と答えの要旨＋詳しい項目へのリンク＋共通ハッシュタグ。
+           Xの上限に収まるよう、既存の fitForX で自動調整します） */
+        function answerShareText(entry) {
+          var url = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/qa.html' + (entry.link || '#qachat');
+          var joined = ['チャットで質問💭 大阪副首都構想 応援サイト（非公式）', 'Q：' + entry.q, 'A：' + entry.a, 'くわしくはこちら👇', url, POST_HASHTAGS].join('\n');
+          return (typeof fitForX === 'function') ? fitForX(joined) : joined;
+        }
         function showAnswer(entry) {
           addBotMsg(function (div) {
             var p = document.createElement('p');
@@ -3069,6 +3082,21 @@ head.appendChild(wrap);
             a.href = entry.link;
             a.textContent = '詳しくは「' + entry.label + '」へ →';
             div.appendChild(a);
+            /* v8.48：この回答を広める（Xで投稿する／文面をコピー） */
+            if (typeof ICON_X !== 'undefined' && typeof makeCaptionCopyButton === 'function') {
+              var shareText = answerShareText(entry);
+              var row = document.createElement('div');
+              row.className = 'share-row small qachat-answer-share';
+              var xa = document.createElement('a');
+              xa.className = 'share-btn x';
+              xa.target = '_blank';
+              xa.rel = 'noopener';
+              xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText);
+              xa.innerHTML = ICON_X + '<span>Xで投稿する</span>';
+              row.appendChild(xa);
+              row.appendChild(makeCaptionCopyButton(shareText));
+              div.appendChild(row);
+            }
           });
         }
         function showFallback(ranked) {
@@ -3155,6 +3183,49 @@ head.appendChild(wrap);
             chip.addEventListener('click', function () { ask(chip.getAttribute('data-q') || chip.textContent); });
           });
         }
+      })();
+    </script>
+<script>
+      /* ========= v8.48：チャット窓口を広める（セクション単位のシェア） =========
+         全ページ共通フッターの「このページを広める」と同じ3点セット
+         （Xで投稿する／LINEで送る／URLをコピー）を、チャット窓口の
+         セクションにも付けました。投稿文は既存の6行形式で、リンクは
+         チャット窓口へのアンカー（#qachat）です。 */
+      (function () {
+        var row = document.getElementById('qachat-share-row');
+        if (!row || typeof contentPostText !== 'function') return;
+        var url = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/qa.html#qachat';
+        var text = contentPostText('chat', 'チャットで質問すると、サイトの内容からその場で答えが返ってきます。', url);
+        var LINE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.5-9.4 7.9 0 3.9 3.6 7.2 8.5 7.7.3 0 .8.2.9.6l.3 1.2c.1.4.5.5.8.2 2.7-2.2 5.3-5.2 5.3-8.7 0-4.4-4.2-7.9-9.4-7.9z"/></svg>';
+        var xa = document.createElement('a');
+        xa.className = 'share-btn x';
+        xa.target = '_blank';
+        xa.rel = 'noopener';
+        xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+        xa.innerHTML = ICON_X + '<span>Xで投稿する</span>';
+        row.appendChild(xa);
+        var la = document.createElement('a');
+        la.className = 'share-btn line';
+        la.target = '_blank';
+        la.rel = 'noopener';
+        la.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
+        la.innerHTML = LINE_SVG + '<span>LINEで送る</span>';
+        row.appendChild(la);
+        var cp = document.createElement('button');
+        cp.type = 'button';
+        cp.className = 'share-btn copy';
+        cp.innerHTML = ICON_LINK + '<span>URLをコピー</span>';
+        cp.addEventListener('click', function () {
+          if (typeof copyTextAuto === 'function') copyTextAuto(url);
+          var label = cp.querySelector('span');
+          cp.classList.add('copied');
+          if (label) label.textContent = 'コピーしました';
+          setTimeout(function () {
+            cp.classList.remove('copied');
+            if (label) label.textContent = 'URLをコピー';
+          }, 2000);
+        });
+        row.appendChild(cp);
       })();
     </script>
 <script>
@@ -3361,10 +3432,10 @@ head.appendChild(wrap);
   }
 })();
 </script>
-<script src="seasonal.js?v=838"></script>
-<script src="page-share.js?v=838"></script>
-<script src="bookmark-hint.js?v=838"></script>
-<script src="gururin-hunt.js?v=838"></script>
-<script src="site-search.js?v=838"></script>
+<script src="seasonal.js?v=848"></script>
+<script src="page-share.js?v=848"></script>
+<script src="bookmark-hint.js?v=848"></script>
+<script src="gururin-hunt.js?v=848"></script>
+<script src="site-search.js?v=848"></script>
 </body>
 </html>

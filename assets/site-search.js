@@ -23,7 +23,7 @@
     if (loadPromise) return loadPromise;
     loadPromise = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = base + 'search-index.js?v=838';
+      s.src = base + 'search-index.js?v=848';
       s.onload = function () { resolve(); };
       s.onerror = function () { resolve(); };
       document.head.appendChild(s);
