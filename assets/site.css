@@ -1814,6 +1814,40 @@
         .topnav .navlink-break[aria-current="page"]:hover { background: #a85a1e; color: #fff; }
       }
 
+      /* 対案の穴タブ（v10.08）：対案の検証ページへの導線を、他のタブより目立たせる */
+      .topnav .navlink.nav-taian {
+        font-weight: 800; color: #7a4a00;
+        background: #fdeec9; box-shadow: inset 0 0 0 2px #d99a00;
+      }
+      .topnav .navlink.nav-taian:hover { background: #fbe3a1; color: #7a4a00; }
+      .topnav .navlink.nav-taian[aria-current="page"] { background: var(--blue); color: #fff; box-shadow: 0 0 0 2.5px var(--yellow), 0 4px 14px rgba(0, 105, 58, 0.4); }
+      .topnav .navlink.nav-taian[aria-current="page"]:hover { background: var(--blue); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .topnav .navlink.nav-taian { background: #4a3a10; color: #ffd968; box-shadow: inset 0 0 0 2px #a87f14; }
+        .topnav .navlink.nav-taian:hover { background: #5a4714; color: #ffd968; }
+        .topnav .navlink.nav-taian[aria-current="page"] { background: #4e7d15; color: #fff; }
+        .topnav .navlink.nav-taian[aria-current="page"]:hover { background: #4e7d15; color: #fff; }
+      }
+      /* 対案の穴：タイトル帯の強調（v10.08）。帯は青地に白文字で、コントラストは既存のタイトル帯と同じ */
+      .taian-band-title { font-size: clamp(1.9rem, 5.4vw, 2.55rem); letter-spacing: 0.02em; }
+      /* トップの対案リンクカード（v10.08） */
+      .taian-callout { border: 2px solid var(--orange); border-top: 6px solid var(--orange); }
+      .taian-callout h2 { font-size: 1.45rem; }
+      /* タウンミーティングのまとめ（アコーディオン、v10.08） */
+      .tm-detail {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 2px 16px 10px; margin-top: 12px;
+      }
+      .tm-detail summary {
+        cursor: pointer; font-weight: 700; color: var(--ink); padding: 10px 2px;
+        font-family: "M PLUS Rounded 1c", sans-serif; font-size: 1rem; min-height: 2.25rem;
+      }
+      .tm-detail summary:hover { text-decoration: underline; }
+      .tm-detail h4 { margin: 14px 0 6px; font-size: 1.02rem; }
+      .tm-detail p { margin: 0 0 10px; }
+      .tm-detail ul { margin: 0 0 10px; padding-left: 1.3em; }
+      .tm-detail li { margin: 4px 0; }
+
       /* 休憩室ページ専用テーマ（v3.69）：柔らかい暖色の小部屋。タイトル帯・見出しも専用色にする */
       body.page-break {
         --blue: #a34d14;
