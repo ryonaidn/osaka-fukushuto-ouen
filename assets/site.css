@@ -1209,6 +1209,9 @@
       .qachat-share-title { font-weight: 700; margin: 0; }
       .qachat-share .share-row { margin-top: 8px; }
       .qachat-answer-share { margin-top: 10px; }
+      /* v8.58：小さい項目単位のシェア行 */
+      .item-share-row { margin-top: 12px; }
+      article.news-item[id], .kaiken-clip[id], .kawaranai-card[id] { scroll-margin-top: 14px; }
       .qachat-suggest { padding: 12px 16px 4px; border-top: 1px solid var(--line); }
       .qachat-suggest-label { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
       .qachat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
