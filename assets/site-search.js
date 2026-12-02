@@ -2,7 +2,9 @@
    検索窓は全ページ共通ヘッダーの直下（SNSリンクのすぐ下＝上から3段目）にあります。
    索引データ（search-index.js）は、入力欄にフォーカス／入力が始まった時点で
    遅延読み込みし、初期表示を重くしないようにしています。
-   結果のリンク先・絞り込みの挙動は、従来のトップページ実装と同じです。 */
+   結果のリンク先・絞り込みの挙動は、従来のトップページ実装と同じです。
+   v8.68：サイト内検索を優先し、ヒットが0件のときにだけ、案内の中に
+   「Googleでこのサイト内を検索する」ボタン（外部リンク）を出します。 */
 (function () {
   var input = document.getElementById('site-search-input');
   var box = document.getElementById('search-results');
@@ -23,7 +25,7 @@
     if (loadPromise) return loadPromise;
     loadPromise = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = base + 'search-index.js?v=858';
+      s.src = base + 'search-index.js?v=868';
       s.onload = function () { resolve(); };
       s.onerror = function () { resolve(); };
       document.head.appendChild(s);
@@ -44,8 +46,16 @@
     if (!hits.length) {
       var none = document.createElement('span');
       none.className = 'sr-none';
-      none.textContent = '見つかりませんでした。別の言葉で試してみてください。';
+      none.textContent = 'サイト内検索では見つかりませんでした。別の言葉で試すか、Googleでも探せます。';
       box.appendChild(none);
+      /* ヒットが無いときにだけ出すGoogle導線：このサイト内に絞ったGoogle検索を新しいタブで開きます */
+      var g = document.createElement('a');
+      g.className = 'sr-google';
+      g.href = 'https://www.google.com/search?q=' + encodeURIComponent('site:ryonaidn.github.io/osaka-fukushuto-ouen ' + q);
+      g.target = '_blank';
+      g.rel = 'noopener noreferrer';
+      g.textContent = 'Googleでこのサイト内を検索する';
+      box.appendChild(g);
     }
     hits.forEach(function (e) {
       var a = document.createElement('a');

@@ -1495,6 +1495,9 @@
       .search-results a { display: block; padding: 10px 14px; background: var(--surface-2); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 500; }
       .search-results a:hover { background: var(--sky); }
       .search-results .sr-none { color: var(--ink-soft); padding: 6px 2px; }
+      /* v8.68：ヒット0件のときにだけ出すGoogle検索ボタン（サイト内検索の案内の中） */
+      .search-results a.sr-google { background: var(--green); border: 2px solid var(--green); color: #fff; font-weight: 700; text-align: center; }
+      .search-results a.sr-google:hover { background: var(--green); opacity: 0.88; }
       /* v8.38：ヘッダー直下の検索窓（全ページ共通・上から3段目） */
       .site-search-head { margin-top: 16px; margin-bottom: 22px; }
       .summary30 { background: #eef6e0; border: 2px solid var(--green); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 30px; }
