@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=1099" />
+    <link rel="stylesheet" href="site.css?v=1109" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -153,6 +153,7 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#numbers-map">データマップ</a>
         <a href="#numbers-suido">水道管の数字</a>
         <a href="#numbers-okane">お金の数字</a>
         <a href="#numbers-jumin">住民投票の数字</a>
@@ -170,6 +171,103 @@
           <p>副首都構想まわりの主な数字を、出典つきでまとめました。載せているのは、公表資料で確認できた数字だけです。</p>
         </div>
 </section>
+<section id="numbers-map">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">データマップ</span>
+          <h2>大阪のデータマップ</h2>
+          <p>大阪市24区の地図で、特別区の区割りと区ごとの数字を切り替えて見られます。区をタップすると、その区の要点が出ます。</p>
+        </div>
+        <div class="map-layers" role="group" aria-label="表示するデータを選ぶ">
+          <button type="button" class="map-layer-btn is-active" data-layer="kuwari">特別区の区割り</button>
+          <button type="button" class="map-layer-btn" data-layer="pop">人口</button>
+          <button type="button" class="map-layer-btn" data-layer="elderly">高齢化率</button>
+          <button type="button" class="map-layer-btn" data-layer="kids">子ども割合</button>
+        </div>
+        <div class="map-wrap">
+          <svg id="ward-map" viewBox="0 0 800 695" role="group" aria-label="大阪市24区の地図"><path class="ward-path" data-ward="北区" d="M481,289L508,290L522,296L547,295L558,286L560,268L545,238L557,212L554,198L547,188L536,184L474,190L409,235L424,254L439,263L445,258L452,258L453,253L460,252L456,266L461,286L447,295L431,320L472,291L481,289Z" fill="#54B07A" tabindex="0" role="button" aria-label="北区の要点を見る"><title>北区</title></path><path class="ward-path" data-ward="都島区" d="M536,184L549,190L557,206L556,217L545,238L561,272L560,282L552,293L561,296L598,279L596,274L600,274L605,254L602,230L608,230L617,218L587,173L570,135L559,138L549,146L536,184Z" fill="#54B07A" tabindex="0" role="button" aria-label="都島区の要点を見る"><title>都島区</title></path><path class="ward-path" data-ward="福島区" d="M372,310L389,316L402,336L425,326L447,295L461,286L456,266L460,252L453,253L452,258L445,258L439,263L424,254L409,235L370,263L378,274L374,279L377,292L372,310Z" fill="#54B07A" tabindex="0" role="button" aria-label="福島区の要点を見る"><title>福島区</title></path><path class="ward-path" data-ward="此花区" d="M268,423L287,415L303,402L333,363L402,336L389,316L372,310L377,292L374,279L378,274L370,263L300,303L240,327L246,339L199,357L198,361L204,355L204,367L201,368L208,373L209,370L229,364L235,374L230,381L231,400L253,392L259,384L251,400L228,409L221,446L227,443L233,416L241,413L237,440L242,438L247,426L243,438L249,424L259,430L268,423ZM111,415L92,444L111,478L152,481L154,485L191,438L176,426L112,414L113,411L133,414L113,410L111,415ZM207,392L204,391L206,381L185,364L139,384L140,380L136,404L207,418L211,392L207,392ZM0,562L7,576L18,566L21,569L24,566L21,568L17,565L67,519L47,537L31,519L39,509L1,556L0,562ZM176,415L179,414L176,415ZM174,422L172,423L174,422ZM195,363L200,367L195,359L195,363Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="此花区の要点を見る"><title>此花区</title></path><path class="ward-path" data-ward="中央区" d="M549,390L553,356L557,353L594,358L598,307L602,296L598,279L559,296L552,293L522,296L508,290L481,289L479,380L493,401L523,404L525,389L549,390Z" fill="#EE7623" tabindex="0" role="button" aria-label="中央区の要点を見る"><title>中央区</title></path><path class="ward-path" data-ward="西区" d="M385,365L409,388L447,376L479,380L481,289L472,291L425,326L370,348L385,365Z" fill="#EE7623" tabindex="0" role="button" aria-label="西区の要点を見る"><title>西区</title></path><path class="ward-path" data-ward="港区" d="M342,464L353,459L383,410L400,392L409,388L372,353L370,348L333,363L303,402L259,430L264,433L267,443L257,447L258,452L264,453L261,451L265,449L268,454L264,449L268,446L281,455L294,449L303,456L298,454L287,459L301,466L315,460L323,464L308,469L315,473L333,465L334,467L342,464ZM263,437L264,443L263,437ZM271,453L268,451L275,455L271,453Z" fill="#EE7623" tabindex="0" role="button" aria-label="港区の要点を見る"><title>港区</title></path><path class="ward-path" data-ward="大正区" d="M332,543L352,549L377,543L400,536L412,524L422,496L423,452L433,419L432,399L428,383L407,388L398,394L380,414L353,459L334,467L337,480L324,485L328,509L341,509L344,531L328,524L328,541L332,543ZM334,481L333,475L334,481Z" fill="#EE7623" tabindex="0" role="button" aria-label="大正区の要点を見る"><title>大正区</title></path><path class="ward-path" data-ward="天王寺区" d="M523,401L519,438L516,438L510,460L547,470L556,467L569,453L594,358L557,353L553,356L549,392L525,389L523,401Z" fill="#F0C631" tabindex="0" role="button" aria-label="天王寺区の要点を見る"><title>天王寺区</title></path><path class="ward-path" data-ward="浪速区" d="M510,460L516,438L519,438L523,404L493,401L481,380L448,376L430,381L433,414L430,433L443,425L443,444L451,438L460,438L489,453L510,460Z" fill="#EE7623" tabindex="0" role="button" aria-label="浪速区の要点を見る"><title>浪速区</title></path><path class="ward-path" data-ward="西淀川区" d="M199,273L211,295L232,307L240,327L287,309L329,288L408,236L354,165L339,156L319,151L327,179L321,192L274,215L255,238L217,254L199,273Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="西淀川区の要点を見る"><title>西淀川区</title></path><path class="ward-path" data-ward="淀川区" d="M319,148L319,151L339,156L354,165L408,236L468,193L479,189L502,188L496,141L498,124L510,92L488,80L489,72L474,66L471,69L460,67L441,82L441,90L431,116L413,124L396,138L395,144L386,145L360,134L339,131L326,134L319,148Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="淀川区の要点を見る"><title>淀川区</title></path><path class="ward-path" data-ward="東淀川区" d="M511,92L498,124L496,141L502,188L535,185L547,148L559,138L572,134L593,137L619,134L638,129L651,121L660,109L667,69L679,56L671,45L648,44L646,28L647,30L649,20L643,14L649,18L649,8L642,2L631,0L620,8L613,29L591,36L580,54L588,63L576,77L568,80L559,76L550,76L549,71L543,72L534,76L517,91L511,92Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="東淀川区の要点を見る"><title>東淀川区</title></path><path class="ward-path" data-ward="東成区" d="M586,392L668,398L669,383L684,384L688,345L671,343L657,335L620,330L615,325L616,332L596,331L594,365L586,392Z" fill="#F0C631" tabindex="0" role="button" aria-label="東成区の要点を見る"><title>東成区</title></path><path class="ward-path" data-ward="生野区" d="M646,395L585,393L566,458L599,493L607,485L629,488L630,497L633,496L654,516L659,515L654,505L655,496L658,496L658,475L681,476L679,451L683,452L683,441L675,441L672,430L687,430L689,421L683,421L681,404L668,401L665,397L646,395Z" fill="#F0C631" tabindex="0" role="button" aria-label="生野区の要点を見る"><title>生野区</title></path><path class="ward-path" data-ward="旭区" d="M580,135L570,135L587,173L617,218L625,209L636,203L687,205L688,196L701,194L688,168L679,166L677,162L662,167L661,144L656,136L678,122L680,114L677,102L666,87L659,112L647,125L612,136L593,137L580,135Z" fill="#54B07A" tabindex="0" role="button" aria-label="旭区の要点を見る"><title>旭区</title></path><path class="ward-path" data-ward="城東区" d="M688,340L695,308L688,311L673,309L678,205L636,203L625,209L608,230L602,230L604,258L600,274L596,274L602,296L598,307L596,331L616,332L615,325L620,330L657,335L671,343L688,345L688,340Z" fill="#54B07A" tabindex="0" role="button" aria-label="城東区の要点を見る"><title>城東区</title></path><path class="ward-path" data-ward="鶴見区" d="M698,308L707,309L711,305L719,309L716,304L728,307L738,301L749,276L746,274L771,260L771,254L786,249L772,233L793,235L800,206L784,210L770,210L761,220L757,217L762,192L756,179L749,174L748,177L746,173L747,182L750,183L747,186L751,192L747,197L724,196L732,213L723,213L722,228L708,228L701,194L688,196L687,205L678,205L673,309L688,311L698,308Z" fill="#54B07A" tabindex="0" role="button" aria-label="鶴見区の要点を見る"><title>鶴見区</title></path><path class="ward-path" data-ward="阿倍野区" d="M480,551L488,547L517,557L517,579L540,581L564,521L565,499L570,501L582,473L566,458L556,467L547,470L515,461L500,504L477,545L476,550L480,551Z" fill="#F0C631" tabindex="0" role="button" aria-label="阿倍野区の要点を見る"><title>阿倍野区</title></path><path class="ward-path" data-ward="住之江区" d="M299,611L322,610L449,657L461,604L456,603L467,553L434,560L432,549L416,539L407,530L395,539L357,548L346,548L328,541L328,548L325,548L328,548L327,558L324,558L327,559L325,574L311,573L306,546L311,546L306,545L306,543L276,555L279,554L280,558L275,559L274,556L274,561L271,561L275,562L275,565L271,566L275,567L275,571L272,571L276,572L276,575L271,575L271,581L280,585L280,593L260,593L258,574L250,570L250,601L294,601L294,611L299,611ZM166,533L172,523L191,522L215,501L223,510L200,530L209,543L241,544L246,559L279,550L308,534L300,485L278,478L278,475L252,480L228,472L193,487L191,492L182,491L172,497L169,495L172,497L172,523L166,533ZM144,534L175,564L180,572L179,576L185,596L181,601L185,596L230,596L231,601L241,601L237,601L237,594L241,593L234,568L192,569L184,563L175,563L144,534ZM191,488L191,491L191,488Z" fill="#EE7623" tabindex="0" role="button" aria-label="住之江区の要点を見る"><title>住之江区</title></path><path class="ward-path" data-ward="住吉区" d="M492,692L496,695L508,693L560,663L559,621L563,606L533,606L534,592L540,581L517,579L517,557L488,547L477,553L467,553L456,603L461,604L449,657L476,665L492,692Z" fill="#F0C631" tabindex="0" role="button" aria-label="住吉区の要点を見る"><title>住吉区</title></path><path class="ward-path" data-ward="東住吉区" d="M534,592L533,606L563,606L559,621L560,663L572,656L576,662L582,664L585,677L583,665L589,656L589,647L625,644L626,606L617,606L617,546L626,546L626,519L639,504L633,496L630,497L629,488L607,485L601,489L600,493L582,473L570,501L565,499L562,528L534,592Z" fill="#F0C631" tabindex="0" role="button" aria-label="東住吉区の要点を見る"><title>東住吉区</title></path><path class="ward-path" data-ward="平野区" d="M625,647L626,660L641,661L644,658L645,662L679,661L690,663L691,657L699,659L702,673L706,679L705,691L712,692L711,672L714,670L711,669L714,669L714,665L730,668L731,665L739,665L739,639L744,639L744,632L751,631L751,628L762,624L761,607L753,607L747,596L728,597L730,586L724,586L719,576L720,590L716,590L706,590L702,582L683,577L684,555L688,561L695,561L724,573L726,550L729,541L727,526L723,526L723,513L704,511L703,497L694,497L693,486L681,487L681,476L658,475L658,496L655,496L654,505L659,515L651,515L639,504L626,519L626,546L617,546L617,606L626,606L625,647Z" fill="#F0C631" tabindex="0" role="button" aria-label="平野区の要点を見る"><title>平野区</title></path><path class="ward-path" data-ward="西成区" d="M430,433L423,452L422,497L414,521L407,530L416,539L432,549L434,560L461,553L477,553L477,545L500,504L515,461L489,453L460,438L451,438L443,444L443,425L430,433Z" fill="#EE7623" tabindex="0" role="button" aria-label="西成区の要点を見る"><title>西成区</title></path><text class="ward-label" x="489" y="258">北区</text><text class="ward-label" x="572" y="224">都島区</text><text class="ward-label" x="416" y="280">福島区</text><text class="ward-label" x="266" y="376">此花区</text><text class="ward-label" x="544" y="339">中央区</text><text class="ward-label" x="428" y="348">西区</text><text class="ward-label" x="309" y="439">港区</text><text class="ward-label" x="372" y="482">大正区</text><text class="ward-label" x="562" y="417">天王寺区</text><text class="ward-label" x="474" y="424">浪速区</text><text class="ward-label" x="282" y="241">西淀川区</text><text class="ward-label" x="419" y="130">淀川区</text><text class="ward-label" x="592" y="77">東淀川区</text><text class="ward-label" x="635" y="358">東成区</text><text class="ward-label" x="653" y="454">生野区</text><text class="ward-label" x="646" y="153">旭区</text><text class="ward-label" x="638" y="293">城東区</text><text class="ward-label" x="737" y="235">鶴見区</text><text class="ward-label" x="526" y="519">阿倍野区</text><text class="ward-label" x="378" y="563">住之江区</text><text class="ward-label" x="504" y="619">住吉区</text><text class="ward-label" x="590" y="574">東住吉区</text><text class="ward-label" x="695" y="593">平野区</text><text class="ward-label" x="449" y="491">西成区</text></svg>
+        </div>
+        <div class="map-legend" id="map-legend"></div>
+        <div class="map-info" id="map-info" aria-live="polite"><p>区をタップすると、その区の要点がここに出ます。</p></div>
+        <p class="map-source">人口・世帯数・年齢構成は、大阪市「住民基本台帳人口（令和8年9月末日現在）行政区別・男女別・5歳階級別人口及び世帯数」に基づきます。高齢化率は65歳以上人口の割合、子ども割合は15歳未満人口の割合で、いずれも同資料から計算しました。区の境界は、国土交通省「国土数値情報（行政区域データ、2024年）」の境界を簡略化して表示しています。</p>
+      </section>
+<script>
+(function () {
+  'use strict';
+  var STATS = {"北区": {"sp": "北区", "pop": 144409, "elderly": 17.5, "kids": 10.0, "hh": 92663}, "都島区": {"sp": "北区", "pop": 108148, "elderly": 24.0, "kids": 10.1, "hh": 63237}, "福島区": {"sp": "北区", "pop": 83004, "elderly": 18.2, "kids": 11.3, "hh": 48338}, "此花区": {"sp": "淀川区", "pop": 64145, "elderly": 27.0, "kids": 10.2, "hh": 35862}, "中央区": {"sp": "中央区", "pop": 120987, "elderly": 14.2, "kids": 9.7, "hh": 80326}, "西区": {"sp": "中央区", "pop": 113620, "elderly": 14.6, "kids": 10.7, "hh": 72636}, "港区": {"sp": "中央区", "pop": 80911, "elderly": 25.7, "kids": 8.8, "hh": 48258}, "大正区": {"sp": "中央区", "pop": 61777, "elderly": 30.5, "kids": 8.9, "hh": 35583}, "天王寺区": {"sp": "天王寺区", "pop": 86142, "elderly": 19.5, "kids": 14.0, "hh": 46416}, "浪速区": {"sp": "中央区", "pop": 79483, "elderly": 15.1, "kids": 6.3, "hh": 60841}, "西淀川区": {"sp": "淀川区", "pop": 98852, "elderly": 24.4, "kids": 9.5, "hh": 56415}, "淀川区": {"sp": "淀川区", "pop": 189137, "elderly": 21.3, "kids": 8.8, "hh": 118087}, "東淀川区": {"sp": "淀川区", "pop": 174414, "elderly": 23.9, "kids": 8.7, "hh": 108425}, "東成区": {"sp": "天王寺区", "pop": 89397, "elderly": 22.7, "kids": 9.2, "hh": 54910}, "生野区": {"sp": "天王寺区", "pop": 127956, "elderly": 27.9, "kids": 8.9, "hh": 78515}, "旭区": {"sp": "北区", "pop": 91765, "elderly": 28.1, "kids": 10.2, "hh": 52712}, "城東区": {"sp": "北区", "pop": 171337, "elderly": 24.6, "kids": 11.0, "hh": 93416}, "鶴見区": {"sp": "北区", "pop": 111360, "elderly": 23.0, "kids": 12.8, "hh": 54409}, "阿倍野区": {"sp": "天王寺区", "pop": 113500, "elderly": 24.5, "kids": 12.4, "hh": 59875}, "住之江区": {"sp": "中央区", "pop": 117143, "elderly": 31.0, "kids": 9.2, "hh": 66708}, "住吉区": {"sp": "天王寺区", "pop": 153603, "elderly": 26.6, "kids": 10.3, "hh": 86759}, "東住吉区": {"sp": "天王寺区", "pop": 135300, "elderly": 26.9, "kids": 10.9, "hh": 75984}, "平野区": {"sp": "天王寺区", "pop": 186847, "elderly": 28.1, "kids": 9.8, "hh": 103689}, "西成区": {"sp": "中央区", "pop": 104298, "elderly": 33.4, "kids": 6.3, "hh": 74669}};
+  var KUWARI = { '中央区': '#EE7623', '北区': '#54B07A', '淀川区': '#A8CC3E', '天王寺区': '#F0C631' };
+  var GREENS = ['#e6f2e6', '#bfe0bf', '#8cc48c', '#57a05e', '#2e7d32'];
+  var LAYERS = {
+    pop: { breaks: [80000, 110000, 140000, 170000], labels: ['8万人未満', '8万〜11万人', '11万〜14万人', '14万〜17万人', '17万人以上'], fmt: function (v) { return v.toLocaleString('ja-JP') + '人'; } },
+    elderly: { breaks: [18, 22, 26, 30], labels: ['18％未満', '18〜22％', '22〜26％', '26〜30％', '30％以上'], fmt: function (v) { return v + '％'; } },
+    kids: { breaks: [8, 9.5, 11, 12.5], labels: ['8％未満', '8〜9.5％', '9.5〜11％', '11〜12.5％', '12.5％以上'], fmt: function (v) { return v + '％'; } }
+  };
+  var paths = Array.prototype.slice.call(document.querySelectorAll('.ward-path'));
+  var legend = document.getElementById('map-legend');
+  var info = document.getElementById('map-info');
+  var layerBtns = Array.prototype.slice.call(document.querySelectorAll('.map-layer-btn'));
+  var currentLayer = 'kuwari';
+  var selected = null;
+  function colorFor(layer, ward) {
+    var s = STATS[ward];
+    if (layer === 'kuwari') return KUWARI[s.sp];
+    var cfg = LAYERS[layer];
+    var v = s[layer];
+    var i = 0;
+    while (i < cfg.breaks.length && v >= cfg.breaks[i]) i++;
+    return GREENS[i];
+  }
+  function renderLegend() {
+    if (!legend) return;
+    var h = '';
+    if (currentLayer === 'kuwari') {
+      h = ['中央区', '北区', '淀川区', '天王寺区'].map(function (k) {
+        return '<span class="map-legend-item"><span class="map-chip" style="background:' + KUWARI[k] + '"></span>特別区 ' + k + '</span>';
+      }).join('');
+    } else {
+      var cfg = LAYERS[currentLayer];
+      h = cfg.labels.map(function (lb, i) {
+        return '<span class="map-legend-item"><span class="map-chip" style="background:' + GREENS[i] + '"></span>' + lb + '</span>';
+      }).join('');
+    }
+    legend.innerHTML = h;
+  }
+  function applyLayer(layer) {
+    currentLayer = layer;
+    layerBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-layer') === layer); });
+    paths.forEach(function (p) { p.setAttribute('fill', colorFor(layer, p.getAttribute('data-ward'))); });
+    renderLegend();
+    if (selected) renderInfo(selected);
+  }
+  function renderInfo(ward) {
+    var s = STATS[ward];
+    if (!s || !info) return;
+    info.innerHTML = '<div class="map-info-card"><h3>' + ward + '（特別区 ' + s.sp + '）</h3>'
+      + '<table class="myward-table">'
+      + '<tr><th>人口</th><td>' + s.pop.toLocaleString('ja-JP') + '人</td></tr>'
+      + '<tr><th>高齢化率（65歳以上）</th><td>' + s.elderly + '％</td></tr>'
+      + '<tr><th>子ども割合（15歳未満）</th><td>' + s.kids + '％</td></tr>'
+      + '<tr><th>世帯数</th><td>' + s.hh.toLocaleString('ja-JP') + '世帯</td></tr>'
+      + '</table>'
+      + '<p><a class="map-info-link" href="myward.html#' + ward + '">「あなたの区」で' + ward + 'のまとめを見る →</a></p></div>';
+  }
+  function select(ward) {
+    selected = ward;
+    paths.forEach(function (p) { p.classList.toggle('selected', p.getAttribute('data-ward') === ward); });
+    renderInfo(ward);
+  }
+  paths.forEach(function (p) {
+    var ward = p.getAttribute('data-ward');
+    p.addEventListener('click', function () { select(ward); });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(ward); }
+    });
+  });
+  layerBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyLayer(b.getAttribute('data-layer')); });
+  });
+  applyLayer('kuwari');
+})();
+</script>
 <section id="numbers-suido">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">水道</span>
@@ -285,6 +383,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月3日 ― v11.09：数字で見る大阪に「大阪のデータマップ」を追加しました（24区の地図で特別区の区割り・人口・高齢化率・子ども割合を切り替え表示でき、区をタップすると要点と「あなたの区」へのリンクが出ます。数字は大阪市の住民基本台帳人口・令和8年9月末日現在、境界は国土数値情報を簡略化）</li>
                         <li>2026年12月3日 ― v10.99：「あなたの区」ページを新設しました（24行政区ごとに、所属する特別区・本庁舎・窓口・住所表記の変化・観光スポットをまとめた区別カード）。ブログに「論点チェッカー」（関心別に事実・判定・関連Q&A・記事をまとめて表示）を追加し、トップページを「今日の大阪」の新聞スタイルに刷新しました</li>
                         <li>2026年12月3日 ― v10.89：「60秒でわかる」入門動画を制作し、トップページに「はじめての人へ ― 3ステップでわかる」を追加しました。隠れぐるりん探しの対象を16ページに広げ、ブログに記事一覧・動画一覧と記事ごとの関連Q&A・要点の太字強調を追加しました。あわせて全ページのリンク・素材の総点検を行い、参照切れがないことを確認しました</li>
                         <li>2026年12月3日 ― v10.79：サイトを再編しました。「特別区ごとの詳細」と「本庁舎と窓口の紹介」を応援ツールから「構想の中身・ヒストリー」のページへ移し、保管庫は独立ページにしてタブにも追加しました。公式情報のページは「報道・一次資料」「公式情報」「発信リンク集」の3つのセクションに分け、公式情報の中は公式サイト／アンケート・ご意見／公式SNSに分類しました</li>
@@ -357,7 +456,7 @@
                         <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
 <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
-                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1099／seasonal.js?v=1099）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
+                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1109／seasonal.js?v=1109）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.80：クリスマス期間（〜12月25日）の演出に、サンタとトナカイが画面の上の方をたまに横切って飛ぶ演出を追加しました。あわせて、雪の期間（クリスマス期間と2月4日〜2月末）には画面の隅に小さな雪だるまが現れて、たまに手を振ります。どちらも軽量でクリックを邪魔せず、本文の読みやすさはそのままです</li>
             <li>2026年12月1日 ― v3.79：日付で自動で切り替わる「季節演出」を入れました（〜12月25日は雪と赤・緑の装飾のクリスマス仕様、12月26日〜31日は吹き出しつきで走る坊さん〈たまに2人〉、1月1日〜15日は紅白・金の正月仕様〈獅子舞が横切ることも〉、1月16日〜31日は草を食べたり群れで渡ったりする2027年の干支の羊、2月1日〜3日は豆から逃げる鬼の節分仕様、2月4日〜2月末は雪、3月1日〜31日は桜の花びら。期間外は通常表示に戻ります）。いずれも軽量で、雪・花びらはクリックを邪魔せず、タブが非表示のときは止まります。走るキャラはタップすると跳ねて速くなります</li>
             <li>2026年12月1日 ― v3.78：公式情報ページに「発信リンク集」のセクションを追加しました。この応援サイト（非公式）の発信先であるX・note・TikTok・LINE公式アカウントの4つを、各アカウントのアイコン画像つきのカード形式で並べ（LINE公式は輪っか「Yes！都構想」のアイコン）、それぞれ何を扱っているかの説明（更新情報やマンガ・動画の紹介／解説記事と更新のお知らせ／解説動画の投稿／更新情報のLINE配信）を添えました。あわせて、トップページの案内欄（最新情報を追うならここ）から発信リンク集へ辿れるリンクを1つ追加しました。いずれもこのサイト自身の発信用アカウントで、大阪維新の会の公式アカウントではありません</li>
@@ -459,6 +558,7 @@
             <li>実績スライド「大阪公立大学」の写真 ― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
             <li>実績スライド「Osaka Metro（地下鉄の民営化）」の写真 ― 撮影：Tokumeigakarinoaoshima／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
             <li>実績スライド「財政の健全化」（大阪市役所）の写真 ― 撮影：螺钉／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>データマップの区の境界 ― 出典：国土交通省「国土数値情報（行政区域データ、2024年）」（境界を簡略化して表示）。人口・世帯数・年齢構成の数字 ― 出典：大阪市「住民基本台帳人口（令和8年9月末日現在）行政区別・男女別・5歳階級別人口及び世帯数」</li>
             <li>図「4つの特別区の区割り」の原図 ― Lincun『政令市区画図 27100』／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0（データ：国土交通省 国土数値情報）</li>
             <li>大阪府章 ― 提供：Ryo（利用者提供の画像）。府章は1968年制定で、Wikimedia Commonsの同図版「Emblem of Osaka Prefecture.svg」はパブリックドメイン（PD-Japan-organization）として公開されています</li>
             <li>大阪市章 ― 提供：Ryo（利用者提供の画像）。市章は1894年制定（澪標）で、Wikimedia Commonsの同図版「Emblem of Osaka, Osaka.svg」はパブリックドメインとして公開されています</li>
@@ -527,7 +627,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v10.99</p>
+        <p class="version">バージョン v11.09</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1865,6 +1965,6 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=1099"></script>
+<script src="seasonal.js?v=1109"></script>
 </body>
 </html>

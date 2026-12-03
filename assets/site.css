@@ -2799,3 +2799,22 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 .today-d { display: inline-block; font-weight: 700; margin-right: 8px; color: #14532d; white-space: nowrap; }
 .today-more { margin: 6px 0 0; font-weight: 700; }
 @media (max-width: 760px) { .today-grid { grid-template-columns: 1fr; } }
+
+.map-layers { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.map-layer-btn { padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line, #ccc); background: var(--card, #fff); color: inherit; font-size: .98rem; cursor: pointer; }
+.map-layer-btn.is-active { background: #14532d; border-color: #14532d; color: #fff; font-weight: 700; }
+.map-wrap { max-width: 640px; margin: 0 auto; }
+.map-wrap svg { width: 100%; height: auto; display: block; }
+.ward-path { stroke: #ffffff; stroke-width: 1.2; cursor: pointer; }
+.ward-path:hover { opacity: .82; }
+.ward-path.selected { stroke: #14532d; stroke-width: 3.5; }
+.ward-path:focus { outline: none; stroke: #14532d; stroke-width: 3; }
+.ward-label { font-size: 17px; fill: #263238; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,.75); stroke-width: 3; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; }
+.map-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
+.map-chip { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+.map-info { margin: 10px 0; }
+.map-info-card { border: 1.5px solid var(--line, #ddd); border-radius: 14px; padding: 16px 18px; background: var(--card, #fff); }
+.map-info-card h3 { margin: 0 0 10px; }
+.map-info-link { font-weight: 700; }
+.map-source { font-size: .88rem; color: var(--muted, #666); line-height: 1.7; }
