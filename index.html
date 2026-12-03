@@ -19,80 +19,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <style data-critical>
-:root{color-scheme:light dark;--blue: #00693a;--cyan: #00796b;--sky: #d7e6bd;--green: #357a0d;--yellow: #f2b705;--orange: #dd7a08;--ink: #1d2417;--ink-soft: #46523c;--bg: #f7f7f4;--surface: #ffffff;--surface-2: #eff1ea;--line: #d8dcd0;--band-a: #ffffff;--band-b: #f1f2ec;--shadow: 0 8px 28px rgba(40, 60, 30, 0.1);--card: #ffffff;--card2: #f2f5ee;--green-d: #14532d;--accent-dark: #14532d;--muted: #666666;--radius: 18px}
-@media (prefers-color-scheme:dark){:root{--blue: #7fce4f;--cyan: #3ec9b2;--sky: #54683a;--green: #7fce4f;--ink: #f4f6ef;--ink-soft: #ccd6bf;--bg: #171b13;--surface: #232a1e;--surface-2: #2d3626;--line: #49523e;--band-a: #232a1e;--band-b: #1f2619;--shadow: 0 6px 24px rgba(0, 0, 0, 0.4);--card: #232a1e;--card2: #2d3626;--green-d: #7fce4f;--accent-dark: #7fce4f;--muted: #a8b39a}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;background:linear-gradient(180deg,#eceee8 0,var(--bg) 420px,var(--bg));color:var(--ink);line-height:1.75;font-size:1rem}
-@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#222a1c 0,var(--bg) 420px,var(--bg))}}
-a{color:var(--blue)}
-img{max-width:100%;display:block}
-button{min-height:2.25rem}
-.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-.notice-bar{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;font-size:0.85rem;padding:10px 0}
-@media (prefers-color-scheme:dark){.notice-bar{background:linear-gradient(90deg,#0b5136,#0f5a4e)}}
-.notice-bar .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
-.notice-bar a{color:#fff;font-weight:700;text-decoration:underline}
-.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
-.site-header-inner{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.site-brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ink);min-width:0}
-.site-brand-mark{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow);flex:none;background:#fff}
-.site-brand-text{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.site-brand-name{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:0.01em;white-space:nowrap}
-.site-brand-sub{font-size:0.75rem;font-weight:700;color:var(--ink-soft)}
-.site-sns{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.site-sns-label{font-size:0.78rem;font-weight:700;color:var(--ink-soft)}
-.sns-btn{display:inline-flex;align-items:center;gap:7px;min-height:2.25rem;padding:5px 16px;border-radius:999px;font-weight:800;font-size:0.88rem;text-decoration:none;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
-.sns-btn svg{width:15px;height:15px;flex:none}
-.sns-btn.sns-x{background:#111111;border-color:#111111;color:#fff}
-.sns-btn.sns-line-official{background:#ffffff;border-color:#06c755;color:#04963e}
-@media (max-width:560px){.site-brand-name{font-size:1.02rem}.site-brand-mark{width:38px;height:38px}.site-sns-label{display:none}.sns-btn{padding:5px 12px;font-size:0.82rem}}
-.record-slide{grid-area:1 / 1;opacity:0;visibility:hidden;background:var(--surface-2);border-radius:14px;padding:18px 20px;border-top:5px solid var(--green)}
-.to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:center;gap:1px;width:auto;padding:7px 10px 6px;background:var(--surface);color:var(--ink);border:2px solid var(--sky);border-radius:18px;box-shadow:0 12px 30px rgba(80,120,15,0.28);font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;line-height:1.25;opacity:1;visibility:visible;transform:none}
-.to-top svg{display:block;width:54px;height:auto}
-.to-top span{white-space:nowrap;font-size:0.68rem}
-[hidden]{display:none!important}
-.site-search{background:var(--surface);border:2px solid var(--green);border-radius:var(--radius);padding:18px 20px;margin:0 0 26px;box-shadow:var(--shadow)}
-.site-search label{display:block;font-weight:700;margin-bottom:10px}
-.site-search input{width:100%;font-size:1rem;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
-.search-results{margin-top:12px;display:flex;flex-direction:column;gap:6px}
-.site-search-head{margin-top:16px;margin-bottom:22px}
-.summary30-actions+.share-status{flex:1 1 100%}
-.share-status{font-size:0.88rem;color:var(--ink-soft);margin:8px 0 0}
-.share-status:empty{display:none}
-.hero-video{background:#101408}
-.hero-video video{width:100%;height:auto;aspect-ratio:16 / 9;max-height:74vh;object-fit:cover;display:block;background:#101408}
-.sound-cta{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:3rem;padding:10px 26px;border-radius:999px;background:var(--yellow);color:#4a3400;border:2px solid #4a3400;font-family:inherit;font-weight:800;font-size:1.08rem;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
-.sound-cta[hidden]{display:none}
-.sound-cta svg{width:22px;height:22px;flex:none}
-@media (prefers-reduced-motion:no-preference){.sound-cta{animation:sound-cta-pulse 1.6s ease-in-out infinite}@keyframes sound-cta-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}}
-@media (max-width:640px){.notice-bar{padding:6px 0}.site-header-inner{padding-top:7px;padding-bottom:7px}.site-brand-mark{width:38px;height:38px}.site-brand-name{font-size:1.08rem}.to-top{padding:6px 8px 5px}.to-top svg{width:47px}.to-top span{font-size:0.62rem}}
-.news-ticker{display:flex;align-items:stretch;width:100%;background:#0b4f3a;color:#ffffff;text-decoration:none;border-top:2px solid #083d2c;border-bottom:2px solid #083d2c;overflow:hidden}
-.news-ticker-label{flex:none;display:flex;align-items:center;background:#b3402a;color:#ffffff;font-size:0.8rem;font-weight:800;letter-spacing:0.05em;padding:8px 12px;white-space:nowrap}
-.news-ticker-view{flex:1 1 auto;display:flex;align-items:center;overflow:hidden}
-.news-ticker-track{display:inline-flex;white-space:nowrap;animation:news-ticker-scroll 30s linear infinite;will-change:transform}
-.news-ticker-item{display:inline-block;padding:8px 3em 8px 1em;font-size:0.9rem;font-weight:700;color:#ffffff}
-@keyframes news-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.news-ticker-track{animation:none}.news-ticker-view{overflow-x:auto}}
-@media (max-width:640px){.news-ticker-label{font-size:0.72rem;padding:7px 9px}.news-ticker-item{font-size:0.84rem}}
-.ov-source{margin:14px 0 0;text-align:center;font-size:0.85rem;color:var(--ink-soft);font-weight:700}
-.mute-btn{display:inline-flex;align-items:center;gap:7px;min-height:2.4rem;padding:6px 16px;border-radius:999px;background:var(--surface-2);color:var(--ink);border:2px solid var(--line);font-family:inherit;font-weight:700;font-size:0.9rem;line-height:1.3}
-.hero-video-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0 12px;color:#fff}
-.hero-video-title{margin:0;font-weight:800;font-size:1rem}
-.hero-video-bar .ov-source{margin:0;font-size:0.85rem;opacity:0.9}
-.hero-video-bar .ov-source a{color:#ffd98a}
-.hero-video-bar .mute-btn{margin-left:auto}
-</style>
-    <link rel="preload" href="assets/site.css?v=1410" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/site.css?v=1410" /></noscript>
+    <link rel="stylesheet" href="assets/site.css?v=1420" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-    <link rel="manifest" href="manifest.webmanifest" />
       <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -242,7 +174,7 @@ button{min-height:2.25rem}
           <div class="hero-text">
             <span class="hero-badge">非公式・応援サイト</span>
             <h1>大阪<span class="hl-blue">副首都</span>構想、<br />はじまる。</h1>
-            <p class="lead">大阪都構想から一続きの取り組みとして、大阪市を4つの特別区に作り替え、府と市の重なりをなくして、<span data-annotate="underline">浮いた分を暮らしに返す</span>構想です。是非を決めるのは、2027年4月11日（予定）の住民投票です。</p>
+            <p class="lead">大阪都構想から一続きの取り組みとして、大阪市を4つの特別区に作り替え、府と市の重なりをなくして、浮いた分を暮らしに返す構想です。是非を決めるのは、2027年4月11日（予定）の住民投票です。</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="assets/concept.html#change">何が変わる？を見る</a>
               <a class="btn btn-ghost" href="assets/manga.html">マンガ庫で読む</a>
@@ -269,12 +201,12 @@ button{min-height:2.25rem}
         </div>
         <div class="carousel" id="carousel">
           <div class="carousel-viewport">
-            <picture><source type="image/webp" srcset="assets/osaka-castle-800.webp 800w" sizes="100vw" /><img class="carousel-slide active" src="assets/osaka-castle.jpg" alt="写真：大阪城公園の庭園から見上げる大阪城の天守閣" /></picture>
-            <picture><source type="image/webp" srcset="assets/umekita-park-800.webp 800w" sizes="100vw" /><img class="carousel-slide" src="assets/umekita-park.jpg" alt="うめきた公園（グラングリーン大阪）の芝生と水盤、ビル群" loading="lazy" /></picture>
+            <img class="carousel-slide active" src="assets/osaka-castle.jpg" alt="写真：大阪城公園の庭園から見上げる大阪城の天守閣" />
+            <img class="carousel-slide" src="assets/umekita-park.jpg" alt="うめきた公園（グラングリーン大阪）の芝生と水盤、ビル群" loading="lazy" />
             <img class="carousel-slide" src="assets/yumeshima-photo-day.jpg" alt="写真：空から見た夢洲の大屋根リング（昼）" loading="lazy" />
-            <picture><source type="image/webp" srcset="assets/expo-ring-sea-800.webp 800w, assets/expo-ring-sea-1600.webp 1600w" sizes="100vw" /><img class="carousel-slide" src="assets/expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾、手前は万博会場を走る電気バス" loading="lazy" /></picture>
-            <picture><source type="image/webp" srcset="assets/expo-ring-night2-800.webp 800w, assets/expo-ring-night2-1600.webp 1600w" sizes="100vw" /><img class="carousel-slide" src="assets/expo-ring-night2.jpg" alt="写真：夜の大屋根リングを下から見上げる。ライトアップされた木組みが夜空に浮かぶ" loading="lazy" /></picture>
-            <picture><source type="image/webp" srcset="assets/morinomiya-station2-800.webp 800w" sizes="100vw" /><img class="carousel-slide" src="assets/morinomiya-station2.jpg" alt="イラスト（完成イメージ図）：森之宮新駅の駅舎と大阪メトロ中央線の高架、大阪公立大学森之宮キャンパス" loading="lazy" /></picture>
+            <img class="carousel-slide" src="assets/expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾、手前は万博会場を走る電気バス" loading="lazy" />
+            <img class="carousel-slide" src="assets/expo-ring-night2.jpg" alt="写真：夜の大屋根リングを下から見上げる。ライトアップされた木組みが夜空に浮かぶ" loading="lazy" />
+            <img class="carousel-slide" src="assets/morinomiya-station2.jpg" alt="イラスト（完成イメージ図）：森之宮新駅の駅舎と大阪メトロ中央線の高架、大阪公立大学森之宮キャンパス" loading="lazy" />
             <img class="carousel-slide" src="assets/ir-yumeshima2.jpg" alt="イラスト：夢洲IR（統合型リゾート）の完成イメージ。円弧状に湾曲したメインタワーと低層のホテル棟、国際会議場（MICE施設）が大阪湾に面して並ぶ夕景" loading="lazy" />
           </div>
           <div class="carousel-bar">
@@ -380,7 +312,7 @@ button{min-height:2.25rem}
             </div>
           </div>
           <figure class="expo-figure">
-            <picture><source type="image/webp" srcset="assets/expo-ring-sea-800.webp 800w, assets/expo-ring-sea-1600.webp 1600w" sizes="100vw" /><img src="assets/expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾。手前は万博会場を走る電気バス" width="2048" height="1536" loading="lazy" /></picture>
+            <img src="assets/expo-ring-sea.jpg" alt="写真：大屋根リングと大阪湾。手前は万博会場を走る電気バス" width="2048" height="1536" loading="lazy" />
             <figcaption><strong>夢洲 ― 大屋根リングと海（写真）</strong>万博の舞台となった夢洲は、IR（統合型リゾート）の開業に向けて、これからも大阪の成長を引っ張る場所です。</figcaption>
           </figure>
         </div>
@@ -570,7 +502,7 @@ button{min-height:2.25rem}
         <p class="pv-lead">協定書案が発表された、大阪維新の会の記者会見のライブ配信です。</p>
         <div class="pv-player">
           <div class="yt-wrap">
-            <lite-youtube videoid="bRJKF1VHCjk" data-title="【LIVE配信】2026年11月27日 大阪維新の会 記者会見" playlabel="【LIVE配信】2026年11月27日 大阪維新の会 記者会見（YouTube「とこカイ」）を再生" params="rel=0" style="background-image:url('assets/yt-poster-kaiken.jpg')"></lite-youtube>
+            <iframe src="https://www.youtube.com/embed/bRJKF1VHCjk" title="【LIVE配信】2026年11月27日 大阪維新の会 記者会見（YouTube「とこカイ」）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
         <p class="pv-source">出典：<a href="https://www.youtube.com/live/bRJKF1VHCjk" target="_blank" rel="noopener">とこカイ（YouTube）</a>「【LIVE配信】2026年11月27日 大阪維新の会 記者会見」（2026年11月27日配信）</p>
@@ -582,7 +514,7 @@ button{min-height:2.25rem}
         <p class="pv-lead">吉村洋文知事が、構想の制度設計と今後の方向性を語る生配信です。</p>
         <div class="pv-player">
           <div class="yt-wrap">
-            <lite-youtube videoid="9-aocz4-NSE" data-title="新しい大阪の制度設計・今後の方向性" playlabel="新しい大阪の制度設計・今後の方向性（吉村洋文チャンネル／YouTube）を再生" params="rel=0" style="background-image:url('assets/yt-poster-yoshimura.jpg')"></lite-youtube>
+            <iframe src="https://www.youtube.com/embed/9-aocz4-NSE" title="新しい大阪の制度設計・今後の方向性（吉村洋文チャンネル／YouTube）" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
         <p class="pv-source">出典：<a href="https://www.youtube.com/live/9-aocz4-NSE" target="_blank" rel="noopener">吉村洋文チャンネル（YouTube）</a>「新しい大阪の制度設計・今後の方向性」（2026年11月27日配信）</p>
@@ -595,7 +527,7 @@ button{min-height:2.25rem}
       </div>
 <div class="cta-box reveal" id="cta">
         <h2>2027年4月11日（予定）、住民投票へ。<br />未来の大阪を、一緒に選びましょう</h2>
-        <p>是非は、<span data-annotate="circle">2027年4月11日（予定）</span>の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
+        <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
         <div class="cta-points">
           <div class="cta-point">
             <strong>ムダをなくし、成長へ集中</strong>
@@ -910,17 +842,13 @@ button{min-height:2.25rem}
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月3日 ― v14.20：「変わらないこと」ページに、図解GIF 3点（住所の表記の変わり方／保健所・児童相談所／施設が一斉になくなる決まりはないこと）と解説動画1本（「住所って、どう変わるん？」）を追加しました。文字だけだった一覧に、図解と動画で確かめられる形を足しています。</li>
                         <li>2026年12月3日 ― v14.10：訂正：「あなたの区」ページの住所表記を直しました。新しい住所は「特別区名＋今の行政区名（末尾の「区」は付けない）＋町名」が正しい表記で、たとえば今の都島区は「北区都島○○」となります。これまで16区のカードで「北区都島区○○」のように「区」を二重に付けた表記になっていたため、全24区のカードを点検して訂正しました。特別区名と行政区名が重なる区（北区・中央区・天王寺区・淀川区）と、Q&Aで案内している例外（西区・西淀川区・東淀川区）の表記は、これまでのままです。</li>
                         <li>2026年12月3日 ― v14.00：解説動画を2本追加し、自作の解説動画は全50本になりました。49本目「敬老パスは、続くの？」は、敬老パスや子ども医療費の助成は特別区が担う身近なサービスの中心で、制度が変わっても自動的にはなくならず、続けるかどうかは選挙で選ばれた区長と区議会が決めることを紹介します。50本目「警察は、どうなるの？」は、日々の警察は急には変わらない一方、協定書案に「大阪警視庁」「大阪消防庁」（仮称）の設置を国に求める提起があることを、あくまで国への提案段階である点とあわせて紹介します。どちらも台本は標準語で、冒頭に公式マスコット「ぐるりん」が登場します。</li>
                         <li>2026年12月3日 ― v13.90：4コマ漫画に第62〜67話の6話を追加しました（全67話）。堺市はどうなるか・大阪都という名称・税金の配り直し・特別区の財源・住民投票の決まり方・運動の制限がテーマの、前倒し増産バッチ第4回です。</li>
                         <li>2026年12月3日 ― v13.80：「はじめての人」向けの入門動画「60秒でわかる大阪副首都構想」のナレーションを、関西弁のない標準語に直して作り直しました（内容・構成はこれまでどおり、冒頭はぐるりん）。今後も既存の動画は、余裕のあるときに順番に標準語へ作り直していきます。</li>
-                        <li>2026年12月3日 ― v13.80：住民投票の専用ページ「住民投票では『賛成』に一票を」を新設し、全ページのナビ「住民投票へ」から辿れるようにしました。賛成に○印を付けるイラスト、賛成する理由、疑問に短く答えるQ&amp;A（市営住宅・水道料金・区役所・敬老パス・住所・投票率・職員体制）、投票のしかたをまとめています。あわせて、解説動画に47本目「住民投票って、何回までできるの？」と48本目「バーチャル大阪都で、十分なの？」を追加しました（自作動画は全48本。台本は標準語で制作）。Q&amp;A「職員が足りなくて、4区では仕事が回らないのでは？」に、公式試算（差し引き620人増）の説明と、試算の前提の違いを示す図解GIFを追加しました。「うそ？ほんと？判定所」では、現場4局の内部試算を報じた読売テレビの報道を扱う46件目に、同じ図解GIFと関連動画を添えて強化しました（主張から探すは全47件）。</li>
-                        <li>2026年12月3日 ― v13.80：4コマ漫画に第56話「119番って、どこにつながるん？」から第61話「カジノの収入が前提なん？」まで6話を追加しました（全61話）。119番・敬老パス・政令市プラン・特別市・AIの活用・IRの収入など、身近な疑問に答える話です。あわせて「数字で見る大阪」の修理（全セクションを最初から表示、人口グラフの目盛りの改善と国勢調査の人口表の追加、地図で区をタップしたときの要点表示の改善）を公開しました。</li>
-                        <li>2026年12月3日 ― v13.50：「数字で見る大阪」に、24区の高齢化率と子ども割合を並べて見られる散布図を追加しました。点の色は特別区の区割りで、タップすると区の数字が出ます。あわせて、主な統計の数字が画面に入ったときに数え上がる演出を付けました（動きを減らす設定では演出なし）。応援ツールの「賛成な理由」カードは、自分の写真を選んだあとで切り抜く範囲を調整できるようになりました。</li>
-                        <li>2026年12月3日 ― v13.40：検索・カレンダー登録・共有・データマップの拡大縮小など、操作ボタンのアイコンを線画の絵に統一しました。応援ツールの「賛成な理由」カードは、PDFでも保存できるようになりました。あわせて、実際のスマホでの表示の速さを測って集計する仕組みと、ブログ原稿の校正チェック・英字の表記ゆれチェック・HTMLの文法検証など、裏側の品質を保つ道具を整えました。</li>
-                        <li>2026年12月3日 ― v13.30：はじめての人向けに、トップページの歩き方を案内する「サイトの歩き方ツアー」を追加しました（初回だけ自動で始まります）。数字で見る大阪のデータマップは、拡大・縮小とドラッグでの移動ができるようになりました。あわせて、トップページの表示を速くする工夫（最初に要るCSSだけを先に読み込む方式）と、全ページのアクセシビリティ検査の仕組みを入れました。</li>
-                        <li>2026年12月3日 ― v13.20：トップの公式動画2本を、タップしたときだけ読み込む軽い表示に変えました（ページの表示が速くなります）。あわせて、サイト内のリンク先を先読みして、ページ移動も速くしました。「構想の中身」と「変わらないこと」のページには目次がつき、長文ページの見出しからは、その場所へのリンク（#）を取れるようになりました。</li>
-                        <li>2026年12月3日 ― v13.10：マンガ・図解GIF・素材集の画像を、タップで大きく見られるようにしました。クイズの全問正解や隠れぐるりん全発見のときには、紙吹雪でお祝いします。検索窓では、ローマ字で入力しても「かなで検索」を選べるようになりました。あわせて、印刷用チラシにもSNS共有用の設定（OGP）を入れました。</li>
+                        <li>2026年12月3日 ― v13.70：住民投票の専用ページ「住民投票では『賛成』に一票を」を新設し、全ページのナビ「住民投票へ」から辿れるようにしました。賛成に○印を付けるイラスト、賛成する理由、疑問に短く答えるQ&amp;A（市営住宅・水道料金・区役所・敬老パス・住所・投票率・職員体制）、投票のしかたをまとめています。あわせて、解説動画に47本目「住民投票って、何回までできるの？」と48本目「バーチャル大阪都で、十分なの？」を追加しました（自作動画は全48本。台本は標準語で制作）。Q&amp;A「職員が足りなくて、4区では仕事が回らないのでは？」に、公式試算（差し引き620人増）の説明と、試算の前提の違いを示す図解GIFを追加しました。「うそ？ほんと？判定所」では、現場4局の内部試算を報じた読売テレビの報道を扱う46件目に、同じ図解GIFと関連動画を添えて強化しました（主張から探すは全47件）。</li>
+                        <li>2026年12月3日 ― v13.60：4コマ漫画に第56話「119番って、どこにつながるん？」から第61話「カジノの収入が前提なん？」まで6話を追加しました（全61話）。119番・敬老パス・政令市プラン・特別市・AIの活用・IRの収入など、身近な疑問に答える話です。あわせて「数字で見る大阪」の修理（全セクションを最初から表示、人口グラフの目盛りの改善と国勢調査の人口表の追加、地図で区をタップしたときの要点表示の改善）を公開しました。</li>
                         <li>2026年12月3日 ― v13.00：自作動画に45本目「議員の数って、どう決まるん？（75秒）」と46本目「東京にも、同じ名前の区？（90秒）」を追加しました（自作動画は全46本）。どちらも公式マスコット「ぐるりん」が冒頭に登場し、協定書案の議員定数（4区で計70人）と、東京と同名の区の住所の書き分けを紹介する動画です。</li>
                         <li>2026年12月3日 ― v12.90：4コマ漫画に第50〜55話の6話を追加しました（全55話）。ごみ収集・公園の管理・保育所・投票所・税金の窓口・商店街のお祭りがテーマの、前倒し増産バッチ第2回です。</li>
                         <li>2026年12月3日 ― v12.80：ブログに読み物記事を10本追加しました（第114〜123番、全76本）。制作ベンチの原稿を校閲し、表紙写真つきで組み込んだものです。窓口案内（淀川区・中央区エリア）、人口2,807,535人の数え方、データマップの使い方と、「うそ？ほんと？判定所」の読み解き6本です。</li>
@@ -1021,7 +949,7 @@ button{min-height:2.25rem}
                         <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
 <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
-                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1410／seasonal.js?v=1410）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
+                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=1420／seasonal.js?v=1420）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.82：クリスマス期間（〜12月25日）のサンタとトナカイを、常駐表示から、約3分に1回、画面の上の方を横切って飛ぶ演出に戻しました。ページを開いてすぐ（数秒以内）に1回飛び、飛んでいる間はソリから小さなプレゼントが数個落ちて、下の方で消えていきます。クリック透過で操作の邪魔にならない仕様は従来どおりです。雪・雪だるまなど他の季節演出は変更していません</li>
             <li>2026年12月1日 ― v3.81：クリスマス期間（〜12月25日）のサンタとトナカイを、たまに横切る演出から、期間中ずっと画面の上の方に表示される形に変更しました。ゆっくり上下に揺れる軽い動きだけにし、クリック透過で操作の邪魔にならない仕様は従来どおりです。雪・雪だるまなど他の季節演出は変更していません</li>
             <li>2026年12月1日 ― v3.80：クリスマス期間（〜12月25日）の演出に、サンタとトナカイが画面の上の方をたまに横切って飛ぶ演出を追加しました。あわせて、雪の期間（クリスマス期間と2月4日〜2月末）には画面の隅に小さな雪だるまが現れて、たまに手を振ります。どちらも軽量でクリックを邪魔せず、本文の読みやすさはそのままです</li>
@@ -1194,7 +1122,7 @@ button{min-height:2.25rem}
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v14.10</p>
+        <p class="version">バージョン v14.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2607,7 +2535,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1410"></script>
-<script src="assets/enhance.js?v=1410"></script>
+<script src="assets/seasonal.js?v=1420"></script>
+<script src="assets/enhance.js?v=1420"></script>
 </body>
 </html>
