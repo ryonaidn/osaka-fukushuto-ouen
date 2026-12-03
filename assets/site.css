@@ -2840,3 +2840,9 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 .map-info-card h3 { margin: 0 0 10px; }
 .map-info-link { font-weight: 700; }
 .map-source { font-size: .88rem; color: var(--muted, #666); line-height: 1.7; }
+
+      /* 目次（タイトル一覧）の10件ごとグループタブ（v11.39） */
+      .media-group-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+      .media-group-tab { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 700; cursor: pointer; }
+      .media-group-tab.is-active { background: var(--green-d); border-color: var(--green-d); color: var(--bg); }
+      .blog-group-tabs { margin: 0 0 10px; }
