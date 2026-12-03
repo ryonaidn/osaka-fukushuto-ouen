@@ -848,6 +848,22 @@
         var dx = e.clientX - downX, dy = e.clientY - downY;
         if (dx * dx + dy * dy > 36) { e.stopPropagation(); e.preventDefault(); }
       }, true);
+      // タッチでは svg-pan-zoom がタップの click を飲み込み、区の要点が出ないことがある。
+      // 動いていない短いタップなら、タップ位置の区へ click を送り直して要点表示を確実に呼ぶ
+      // （本物の click が届いた場合でも、選択し直すだけで害はない）。
+      var downT = 0;
+      svg.addEventListener('pointerdown', function () { downT = Date.now(); }, true);
+      svg.addEventListener('pointerup', function (e) {
+        var dx = e.clientX - downX, dy = e.clientY - downY;
+        if (dx * dx + dy * dy > 36 || Date.now() - downT > 600) return;
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var path = el && el.closest ? el.closest('.ward-path') : null;
+        if (!path || !svg.contains(path)) return;
+        var cx = e.clientX, cy = e.clientY;
+        setTimeout(function () {
+          path.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: cx, clientY: cy }));
+        }, 0);
+      }, true);
       var pz = window.svgPanZoom(svg, {
         zoomEnabled: true,
         panEnabled: true,

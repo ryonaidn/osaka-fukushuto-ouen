@@ -219,9 +219,16 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">人口の推移</span>
           <h2>大阪市の人口の推移 ― 緩やかに増えています</h2>
-          <p>国勢調査による大阪市の人口の推移です。2000年から2020年にかけて、約15万人増えました。グラフの点に触れると、その年の人口が見られます。</p>
+          <p>国勢調査による大阪市の人口の推移です。2000年から2020年にかけて、約15万人増えました。グラフの点に触れると、その年の人口が見られます。下に、数字の表も並べています。</p>
         </div>
         <div class="uplot-wrap"><div id="pop-chart" role="img" aria-label="大阪市の人口推移グラフ（国勢調査、2000年から2020年）"></div></div>
+        <table class="myward-table" style="max-width:430px" aria-label="国勢調査による大阪市の人口（年別）">
+          <tr><th>2000年</th><td>2,602,421人</td></tr>
+          <tr><th>2005年</th><td>2,628,811人</td></tr>
+          <tr><th>2010年</th><td>2,665,314人</td></tr>
+          <tr><th>2015年</th><td>2,691,185人</td></tr>
+          <tr><th>2020年</th><td>2,752,410人</td></tr>
+        </table>
         <p class="map-source">出典：総務省統計局「国勢調査」。大阪市の人口は、2000年 2,602,421人／2005年 2,628,811人／2010年 2,665,314人／2015年 2,691,185人／2020年 2,752,410人です。</p>
       </section>
 <script>
@@ -418,6 +425,7 @@
           <h3>更新履歴</h3>
           <ul>
                         <li>2026年12月3日 ― v13.00：自作動画に45本目「議員の数って、どう決まるん？（75秒）」と46本目「東京にも、同じ名前の区？（90秒）」を追加しました（自作動画は全46本）。どちらも公式マスコット「ぐるりん」が冒頭に登場し、協定書案の議員定数（4区で計70人）と、東京と同名の区の住所の書き分けを紹介する動画です。</li>
+                        <li>2026年12月3日 ― v13.10：「数字で見る大阪」ページの全セクション（データマップ・人口の推移・水道管・お金・住民投票・万博2025・4つの特別区）を、折りたたみなしで最初から全部見える形に直しました。あわせて、人口推移グラフの縦軸の目盛り（275万人など）が左端で切れて見える問題も直しました。</li>
                         <li>2026年12月3日 ― v12.90：4コマ漫画に第50〜55話の6話を追加しました（全55話）。ごみ収集・公園の管理・保育所・投票所・税金の窓口・商店街のお祭りがテーマの、前倒し増産バッチ第2回です。</li>
                         <li>2026年12月3日 ― v12.80：ブログに読み物記事を10本追加しました（第114〜123番、全76本）。制作ベンチの原稿を校閲し、表紙写真つきで組み込んだものです。窓口案内（淀川区・中央区エリア）、人口2,807,535人の数え方、データマップの使い方と、「うそ？ほんと？判定所」の読み解き6本です。</li>
                         <li>2026年12月3日 ― v12.60：4コマ漫画に第44〜49話の6話を追加しました（全49話）。図書館・給食費・保健所・高校・バーチャル大阪都・投票用紙がテーマの、前倒し増産バッチ第1回です。あわせてトップページ「今日の大阪」の新着を最新の状態に差し替えました。</li>
@@ -1469,9 +1477,14 @@ head.appendChild(wrap);
       var accOpeners = {};
       (function () {
         var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true, qachat: true };
+        /* 「数字で見る大阪」ページのセクションは折りたたみの対象外にし、
+           ボタンなしで最初から全部見える状態にします（数字が主役のページで、
+           閉じたままだと「何もない」ように見えてしまうため）。 */
+        var NOFOLD_IDS = { numbers: true, 'numbers-map': true, 'numbers-pop': true, 'numbers-suido': true, 'numbers-okane': true, 'numbers-jumin': true, 'numbers-expo': true, 'numbers-yonku': true, 'numbers-scatter': true };
         var accSetters = [];
         var sections = document.querySelectorAll('main section');
         sections.forEach(function (sec) {
+          if (sec.id && NOFOLD_IDS[sec.id]) return;
           var head = sec.querySelector('.sec-head');
           if (!head) return;
           var panel = document.createElement('div');
@@ -2033,23 +2046,23 @@ document.addEventListener('play', function (e) {
   ];
   function width() { return Math.max(280, el.clientWidth || 320); }
   var plot = new uPlot({
-    width: width(), height: 280,
+    width: width(), height: 300,
     title: '大阪市の人口（万人）',
     scales: { x: { time: false } },
     axes: [
-      { values: function (u, ticks) { return ticks.map(function (v) { return v + '年'; }); } },
-      { values: function (u, ticks) { return ticks.map(function (v) { return Math.round(v) + '万人'; }); } }
+      { font: '13px sans-serif', values: function (u, ticks) { return ticks.map(function (v) { return v + '年'; }); } },
+      { size: 72, font: 'bold 13px sans-serif', values: function (u, ticks) { return ticks.map(function (v) { return Math.round(v) + '万人'; }); } }
     ],
     series: [
       {},
-      { label: '人口（万人）', stroke: '#357a0d', width: 2, fill: 'rgba(53,122,13,0.12)',
-        points: { size: 7, fill: '#357a0d' },
+      { label: '人口（万人）', stroke: '#357a0d', width: 3, fill: 'rgba(53,122,13,0.12)',
+        points: { size: 9, fill: '#357a0d', stroke: '#ffffff', width: 1.5 },
         value: function (u, v) { return v == null ? '-' : v.toFixed(2) + '万人'; } }
     ],
     cursor: { drag: { x: false, y: false } }
   }, data, el);
   window.addEventListener('resize', function () {
-    plot.setSize({ width: width(), height: 280 });
+    plot.setSize({ width: width(), height: 300 });
   });
 })();
 </script>
