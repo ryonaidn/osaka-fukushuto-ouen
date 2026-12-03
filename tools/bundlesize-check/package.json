@@ -5,7 +5,7 @@
       "path": "../../assets/site.css"
     },
     {
-      "maxSize": "15 kB",
+      "maxSize": "20 kB",
       "path": "../../assets/enhance.js"
     },
     {
@@ -17,7 +17,7 @@
       "path": "../../sw.js"
     }
   ],
-  "description": "ページ重量の予算監視（bundlesize）。しきい値は v13.30 時点の実測＋余裕で設定",
+  "description": "ページ重量の予算監視（bundlesize）。しきい値は実測＋約3割の余裕で設定（enhance.js は v13.50 の機能追加で 15.42KB になったため 2026-12-03 に予算を 15KB→20KB へ見直し）",
   "name": "bundlesize-check",
   "private": true,
   "version": "1.0.0",

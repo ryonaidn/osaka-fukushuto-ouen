@@ -18,6 +18,9 @@
 | web-vitals.iife.js | web-vitals（実端末パフォーマンス計測→GA4） | 6.2.3 | Apache-2.0 | npm: web-vitals |
 | jspdf.umd.min.js | jsPDF（賛成理由カードのPDF保存、tool.html で遅延読込） | 4.2.1 | MIT | npm: jspdf |
 | lucide/*.svg | lucide（操作系UIの線画アイコン7点： search／x／calendar／plus／minus／maximize／share-2） | 1.87.0 | ISC | npm: lucide-static |
+| countUp.umd.js | CountUp.js（統計値のカウントアップ、numbers で遅延読込） | 2.10.1 | MIT | npm: countup.js |
+| d3.min.js | D3.js（24区の高齢化率×子ども割合の散布図、numbers で遅延読込） | 7.9.2 | ISC | npm: d3 |
+| cropper.min.js / cropper.min.css | Cropper.js（賛成理由カードの写真の切り抜き、tool で遅延読込） | 1.6.2 | MIT | npm: cropperjs |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。

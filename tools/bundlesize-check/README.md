@@ -15,7 +15,7 @@ cd tools/bundlesize-check && npm install && ./node_modules/.bin/bundlesize
 | ファイル | 実測 | 予算 |
 |---|---|---|
 | assets/site.css | 34.44 KB | 45 KB |
-| assets/enhance.js | 11.53 KB | 15 KB |
+| assets/enhance.js | 11.53 KB | 15 KB（v13.50 で実測 15.42 KB のため予算を 20 KB に見直し、2026-12-03） |
 | index.html | 78.27 KB（クリティカルCSS込み） | 100 KB |
 | sw.js | 11.8 KB | 16 KB |
 

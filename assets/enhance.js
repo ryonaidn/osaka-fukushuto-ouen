@@ -1,4 +1,4 @@
-/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20・v13.30・v13.40 で拡張）
+/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20・v13.30・v13.40・v13.50 で拡張）
    1) BudouX: 本文の日本語を文節単位で改行しやすくする（vendor/budoux-ja.min.js）
    2) Tippy.js: 用語集（qa.html#glossary 全38語）と連動した用語ポップアップ
    3) Pagefind: サイト内全文検索（v13.00、インデックスは自前ホスト）
@@ -22,6 +22,12 @@
        GA4 へイベントとして集約（v13.40、全ページ。送信先は GA4 のみ）
    19) lucide: enhance.js が差し込む操作系UIのアイコンを線画SVGに統一（v13.40。
        検索・閉じる・カレンダー登録・地図の拡大縮小・共有ラベル。ISC）
+   20) CountUp.js: 数字が主役の統計値だけ、画面に入ったときに数え上げる
+       演出（v13.50、numbers のみ。動きを減らす設定では演出なし＝
+       最初から確定値の表示。MIT）
+   21) D3.js: 24区の高齢化率×子ども割合の散布図（v13.50、numbers のみ。
+       uPlot＝市全体の時系列、データマップ＝地理の色分けとは別の
+       「区と区の関係」を見る図。データはデータマップと同じ公表資料。ISC）
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -964,5 +970,157 @@
     document.addEventListener('DOMContentLoaded', start6);
   } else {
     start6();
+  }
+})();
+
+/* ============ v13.50 拡張（数字の演出・区の散布図） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+  if (page !== 'numbers.html') return;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function whenVisible(el, cb) {
+    if (!('IntersectionObserver' in window)) { cb(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.disconnect(); cb(); }
+      });
+    }, { rootMargin: '120px' });
+    io.observe(el);
+  }
+
+  /* ---------------- 20) 数字のカウントアップ（CountUp.js、numbers のみ） ----------------
+     [data-countup] を付けた統計値だけが対象。元のテキストが確定値として
+     HTML に残っており、演出は上乗せのみ（失敗しても数字は正しく読める）。
+     動きを減らす設定では演出をせず、確定値のままにする。 */
+  function initCountUp() {
+    var els = document.querySelectorAll('[data-countup]');
+    if (!els.length || reducedMotion()) return;
+    loadScript(base + 'vendor/countUp.umd.js').then(function () {
+      if (!window.countUp || !window.countUp.CountUp) return;
+      els.forEach(function (el) {
+        whenVisible(el, function () {
+          var cu = new window.countUp.CountUp(el, parseFloat(el.getAttribute('data-countup')), {
+            startVal: 0,
+            duration: 1.4,
+            decimalPlaces: parseInt(el.getAttribute('data-decimals') || '0', 10),
+            separator: ',',
+            decimal: '.',
+            prefix: el.getAttribute('data-prefix') || '',
+            suffix: el.getAttribute('data-suffix') || ''
+          });
+          if (cu && !cu.error) cu.start();
+        });
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------------- 21) 24区の散布図（D3.js、numbers のみ） ----------------
+     横軸＝子ども割合（15歳未満）、縦軸＝高齢化率（65歳以上）。点の色は
+     データマップと同じ、協定書案での特別区の区割り。データはデータマップと
+     同じ公表資料（大阪市・住民基本台帳人口、令和8年9月末日現在）に基づく
+     numbers.html 内の区別統計と同値。 */
+  var SCATTER_DATA = [{"name":"北区","sp":"北区","pop":144409,"elderly":17.5,"kids":10.0},{"name":"都島区","sp":"北区","pop":108148,"elderly":24.0,"kids":10.1},{"name":"福島区","sp":"北区","pop":83004,"elderly":18.2,"kids":11.3},{"name":"此花区","sp":"淀川区","pop":64145,"elderly":27.0,"kids":10.2},{"name":"中央区","sp":"中央区","pop":120987,"elderly":14.2,"kids":9.7},{"name":"西区","sp":"中央区","pop":113620,"elderly":14.6,"kids":10.7},{"name":"港区","sp":"中央区","pop":80911,"elderly":25.7,"kids":8.8},{"name":"大正区","sp":"中央区","pop":61777,"elderly":30.5,"kids":8.9},{"name":"天王寺区","sp":"天王寺区","pop":86142,"elderly":19.5,"kids":14.0},{"name":"浪速区","sp":"中央区","pop":79483,"elderly":15.1,"kids":6.3},{"name":"西淀川区","sp":"淀川区","pop":98852,"elderly":24.4,"kids":9.5},{"name":"淀川区","sp":"淀川区","pop":189137,"elderly":21.3,"kids":8.8},{"name":"東淀川区","sp":"淀川区","pop":174414,"elderly":23.9,"kids":8.7},{"name":"東成区","sp":"天王寺区","pop":89397,"elderly":22.7,"kids":9.2},{"name":"生野区","sp":"天王寺区","pop":127956,"elderly":27.9,"kids":8.9},{"name":"旭区","sp":"北区","pop":91765,"elderly":28.1,"kids":10.2},{"name":"城東区","sp":"北区","pop":171337,"elderly":24.6,"kids":11.0},{"name":"鶴見区","sp":"北区","pop":111360,"elderly":23.0,"kids":12.8},{"name":"阿倍野区","sp":"天王寺区","pop":113500,"elderly":24.5,"kids":12.4},{"name":"住之江区","sp":"中央区","pop":117143,"elderly":31.0,"kids":9.2},{"name":"住吉区","sp":"天王寺区","pop":153603,"elderly":26.6,"kids":10.3},{"name":"東住吉区","sp":"天王寺区","pop":135300,"elderly":26.9,"kids":10.9},{"name":"平野区","sp":"天王寺区","pop":186847,"elderly":28.1,"kids":9.8},{"name":"西成区","sp":"中央区","pop":104298,"elderly":33.4,"kids":6.3}];
+  var SCATTER_COLORS = { '中央区': '#EE7623', '北区': '#54B07A', '淀川区': '#A8CC3E', '天王寺区': '#F0C631' };
+
+  function drawScatter() {
+    var host = document.getElementById('ward-scatter');
+    if (!host || !window.d3 || host.querySelector('svg')) return;
+    var read = document.getElementById('scatter-read');
+    var W = Math.min(host.clientWidth || 760, 760);
+    var H = W < 560 ? 400 : 440;
+    var M = { top: 16, right: 18, bottom: 46, left: 48 };
+    var d3 = window.d3;
+    var svg = d3.select(host).append('svg')
+      .attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('class', 'scatter-svg')
+      .attr('aria-hidden', 'true');
+    var x = d3.scaleLinear().domain([5, 15]).range([M.left, W - M.right]);
+    var y = d3.scaleLinear().domain([12, 36]).range([H - M.bottom, M.top]);
+
+    var gx = svg.append('g').attr('class', 'scatter-grid');
+    x.ticks(5).forEach(function (t) {
+      gx.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', M.top).attr('y2', H - M.bottom);
+    });
+    var gy = svg.append('g').attr('class', 'scatter-grid');
+    y.ticks(6).forEach(function (t) {
+      gy.append('line').attr('x1', M.left).attr('x2', W - M.right).attr('y1', y(t)).attr('y2', y(t));
+    });
+    var ax = svg.append('g').attr('class', 'scatter-axis')
+      .attr('transform', 'translate(0,' + (H - M.bottom) + ')')
+      .call(d3.axisBottom(x).ticks(5).tickFormat(function (t) { return t + '%'; }));
+    var ay = svg.append('g').attr('class', 'scatter-axis')
+      .attr('transform', 'translate(' + M.left + ',0)')
+      .call(d3.axisLeft(y).ticks(6).tickFormat(function (t) { return t + '%'; }));
+    ax.select('.domain').remove();
+    ay.select('.domain').remove();
+    svg.append('text').attr('class', 'scatter-axis-label')
+      .attr('x', (M.left + W - M.right) / 2).attr('y', H - 8)
+      .attr('text-anchor', 'middle').text('子ども割合（15歳未満）→');
+    svg.append('text').attr('class', 'scatter-axis-label')
+      .attr('transform', 'rotate(-90)')
+      .attr('x', -(M.top + H - M.bottom) / 2).attr('y', 14)
+      .attr('text-anchor', 'middle').text('高齢化率（65歳以上）→');
+
+    var selected = null;
+    var groups = svg.selectAll('g.scatter-dot')
+      .data(SCATTER_DATA).enter().append('g')
+      .attr('class', 'scatter-dot')
+      .attr('transform', function (d) { return 'translate(' + x(d.kids) + ',' + y(d.elderly) + ')'; });
+    groups.append('title').text(function (d) {
+      return d.name + '：高齢化率 ' + d.elderly + '%／子ども割合 ' + d.kids + '%';
+    });
+    groups.append('circle')
+      .attr('r', 10)
+      .attr('fill', function (d) { return SCATTER_COLORS[d.sp] || '#999'; });
+    groups.append('text')
+      .attr('x', 14).attr('y', 4)
+      .text(function (d) { return d.name; });
+    groups.on('click', function (event, d) {
+      if (selected) selected.classed('is-selected', false);
+      selected = d3.select(this);
+      selected.classed('is-selected', true);
+      if (read) {
+        read.textContent = d.name + '（特別区は' + d.sp + '）― 高齢化率 ' + d.elderly +
+          '%／子ども割合 ' + d.kids + '%／人口 ' + d.pop.toLocaleString('ja-JP') + '人';
+      }
+    });
+  }
+
+  function initScatter() {
+    var host = document.getElementById('ward-scatter');
+    if (!host) return;
+    whenVisible(host, function () {
+      loadScript(base + 'vendor/d3.min.js').then(drawScatter).catch(function () {
+        var read = document.getElementById('scatter-read');
+        if (read) read.textContent = '散布図を読み込めませんでした。区ごとの数字は、上のデータマップで区をタップすると見られます。';
+      });
+    });
+  }
+
+  function start7() {
+    initCountUp();
+    initScatter();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start7);
+  } else {
+    start7();
   }
 })();
