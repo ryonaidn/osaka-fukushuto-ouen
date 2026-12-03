@@ -2709,3 +2709,29 @@ details.tour-course summary:hover { text-decoration: underline; }
   .blog-head { padding: 14px; }
   .blog-body { padding: 2px 14px 14px; }
 }
+
+/* ===== ブログの「記事／動画」タブ（v10.69） ===== */
+.blog-tabs {
+  display: flex; gap: 8px; margin: 0 0 18px;
+}
+.blog-tab {
+  flex: 1; padding: 11px 16px; font-family: inherit; font-size: 1rem; font-weight: 800;
+  color: var(--ink-soft); background: var(--surface);
+  border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.blog-tab.is-active {
+  color: #fff; background: var(--green); border-color: var(--green);
+}
+.blog-videos-intro { color: var(--ink-soft); line-height: 1.8; margin: 0 0 6px; }
+.blog-video-group {
+  margin: 22px 0 12px; font-size: 1.08rem; line-height: 1.5;
+  border-left: 4px solid var(--green); padding-left: 10px;
+}
+.blog-video-list { display: grid; gap: 20px; }
+.blog-video-item .tokokai-facade { margin: 0 auto 8px; }
+.blog-video-item video {
+  display: block; width: 100%; height: auto; border-radius: 14px; background: #000;
+}
+.blog-video-item.vertical .tokokai-facade { max-width: 340px; }
+.blog-video-item.vertical video { max-width: 340px; margin: 0 auto; }
+.blog-video-caption { margin: 0; line-height: 1.8; color: var(--ink-soft); font-size: 0.94rem; }

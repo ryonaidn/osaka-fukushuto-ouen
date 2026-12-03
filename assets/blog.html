@@ -142,6 +142,7 @@
         <span class="page-toc-title">このページの内容</span>
         <a href="#blog-search">記事を探す</a>
         <a href="#blog-list">記事一覧</a>
+        <a href="#blog-videos">動画一覧</a>
       </div>
     </nav>
 
@@ -152,6 +153,11 @@
           <h2>ブログ</h2>
           <p>大阪副首都構想の基礎から、財政や暮らしの疑問、対案への答えまでをやさしく解説する読み物記事です。気になる記事をタップすると、その場で本文が開きます。</p>
         </div>
+        <div class="blog-tabs" role="tablist" aria-label="ブログの表示切り替え">
+          <button type="button" class="blog-tab is-active" id="blog-tab-articles" role="tab" aria-selected="true" aria-controls="blog-panel-articles">記事</button>
+          <button type="button" class="blog-tab" id="blog-tab-videos" role="tab" aria-selected="false" aria-controls="blog-panel-videos">動画</button>
+        </div>
+        <div id="blog-panel-articles" role="tabpanel" aria-labelledby="blog-tab-articles">
         <div class="blog-tools" id="blog-search">
           <div class="blog-search">
             <label for="blog-search-input">記事をキーワードで探す</label>
@@ -162,6 +168,14 @@
         <div class="blog-list" id="blog-articles"></div>
         <p class="blog-empty" id="blog-empty" hidden>「<span id="blog-empty-word"></span>」に合う記事は見つかりませんでした。キーワードを変えてお試しください。</p>
         <noscript><p>記事一覧の表示にはJavaScriptが必要です。</p></noscript>
+        </div>
+        <div id="blog-panel-videos" role="tabpanel" aria-labelledby="blog-tab-videos" hidden>
+          <p class="blog-videos-intro">サイトの解説動画と、縦型のショート動画をまとめました。サムネイルをタップすると、その場で再生できます（動画はタップしたときだけ読み込みます）。</p>
+          <h3 class="blog-video-group">解説動画（全43本）</h3>
+          <div class="blog-video-list" id="blog-videos-main"></div>
+          <h3 class="blog-video-group">縦型ショート動画（全6本）</h3>
+          <div class="blog-video-list" id="blog-videos-shorts"></div>
+        </div>
       </section>
 </main>
 <footer>
@@ -174,7 +188,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                        <li>2026年12月3日 ― v10.69：ブログページを新設し、副首都構想の解説記事33本を掲載しました</li>
+                        <li>2026年12月3日 ― v10.69：ブログページを新設し、副首都構想の解説記事33本と動画タブ（自作動画43本＋縦型ショート動画6本）を掲載しました</li>
                         <li>2026年12月3日 ― v10.59：大阪ニュースに3件を追加しました（『KEY'S CAFÉ 大阪堂島店』12月3日オープン／『居酒屋革命 酔っ手羽 JR高槻店』12月3日オープン／『ジョジョの奇妙な冒険』の体験型公式ショップ 12月4日オープン）。記者会見まとめに12月2日の吉村知事の囲み会見を追加しました（都構想・副首都構想に関する発言はありませんでした）。全ページのテロップの最新ニュース見出しも差し替えました（大阪ニュースは全8件）</li>
                         <li>2026年12月3日 ― v10.49：4コマ漫画に第42話「外国籍の住民は、投票できへんの？」を追加しました（全42話）。長編マンガ「あかりとしおりの まち日記」第10話「おばあちゃんの心配」（全10話）と、自作動画に43本目「改革効果額って、ブラックボックスなん？（102秒）」を追加しました（自作動画は全43本）。休憩室の日常マンガ「あかりとしおりの おさんぽ日記」第13話「銭湯のゆず湯」も追加しました（全13話）。</li>
                         <li>2026年12月3日 ― v10.48：「数字で見る大阪」と「協定書案の読み解き」のページを新設し、全ページのタブ「知る」グループに追加しました。あわせて、応援ツールに「図解GIFメーカー」（流れ図・比較・一問一答の3つの型で図解GIFが作れる道具）を追加しました</li>
@@ -643,6 +657,119 @@
     if (window.BLOG_ARTICLES) render(window.BLOG_ARTICLES);
   };
   document.head.appendChild(s);
+})();
+</script>
+<script>
+/* ブログの「記事／動画」タブ切り替えと動画タブ（v10.69）：
+   動画データ（blog-video-data.js）は動画タブを初めて開いたときに遅延読み込みします。
+   動画は既存ページと同じサムネイル・ファサード方式で、タップしたときだけ
+   プレイヤー（video要素＋字幕トラック）を作って読み込みます。 */
+(function () {
+  'use strict';
+  var tabA = document.getElementById('blog-tab-articles');
+  var tabV = document.getElementById('blog-tab-videos');
+  var panelA = document.getElementById('blog-panel-articles');
+  var panelV = document.getElementById('blog-panel-videos');
+  if (!tabA || !tabV || !panelA || !panelV) return;
+  var videosLoaded = false;
+
+  function showVideos() {
+    tabA.classList.remove('is-active');
+    tabA.setAttribute('aria-selected', 'false');
+    tabV.classList.add('is-active');
+    tabV.setAttribute('aria-selected', 'true');
+    panelA.hidden = true;
+    panelV.hidden = false;
+    loadVideos();
+  }
+  function showArticles() {
+    tabV.classList.remove('is-active');
+    tabV.setAttribute('aria-selected', 'false');
+    tabA.classList.add('is-active');
+    tabA.setAttribute('aria-selected', 'true');
+    panelV.hidden = true;
+    panelA.hidden = false;
+  }
+  tabA.addEventListener('click', showArticles);
+  tabV.addEventListener('click', showVideos);
+
+  /* 目次「動画一覧」から来たときは、動画タブに切り替えてから移動します */
+  var tocVideo = document.querySelector('.page-toc a[href="#blog-videos"]');
+  if (tocVideo) {
+    tocVideo.addEventListener('click', function (e) {
+      e.preventDefault();
+      showVideos();
+      setTimeout(function () { panelV.scrollIntoView({ block: 'start' }); }, 60);
+      if (history.replaceState) history.replaceState(null, '', '#blog-videos');
+    });
+  }
+  if (location.hash === '#blog-videos') showVideos();
+
+  function loadVideos() {
+    if (videosLoaded) return;
+    videosLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'blog-video-data.js?v=1069';
+    s.onload = function () { if (window.BLOG_VIDEOS) renderVideos(window.BLOG_VIDEOS); };
+    s.onerror = function () { if (window.BLOG_VIDEOS) renderVideos(window.BLOG_VIDEOS); };
+    document.head.appendChild(s);
+  }
+  function buildItem(video) {
+    var item = document.createElement('div');
+    item.className = 'blog-video-item' + (video.vertical ? ' vertical' : '');
+    var facade = document.createElement('div');
+    facade.className = 'tokokai-facade blog-video-facade';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tokokai-play';
+    btn.setAttribute('aria-label', '動画「' + video.title + '」を再生する');
+    var img = document.createElement('img');
+    img.src = video.poster;
+    img.alt = '';
+    img.loading = 'lazy';
+    if (video.vertical) { img.width = 720; img.height = 1280; } else { img.width = 1280; img.height = 720; }
+    btn.appendChild(img);
+    var icon = document.createElement('span');
+    icon.className = 'tokokai-play-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    btn.appendChild(icon);
+    var label = document.createElement('span');
+    label.className = 'tokokai-play-label';
+    label.textContent = video.title;
+    btn.appendChild(label);
+    facade.appendChild(btn);
+    item.appendChild(facade);
+    var cap = document.createElement('p');
+    cap.className = 'blog-video-caption';
+    cap.textContent = video.caption;
+    item.appendChild(cap);
+    btn.addEventListener('click', function () {
+      var vid = document.createElement('video');
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.preload = 'none';
+      if (video.poster) vid.poster = video.poster;
+      vid.src = video.src;
+      if (video.vtt) {
+        var track = document.createElement('track');
+        track.kind = 'subtitles';
+        track.src = video.vtt;
+        track.srclang = 'ja';
+        track.label = '日本語字幕';
+        vid.appendChild(track);
+      }
+      facade.replaceChildren(vid);
+    });
+    return item;
+  }
+  function renderVideos(data) {
+    var main = document.getElementById('blog-videos-main');
+    var shorts = document.getElementById('blog-videos-shorts');
+    if (main && data.main) data.main.forEach(function (v) { main.appendChild(buildItem(v)); });
+    if (shorts && data.shorts) data.shorts.forEach(function (v) { shorts.appendChild(buildItem(v)); });
+  }
 })();
 </script>
 <script src="seasonal.js?v=1069"></script>
