@@ -16,6 +16,11 @@
         --band-a: #ffffff;
         --band-b: #f1f2ec;
         --shadow: 0 8px 28px rgba(40, 60, 30, 0.1);
+        --card: #ffffff;
+        --card2: #f2f5ee;
+        --green-d: #14532d;
+        --accent-dark: #14532d;
+        --muted: #666666;
         --radius: 18px;
       }
       @media (prefers-color-scheme: dark) {
@@ -33,6 +38,11 @@
           --band-a: #232a1e;
           --band-b: #1f2619;
           --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+          --card: #232a1e;
+          --card2: #2d3626;
+          --green-d: #7fce4f;
+          --accent-dark: #7fce4f;
+          --muted: #a8b39a;
         }
       }
       * { box-sizing: border-box; }
