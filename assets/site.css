@@ -2006,9 +2006,8 @@
         nav.topnav .wrap { padding-top: 4px; padding-bottom: 4px; }
         .navlink { font-size: 0.82rem; padding: 3px 9px; }
         .font-switch button { padding: 3px 9px; font-size: 0.82rem; }
-        /* 文字サイズ切替の右端が、右下固定の「トップへ」ボタンに隠れないよう、
-           スマホ幅では切替ピルの右にボタンの幅ぶんの余白を空け、入りきらない分はピル内で折り返す */
-        .font-switch { margin-right: 8.5rem; flex-wrap: wrap; }
+        /* 文字サイズ切替はヘッダー右上へ移設（v17.20）。入りきらない分はピル内で折り返す */
+        .font-switch { flex-wrap: wrap; }
         .to-top { padding: 6px 8px 5px; }
         .to-top svg { width: 47px; }
         .to-top span { font-size: 0.62rem; }
