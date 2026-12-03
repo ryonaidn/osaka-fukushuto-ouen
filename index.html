@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=1740" />
+    <link rel="stylesheet" href="assets/site.css?v=1750" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -36,7 +36,15 @@
       "description": "大阪副首都構想（大阪都構想）を応援する非公式サイト。4つの特別区・区割りの仕組み・実績・Q&Aを、図解GIF・動画・マンガで分かりやすくまとめています。決めるのは2027年4月11日（予定）の住民投票です。"
     }
     </script>
-  </head>
+      <!-- Google tag (gtag.js) : GitHub Pages only, injected by apply_pages_extras.py -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-116560TLS8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-116560TLS8');
+    </script>
+</head>
 <body>
 
     <!-- 非公式の明記（上部） -->
@@ -560,6 +568,189 @@
         <button type="button" id="acc-open-all">全部開く</button>
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
+      <!-- pages-extra-voices: みんなの声 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="voices">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">VOICES</span>
+          <h2>みんなの声</h2>
+          <p>この応援サイトに寄せられた、大阪副首都構想への応援の声を紹介します。寄せられた声は、内容を確認のうえで掲載しています。あなたの声もぜひ聞かせてください。</p>
+        </div>
+        <div class="voices-cloud" id="voices-cloud" aria-label="声によく出てくる言葉"></div>
+        <div class="voices-list" id="voices-list"></div>
+        <p class="voices-empty" id="voices-empty" hidden>まだ声が届いていません。最初の声をお待ちしています。</p>
+        <div class="voices-cta">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdcJfmRkMITajhxhx5kAMuq3k1MgAJ0P9t4rMph2E_fMQFLGQ/viewform" target="_blank" rel="noopener">声を投稿する（Googleフォーム）</a>
+          <p class="note-small">投稿フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
+        </div>
+        <style>
+          #voices .voices-cloud { display: flex; flex-wrap: wrap; gap: 0.35em 0.75em; align-items: baseline; justify-content: center; padding: 22px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; line-height: 1.5; text-align: center; }
+          #voices .voices-cloud span { font-weight: 700; white-space: nowrap; }
+          #voices .voices-list { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 18px; }
+          @media (min-width: 640px) { #voices .voices-list { grid-template-columns: 1fr 1fr; } }
+          #voices .voice-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+          #voices .voice-card .voice-name { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
+          #voices .voice-card .voice-text { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #voices .voices-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
+          #voices .voices-cta { text-align: center; }
+          #voices .voices-cta .note-small { margin-top: 10px; }
+        </style>
+        <script>
+          (function () {
+            var section = document.getElementById('voices');
+            if (!section) return;
+            fetch('voices.json', { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
+              .then(function (voices) {
+                if (!Array.isArray(voices)) voices = [];
+                var list = document.getElementById('voices-list');
+                var cloud = document.getElementById('voices-cloud');
+                var empty = document.getElementById('voices-empty');
+                if (voices.length === 0) {
+                  cloud.style.display = 'none';
+                  list.style.display = 'none';
+                  empty.hidden = false;
+                  return;
+                }
+                voices.forEach(function (v) {
+                  var card = document.createElement('article');
+                  card.className = 'voice-card';
+                  var name = document.createElement('p');
+                  name.className = 'voice-name';
+                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
+                  name.textContent = rawName ? rawName : '匿名';
+                  var text = document.createElement('p');
+                  text.className = 'voice-text';
+                  text.textContent = (v && v.text != null) ? String(v.text) : '';
+                  card.appendChild(name);
+                  card.appendChild(text);
+                  list.appendChild(card);
+                });
+                // ワードクラウド: 簡易トークナイズで頻出語を数える
+                var stopWords = {};
+                ['です', 'ます', 'こと', 'もの', 'ため', 'よう', 'これ', 'それ', 'あれ', 'この', 'その', 'あの', 'ここ', 'そこ', 'とき', 'ところ', 'さん', 'たち', 'だけ', 'ほど', 'など', 'なん', 'かも', 'でも', 'けど', 'ので', 'から', 'まで', 'より', 'して', 'した', 'する', 'なる', 'ある', 'いる', '思う', '思い', 'たい', 'ない', 'れる', 'られる', 'せる', 'させる', 'てい', 'では', 'には', 'とは', 'ても', 'てもら', 'てほし'].forEach(function (w) { stopWords[w] = true; });
+                var counts = {};
+                voices.forEach(function (v) {
+                  var t = (v && v.text != null) ? String(v.text) : '';
+                  var tokens = t.split(/[^\p{L}\p{N}]+/u);
+                  var words = [];
+                  tokens.forEach(function (tok) {
+                    if (!tok) return;
+                    if (tok.length > 4) {
+                      tok.split(/(?:は|が|を|の|と|も)/).forEach(function (p) { if (p) words.push(p); });
+                    } else {
+                      words.push(tok);
+                    }
+                  });
+                  words.forEach(function (w) {
+                    w = w.replace(/(です|でした|ます|ました|ください|思います|ほしい|したい|ている|ていた|して|した|する|なる|ある|いる)+$/g, '');
+                    if (w.length < 2) return;
+                    if (stopWords[w]) return;
+                    if (/^[0-9]+$/.test(w)) return;
+                    counts[w] = (counts[w] || 0) + 1;
+                  });
+                });
+                var entries = Object.keys(counts).map(function (k) { return [k, counts[k]]; });
+                entries.sort(function (a, b) { return b[1] - a[1]; });
+                entries = entries.slice(0, 30);
+                if (entries.length === 0) { cloud.style.display = 'none'; return; }
+                var max = entries[0][1];
+                var min = entries[entries.length - 1][1];
+                var colors = ['var(--green)', 'var(--blue)', 'var(--cyan)', 'var(--orange)', 'var(--ink-soft)'];
+                entries.forEach(function (e, i) {
+                  var span = document.createElement('span');
+                  var ratio = (max === min) ? 1 : (e[1] - min) / (max - min);
+                  span.style.fontSize = (0.95 + ratio * 1.35).toFixed(2) + 'rem';
+                  span.style.color = colors[i % colors.length];
+                  if (ratio > 0.66) span.style.fontWeight = '800';
+                  span.textContent = e[0];
+                  cloud.appendChild(span);
+                });
+              })
+              .catch(function () {
+                section.style.display = 'none';
+              });
+          })();
+        </script>
+      </section>
+
+      <!-- pages-extra-qabox: 質問箱 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qabox">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">Q&amp;A BOX</span>
+          <h2>質問箱</h2>
+          <p>構想のこと、サイトの内容への質問はこちらから。いただいた質問への回答は、このページの「質問への回答」に掲載します。</p>
+        </div>
+        <div class="qabox-cta">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSceCeBYsz924Hkg0AZYEJBz9QtptAFMJ-Eria9uPDxLeAnfJQ/viewform" target="_blank" rel="noopener">質問する（Googleフォーム）</a>
+          <p class="note-small">質問フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
+        </div>
+        <style>
+          #qabox .qabox-cta { text-align: center; }
+          #qabox .qabox-cta .note-small { margin-top: 10px; }
+        </style>
+      </section>
+
+      <!-- pages-extra-qaanswers: 質問への回答 (GitHub Pages only, injected by apply_pages_extras.py) -->
+      <section id="qa-answers">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">ANSWERS</span>
+          <h2>質問への回答</h2>
+          <p>質問箱に寄せられた質問への回答を、ここに掲載します。</p>
+        </div>
+        <div class="qa-list" id="qa-list"></div>
+        <p class="qa-empty" id="qa-empty" hidden>まだ回答はありません。質問箱から質問をお寄せください。</p>
+        <style>
+          #qa-answers .qa-list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+          #qa-answers .qa-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+          #qa-answers .qa-card .qa-meta { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
+          #qa-answers .qa-card .qa-q { margin: 0 0 8px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-q::before { content: "Q. "; font-weight: 800; color: var(--green); }
+          #qa-answers .qa-card .qa-a { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+          #qa-answers .qa-card .qa-a::before { content: "A. "; font-weight: 800; color: var(--orange); }
+          #qa-answers .qa-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
+        </style>
+        <script>
+          (function () {
+            var section = document.getElementById('qa-answers');
+            if (!section) return;
+            fetch('qa-answers.json', { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
+              .then(function (items) {
+                if (!Array.isArray(items)) items = [];
+                var list = document.getElementById('qa-list');
+                var empty = document.getElementById('qa-empty');
+                if (items.length === 0) {
+                  list.style.display = 'none';
+                  empty.hidden = false;
+                  return;
+                }
+                items.forEach(function (v) {
+                  var card = document.createElement('article');
+                  card.className = 'qa-card';
+                  var meta = document.createElement('p');
+                  meta.className = 'qa-meta';
+                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
+                  var rawDate = (v && v.date != null) ? String(v.date).trim() : '';
+                  meta.textContent = (rawName ? rawName : '匿名') + (rawDate ? '（' + rawDate + '）' : '');
+                  var q = document.createElement('p');
+                  q.className = 'qa-q';
+                  q.textContent = (v && v.question != null) ? String(v.question) : '';
+                  var a = document.createElement('p');
+                  a.className = 'qa-a';
+                  a.textContent = (v && v.answer != null) ? String(v.answer) : '';
+                  card.appendChild(meta);
+                  card.appendChild(q);
+                  card.appendChild(a);
+                  list.appendChild(card);
+                });
+              })
+              .catch(function () {
+                section.style.display = 'none';
+              });
+          })();
+        </script>
+      </section>
+
 <div class="hub-strip reveal" id="hub">
         <h2>最新情報を追うならここ</h2>
         <p>構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で確認できます。</p>
@@ -661,7 +852,7 @@
         </div>
       </div>
 <div class="cta-box cta-vote-hero reveal" id="cta">
-        <h2>住民投票では『賛成』に一票を<br />2027年4月11日（予定） ― 未来の大阪を、一緒に選びましょう</h2>
+        <h2>住民投票で、大阪の未来が決まります<br />2027年4月11日（予定） ― 未来の大阪を、一緒に選びましょう</h2>
         <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
         <div class="cta-points">
           <div class="cta-point">
@@ -677,7 +868,7 @@
             <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
           </div>
         </div>
-        <a class="btn btn-primary btn-vote-hero" href="assets/vote.html">住民投票のページで、賛成への一票を確認する</a>
+        <a class="btn btn-primary btn-vote-hero" href="assets/vote.html">住民投票のページを見る</a>
         <button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button>
         <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
         <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
@@ -695,6 +886,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v17.50：トップの入門動画を押したときに動画が画面からはみ出す問題を直しました（他のページの同じ形式の動画も同様）</li>
+                        <li>2026年12月4日 ― v17.50：トップページ最後の住民投票への呼びかけの見出しとボタンの文言を、柔らかい表現に変更しました</li>
                         <li>2026年12月4日 ― v17.40：解説動画に59本目「府市一体条例で、対策できているの？」（84秒）と60本目「特別区って、『村以下』になるの？」（90秒）を追加しました（自作動画は全60本）。どちらも台本は標準語で、冒頭にぐるりんが登場します。</li>
                         <li>2026年12月4日 ― v17.30：4コマ漫画の第92〜97話（「職員って、足りるん？」「本庁舎まで行くことになるん？」「東京の真似なん？」「改革効果額頼みなん？」「生活支援に使うべきなん？」「2031年って、遅すぎるん？」）を追加しました（全97話）。</li>
                         <li>2026年12月4日 ― v17.20：文字サイズを変更できるコントロールを、全ページ共通ヘッダーの右上（SNSリンクの横）へ移しました。これまではタブナビの中にあったものを、分かりやすい場所に移したものです。機能そのもの（極小／小／標準／大／特大の5段階）はこれまでどおりです。</li>
@@ -1007,7 +1200,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v17.40</p>
+        <p class="version">バージョン v17.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2419,7 +2612,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1740"></script>
-<script src="assets/enhance.js?v=1740"></script>
+<script src="assets/seasonal.js?v=1750"></script>
+<script src="assets/enhance.js?v=1750"></script>
 </body>
 </html>

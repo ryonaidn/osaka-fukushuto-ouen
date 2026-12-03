@@ -504,6 +504,7 @@
 
       /* とこカイ最新動画（v3.71）：サムネイルをタップしたときだけ iframe を読み込む */
       .tokokai-facade { max-width: 860px; margin: 4px auto 10px; }
+      .tokokai-facade video { width: 100%; height: auto; display: block; }
       .tokokai-play {
         position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line);
         border-radius: 14px; overflow: hidden; background: #000; cursor: pointer; font-family: inherit;
