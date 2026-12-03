@@ -1157,8 +1157,12 @@
          タイトルボタンのすぐ下に、その項目の内容がその場で開きます */
       .acc-list { grid-template-columns: minmax(0, 860px) !important; justify-content: center; }
       .acc-tab {
-        width: 100%; display: flex !important; align-items: center; justify-content: space-between; gap: 10px;
+        width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       }
+      /* v14.60：絞り込み等が hidden 属性や style.display で出し分けできるよう、
+         .acc-tab の display:flex への !important は付けない（付けると絞り込みで
+         隠したはずのタブが表示され続け、開いたカードも隠れたままになる不具合の原因になった） */
+      .acc-tab[hidden] { display: none !important; }
       .acc-tab .acc-chevron { flex: none; font-size: 0.8rem; color: var(--ink-soft); transition: transform 0.2s ease; }
       .acc-tab[aria-expanded="true"] .acc-chevron { transform: rotate(180deg); }
       .acc-tab[aria-expanded="true"] { border-color: var(--green); background: var(--surface-2); }
