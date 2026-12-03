@@ -2667,6 +2667,10 @@ details.tour-course summary:hover { text-decoration: underline; }
 @media (prefers-color-scheme: dark) {
   .nav-blog { --tab-accent: #ffa94d; }
 }
+.nav-library { --tab-accent: #6d4fc2; }
+@media (prefers-color-scheme: dark) {
+  .nav-library { --tab-accent: #b197fc; }
+}
 
 /* ===== ブログページ（v10.69）：記事アコーディオン ===== */
 .blog-tools { display: grid; gap: 14px; margin: 0 0 20px; }
@@ -2735,3 +2739,6 @@ details.tour-course summary:hover { text-decoration: underline; }
 .blog-video-item.vertical .tokokai-facade { max-width: 340px; }
 .blog-video-item.vertical video { max-width: 340px; margin: 0 auto; }
 .blog-video-caption { margin: 0; line-height: 1.8; color: var(--ink-soft); font-size: 0.94rem; }
+
+/* ===== 公式情報の分類見出し（v10.79） ===== */
+.official-cat { margin: 24px 0 4px; font-size: 1.02rem; font-weight: 800; color: var(--accent-dark, #14532d); }
