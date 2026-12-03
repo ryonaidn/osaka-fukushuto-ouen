@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>印刷用チラシ（A4） | 大阪副首都構想 応援サイト（非公式）</title>
+<meta name="description" content="大阪副首都構想の要点をA4判1枚にまとめた、配布用の印刷チラシです。ブラウザの印刷からPDF保存もできます。非公式の応援サイトが作成しました。" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<style>
+  /* 印刷用チラシ（Paged.js）— 画面ではページ分割プレビュー、印刷ではそのままA4に出る */
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm;
+    @bottom-left { content: "大阪副首都構想 応援サイト（非公式）"; font-size: 8.5pt; color: #5a6353; }
+    @bottom-right { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #5a6353; }
+  }
+  html { font-size: 11.5pt; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; color: #1d2417; line-height: 1.75; margin: 0; }
+  .screen-note { background: #eef4e6; border: 1px solid #c9d6b8; border-radius: 10px; padding: 10px 14px; font-size: 10pt; margin: 0 0 14px; }
+  @media print { .screen-note { display: none; } }
+  .flyer-band { background: #00693a; color: #fff; border-radius: 10px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .flyer-band .fb-name { font-weight: 800; font-size: 13pt; letter-spacing: .03em; }
+  .flyer-band .fb-sub { font-size: 9.5pt; opacity: .92; }
+  h1 { font-size: 24pt; line-height: 1.35; margin: 16px 0 8px; }
+  h1 .hl { color: #00693a; }
+  .lead { font-size: 12pt; margin: 0 0 12px; }
+  h2 { font-size: 14.5pt; border-left: 6px solid #00693a; padding-left: 10px; margin: 20px 0 8px; }
+  ul { margin: 6px 0 10px; padding-left: 1.3em; }
+  li { margin: 3px 0; }
+  .cols { display: flex; gap: 14px; }
+  .cols > div { flex: 1; border: 1.5px solid #d8dcd0; border-radius: 10px; padding: 10px 14px; }
+  .cols h3 { margin: 2px 0 6px; font-size: 12pt; }
+  .vote-box { background: #fdf6e0; border: 2px solid #f2b705; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .vote-box strong { font-size: 14pt; }
+  .small { font-size: 9.5pt; color: #46523c; }
+  .unofficial { border-top: 2px solid #00693a; margin-top: 18px; padding-top: 8px; font-size: 9.5pt; color: #46523c; }
+  .version { font-size: 8.5pt; color: #8a927e; text-align: right; margin-top: 6px; }
+</style>
+<script src="vendor/paged.polyfill.min.js"></script>
+</head>
+<body>
+<div data-pagefind-ignore>
+  <p class="screen-note">このページは配布用の印刷チラシです。ブラウザの「印刷」からA4判で印刷するか、PDFに保存してご利用ください（ページ番号と注記は自動で入ります）。内容は「大阪副首都構想 応援サイト（非公式）」の要点をまとめたものです。</p>
+
+  <div class="flyer-band">
+    <span class="fb-name">大阪副首都構想 応援サイト</span>
+    <span class="fb-sub">非公式・応援サイトの配布資料</span>
+  </div>
+
+  <h1>大阪<span class="hl">副首都</span>構想って、なに？</h1>
+  <p class="lead">大阪市を4つの特別区（淀川・北・中央・天王寺）に作り替え、大阪府と大阪市で重なっていた広域の仕事を府に一本化する構想です。ムダをなくして生まれた力を、成長と暮らしへの還元に使う仕組みです。</p>
+
+  <div class="cols">
+    <div>
+      <h3>変わること</h3>
+      <ul>
+        <li>広域の仕事（成長戦略・インフラ・消防など）は府に一本化</li>
+        <li>身近な仕事は4つの特別区が担当し、区長は選挙で選ばれる</li>
+        <li>住所の表記は「特別区名＋今の行政区名」が原則</li>
+      </ul>
+    </div>
+    <div>
+      <h3>変わらないこと</h3>
+      <ul>
+        <li>引っ越しは不要。今の区役所の場所に窓口は残る</li>
+        <li>子ども医療費助成・敬老パスなど身近なサービスは特別区の仕事</li>
+        <li>地下鉄・バスは大阪メトロ、水道は独立採算の仕組みが続く</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>実現への歩み</h2>
+  <ul>
+    <li>2026年11月：特別区設置協定書の案がまとまる</li>
+    <li>2027年2月（予定）：大阪府議会・大阪市会で協定書を承認</li>
+    <li>2027年4月11日（予定）：住民投票で是非を決定</li>
+    <li>可決されれば、2031年1月1日に4つの特別区がスタート（想定）</li>
+  </ul>
+
+  <div class="vote-box">
+    <strong>決めるのは、2027年4月11日（予定）の住民投票です。</strong>
+    <p style="margin:6px 0 0;">大阪市に住むみなさんの一票で、構想の是非が決まります。正式な投票日は今後決まります。投票日はスマホのカレンダーに登録しておくと安心です（サイトのトップページから登録できます）。</p>
+  </div>
+
+  <h2>もっと知りたい方へ</h2>
+  <p>Q&amp;A（全105項目）・用語集・図解・マンガで、疑問に一つずつ答えています。<br />
+  応援サイト： https://ryonaidn.github.io/osaka-fukushuto-ouen/<br />
+  公式サイト「大阪副首都構想、はじまる。」： https://fukushutokoso.oneosaka.jp</p>
+
+  <p class="unofficial">このチラシは非公式の応援資料です。大阪維新の会の公式資料ではありません。内容は公式サイト・大阪府・大阪市の公表資料および報道をもとに、個人が応援する立場からまとめたものです。日程には予定・想定を含みます。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
+  <p class="version">バージョン v12.90</p>
+</div>
+</body>
+</html>
