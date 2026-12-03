@@ -1,0 +1,19 @@
+# lychee（リンク切れ検査）の設定
+# 使い方: GitHub Actions（.github/workflows/link-check.yml）から定期実行される
+verbose = "info"
+no_progress = true
+# ボット対策で 403/429 を返すサイトは「到達できた」とみなす
+accept = [200, 204, 206, 301, 302, 307, 308, 403, 429]
+timeout = 20
+max_retries = 2
+retry_wait_time = 3
+exclude = [
+  '^mailto:',
+  '^tel:',
+  '^javascript:',
+  '^#',
+]
+exclude_path = [
+  'tools',
+  '.github',
+]

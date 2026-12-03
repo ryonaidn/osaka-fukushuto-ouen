@@ -1,0 +1,11 @@
+{
+  "name": "fukushuto-ruby-gen",
+  "private": true,
+  "type": "module",
+  "description": "用語集などのテキストに、ふりがな（ルビ）付きHTMLを事前生成する道具。実行時に辞書を読まないための運用。",
+  "dependencies": {
+    "kuromoji": "^0.1.2",
+    "kuroshiro": "^1.2.0",
+    "kuroshiro-analyzer-kuromoji": "^1.0.0"
+  }
+}

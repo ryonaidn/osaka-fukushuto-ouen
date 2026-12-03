@@ -1,0 +1,10 @@
+{
+  "name": "fukushuto-ogp-gen",
+  "private": true,
+  "type": "module",
+  "description": "ブログ等のOGP画像を Satori で自動生成する道具（CI側で実行）。",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.10.14"
+  }
+}

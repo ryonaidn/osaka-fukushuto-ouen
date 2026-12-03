@@ -2846,3 +2846,33 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .media-group-tab { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 700; cursor: pointer; }
       .media-group-tab.is-active { background: var(--green-d); border-color: var(--green-d); color: var(--bg); }
       .blog-group-tabs { margin: 0 0 10px; }
+
+      /* ===== 読みやすさ拡張（v12.70）: BudouX / 用語ポップアップ / ルビ / グラフ / 年表 ===== */
+      budoux-ja { word-break: keep-all; overflow-wrap: anywhere; }
+      .gloss-term { border-bottom: 2px dotted var(--green); cursor: help; }
+      .gloss-term:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .tippy-box[data-theme~='fukushuto'] { background: #1d3a24; color: #f2f7ee; border-radius: 12px; font-size: .92rem; line-height: 1.6; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+      .tippy-box[data-theme~='fukushuto'] > .tippy-arrow { color: #1d3a24; }
+      .tippy-box[data-theme~='fukushuto'] strong { color: #bfe6c8; }
+      /* ルビ（ふりがな） */
+      ruby rt { font-size: .58em; color: var(--ink-soft, #5a6353); letter-spacing: .02em; }
+      .ruby-toggle { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; margin: 10px 0 4px; }
+      .ruby-toggle[aria-pressed='true'] { background: var(--green); border-color: var(--green); color: #fff; }
+      /* uPlot グラフ */
+      .uplot-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 10px 6px; margin: 14px 0; }
+      .uplot-wrap .u-title { font-weight: 700; color: var(--ink); }
+      /* vis-timeline 年表 */
+      .vis-block-title { margin-top: 28px; }
+      .vis-timeline-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; margin: 14px 0; }
+      .vis-item { font-size: .85rem; }
+      .vis-item.done-item { background: #e3efe0; border-color: #9db98f; color: #243018; }
+      .vis-item.plan-item { background: #fdf3e0; border-color: #dbb96a; color: #3d2f10; }
+      /* DOMカード（html-to-image 方式） */
+      .dom-card { width: 1200px; max-width: 100%; aspect-ratio: 1200 / 630; margin: 12px auto; border-radius: 24px; overflow: hidden; position: relative; background: #ffffff; color: #1d2417; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+      .dom-card .dc-band { padding: 26px 44px; color: #fff; font-weight: 700; font-size: clamp(15px, 2.6vw, 30px); letter-spacing: .04em; }
+      .dom-card .dc-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 54px; text-align: center; position: relative; }
+      .dom-card .dc-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .dom-card .dc-bgshade { position: absolute; inset: 0; background: rgba(255,255,255,.82); }
+      .dom-card .dc-text { position: relative; font-weight: 800; font-size: clamp(20px, 4.6vw, 52px); line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+      .dom-card .dc-foot { position: relative; padding: 16px 44px 24px; display: flex; justify-content: space-between; gap: 12px; font-size: clamp(12px, 2vw, 22px); color: #43503a; }
+      .dom-card .dc-note { font-size: clamp(10px, 1.5vw, 16px); color: #6a7461; }
