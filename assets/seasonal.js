@@ -671,7 +671,7 @@
     return t;
   }
   function init() {
-    if (document.getElementById('page-share')) return;
+    if (document.querySelector('.page-share-sec')) return;
     var footer = document.querySelector('footer');
     if (!footer) return;
     var url = pageUrl();
@@ -679,7 +679,6 @@
 
     var sec = document.createElement('div');
     sec.className = 'page-share-sec';
-    sec.id = 'page-share';
     var title = document.createElement('p');
     title.className = 'page-share-title';
     title.textContent = 'このページを広める';
@@ -793,7 +792,7 @@
   }
   function shareText(title, url) {
     var t = title.length > 70 ? title.slice(0, 70) + '…' : title;
-    return t + '｜大阪副首都構想 応援サイト（非公式）\n' + url + '\n' + HASHTAGS;
+    return '📣「' + t + '」｜大阪副首都構想 応援サイト（非公式）\n' + url + '\n' + HASHTAGS;
   }
   function copyText(text) {
     text = String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/^\s+/, '');
