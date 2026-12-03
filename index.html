@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=1660" />
+    <link rel="stylesheet" href="assets/site.css?v=1670" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -114,10 +114,11 @@
             <strong>楽しむ</strong>
             <span>4コマ漫画・長編マンガ・クイズ・休憩室で、楽しみながら構想に触れられます。</span>
           </a>
-          <a class="hub-link" href="assets/tool.html">
+          <div class="hub-link">
             <strong>参加する・広める</strong>
-            <span>応援ツールでカードや画像を作って広められます。家族で話すネタ集もこちらです。</span>
-          </a>
+            <span>応援ツールでカードや画像を作って広められます。家族で話すネタ集もこちらです。住民投票のページもこのグループです。</span>
+            <span style="display:block;margin-top:8px;"><a href="assets/tool.html">応援ツール・シェアへ →</a>　<a href="assets/vote.html">住民投票のページへ →</a></span>
+          </div>
         </div>
       </div>
     </div>
@@ -197,6 +198,7 @@
         </div>
         <div class="nav-group nav-group-join">
           <span class="nav-group-label">参加する・広める</span>
+                    <a class="navlink nav-vote" href="assets/vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="assets/tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
           <a class="navlink nav-library" href="assets/library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>保管庫</a>
           <a class="navlink nav-info" href="assets/info.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>公式情報・プロジェクト</a>
@@ -443,6 +445,7 @@
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
             <ul class="today-list">
+              <li>住民投票ページを「参加する・広める」のタブの一つに置き、タブ紹介のカードからも進めるようにしました</li>
               <li>住民投票バンドの見出しを「住民投票で、大阪の未来が決まります」に変更しました</li>
               <li>トップページの先頭の並びを組み替えました（維新の公式動画→賛成バンド→「理由は…」→タブ紹介→入門動画の順に）</li>
               <li>トップページの流れを組み替えました（動画を冒頭に、賛成する理由の導入と4タブの案内を新設し、住民投票への入口を最後尾に配置）</li>
@@ -722,6 +725,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v16.70：住民投票ページの位置づけを整理しました。全ページのタブで、住民投票ページを「参加する・広める」グループの一つのタブとして置き（独立した別格のタブ扱いにはしていません）、トップページのタブ紹介でも「参加する・広める」のカードから住民投票ページへ進めるようにしました。全幅バンドと、ページ最後尾の住民投票への入口はこれまでどおりです。</li>
                         <li>2026年12月4日 ― v16.60：全ページ共通の住民投票バンドの見出しを、当面の間、事実ベースの文言「住民投票で、大阪の未来が決まります」に変更しました。バンドの大きさ・色・配置と、投票日（2027年4月11日・予定）の表記、住民投票ページへのボタンはこれまでどおりです。住民投票ページ本文の内容に変更はありません。</li>
                         <li>2026年12月4日 ― v16.50：トップページ先頭の並びを確定形に組み替えました。先頭から、維新の公式動画（公式動画ヒーロー）→賛成バンド（全幅）→「理由は…」（賛成する理由の導入）→タブ紹介→自作の入門動画「60秒でわかる大阪副首都構想」の順にし、住民投票への入口はページ最後尾の締めのままにしています。公式動画の仕様（自動再生・ミュート再生と「音を出す」ボタン・出典表記）はこれまでどおりです。</li>
                         <li>2026年12月4日 ― v16.40：トップページの流れを組み替えました。入門動画「60秒でわかる大阪副首都構想」を賛成バンドの直下（ページ冒頭）へ移し、バンドと動画がファーストビューに収まる形にしました。その直下に「理由は…」と始まる賛成する理由の導入と、4つのタブ（知る／疑問に答える／楽しむ／参加する・広める）の紹介を新設し、住民投票への入口（『賛成』に一票をのセクション）はページ最後尾の締めに配置し直しました。</li>
@@ -1026,7 +1030,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v16.60</p>
+        <p class="version">バージョン v16.70</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2438,7 +2442,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1660"></script>
-<script src="assets/enhance.js?v=1660"></script>
+<script src="assets/seasonal.js?v=1670"></script>
+<script src="assets/enhance.js?v=1670"></script>
 </body>
 </html>
