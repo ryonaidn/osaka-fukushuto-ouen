@@ -1,15 +1,15 @@
 export const precacheEntries = [
   {
     "url": "assets/site.css",
-    "revision": "6a526fdda020456f99e7139abe40ffa7"
+    "revision": "69afb6c7bf89fa40e3e2a18d1fc12d82"
   },
   {
     "url": "assets/seasonal.js",
-    "revision": "70e033da6772ab3ab54fae9cca9f81bd"
+    "revision": "d1dcfcb8b758df7393728a06c83d0f21"
   },
   {
     "url": "assets/enhance.js",
-    "revision": "5a24c172c4672d92577d4d733687f217"
+    "revision": "3e8e3b2d46f593f33bd60622e683f3c0"
   },
   {
     "url": "assets/favicon-192.png",

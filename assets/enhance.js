@@ -1,7 +1,16 @@
-/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加）
+/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10 で拡張）
    1) BudouX: 本文の日本語を文節単位で改行しやすくする（vendor/budoux-ja.min.js）
    2) Tippy.js: 用語集（qa.html#glossary 全38語）と連動した用語ポップアップ
-   どちらも自前ホストのライブラリだけを使い、外部へデータは送らない。
+   3) Pagefind: サイト内全文検索（v13.00、インデックスは自前ホスト）
+   4) ics: 住民投票日のカレンダー登録ボタン（.ics-btn）の共通実装（v13.00）
+   5) Rough Notation: 要点への手描き風アノテーション（v13.00、[data-annotate] のみ）
+   6) Lenis: マンガページのスムーズスクロール（v13.00、対象ページ限定）
+   7) sharer.js: フッターの共有ボタン（追跡なし、v13.00）
+   8) Service Worker（Serwist製 sw.js）の登録（v13.00）
+   9) PhotoSwipe: マンガ・図解GIF・素材集・ブログの画像ビューア（v13.10、対象ページ限定）
+   10) canvas-confetti: 達成モーメントだけの控えめな紙吹雪（v13.10）
+   11) WanaKana: 検索窓のローマ字入力→かな変換の補助（v13.10）
+   どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
   'use strict';
@@ -153,5 +162,399 @@
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
+  }
+})();
+
+/* ============ v13.00 拡張（検索・カレンダー・注釈・スクロール・共有・PWA） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var rootBase = base.replace(/assets\/$/, ''); // サイトのルート（pagefind/ や sw.js の置き場）
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+
+  /* ---------------- 3) サイト内検索（Pagefind） ---------------- */
+  var searchUiLoaded = false;
+  function openSearch() {
+    var overlay = document.getElementById('site-search-overlay');
+    if (!overlay) return;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (!searchUiLoaded && window.PagefindUI) {
+      searchUiLoaded = true;
+      new window.PagefindUI({
+        element: '#site-search-ui',
+        bundlePath: rootBase + 'pagefind/',
+        showImages: false,
+        showSubResults: true,
+        resetStyles: false
+      });
+    }
+    var input = overlay.querySelector('.pagefind-ui__search-input');
+    if (input) setTimeout(function () { input.focus(); }, 60);
+  }
+  function closeSearch() {
+    var overlay = document.getElementById('site-search-overlay');
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function initSearch() {
+    var sns = document.querySelector('.site-header .site-sns');
+    if (!sns || document.getElementById('site-search-overlay')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sns-btn search-open-btn';
+    btn.setAttribute('aria-label', 'サイト内検索を開く');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>検索</span>';
+    btn.addEventListener('click', function () {
+      if (window.PagefindUI) { openSearch(); return; }
+      loadCss(rootBase + 'pagefind/pagefind-ui.css');
+      loadScript(rootBase + 'pagefind/pagefind-ui.js').then(openSearch).catch(function () {});
+    });
+    sns.appendChild(btn);
+
+    var overlay = document.createElement('div');
+    overlay.id = 'site-search-overlay';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'サイト内検索');
+    overlay.innerHTML =
+      '<div class="search-panel">' +
+      '<div class="search-panel-head"><strong>サイト内検索</strong>' +
+      '<button type="button" class="search-close-btn" aria-label="検索を閉じる">閉じる ✕</button></div>' +
+      '<div id="site-search-ui"></div>' +
+      '<p class="search-note">Q&amp;A・用語集・解説ページ・マンガの説明文など、サイト全体から探せます。</p>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector('.search-close-btn').addEventListener('click', closeSearch);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSearch(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); });
+  }
+
+  /* ---------------- 4) カレンダー登録（ics） ---------------- */
+  var ICS_INLINE_PAGES = ['kawaranai.html', 'tool.html']; // 自前の downloadICS 実装があるページは二重に付けない
+  function initIcs() {
+    if (ICS_INLINE_PAGES.indexOf(page) !== -1) return;
+    var btns = document.querySelectorAll('.ics-btn');
+    if (!btns.length) return;
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        loadScript(base + 'vendor/ics.min.js').then(function () {
+          if (!window.ICS) return;
+          var r = window.ICS.createEvent({
+            productId: '-//osaka-fukushuto-ouen//vote-reminder//JP',
+            uid: 'osaka-fukushuto-vote-20270411@ryonaidn.github.io',
+            title: '大阪副首都構想 住民投票（2027年4月11日（予定））',
+            description: '住民投票は2027年4月11日（予定）です。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。（非公式の応援サイトからの登録です）',
+            start: [2027, 4, 11],
+            end: [2027, 4, 12],
+            alarms: [{
+              action: 'display',
+              description: '明日は住民投票の日です（2027年4月11日（予定））',
+              trigger: { days: 1, before: true }
+            }]
+          });
+          if (r.error || !r.value) return;
+          var blob = new Blob([r.value], { type: 'text/calendar;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'osaka-fukushuto-vote-20270411.ics';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          var note = b.parentNode.querySelector('.ics-done-note');
+          if (!note) {
+            note = document.createElement('p');
+            note.className = 'ics-done-note note-small';
+            b.parentNode.insertBefore(note, b.nextSibling);
+          }
+          note.textContent = 'カレンダー用ファイル（.ics）を保存しました。開くと、2027年4月11日（予定）で予定を登録できます。';
+        }).catch(function () {});
+      });
+    });
+  }
+
+  /* ---------------- 5) 手描き風アノテーション（Rough Notation） ---------------- */
+  function initAnnotate() {
+    var els = document.querySelectorAll('[data-annotate]');
+    if (!els.length) return;
+    loadScript(base + 'vendor/rough-notation.iife.min.js').then(function () {
+      if (!window.RoughNotation) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target;
+          io.unobserve(el);
+          var type = el.getAttribute('data-annotate') || 'underline';
+          var color = el.getAttribute('data-annotate-color') ||
+            (type === 'circle' ? '#00693a' : '#dd7a08');
+          window.RoughNotation.annotate(el, {
+            type: type, color: color, animate: true, animationDuration: 700, padding: 2
+          }).show();
+        });
+      }, { threshold: 0.4 });
+      els.forEach(function (el) { io.observe(el); });
+    }).catch(function () {});
+  }
+
+  /* ---------------- 6) スムーズスクロール（Lenis、マンガページのみ） ---------------- */
+  var LENIS_PAGES = ['longmanga.html', 'manga.html'];
+  function initLenis() {
+    if (LENIS_PAGES.indexOf(page) === -1) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    loadScript(base + 'vendor/lenis.min.js').then(function () {
+      if (!window.Lenis) return;
+      var lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }).catch(function () {});
+  }
+
+  /* ---------------- 7) 共有ボタン（sharer.js、フッター） ---------------- */
+  var SHARE_SKIP_PAGES = ['tool.html'];
+  function initShare() {
+    if (SHARE_SKIP_PAGES.indexOf(page) !== -1) return;
+    var foot = document.querySelector('footer .wrap');
+    if (!foot || foot.querySelector('.page-share-row')) return;
+    var url = location.origin + location.pathname;
+    var title = document.title;
+    var row = document.createElement('div');
+    row.className = 'page-share-row';
+    row.innerHTML =
+      '<span class="page-share-label">このページを広める</span>' +
+      '<button type="button" class="page-share-chip" data-sharer="twitter" data-title="" data-url="">Xで共有</button>' +
+      '<button type="button" class="page-share-chip" data-sharer="line" data-title="" data-url="">LINEで送る</button>' +
+      '<button type="button" class="page-share-chip" data-sharer="facebook" data-url="">Facebookで共有</button>';
+    var chips = row.querySelectorAll('.page-share-chip');
+    chips.forEach(function (c) {
+      c.setAttribute('data-url', url);
+      if (c.hasAttribute('data-title')) c.setAttribute('data-title', title);
+    });
+    foot.insertBefore(row, foot.firstChild);
+    loadScript(base + 'vendor/sharer.min.js').then(function () {
+      if (window.Sharer) window.Sharer.init();
+    }).catch(function () {});
+  }
+
+  /* ---------------- 8) Service Worker 登録 ---------------- */
+  function initSw() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    navigator.serviceWorker.register(rootBase + 'sw.js').then(function (reg) {
+      reg.update();
+      setInterval(function () { reg.update(); }, 30 * 60 * 1000);
+    }).catch(function () {});
+  }
+
+  function start2() {
+    initSearch();
+    initIcs();
+    initAnnotate();
+    initLenis();
+    initShare();
+    initSw();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start2);
+  } else {
+    start2();
+  }
+})();
+
+/* ============ v13.10 拡張（画像ビューア・達成演出・検索のかな補助） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+
+  /* ---------------- 9) 画像ビューア（PhotoSwipe） ----------------
+     マンガ（4コマ・長編）／図解GIF集／素材集／ブログの本文画像をクリックで
+     拡大表示する。リンク・ボタン内の画像や小さなアイコンは対象外。
+     動的に描画される画像（マンガ・ブログ）にも効くよう、クリック時点で
+     ページ内の対象画像を集めてデータソースを作る委譲方式。 */
+  var PSWP_PAGES = ['manga.html', 'longmanga.html', 'gif.html', 'library.html', 'blog.html'];
+  function pswpTarget(img) {
+    if (!img.closest('main')) return false;
+    if (img.closest('a, button, header, footer, nav, form, .gururin-spot, .no-pswp')) return false;
+    if (img.classList.contains('site-brand-mark') || img.classList.contains('char-icon')) return false;
+    if (img.naturalWidth && img.naturalWidth > 0 && img.naturalWidth < 160) return false;
+    return true;
+  }
+  function initPhotoSwipe() {
+    if (PSWP_PAGES.indexOf(page) === -1) return;
+    document.body.setAttribute('data-pswp', 'on');
+    var loading = null;
+    document.addEventListener('click', function (e) {
+      var img = (e.target && e.target.closest) ? e.target.closest('img') : null;
+      if (!img || !pswpTarget(img)) return;
+      var imgs = Array.prototype.filter.call(document.querySelectorAll('main img'), pswpTarget);
+      var idx = imgs.indexOf(img);
+      if (idx === -1) return;
+      e.preventDefault();
+      var open = function () {
+        if (!window.PhotoSwipe) return;
+        var items = imgs.map(function (im) {
+          var w = im.naturalWidth, h = im.naturalHeight;
+          if (!w || !h) {
+            var r = im.getBoundingClientRect();
+            w = 1200;
+            h = (r.width > 0 && r.height > 0) ? Math.round(1200 * r.height / r.width) : 1200;
+          }
+          return { src: im.currentSrc || im.src, width: w, height: h, alt: im.alt || '' };
+        });
+        var pswp = new window.PhotoSwipe({ dataSource: items, index: idx, bgOpacity: 0.92 });
+        pswp.init();
+      };
+      if (window.PhotoSwipe) { open(); return; }
+      if (!loading) {
+        loadCss(base + 'vendor/photoswipe.css');
+        loading = loadScript(base + 'vendor/photoswipe.umd.min.js');
+      }
+      loading.then(open).catch(function () {});
+    });
+  }
+
+  /* ---------------- 10) 達成モーメントの紙吹雪（canvas-confetti） ----------------
+     出しどころは達成場面だけに限定する：
+     ・クイズ（quiz.html）で全問正解したとき（結果表示を監視）
+     ・隠れぐるりん全16体コンプリートのとき（seasonal.js から呼ばれる）
+     ・応援ツールで「賛成な理由」カードを保存したとき（tool.html） */
+  var confettiLoading = null;
+  window.__fukushutoConfetti = function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var fire = function () {
+      if (!window.confetti) return;
+      window.confetti({
+        particleCount: 80, spread: 70, startVelocity: 30,
+        origin: { y: 0.65 }, disableForReducedMotion: true,
+        colors: ['#00693a', '#35a852', '#f2a007', '#ffffff']
+      });
+    };
+    if (window.confetti) { fire(); return; }
+    if (!confettiLoading) confettiLoading = loadScript(base + 'vendor/confetti.browser.js');
+    confettiLoading.then(fire).catch(function () {});
+  };
+  function initAchievementConfetti() {
+    if (page === 'quiz.html') {
+      var result = document.getElementById('quiz-result');
+      if (result && window.MutationObserver) {
+        var lastText = '';
+        new MutationObserver(function () {
+          var t = result.textContent || '';
+          if (t && t !== lastText && t.indexOf('全問正解') !== -1) {
+            lastText = t;
+            window.__fukushutoConfetti();
+          }
+        }).observe(result, { childList: true, characterData: true, subtree: true });
+      }
+    }
+    if (page === 'tool.html') {
+      ['reason-download', 'reason-dom-download'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener('click', function () {
+          setTimeout(function () { window.__fukushutoConfetti(); }, 350);
+        });
+      });
+    }
+  }
+
+  /* ---------------- 11) 検索のかな補助（WanaKana） ----------------
+     Pagefind の検索窓にローマ字で入力されたら、かな変換した候補を
+     「『○○』で検索する」ボタンとして提示する（自動では書き換えない）。 */
+  var kanaLoading = null;
+  function attachKanaAssist(input) {
+    var holder = document.getElementById('site-search-ui');
+    if (!holder || document.querySelector('.kana-suggest')) return;
+    var bar = document.createElement('div');
+    bar.className = 'kana-suggest';
+    bar.hidden = true;
+    bar.innerHTML = '<span class="kana-suggest-label">ローマ字で入力されました。</span>' +
+      '<button type="button" class="kana-suggest-btn"></button>';
+    holder.appendChild(bar);
+    var btn = bar.querySelector('.kana-suggest-btn');
+    var currentKana = '';
+    btn.addEventListener('click', function () {
+      if (!currentKana) return;
+      input.value = currentKana;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+      bar.hidden = true;
+    });
+    input.addEventListener('input', function () {
+      var v = input.value.trim();
+      if (!/^[a-zA-Z][a-zA-Z0-9 '\-]*$/.test(v)) { bar.hidden = true; return; }
+      var show = function () {
+        if (!window.wanakana) return;
+        var kana = window.wanakana.toHiragana(v);
+        if (!kana || kana === v || !/[ぁ-ん]/.test(kana)) { bar.hidden = true; return; }
+        currentKana = kana;
+        btn.textContent = '「' + kana + '」で検索する';
+        bar.hidden = false;
+      };
+      if (window.wanakana) { show(); return; }
+      if (!kanaLoading) kanaLoading = loadScript(base + 'vendor/wanakana.min.js');
+      kanaLoading.then(show).catch(function () {});
+    });
+  }
+  function initKanaAssist() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () {
+      var input = document.querySelector('.pagefind-ui__search-input');
+      if (!input) return;
+      mo.disconnect();
+      attachKanaAssist(input);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function start3() {
+    initPhotoSwipe();
+    initAchievementConfetti();
+    initKanaAssist();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start3);
+  } else {
+    start3();
   }
 })();

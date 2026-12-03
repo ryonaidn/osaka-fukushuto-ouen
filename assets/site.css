@@ -2876,3 +2876,29 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .dom-card .dc-text { position: relative; font-weight: 800; font-size: clamp(20px, 4.6vw, 52px); line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
       .dom-card .dc-foot { position: relative; padding: 16px 44px 24px; display: flex; justify-content: space-between; gap: 12px; font-size: clamp(12px, 2vw, 22px); color: #43503a; }
       .dom-card .dc-note { font-size: clamp(10px, 1.5vw, 16px); color: #6a7461; }
+
+      /* ===== v13.00 拡張: サイト内検索 / 共有ボタン / カレンダー登録の完了表示 ===== */
+      .search-open-btn { cursor: pointer; font: inherit; }
+      #site-search-overlay { position: fixed; inset: 0; z-index: 1200; background: rgba(18, 26, 14, .55); display: flex; align-items: flex-start; justify-content: center; padding: 4vh 12px 12px; overflow-y: auto; }
+      #site-search-overlay[hidden] { display: none; }
+      .search-panel { background: var(--surface); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); width: min(720px, 100%); padding: 18px 18px 10px; }
+      .search-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+      .search-panel-head strong { font-size: 1.05rem; }
+      .search-close-btn { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+      .search-note { color: var(--ink-soft); font-size: .85rem; margin: 8px 0 6px; }
+      .pagefind-ui { --pagefind-ui-primary: var(--blue); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--surface-2); font-family: inherit; }
+      .pagefind-ui__search-input { font-size: 1rem; }
+      .pagefind-ui__result-link { color: var(--blue); }
+      .page-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0 4px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+      .page-share-label { font-weight: 700; font-size: .9rem; color: var(--ink-soft); margin-right: 2px; }
+      .page-share-chip { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: .88rem; font-weight: 700; cursor: pointer; }
+      .page-share-chip:hover { background: var(--sky); }
+      .ics-done-note { margin-top: 10px; color: var(--green-d); font-weight: 600; }
+
+      /* ===== v13.10 拡張: 画像ビューア（PhotoSwipe）／検索のかな補助 ===== */
+      body[data-pswp='on'] main img { cursor: zoom-in; }
+      body[data-pswp='on'] main a img, body[data-pswp='on'] main button img { cursor: inherit; }
+      .kana-suggest { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: .85rem; color: var(--ink-soft); }
+      .kana-suggest[hidden] { display: none; }
+      .kana-suggest-btn { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+      .kana-suggest-btn:hover { background: var(--sky); }

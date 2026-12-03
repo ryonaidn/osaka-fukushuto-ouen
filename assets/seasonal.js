@@ -1220,6 +1220,7 @@
       updateProgress(state);
       if (n >= TOTAL) {
         toast('すごい！ ぐるりんを全部見つけたよ！');
+        if (window.__fukushutoConfetti) window.__fukushutoConfetti();
         showCard();
       } else {
         toast('見つけた！ ぐるりん ' + n + '／' + TOTAL + '（あと ' + (TOTAL - n) + ' 体）');
