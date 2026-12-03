@@ -1,4 +1,4 @@
-/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10 で拡張）
+/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20 で拡張）
    1) BudouX: 本文の日本語を文節単位で改行しやすくする（vendor/budoux-ja.min.js）
    2) Tippy.js: 用語集（qa.html#glossary 全38語）と連動した用語ポップアップ
    3) Pagefind: サイト内全文検索（v13.00、インデックスは自前ホスト）
@@ -10,6 +10,10 @@
    9) PhotoSwipe: マンガ・図解GIF・素材集・ブログの画像ビューア（v13.10、対象ページ限定）
    10) canvas-confetti: 達成モーメントだけの控えめな紙吹雪（v13.10）
    11) WanaKana: 検索窓のローマ字入力→かな変換の補助（v13.10）
+   12) lite-youtube-embed: YouTube 埋め込みの軽量表示（v13.20、トップの公式動画2本）
+   13) quicklink: 同一サイト内リンクの先読み（v13.20、データセーバー時は無効）
+   14) AnchorJS: 長文ページの見出しへのアンカーリンク（v13.20、対象ページ限定）
+   15) tocbot: 長文ページの目次（v13.20、対象ページ限定）
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -556,5 +560,144 @@
     document.addEventListener('DOMContentLoaded', start3);
   } else {
     start3();
+  }
+})();
+
+/* ============ v13.20 拡張（動画の軽量化・先読み・目次・見出しアンカー） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+
+  /* ---------------- 12) YouTube 埋め込みの軽量表示（lite-youtube-embed） ----------------
+     <lite-youtube> があるページでのみ読み込む。サムネイルは自前ホストの
+     画像を要素の背景に指定済み（無指定だと YouTube の画像CDNから取る）。 */
+  function initLiteYoutube() {
+    if (!document.querySelector('lite-youtube')) return;
+    loadCss(base + 'vendor/lite-yt-embed.css');
+    loadScript(base + 'vendor/lite-yt-embed.js').catch(function () {});
+  }
+
+  /* ---------------- 13) リンク先読み（quicklink） ----------------
+     画面に入った同一サイト内のリンクだけを、アイドル時間に先読みする。
+     データセーバー有効時と低速回線（2G相当）では何もしない。
+     同一ページ内アンカーと、ダウンロード系ファイルは対象外。 */
+  function initQuicklink() {
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /(^|-)2g/.test(conn.effectiveType || ''))) return;
+    var start = function () {
+      loadScript(base + 'vendor/quicklink.umd.js').then(function () {
+        if (!window.quicklink) return;
+        window.quicklink.listen({
+          origins: [location.hostname],
+          ignores: [
+            function (uri) {
+              try {
+                var u = new URL(uri, location.href);
+                return u.pathname === location.pathname && !!u.hash;
+              } catch (e) { return false; }
+            },
+            function (uri, elem) {
+              return !!(elem && elem.hasAttribute && elem.hasAttribute('download'));
+            },
+            /\.(?:mp4|webp|jpe?g|png|gif|ics|zip|pdf)(?:\?|$)/i
+          ]
+        });
+      }).catch(function () {});
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(start, { timeout: 3000 });
+    } else {
+      setTimeout(start, 1200);
+    }
+  }
+
+  /* ---------------- 見出しへの id 付与（目次・アンカー共用） ----------------
+     対象ページの main 内 h2/h3 に、文書順で sec-1, sec-2… の id を付ける。
+     既に id がある見出しはそのまま使う。 */
+  var ANCHOR_PAGES = ['concept.html', 'taian.html', 'kawaranai.html', 'vision.html', 'kyotei.html', 'numbers.html'];
+  var TOC_PAGES = ['concept.html', 'kawaranai.html'];
+  function assignHeadingIds() {
+    if (ANCHOR_PAGES.indexOf(page) === -1) return;
+    var n = 0;
+    document.querySelectorAll('main h2, main h3').forEach(function (h) {
+      if (!h.id) { n += 1; h.id = 'sec-' + n; }
+    });
+  }
+
+  /* ---------------- 14) 見出しアンカーリンク（AnchorJS） ----------------
+     長文ページの見出しに、ホバーで「#」リンクを出す。その節を指す
+     URL（…#sec-3）を共有に使える。タッチ環境では CSS で非表示。 */
+  function initAnchors() {
+    if (ANCHOR_PAGES.indexOf(page) === -1) return;
+    loadScript(base + 'vendor/anchor.min.js').then(function () {
+      if (!window.anchors) return;
+      window.anchors.options = { icon: '#', placement: 'right', visible: 'hover' };
+      window.anchors.add('main h2, main h3');
+    }).catch(function () {});
+  }
+
+  /* ---------------- 15) 目次（tocbot、対象ページ限定） ----------------
+     「構想の中身」「変わらないこと」の冒頭（.sec-head の直後）に、
+     折りたたみ式の目次を差し込む。スクロール位置に応じた現在地表示つき。 */
+  function initToc() {
+    if (TOC_PAGES.indexOf(page) === -1) return;
+    var head = document.querySelector('main .sec-head');
+    if (!head) return;
+    var details = document.createElement('details');
+    details.className = 'toc-box';
+    var summary = document.createElement('summary');
+    summary.textContent = 'このページの目次';
+    var nav = document.createElement('nav');
+    nav.className = 'js-toc toc-nav';
+    nav.setAttribute('aria-label', 'このページの目次');
+    details.appendChild(summary);
+    details.appendChild(nav);
+    head.insertAdjacentElement('afterend', details);
+    loadCss(base + 'vendor/tocbot.css');
+    loadScript(base + 'vendor/tocbot.min.js').then(function () {
+      if (!window.tocbot) return;
+      window.tocbot.init({
+        tocSelector: '.js-toc',
+        contentSelector: 'main',
+        headingSelector: 'h2, h3',
+        hasInnerContainers: true,
+        orderedList: false,
+        scrollSmooth: false,
+        collapseDepth: 6
+      });
+    }).catch(function () {});
+  }
+
+  function start4() {
+    initLiteYoutube();
+    initQuicklink();
+    assignHeadingIds();
+    initAnchors();
+    initToc();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start4);
+  } else {
+    start4();
   }
 })();

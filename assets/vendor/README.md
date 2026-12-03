@@ -9,6 +9,10 @@
 | html-to-image.js | html-to-image | 1.11.13 | MIT | npm: html-to-image |
 | uPlot.iife.min.js / uPlot.min.css | uPlot | 1.6.32 | MIT | npm: uplot |
 | vis-timeline-graph2d.min.js / .min.css | vis-timeline | 8.5.6 | Apache-2.0 OR MIT | npm: vis-timeline |
+| lite-yt-embed.js / lite-yt-embed.css | lite-youtube-embed | 0.4.0 | Apache-2.0 | npm: lite-youtube-embed |
+| quicklink.umd.js | quicklink | 3.0.2 | Apache-2.0 | npm: quicklink |
+| tocbot.min.js / tocbot.css | tocbot | 4.36.8 | MIT | npm: tocbot |
+| anchor.min.js | AnchorJS | 5.0.0 | MIT | npm: anchor-js |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。
