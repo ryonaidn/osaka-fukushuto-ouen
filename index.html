@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=1700" />
+    <link rel="stylesheet" href="assets/site.css?v=1710" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -85,39 +85,7 @@
         <a class="vote-band-btn" href="assets/vote.html">住民投票のページを見る</a>
       </div>
     </div>
-    <!-- 入門動画（v16.50）：「理由は…」とタブ紹介の下に配置。幅を抑えた配置は維持 -->
-    <section id="top-movie" aria-label="入門動画「60秒でわかる大阪副首都構想」" style="background:var(--surface);padding:16px 0 4px;">
-      <div class="wrap">
-        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">まず動画でわかる ― 60秒でわかる大阪副首都構想</h2>
-        <div style="max-width:560px;margin:0 auto;">
-            <div class="tokokai-facade" id="movie1-facade">
-              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
-                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
-                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
-              </button>
-            </div>
-        </div>
-        <p style="text-align:center;color:var(--ink-soft);margin:8px 0 14px;">公式マスコット「ぐるりん」が案内する入門動画です。再生ボタンを押すと、ここでそのまま見られます。</p>
-      </div>
-        <script>
-        (function () {
-          var btn = document.getElementById('movie1-play');
-          var facade = document.getElementById('movie1-facade');
-          if (!btn || !facade) return;
-          btn.addEventListener('click', function () {
-            var vid = document.createElement('video');
-            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
-            vid.poster = 'assets/movie1.jpg';
-            vid.src = 'assets/movie1.mp4';
-            var track = document.createElement('track');
-            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
-            vid.appendChild(track);
-            facade.replaceChildren(vid);
-          });
-        })();
-        </script>
-    </section>
+
 
     <!-- サイト内検索（v8.38）：全ページ共通 -->
     <div class="wrap">
@@ -177,6 +145,40 @@
         </div>
       </div>
     </nav>
+
+    <!-- 入門動画（v17.10）：タブナビの下に配置。幅を抑えた配置は維持 -->
+    <section id="top-movie" aria-label="入門動画「60秒でわかる大阪副首都構想」" style="background:var(--surface);padding:16px 0 4px;">
+      <div class="wrap">
+        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">まず動画でわかる ― 60秒でわかる大阪副首都構想</h2>
+        <div style="max-width:560px;margin:0 auto;">
+            <div class="tokokai-facade" id="movie1-facade">
+              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
+                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
+                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
+              </button>
+            </div>
+        </div>
+        <p style="text-align:center;color:var(--ink-soft);margin:8px 0 14px;">公式マスコット「ぐるりん」が案内する入門動画です。再生ボタンを押すと、ここでそのまま見られます。</p>
+      </div>
+        <script>
+        (function () {
+          var btn = document.getElementById('movie1-play');
+          var facade = document.getElementById('movie1-facade');
+          if (!btn || !facade) return;
+          btn.addEventListener('click', function () {
+            var vid = document.createElement('video');
+            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
+            vid.poster = 'assets/movie1.jpg';
+            vid.src = 'assets/movie1.mp4';
+            var track = document.createElement('track');
+            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
+            vid.appendChild(track);
+            facade.replaceChildren(vid);
+          });
+        })();
+        </script>
+    </section>
 
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
     <div class="page-band" aria-label="現在のページ">
@@ -360,7 +362,7 @@
         <div class="steps3">
           <div class="step3-card">
             <p class="step3-head"><span class="step3-no">1</span> まず動画でつかむ（60秒）</p>
-            <p class="step3-text">入門動画「60秒でわかる大阪副首都構想」は、ページ上部（賛成バンドの下）に置きました。まず動画で全体像をつかめます。</p>
+            <p class="step3-text">入門動画「60秒でわかる大阪副首都構想」は、ページ上部のタブナビの下に置きました。まず動画で全体像をつかめます。</p>
             <p><a class="step3-link" href="#top-movie">入門動画を見る →</a></p>
           </div>
           <div class="step3-card">
@@ -406,6 +408,7 @@
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
             <ul class="today-list">
+              <li>入門動画「60秒でわかる」をタブナビの下へ移しました</li>
               <li>トップの「4つのタブ」紹介カードを取り除きました（タブナビはそのまま）</li>
               <li>トップの「理由は…（賛成する理由）」のセクションを、2027年2月まで一時的に下ろしました</li>
               <li>バンドのボタンを小さくし、トップの公式動画を控えめな大きさの表示にしました</li>
@@ -689,6 +692,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v17.10：自作の入門動画「60秒でわかる大阪副首都構想」を、タブナビの下へ移しました。トップ上部の並びは、公式動画（控えめな大きさ）→賛成バンド→タブナビ→入門動画→既存のセクション群→最後尾に住民投票への入口、という形になりました。</li>
                         <li>2026年12月4日 ― v17.00：トップページの「サイト全体の案内 ― 4つのタブでめぐる」の紹介カードを取り除きました。下にある既存のタブナビで十分なためです（タブナビ自体と、住民投票ページを「参加する・広める」の一タブとする分類はそのまま）。入門動画の位置は賛成バンドの下のままです。</li>
                         <li>2026年12月4日 ― v16.90：トップページの「理由は… ― なぜ『賛成』なのか」のセクションを、2027年2月まで一時的に下ろしました（削除ではなく、2月にそのまま戻せる形で保管しています）。住民投票ページ内の「賛成する理由」と、ページ最後尾の住民投票への入口はこれまでどおりです。</li>
                         <li>2026年12月4日 ― v16.80：全幅バンドの中の「住民投票のページを見る」ボタンを、小さく控えめな大きさにしました（バンド自体の大きさ・色・見出し文言はそのまま）。あわせて、トップ先頭の維新の公式動画を、画面いっぱいの大きな表示から、控えめな幅で中央に置く表示にしました（動画・出典表記・自動再生の仕様はそのまま）。</li>
@@ -997,7 +1001,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v17.00</p>
+        <p class="version">バージョン v17.10</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2409,7 +2413,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1700"></script>
-<script src="assets/enhance.js?v=1700"></script>
+<script src="assets/seasonal.js?v=1710"></script>
+<script src="assets/enhance.js?v=1710"></script>
 </body>
 </html>
