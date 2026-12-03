@@ -167,17 +167,18 @@
         font-size: clamp(1.9rem, 5.5vw, 2.9rem); font-weight: 800; line-height: 1.25; letter-spacing: 0.01em;
       }
       .vote-band-sub { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; line-height: 1.5; }
+      /* バンドのボタンは小さく控えめに（v16.80） */
       .vote-band-btn {
         display: inline-flex; align-items: center; justify-content: center;
-        margin-top: 8px; padding: 13px 34px; min-height: 3.2rem;
-        background: #fff; color: #00693a; border: 2px solid #fff; border-radius: 999px;
-        font-size: 1.15rem; font-weight: 800; text-decoration: none;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        margin-top: 8px; padding: 6px 18px; min-height: 2.1rem;
+        background: #fff; color: #00693a; border: 1.5px solid #fff; border-radius: 999px;
+        font-size: 0.92rem; font-weight: 700; text-decoration: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
       }
       .vote-band-btn:hover { background: #f2b705; border-color: #f2b705; color: #1d2417; }
       @media (max-width: 560px) {
         .vote-band-inner { padding: 22px 16px 24px; }
-        .vote-band-btn { width: 100%; }
+        .vote-band-btn { width: auto; }
       }
 
       /* ナビ */
@@ -1769,9 +1770,11 @@
       /* ページ分割（v3.45）：タブごとのページ表示と、トップの公式動画ヒーロー */
       .page-hidden { display: none !important; }
       .hero-video { background: #101408; }
+      /* 公式動画は控えめな幅で中央寄せ（v16.80：画面いっぱいの巨大表示にしない） */
+      .hero-video { padding-top: 14px; }
       .hero-video video {
-        width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 74vh;
-        object-fit: cover; display: block; background: #101408;
+        width: min(880px, 100%); height: auto; aspect-ratio: 16 / 9;
+        object-fit: cover; display: block; margin: 0 auto; background: #101408;
       }
       .hero-video-bar {
         display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
