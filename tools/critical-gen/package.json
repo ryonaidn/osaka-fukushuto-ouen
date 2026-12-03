@@ -1,0 +1,1 @@
+{"dependencies":{"penthouse":"2.3.3","puppeteer":"2.1.1"},"description":"トップページのクリティカルCSS抽出・インライン化（penthouse を直接駆動、手動実行）","name":"critical-gen","private":true,"type":"module","version":"1.0.0"}

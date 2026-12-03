@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-12-03T11:33:45.365Z",
+  "totalNodes": 67,
+  "pages": {
+    "index.html": {
+      "violationRules": 2,
+      "nodes": 7,
+      "byRule": {
+        "aria-allowed-attr": {
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Elements must only use supported ARIA attributes"
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 6,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/blog.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/breakroom.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/concept.html": {
+      "violationRules": 1,
+      "nodes": 7,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 7,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/family.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/flyer-print.html": {
+      "violationRules": 1,
+      "nodes": 1,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/gif.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/info.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/jisseki.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/kaiken.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/kawaranai.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/kyotei.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/library.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/longmanga.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/manga.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/media.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/myward.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/news.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/numbers.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/qa.html": {
+      "violationRules": 1,
+      "nodes": 4,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 4,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/quiz.html": {
+      "violationRules": 1,
+      "nodes": 3,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 3,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/taian.html": {
+      "violationRules": 1,
+      "nodes": 2,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/tool.html": {
+      "violationRules": 1,
+      "nodes": 4,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 4,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/video.html": {
+      "violationRules": 1,
+      "nodes": 4,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 4,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    },
+    "assets/vision.html": {
+      "violationRules": 1,
+      "nodes": 3,
+      "byRule": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 3,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      }
+    }
+  }
+}

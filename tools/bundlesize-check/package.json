@@ -1,0 +1,27 @@
+{
+  "bundlesize": [
+    {
+      "maxSize": "45 kB",
+      "path": "../../assets/site.css"
+    },
+    {
+      "maxSize": "15 kB",
+      "path": "../../assets/enhance.js"
+    },
+    {
+      "maxSize": "100 kB",
+      "path": "../../index.html"
+    },
+    {
+      "maxSize": "16 kB",
+      "path": "../../sw.js"
+    }
+  ],
+  "description": "ページ重量の予算監視（bundlesize）。しきい値は v13.30 時点の実測＋余裕で設定",
+  "name": "bundlesize-check",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "bundlesize": "^0.18.2"
+  }
+}

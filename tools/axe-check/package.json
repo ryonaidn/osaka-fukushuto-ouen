@@ -1,0 +1,1 @@
+{"dependencies":{"axe-core":"4.11.1","puppeteer-core":"24.40.0"},"description":"axe-core（MPL-2.0、改変せず利用）で全ページの WCAG 違反を検査する（手動実行）","name":"axe-check","private":true,"type":"module","version":"1.0.0"}

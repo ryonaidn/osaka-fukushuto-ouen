@@ -13,6 +13,8 @@
 | quicklink.umd.js | quicklink | 3.0.2 | Apache-2.0 | npm: quicklink |
 | tocbot.min.js / tocbot.css | tocbot | 4.36.8 | MIT | npm: tocbot |
 | anchor.min.js | AnchorJS | 5.0.0 | MIT | npm: anchor-js |
+| driver.iife.min.js / driver.css | Driver.js（ガイドツアー） | 1.14.0 | MIT | npm: driver.js |
+| svg-pan-zoom.min.js | svg-pan-zoom（SVGの拡大・移動） | 3.6.2 | BSD-2-Clause | npm: svg-pan-zoom |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。

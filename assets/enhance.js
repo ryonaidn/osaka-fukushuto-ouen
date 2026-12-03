@@ -1,4 +1,4 @@
-/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20 で拡張）
+/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20・v13.30 で拡張）
    1) BudouX: 本文の日本語を文節単位で改行しやすくする（vendor/budoux-ja.min.js）
    2) Tippy.js: 用語集（qa.html#glossary 全38語）と連動した用語ポップアップ
    3) Pagefind: サイト内全文検索（v13.00、インデックスは自前ホスト）
@@ -14,6 +14,10 @@
    13) quicklink: 同一サイト内リンクの先読み（v13.20、データセーバー時は無効）
    14) AnchorJS: 長文ページの見出しへのアンカーリンク（v13.20、対象ページ限定）
    15) tocbot: 長文ページの目次（v13.20、対象ページ限定）
+   16) Driver.js: トップの「はじめての人へ」ガイドツアー（v13.30、トップのみ。
+       初回訪問時に1回だけ自動開始し、ボタンからいつでも再生できる）
+   17) svg-pan-zoom: データマップ（numbers）の拡大・移動（v13.30、対象ページ限定。
+       ホイールズームは無効＝ページスクロールの邪魔をしない）
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -699,5 +703,183 @@
     document.addEventListener('DOMContentLoaded', start4);
   } else {
     start4();
+  }
+})();
+
+/* ============ v13.30 拡張（初回ガイドツアー・データマップの拡大） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* ---------------- 16) 初回ガイドツアー（Driver.js、トップのみ） ----------------
+     「はじめての人へ」の3ステップ・検索・住民投票の呼びかけを順に案内する。
+     初回訪問時に1回だけ自動で始める（localStorage で記録。ハッシュ付きの
+     ディープリンクでは始めない）。節内のボタンからいつでも再生できる。
+     動きを減らす設定の人には自動開始しない（ボタンからは使える）。 */
+  var TOUR_KEY = 'fukushuto-tour-v1330';
+  function tourSteps() {
+    var defs = [
+      { sel: '#hajimete', title: 'ようこそ！', desc: 'このサイトは、大阪副首都構想を応援する非公式サイトです。はじめての方向けに、歩き方を30秒で案内します。' },
+      { sel: '.steps3 .step3-card:nth-child(1)', title: 'ステップ1 ― まず動画でつかむ', desc: '60秒の動画で、構想の全体像をざっくりつかめます。' },
+      { sel: '.steps3 .step3-card:nth-child(2)', title: 'ステップ2 ― 読んで理解する', desc: 'ブログの基礎編で、副首都の仕組みをやさしく読み解けます。' },
+      { sel: '.steps3 .step3-card:nth-child(3)', title: 'ステップ3 ― クイズで試す', desc: '10問のクイズで、分かったつもりになっていないか腕試しできます。' },
+      { sel: '.search-open-btn', title: '知りたい言葉は検索で', desc: '画面上の「検索」から、サイト内を言葉で探せます。用語の意味もポップアップで出ます。' },
+      { sel: '#cta', title: '決めるのは住民投票です', desc: '是非は2027年4月11日（予定）の住民投票で決まります。まず知ることから、一緒に始めましょう。' }
+    ];
+    var steps = [];
+    defs.forEach(function (d) {
+      var el = document.querySelector(d.sel);
+      if (el) steps.push({ element: el, popover: { title: d.title, description: d.desc, side: 'bottom', align: 'start' } });
+    });
+    return steps;
+  }
+  function startTour() {
+    var factory = null;
+    if (window.driver && window.driver.js && typeof window.driver.js.driver === 'function') factory = window.driver.js.driver;
+    else if (window.driver && typeof window.driver.driver === 'function') factory = window.driver.driver;
+    else if (typeof window.driver === 'function') factory = window.driver;
+    if (!factory) return;
+    var steps = tourSteps();
+    if (!steps.length) return;
+    try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+    var d = factory({
+      showProgress: true,
+      progressText: '{{current}} / {{total}}',
+      nextBtnText: '次へ →',
+      prevBtnText: '← 戻る',
+      doneBtnText: 'おわる',
+      allowClose: true,
+      overlayOpacity: 0.55,
+      stagePadding: 6,
+      popoverClass: 'fukushuto-tour-popover',
+      steps: steps
+    });
+    d.drive();
+  }
+  function initTour() {
+    if (page !== 'index.html') return;
+    var sec = document.getElementById('hajimete');
+    if (!sec) return;
+    loadCss(base + 'vendor/driver.css');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tour-start-btn';
+    btn.textContent = '▶ サイトの歩き方ツアー（約30秒）';
+    btn.addEventListener('click', function () {
+      loadScript(base + 'vendor/driver.iife.min.js').then(startTour).catch(function () {});
+    });
+    sec.appendChild(btn);
+    var seen = false;
+    try { seen = !!localStorage.getItem(TOUR_KEY); } catch (e) { seen = true; }
+    if (!seen && !location.hash && !reducedMotion()) {
+      loadScript(base + 'vendor/driver.iife.min.js').then(function () {
+        setTimeout(startTour, 900);
+      }).catch(function () {});
+    }
+  }
+
+  /* ---------------- 17) データマップの拡大・移動（svg-pan-zoom、numbers のみ） ----------------
+     既存の自前SVGマップ（#ward-map）に、ドラッグ移動とピンチ／ボタンでの
+     拡大縮小だけを足す。区のタップ選択はそのまま使えるよう、ドラッグした
+     直後のクリックは飲み込む。ホイールズームは無効（ページのスクロールを
+     妨げないため）。拡大はボタンとピンチで行う。 */
+  function initWardMapZoom() {
+    if (page !== 'numbers.html') return;
+    var svg = document.getElementById('ward-map');
+    if (!svg) return;
+    // タブ等で隠れている間はサイズが測れないため、実際に見えた時点で初期化する
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.disconnect();
+          setupWardMapZoom(svg);
+        });
+      }, { threshold: 0.05 });
+      io.observe(svg);
+    } else {
+      setupWardMapZoom(svg);
+    }
+  }
+  function setupWardMapZoom(svg, retried) {
+    if (!svg.getBoundingClientRect().width && !retried) {
+      setTimeout(function () { setupWardMapZoom(svg, true); }, 400);
+      return;
+    }
+    loadScript(base + 'vendor/svg-pan-zoom.min.js').then(function () {
+      if (typeof window.svgPanZoom !== 'function') return;
+      var downX = 0, downY = 0;
+      svg.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; }, true);
+      svg.addEventListener('click', function (e) {
+        // ドラッグ（移動）の直後に発生するクリックは、区の選択として扱わない
+        var dx = e.clientX - downX, dy = e.clientY - downY;
+        if (dx * dx + dy * dy > 36) { e.stopPropagation(); e.preventDefault(); }
+      }, true);
+      var pz = window.svgPanZoom(svg, {
+        zoomEnabled: true,
+        panEnabled: true,
+        controlIconsEnabled: false,
+        dblClickZoomEnabled: false,
+        mouseWheelZoomEnabled: false,
+        fit: true,
+        center: true,
+        minZoom: 1,
+        maxZoom: 6,
+        zoomScaleSensitivity: 0.35
+      });
+      var wrap = svg.closest('.map-wrap');
+      if (wrap) {
+        var ctl = document.createElement('div');
+        ctl.className = 'map-zoom-controls';
+        ctl.setAttribute('role', 'group');
+        ctl.setAttribute('aria-label', '地図の拡大・縮小');
+        ctl.innerHTML =
+          '<button type="button" class="map-zoom-btn" data-z="in" aria-label="地図を拡大する">＋</button>' +
+          '<button type="button" class="map-zoom-btn" data-z="out" aria-label="地図を縮小する">－</button>' +
+          '<button type="button" class="map-zoom-btn map-zoom-reset" data-z="reset">全体を表示</button>';
+        ctl.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-z]');
+          if (!b) return;
+          var z = b.getAttribute('data-z');
+          if (z === 'in') pz.zoomIn();
+          else if (z === 'out') pz.zoomOut();
+          else { pz.resetZoom(); pz.center(); }
+        });
+        wrap.appendChild(ctl);
+      }
+    }).catch(function () {});
+  }
+
+  function start5() {
+    initTour();
+    initWardMapZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start5);
+  } else {
+    start5();
   }
 })();

@@ -2917,3 +2917,22 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .anchorjs-link { color: var(--ink-soft); text-decoration: none; opacity: 0; padding-left: .25em; transition: opacity .15s ease; }
       h2:hover .anchorjs-link, h3:hover .anchorjs-link, .anchorjs-link:focus-visible { opacity: 1; }
       @media (hover: none) { .anchorjs-link { display: none; } }
+
+      /* ===== v13.30 拡張: 初回ガイドツアー（Driver.js）／データマップ拡大（svg-pan-zoom） ===== */
+      .tour-start-btn { appearance: none; display: inline-block; margin-top: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 9px 18px; font-size: .92rem; font-weight: 700; cursor: pointer; }
+      .tour-start-btn:hover { background: var(--sky); }
+      .driver-popover.fukushuto-tour-popover { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); max-width: 320px; }
+      .driver-popover.fukushuto-tour-popover .driver-popover-title { color: var(--ink); font-size: 1.02rem; font-weight: 800; }
+      .driver-popover.fukushuto-tour-popover .driver-popover-description { color: var(--ink-soft); font-size: .9rem; line-height: 1.6; }
+      .driver-popover.fukushuto-tour-popover .driver-popover-progress-text { color: var(--ink-soft); font-size: .78rem; }
+      .driver-popover.fukushuto-tour-popover button { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: .85rem; font-weight: 700; text-shadow: none; cursor: pointer; }
+      .driver-popover.fukushuto-tour-popover .driver-popover-next-btn { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+      .driver-popover.fukushuto-tour-popover .driver-popover-close-btn { color: var(--ink-soft); }
+      .driver-popover.fukushuto-tour-popover .driver-popover-arrow { border-color: var(--surface); }
+      .map-zoom-controls { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 5; }
+      .map-zoom-btn { appearance: none; min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; font-size: 1.05rem; font-weight: 800; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+      .map-zoom-btn:hover { background: var(--surface-2); }
+      .map-zoom-reset { font-size: .8rem; }
+      #ward-map { touch-action: none; }
+      .map-wrap { aspect-ratio: 800 / 695; }
+      .map-wrap #ward-map { width: 100%; height: 100%; }
