@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=1630" />
+    <link rel="stylesheet" href="assets/site.css?v=1640" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -82,6 +82,39 @@
         <a class="vote-band-btn" href="assets/vote.html">住民投票のページを見る</a>
       </div>
     </div>
+    <!-- 入門動画を最上部に（v16.40）：賛成バンドの直下に置き、バンドと動画の両方がファーストビューに入るよう幅を抑えた配置 -->
+    <section id="top-movie" aria-label="入門動画「60秒でわかる大阪副首都構想」" style="background:var(--surface);padding:16px 0 4px;">
+      <div class="wrap">
+        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">まず動画でわかる ― 60秒でわかる大阪副首都構想</h2>
+        <div style="max-width:560px;margin:0 auto;">
+            <div class="tokokai-facade" id="movie1-facade">
+              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
+                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
+                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
+              </button>
+            </div>
+        </div>
+        <p style="text-align:center;color:var(--ink-soft);margin:8px 0 14px;">公式マスコット「ぐるりん」が案内する入門動画です。再生ボタンを押すと、ここでそのまま見られます。</p>
+      </div>
+        <script>
+        (function () {
+          var btn = document.getElementById('movie1-play');
+          var facade = document.getElementById('movie1-facade');
+          if (!btn || !facade) return;
+          btn.addEventListener('click', function () {
+            var vid = document.createElement('video');
+            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
+            vid.poster = 'assets/movie1.jpg';
+            vid.src = 'assets/movie1.mp4';
+            var track = document.createElement('track');
+            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
+            vid.appendChild(track);
+            facade.replaceChildren(vid);
+          });
+        })();
+        </script>
+    </section>
     <!-- サイト内検索（v8.38）：全ページ共通・サイトヘッダー（SNSリンク）のすぐ下＝上から3段目 -->
     <div class="wrap">
       <div class="site-search site-search-head">
@@ -163,13 +196,16 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#top-movie">まず動画でわかる（60秒）</a>
+        <a href="#reasons-intro">理由は…</a>
+        <a href="#tabs-guide">サイト全体の案内</a>
         <a href="#record-show">実績 ― 変わってきた大阪</a>
         <a href="#hitokoto">ひとことで言うと</a>
         <a href="#summary30">30秒まとめ</a>
         <a href="#press">発表記者会見</a>
         <a href="#live">制度設計の生配信</a>
-        <a href="#cta">住民投票へ</a>
         <a href="#hub">最新情報を追うならここ</a>
+        <a href="#cta">住民投票へ</a>
       </div>
     </nav>
 
@@ -326,18 +362,46 @@
       </div>
     </header>
 <main class="wrap">
+<section class="spotlight reveal" id="reasons-intro">
+        <h2>理由は… ― なぜ「賛成」なのか</h2>
+        <p>理由は、大きく4つあります。賛成バンドと冒頭の動画で関心を持った方へ、要点だけを先にまとめます。</p>
+        <ol class="summary30-list">
+          <li><strong>二重行政を終わらせる。</strong>府と市が同じような仕事を担い、判断が分かれる状態を制度で終わらせ、広域の仕事は府、身近な仕事は特別区と、責任の所在をはっきりさせます。</li>
+          <li><strong>区のことは、区で決められる。</strong>特別区には選挙で選ばれた区長と区議会が置かれ、身近なサービスは地域の声で続け方を決められます。</li>
+          <li><strong>暮らしの窓口は、今のまま。</strong>24の行政区は地域自治区として残り、手続きの窓口は今の区役所のままです。</li>
+          <li><strong>お金の行き先は、表で示されている。</strong>財産と借金（市債）の分け方は協定書案の表で示され、借金はほぼ全額を府が引き継ぎます。</li>
+        </ol>
+        <p style="margin-top: 12px;"><a class="btn btn-primary" href="assets/vote.html#vote-reasons">賛成する理由を、住民投票ページで詳しく見る</a></p>
+      </section>
+<div class="spotlight reveal" id="tabs-guide">
+        <h2>サイト全体の案内 ― 4つのタブでめぐる</h2>
+        <p>このサイトは、上のタブと同じ4つのグループでできています。目的に合わせて、入りたい場所からどうぞ。</p>
+        <div class="hub-links">
+          <a class="hub-link" href="assets/concept.html">
+            <strong>知る</strong>
+            <span>構想の中身・実績・数字・ニュースに、動画と図解GIFも。まず全体像をつかむならここから。</span>
+          </a>
+          <a class="hub-link" href="assets/qa.html">
+            <strong>疑問に答える</strong>
+            <span>Q&amp;Aと「うそ？ほんと？判定所」で、疑問や広まる主張を事実で確かめられます。</span>
+          </a>
+          <a class="hub-link" href="assets/manga.html">
+            <strong>楽しむ</strong>
+            <span>4コマ漫画・長編マンガ・クイズ・休憩室で、楽しみながら構想に触れられます。</span>
+          </a>
+          <a class="hub-link" href="assets/tool.html">
+            <strong>参加する・広める</strong>
+            <span>応援ツールでカードや画像を作って広められます。家族で話すネタ集もこちらです。</span>
+          </a>
+        </div>
+      </div>
 <section class="hajimete-sec reveal" id="hajimete">
         <h2>はじめての人へ ― 3ステップでわかる</h2>
         <div class="steps3">
           <div class="step3-card">
             <p class="step3-head"><span class="step3-no">1</span> まず動画でつかむ（60秒）</p>
-            <div class="tokokai-facade" id="movie1-facade">
-              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
-                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
-                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
-              </button>
-            </div>
+            <p class="step3-text">入門動画「60秒でわかる大阪副首都構想」は、ページ冒頭（賛成バンドの直下）に置きました。まず動画で全体像をつかめます。</p>
+            <p><a class="step3-link" href="#top-movie">冒頭の動画を見る →</a></p>
           </div>
           <div class="step3-card">
             <p class="step3-head"><span class="step3-no">2</span> 読んで理解する</p>
@@ -350,23 +414,6 @@
             <p><a class="step3-link" href="assets/quiz.html">副首都クイズに挑戦する →</a></p>
           </div>
         </div>
-        <script>
-        (function () {
-          var btn = document.getElementById('movie1-play');
-          var facade = document.getElementById('movie1-facade');
-          if (!btn || !facade) return;
-          btn.addEventListener('click', function () {
-            var vid = document.createElement('video');
-            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
-            vid.poster = 'assets/movie1.jpg';
-            vid.src = 'assets/movie1.mp4';
-            var track = document.createElement('track');
-            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
-            vid.appendChild(track);
-            facade.replaceChildren(vid);
-          });
-        })();
-        </script>
       </section>
 <section class="today-osaka reveal" id="today-osaka">
         <div class="today-head">
@@ -399,6 +446,7 @@
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
             <ul class="today-list">
+              <li>トップページの流れを組み替えました（動画を冒頭に、賛成する理由の導入と4タブの案内を新設し、住民投票への入口を最後尾に配置）</li>
               <li>解説動画57・58本目「住民投票の日は、どう決まるの？」「大阪メトロは、どうなるの？」を追加（自作動画は全58本）</li>
               <li>4コマ漫画 第86〜91話を追加（全91話）</li>
               <li>住民投票ページ「投票のしかた」の各ステップに図解GIFを追加</li>
@@ -539,29 +587,6 @@
         <span class="acc-controls-label">セクションは見出しのボタンで開いたり閉じたりできます</span>
         <button type="button" id="acc-open-all">全部開く</button>
         <button type="button" id="acc-close-all">全部閉じる</button>
-      </div>
-<div class="cta-box cta-vote-hero reveal" id="cta">
-        <h2>住民投票では『賛成』に一票を<br />2027年4月11日（予定） ― 未来の大阪を、一緒に選びましょう</h2>
-        <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
-        <div class="cta-points">
-          <div class="cta-point">
-            <strong>ムダをなくし、成長へ集中</strong>
-            <p>府と市で重なっていた広域の仕事を府に一本化し、大阪全体の成長戦略をスピード感を持って進める仕組みです。</p>
-          </div>
-          <div class="cta-point">
-            <strong>成長の果実を、暮らしへ</strong>
-            <p>成長の成果は、特別区を通じて子育て・教育・福祉・防災といった身近な住民サービスとして地域に還元する設計です。</p>
-          </div>
-          <div class="cta-point">
-            <strong>区長は、選挙で選べる</strong>
-            <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
-          </div>
-        </div>
-        <a class="btn btn-primary btn-vote-hero" href="assets/vote.html">住民投票のページで、賛成への一票を確認する</a>
-        <button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button>
-        <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
-        <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
-        <p class="note-small">※ 住民投票の日程は現時点の予定です。このサイトは非公式の応援サイトであり、呼びかけは個人の意見として掲載しています。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
       </div>
       <!-- pages-extra-voices: みんなの声 (GitHub Pages only, injected by apply_pages_extras.py) -->
       <section id="voices">
@@ -846,6 +871,29 @@
           </div>
         </div>
       </div>
+<div class="cta-box cta-vote-hero reveal" id="cta">
+        <h2>住民投票では『賛成』に一票を<br />2027年4月11日（予定） ― 未来の大阪を、一緒に選びましょう</h2>
+        <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
+        <div class="cta-points">
+          <div class="cta-point">
+            <strong>ムダをなくし、成長へ集中</strong>
+            <p>府と市で重なっていた広域の仕事を府に一本化し、大阪全体の成長戦略をスピード感を持って進める仕組みです。</p>
+          </div>
+          <div class="cta-point">
+            <strong>成長の果実を、暮らしへ</strong>
+            <p>成長の成果は、特別区を通じて子育て・教育・福祉・防災といった身近な住民サービスとして地域に還元する設計です。</p>
+          </div>
+          <div class="cta-point">
+            <strong>区長は、選挙で選べる</strong>
+            <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-vote-hero" href="assets/vote.html">住民投票のページで、賛成への一票を確認する</a>
+        <button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button>
+        <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
+        <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
+        <p class="note-small">※ 住民投票の日程は現時点の予定です。このサイトは非公式の応援サイトであり、呼びかけは個人の意見として掲載しています。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
+      </div>
 <div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="index" aria-label="かくれているぐるりん"><img src="assets/gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
 </main>
 <footer>
@@ -858,6 +906,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v16.40：トップページの流れを組み替えました。入門動画「60秒でわかる大阪副首都構想」を賛成バンドの直下（ページ冒頭）へ移し、バンドと動画がファーストビューに収まる形にしました。その直下に「理由は…」と始まる賛成する理由の導入と、4つのタブ（知る／疑問に答える／楽しむ／参加する・広める）の紹介を新設し、住民投票への入口（『賛成』に一票をのセクション）はページ最後尾の締めに配置し直しました。</li>
                         <li>2026年12月4日 ― v16.30：解説動画に57本目「住民投票の日は、どう決まるの？」（82秒）と58本目「大阪メトロは、どうなるの？」（93秒）を追加しました（自作動画は全58本）。どちらも台本は標準語で、冒頭にぐるりんが登場します。</li>
                         <li>2026年12月4日 ― v16.20：4コマ漫画に第86〜91話（大阪市って、なくなるん？／区長って、誰が決めるん？／住民税って、上がるん？／議員さんって、何人になるん？／大阪が首都になるん？／住民投票って、何回まで？）を追加しました（全91話）</li>
                         <li>2026年12月4日 ― v16.10：住民投票ページ「投票のしかた」の各ステップ（入場券が届く／投票所へ行く／受付で用紙を受け取る／投票箱へ投函する）に図解GIFを1点ずつ追加しました（図解GIFは全86点）</li>
@@ -1159,7 +1208,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v16.30</p>
+        <p class="version">バージョン v16.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2572,7 +2621,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1630"></script>
-<script src="assets/enhance.js?v=1630"></script>
+<script src="assets/seasonal.js?v=1640"></script>
+<script src="assets/enhance.js?v=1640"></script>
 </body>
 </html>
