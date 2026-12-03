@@ -149,6 +149,37 @@
         .sns-btn { padding: 5px 12px; font-size: 0.82rem; }
       }
 
+
+      /* 住民投票 全幅帯（v15.60）：全ページ共通・サイト最重要の導線。ヘッダー直下に置く独立した全幅の帯 */
+      .vote-band {
+        background: #00693a; color: #fff;
+        border-top: 4px solid #f2b705; border-bottom: 4px solid #f2b705;
+      }
+      @media (prefers-color-scheme: dark) {
+        .vote-band { background: #0b5136; }
+      }
+      .vote-band-inner {
+        max-width: 1020px; margin: 0 auto; padding: 26px 20px 28px;
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+      }
+      .vote-band-main {
+        margin: 0; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+        font-size: clamp(1.9rem, 5.5vw, 2.9rem); font-weight: 800; line-height: 1.25; letter-spacing: 0.01em;
+      }
+      .vote-band-sub { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; line-height: 1.5; }
+      .vote-band-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        margin-top: 8px; padding: 13px 34px; min-height: 3.2rem;
+        background: #fff; color: #00693a; border: 2px solid #fff; border-radius: 999px;
+        font-size: 1.15rem; font-weight: 800; text-decoration: none;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      }
+      .vote-band-btn:hover { background: #f2b705; border-color: #f2b705; color: #1d2417; }
+      @media (max-width: 560px) {
+        .vote-band-inner { padding: 22px 16px 24px; }
+        .vote-band-btn { width: 100%; }
+      }
+
       /* ナビ */
       nav.topnav {
         position: static;
@@ -1434,6 +1465,31 @@
       .cta-point strong { display: block; margin-bottom: 6px; font-family: "M PLUS Rounded 1c", sans-serif; }
       .cta-point p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
       .cta-box .note-small { margin-top: 16px; }
+      /* トップの住民投票項目を最重要扱いに強化（v15.60） */
+      .cta-box.cta-vote-hero {
+        padding: 40px 28px; border: 4px solid #00693a; border-radius: 26px;
+        background: linear-gradient(135deg, #ffffff, #dcebc2);
+        box-shadow: 0 14px 38px rgba(0, 105, 58, 0.28);
+      }
+      @media (prefers-color-scheme: dark) {
+        .cta-box.cta-vote-hero { border-color: #7fce4f; background: linear-gradient(135deg, #26331f, #1f2b18); }
+      }
+      .cta-box.cta-vote-hero h2 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.3; color: #00693a; }
+      @media (prefers-color-scheme: dark) {
+        .cta-box.cta-vote-hero h2 { color: #a9dd7a; }
+      }
+      .cta-box.cta-vote-hero > p { font-size: 1.12rem; }
+      .cta-box .btn-vote-hero { font-size: 1.2rem; padding: 15px 32px; min-height: 3.4rem; margin: 4px 6px 10px; box-shadow: 0 8px 24px rgba(0, 105, 58, 0.35); }
+      /* 住民投票ページの賛成訴求を強化（v15.60） */
+      #vote-top { border-top: 14px solid #00693a; }
+      #vote-top .sec-head h2 {
+        font-size: clamp(2.2rem, 6.5vw, 3.3rem); line-height: 1.25; color: #00693a;
+      }
+      @media (prefers-color-scheme: dark) {
+        #vote-top .sec-head h2 { color: #a9dd7a; }
+      }
+      #vote-top .sec-head p { font-size: 1.12rem; color: var(--ink); }
+
 
       /* トップへ戻るフローティングボタン（右下に常時表示・大阪城とたこ焼きのイラストボタン）
          ※ v1.7までは position:fixed の right/bottom だけで置いていたが、スマホの

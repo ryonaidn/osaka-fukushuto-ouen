@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=1550" />
+    <link rel="stylesheet" href="assets/site.css?v=1560" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -74,6 +74,14 @@
         </div>
       </div>
     </header>
+    <!-- 住民投票 全幅帯（v15.60）：全ページ共通・サイト最重要の導線。通常のタブ／ナビから切り離した独立した全幅の帯 -->
+    <div class="vote-band" role="region" aria-label="住民投票への案内">
+      <div class="vote-band-inner">
+        <p class="vote-band-main">住民投票では『賛成』に一票を</p>
+        <p class="vote-band-sub">投票日：2027年4月11日（予定） ― 大阪の未来は、あなたの一票で決まります。</p>
+        <a class="vote-band-btn" href="assets/vote.html">住民投票のページを見る</a>
+      </div>
+    </div>
     <!-- サイト内検索（v8.38）：全ページ共通・サイトヘッダー（SNSリンク）のすぐ下＝上から3段目 -->
     <div class="wrap">
       <div class="site-search site-search-head">
@@ -131,7 +139,6 @@
           <a class="navlink nav-library" href="assets/library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>保管庫</a>
           <a class="navlink nav-info" href="assets/info.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>公式情報・プロジェクト</a>
           <a class="navlink nav-family" href="assets/family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
-          <a class="navlink nav-vote" href="assets/vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 12.2l2.6 2.6 5.9-5.8"/></svg></span>住民投票へ</a>
         </div>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
@@ -530,8 +537,8 @@
         <button type="button" id="acc-open-all">全部開く</button>
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
-<div class="cta-box reveal" id="cta">
-        <h2>2027年4月11日（予定）、住民投票へ。<br />未来の大阪を、一緒に選びましょう</h2>
+<div class="cta-box cta-vote-hero reveal" id="cta">
+        <h2>住民投票では『賛成』に一票を<br />2027年4月11日（予定） ― 未来の大阪を、一緒に選びましょう</h2>
         <p>是非は、2027年4月11日（予定）の住民投票で、大阪市に住むみなさんの一票で決まります。</p>
         <div class="cta-points">
           <div class="cta-point">
@@ -547,6 +554,7 @@
             <p>特別区の区長は住民の選挙で選ばれます。地域の声が届きやすい行政で、自分のまちの未来を自分たちで決められます。</p>
           </div>
         </div>
+        <a class="btn btn-primary btn-vote-hero" href="assets/vote.html">住民投票のページで、賛成への一票を確認する</a>
         <button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button>
         <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトで構想を確かめる</a>
         <a class="btn btn-ghost" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">公式アンケートで声を届ける</a>
@@ -847,6 +855,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v15.60：住民投票への案内を全ページ共通の全幅の帯にし、トップと住民投票ページの訴求を強化しました</li>
                         <li>2026年12月4日 ― v15.50：ブログに『バーチャル大阪都で十分？ ―「今のままでええ」という方へ』の記事を追加しました（全77本）。図解GIFつきで、関連Q&amp;Aへもリンクしています。</li>
                         <li>2026年12月4日 ― v15.40：『バーチャル大阪都で十分？』の図解GIFを追加しました。</li>
                         <li>2026年12月4日 ― v15.30：「バーチャル大阪都で十分？」のまとめを拡充しました（Q&amp;A qa-92の拡充・判定所の強化・トップに主要項目を追加）。</li>
@@ -1140,7 +1149,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v15.50</p>
+        <p class="version">バージョン v15.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2553,7 +2562,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=1550"></script>
-<script src="assets/enhance.js?v=1550"></script>
+<script src="assets/seasonal.js?v=1560"></script>
+<script src="assets/enhance.js?v=1560"></script>
 </body>
 </html>
