@@ -920,17 +920,17 @@
 })();
 ;
 /* かくれぐるりん（隠れキャラ探し）v5.17／進捗表示の改善 v6.08／特典カード特別イラスト v6.18
-   全13ページに1体ずつ隠れた公式マスコット「ぐるりん」を見つける共通スクリプト。
+   全16ページに1体ずつ隠れた公式マスコット「ぐるりん」を見つける共通スクリプト。
    進捗は localStorage（gururinHunt.v1）に「ページキー → 1」で保存し、ページをまたいで保持する。
    季節演出（seasonal.js）とは独立に動作する。
-   v6.08：全ページのフッター手前に進捗チップ（n/13＋チェックリストへのリンク）を共通描画し、
-   ぐるりんの部屋には13ページ分のチェックリストを描画する。 */
+   v6.08：全ページのフッター手前に進捗チップ（n/16＋チェックリストへのリンク）を共通描画し、
+   ぐるりんの部屋には16ページ分のチェックリストを描画する。 */
 (function () {
   'use strict';
-  var TOTAL = 13;
+  var TOTAL = 16;
   var KEY = 'gururinHunt.v1';
 
-  /* 探しの対象13ページ（キー・表示名・ファイル名）。kaiken.html は対象外。 */
+  /* 探しの対象16ページ（キー・表示名・ファイル名）。kaiken.html は対象外。 */
   var PAGES = [
     { key: 'index', name: 'トップページ', file: 'index.html' },
     { key: 'concept', name: '構想の中身・ヒストリー', file: 'concept.html' },
@@ -944,7 +944,10 @@
     { key: 'quiz', name: 'クイズ', file: 'quiz.html' },
     { key: 'breakroom', name: '休憩室', file: 'breakroom.html' },
     { key: 'tool', name: '応援ツール・シェア', file: 'tool.html' },
-    { key: 'info', name: '公式情報・プロジェクト', file: 'info.html' }
+    { key: 'info', name: '公式情報・プロジェクト', file: 'info.html' },
+    { key: 'numbers', name: '数字で見る大阪', file: 'numbers.html' },
+    { key: 'kyotei', name: '協定書案の読み解き', file: 'kyotei.html' },
+    { key: 'blog', name: 'ブログ', file: 'blog.html' }
   ];
 
   /* いま assets/ 配下のページにいるかどうか（リンクと画像の相対パス解決用） */
@@ -985,12 +988,12 @@
     var labelEl = chip.querySelector('.gururin-hunt-chip-label');
     if (labelEl) {
       labelEl.textContent = (n >= TOTAL)
-        ? 'ぐるりん探し 全13体コンプリート！（チェックリスト）'
-        : 'ぐるりん探し ' + n + '／13 体（チェックリスト）';
+        ? 'ぐるりん探し 全16体コンプリート！（チェックリスト）'
+        : 'ぐるりん探し ' + n + '／16 体（チェックリスト）';
     }
   }
 
-  /* ぐるりんの部屋専用：13ページ分のチェックリスト */
+  /* ぐるりんの部屋専用：16ページ分のチェックリスト */
   function renderChecklist(state) {
     var list = document.getElementById('gururin-hunt-checklist');
     if (!list) return;
@@ -1088,7 +1091,7 @@
     ctx.fillText('ぐるりん応援カード', 110, 190);
     ctx.font = '700 40px "Noto Sans JP", sans-serif';
     ctx.fillStyle = '#5b3a1e';
-    ctx.fillText('隠れキャラ探し 全13体コンプリート！', 110, 285);
+    ctx.fillText('隠れキャラ探し 全16体コンプリート！', 110, 285);
     ctx.font = '400 34px "Noto Sans JP", sans-serif';
     ctx.fillText('大阪の空から、いつも応援してるよ。', 110, 360);
     ctx.fillText('大阪副首都構想 応援サイト（非公式）', 110, 420);
@@ -1136,7 +1139,7 @@
     title.textContent = 'ぐるりん応援カード';
     var msg = document.createElement('p');
     msg.className = 'gururin-card-msg';
-    msg.textContent = '隠れキャラ探し 全13体コンプリート！ 大阪の空から、いつも応援してるよ。';
+    msg.textContent = '隠れキャラ探し 全16体コンプリート！ 大阪の空から、いつも応援してるよ。';
     inner.appendChild(img);
     inner.appendChild(title);
     inner.appendChild(msg);
@@ -1186,8 +1189,8 @@
     var el = document.getElementById('gururin-hunt-progress');
     if (el) {
       el.textContent = (n >= TOTAL)
-        ? '全13体コンプリート！ すごい！ 特典の応援カードをいつでも見られるよ。'
-        : 'いま ' + n + '／13 体見つけたよ。あと ' + (TOTAL - n) + ' 体、どこかに隠れてるはず。';
+        ? '全16体コンプリート！ すごい！ 特典の応援カードをいつでも見られるよ。'
+        : 'いま ' + n + '／16 体見つけたよ。あと ' + (TOTAL - n) + ' 体、どこかに隠れてるはず。';
     }
     var btn = document.getElementById('gururin-card-btn');
     if (btn) btn.hidden = n < TOTAL;
