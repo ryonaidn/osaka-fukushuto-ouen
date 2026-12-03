@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=1890" />
+    <link rel="stylesheet" href="site.css?v=1900" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -167,6 +167,7 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#mykarte">わたしの未来カルテ</a>
         <a href="#myward">区を選ぶ</a>
         <a href="#myward-card">あなたの区のまとめ</a>
       </div>
@@ -174,6 +175,60 @@
 
     
 <main class="wrap">
+<section id="mykarte">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">わたしの未来カルテ</span>
+          <h2>わたしの未来カルテ</h2>
+          <p>今お住まいの区を選ぶと、その区がどの特別区に入るか、本庁舎と窓口、特別区議会の定数、人口、新しい住所表記の例までを、1枚のカルテにまとめて表示します。人口は「数字で見る大阪」のデータマップと同じ、大阪市の住民基本台帳人口（令和8年9月末現在）の数字です。選んだ区はこの端末に保存され、次に開いたときもカルテが出ます。</p>
+        </div>
+        <div class="mykarte-picker">
+          <label for="mykarte-select">今お住まいの区</label>
+          <select id="mykarte-select" class="mykarte-select">
+            <option value="">選んでください</option>
+            <optgroup label="淀川区（特別区）">
+              <option value="此花区">此花区</option>
+              <option value="西淀川区">西淀川区</option>
+              <option value="淀川区">淀川区</option>
+              <option value="東淀川区">東淀川区</option>
+            </optgroup>
+            <optgroup label="北区（特別区）">
+              <option value="北区">北区</option>
+              <option value="都島区">都島区</option>
+              <option value="福島区">福島区</option>
+              <option value="旭区">旭区</option>
+              <option value="城東区">城東区</option>
+              <option value="鶴見区">鶴見区</option>
+            </optgroup>
+            <optgroup label="中央区（特別区）">
+              <option value="中央区">中央区</option>
+              <option value="西区">西区</option>
+              <option value="港区">港区</option>
+              <option value="大正区">大正区</option>
+              <option value="浪速区">浪速区</option>
+              <option value="住之江区">住之江区</option>
+              <option value="西成区">西成区</option>
+            </optgroup>
+            <optgroup label="天王寺区（特別区）">
+              <option value="天王寺区">天王寺区</option>
+              <option value="東成区">東成区</option>
+              <option value="生野区">生野区</option>
+              <option value="阿倍野区">阿倍野区</option>
+              <option value="住吉区">住吉区</option>
+              <option value="東住吉区">東住吉区</option>
+              <option value="平野区">平野区</option>
+            </optgroup>
+          </select>
+        </div>
+        <div id="mykarte-result" aria-live="polite">
+          <p class="myward-empty">区を選ぶと、ここにあなたの区の未来カルテが出ます。</p>
+        </div>
+        <div class="tool-actions" id="mykarte-share" hidden>
+          <a class="share-btn x" id="mykarte-x" target="_blank" rel="noopener"><span>カルテをXでシェア</span></a>
+          <button type="button" class="share-btn ig" id="mykarte-ig"><span>Instagram用にコピー</span></button>
+          <button type="button" class="share-btn tt" id="mykarte-tt"><span>TikTok用にコピーして開く</span></button>
+        </div>
+        <p class="share-status" id="mykarte-status" aria-live="polite"></p>
+      </section>
 <section id="myward">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">あなたの区</span>
@@ -197,6 +252,93 @@
   var result = document.getElementById('myward-result');
   var btns = Array.prototype.slice.call(document.querySelectorAll('.myward-btn'));
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  /* ===== わたしの未来カルテ（v19.00） =====
+     人口は「数字で見る大阪」データマップ（numbers.html の STATS）と同じ、大阪市の住民基本台帳人口（令和8年9月末現在）。
+     住所表記の例は、上の DATA の addrBefore / addrAfter（qa-8 の正本）の「○○」に代表的な町名を入れて作る。 */
+  var WPOP = {"北区": 144409, "都島区": 108148, "福島区": 83004, "此花区": 64145, "中央区": 120987, "西区": 113620, "港区": 80911, "大正区": 61777, "天王寺区": 86142, "浪速区": 79483, "西淀川区": 98852, "淀川区": 189137, "東淀川区": 174414, "東成区": 89397, "生野区": 127956, "旭区": 91765, "城東区": 171337, "鶴見区": 111360, "阿倍野区": 113500, "住之江区": 117143, "住吉区": 153603, "東住吉区": 135300, "平野区": 186847, "西成区": 104298};
+  var TOWN = {"此花区": "西九条", "西淀川区": "御幣島", "淀川区": "十三東", "東淀川区": "東淡路", "北区": "中之島", "都島区": "中野町", "福島区": "吉野", "旭区": "大宮", "城東区": "中央", "鶴見区": "横堤", "中央区": "久太郎町", "西区": "新町", "港区": "市岡", "大正区": "千島", "浪速区": "日本橋", "住之江区": "御崎", "西成区": "岸里", "天王寺区": "真法院町", "東成区": "大今里西", "生野区": "勝山南", "阿倍野区": "文の里", "住吉区": "南住吉", "東住吉区": "東田辺", "平野区": "背戸口"};
+  var SBLOG = {"淀川区": {"detail": [65, "淀川区という特別区：4区の顔ぶれと窓口"], "sanpo": [70, "24区さんぽ①淀川区グループ：水都の北を歩く"]}, "北区": {"detail": [66, "北区という特別区：6区の顔ぶれと窓口"], "sanpo": [71, "24区さんぽ②北区グループ：キタと下町のあいだ"]}, "中央区": {"detail": [67, "中央区という特別区：7区の顔ぶれと窓口"], "sanpo": [72, "24区さんぽ③中央区グループ：ミナミとベイエリア"]}, "天王寺区": {"detail": [68, "天王寺区という特別区：7区の顔ぶれと窓口"], "sanpo": [73, "24区さんぽ④天王寺区グループ：南の歴史と住宅地"]}};
+  var kResult = document.getElementById('mykarte-result');
+  var kSel = document.getElementById('mykarte-select');
+  var kShare = document.getElementById('mykarte-share');
+  var kX = document.getElementById('mykarte-x');
+  var kStatus = document.getElementById('mykarte-status');
+  var KARTE_URL = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/myward.html';
+  var KARTE_HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
+  var karteText = '';
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function specialPop(sp) { var t = 0; for (var k in DATA) { if (DATA[k].special === sp) t += WPOP[k]; } return t; }
+  function renderKarte(name) {
+    var w = DATA[name];
+    if (!w || !kResult) return;
+    if (kSel) kSel.value = name;
+    var town = TOWN[name] || '';
+    var before = w.addrBefore.replace('○○', town);
+    var after = w.addrAfter.replace('○○', town);
+    var sb = SBLOG[w.special];
+    var html = '<article class="myward-card mykarte-card">'
+      + '<h3>' + esc(name) + 'の未来カルテ</h3>'
+      + '<table class="myward-table">'
+      + '<tr><th>属する特別区</th><td>特別区「' + esc(w.special) + '」</td></tr>'
+      + '<tr><th>特別区の本庁舎</th><td>' + esc(w.hall) + '（' + esc(w.hallAddr) + '）</td></tr>'
+      + '<tr><th>窓口</th><td>今の' + esc(w.office) + 'が、地域自治区の事務所として同じ場所にそのまま残ります（最寄り：' + esc(w.station) + '）。手続きの窓口は今のままです。</td></tr>'
+      + '<tr><th>特別区議会の定数</th><td>' + w.seats + '人（特別区「' + esc(w.special) + '」全体）</td></tr>'
+      + '<tr><th>人口</th><td>' + esc(name) + 'は' + fmtNum(WPOP[name]) + '人、特別区「' + esc(w.special) + '」全体では' + fmtNum(specialPop(w.special)) + '人です（大阪市の住民基本台帳人口・令和8年9月末現在）</td></tr>'
+      + '</table>'
+      + '<h4>住所表記の例</h4>'
+      + '<p class="myward-addr">' + esc(before) + ' → <strong>' + esc(after) + '</strong></p>'
+      + '<p>' + esc(w.addrNote) + ' 引っ越しは不要で、変わるのは表記だけです（代表的な町名での例です）。</p>'
+      + '<h4>この区・特別区のコンテンツ</h4><ul class="myward-links">'
+      + '<li><a href="blog.html#blog-' + sb.detail[0] + '">ブログ「' + esc(sb.detail[1]) + '」</a></li>'
+      + '<li><a href="blog.html#blog-' + sb.sanpo[0] + '">ブログ「' + esc(sb.sanpo[1]) + '」</a></li>'
+      + '<li><a href="numbers.html#numbers-map">データマップで、24区の人口や区割りを見る</a></li>'
+      + '<li><a href="qa.html#qa-8">Q&A「住所が変わってしまうのでは？ 引っ越しが必要になるの？」</a></li>'
+      + (w.qa93 ? '<li><a href="qa.html#qa-93">Q&A「天王寺区と淀川区は中之島庁舎を使うの？」</a></li>' : '')
+      + '<li><a href="#myward-card">下の「あなたの区のまとめ」で、この区の窓口・観光スポットを詳しく見る</a></li>'
+      + '</ul></article>';
+    kResult.innerHTML = html;
+    karteText = '🗾私の区（' + name + '）の未来カルテ：特別区「' + w.special + '」に入ります。本庁舎は' + w.hall + '、窓口は今の' + w.office + 'のままです｜大阪副首都構想 応援サイト（非公式）\n' + KARTE_URL + '\n' + KARTE_HASHTAGS;
+    if (kX) kX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(karteText);
+    if (kShare) kShare.hidden = false;
+    if (kStatus) kStatus.textContent = '';
+  }
+  function karteCopy(text, doneMsg, openUrl) {
+    function done() {
+      if (kStatus) kStatus.textContent = doneMsg;
+      if (openUrl) window.open(openUrl, '_blank', 'noopener');
+    }
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fb);
+    } else { fb(); }
+  }
+  if (kSel) {
+    kSel.addEventListener('change', function () {
+      var name = kSel.value;
+      if (!name || !DATA[name]) return;
+      try { localStorage.setItem(KEY, name); } catch (e) {}
+      render(name);
+      renderKarte(name);
+    });
+  }
+  var kIg = document.getElementById('mykarte-ig');
+  var kTt = document.getElementById('mykarte-tt');
+  if (kIg) kIg.addEventListener('click', function () {
+    if (karteText) karteCopy(karteText, 'シェア文をコピーしました。Instagramに貼り付けて投稿してください。');
+  });
+  if (kTt) kTt.addEventListener('click', function () {
+    if (karteText) karteCopy(karteText, 'シェア文をコピーしました。TikTokに貼り付けて投稿してください。', 'https://www.tiktok.com/@kenken77600759');
+  });
   function render(name) {
     var w = DATA[name];
     if (!w) return;
@@ -229,17 +371,19 @@
       var name = b.getAttribute('data-ward');
       try { localStorage.setItem(KEY, name); } catch (e) {}
       render(name);
+      renderKarte(name);
       var sec = document.getElementById('myward-card');
       if (sec) sec.scrollIntoView({ block: 'start' });
     });
   });
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved && DATA[saved]) render(saved);
+  if (saved && DATA[saved]) { render(saved); renderKarte(saved); }
   var hv = null;
   try { hv = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
   if (hv && DATA[hv]) {
     render(hv);
+    renderKarte(hv);
     setTimeout(function () { var sec = document.getElementById('myward-card'); if (sec) sec.scrollIntoView({ block: 'start' }); }, 60);
   }
 })();
@@ -255,6 +399,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                        <li>2026年12月4日 ― v19.00：「あなたの区」ページの上部に「わたしの未来カルテ」を追加しました。今お住まいの区を選ぶと、属する特別区と本庁舎、窓口（今の区役所が地域自治区の事務所としてそのまま残ります）、特別区議会の定数、その区と特別区全体の人口（大阪市の住民基本台帳人口・令和8年9月末現在）、新しい住所表記の例、関係するブログ記事などを、1枚のカルテにまとめて表示します。選んだ区は端末に保存され、カルテの内容はシェアもできます。</li>
                         <li>2026年12月4日 ― v18.90：新ページ「関心から探す ― あなたへの入口診断」を追加しました。暮らしの関心・大阪でなんとかしてほしいこと・投票で重視することの3つの質問に答えると、関心に合わせてQ&A・解説動画・ブログ・4コマ漫画のおすすめの入口（合計6〜10件）を案内します。「知る」タブのほか、トップページとQ&Aページからも入れるようにしました。あわせて、ブログページ末尾の重複した閉じタグを修正しました。</li>
                         <li>2026年12月4日 ― v18.80：4コマ漫画に第153〜158話を追加しました（全158話）。解説動画に82・83本目「万博は、大赤字だったの？」「100億円は、カジノ業者への支払いなの？」を追加しました（自作動画は全83本）。ブログに第125〜127号（ピクル制作084〜086）を追加しました（全110記事）。「うそ？ほんと？判定所」に解説動画11件を紐づけました。動画80・81本目の動画一覧への登録漏れを修正しました。</li>
                         <li>2026年12月4日 ― v18.70：4コマ漫画に第147〜152話を追加しました（全152話）。解説動画に80・81本目「地域未来戦略があれば、副首都はいらないの？」「IRができると、治安が悪くなったり、ギャンブル依存が増えたりするの？」を追加しました（自作動画は全81本）。ブログに第81〜83号（ピクル制作081〜083）を追加しました（全107記事）。</li>
@@ -536,7 +681,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v18.90</p>
+        <p class="version">バージョン v19.00</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1874,7 +2019,7 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=1890"></script>
-<script src="enhance.js?v=1890"></script>
+<script src="seasonal.js?v=1900"></script>
+<script src="enhance.js?v=1900"></script>
 </body>
 </html>
