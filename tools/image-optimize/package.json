@@ -1,0 +1,10 @@
+{
+  "name": "image-optimize",
+  "private": true,
+  "version": "1.0.0",
+  "description": "sharp でサイト画像を圧縮する（CI用）",
+  "type": "module",
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}

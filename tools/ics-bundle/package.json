@@ -1,0 +1,11 @@
+{
+  "name": "ics-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ics ライブラリをブラウザ用単一ファイルにまとめる",
+  "type": "module",
+  "dependencies": {
+    "ics": "3.12.1",
+    "esbuild": "0.27.1"
+  }
+}

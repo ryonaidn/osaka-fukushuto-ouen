@@ -1,0 +1,16 @@
+{
+  "name": "大阪副首都構想 応援サイト（非公式）",
+  "short_name": "副首都応援",
+  "description": "大阪副首都構想を応援する非公式サイトです。大阪維新の会の公式サイトではありません。",
+  "lang": "ja",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fdfcf8",
+  "theme_color": "#0f5132",
+  "icons": [
+    { "src": "assets/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

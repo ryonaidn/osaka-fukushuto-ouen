@@ -1,0 +1,10 @@
+{
+  "name": "search-gen",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pagefind でサイト内検索のインデックスを生成する",
+  "type": "module",
+  "dependencies": {
+    "pagefind": "1.6.0"
+  }
+}

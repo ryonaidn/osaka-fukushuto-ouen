@@ -1,0 +1,10 @@
+{
+  "name": "csp-check",
+  "private": true,
+  "version": "1.0.0",
+  "description": "候補CSPを csp_evaluator で検証する（検証専用）",
+  "type": "module",
+  "dependencies": {
+    "csp_evaluator": "1.1.3"
+  }
+}

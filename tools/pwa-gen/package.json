@@ -1,0 +1,11 @@
+{
+  "name": "pwa-gen",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Serwist で Service Worker (sw.js) を生成する",
+  "type": "module",
+  "dependencies": {
+    "serwist": "9.5.7",
+    "esbuild": "0.27.1"
+  }
+}
