@@ -1,0 +1,13 @@
+{
+  "name": "fukushuto-textlint-check",
+  "private": true,
+  "description": "ブログ原稿（blog-data.js）の日本語校正チェック（textlint）",
+  "scripts": {
+    "extract": "node extract.mjs",
+    "check": "node extract.mjs && textlint work/blog-all.txt"
+  },
+  "devDependencies": {
+    "textlint": "^16.1.4",
+    "textlint-rule-preset-japanese": "^10.1.0"
+  }
+}

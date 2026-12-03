@@ -1,7 +1,7 @@
 export const precacheEntries = [
   {
     "url": "assets/site.css",
-    "revision": "e9a8bb02df83b35e4dc526969c5ef5df"
+    "revision": "4b4e24252fc000662fb9b186d6c3a9f8"
   },
   {
     "url": "assets/seasonal.js",
@@ -9,7 +9,7 @@ export const precacheEntries = [
   },
   {
     "url": "assets/enhance.js",
-    "revision": "a32d00fb991880929cef6faf092513e5"
+    "revision": "fe345ac8d82dc3629d16fa23a1eb3912"
   },
   {
     "url": "assets/favicon-192.png",

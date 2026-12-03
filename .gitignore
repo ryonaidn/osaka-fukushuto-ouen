@@ -1,2 +1,4 @@
 node_modules/
 tools/ogp-gen/fonts/
+.bin/
+tools/textlint-check/work/

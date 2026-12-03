@@ -15,6 +15,9 @@
 | anchor.min.js | AnchorJS | 5.0.0 | MIT | npm: anchor-js |
 | driver.iife.min.js / driver.css | Driver.js（ガイドツアー） | 1.14.0 | MIT | npm: driver.js |
 | svg-pan-zoom.min.js | svg-pan-zoom（SVGの拡大・移動） | 3.6.2 | BSD-2-Clause | npm: svg-pan-zoom |
+| web-vitals.iife.js | web-vitals（実端末パフォーマンス計測→GA4） | 6.2.3 | Apache-2.0 | npm: web-vitals |
+| jspdf.umd.min.js | jsPDF（賛成理由カードのPDF保存、tool.html で遅延読込） | 4.2.1 | MIT | npm: jspdf |
+| lucide/*.svg | lucide（操作系UIの線画アイコン7点： search／x／calendar／plus／minus／maximize／share-2） | 1.87.0 | ISC | npm: lucide-static |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。

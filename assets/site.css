@@ -2936,3 +2936,10 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       #ward-map { touch-action: none; }
       .map-wrap { aspect-ratio: 800 / 695; }
       .map-wrap #ward-map { width: 100%; height: 100%; }
+
+      /* ===== v13.40 拡張: アイコン統一（lucide） ===== */
+      .search-close-btn .lucide-icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-left: .3em; }
+      .ics-btn .lucide-icon { width: 1.05em; height: 1.05em; vertical-align: -0.18em; margin-right: .35em; }
+      .page-share-label .lucide-icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: .3em; }
+      .map-zoom-btn .lucide-icon { width: 19px; height: 19px; display: block; margin: 0 auto; }
+      .map-zoom-reset .lucide-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; margin-right: .3em; }

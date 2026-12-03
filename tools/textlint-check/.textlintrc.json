@@ -1,0 +1,1 @@
+{"rules":{"preset-japanese":{"max-ten":{"severity":"warning"},"no-doubled-joshi":{"severity":"warning"},"no-mix-dearu-desumasu":{"preferInBody":"ですます","preferInList":"ですます","strict":true},"sentence-length":{"max":140,"severity":"warning"}}}}

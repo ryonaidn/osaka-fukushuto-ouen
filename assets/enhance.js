@@ -1,4 +1,4 @@
-/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20・v13.30 で拡張）
+/* enhance.js — 読みやすさ拡張（2026-12-03 v12.70 で追加、v13.00・v13.10・v13.20・v13.30・v13.40 で拡張）
    1) BudouX: 本文の日本語を文節単位で改行しやすくする（vendor/budoux-ja.min.js）
    2) Tippy.js: 用語集（qa.html#glossary 全38語）と連動した用語ポップアップ
    3) Pagefind: サイト内全文検索（v13.00、インデックスは自前ホスト）
@@ -18,6 +18,10 @@
        初回訪問時に1回だけ自動開始し、ボタンからいつでも再生できる）
    17) svg-pan-zoom: データマップ（numbers）の拡大・移動（v13.30、対象ページ限定。
        ホイールズームは無効＝ページスクロールの邪魔をしない）
+   18) web-vitals: 実端末のパフォーマンス実測（LCP／INP／CLS 等）を、導入済みの
+       GA4 へイベントとして集約（v13.40、全ページ。送信先は GA4 のみ）
+   19) lucide: enhance.js が差し込む操作系UIのアイコンを線画SVGに統一（v13.40。
+       検索・閉じる・カレンダー登録・地図の拡大縮小・共有ラベル。ISC）
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -232,7 +236,7 @@
     btn.type = 'button';
     btn.className = 'sns-btn search-open-btn';
     btn.setAttribute('aria-label', 'サイト内検索を開く');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>検索</span>';
+    btn.innerHTML = '<svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>検索</span>';
     btn.addEventListener('click', function () {
       if (window.PagefindUI) { openSearch(); return; }
       loadCss(rootBase + 'pagefind/pagefind-ui.css');
@@ -249,7 +253,7 @@
     overlay.innerHTML =
       '<div class="search-panel">' +
       '<div class="search-panel-head"><strong>サイト内検索</strong>' +
-      '<button type="button" class="search-close-btn" aria-label="検索を閉じる">閉じる ✕</button></div>' +
+      '<button type="button" class="search-close-btn" aria-label="検索を閉じる">閉じる<svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>' +
       '<div id="site-search-ui"></div>' +
       '<p class="search-note">Q&amp;A・用語集・解説ページ・マンガの説明文など、サイト全体から探せます。</p>' +
       '</div>';
@@ -350,7 +354,7 @@
     var row = document.createElement('div');
     row.className = 'page-share-row';
     row.innerHTML =
-      '<span class="page-share-label">このページを広める</span>' +
+      '<span class="page-share-label"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>このページを広める</span>' +
       '<button type="button" class="page-share-chip" data-sharer="twitter" data-title="" data-url="">Xで共有</button>' +
       '<button type="button" class="page-share-chip" data-sharer="line" data-title="" data-url="">LINEで送る</button>' +
       '<button type="button" class="page-share-chip" data-sharer="facebook" data-url="">Facebookで共有</button>';
@@ -857,9 +861,9 @@
         ctl.setAttribute('role', 'group');
         ctl.setAttribute('aria-label', '地図の拡大・縮小');
         ctl.innerHTML =
-          '<button type="button" class="map-zoom-btn" data-z="in" aria-label="地図を拡大する">＋</button>' +
-          '<button type="button" class="map-zoom-btn" data-z="out" aria-label="地図を縮小する">－</button>' +
-          '<button type="button" class="map-zoom-btn map-zoom-reset" data-z="reset">全体を表示</button>';
+          '<button type="button" class="map-zoom-btn" data-z="in" aria-label="地図を拡大する"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>' +
+          '<button type="button" class="map-zoom-btn" data-z="out" aria-label="地図を縮小する"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>' +
+          '<button type="button" class="map-zoom-btn map-zoom-reset" data-z="reset"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>全体を表示</button>';
         ctl.addEventListener('click', function (e) {
           var b = e.target.closest('[data-z]');
           if (!b) return;
@@ -881,5 +885,84 @@
     document.addEventListener('DOMContentLoaded', start5);
   } else {
     start5();
+  }
+})();
+
+/* ============ v13.40 拡張（実端末パフォーマンス計測・アイコン統一の残り） ============ */
+(function () {
+  'use strict';
+
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ---------------- 18) 実端末パフォーマンス計測（web-vitals → GA4） ----------------
+     訪問者の実端末で Core Web Vitals（LCP／INP／CLS／FCP／TTFB）を測り、
+     導入済みの GA4（gtag）へイベントとして送る。送信先は GA4 のみで、
+     新たなデータの行き先は増やさない。gtag が無い環境では何もしない。
+     計測はアイドル時間に開始し、表示の邪魔をしない。 */
+  function sendVital(metric) {
+    window.gtag('event', metric.name, {
+      event_category: 'Web Vitals',
+      event_label: metric.id,
+      value: Math.round(metric.name === 'CLS' ? metric.delta * 1000 : metric.delta),
+      metric_id: metric.id,
+      metric_value: metric.value,
+      metric_delta: metric.delta,
+      metric_rating: metric.rating,
+      non_interaction: true
+    });
+  }
+  function initWebVitals() {
+    if (typeof window.gtag !== 'function') return;
+    var start = function () {
+      loadScript(base + 'vendor/web-vitals.iife.js').then(function () {
+        var wv = window.webVitals;
+        if (!wv) return;
+        wv.onCLS(sendVital);
+        wv.onINP(sendVital);
+        wv.onLCP(sendVital);
+        wv.onFCP(sendVital);
+        wv.onTTFB(sendVital);
+      }).catch(function () {});
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(start, { timeout: 3000 });
+    } else {
+      window.addEventListener('load', function () { setTimeout(start, 1500); });
+    }
+  }
+
+  /* ---------------- 19) アイコン統一（lucide）: カレンダー登録ボタン ----------------
+     .ics-btn の先頭にカレンダーの線画アイコンを付ける（自前実装のボタンが
+     あるページも含め、全ページで見た目を揃える）。 */
+  var CALENDAR_ICON = '<svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>';
+  function initIcsIcons() {
+    var btns = document.querySelectorAll('.ics-btn');
+    btns.forEach(function (b) {
+      if (b.querySelector('svg.lucide-icon')) return;
+      var holder = document.createElement('span');
+      holder.innerHTML = CALENDAR_ICON;
+      b.insertBefore(holder.firstChild, b.firstChild);
+    });
+  }
+
+  function start6() {
+    initWebVitals();
+    initIcsIcons();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start6);
+  } else {
+    start6();
   }
 })();

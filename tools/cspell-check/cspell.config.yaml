@@ -1,0 +1,17 @@
+# cspell 設定 — 英字・ローマ字・コード内の固有名詞の表記ゆれ検出。
+# 日本語本文は対象外（cspell はラテン文字の単語だけを見る）。
+# サイト固有の語彙は project-words.txt に辞書登録して運用する。
+version: "0.2"
+language: en
+dictionaries:
+  - project
+dictionaryDefinitions:
+  - name: project
+    path: ./project-words.txt
+    addWords: true
+ignorePaths:
+  - "../../assets/vendor/**"
+  - "../../assets/blog-data.js"
+  - "../../assets/ruby-data.js"
+  - "../../sw.js"
+  - "../../pagefind/**"

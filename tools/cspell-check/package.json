@@ -1,0 +1,11 @@
+{
+  "name": "fukushuto-cspell-check",
+  "private": true,
+  "description": "英字・ローマ字の表記ゆれ検出（cspell）",
+  "scripts": {
+    "check": "cspell lint --config cspell.config.yaml --no-progress \"../../index.html\" \"../../assets/**/*.html\" \"../../assets/*.js\""
+  },
+  "devDependencies": {
+    "cspell": "^9.0.0"
+  }
+}
