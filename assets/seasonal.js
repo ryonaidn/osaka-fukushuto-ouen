@@ -1325,7 +1325,7 @@
 ;
 /* サイト内検索の索引データ（v8.38で index.html のインライン実装から分離）。
    全ページ共通ヘッダーの検索窓（site-search.js）が、入力開始時に遅延読み込みします。 */
-window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html", "numbers": "assets/numbers.html", "numbers-suido": "assets/numbers.html", "numbers-okane": "assets/numbers.html", "numbers-jumin": "assets/numbers.html", "numbers-expo": "assets/numbers.html", "numbers-yonku": "assets/numbers.html", "kyotei": "assets/kyotei.html", "kyotei-items": "assets/kyotei.html", "kyotei-flow": "assets/kyotei.html", "kyotei-links": "assets/kyotei.html"};
+window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/media.html", "manga": "assets/media.html", "movie": "assets/media.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/media.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/tool.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html", "numbers": "assets/numbers.html", "numbers-suido": "assets/numbers.html", "numbers-okane": "assets/numbers.html", "numbers-jumin": "assets/numbers.html", "numbers-expo": "assets/numbers.html", "numbers-yonku": "assets/numbers.html", "kyotei": "assets/kyotei.html", "kyotei-items": "assets/kyotei.html", "kyotei-flow": "assets/kyotei.html", "kyotei-links": "assets/kyotei.html", "blog": "assets/blog.html", "blog-1": "assets/blog.html", "blog-2": "assets/blog.html", "blog-3": "assets/blog.html", "blog-4": "assets/blog.html", "blog-5": "assets/blog.html", "blog-6": "assets/blog.html", "blog-7": "assets/blog.html", "blog-8": "assets/blog.html", "blog-9": "assets/blog.html", "blog-10": "assets/blog.html", "blog-11": "assets/blog.html", "blog-12": "assets/blog.html", "blog-13": "assets/blog.html", "blog-14": "assets/blog.html", "blog-15": "assets/blog.html", "blog-16": "assets/blog.html", "blog-17": "assets/blog.html", "blog-18": "assets/blog.html", "blog-19": "assets/blog.html", "blog-20": "assets/blog.html", "blog-21": "assets/blog.html", "blog-22": "assets/blog.html", "blog-23": "assets/blog.html", "blog-24": "assets/blog.html", "blog-25": "assets/blog.html", "blog-26": "assets/blog.html", "blog-27": "assets/blog.html", "blog-28": "assets/blog.html", "blog-29": "assets/blog.html", "blog-30": "assets/blog.html", "blog-31": "assets/blog.html", "blog-32": "assets/blog.html", "blog-33": "assets/blog.html"};
 window.SITE_SEARCH_INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
@@ -1384,7 +1384,41 @@ window.SITE_SEARCH_INDEX = [
 { label: '4つの特別区の数字（人口・議員定数・職員）', keys: '特別区 人口 定数 議員 職員 区割り 淀川区 北区 中央区 天王寺区 何人', target: 'numbers-yonku'},
 { label: '協定書案の読み解き（全35ページをやさしく解説）', keys: '協定書案 読み解き 解説 法定協議会 35ページ 協定書 中身', target: 'kyotei'},
 { label: '協定書案の8つの項目（区割り・設置の日・定数・本庁舎・事務分担・財政調整・財産）', keys: '協定書 項目 名称 区域 設置日 設置の日 定数 本庁舎 事務所 事務分担 税源 財産 債務 その他 副首都の姿', target: 'kyotei-items'},
-{ label: '協定書案の一次資料（大阪市公式・原文PDF）', keys: '協定書 一次資料 原文 PDF 大阪市公式 法定協議会 資料', target: 'kyotei-links'}
+{ label: '協定書案の一次資料（大阪市公式・原文PDF）', keys: '協定書 一次資料 原文 PDF 大阪市公式 法定協議会 資料', target: 'kyotei-links'},
+{ label: 'ブログ（副首都構想の解説記事33本）', keys: 'ブログ 記事 読み物 解説 コラム ノート', target: 'blog'},
+{ label: 'ブログ：副首都って何？ いちばんやさしい基礎編', keys: '大阪副首都構想 大阪都構想 副首都 大阪 大阪市 特別区 住民投票 政治 社会 まちづくり ブログ 記事', target: 'blog-1'},
+{ label: 'ブログ：二重行政って何が無駄なの？ 具体例で見る', keys: '大阪副首都構想 大阪都構想 二重行政 副首都 大阪 大阪市 特別区 WTC なにわ筋線 まちづくり ブログ 記事', target: 'blog-2'},
+{ label: 'ブログ：大阪市は4つの特別区に。区割りと各区の姿', keys: '大阪副首都構想 大阪都構想 特別区 区割り 大阪 大阪市 淀川区 北区 中央区 天王寺区 ブログ 記事', target: 'blog-3'},
+{ label: 'ブログ：副首都のメリット、4つの視点でまるごと図解', keys: '大阪副首都構想 大阪都構想 副首都 メリット 大阪 大阪市 特別区 住民投票 防災 まちづくり ブログ 記事', target: 'blog-4'},
+{ label: 'ブログ：特別区になると何が変わる？ 今との違い総まとめ', keys: '大阪副首都構想 大阪都構想 特別区 大阪 大阪市 政令市 住民投票 二重行政 政治 まちづくり ブログ 記事', target: 'blog-5'},
+{ label: 'ブログ：変わらないこと11項目、暮らしは今のまま', keys: '大阪副首都構想 大阪都構想 特別区 大阪 大阪市 暮らし 区役所 住民票 子育て まちづくり ブログ 記事', target: 'blog-6'},
+{ label: 'ブログ：ロードマップ：住民投票から2031年までの道のり', keys: '大阪副首都構想 大阪都構想 住民投票 副首都 大阪 大阪市 特別区 ロードマップ 政治 社会 ブログ 記事', target: 'blog-7'},
+{ label: 'ブログ：協定書案の中身と、まず押さえる6つの言葉', keys: '大阪副首都構想 大阪都構想 協定書案 特別区 副首都 大阪 大阪市 住民投票 用語解説 政治 ブログ 記事', target: 'blog-8'},
+{ label: 'ブログ：成長の果実はどう返ってくる？ 還元の仕組み', keys: '大阪副首都構想 都構想 大阪 成長の果実 住民投票 特別区 大阪市 大阪府 副首都 政治 ブログ 記事', target: 'blog-9'},
+{ label: 'ブログ：職員はどうなる？ 行き先・配置・給与のルール', keys: '大阪副首都構想 都構想 大阪 職員 公務員 給与 特別区 区役所 大阪市 副首都 ブログ 記事', target: 'blog-10'},
+{ label: 'ブログ：ヒストリー前編：都構想が生まれ、最初の住民投票へ', keys: '大阪副首都構想 都構想 大阪 住民投票 2015年 橋下徹 特別区 大阪市 大阪の歴史 副首都 ブログ 記事', target: 'blog-11'},
+{ label: 'ブログ：ヒストリー後編：2度の否決から3度目の挑戦へ', keys: '大阪副首都構想 都構想 大阪 住民投票 2020年 タウンミーティング 一元化条例 特別区 大阪市 副首都 ブログ 記事', target: 'blog-12'},
+{ label: 'ブログ：「都構想」から「副首都構想」へ、名前の移り変わり', keys: '大阪副首都構想 都構想 大阪 名称 住民投票 特別区 大阪市 副首都 タウンミーティング 政治 ブログ 記事', target: 'blog-13'},
+{ label: 'ブログ：実績編：ムダを削って暮らしへ回した改革の歩み', keys: '大阪副首都構想 都構想 大阪 行財政改革 身を切る改革 教育無償化 大阪メトロ 二重行政 大阪市 副首都 ブログ 記事', target: 'blog-14'},
+{ label: 'ブログ：万博2025の実績：2,902万人が来た大阪の力', keys: '大阪副首都構想 都構想 大阪 大阪関西万博 万博 夢洲 二重行政 特別区 大阪市 副首都 ブログ 記事', target: 'blog-15'},
+{ label: 'ブログ：2回の否決は「大善戦」だった？ 専門家の敗因分析', keys: '大阪副首都構想 都構想 大阪 住民投票 敗因分析 喜多見富太郎 特別区 大阪市 大都市法 副首都 ブログ 記事', target: 'blog-16'},
+{ label: 'ブログ：副首都が描く3つのビジョン：成長・教育・安心', keys: '大阪副首都構想 都構想 大阪 ビジョン 森之宮 うめきた 子育て支援 防災 特別区 副首都 ブログ 記事', target: 'blog-17'},
+{ label: 'ブログ：世代で見る副首都：子ども・現役・高齢世代に何が届く', keys: '大阪副首都構想 都構想 大阪 子育て支援 雇用 高齢者福祉 世代 特別区 大阪市 副首都 ブログ 記事', target: 'blog-18'},
+{ label: 'ブログ：お金の仕組み：試算の前提と75.1％の配分ルール', keys: '大阪副首都構想 都構想 大阪 財政 財政調整 特別区 大阪メトロ 税金 大阪市 副首都 ブログ 記事', target: 'blog-19'},
+{ label: 'ブログ：施設はなくなる？ プール・水道・財産の行き先', keys: '大阪副首都構想 都構想 大阪 市民プール 水道料金 公共施設 財産 特別区 大阪市 副首都 ブログ 記事', target: 'blog-20'},
+{ label: 'ブログ：子育て・学校・福祉はどうなる？ 特別区の設計', keys: '大阪副首都構想 都構想 大阪 子育て支援 学校 福祉 給食費無償化 保健所 特別区 副首都 ブログ 記事', target: 'blog-21'},
+{ label: 'ブログ：保険料は区でバラバラ？ 介護保険と国保の仕組み', keys: '大阪副首都構想 都構想 大阪 介護保険 国民健康保険 保険料 保健所 特別区 大阪市 副首都 ブログ 記事', target: 'blog-22'},
+{ label: 'ブログ：市営住宅と交通はどうなる？ 家賃と運賃の仕組み', keys: '大阪副首都構想 都構想 大阪 市営住宅 家賃 大阪メトロ 交通 特別区 大阪市 副首都 ブログ 記事', target: 'blog-23'},
+{ label: 'ブログ：選挙と定数：区長も議員も自分たちで選ぶ仕組み', keys: '大阪副首都構想 都構想 大阪 選挙 議員定数 公選区長 特別区議会 特別区 大阪市 副首都 ブログ 記事', target: 'blog-24'},
+{ label: 'ブログ：投票の公正さは？ 同日実施と投票権の論点整理', keys: '大阪副首都構想 都構想 大阪 住民投票 投票の公正 同日実施 投票権 総務省 特別区 副首都 ブログ 記事', target: 'blog-25'},
+{ label: 'ブログ：堺市や周辺の市はどうなる？ 対象は大阪市だけ', keys: '大阪副首都構想 都構想 大阪 堺市 東大阪市 周辺市 住民投票 大都市法 特別区 副首都 ブログ 記事', target: 'blog-26'},
+{ label: 'ブログ：後戻りできる？ 知事の「3度目はない」と今', keys: '大阪副首都構想 都構想 大阪 住民投票 吉村洋文 副首都法 特別区 大阪市 政令市 副首都 ブログ 記事', target: 'blog-27'},
+{ label: 'ブログ：副首都法への3つの疑問：大阪だけの法律？', keys: '大阪副首都構想 都構想 大阪 副首都法 連携協約 東京一極集中 特別区 大阪市 費用対効果 副首都 ブログ 記事', target: 'blog-28'},
+{ label: 'ブログ：二重行政はもう解消した？ 人に頼る連携の限界', keys: '大阪副首都構想 都構想 大阪 二重行政 府市一元化条例 特別区 大阪市 大阪府 副首都 政治 ブログ 記事', target: 'blog-29'},
+{ label: 'ブログ：「急ぎすぎ？」進め方への6つの批判に答える', keys: '大阪副首都構想 都構想 大阪 進め方 法定協議会 住民投票 特別区 大阪市 二重行政 副首都 ブログ 記事', target: 'blog-30'},
+{ label: 'ブログ：地域未来戦略があれば副首都は要らない？', keys: '大阪副首都構想 都構想 大阪 地域未来戦略 対案 副首都法 特別区 大阪市 経済成長 副首都 ブログ 記事', target: 'blog-31'},
+{ label: 'ブログ：道州制があれば都構想は要らない？ 段階の違い', keys: '大阪副首都構想 都構想 大阪 道州制 対案 地方分権 特別区 大阪市 住民投票 副首都 ブログ 記事', target: 'blog-32'},
+{ label: 'ブログ：広域連合や一部事務組合で足りる？ 道具の限界', keys: '大阪副首都構想 都構想 大阪 広域連合 一部事務組合 対案 関西広域連合 特別区 地方自治法 副首都 ブログ 記事', target: 'blog-33'}
 ];
 ;
 /* チャット窓口（チャットで質問）の知識ベース

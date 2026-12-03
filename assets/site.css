@@ -2661,3 +2661,51 @@ details.tour-course summary:hover { text-decoration: underline; }
 }
 .merit-links { margin: 14px 0 0; font-size: 0.92rem; }
 .merit-links a { font-weight: 700; }
+
+/* ===== ブログタブ（v10.69） ===== */
+.nav-blog { --tab-accent: #e8590c; }
+@media (prefers-color-scheme: dark) {
+  .nav-blog { --tab-accent: #ffa94d; }
+}
+
+/* ===== ブログページ（v10.69）：記事アコーディオン ===== */
+.blog-tools { display: grid; gap: 14px; margin: 0 0 20px; }
+.blog-search {
+  background: var(--surface); border: 2px solid var(--green); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.blog-search label { display: block; font-weight: 700; margin-bottom: 8px; }
+.blog-search input {
+  width: 100%; padding: 10px 12px; font-size: 1rem; font-family: inherit;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+}
+.blog-search-count { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.blog-list { display: grid; gap: 12px; }
+.blog-item {
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 16px; scroll-margin-top: 14px; overflow: hidden;
+}
+.blog-head-wrap { margin: 0; }
+.blog-head {
+  width: 100%; display: flex; align-items: flex-start; gap: 10px;
+  background: none; border: none; padding: 16px 18px; cursor: pointer;
+  font-family: inherit; text-align: left; color: var(--ink);
+}
+.blog-head-main { flex: 1; min-width: 0; }
+.blog-title { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.5; }
+.blog-tags { display: block; margin-top: 5px; font-size: 0.78rem; line-height: 1.6; color: var(--ink-soft); }
+.blog-head .acc-chevron { flex: none; margin-top: 4px; transition: transform 0.25s ease; }
+.blog-item.open .blog-head .acc-chevron { transform: rotate(180deg); }
+.blog-body { padding: 2px 18px 18px; }
+.blog-body p { line-height: 1.9; margin: 0 0 12px; }
+.blog-cover { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 14px; }
+.blog-h {
+  margin: 20px 0 8px; font-size: 1.02rem; line-height: 1.55;
+  border-left: 4px solid var(--green); padding-left: 10px;
+}
+.blog-credit { font-size: 0.78rem; color: var(--ink-soft); }
+.blog-empty { font-weight: 700; }
+@media (max-width: 640px) {
+  .blog-head { padding: 14px; }
+  .blog-body { padding: 2px 14px 14px; }
+}
