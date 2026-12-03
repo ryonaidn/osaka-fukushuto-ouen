@@ -2694,6 +2694,18 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
   .nav-library { --tab-accent: #b197fc; }
 }
 
+  /* ===== v11.29で追加したページのタブ色 ===== */
+  .nav-manga { --tab-accent: #b02a5e; }
+  .nav-video { --tab-accent: #5f3dc4; }
+  .nav-gif { --tab-accent: #0b7285; }
+  .nav-family { --tab-accent: #2b8a3e; }
+  @media (prefers-color-scheme: dark) {
+    .nav-manga { --tab-accent: #ec8fb8; }
+    .nav-video { --tab-accent: #9775fa; }
+    .nav-gif { --tab-accent: #3bc9db; }
+    .nav-family { --tab-accent: #69db7c; }
+  }
+
 /* ===== ブログページ（v10.69）：記事アコーディオン ===== */
 .blog-tools { display: grid; gap: 14px; margin: 0 0 20px; }
 .blog-search {
