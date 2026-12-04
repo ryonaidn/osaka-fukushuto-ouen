@@ -97,11 +97,11 @@
     <!-- 案内バナー2枚（v20.80）：公式動画の直下・トップページのみ。バナー全体がリンク -->
     <style>
       #top-banners { border-bottom: 1px solid var(--line); }
-      #top-banners .tb-row { display: flex; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
-      #top-banners .tb-card { flex: 1 1 0; display: flex; align-items: center; gap: 14px; border-radius: 14px; padding: 14px 18px; text-decoration: none; border: 2px solid transparent; }
+      #top-banners .tb-row { display: flex; gap: 0; padding-top: 14px; padding-bottom: 14px; }
+      #top-banners .tb-card { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; border: 2px solid transparent; }
       #top-banners .tb-card:hover { filter: brightness(0.98); }
-      #top-banners .tb-speech { background: #e9f6ef; border-color: #00693a; color: #124d2c; }
-      #top-banners .tb-vol { background: #fdf3e0; border-color: #d98a16; color: #6b4a08; }
+      #top-banners .tb-speech { background: #e9f6ef; border-color: #00693a; color: #124d2c; border-radius: 14px 0 0 14px; }
+      #top-banners .tb-vol { background: #fdf3e0; border-color: #d98a16; color: #6b4a08; border-radius: 0 14px 14px 0; border-left: 0; }
       #top-banners .tb-img { width: 72px; height: 75px; object-fit: contain; flex: none; }
       #top-banners .tb-icon { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; background: #f6c453; border-radius: 50%; }
       #top-banners .tb-body { flex: 1; min-width: 0; }
@@ -110,7 +110,15 @@
       #top-banners .tb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; color: #fff; white-space: nowrap; }
       #top-banners .tb-speech .tb-btn { background: #00693a; }
       #top-banners .tb-vol .tb-btn { background: #d98a16; }
-      @media (max-width: 640px) { #top-banners .tb-row { flex-direction: column; } }
+      @media (max-width: 640px) {
+        #top-banners .tb-card { flex-wrap: wrap; gap: 8px; padding: 10px; }
+        #top-banners .tb-img { width: 46px; height: 48px; }
+        #top-banners .tb-icon { width: 44px; height: 44px; }
+        #top-banners .tb-icon svg { width: 24px; height: 24px; }
+        #top-banners .tb-title { font-size: 1rem; }
+        #top-banners .tb-text { font-size: .82rem; line-height: 1.45; }
+        #top-banners .tb-btn { margin-left: auto; font-size: .82rem; padding: 6px 12px; }
+      }
     </style>
     <div id="top-banners">
       <div class="wrap tb-row">
