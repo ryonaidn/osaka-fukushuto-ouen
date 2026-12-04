@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2230" />
+    <link rel="stylesheet" href="site.css?v=2240" />
       
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -407,11 +407,31 @@
         </div>
               </div><!-- /#tool-myth -->
               <style>
-                #taian-map .rm-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
-                #taian-map .rm-toc a { background: var(--surface); border: 1.5px solid var(--green); color: var(--blue); border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 700; text-decoration: none; }
+                #taian-map .rm-t1 { --tc: #00582f; }
+                #taian-map .rm-t2 { --tc: #a86e00; }
+                #taian-map .rm-t3 { --tc: #0e7c86; }
+                #taian-map .rm-t4 { --tc: #6d4fa1; }
+                #taian-map .rm-t5 { --tc: #2563a8; }
+                #taian-map .rm-t6 { --tc: #b5502f; }
+                #taian-map .rm-board { background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; margin: 18px 0 10px; }
+                #taian-map .rm-board-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 1.05rem; }
+                #taian-map .rm-board-total { background: #00582f; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; white-space: nowrap; }
+                #taian-map .rm-board-lead { margin: 8px 0 0; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
+                #taian-map .rm-board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+                @media (max-width: 900px) { #taian-map .rm-board-grid { grid-template-columns: 1fr 1fr; } }
+                @media (max-width: 560px) { #taian-map .rm-board-grid { grid-template-columns: 1fr; } }
+                #taian-map .rm-block { display: block; background: var(--surface); border: 2px solid var(--tc); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
+                #taian-map .rm-block-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--tc); color: #fff; font-weight: 800; padding: 10px 14px; }
+                #taian-map .rm-block-count { background: rgba(255, 255, 255, .25); border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 800; white-space: nowrap; }
+                #taian-map .rm-block-body { display: block; padding: 12px 14px; }
+                #taian-map .rm-block-desc { display: block; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
+                #taian-map .rm-block-go { display: block; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--blue); }
+                #taian-map .rm-theme { margin-top: 38px; }
+                #taian-map .rm-theme h3 { background: var(--tc); color: #fff; border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; scroll-margin-top: 96px; }
+                #taian-map .rm-theme > p { margin: 0 0 6px; line-height: 1.65; }
                 #taian-map .rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 8px; }
                 @media (max-width: 720px) { #taian-map .rm-grid { grid-template-columns: 1fr; } }
-                #taian-map .rm-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+                #taian-map .rm-card { background: var(--surface); border: 1.5px solid var(--line); border-left: 6px solid var(--tc, var(--line)); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
                 #taian-map .rm-claim { margin: 0; font-weight: 800; }
                 #taian-map .rm-reply { margin: 8px 0 0; font-size: .92rem; line-height: 1.65; }
                 #taian-map .rm-links { margin: 10px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; font-weight: 700; }
@@ -424,15 +444,56 @@
           <p>大阪副首都構想をめぐって、どんな論点があるのかを全体で見渡せる地図です。テーマごとに、<strong>反対側の主張</strong>と<strong>応援側の答え（要約）</strong>を並べ、詳しく読める判定所・Q&amp;Aへのリンクを付けました（全57件）。答えの全文と根拠の要点は、判定所の各項目にあります。</p>
           <p class="note-small">このページの主張と答えは、<a href="#taian">うそ？ほんと？判定所</a>の収録内容をそのままテーマ別に並べ替えたものです。数字は判定所・Q&amp;Aで裏取りしたものだけを使っています。</p>
         </div>
-        <div class="rm-toc" aria-label="テーマへの近道">
-          <a href="#ronten-t1">制度の仕組み（15件）</a>
-          <a href="#ronten-t2">お金と財政（11件）</a>
-          <a href="#ronten-t3">暮らしとサービス（10件）</a>
-          <a href="#ronten-t4">人と組織（8件）</a>
-          <a href="#ronten-t5">投票と決め方（9件）</a>
-          <a href="#ronten-t6">まち・防災・将来（4件）</a>
+                <div class="rm-board" aria-label="論点マップ全体図">
+          <p class="rm-board-title"><span>🗺️ 全体マップ ― 6つのテーマ</span><span class="rm-board-total">全57件</span></p>
+          <p class="rm-board-lead">論点は、大きく6つのテーマに分かれます。気になるテーマのブロックを選ぶと、そのテーマの主張と答えへ進めます。</p>
+          <div class="rm-board-grid">
+          <a class="rm-block rm-t1" href="#ronten-t1">
+            <span class="rm-block-head">制度の仕組み<span class="rm-block-count">15件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">府と市の役割分担、二重行政、対案とされる進め方など、仕組みそのものをめぐる論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          <a class="rm-block rm-t2" href="#ronten-t2">
+            <span class="rm-block-head">お金と財政<span class="rm-block-count">11件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">移行コスト、税金の配り方、財産と借金など、お金をめぐる論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          <a class="rm-block rm-t3" href="#ronten-t3">
+            <span class="rm-block-head">暮らしとサービス<span class="rm-block-count">10件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">窓口・施設・料金など、日々の暮らしに近い論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          <a class="rm-block rm-t4" href="#ronten-t4">
+            <span class="rm-block-head">人と組織<span class="rm-block-count">8件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">議員・職員・区長など、人と組織をめぐる論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          <a class="rm-block rm-t5" href="#ronten-t5">
+            <span class="rm-block-head">投票と決め方<span class="rm-block-count">9件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">住民投票の進め方や、過去の経緯をめぐる論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          <a class="rm-block rm-t6" href="#ronten-t6">
+            <span class="rm-block-head">まち・防災・将来<span class="rm-block-count">4件</span></span>
+            <span class="rm-block-body">
+              <span class="rm-block-desc">防災、IR・万博、まちの将来をめぐる論点です。</span>
+              <span class="rm-block-go">このテーマの主張を見る →</span>
+            </span>
+          </a>
+          </div>
         </div>
-        <h3 id="ronten-t1" style="margin-top:26px;">制度の仕組み（15件）</h3>
+        <section class="rm-theme rm-t1">
+        <h3 id="ronten-t1">制度の仕組み（15件）</h3>
         <p>府と市の役割分担、二重行政、対案とされる進め方など、仕組みそのものをめぐる論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -511,7 +572,9 @@
             <p class="rm-links"><a href="#claim-44">判定所で詳しく</a><a href="qa.html#qa-66">Q&amp;A qa-66</a></p>
           </div>
         </div>
-        <h3 id="ronten-t2" style="margin-top:26px;">お金と財政（11件）</h3>
+        </section>
+        <section class="rm-theme rm-t2">
+        <h3 id="ronten-t2">お金と財政（11件）</h3>
         <p>移行コスト、税金の配り方、財産と借金など、お金をめぐる論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -570,7 +633,9 @@
             <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a><a href="qa.html#qa-43">Q&amp;A qa-43</a></p>
           </div>
         </div>
-        <h3 id="ronten-t3" style="margin-top:26px;">暮らしとサービス（10件）</h3>
+        </section>
+        <section class="rm-theme rm-t3">
+        <h3 id="ronten-t3">暮らしとサービス（10件）</h3>
         <p>窓口・施設・料金など、日々の暮らしに近い論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -624,7 +689,9 @@
             <p class="rm-links"><a href="#claim-50">判定所で詳しく</a><a href="qa.html#qa-10">Q&amp;A qa-10</a></p>
           </div>
         </div>
-        <h3 id="ronten-t4" style="margin-top:26px;">人と組織（8件）</h3>
+        </section>
+        <section class="rm-theme rm-t4">
+        <h3 id="ronten-t4">人と組織（8件）</h3>
         <p>議員・職員・区長など、人と組織をめぐる論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -668,7 +735,9 @@
             <p class="rm-links"><a href="#claim-51">判定所で詳しく</a><a href="qa.html#qa-31">Q&amp;A qa-31</a></p>
           </div>
         </div>
-        <h3 id="ronten-t5" style="margin-top:26px;">投票と決め方（9件）</h3>
+        </section>
+        <section class="rm-theme rm-t5">
+        <h3 id="ronten-t5">投票と決め方（9件）</h3>
         <p>住民投票の進め方や、過去の経緯をめぐる論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -717,7 +786,9 @@
             <p class="rm-links"><a href="#claim-53">判定所で詳しく</a><a href="qa.html#qa-55">Q&amp;A qa-55</a></p>
           </div>
         </div>
-        <h3 id="ronten-t6" style="margin-top:26px;">まち・防災・将来（4件）</h3>
+        </section>
+        <section class="rm-theme rm-t6">
+        <h3 id="ronten-t6">まち・防災・将来（4件）</h3>
         <p>防災、IR・万博、まちの将来をめぐる論点です。</p>
         <div class="rm-grid">
           <div class="rm-card reveal">
@@ -741,6 +812,7 @@
             <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a><a href="qa.html#qa-43">Q&amp;A qa-43</a></p>
           </div>
         </div>
+        </section>
 
         
         </div>
@@ -756,6 +828,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v22.40：論点マップを、テーマごとに全体を見渡せる形に作り込みました。</li>
                                                 <li>2026年12月4日 ― v22.30：トップのニュース帯を、見出しが横に流れるティッカー形式に戻しました（流れは少し速めにしました）。</li>
                                                 <li>2026年12月4日 ― v22.20：チラシ作成機（専用ページ）を追加しました。テンプレート3種（知ってから決めよう型／道のり型／ぐるりん案内型）から選んで、A4判のチラシが作れます。</li>
                                                 <li>2026年12月4日 ― v22.10：印刷用チラシをライブラリに組み込み、印刷物の置き場を作りました。</li>
@@ -1076,7 +1149,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v22.30</p>
+        <p class="version">バージョン v22.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3081,7 +3154,7 @@ document.addEventListener('play', function (e) {
   window.addEventListener('hashchange', openMapFromHash);
 })();
 </script>
-<script src="seasonal.js?v=2230"></script>
-<script src="enhance.js?v=2230"></script>
+<script src="seasonal.js?v=2240"></script>
+<script src="enhance.js?v=2240"></script>
 </body>
 </html>
