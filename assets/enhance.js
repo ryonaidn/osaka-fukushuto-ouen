@@ -28,6 +28,12 @@
    21) D3.js: 24区の高齢化率×子ども割合の散布図（v13.50、numbers のみ。
        uPlot＝市全体の時系列、データマップ＝地理の色分けとは別の
        「区と区の関係」を見る図。データはデータマップと同じ公表資料。ISC）
+   22) 「サイトの使い方」ポップアップ（v21.10、全ページ＝flyer-print は
+       enhance.js を読まないため自動で対象外）。訪問のたびに右下へ小さく
+       表示し、guide.html の要点と各コーナーへのリンクを案内する。
+       「次回から表示しない」にチェックして閉じた端末では localStorage
+       （fukushuto.guidePopup.hide）に記録し、以後は表示しない。
+       背景を覆わず、スクロールや他の操作は妨げない。
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -362,7 +368,7 @@
     row.id = 'page-share';
     row.innerHTML =
       '<span class="page-share-label"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>このページを広める</span>' +
-      '<button type="button" class="page-share-chip" data-sharer="twitter" data-title="" data-url="">Xで共有</button>' +
+      '<button type="button" class="page-share-chip" data-sharer="twitter" data-title="" data-url="" data-hashtags="大阪副首都構想,都構想,大阪">Xで共有</button>' +
       '<button type="button" class="page-share-chip" data-sharer="line" data-title="" data-url="">LINEで送る</button>' +
       '<button type="button" class="page-share-chip" data-sharer="facebook" data-url="">Facebookで共有</button>';
     var chips = row.querySelectorAll('.page-share-chip');
@@ -1139,5 +1145,116 @@
     document.addEventListener('DOMContentLoaded', start7);
   } else {
     start7();
+  }
+})();
+
+/* ---------------- 22) 「サイトの使い方」ポップアップ ----------------
+   訪問のたびに右下へ小さく表示する（flyer-print.html は enhance.js を
+   読まないため自動で対象外）。背景は覆わず、スクロールや他の操作は
+   妨げない。「次回から表示しない」にチェックして閉じた端末では
+   localStorage に記録し、以後は表示しない。 */
+(function () {
+  'use strict';
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var KEY = 'fukushuto.guidePopup.hide';
+
+  function hidden() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  if (hidden()) return;
+
+  var css = [
+    '.guide-pop{position:fixed;right:16px;bottom:16px;z-index:9990;width:min(342px,calc(100vw - 32px));',
+    'background:var(--surface,#fff);color:var(--ink,#1d2417);border:1px solid var(--line,#d8dcd0);',
+    'border-radius:14px;box-shadow:0 10px 32px rgba(20,30,10,.28);padding:14px 16px 12px;',
+    'font-size:14px;line-height:1.55;opacity:0;transform:translateY(10px);',
+    'transition:opacity .35s ease,transform .35s ease}',
+    '.guide-pop.show{opacity:1;transform:none}',
+    '.guide-pop h2{font-size:16px;margin:0 28px 4px 0;line-height:1.4}',
+    '.guide-pop p{margin:0 0 8px;color:var(--ink-soft,#46523c)}',
+    '.guide-pop .gp-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:none;border-radius:50%;',
+    'background:var(--surface-2,#eff1ea);color:var(--ink,#1d2417);font-size:16px;line-height:1;cursor:pointer}',
+    '.guide-pop .gp-links{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}',
+    '.guide-pop .gp-links a{color:var(--blue,#00693a);font-weight:700;text-decoration:none}',
+    '.guide-pop .gp-links a:hover{text-decoration:underline}',
+    '.guide-pop .gp-corners{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}',
+    '.guide-pop .gp-corners a{display:block;text-align:center;padding:7px 4px;border:1px solid var(--line,#d8dcd0);',
+    'border-radius:9px;color:var(--ink,#1d2417);text-decoration:none;font-weight:700;background:var(--surface-2,#eff1ea)}',
+    '.guide-pop .gp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;',
+    'border-top:1px solid var(--line,#d8dcd0);padding-top:10px}',
+    '.guide-pop .gp-foot label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}',
+    '.guide-pop .gp-foot input{width:16px;height:16px;accent-color:var(--blue,#00693a)}',
+    '.guide-pop .gp-close{border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;',
+    'background:var(--blue,#00693a);color:#fff;font-size:14px}',
+    '@media (prefers-reduced-motion: reduce){.guide-pop{transition:none}}',
+    '@media print{.guide-pop{display:none}}'
+  ].join('');
+
+  function build() {
+    if (hidden() || document.querySelector('.guide-pop')) return;
+    var style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+    var pop = document.createElement('div');
+    pop.className = 'guide-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'サイトの使い方のご案内');
+    var detailRow = page === 'guide.html' ? '' :
+      '<li><a href="' + base + 'guide.html">詳しい使い方を見る →</a></li>';
+    pop.innerHTML =
+      '<button type="button" class="gp-x" aria-label="閉じる">×</button>' +
+      '<h2>🧭 サイトの使い方</h2>' +
+      '<p>はじめての方へ。このサイトの歩き方を、短くご案内します。</p>' +
+      '<ul class="gp-links">' +
+      '<li><a href="' + base + 'gururin-chat.html">🌀 ぐるりんに聞く（質問を選ぶだけ）</a></li>' +
+      '<li><a href="' + base + 'shindan.html">🔍 関心から探す ― 入口診断</a></li>' +
+      '<li><a href="' + base + 'michinori.html">🗓️ 2031年までの道のり（年表）</a></li>' +
+      detailRow +
+      '</ul>' +
+      '<div class="gp-corners">' +
+      '<a href="' + base + 'concept.html">知る</a>' +
+      '<a href="' + base + 'qa.html">疑問に答える</a>' +
+      '<a href="' + base + 'manga.html">楽しむ</a>' +
+      '<a href="' + base + 'vote.html">参加する・広める</a>' +
+      '</div>' +
+      '<div class="gp-foot">' +
+      '<label><input type="checkbox" class="gp-noshow"> 次回から表示しない</label>' +
+      '<button type="button" class="gp-close">閉じる</button>' +
+      '</div>';
+    document.body.appendChild(pop);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { pop.classList.add('show'); });
+    });
+    function close() {
+      var chk = pop.querySelector('.gp-noshow');
+      if (chk && chk.checked) {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      pop.classList.remove('show');
+      setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 380);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    pop.querySelector('.gp-x').addEventListener('click', close);
+    pop.querySelector('.gp-close').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+  }
+
+  function tryShow(tries) {
+    /* トップのガイドツアー（Driver.js）表示中は重ならないよう少し待つ */
+    if (document.querySelector('.driver-overlay, .driver-active-element, .driver-popover')) {
+      if (tries < 6) setTimeout(function () { tryShow(tries + 1); }, 1500);
+      return;
+    }
+    build();
+  }
+
+  function start() { setTimeout(function () { tryShow(0); }, 700); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 })();
