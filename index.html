@@ -111,6 +111,21 @@
         #top-banners .tb-text { font-size: .82rem; line-height: 1.45; }
         #top-banners .tb-btn { margin-left: auto; font-size: .82rem; padding: 6px 12px; }
       }
+      /* ぐるりん案内バンド（v21.80・C案）：バナー2枚と公式動画の間 */
+      #guru-band { background: #e9f6ef; border-bottom: 1px solid var(--line); }
+      #guru-band .gb-row { display: flex; align-items: center; gap: 22px; padding-top: 18px; padding-bottom: 18px; }
+      #guru-band .gb-img { width: 158px; height: 164px; object-fit: contain; flex: none; }
+      #guru-band .gb-bubble { position: relative; background: #fff; border: 2px solid #00693a; border-radius: 16px; padding: 14px 20px; flex: 1; min-width: 0; }
+      #guru-band .gb-bubble::before { content: ""; position: absolute; left: -14px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 14px solid #00693a; }
+      #guru-band .gb-bubble::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -7px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 11px solid #fff; }
+      #guru-band .gb-name { margin: 0; font-weight: 800; color: #124d2c; font-size: 1.02rem; }
+      #guru-band .gb-text { margin: 4px 0 0; font-size: .95rem; line-height: 1.65; }
+      @media (max-width: 640px) {
+        #guru-band .gb-row { gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+        #guru-band .gb-img { width: 92px; height: 96px; }
+        #guru-band .gb-bubble { padding: 10px 14px; }
+        #guru-band .gb-text { font-size: .88rem; line-height: 1.55; }
+      }
     </style>
     <div id="top-banners">
       <div class="wrap tb-row">
@@ -130,6 +145,17 @@
           </span>
           <span class="tb-btn">公式フォームへ</span>
         </a>
+      </div>
+    </div>
+
+    <!-- ぐるりん案内バンド（v21.80・C案）：公式動画への案内 -->
+    <div id="guru-band">
+      <div class="wrap gb-row">
+        <img class="gb-img" src="assets/gururin-base.webp" alt="マスコット「ぐるりん」" width="462" height="480" loading="lazy">
+        <div class="gb-bubble">
+          <p class="gb-name">ぐるりん</p>
+          <p class="gb-text">副首都構想の目指す姿は、下の公式動画でわかります。気になるところは、<a href="assets/qa.html">Q&amp;A</a>や「<a href="assets/gururin-chat.html">ぐるりんに聞く</a>」で案内します。</p>
+        </div>
       </div>
     </div>
 
@@ -972,7 +998,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月4日 ― v21.80：上部のナビをタブ切り替え式に整理し（先頭は『はじめての人へ』）、左のパネルには絵文字を付けて全ページをまとめました。あわせて、動画の自動再生をやめ、タップで再生する形にしました。トップの並びを、バナー2枚→維新の公式動画の順に入れ替えました。</li>
+                                                <li>2026年12月4日 ― v21.80：上部のナビをタブ切り替え式に整理し（先頭は『はじめての人へ』）、左のパネルには絵文字を付けて全ページをまとめました。あわせて、動画の自動再生をやめ、タップで再生する形にしました。トップの並びを、バナー2枚→維新の公式動画の順に入れ替えました。あわせて、トップにぐるりんの案内バンドを追加しました。</li>
                                                 <li>2026年12月4日 ― v21.70：4コマ漫画に第231話「投票率が低くても、決まるん？」を追加しました（全231話。住民投票に投票率の成立要件はなく、有効投票の過半数で決まること、過去2回の投票率でも結果はそのまま確定したこと）。長編マンガ「あかりとしおりの まち日記」に第25話「説明会に行ってみた」を追加しました（全25話。反対の人の話も直接聞こうと、説明会へ行く回）。解説動画に110本目「住民投票では、誰が投票できるのですか？」を追加しました（自作動画は全110本、副首都ラジオにも追加）。</li>
                                                 <li>2026年12月4日 ― v21.60：画面左端のサイドタブ（ページ一覧）を拡充し、サイトの全部を載せました。全ページ（ライブラリに収めた図解GIF置き場・記者会見まとめ、印刷用チラシ、論点マップを含む）に加えて、応援ツールも本体の道具と「応援ツール（その他の道具）」の9件まで、1つずつ辿れるようにしました（サイドタブのリンクは全57件です）。</li>
                                                 <li>2026年12月4日 ― v21.50：応援ツールの並びを見直しました。使う場面が限られる9つの道具（PC壁紙メーカー／動画輪っかメーカー／GIF作成キット／図解GIFメーカー／住民投票カウントダウン／「あと○日」カウントダウン画像メーカー／SNSヘッダー画像メーカー／賛成理由診断／応援カード作成機）は、応援ツールの一覧・目次から外し、ページ内の「応援ツール（その他の道具）」にまとめました。入口は、画面左端のサイドタブ（ページ一覧）の「その他の道具」だけにしています。道具そのものはこれまでどおり使えます。あわせて、応援ツールの素材スロットとブログの動画データに、解説動画100〜109本目の登録漏れがあったため追加しました（動画は全109本でそろいました）。</li>
