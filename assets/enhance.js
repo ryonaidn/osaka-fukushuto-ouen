@@ -1277,13 +1277,13 @@
   var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var GROUPS = [
-    ["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]],
-    ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"], ["taian.html#taian-map", "論点マップ"]]],
-    ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]],
-    ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"], ["flyer-print.html", "印刷用チラシ（A4）"]]],
-    ["ライブラリ収蔵", [["gif.html", "図解GIF置き場"], ["kaiken.html", "記者会見まとめ"]]],
-    ["応援ツール", [["tool.html#tool-gen", "SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "輪っかフレームメーカー"], ["tool.html#tool-videokit", "動画作成キット"], ["tool.html#tool-checker", "暮らしチェッカー"], ["tool.html#tool-vote", "投票できる？チェック"], ["tool.html#tool-copy", "ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "「私が賛成な理由」カード"], ["tool.html#tool-qacard", "Q&A画像カード"], ["tool.html#tool-wallpaper", "スマホ壁紙メーカー"], ["tool.html#tool-flyer", "チラシ作成機"]]],
-    ["応援ツール（その他の道具）", [["tool.html#tools-more", "その他の道具（まとめ）"], ["tool.html#tool-videoring", "動画輪っかメーカー"], ["tool.html#tool-gifkit", "GIF作成キット"], ["tool.html#tool-gifmaker", "図解GIFメーカー"], ["tool.html#tool-countdown", "住民投票カウントダウン"], ["tool.html#tool-cdimg", "「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "応援カード作成機"], ["tool.html#tool-header", "SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "PC壁紙メーカー"], ["tool.html#tool-shindan", "賛成理由診断"]]]
+    ["📚 知る", [["index.html", "🏠 トップ"], ["concept.html", "📘 構想の中身・ヒストリー"], ["jisseki.html", "📊 実績と課題"], ["kawaranai.html", "🏡 変わらないこと・わたしの区"], ["vision.html", "🔭 ビジョン・未来・世代"], ["news.html", "📰 ニュース"], ["numbers.html", "🔢 数字で見る大阪"], ["kyotei.html", "📜 協定書案の読み解き"], ["blog.html", "✏️ ブログ"], ["myward.html", "📍 あなたの区"], ["video.html", "🎬 動画"], ["radio.html", "📻 副首都ラジオ"], ["shindan.html", "🧭 関心別診断"], ["hikaku.html", "↔️ 比べてみる"], ["michinori.html", "🗓️ 2031年までの道のり"], ["ichinichi.html", "🌅 特別区の1日"], ["search.html", "🔍 横断検索"], ["moshi.html", "🕰️ もし、維新がいなかったら"], ["moshi2.html", "🕰️ もし、維新がいなかったら 第2弾"]]],
+    ["❓ 疑問に答える", [["qa.html", "💬 チャット・Q&A"], ["taian.html", "⚖️ うそ？ほんと？判定所"], ["taian.html#taian-map", "🗺️ 論点マップ"]]],
+    ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
+    ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
+    ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"]]],
+    ["🧰 応援ツール", [["tool.html#tool-gen", "✍️ SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "⭕ 輪っかフレームメーカー"], ["tool.html#tool-videokit", "🎥 動画作成キット"], ["tool.html#tool-checker", "✅ 暮らしチェッカー"], ["tool.html#tool-vote", "☑️ 投票できる？チェック"], ["tool.html#tool-copy", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "❤️ 「私が賛成な理由」カード"], ["tool.html#tool-qacard", "🎴 Q&A画像カード"], ["tool.html#tool-wallpaper", "📱 スマホ壁紙メーカー"], ["tool.html#tool-flyer", "📄 チラシ作成機"]]],
+    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool.html#tool-videoring", "🔄 動画輪っかメーカー"], ["tool.html#tool-gifkit", "✨ GIF作成キット"], ["tool.html#tool-gifmaker", "🧩 図解GIFメーカー"], ["tool.html#tool-countdown", "⏳ 住民投票カウントダウン"], ["tool.html#tool-cdimg", "📅 「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "🎫 応援カード作成機"], ["tool.html#tool-header", "🌐 SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "💻 PC壁紙メーカー"], ["tool.html#tool-shindan", "🔮 賛成理由診断"]]]
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
      全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
@@ -1291,7 +1291,7 @@
      論点マップのリンクで代表させる）に加え、応援ツールは本体の道具と、
      v21.50 で #tools-more へ移した9件まで、個別アンカーで記載する（全57リンク）。
      補助リンク（使い方／ライブラリ／ぐるりんに聞く）は従来どおり上部のピル。 */
-  var UTILS = [['guide.html', '使い方'], ['library.html', 'ライブラリ'], ['gururin-chat.html', 'ぐるりんに聞く']];
+  var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['gururin-chat.html', '💬 ぐるりんに聞く']];
 
   function hrefFor(f) {
     if (f === 'index.html') return base ? 'index.html' : '../index.html';
@@ -1440,5 +1440,68 @@
     document.addEventListener('DOMContentLoaded', build);
   } else {
     build();
+  }
+})();
+
+
+/* ============ v21.80 拡張（上部ナビのタブ切り替え） ============
+   上部ナビ（.topnav）のグループを、カテゴリのタブで切り替える形にする。
+   先頭の「はじめての人へ」が既定の選択状態。タブバーは JS が生成し、
+   JS が無効な環境では従来どおり全グループを表示する（.topnav-tabs を
+   付けたときだけ CSS で非選択グループを隠す）。 */
+(function () {
+  'use strict';
+  function init() {
+    var nav = document.querySelector('nav.topnav');
+    if (!nav) return;
+    var wrap = nav.querySelector('.wrap');
+    if (!wrap) return;
+    var groups = Array.prototype.slice.call(wrap.querySelectorAll('.nav-group'));
+    if (groups.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'navtab-bar';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'ナビのカテゴリ');
+    var tabs = [];
+    function activate(i) {
+      groups.forEach(function (g, j) { g.classList.toggle('navtab-active', j === i); });
+      tabs.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    }
+    groups.forEach(function (g, i) {
+      var labelEl = g.querySelector('.nav-group-label');
+      var name = labelEl ? labelEl.textContent.trim() : ('カテゴリ' + (i + 1));
+      var pid = 'navtab-panel-' + i;
+      g.setAttribute('role', 'tabpanel');
+      g.id = pid;
+      g.setAttribute('aria-labelledby', 'navtab-btn-' + i);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'navtab-btn';
+      b.id = 'navtab-btn-' + i;
+      b.textContent = name;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', pid);
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () { activate(i); });
+      bar.appendChild(b);
+      tabs.push(b);
+    });
+    bar.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var cur = tabs.indexOf(document.activeElement);
+      if (cur < 0) return;
+      var n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].focus();
+      activate(n);
+      e.preventDefault();
+    });
+    wrap.insertBefore(bar, groups[0]);
+    nav.classList.add('topnav-tabs');
+    activate(0);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

@@ -2247,6 +2247,25 @@
       .nav-group-qa .nav-group-label { background: #b3402a; }
       .nav-group-fun .nav-group-label { background: #a6265e; }
       .nav-group-join .nav-group-label { background: #00693a; }
+      .nav-group-beginner { border-color: #bfe0cd; border-color: color-mix(in srgb, #00693a 32%, var(--line)); }
+      .nav-group-beginner .nav-group-label { background: #00693a; }
+      /* ===== 上部ナビのタブ切り替え（v21.80）：JS（enhance.js）が有効なときだけタブ化する。
+         JSなしでは従来どおり全グループを表示する（タブバーは出ない） ===== */
+      .navtab-bar { display: none; }
+      .topnav-tabs .navtab-bar { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-bottom: 8px; }
+      .navtab-btn {
+        appearance: none; border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink); font-weight: 800; font-size: 0.85rem; line-height: 1.4;
+        padding: 5px 14px; border-radius: 999px; cursor: pointer;
+      }
+      .navtab-btn:hover { background: var(--surface-2); }
+      .navtab-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .topnav-tabs .nav-group { display: none; }
+      .topnav-tabs .nav-group.navtab-active { display: flex; }
+      .topnav-tabs .nav-group-label { display: none; }
+      @media (prefers-color-scheme: dark) {
+        .navtab-btn[aria-selected="true"] { background: #4e7d15; border-color: #4e7d15; }
+      }
       /* タブ共通：白地＋グレーの枠に変え、タブ色はホバーとアイコンで見せる */
       .navlink { border: 1.5px solid var(--line); background: var(--surface); gap: 6px; }
       .navlink:hover {
@@ -2758,6 +2777,14 @@ details.tour-course summary:hover { text-decoration: underline; }
 .merit-links a { font-weight: 700; }
 
 /* ===== ブログタブ（v10.69） ===== */
+.nav-guide { --tab-accent: #1971c2; }
+.nav-glossary { --tab-accent: #7048e8; }
+.nav-gururin { --tab-accent: #0ca678; }
+@media (prefers-color-scheme: dark) {
+  .nav-guide { --tab-accent: #74c0fc; }
+  .nav-glossary { --tab-accent: #b197fc; }
+  .nav-gururin { --tab-accent: #63e6be; }
+}
 .nav-blog { --tab-accent: #e8590c; }
 @media (prefers-color-scheme: dark) {
   .nav-blog { --tab-accent: #ffa94d; }
