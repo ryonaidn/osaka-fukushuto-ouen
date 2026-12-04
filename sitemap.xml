@@ -136,4 +136,10 @@
     <loc>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/search.html</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
+  <url>
+    <loc>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/moshi.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
