@@ -3138,3 +3138,152 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .crop-stage { max-height: 52vh; }
       .crop-stage img { display: block; max-width: 100%; }
       .crop-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+      /* ============================================================
+         見た目刷新レイヤー（v22.90）：人の手で作ったような自然な雰囲気へ
+         ― 紙の温かみ／手描き風の波線／カードの角の不均一／余白のリズム
+         既存ルールは書き換えず、このレイヤーで上書きする。
+         ============================================================ */
+      :root {
+        --bg: #f8f5ec;
+        --surface-2: #f1eee0;
+        --band-b: #f3f0e4;
+        --line: #dbd8c6;
+        --shadow: 0 10px 26px rgba(74, 66, 32, 0.1), 0 2px 6px rgba(74, 66, 32, 0.06);
+        --warm: #c96f2e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1e15;
+          --surface-2: #2e3324;
+          --band-b: #21251a;
+          --line: #4d5340;
+          --shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.3);
+          --warm: #e09a52;
+        }
+      }
+      /* 紙の質感：ごく薄いドットの粒を敷く（本文の可読性に影響しない濃さ） */
+      body {
+        line-height: 1.82;
+        background-image:
+          radial-gradient(rgba(96, 84, 40, 0.055) 1px, transparent 1.5px),
+          radial-gradient(rgba(96, 84, 40, 0.04) 1px, transparent 1.5px),
+          linear-gradient(180deg, #edeade 0, var(--bg) 420px, var(--bg));
+        background-size: 22px 22px, 34px 34px, 100% 100%;
+        background-position: 0 0, 9px 13px, 0 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-image:
+            radial-gradient(rgba(230, 225, 190, 0.05) 1px, transparent 1.5px),
+            radial-gradient(rgba(230, 225, 190, 0.035) 1px, transparent 1.5px),
+            linear-gradient(180deg, #242a1e 0, var(--bg) 420px, var(--bg));
+          background-size: 22px 22px, 34px 34px, 100% 100%;
+          background-position: 0 0, 9px 13px, 0 0;
+        }
+      }
+      /* マーカーで引いたような選択色 */
+      ::selection { background: #ffe9a8; color: #1d2417; }
+
+      /* セクションの箱：角の丸みを少し不均一にして、均一な整列感を崩す */
+      main > section {
+        border-radius: 26px 32px 22px 34px / 32px 24px 34px 26px;
+        padding: 30px 26px 26px;
+      }
+      main > section:nth-of-type(even) {
+        border-radius: 32px 24px 34px 22px / 24px 34px 26px 32px;
+        padding-top: 26px;
+      }
+      @media (max-width: 720px) {
+        main > section { border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px; padding: 28px 18px 24px; }
+        main > section:nth-of-type(even) { border-radius: 24px 18px 26px 20px / 18px 26px 20px 24px; }
+      }
+      /* セクション末尾の区切り：5色バーから、手描き風の波線へ */
+      main > section::after {
+        width: 148px; height: 8px; border-radius: 0; opacity: 0.85;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='8' viewBox='0 0 148 8'%3E%3Cpath d='M2 5 Q 13 1, 26 5 T 50 5 T 74 5 T 98 5 T 122 5 T 146 5' fill='none' stroke='%23357a0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 148px 8px no-repeat;
+      }
+      main > section:nth-of-type(even)::after { width: 118px; background-size: 118px 8px; }
+      @media (prefers-color-scheme: dark) {
+        main > section::after {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='8' viewBox='0 0 148 8'%3E%3Cpath d='M2 5 Q 13 1, 26 5 T 50 5 T 74 5 T 98 5 T 122 5 T 146 5' fill='none' stroke='%237fce4f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+      }
+
+      /* 見出し：手描き風の波線アンダーライン＋タグはシール風に少し傾ける */
+      .sec-head h2 {
+        padding-bottom: 12px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%2300582f' stroke-width='2.6' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E") left bottom / min(180px, 62%) 7px no-repeat;
+      }
+      @media (prefers-color-scheme: dark) {
+        .sec-head h2 {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%237fce4f' stroke-width='2.6' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
+        }
+      }
+      .sec-tag {
+        transform: rotate(-1.3deg);
+        border-radius: 3px 12px 4px 13px / 12px 4px 13px 3px;
+        box-shadow: 0 2px 5px rgba(60, 55, 25, 0.18);
+      }
+      main > section:nth-of-type(even) .sec-tag { transform: rotate(1.1deg); }
+      .sub-head .sub-title {
+        padding-bottom: 8px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M2 4 Q 12 1, 24 4 T 46 4 T 68 4 T 90 4 T 118 4' fill='none' stroke='%2300582f' stroke-width='2.2' stroke-linecap='round' opacity='0.4'/%3E%3C/svg%3E") left bottom / min(120px, 55%) 6px no-repeat;
+      }
+      @media (prefers-color-scheme: dark) {
+        .sub-head .sub-title {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M2 4 Q 12 1, 24 4 T 46 4 T 68 4 T 90 4 T 118 4' fill='none' stroke='%237fce4f' stroke-width='2.2' stroke-linecap='round' opacity='0.45'/%3E%3C/svg%3E");
+        }
+      }
+
+      /* カード類：角の丸みをわずかに不均一にし、並びに手作り感を出す */
+      .benefit, .ba-card, .diagram, .vision, .carousel {
+        border-radius: 20px 27px 18px 29px / 27px 18px 29px 20px;
+      }
+      .benefits .benefit:nth-child(2), .ba-grid .ba-card:nth-child(2) {
+        border-radius: 27px 18px 29px 20px / 18px 29px 20px 27px;
+      }
+      .benefits .benefit:nth-child(3) {
+        border-radius: 18px 29px 20px 27px / 29px 20px 27px 18px;
+      }
+      /* チップは少しだけ傾けて、貼ったような雰囲気に */
+      .chips .chip:nth-child(odd) { transform: rotate(-0.7deg); }
+      .chips .chip:nth-child(even) { transform: rotate(0.7deg); }
+
+      /* ヒーロー：温かみのある地色と、写真を少し傾けた「貼り付け」感 */
+      .hero { background: linear-gradient(180deg, #fffdf2 0%, var(--bg) 88%); }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(180deg, #272d20 0%, var(--bg) 88%); }
+      }
+      .hero-photo {
+        transform: rotate(-0.6deg);
+        border-radius: 16px 22px 14px 24px / 22px 14px 24px 16px;
+      }
+      .hero-photo img { border-radius: inherit; }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-photo { transform: none; }
+      }
+
+      /* 休憩室（温かみテーマ）では波線をオレンジ系にして色調を合わせる */
+      body.page-break .sec-head h2 {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%23a34d14' stroke-width='2.6' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
+      }
+      body.page-break .sub-head .sub-title {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M2 4 Q 12 1, 24 4 T 46 4 T 68 4 T 90 4 T 118 4' fill='none' stroke='%23a34d14' stroke-width='2.2' stroke-linecap='round' opacity='0.45'/%3E%3C/svg%3E");
+      }
+      @media (prefers-color-scheme: dark) {
+        body.page-break .sec-head h2 {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%23f2b183' stroke-width='2.6' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
+        }
+        body.page-break .sub-head .sub-title {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M2 4 Q 12 1, 24 4 T 46 4 T 68 4 T 90 4 T 118 4' fill='none' stroke='%23f2b183' stroke-width='2.2' stroke-linecap='round' opacity='0.5'/%3E%3C/svg%3E");
+        }
+      }
+
+      /* フッター：右下にぐるりんがそっと顔を出す（本文と重ならない位置） */
+      footer::after {
+        content: ""; display: block; width: 54px; height: 56px;
+        margin: 2px 26px 12px auto;
+        background: url("gururin-mini.png") center / contain no-repeat;
+        opacity: 0.92; pointer-events: none;
+      }
