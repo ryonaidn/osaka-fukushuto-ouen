@@ -37,6 +37,7 @@
    23) 横開閉サイドタブ欄（v21.20、全ページ＝flyer-print は対象外）。
        左端の細いタブから開くサイドバー式のページ一覧で、構成は
        再編後のトップナビ＋右上の補助リンクと一致させている。
+       v21.60 で全ページ・応援ツールの全項目を載せる形に拡充した。
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -1267,16 +1268,29 @@
    閉じた状態が既定で、本文や既存のUI（ヘッダーナビ・使い方ポップアップ・
    文字サイズ切替）とは重ならない。開いたときはオーバーレイ表示で本文を
    圧迫しない。リンク構成は再編後のトップナビ＋右上の補助リンクと一致。
-   flyer-print.html は enhance.js を読まないため自動で対象外。 */
+   flyer-print.html は enhance.js を読まないため自動で対象外。
+   v21.60 でリンク構成を「サイトの全部」へ拡充（全ページ＋応援ツールの
+   全項目をグループ別に記載）。 */
 (function () {
   'use strict';
   var scriptEl = document.currentScript;
   var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var GROUPS = [["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]], ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"]]], ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]], ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"]]], ["その他の道具", [["tool.html#tools-more", "応援ツール（その他の道具）"]]]];
-  /* v21.50：拡散ツール再編で、使う場面が限られる応援ツール9件を tool.html 内の
-     #tools-more セクションへ移設。サイドタブ欄の末尾に「その他の道具」として
-     控えめな導線を1件だけ追加した（tool.html の一覧・目次からは外してある）。 */
+  var GROUPS = [
+    ["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]],
+    ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"], ["taian.html#taian-map", "論点マップ"]]],
+    ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]],
+    ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"], ["flyer-print.html", "印刷用チラシ（A4）"]]],
+    ["ライブラリ収蔵", [["gif.html", "図解GIF置き場"], ["kaiken.html", "記者会見まとめ"]]],
+    ["応援ツール", [["tool.html#tool-gen", "SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "輪っかフレームメーカー"], ["tool.html#tool-videokit", "動画作成キット"], ["tool.html#tool-checker", "暮らしチェッカー"], ["tool.html#tool-vote", "投票できる？チェック"], ["tool.html#tool-copy", "ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "「私が賛成な理由」カード"], ["tool.html#tool-qacard", "Q&A画像カード"], ["tool.html#tool-wallpaper", "スマホ壁紙メーカー"], ["tool.html#tool-flyer", "チラシ作成機"]]],
+    ["応援ツール（その他の道具）", [["tool.html#tools-more", "その他の道具（まとめ）"], ["tool.html#tool-videoring", "動画輪っかメーカー"], ["tool.html#tool-gifkit", "GIF作成キット"], ["tool.html#tool-gifmaker", "図解GIFメーカー"], ["tool.html#tool-countdown", "住民投票カウントダウン"], ["tool.html#tool-cdimg", "「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "応援カード作成機"], ["tool.html#tool-header", "SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "PC壁紙メーカー"], ["tool.html#tool-shindan", "賛成理由診断"]]]
+  ];
+  /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
+     全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
+     論点マップ＝taian.html#taian-map を含む。ronten.html は転送ページのため
+     論点マップのリンクで代表させる）に加え、応援ツールは本体の道具と、
+     v21.50 で #tools-more へ移した9件まで、個別アンカーで記載する（全57リンク）。
+     補助リンク（使い方／ライブラリ／ぐるりんに聞く）は従来どおり上部のピル。 */
   var UTILS = [['guide.html', '使い方'], ['library.html', 'ライブラリ'], ['gururin-chat.html', 'ぐるりんに聞く']];
 
   function hrefFor(f) {
