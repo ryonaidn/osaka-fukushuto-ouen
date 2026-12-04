@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2110" />
+    <link rel="stylesheet" href="site.css?v=2120" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -85,6 +85,11 @@
           <a class="sns-btn" href="https://note.com/kenken77600759" target="_blank" rel="noopener" aria-label="note（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 20.5v-17h3.1v2.1c.8-1.4 2.3-2.3 4.2-2.3 3.2 0 5.2 2.2 5.2 5.7v11.5h-3.4V10.1c0-2-1-3.2-2.8-3.2-2 0-3 1.4-3 3.6v10z"/></svg><span>note</span></a>
           <a class="sns-btn sns-line-official" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener" aria-label="LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」を友だち追加する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>公式LINE</span></a>
         </div>
+        <nav class="header-utils" aria-label="補助リンク">
+          <a href="guide.html">使い方</a>
+          <a href="library.html">ライブラリ</a>
+          <a href="gururin-chat.html">ぐるりんに聞く</a>
+        </nav>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
           <button type="button" data-font="font-xsmall" aria-pressed="false">極小</button>
@@ -123,22 +128,19 @@
           <a class="navlink nav-kawaranai" href="kawaranai.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V11c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V5.8Z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/></svg></span>変わらないこと・わたしの区</a>
           <a class="navlink nav-vision" href="vision.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>ビジョン・未来・世代</a>
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
-          <a class="navlink nav-kaiken" href="kaiken.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8.5 22h7"/></svg></span>記者会見</a>
           <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
           <a class="navlink nav-kyotei" href="kyotei.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 15.5h6"/></svg></span>協定書案の読み解き</a>
           <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
           <a class="navlink nav-myward" href="myward.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
           <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画</a>
           <a class="navlink nav-radio" href="radio.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span>副首都ラジオ</a>
-          <a class="navlink nav-gif" href="gif.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17.5 8.5 13l3.5 3L16 12l5 4.5"/></svg></span>図解GIF</a>
           <a class="navlink nav-shindan" href="shindan.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h8l-2 2.5L20 10h-8"/><path d="M12 13H4l2 2.5L4 18h8"/></svg></span>関心別診断</a>
           <a class="navlink nav-hikaku" href="hikaku.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></span>比べてみる</a>
           <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-gchat" href="gururin-chat.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg></span>ぐるりんに聞く</a>
-          <a class="navlink nav-ronten" href="ronten.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>論点マップ</a>
-          <a class="navlink nav-guide" href="guide.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>サイトの使い方</a>
+          <a class="navlink nav-ichinichi" href="ichinichi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 20h18"/></svg></span>特別区の1日</a>
           <a class="navlink nav-search" href="search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
           <a class="navlink nav-moshi" href="moshi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら</a>
+          <a class="navlink nav-moshi2" href="moshi2.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら 第2弾</a>
 
 
         </div>
@@ -158,7 +160,6 @@
           <span class="nav-group-label">参加する・広める</span>
                     <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>保管庫</a>
           <a class="navlink nav-info" href="info.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>公式情報・プロジェクト</a>
           <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
           <a class="navlink nav-memo" href="memo.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>わたしの投票メモ</a>
@@ -254,6 +255,43 @@
         <div id="myward-result" aria-live="polite">
           <p class="myward-empty">上のボタンから、お住まいの区を選んでください。選んだ区はこの端末に保存され、次に開いたときも表示されます。</p>
         </div>
+      </section>
+<section id="myward-tool">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">わたしの区</span>
+          <h2>わたしの区はどうなる？</h2>
+          <p>今お住まいの行政区を選ぶと、どの特別区になるか・本庁舎・変わること／変わらないことが分かります。結果は画像カードで共有できます。</p>
+        </div>
+        <div class="form-row">
+          <label>今お住まいの区（大阪市24区から選んでください）
+            <select id="kw2-select" aria-label="今お住まいの区"></select>
+          </label>
+          <label>結果カードの背景（写真は本人撮影です）
+            <select id="kw2-bg">
+              <option value="none">背景なし（白）</option>
+              <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
+              <option value="osaka-castle-wide.jpg">写真：大阪城</option>
+              <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+              <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
+              <option value="umekita-park.jpg">写真：うめきた公園</option>
+              <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
+              <option value="upload">自分の写真（下の欄からアップロード）</option>
+            </select>
+          </label>
+          <label>自分の写真をアップロード
+            <input type="file" id="kw2-file" accept="image/*" />
+          </label>
+        </div>
+        <div class="myward-result" id="kw2-result" aria-live="polite"></div>
+        <canvas id="kw2-canvas" class="canvas-preview myward-canvas" width="1200" height="630" aria-label="わたしの区の結果カードのプレビュー"></canvas>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="kw2-download">結果カードをPNGで保存</button>
+          <button type="button" class="share-btn x x-post" id="kw2-x"><span>Xで投稿する</span></button>
+          <button type="button" class="share-btn ig" id="kw2-ig"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="kw2-tt"><span>TikTok用に共有／保存</span></button>
+        </div>
+        <p class="share-status" id="kw2-status" aria-live="polite"></p>
+        <p class="note-small">区割り・人口・議員定数・本庁舎は、特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。本庁舎はいずれも今ある庁舎を活用する計画です。</p>
       </section>
 <script>
 (function () {
@@ -410,6 +448,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v21.20：サイトの構成を見直しました。使い方ガイド・ライブラリ・ぐるりんに聞くは、ヘッダー右上の小さなリンクに移しました。図解GIFと記者会見まとめはライブラリの中に収め、論点マップは「うそ？ほんと？判定所」の表示切替に統合しました。「わたしの区」ツールは「あなたの区・未来カルテ」へ、構想ページのロードマップ詳説は年表「2031年までの道のり」へ引っ越しし、移転案内だけだった旧ページ（media）は閉じました（隠れぐるりんは4コマ漫画のページへ移しています）。画面の左端から開く「ページ一覧」のサイドタブも追加しました。新コンテンツは、反実仮想シリーズ第2弾「うめきた編」の専用ページと、新ページ「特別区の1日 ― 2031年の家族の1日」、解説動画105本目「特別区の1日」（自作動画は全105本、副首都ラジオにも追加）、「数字で見る大阪」の「早わかり10」です。</li>
                                                 <li>2026年12月4日 ― v21.10：4コマ漫画に第213〜218話を追加しました（全218話。税金の「吸い上げ」／区の名前と東京／可決しても「大阪都」にならない理由／外国籍住民の投票権／横断検索の紹介／投票用紙の文言）。解説動画に103本目「特別区の名前は、東京と紛らわしくないですか？」・104本目「税金が府に吸い上げられて、他の市に使われるのでは？」を追加しました（自作動画は全104本、副首都ラジオにも追加）。ブログに第155〜157記事（ピクル制作114〜116）を追加しました（全140記事）。横断検索の対象も合わせて342件に更新しました。あわせて、訪問したときに「サイトの使い方」を案内する小さなポップアップを追加しました（「次回から表示しない」を選んだ端末では、以後は表示されません）。フッターの共有ボタンからXへ投稿するときに、ハッシュタグ（#大阪副首都構想 #都構想 #大阪）が付くようにしました。</li>
                                                 <li>2026年12月4日 ― v21.00：新ページ「もし、維新がいなかったら ― 大阪の『もう一つの予想図』」を「知る」に新設しました（仮定のシナリオとして、「維新がいなかった場合」の想定と「今の大阪」を7項目で対比。予想画像と対比図つき）。4コマ漫画に第207〜212話を追加しました（全212話。第212話は天王寺公園を舞台にした反実仮想の特集回です）。解説動画に100本目「『第1副首都』って、どういう意味ですか？」・101本目「可決されても、すぐには変わらないのですか？」・102本目「もし、維新がいなかったら」を追加しました（自作動画は全102本、副首都ラジオにも追加）。ブログに第152〜154記事（ピクル制作111〜113）を追加しました（全137記事）。</li>
                                                 <li>2026年12月4日 ― v20.90：横断検索のページを新設しました。Q&amp;A（全107項目）・判定所（全57件）・ブログ（全134記事）・用語集（全38語）を、言葉でまとめて探せます。全ページの「知る」の案内から辿れます。</li>
@@ -719,7 +758,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v21.10</p>
+        <p class="version">バージョン v21.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2057,7 +2096,358 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=2110"></script>
-<script src="enhance.js?v=2110"></script>
+<script>
+/* ========= 第31弾で「変わらないこと」から移設：わたしの区ツール用の共通ヘルパー ========= */
+      function wireCanvasShare(xBtn, igBtn, statusEl, canvas, filename, getText, ttBtn) {
+        if (!ttBtn && igBtn && igBtn.id) ttBtn = document.getElementById(igBtn.id.replace('ig', 'tt'));
+        function canShareImageText() {
+          try {
+            var f = new File(['x'], 'test.png', { type: 'image/png' });
+            return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [f], text: '' }));
+          } catch (e) { return false; }
+        }
+        function go(openUrl, sharedMsg, fallbackMsg) {
+          var t = resolveText(getText);
+          canvas.toBlob(function (blob) {
+            if (!blob) { copyTextAuto(t); window.open(openUrl(t), '_blank', 'noopener'); return; }
+            shareBlobOrFallback(blob, filename, t, {
+              onShared: function () { if (statusEl) statusEl.textContent = sharedMsg; },
+              onAbort: function () { if (statusEl) statusEl.textContent = '共有はキャンセルされました。'; },
+              fallback: function () {
+                downloadCanvas(canvas, filename);
+                copyTextAuto(t);
+                window.open(openUrl(t), '_blank', 'noopener');
+                if (statusEl) statusEl.textContent = fallbackMsg;
+              }
+            });
+          }, 'image/png');
+        }
+        if (xBtn) {
+          /* Xボタンの文言は、共有シート（Web Share）で画像を渡せる環境かどうかで切り替えます */
+          var xSpan = xBtn.querySelector('span');
+          if (xSpan) xSpan.textContent = canShareImageText() ? '画像つきでシェア' : '画像を保存して投稿';
+          xBtn.addEventListener('click', function () {
+            /* 対応環境では、画像と投稿文を共有シートでXアプリなどへ直接渡します。
+               非対応環境では、従来どおり「画像を保存＋投稿文をコピー＋文面入りの
+               投稿画面を直接開く」経路にし、手順をステータスに表示します。 */
+            var t = resolveText(getText);
+            canvas.toBlob(function (blob) {
+              if (!blob) { copyTextAuto(t); window.open(xIntentUrl(t), '_blank', 'noopener'); return; }
+              shareBlobOrFallback(blob, filename, t, {
+                onShared: function () { if (statusEl) statusEl.textContent = '共有シートを開きました。Xなどの送り先では、画像と投稿文が入った状態で開きます。'; },
+                onAbort: function () { if (statusEl) statusEl.textContent = '共有はキャンセルされました。'; },
+                fallback: function () {
+                  downloadCanvas(canvas, filename);
+                  copyTextAuto(t);
+                  window.open(xIntentUrl(t), '_blank', 'noopener');
+                  if (statusEl) statusEl.textContent = '画像を保存し、投稿文が入った状態でXの投稿画面を開きました。手順：①画像はこの端末に保存されています ②投稿画面の写真アイコンから、保存した画像を選んで添付してください（投稿文は念のためコピーもしてあります）。';
+                }
+              });
+            }, 'image/png');
+          });
+        }
+        if (igBtn) igBtn.addEventListener('click', function () {
+          go(function () { return 'https://www.instagram.com/'; },
+            '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。',
+            '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+        });
+        if (ttBtn) ttBtn.addEventListener('click', function () {
+          go(function () { return TIKTOK_URL; },
+            '共有シートを開きました。TikTokでは、画像とキャプションが入った状態で開きます。',
+            '画像を保存し、キャプションをコピーしてTikTokを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+        });
+      }
+
+      /* リンクコピー（完了表示つき） */
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.share-copy') : null;
+        if (!btn) return;
+        var url = btn.getAttribute('data-copy');
+        if (typeof cleanShareText === 'function') url = cleanShareText(url);
+        var orig = btn.getAttribute('data-orig');
+        function done() {
+          btn.innerHTML = '<span>コピーしました</span>';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.innerHTML = orig;
+            btn.classList.remove('copied');
+          }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      /* ========= 文字サイズ切替（極小／小／標準／大／特大） ========= */
+      (function () {
+        var btns = document.querySelectorAll('.font-switch button');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.documentElement.classList.remove('font-xsmall', 'font-small', 'font-large', 'font-xlarge');
+            var f = btn.getAttribute('data-font');
+            if (f) document.documentElement.classList.add(f);
+            btns.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+      })();
+
+
+/* ========= v1.1追加：検索・30秒まとめ・応援ツール拡充・読み上げ ========= */
+function attachTextDrag(canvas, off, redraw) {
+if (!canvas || !off || typeof redraw !== 'function') return;
+canvas.style.touchAction = 'none';
+canvas.style.cursor = 'grab';
+var drag = null;
+function toCanvas(e) {
+var r = canvas.getBoundingClientRect();
+return {
+x: (e.clientX - r.left) * (canvas.width / Math.max(1, r.width)),
+y: (e.clientY - r.top) * (canvas.height / Math.max(1, r.height))
+};
+}
+canvas.addEventListener('pointerdown', function (e) {
+var p = toCanvas(e);
+drag = { sx: p.x, sy: p.y, ox: off.x, oy: off.y };
+try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+canvas.style.cursor = 'grabbing';
+e.preventDefault();
+});
+canvas.addEventListener('pointermove', function (e) {
+if (!drag) return;
+var p = toCanvas(e);
+off.x = Math.round(drag.ox + (p.x - drag.sx));
+off.y = Math.round(drag.oy + (p.y - drag.sy));
+redraw();
+});
+function endDrag() { drag = null; canvas.style.cursor = 'grab'; }
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+var bar = document.createElement('div');
+bar.className = 'text-drag-bar';
+var label = document.createElement('span');
+label.className = 'tdb-label';
+label.textContent = '文字の位置：プレビューをドラッグで移動できます';
+bar.appendChild(label);
+[['←', -5, 0, '左'], ['↑', 0, -5, '上'], ['↓', 0, 5, '下'], ['→', 5, 0, '右']].forEach(function (cfg) {
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'tdb-btn';
+b.textContent = cfg[0];
+b.setAttribute('aria-label', '文字を' + cfg[3] + 'へ少し動かす');
+b.addEventListener('click', function () { off.x += cfg[1]; off.y += cfg[2]; redraw(); });
+bar.appendChild(b);
+});
+var reset = document.createElement('button');
+reset.type = 'button';
+reset.className = 'tdb-btn tdb-reset';
+reset.textContent = '位置をリセット';
+reset.addEventListener('click', function () { off.x = 0; off.y = 0; redraw(); });
+bar.appendChild(reset);
+if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
+}
+
+/* ---------- 画像メーカー共通（カウントダウン画像／理由カード／Q&Aカード／ヘッダー） ---------- */
+var IMG_DEEP = '#00693a';
+var IMG_YELLOW = '#f2b705';
+var IMG_INK = '#1d2417';
+var IMG_HEAD_FONT = '"M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+var IMG_BODY_FONT = '"Noto Sans JP", sans-serif';
+function imgFitWrap(ctx, text, weight, family, maxW, maxH, start, min, lh) {
+var size = start;
+while (size > min) {
+ctx.font = weight + ' ' + size + 'px ' + family;
+var lines = wrapTextLines(ctx, text, maxW);
+if (lines.length * size * lh <= maxH) return { size: size, lines: lines };
+size -= 2;
+}
+ctx.font = weight + ' ' + min + 'px ' + family;
+return { size: min, lines: wrapTextLines(ctx, text, maxW) };
+}
+/* ---------- 画像カード共通の背景選択（v3.24） ----------
+   チラシ作成機と同じ候補（本人撮影の写真6点＋自分の写真のアップロード＋背景なし）を、
+   画像を作る道具すべてで使えるようにする共通処理です。アップロードした写真は
+   端末の中だけで処理し、サーバーへ保存・送信はしません。
+   見せ方もチラシ作成機にそろえ、写真の上に重ねる白はごく薄く（16%）して写真を
+   しっかり見せ、文字が乗る部分には白いパネル（95%）を敷いて読みやすさを保ちます。 */
+function cardBgState(sel, fileInput, draw) {
+var state = { img: null };
+function load(src) {
+loadImgCached(src).then(function (im) { state.img = im; draw(); }).catch(function () { state.img = null; draw(); });
+}
+if (sel) sel.addEventListener('change', function () {
+var v = sel.value;
+if (v === 'upload') { draw(); }
+else if (v === 'none' || v.indexOf('color:') === 0) { state.img = null; draw(); }
+else load(v);
+});
+if (fileInput) fileInput.addEventListener('change', function () {
+var f = fileInput.files && fileInput.files[0];
+if (!f) return;
+var im = new Image();
+im.onload = function () { state.img = im; if (sel) sel.value = 'upload'; draw(); };
+im.src = URL.createObjectURL(f);
+});
+if (sel && sel.value !== 'upload' && sel.value !== 'none' && sel.value.indexOf('color:') !== 0) load(sel.value);
+return state;
+}
+function drawCardBg(ctx, state, W, H) {
+if (!state || !state.img) return false;
+drawCover(ctx, state.img, 0, 0, W, H);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fillRect(0, 0, W, H);
+return true;
+}
+function cardPanel(ctx, x, y, w, h) {
+ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+ctx.beginPath();
+if (ctx.roundRect) ctx.roundRect(x, y, w, h, 20); else ctx.rect(x, y, w, h);
+ctx.fill();
+}
+</script>
+<script>
+/* ========= 第31弾で「変わらないこと」から移設：わたしの区はどうなる？ ========= */
+(function () {
+  if (typeof contentPostText !== 'function' || typeof fitForX !== 'function') return;
+/* ---------- 1. わたしの区はどうなる？ ---------- */
+        var WARD_MAP = {
+          '此花区': '淀川区', '西淀川区': '淀川区', '淀川区': '淀川区', '東淀川区': '淀川区',
+          '北区': '北区', '都島区': '北区', '福島区': '北区', '旭区': '北区', '城東区': '北区', '鶴見区': '北区',
+          '中央区': '中央区', '西区': '中央区', '港区': '中央区', '大正区': '中央区', '浪速区': '中央区', '住之江区': '中央区', '西成区': '中央区',
+          '天王寺区': '天王寺区', '東成区': '天王寺区', '生野区': '天王寺区', '阿倍野区': '天王寺区', '住吉区': '天王寺区', '東住吉区': '天王寺区', '平野区': '天王寺区'
+        };
+        var SPECIAL = {
+          '淀川区': { color: '#9dc41a', pop: '約53万人', seats: 13, hall: '淀川区十三東2丁目', members: '此花・西淀川・淀川・東淀川の4区' },
+          '北区': { color: '#2e9e6b', pop: '約71万人', seats: 17, hall: '北区中之島1丁目', members: '北・都島・福島・旭・城東・鶴見の6区' },
+          '中央区': { color: '#e07b24', pop: '約68万人', seats: 18, hall: '中央区久太郎町1丁目', members: '中央・西・港・大正・浪速・住之江・西成の7区' },
+          '天王寺区': { color: '#e9bc1c', pop: '約89万人', seats: 22, hall: '天王寺区真法院町', members: '天王寺・東成・生野・阿倍野・住吉・東住吉・平野の7区' }
+        };
+        var mwSel = document.getElementById('kw2-select');
+        var mwResult = document.getElementById('kw2-result');
+        var mwCanvas = document.getElementById('kw2-canvas');
+        var mwStatus = document.getElementById('kw2-status');
+        var mwText = '';
+        if (mwSel && mwResult && mwCanvas) {
+          Object.keys(WARD_MAP).forEach(function (w) {
+            var o = document.createElement('option');
+            o.value = w; o.textContent = w;
+            mwSel.appendChild(o);
+          });
+          function mwShareText() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            return contentPostText('myward', w + 'は特別区「' + nk + '」になります。本庁舎は' + d.hall + '。窓口は今の区役所のまま使えます。', 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/myward.html#myward-tool');
+          }
+          var mwBg = (typeof cardBgState === 'function')
+            ? cardBgState(document.getElementById('kw2-bg'), document.getElementById('kw2-file'), function () { drawMyward(); })
+            : { img: null };
+          var mwOff = { x: 0, y: 0 };
+          function drawMyward() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            var ctx = mwCanvas.getContext('2d');
+            var W = 1200, H = 630;
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+            var mwHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, mwBg, W, H);
+            ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 104);
+            ctx.fillStyle = d.color; ctx.fillRect(0, 104, W, 10);
+            if (mwHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 130, W - 64, H - 130 - 16);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 42px ' + IMG_HEAD_FONT;
+            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText('わたしの区はどうなる？', 56, 68);
+            ctx.font = '700 26px ' + IMG_BODY_FONT;
+            ctx.textAlign = 'right';
+            ctx.fillText('大阪副首都構想', 1144, 66);
+            ctx.textAlign = 'left';
+            ctx.save();
+            ctx.translate(mwOff.x, mwOff.y);
+            var head = imgFitWrap(ctx, w + 'は、特別区「' + nk + '」になります', '800', IMG_HEAD_FONT, 1088, 160, 58, 34, 1.3);
+            ctx.fillStyle = IMG_INK;
+            ctx.font = '800 ' + head.size + 'px ' + IMG_HEAD_FONT;
+            head.lines.forEach(function (ln, i) { ctx.fillText(ln, 56, 196 + i * head.size * 1.3); });
+            var y = 196 + head.lines.length * head.size * 1.3 + 26;
+            ctx.font = '700 31px ' + IMG_BODY_FONT;
+            var lines = [
+              '本庁舎：' + d.hall + '（既存の庁舎を活用する計画）',
+              '人口 ' + d.pop + ' ／ 特別区議会議員の定数 ' + d.seats + '人',
+              '窓口は、今の区役所のまま使えます（地域自治区として残ります）',
+              '引っ越しは不要です（変わるのは住所の表記だけ）'
+            ];
+            lines.forEach(function (ln) {
+              wrapTextLines(ctx, ln, 1088).forEach(function (wl) { ctx.fillText(wl, 56, y); y += 46; });
+            });
+            ctx.fillStyle = '#46523c';
+            ctx.font = '400 24px ' + IMG_BODY_FONT;
+            ctx.fillText('大阪副首都構想 応援サイト（非公式）｜特別区設置協定書案（2026年）に基づく', 56, 586);
+            ctx.restore();
+            mwText = mwShareText();
+          }
+          function renderMyward() {
+            var w = mwSel.value, nk = WARD_MAP[w], d = SPECIAL[nk];
+            mwResult.innerHTML = '';
+            var h = document.createElement('h3');
+            h.innerHTML = '<strong>' + w + '</strong>にお住まいのあなたは、新しい特別区 <span class="ward-chip" style="background:' + d.color + '; color:#1d2417;">' + nk + '</span> になります';
+            mwResult.appendChild(h);
+            var p1 = document.createElement('p');
+            p1.textContent = '特別区「' + nk + '」は、今の' + d.members + 'で構成されます。人口は' + d.pop + '、特別区議会議員の定数は' + d.seats + '人です（協定書案）。';
+            mwResult.appendChild(p1);
+            var p2 = document.createElement('p');
+            p2.innerHTML = '本庁舎は<strong>' + d.hall + '</strong>です（新しく建てるのではなく、今ある庁舎を活用する計画です）。';
+            mwResult.appendChild(p2);
+            var hC = document.createElement('h4'); hC.textContent = '変わること';
+            mwResult.appendChild(hC);
+            var ulC = document.createElement('ul');
+            ['区長が、住民の選挙で選ばれるようになります（今の行政区長は市長の任命）',
+             '住所の表記に特別区の名前が付きます（今の区名も住所の中に残ります）',
+             '個人市民税は、住んでいる特別区に納めるようになります'].forEach(function (t) {
+              var li = document.createElement('li'); li.textContent = t; ulC.appendChild(li);
+            });
+            mwResult.appendChild(ulC);
+            var hN = document.createElement('h4'); hN.textContent = '変わらないこと';
+            mwResult.appendChild(hN);
+            var ulN = document.createElement('ul');
+            ['窓口は今の区役所のままです（今の24区は「地域自治区」として残ります）',
+             '引っ越しは不要です（変わるのは住所の表記だけ）',
+             'ごみ収集・保育・学校・福祉など、身近なサービスは続きます'].forEach(function (t) {
+              var li = document.createElement('li'); li.textContent = t; ulN.appendChild(li);
+            });
+            mwResult.appendChild(ulN);
+            var wardIdxMap = { '淀川区': 0, '北区': 1, '中央区': 2, '天王寺区': 3 };
+            var pLink = document.createElement('p');
+            var aLink = document.createElement('a');
+            aLink.className = 'btn btn-primary';
+            aLink.href = 'concept.html#tool-warddetail';
+            aLink.textContent = '特別区「' + nk + '」の詳しい紹介を見る';
+            aLink.addEventListener('click', function () {
+              try { window.sessionStorage.setItem('fukushuto-warddetail-idx', String(wardIdxMap[nk])); } catch (e) {}
+            });
+            pLink.appendChild(aLink);
+            mwResult.appendChild(pLink);
+            drawMyward();
+          }
+          mwSel.addEventListener('change', renderMyward);
+          if (typeof attachTextDrag === 'function') attachTextDrag(mwCanvas, mwOff, drawMyward);
+          renderMyward();
+          var mwDl = document.getElementById('kw2-download');
+          if (mwDl) mwDl.addEventListener('click', function () { downloadCanvas(mwCanvas, 'osaka-fukushuto-myward.png'); });
+          if (typeof wireCanvasShare === 'function') {
+            wireCanvasShare(document.getElementById('kw2-x'), document.getElementById('kw2-ig'), mwStatus, mwCanvas, 'osaka-fukushuto-myward.png', function () { return mwText; }, document.getElementById('kw2-tt'));
+          }
+        }
+})();
+</script>
+<script src="seasonal.js?v=2120"></script>
+<script src="enhance.js?v=2120"></script>
 </body>
 </html>

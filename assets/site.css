@@ -84,6 +84,17 @@
         cursor: pointer; min-height: 2rem;
       }
       .font-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+      /* ヘッダー右上の補助リンク（使い方・ライブラリ・ぐるりんに聞く）v21.20 */
+      .header-utils {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+      }
+      .header-utils a {
+        color: var(--ink-soft); font-weight: 700; font-size: 0.8rem; text-decoration: none;
+        padding: 4px 10px; border-radius: 999px; white-space: nowrap; min-height: 2rem;
+        display: inline-flex; align-items: center;
+      }
+      .header-utils a:hover { background: var(--surface); color: var(--ink); }
       h1, h2, h3, .display {
         font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
         line-height: 1.35;

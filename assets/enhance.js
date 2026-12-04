@@ -34,6 +34,9 @@
        「次回から表示しない」にチェックして閉じた端末では localStorage
        （fukushuto.guidePopup.hide）に記録し、以後は表示しない。
        背景を覆わず、スクロールや他の操作は妨げない。
+   23) 横開閉サイドタブ欄（v21.20、全ページ＝flyer-print は対象外）。
+       左端の細いタブから開くサイドバー式のページ一覧で、構成は
+       再編後のトップナビ＋右上の補助リンクと一致させている。
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -1256,5 +1259,169 @@
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
+  }
+})();
+
+/* ============ v21.20 拡張（横開閉サイドタブ欄） ============
+   画面の左端に常駐する細いタブから開く、サイドバー式のページ一覧。
+   閉じた状態が既定で、本文や既存のUI（ヘッダーナビ・使い方ポップアップ・
+   文字サイズ切替）とは重ならない。開いたときはオーバーレイ表示で本文を
+   圧迫しない。リンク構成は再編後のトップナビ＋右上の補助リンクと一致。
+   flyer-print.html は enhance.js を読まないため自動で対象外。 */
+(function () {
+  'use strict';
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var GROUPS = [["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]], ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"]]], ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]], ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"]]]];
+  var UTILS = [['guide.html', '使い方'], ['library.html', 'ライブラリ'], ['gururin-chat.html', 'ぐるりんに聞く']];
+
+  function hrefFor(f) {
+    if (f === 'index.html') return base ? 'index.html' : '../index.html';
+    return base + f;
+  }
+
+  var css = [
+    '.side-tab-toggle{position:fixed;left:0;top:38%;z-index:9980;writing-mode:vertical-rl;',
+    'background:var(--blue,#00693a);color:#fff;border:none;border-radius:0 10px 10px 0;',
+    'padding:14px 7px;font-size:13px;font-weight:700;letter-spacing:.12em;cursor:pointer;',
+    'box-shadow:2px 2px 10px rgba(20,30,10,.25);font-family:inherit}',
+    '.side-tab-toggle:hover{filter:brightness(1.12)}',
+    '.side-tab-backdrop{position:fixed;inset:0;z-index:9994;background:rgba(20,30,10,.38);',
+    'opacity:0;pointer-events:none;transition:opacity .28s ease}',
+    '.side-tab-backdrop.open{opacity:1;pointer-events:auto}',
+    '.side-tab-panel{position:fixed;left:0;top:0;z-index:9995;height:100dvh;width:min(320px,86vw);',
+    'background:var(--surface,#fff);color:var(--ink,#1d2417);box-shadow:4px 0 24px rgba(20,30,10,.3);',
+    'transform:translateX(-106%);transition:transform .3s ease;overflow-y:auto;overscroll-behavior:contain;',
+    'padding:0 0 20px;font-size:15px;line-height:1.5}',
+    '.side-tab-panel.open{transform:none}',
+    '.side-tab-panel .st-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;',
+    'background:var(--blue,#00693a);color:#fff;padding:12px 16px;font-weight:800;font-size:16px;z-index:1}',
+    '.side-tab-panel .st-x{background:rgba(255,255,255,.16);border:none;color:#fff;width:34px;height:34px;',
+    'border-radius:50%;font-size:17px;cursor:pointer;line-height:1}',
+    '.side-tab-panel .st-utils{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 2px}',
+    '.side-tab-panel .st-utils a{border:1px solid var(--line,#d8dcd0);border-radius:999px;padding:5px 12px;',
+    'color:var(--ink,#1d2417);text-decoration:none;font-weight:700;font-size:13px;background:var(--surface-2,#eff1ea)}',
+    '.side-tab-panel .st-group{padding:10px 16px 0}',
+    '.side-tab-panel .st-group h3{font-size:13px;margin:8px 0 6px;color:var(--blue,#00693a);',
+    'border-bottom:2px solid var(--line,#d8dcd0);padding-bottom:4px;letter-spacing:.06em}',
+    '.side-tab-panel .st-group ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}',
+    '.side-tab-panel .st-group a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink,#1d2417);text-decoration:none}',
+    '.side-tab-panel .st-group a:hover{background:var(--surface-2,#eff1ea)}',
+    '.side-tab-panel .st-group a.current{background:var(--surface-2,#eff1ea);font-weight:800;',
+    'box-shadow:inset 3px 0 0 var(--blue,#00693a)}',
+    '.side-tab-panel .st-note{padding:14px 16px 0;font-size:12px;color:var(--ink-soft,#46523c)}',
+    '@media (prefers-reduced-motion: reduce){.side-tab-panel,.side-tab-backdrop{transition:none}}',
+    '@media print{.side-tab-toggle,.side-tab-panel,.side-tab-backdrop{display:none}}'
+  ].join('');
+
+  function linkItem(f, t) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = hrefFor(f);
+    a.textContent = t;
+    if (f === page) { a.className = 'current'; a.setAttribute('aria-current', 'page'); }
+    li.appendChild(a);
+    return li;
+  }
+
+  function build() {
+    if (document.querySelector('.side-tab-panel')) return;
+    var style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'side-tab-toggle';
+    toggle.textContent = '≡ ページ一覧';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', 'side-tab-panel');
+    toggle.setAttribute('aria-label', 'サイドタブ（ページ一覧）を開く');
+
+    var backdrop = document.createElement('div');
+    backdrop.className = 'side-tab-backdrop';
+
+    var panel = document.createElement('nav');
+    panel.className = 'side-tab-panel';
+    panel.id = 'side-tab-panel';
+    panel.setAttribute('aria-label', 'サイドタブ（ページ一覧）');
+
+    var head = document.createElement('div');
+    head.className = 'st-head';
+    var title = document.createElement('span');
+    title.textContent = 'ページ一覧';
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'st-x';
+    x.textContent = '×';
+    x.setAttribute('aria-label', 'サイドタブを閉じる');
+    head.appendChild(title);
+    head.appendChild(x);
+    panel.appendChild(head);
+
+    var utils = document.createElement('div');
+    utils.className = 'st-utils';
+    UTILS.forEach(function (u) {
+      var a = document.createElement('a');
+      a.href = hrefFor(u[0]);
+      a.textContent = u[1];
+      if (u[0] === page) { a.className = 'current'; a.setAttribute('aria-current', 'page'); }
+      utils.appendChild(a);
+    });
+    panel.appendChild(utils);
+
+    GROUPS.forEach(function (g) {
+      var box = document.createElement('div');
+      box.className = 'st-group';
+      var h = document.createElement('h3');
+      h.textContent = g[0];
+      box.appendChild(h);
+      var ul = document.createElement('ul');
+      g[1].forEach(function (lk) { ul.appendChild(linkItem(lk[0], lk[1])); });
+      box.appendChild(ul);
+      panel.appendChild(box);
+    });
+
+    var note = document.createElement('p');
+    note.className = 'st-note';
+    note.textContent = 'このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。';
+    panel.appendChild(note);
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(panel);
+    document.body.appendChild(toggle);
+
+    var open = false;
+    var prevOverflow = '';
+    function setOpen(v) {
+      open = v;
+      panel.classList.toggle('open', v);
+      backdrop.classList.toggle('open', v);
+      toggle.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (v) {
+        prevOverflow = document.body.style.overflow || '';
+        document.body.style.overflow = 'hidden';
+        x.focus();
+      } else {
+        document.body.style.overflow = prevOverflow;
+        toggle.focus();
+      }
+    }
+    toggle.addEventListener('click', function () { setOpen(!open); });
+    x.addEventListener('click', function () { setOpen(false); });
+    backdrop.addEventListener('click', function () { setOpen(false); });
+    panel.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (open && e.key === 'Escape') setOpen(false);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
   }
 })();

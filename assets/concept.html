@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2110" />
+    <link rel="stylesheet" href="site.css?v=2120" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -46,7 +46,6 @@
       ]
     }
     </script>
-  <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css" />
 </head>
 <body>
 
@@ -75,6 +74,11 @@
           <a class="sns-btn" href="https://note.com/kenken77600759" target="_blank" rel="noopener" aria-label="note（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 20.5v-17h3.1v2.1c.8-1.4 2.3-2.3 4.2-2.3 3.2 0 5.2 2.2 5.2 5.7v11.5h-3.4V10.1c0-2-1-3.2-2.8-3.2-2 0-3 1.4-3 3.6v10z"/></svg><span>note</span></a>
           <a class="sns-btn sns-line-official" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener" aria-label="LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」を友だち追加する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>公式LINE</span></a>
         </div>
+        <nav class="header-utils" aria-label="補助リンク">
+          <a href="guide.html">使い方</a>
+          <a href="library.html">ライブラリ</a>
+          <a href="gururin-chat.html">ぐるりんに聞く</a>
+        </nav>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
           <button type="button" data-font="font-xsmall" aria-pressed="false">極小</button>
@@ -113,22 +117,19 @@
           <a class="navlink nav-kawaranai" href="kawaranai.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V11c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V5.8Z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/></svg></span>変わらないこと・わたしの区</a>
           <a class="navlink nav-vision" href="vision.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>ビジョン・未来・世代</a>
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
-          <a class="navlink nav-kaiken" href="kaiken.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8.5 22h7"/></svg></span>記者会見</a>
           <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
           <a class="navlink nav-kyotei" href="kyotei.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 15.5h6"/></svg></span>協定書案の読み解き</a>
           <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
           <a class="navlink nav-myward" href="myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
           <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画</a>
           <a class="navlink nav-radio" href="radio.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span>副首都ラジオ</a>
-          <a class="navlink nav-gif" href="gif.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17.5 8.5 13l3.5 3L16 12l5 4.5"/></svg></span>図解GIF</a>
           <a class="navlink nav-shindan" href="shindan.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h8l-2 2.5L20 10h-8"/><path d="M12 13H4l2 2.5L4 18h8"/></svg></span>関心別診断</a>
           <a class="navlink nav-hikaku" href="hikaku.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></span>比べてみる</a>
           <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-gchat" href="gururin-chat.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg></span>ぐるりんに聞く</a>
-          <a class="navlink nav-ronten" href="ronten.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>論点マップ</a>
-          <a class="navlink nav-guide" href="guide.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>サイトの使い方</a>
+          <a class="navlink nav-ichinichi" href="ichinichi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 20h18"/></svg></span>特別区の1日</a>
           <a class="navlink nav-search" href="search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
           <a class="navlink nav-moshi" href="moshi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら</a>
+          <a class="navlink nav-moshi2" href="moshi2.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら 第2弾</a>
 
 
         </div>
@@ -148,7 +149,6 @@
           <span class="nav-group-label">参加する・広める</span>
                     <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>保管庫</a>
           <a class="navlink nav-info" href="info.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>公式情報・プロジェクト</a>
           <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
           <a class="navlink nav-memo" href="memo.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>わたしの投票メモ</a>
@@ -171,7 +171,7 @@
         <a href="#concept">構想の中身</a>
         <a href="#change">何が変わる？</a> <a href="hikaku.html">比べてみる（特別区／今のまま）</a>
         <a href="#kyotei">協定書案の中身</a>
-        <a href="#roadmap">実現への歩み</a> <a href="#vote">住民投票とは</a>
+        <a href="#roadmap">実現への歩み</a> <a href="michinori.html#vote">住民投票とは</a>
         <a href="taian.html#renkei-mondai">連携協約という『対案』について</a>
         <a href="taian.html#chiiki-mondai">地域未来戦略という『対案』について</a>
         <a href="#tool-warddetail">特別区ごとの詳細</a>
@@ -405,44 +405,14 @@
 <div class="sub-block" id="roadmap">
           <div class="sub-head">
             <span class="sec-tag tag-orange">ROADMAP</span>
-            <h3 class="sub-title">副首都・大阪 実現への歩み</h3>
-            <p>構想の策定から住民投票までの歩みです。2026年12月以降の日程は現時点の予定・想定です（変更となる場合があります）。</p>
+            <h3 class="sub-title">副首都・大阪 実現への歩み（要約）</h3>
+            <p>日程の正本は、年表ページ「<a href="michinori.html">2031年までの道のり</a>」に一本化しました（インタラクティブ年表と「住民投票とは」の要点まとめも、そちらへ移しました）。ここには要点だけを残します。2026年12月以降の日程は現時点の予定・想定です（変更となる場合があります）。</p>
           </div>
         <div class="timeline">
           <div class="tl-item done">
-            <div class="tl-date">2026年 2月<span class="plan done-badge">実施済み</span></div>
-            <h3>「大阪の副首都構想」を策定</h3>
-            <p>大阪が考える副首都のあり方をまとめました。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 6月<span class="plan done-badge">実施済み</span></div>
-            <h3>「副首都・大阪にふさわしい大都市制度協議会」を設置</h3>
-            <p>特別区の設置に向けて、具体的な制度設計の協議を始めました。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 10月<span class="plan done-badge">実施済み</span></div>
-            <h3>「副首都法」が施行</h3>
-            <p>副首都の役割や指定の仕組みが法律で定められ、大阪の取り組みが国の制度に位置づけられました。候補には大阪のほか、福岡・名古屋・北海道が名乗りをあげています。</p>
-          </div>
-          <div class="tl-item done">
             <div class="tl-date">2026年 11月26日<span class="plan done-badge">実施済み</span></div>
             <h3>協定書案を法定協議会で決定</h3>
-            <p>11月26日に、特別区の設計図となる協定書案を法定協議会で決定しました。協定書案は総務省への報告・意見聴取を経て、2027年2月の府市両議会へ提出される見通しです。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 11月27日<span class="plan done-badge">実施済み</span></div>
-            <h3>大阪維新の会が「大阪副首都構想」を発表</h3>
-            <p>都構想の制度案に加え、副首都として目指す大阪の姿や住民サービスの充実策を一体で示す方針を発表しました。住民サービスの具体策はアンケートで募集し、住民投票までにまとめて政策に反映する方針です。吉村洋文代表は「これまでの住民投票では、都構想によって市民の生活がどう変わるのか提案できなかった。今回は、何を目指すのか提案したい」と述べ、来年4月の統一地方選と同じ日の住民投票の実施を目指すとしました。</p>
-          </div>
-          <div class="tl-item done">
-            <div class="tl-date">2026年 11月27日<span class="plan done-badge">実施済み</span></div>
-            <h3>政府が副首都整備の「基本的考え方」を決定</h3>
-            <p>副首都の整備に関する「基本的考え方」を政府が決定し、2027年6月以降に申請を受け付け、<span class="hl">2027年10〜11月に指定、2028年4月ごろに運用を始める</span>想定スケジュールを示しました。副首都ごとの整備方針は2028年4月ごろに策定する見通しです。</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2026年12月 〜 2027年1月<span class="plan">予定</span></div>
-            <h3>総務大臣と協議・確認</h3>
-            <p>設計図が国の法律や財政のルールに照らして問題ないか、総務省と確認します。</p>
+            <p>特別区の設計図となる協定書案が、法定協議会で決まりました。</p>
           </div>
           <div class="tl-item">
             <div class="tl-date">2027年 2月<span class="plan">予定</span></div>
@@ -452,7 +422,7 @@
           <div class="tl-item vote">
             <div class="tl-date">2027年 4月11日<span class="plan pulse-soft" style="display:inline-block;">予定</span></div>
             <h3>住民投票</h3>
-            <p>副首都・大阪としてさらなる成長を目指していけるか、住民のみなさんの意思を問います。統一地方選挙と同日の実施が想定されています（投票日は<span data-annotate="circle">2027年4月11日（予定）</span>で、正式な日程は今後決まります）。</p>
+            <p>副首都・大阪としてさらなる成長を目指していけるか、住民のみなさんの意思を問います（投票日は<span data-annotate="circle">2027年4月11日（予定）</span>で、正式な日程は今後決まります）。</p>
             <p><button type="button" class="btn btn-ghost ics-btn">投票日（2027年4月11日（予定））をカレンダーに登録</button></p>
           </div>
           <div class="tl-item">
@@ -461,43 +431,7 @@
             <p>住民投票で可決された場合、準備期間を経て、2031年1月1日に淀川・北・中央・天王寺の4特別区へ移行する想定です。</p>
           </div>
         </div>
-        <h3 class="sub-title vis-block-title">インタラクティブ年表 ― 動かして見る歩み</h3>
-          <p>上の年表と同じ歩みを、動かせる年表でも見られます。横にドラッグすると期間を移動でき、スクロールやピンチで拡大・縮小できます。緑が実施済み、黄色が予定・想定です。</p>
-          <div class="vis-timeline-wrap"><div id="roadmap-vis" role="img" aria-label="副首都・大阪 実現への歩みのインタラクティブ年表"></div></div>
-          <figure class="media-figure reveal">
-          <img src="gif-roadmap.gif" alt="2026年11月の協定書案決定から、2027年2月の両議会承認、2027年4月11日（予定）の住民投票、2031年1月の特別区スタートまでを示すタイムラインの図解アニメーション" width="800" height="330" loading="lazy" />
-          <figcaption>図解：住民投票までの歩み</figcaption>
-        </figure>
-        <div class="history-card reveal">
-          <h3>これまでの住民投票</h3>
-          <p>大阪都構想をめぐる住民投票は、過去に2回行われています。2015年5月の投票では僅差で否決、2020年11月の投票でも僅差で否決となりました。今回の構想は、副首都法という国の制度を土台に、改めて成長と還元の仕組みとして示されているものです。構想が言い出された背景から2回の住民投票の経過・結果・その後まで、詳しい記録は「<a href="#history">ヒストリー（都構想の歩み）</a>」にまとめています。</p>
-        </div>
-        <div class="history-card reveal" id="vote">
-        <h3>住民投票とは ― 要点まとめ</h3>
-        <ul>
-          <li><strong>何を決める投票？</strong>：特別区設置協定書（案）全体への賛否を問う、大都市法に基づく住民投票です。</li>
-          <li><strong>いつ？</strong>：2027年2月に大阪府議会と大阪市会で協定書案が承認されれば（予定）、その日から60日以内に行われます。2027年4月11日（予定）と想定されています（正式な日付は今後決まります）。</li>
-          <li><strong>投票できる人</strong>：大阪市民の有権者です。</li>
-          <li><strong>どうなれば決まる？</strong>：投票率による成立要件はありません。賛成が過半数になれば、総務大臣への特別区設置の申請に進みます。</li>
-          <li><strong>可決されると</strong>：準備期間を経て、2031年1月1日に4つの特別区（淀川・北・中央・天王寺）が設置される想定です。</li>
-        </ul>
-        <p>投票の細かい疑問は、Q&amp;Aの「<a href="qa.html#qa-101">住民投票に投票率の成立要件は？</a>」や、下の「住民投票で決まること・決まらないこと」もあわせてご覧ください。</p>
-      </div>
-      <div class="history-card reveal" id="vote-scope">
-          <h3>住民投票で決まること・決まらないこと</h3>
-          <p>住民投票で問われるのは、<strong>特別区設置協定書（案）全体への賛否</strong>です（大都市法に基づく手続き）。可決されれば、総務大臣への設置申請に進み、2031年1月1日の特別区設置を目指します。</p>
-          <p>一方、<strong>副首都の指定は、この投票とは別の国の手続き</strong>です。可決されたら自動で副首都に決まる、というものではありません。ただし協定書案には、副首都として目指す姿と「成長の果実を住民に還元する」ことが書き込まれていて、知事は「ワンパッケージで審判を仰ぐ」と表明しています。「投票で決まること」と「目指す姿」を分けて理解することが大切です。</p>
-          <p>詳しくは、Q&amp;Aの<a href="qa.html#qa-104">「特別区と副首都は、分けて問うべきでは？」</a>で、反対側の指摘も含めて解説しています。</p>
-        </div>
-        <div class="history-card reveal" id="shitei-flow">
-          <h3>副首都に指定されるまで</h3>
-          <p>国への指定の申し出は2027年6月以降、指定は2027年10〜11月ごろが見込まれています（国の「基本的考え方」）。指定に先着順や数の上限はなく、集中推進期間（2031年3月31日まで）が終わっても、指定が切れるわけではありません。</p>
-          <figure class="media-figure">
-            <img src="gif-shitei.gif" alt="図解アニメーション：副首都に指定されるまでの流れと、進め方によって効力が発生する日が違うこと" width="800" height="380" loading="lazy" />
-            <figcaption>図解：副首都に指定されるまで ― 効力が発生する日は、進め方で違います</figcaption>
-          </figure>
-          <p>指定の効力が発生する日は、進め方で違います。府と市が約束事で進める「<a href="qa.html#term-renkei">連携協約</a>」ルートでは国の告示の日、特別区を設置するルートでは特別区が始まる日（2031年1月1日）です。詳しくは、Q&amp;Aの<a href="qa.html#qa-91">「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」</a>で解説しています。</p>
-        </div>
+          <p><a class="btn btn-ghost" href="michinori.html">くわしい年表「2031年までの道のり」へ →</a>　<a class="btn btn-ghost" href="michinori.html#vote">住民投票とは ― 要点まとめ →</a></p>
         </div>
         <div class="sub-block" id="taian-guide">
           <div class="sub-head">
@@ -837,6 +771,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v21.20：サイトの構成を見直しました。使い方ガイド・ライブラリ・ぐるりんに聞くは、ヘッダー右上の小さなリンクに移しました。図解GIFと記者会見まとめはライブラリの中に収め、論点マップは「うそ？ほんと？判定所」の表示切替に統合しました。「わたしの区」ツールは「あなたの区・未来カルテ」へ、構想ページのロードマップ詳説は年表「2031年までの道のり」へ引っ越しし、移転案内だけだった旧ページ（media）は閉じました（隠れぐるりんは4コマ漫画のページへ移しています）。画面の左端から開く「ページ一覧」のサイドタブも追加しました。新コンテンツは、反実仮想シリーズ第2弾「うめきた編」の専用ページと、新ページ「特別区の1日 ― 2031年の家族の1日」、解説動画105本目「特別区の1日」（自作動画は全105本、副首都ラジオにも追加）、「数字で見る大阪」の「早わかり10」です。</li>
                                                 <li>2026年12月4日 ― v21.10：4コマ漫画に第213〜218話を追加しました（全218話。税金の「吸い上げ」／区の名前と東京／可決しても「大阪都」にならない理由／外国籍住民の投票権／横断検索の紹介／投票用紙の文言）。解説動画に103本目「特別区の名前は、東京と紛らわしくないですか？」・104本目「税金が府に吸い上げられて、他の市に使われるのでは？」を追加しました（自作動画は全104本、副首都ラジオにも追加）。ブログに第155〜157記事（ピクル制作114〜116）を追加しました（全140記事）。横断検索の対象も合わせて342件に更新しました。あわせて、訪問したときに「サイトの使い方」を案内する小さなポップアップを追加しました（「次回から表示しない」を選んだ端末では、以後は表示されません）。フッターの共有ボタンからXへ投稿するときに、ハッシュタグ（#大阪副首都構想 #都構想 #大阪）が付くようにしました。</li>
                                                 <li>2026年12月4日 ― v21.00：新ページ「もし、維新がいなかったら ― 大阪の『もう一つの予想図』」を「知る」に新設しました（仮定のシナリオとして、「維新がいなかった場合」の想定と「今の大阪」を7項目で対比。予想画像と対比図つき）。4コマ漫画に第207〜212話を追加しました（全212話。第212話は天王寺公園を舞台にした反実仮想の特集回です）。解説動画に100本目「『第1副首都』って、どういう意味ですか？」・101本目「可決されても、すぐには変わらないのですか？」・102本目「もし、維新がいなかったら」を追加しました（自作動画は全102本、副首都ラジオにも追加）。ブログに第152〜154記事（ピクル制作111〜113）を追加しました（全137記事）。</li>
                                                 <li>2026年12月4日 ― v20.90：横断検索のページを新設しました。Q&amp;A（全107項目）・判定所（全57件）・ブログ（全134記事）・用語集（全38語）を、言葉でまとめて探せます。全ページの「知る」の案内から辿れます。</li>
@@ -1146,7 +1081,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v21.10</p>
+        <p class="version">バージョン v21.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2498,8 +2433,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=2110"></script>
-<script src="enhance.js?v=2110"></script>
+<script src="seasonal.js?v=2120"></script>
+<script src="enhance.js?v=2120"></script>
 
 <script>
 /* 特別区ごとの詳細（v10.79で応援ツールから移設）：カード描画に必要な共通部品 */
@@ -2897,31 +2832,6 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
         }
       })();
 </script>
-<script src="vendor/vis-timeline-graph2d.min.js"></script>
-<script>
-(function () {
-  'use strict';
-  var el = document.getElementById('roadmap-vis');
-  if (!el || !window.vis) return;
-  var items = new vis.DataSet([
-    { id: 1, content: '「大阪の副首都構想」を策定', start: '2026-02-01', className: 'done-item' },
-    { id: 2, content: '大都市制度協議会を設置', start: '2026-06-01', className: 'done-item' },
-    { id: 3, content: '「副首都法」が施行', start: '2026-10-01', className: 'done-item' },
-    { id: 4, content: '協定書案を法定協議会で決定', start: '2026-11-26', className: 'done-item' },
-    { id: 5, content: '大阪維新の会が「大阪副首都構想」を発表', start: '2026-11-27', className: 'done-item' },
-    { id: 6, content: '政府が副首都整備の「基本的考え方」を決定', start: '2026-11-27', className: 'done-item' },
-    { id: 7, content: '総務大臣と協議・確認', start: '2026-12-01', end: '2027-01-31', className: 'plan-item' },
-    { id: 8, content: '協定書を決定・両議会で承認', start: '2027-02-01', className: 'plan-item' },
-    { id: 9, content: '住民投票（2027年4月11日（予定））', start: '2027-04-11', className: 'plan-item' },
-    { id: 10, content: '特別区を設置（可決の場合）', start: '2031-01-01', className: 'plan-item' }
-  ]);
-  new vis.Timeline(el, items, {
-    start: '2026-01-01', end: '2027-12-31',
-    min: '2025-06-01', max: '2032-06-01',
-    zoomable: true, stack: true, locale: 'ja',
-    margin: { item: 8 }
-  });
-})();
-</script>
+
 </body>
 </html>

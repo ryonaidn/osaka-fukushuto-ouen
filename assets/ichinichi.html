@@ -4,22 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>マンガ・動画・図解・家族（移転しました）｜大阪副首都構想 応援サイト</title>
-    <meta name="description" content="大阪副首都構想 応援サイトの4コマ漫画・動画・図解GIF・家族で話すネタ集は、それぞれ専用ページへ移りました。このページは移転のご案内です。" />
+        <title>特別区の1日 ― 2031年の家族の1日｜大阪副首都構想 応援サイト</title>
+    <meta name="description" content="2031年1月1日に特別区が設置されたら、暮らしの1日はどう見えるのか。あかりの家族の朝6時30分から夜7時までを8つの場面で描く「想像」の読み物ページです。各場面に「変わらないこと／変わること」と根拠メモを付け、まだ決まっていないことは正直に明記しています。" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/media.html" />
-    <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/media.html" />
-    <meta property="og:title" content="マンガ・動画・図解・家族（移転しました）｜大阪副首都構想 応援サイト" />
-    <meta property="og:description" content="大阪副首都構想 応援サイトの4コマ漫画・動画・図解GIF・家族で話すネタ集は、それぞれ専用ページへ移りました。このページは移転のご案内です。" />
+    <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/ichinichi.html" />
+    <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/ichinichi.html" />
+    <meta property="og:title" content="特別区の1日 ― 2031年の家族の1日｜大阪副首都構想 応援サイト" />
+    <meta property="og:description" content="2031年1月1日に特別区が設置されたら、暮らしの1日はどう見えるのか。あかりの家族の朝6時30分から夜7時までを8つの場面で描く「想像」の読み物ページです。各場面に「変わらないこと／変わること」と根拠メモを付け、まだ決まっていないことは正直に明記しています。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-image-gururin.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="マンガ・動画・図解・家族（移転しました）｜大阪副首都構想 応援サイト" />
-    <meta name="twitter:description" content="大阪副首都構想 応援サイトの4コマ漫画・動画・図解GIF・家族で話すネタ集は、それぞれ専用ページへ移りました。このページは移転のご案内です。" />
+    <meta name="twitter:title" content="特別区の1日 ― 2031年の家族の1日｜大阪副首都構想 応援サイト" />
+    <meta name="twitter:description" content="2031年1月1日に特別区が設置されたら、暮らしの1日はどう見えるのか。あかりの家族の朝6時30分から夜7時までを8つの場面で描く「想像」の読み物ページです。各場面に「変わらないこと／変わること」と根拠メモを付け、まだ決まっていないことは正直に明記しています。" />
     <meta name="twitter:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-image-gururin.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2110" />
+    <link rel="stylesheet" href="site.css?v=2120" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -40,12 +40,47 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "マンガ・動画・GIF",
-          "item": "https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/media.html"
+          "name": "特別区の1日",
+          "item": "https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/ichinichi.html"
         }
       ]
     }
     </script>
+    <style>
+      /* 特別区の1日（v21.20）：ページ内スタイル。ms-* は moshi と共通。色は既存のCSS変数のみ使用 */
+      .ms-alert { background: var(--card2); border: 2px solid var(--green); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; line-height: 1.8; }
+      .ms-fig { margin: 16px 0; }
+      .ms-fig img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      .ms-fig figcaption { color: var(--ink-soft); font-size: .9rem; line-height: 1.7; margin-top: 8px; }
+      .ms-note { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: var(--radius); padding: 10px 16px; margin: 12px 0; line-height: 1.8; font-size: .95rem; }
+      .ms-compare { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 10px 0 4px; }
+      @media (min-width: 720px) { .ms-compare { grid-template-columns: 1fr 1fr; } }
+      .ms-card { border-radius: var(--radius); padding: 12px 16px; line-height: 1.8; }
+      .ms-card .ms-lab { display: inline-block; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+      .ms-assume { background: var(--card2); border: 1px solid var(--line); }
+      .ms-assume .ms-lab { background: var(--muted); color: #fff; }
+      .ms-now { background: var(--card); border: 2px solid var(--green); }
+      .ms-now .ms-lab { background: var(--green); color: #fff; }
+      .ms-konkyo { color: var(--ink-soft); font-size: .92rem; line-height: 1.8; border-left: 4px solid var(--line); padding: 2px 0 2px 14px; margin: 10px 0 20px; }
+      .ms-konkyo strong { color: var(--ink); }
+      .ms-media { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 12px 0 6px; }
+      @media (min-width: 720px) { .ms-media { grid-template-columns: 1fr 1fr; } }
+      .ms-media a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; text-decoration: none; color: var(--ink); }
+      .ms-media strong { display: block; font-size: 1.02rem; margin-bottom: 3px; }
+      .ms-media span { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+      .ms-sources { font-size: .92rem; line-height: 1.9; }
+      .ms-sources li { margin: 6px 0; overflow-wrap: anywhere; }
+    
+      /* 特別区の1日：場面タイムライン */
+      .ic-scene { display: flex; gap: 16px; margin: 26px 0; }
+      .ic-time { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--green); min-width: 58px; padding-top: 2px; }
+      .ic-body { flex: 1; min-width: 0; }
+      .ic-body h3 { margin-top: 0; }
+      .ic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .ic-chip { font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 4px 12px; background: var(--card2); border: 1px solid var(--line); }
+      .ic-diff { border-color: var(--green); color: var(--green); }
+      @media (max-width: 640px) { .ic-scene { flex-direction: column; gap: 4px; } .ic-time { min-width: 0; } }
+</style>
   </head>
 <body>
 
@@ -74,6 +109,11 @@
           <a class="sns-btn" href="https://note.com/kenken77600759" target="_blank" rel="noopener" aria-label="note（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 20.5v-17h3.1v2.1c.8-1.4 2.3-2.3 4.2-2.3 3.2 0 5.2 2.2 5.2 5.7v11.5h-3.4V10.1c0-2-1-3.2-2.8-3.2-2 0-3 1.4-3 3.6v10z"/></svg><span>note</span></a>
           <a class="sns-btn sns-line-official" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener" aria-label="LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」を友だち追加する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>公式LINE</span></a>
         </div>
+        <nav class="header-utils" aria-label="補助リンク">
+          <a href="guide.html">使い方</a>
+          <a href="library.html">ライブラリ</a>
+          <a href="gururin-chat.html">ぐるりんに聞く</a>
+        </nav>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
           <button type="button" data-font="font-xsmall" aria-pressed="false">極小</button>
@@ -112,22 +152,19 @@
           <a class="navlink nav-kawaranai" href="kawaranai.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V11c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V5.8Z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/></svg></span>変わらないこと・わたしの区</a>
           <a class="navlink nav-vision" href="vision.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>ビジョン・未来・世代</a>
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
-          <a class="navlink nav-kaiken" href="kaiken.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8.5 22h7"/></svg></span>記者会見</a>
           <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
           <a class="navlink nav-kyotei" href="kyotei.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 15.5h6"/></svg></span>協定書案の読み解き</a>
           <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
           <a class="navlink nav-myward" href="myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
           <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画</a>
           <a class="navlink nav-radio" href="radio.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span>副首都ラジオ</a>
-          <a class="navlink nav-gif" href="gif.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17.5 8.5 13l3.5 3L16 12l5 4.5"/></svg></span>図解GIF</a>
           <a class="navlink nav-shindan" href="shindan.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h8l-2 2.5L20 10h-8"/><path d="M12 13H4l2 2.5L4 18h8"/></svg></span>関心別診断</a>
           <a class="navlink nav-hikaku" href="hikaku.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></span>比べてみる</a>
           <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-gchat" href="gururin-chat.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg></span>ぐるりんに聞く</a>
-          <a class="navlink nav-ronten" href="ronten.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>論点マップ</a>
-          <a class="navlink nav-guide" href="guide.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>サイトの使い方</a>
+          <a class="navlink nav-ichinichi" href="ichinichi.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 20h18"/></svg></span>特別区の1日</a>
           <a class="navlink nav-search" href="search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
           <a class="navlink nav-moshi" href="moshi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら</a>
+          <a class="navlink nav-moshi2" href="moshi2.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>もし、維新がいなかったら 第2弾</a>
 
 
         </div>
@@ -147,7 +184,6 @@
           <span class="nav-group-label">参加する・広める</span>
                     <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>保管庫</a>
           <a class="navlink nav-info" href="info.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>公式情報・プロジェクト</a>
           <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
           <a class="navlink nav-memo" href="memo.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>わたしの投票メモ</a>
@@ -158,8 +194,8 @@
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
     <div class="page-band" aria-label="現在のページ">
       <div class="wrap">
-        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">マンガ・動画・GIF（移転のご案内）</span></nav>
-        <h1 class="page-band-title">いまここ：<strong>マンガ・動画・GIF（移転のご案内）</strong></h1>
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">特別区の1日</span></nav>
+        <h1 class="page-band-title">いまここ：<strong>特別区の1日</strong></h1>
       </div>
     </div>
 
@@ -167,48 +203,179 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#media">移転のご案内</a>
+        <a href="#ichinichi-chars">登場人物</a>
+        <a href="#ichinichi-scenes">1日のタイムライン</a>
+        <a href="#ichinichi-video">動画で見る</a>
+        <a href="#ichinichi-last">おわりに</a>
       </div>
     </nav>
 
     
 <main class="wrap">
-<section id="media">
+        <section id="ichinichi">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-green">ご案内</span>
-          <h2>このページの内容は、専用ページに分かれました</h2>
-          <p>4コマ漫画・動画・図解GIF・家族で話すネタ集は、それぞれ専用ページへ移りました。内容はこれまでどおりです。長編マンガは、もともと専用ページにあります。</p>
+          <span class="sec-tag tag-green">STORY</span>
+          <h2>特別区の1日 ― 2031年の、ある家族の1日</h2>
+          <p>もし住民投票で可決され、2031年1月1日に4つの特別区が設置されたら、暮らしの1日はどう見えるのでしょうか。マンガの家族（あかり・しおり・フミ・清・由美・健太）の1日を、朝6時30分から夜7時まで、8つの場面で描いてみました。各場面に「変わらないこと／変わること」を1つずつ置いています。</p>
         </div>
-        <div class="sub-block">
-          <div class="sub-head">
-            <span class="sec-tag tag-green">MANGA</span>
-            <h3 class="sub-title">4コマ漫画は専用ページへ移りました</h3>
-            <p>4コマ漫画（全218話）は、専用ページ「4コマ漫画」でどうぞ。<a href="manga.html">4コマ漫画へ行く →</a></p>
+
+        <div class="ms-alert reveal">
+          <p><strong>このページは「想像」です。</strong>2031年の1日を描いた読み物であり、実際に起きたことではありません。制度の土台（どの仕事を特別区が担い、どの仕事が広域に残るか）は、特別区設置協定書案などの公表資料に基づいていますが、料金や細かいルールなど<strong>まだ決まっていないものは、各場面で「まだ決まっていません」と明記</strong>しています。断定ではなく、「こんな1日かもしれない」という目で読んでください。</p>
+        </div>
+
+        <h3 id="ichinichi-chars" style="margin-top:26px;">登場人物 ― あかりの家族</h3>
+        <div class="char-intro">
+          <div class="char-card reveal" style="border-top-color: var(--orange);">
+            <img class="char-icon" src="char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>道頓堀あかり<span class="char-ruby">どうとんぼり あかり</span></h3>
+              <p>気になったら何でも質問する女の子。</p>
+            </div>
+          </div>
+          <div class="char-card reveal" style="border-top-color: var(--blue);">
+            <img class="char-icon" src="char-shiori.jpg" alt="中之島しおりの顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>中之島しおり<span class="char-ruby">なかのしま しおり</span></h3>
+              <p>難しい話を短く整理してくれる。</p>
+            </div>
+          </div>
+          <div class="char-card reveal" style="border-top-color: #8e6cc8;">
+            <img class="char-icon" src="char-fumi.jpg" alt="道頓堀フミの顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>道頓堀フミ<span class="char-ruby">どうとんぼり ふみ</span></h3>
+              <p>あかりの祖母。暮らしの安心を見つめる。</p>
+            </div>
+          </div>
+          <div class="char-card reveal" style="border-top-color: #6b8e5a;">
+            <img class="char-icon" src="char-sei.jpg" alt="道頓堀清の顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>道頓堀清<span class="char-ruby">どうとんぼり きよし</span></h3>
+              <p>あかりの祖父。まちの昔と今を知る。</p>
+            </div>
+          </div>
+          <div class="char-card reveal" style="border-top-color: var(--pink, #d4698f);">
+            <img class="char-icon" src="char-yumi.jpg" alt="道頓堀由美の顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>道頓堀由美<span class="char-ruby">どうとんぼり ゆみ</span></h3>
+              <p>あかりの母。子育てと教育がテーマ。</p>
+            </div>
+          </div>
+          <div class="char-card reveal" style="border-top-color: var(--cyan, #2a9db8);">
+            <img class="char-icon" src="char-kenta.jpg" alt="道頓堀健太の顔イラスト" width="240" height="240" loading="lazy" />
+            <div>
+              <h3>道頓堀健太<span class="char-ruby">どうとんぼり けんた</span></h3>
+              <p>あかりの父。通勤と仕事、まちの将来がテーマ。</p>
+            </div>
           </div>
         </div>
-        <div class="sub-block">
-          <div class="sub-head">
-            <span class="sec-tag tag-green">MOVIE</span>
-            <h3 class="sub-title">動画は専用ページへ移りました</h3>
-            <p>自作動画と「とこカイ最新動画」は、専用ページ「動画」でどうぞ。<a href="video.html">動画へ行く →</a></p>
+
+        <h3 id="ichinichi-scenes" style="margin-top:30px;">1日のタイムライン ― 2031年の、ある一日</h3>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">6:30</div>
+          <div class="ic-body">
+            <h3>朝のごみ出し ― 由美</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene1.jpg" alt="イラスト：朝、集積所にごみ袋を出す由美" width="1600" height="900" loading="lazy" /></figure>
+            <p>由美がごみ袋を集積所へ持っていきます。収集の曜日も、袋の出し方のルールも、今のまま続く想定です。朝の風景は、2031年も変わりません。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：収集の曜日とルール</span><span class="ic-chip ic-diff">変わる：ごみ収集を担うのが、特別区になります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>ごみ収集のような身近なサービスは、特別区が担う設計です（協定書案）。詳しくは<a href="taian.html#claim-50">判定所「ごみ収集はどうなる？」</a>へ。</p>
           </div>
         </div>
-        <div class="sub-block">
-          <div class="sub-head">
-            <span class="sec-tag tag-green">GIF</span>
-            <h3 class="sub-title">図解GIFは専用ページへ移りました</h3>
-            <p>図解GIF（全86点）は、専用ページ「図解GIF」でどうぞ。<a href="gif.html">図解GIFへ行く →</a></p>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">7:30</div>
+          <div class="ic-body">
+            <h3>通勤・通学 ― 健太とあかり</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene2.jpg" alt="イラスト：駅のホームで電車を待つ健太とあかり" width="1600" height="900" loading="lazy" /></figure>
+            <p>健太は大阪メトロで通勤、あかりは学校へ。電車の運行も、通う学校の場所も、今のままです。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：大阪メトロの運行と学校の場所</span><span class="ic-chip ic-diff">変わる：小中学校の運営が、特別区になります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>大阪メトロは2018年に民営化された会社で、特別区になってもそのまま運行します。学校は、身近な教育として特別区が運営する設計です。身近なサービスが続く話は<a href="kawaranai.html">「変わらないこと」</a>にもまとめています。</p>
           </div>
         </div>
-        <div class="sub-block">
-          <div class="sub-head">
-            <span class="sec-tag tag-green">FAMILY</span>
-            <h3 class="sub-title">家族で話すネタ集は専用ページへ移りました</h3>
-            <p>世代ごとの「最初の一言」集は、専用ページ「家族で話すネタ集」でどうぞ。<a href="family.html">家族で話すネタ集へ行く →</a></p>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">8:30</div>
+          <div class="ic-body">
+            <h3>区役所の窓口で手続き ― フミ</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene3.jpg" alt="イラスト：区役所の窓口で職員に案内されるフミ" width="1600" height="900" loading="lazy" /></figure>
+            <p>フミが手続きのために区役所へ。窓口は今の区役所の建物のまま、地域自治区として残ります。手続きの流れも今のままです。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：窓口の場所と手続きの流れ</span><span class="ic-chip ic-diff">変わる：区のことを決める人（区長・区議会議員）を、選挙で選びます</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>今の24行政区は地域自治区として残り、窓口は現区役所のまま使う計画です（協定書案）。詳しくは<a href="qa.html#qa-93">Q&amp;A qa-93「本庁舎と窓口はどうなる？」</a>へ。</p>
           </div>
         </div>
-        <div class="gururin-spot" style="text-align:center"><button type="button" class="gururin-hidden" data-gururin-page="media" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
-</section>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">10:00</div>
+          <div class="ic-body">
+            <h3>保健センターで健診の相談 ― 清</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene4.jpg" alt="イラスト：保健センターで血圧を測ってもらう清" width="1600" height="900" loading="lazy" /></figure>
+            <p>清が健診の相談に保健センターへ。健康の相談窓口は、身近な区の仕事として続きます。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：保健センターの場所と相談の流れ</span><span class="ic-chip ic-diff">変わる：介護保険は、4つの特別区が共同で作る広域連合が担います</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>介護保険は「大阪特別区介護保険広域連合（仮称）」を作って、4区共同で実施する設計です（協定書案）。詳しくは<a href="qa.html#qa-107">Q&amp;A qa-107「保険料はバラバラになる？」</a>へ。</p>
+          </div>
+        </div>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">12:00</div>
+          <div class="ic-body">
+            <h3>給食の時間 ― あかり</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene5.jpg" alt="イラスト：教室で給食を食べるあかりたち" width="1600" height="900" loading="lazy" /></figure>
+            <p>あかりの学校では給食の時間です。給食費の無償化は、大阪市が続けてきた取り組みで、特別区になっても続く想定です。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：学校給食と、給食費の無償化</span><span class="ic-chip ic-diff">変わる：学校給食の運営が、特別区になります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>学校給食費の無償化は2020年に始まり、2023年に政令市で初めて恒久化されました（対象は約16万5,000人）。経緯は<a href="jisseki.html">「実績と課題」</a>にまとめています。</p>
+          </div>
+        </div>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">15:00</div>
+          <div class="ic-body">
+            <h3>図書館と公園 ― しおり</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene6.jpg" alt="イラスト：図書館で本を読むしおり。窓の外には公園の緑" width="1600" height="900" loading="lazy" /></figure>
+            <p>しおりは図書館で調べものをして、帰りに公園へ寄ります。図書館も公園も、区の施設として今の場所で続きます。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：図書館・公園の場所と使い方</span><span class="ic-chip ic-diff">変わる：図書館の運営が、特別区になります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>一方で、天王寺動物園や大阪市立美術館は地方独立行政法人の施設で、市の財産分けの対象ではありません。大きな施設の扱いは<a href="qa.html#qa-94">Q&amp;A qa-94「大きな施設はどうなる？」</a>へ。</p>
+          </div>
+        </div>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">17:00</div>
+          <div class="ic-body">
+            <h3>帰宅と、水道の請求 ― 健太</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene7.jpg" alt="イラスト：帰宅して、郵便受けの請求書の封筒を手に取る健太" width="1600" height="900" loading="lazy" /></figure>
+            <p>健太が帰宅すると、郵便受けに水道の請求書が届いていました。水道が使えることも、請求の仕組みも、今のままです。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：水道が使えることと請求の仕組み</span><span class="ic-chip ic-diff">変わる：上下水道は、広域の仕事として大阪府側に一本化される側になります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>水道は広域で担う設計です。なお、<strong>料金の決め方は、まだ決まっていません</strong>（準備期間に詰めていくことになります）。詳しくは<a href="taian.html#claim-49">判定所「水道の運営はどうなる？」</a>へ。</p>
+          </div>
+        </div>
+
+        <div class="ic-scene reveal">
+          <div class="ic-time">19:00</div>
+          <div class="ic-body">
+            <h3>夕食の食卓で ― 家族みんな</h3>
+            <figure class="ms-fig"><img src="ichinichi-scene8.jpg" alt="イラスト：夕食の食卓を囲む家族6人" width="1600" height="900" loading="lazy" /></figure>
+            <p>夕食の食卓で、今日の出来事を話す家族。「区長さん、近所の人らしいよ」――区のことを決める人が、ぐっと近くなる。それが、1日の終わりの実感です。</p>
+            <p class="ic-chips"><span class="ic-chip ic-same">変わらない：家族の暮らしそのもの</span><span class="ic-chip ic-diff">変わる：区長と区議会議員を、自分たちで選ぶようになります</span></p>
+            <p class="ms-konkyo"><strong>根拠メモ：</strong>特別区の区長と区議会議員は、住民が選挙で選ぶ公選です（協定書案）。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="ichinichi-video">
+        <div class="sec-head"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg></span><h2>動画でも見られます ― 105本目「特別区の1日」</h2></div>
+        <p class="sec-lead">このページの1日を、約2分の動画にまとめました。ナレーションは全編、標準語の丁寧語（です・ます調）です。字幕も付いています。</p>
+        <video controls preload="none" poster="video-ichinichi-poster.jpg" src="video-ichinichi.mp4" style="width:100%;border-radius:14px;background:#10241a">
+          <track kind="subtitles" src="sub-ichinichi.vtt" srclang="ja" label="日本語字幕" default>
+        </video>
+        <p style="margin-top:10px">動画の一覧は<a href="video.html#video-105">解説動画のページ（105本目）</a>から、音声だけなら<a href="radio.html">副首都ラジオ</a>でも聞けます。</p>
+      </section>
+      <section id="ichinichi-last">
+        <div class="ms-note reveal">
+          <p><strong>おわりに ― この1日は、まだ未来の話です。</strong>描いた1日が実現するかどうかは、2027年4月11日（予定）の住民投票で決まります。暮らしの細部は準備期間に詰めていくものも多く、このページの「想像」と実際の制度が違うところが出てくるかもしれません。そのときは、このページも直していきます。</p>
+          <p><a class="btn btn-ghost" href="vote.html">住民投票のページへ →</a>　<a class="btn btn-ghost" href="michinori.html">2031年までの道のり（年表）へ →</a></p>
+        </div>
+      </section>
+
+
 </main>
 <footer>
       <div class="wrap">
@@ -220,6 +387,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v21.20：サイトの構成を見直しました。使い方ガイド・ライブラリ・ぐるりんに聞くは、ヘッダー右上の小さなリンクに移しました。図解GIFと記者会見まとめはライブラリの中に収め、論点マップは「うそ？ほんと？判定所」の表示切替に統合しました。「わたしの区」ツールは「あなたの区・未来カルテ」へ、構想ページのロードマップ詳説は年表「2031年までの道のり」へ引っ越しし、移転案内だけだった旧ページ（media）は閉じました（隠れぐるりんは4コマ漫画のページへ移しています）。画面の左端から開く「ページ一覧」のサイドタブも追加しました。新コンテンツは、反実仮想シリーズ第2弾「うめきた編」の専用ページと、新ページ「特別区の1日 ― 2031年の家族の1日」、解説動画105本目「特別区の1日」（自作動画は全105本、副首都ラジオにも追加）、「数字で見る大阪」の「早わかり10」です。</li>
                                                 <li>2026年12月4日 ― v21.10：4コマ漫画に第213〜218話を追加しました（全218話。税金の「吸い上げ」／区の名前と東京／可決しても「大阪都」にならない理由／外国籍住民の投票権／横断検索の紹介／投票用紙の文言）。解説動画に103本目「特別区の名前は、東京と紛らわしくないですか？」・104本目「税金が府に吸い上げられて、他の市に使われるのでは？」を追加しました（自作動画は全104本、副首都ラジオにも追加）。ブログに第155〜157記事（ピクル制作114〜116）を追加しました（全140記事）。横断検索の対象も合わせて342件に更新しました。あわせて、訪問したときに「サイトの使い方」を案内する小さなポップアップを追加しました（「次回から表示しない」を選んだ端末では、以後は表示されません）。フッターの共有ボタンからXへ投稿するときに、ハッシュタグ（#大阪副首都構想 #都構想 #大阪）が付くようにしました。</li>
                                                 <li>2026年12月4日 ― v21.00：新ページ「もし、維新がいなかったら ― 大阪の『もう一つの予想図』」を「知る」に新設しました（仮定のシナリオとして、「維新がいなかった場合」の想定と「今の大阪」を7項目で対比。予想画像と対比図つき）。4コマ漫画に第207〜212話を追加しました（全212話。第212話は天王寺公園を舞台にした反実仮想の特集回です）。解説動画に100本目「『第1副首都』って、どういう意味ですか？」・101本目「可決されても、すぐには変わらないのですか？」・102本目「もし、維新がいなかったら」を追加しました（自作動画は全102本、副首都ラジオにも追加）。ブログに第152〜154記事（ピクル制作111〜113）を追加しました（全137記事）。</li>
                                                 <li>2026年12月4日 ― v20.90：横断検索のページを新設しました。Q&amp;A（全107項目）・判定所（全57件）・ブログ（全134記事）・用語集（全38語）を、言葉でまとめて探せます。全ページの「知る」の案内から辿れます。</li>
@@ -457,6 +625,7 @@
         <div class="image-credits">
           <h3>画像の出典・ライセンス</h3>
           <ul>
+            <li>「特別区の1日」の場面イラスト（全8点） ― このサイトのために作成したイラストです。写真ではありません。</li>
             <li>実績スライド「てんしば（天王寺公園）」の写真 ― 撮影：Mr.ちゅらさん／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
             <li>実績スライド「大阪公立大学」の写真 ― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
             <li>実績スライド「Osaka Metro（地下鉄の民営化）」の写真 ― 撮影：Tokumeigakarinoaoshima／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
@@ -529,7 +698,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v21.10</p>
+        <p class="version">バージョン v21.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -608,460 +777,7 @@
         pinToVisibleArea();
       })();
     </script>
-
-<script>
-      /* ========= v3.13：カード形式セクションのビューア統一＋項目ごとのシェア =========
-         （v3.42／v3.43で、ビューア式からアコーディオン式へ変更：
-          タイトルボタンのすぐ下に、その項目がその場で開きます）
-         Q&A・ビジョン・ギャラリー・世代別・家族ネタ・プロジェクトが対象です。
-         タイトルボタンは常に表示し、内容（本文・画像・リンク）は一切減らしません。
-         項目ごとの共有リンク（#qa-1 など）で開かれたときは、その項目を開いて表示します。
-         実績カードのように横並びのままが読みやすいものは、並びを変えずシェアだけ付けます。 */
-      (function () {
-        if (typeof contentPostText !== 'function' || typeof makeIgTextButton !== 'function') return;
-
-        /* Q&A画像カード（応援ツールのQ&Aカード作成機と同じ描き方） */
-        function qaCardBlob(idx, cb) {
-          var item = (window.QA_CARDS || [])[idx];
-          if (!item || typeof imgFitWrap !== 'function' || typeof IMG_DEEP === 'undefined') { cb(null); return; }
-          var canvas = document.createElement('canvas');
-          canvas.width = 1200; canvas.height = 630;
-          var ctx = canvas.getContext('2d');
-          var W = 1200, H = 630;
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-          var qaHasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, window.__qacardBgState, W, H);
-          ctx.fillStyle = IMG_DEEP; ctx.fillRect(0, 0, W, 92);
-          ctx.fillStyle = IMG_VIVID; ctx.fillRect(0, 92, W, 7);
-          if (qaHasBg && typeof cardPanel === 'function') cardPanel(ctx, 32, 115, W - 64, H - 115 - 16);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 34px ' + IMG_HEAD_FONT;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-          ctx.fillText('よくある質問と答え（Q&A）', 48, 60);
-          ctx.textAlign = 'right';
-          ctx.font = '700 24px ' + IMG_BODY_FONT;
-          ctx.fillText('大阪副首都構想', W - 48, 58);
-          ctx.textAlign = 'left';
-          var qFit = imgFitWrap(ctx, item.q, '800', IMG_HEAD_FONT, W - 96, 130, 42, 28, 1.35);
-          ctx.fillStyle = IMG_DEEP;
-          ctx.font = '800 ' + qFit.size + 'px ' + IMG_HEAD_FONT;
-          var y = 99 + 56;
-          qFit.lines.forEach(function (ln) { ctx.fillText(ln, 48, y); y += qFit.size * 1.35; });
-          y += 18;
-          var aFit = imgFitWrap(ctx, item.a, '400', IMG_BODY_FONT, W - 96, H - y - 84, 31, 22, 1.65);
-          ctx.fillStyle = IMG_INK;
-          ctx.font = '400 ' + aFit.size + 'px ' + IMG_BODY_FONT;
-          aFit.lines.forEach(function (ln) { ctx.fillText(ln, 48, y); y += aFit.size * 1.65; });
-          ctx.fillStyle = '#46523c';
-          ctx.font = '700 22px ' + IMG_BODY_FONT;
-          ctx.fillText('大阪副首都構想 応援サイト（非公式）', 48, H - 30);
-          imgNote(ctx, W, H, true);
-          if (canvas.toBlob) canvas.toBlob(function (b) { cb(b); }, 'image/png');
-          else cb(null);
-        }
-
-        function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
-        function short(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; }
-
-        var viewerByCardId = {};
-
-        function addShare(card, idx, cfg) {
-          if (!cfg.share || !card.id || card.querySelector('.viewer-actions')) return;
-          var url = ITEM_SHARE_BASE + '#' + card.id;
-          var text = contentPostText(cfg.kind, cfg.intro(card, idx), url);
-          var row = document.createElement('div');
-          row.className = 'item-actions viewer-actions';
-          var xa = document.createElement('a');
-          xa.className = 'share-btn x';
-          xa.target = '_blank'; xa.rel = 'noopener';
-          xa.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
-          xa.innerHTML = ICON_X + '<span>Xでシェア</span>';
-          if (cfg.ig !== 'qa') row.appendChild(xa);
-          if (cfg.ig === 'qa') {
-            row.appendChild(makeXFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
-            row.appendChild(makeIgFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
-            row.appendChild(makeTtFileButton(function (cb) { qaCardBlob(idx, cb); }, 'osaka-fukushuto-qa-card.png', text, row));
-          } else if (cfg.ig === 'image') {
-            var img = card.querySelector('img');
-            if (img) {
-              var src = img.getAttribute('src');
-              row.appendChild(makeIgFileButton(function (cb) { urlBlob(src, cb); }, 'osaka-fukushuto-gallery.png', text, row));
-              row.appendChild(makeTtFileButton(function (cb) { urlBlob(src, cb); }, 'osaka-fukushuto-gallery.png', text, row));
-            } else {
-              row.appendChild(makeIgTextButton(text, row));
-              row.appendChild(makeTtTextButton(text, row));
-            }
-          } else {
-            row.appendChild(makeIgTextButton(text, row));
-            row.appendChild(makeTtTextButton(text, row));
-          }
-          row.appendChild(makeCaptionCopyButton(text));
-          card.appendChild(row);
-        }
-
-        /* v3.42／v3.43：ビューア式（タイトル一覧＋離れた単一ビューア）を廃し、
-           アコーディオン式に変更。各項目のタイトルボタンを、その項目の
-           カードの真上に置き、押すとカードがボタンのすぐ下にその場で開きます。
-           リンク経由の select() は従来どおり「その項目を開く」動作です。 */
-        function buildViewer(cfg) {
-          var sec = document.getElementById(cfg.section);
-          if (!sec) return;
-          var cards = Array.prototype.slice.call(sec.querySelectorAll(cfg.cardSel));
-          if (!cards.length) return;
-          var tabs = [];
-          function setCardOpen(i, open) {
-            var c = cards[i];
-            if (!c) return;
-            c.hidden = !open;
-            c.classList.toggle('is-selected', open);
-            if (tabs[i]) {
-              tabs[i].setAttribute('aria-pressed', open ? 'true' : 'false');
-              tabs[i].setAttribute('aria-expanded', open ? 'true' : 'false');
-            }
-          }
-          var api = {
-            select: function (idx, scroll) {
-              cards.forEach(function (c, i) {
-                c.classList.add('viewer-card');
-                if (cfg.tabs) setCardOpen(i, i === idx);
-              });
-              if (scroll && cards[idx]) {
-                var target = tabs[idx] || cards[idx];
-                target.scrollIntoView({ block: 'start' });
-              }
-            },
-            toggle: function (idx) {
-              var isOpen = cards[idx] && !cards[idx].hidden;
-              cards.forEach(function (c, i) { if (cfg.tabs) setCardOpen(i, i === idx ? !isOpen : false); });
-            },
-            setOpen: setCardOpen
-          };
-          cards.forEach(function (card, i) {
-            addShare(card, i, cfg);
-            if (card.id) viewerByCardId[card.id] = { api: api, idx: i };
-            if (!cfg.tabs) return;
-            card.classList.add('viewer-card');
-            var host = card.parentElement;
-            if (host) host.classList.add('acc-list');
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'manga-tab viewer-tab acc-tab';
-            b.setAttribute('aria-pressed', 'false');
-            b.setAttribute('aria-expanded', 'false');
-            var strong = document.createElement('strong');
-            strong.textContent = cfg.title(card, i);
-            b.appendChild(strong);
-            if (cfg.tabSub) {
-              var span = document.createElement('span');
-              span.textContent = cfg.tabSub(i);
-              b.appendChild(span);
-            }
-            var chev = document.createElement('span');
-            chev.className = 'acc-chevron';
-            chev.setAttribute('aria-hidden', 'true');
-            chev.textContent = '▼';
-            b.appendChild(chev);
-            b.addEventListener('click', function () { api.toggle(i); });
-            if (host) host.insertBefore(b, card);
-            tabs.push(b);
-            card.hidden = true;
-            /* フィルタ等から参照できるよう、ボタンと組で持つ */
-            card.__accTab = b;
-            b.__accCard = card;
-          });
-        }
-
-        function qaTitle(card) {
-          var h = card.querySelector('h3');
-          return txt(h).replace(/^質問\s*/, '');
-        }
-
-        var CONFIGS = [
-          { section: 'qa', cardSel: '.qa-card', tabs: true, share: true, kind: 'qa', ig: 'qa',
-            label: 'Q&Aのタイトル一覧', tabSub: function (i) { return 'Q&A その' + (i + 1); },
-            title: qaTitle,
-            intro: function (card) {
-              var s = card.querySelector('.qa-answer strong');
-              return qaTitle(card) + ' ― ' + txt(s);
-            } },
-          { section: 'family', cardSel: '.family-card', tabs: true, share: false,
-            label: '家族で話すネタのタイトル一覧',
-            title: function (card) { return txt(card.querySelector('h3')); } },
-          { section: 'vision', cardSel: '.vision', tabs: true, share: true, kind: 'vision', ig: 'text',
-            label: 'ビジョンのタイトル一覧',
-            title: function (card) { return txt(card.querySelector('.vision-head h3')); },
-            intro: function (card) {
-              var h = card.querySelector('.vision-head h3');
-              var p = card.querySelector('.vitem p');
-              return txt(h) + ' ― ' + txt(p);
-            } },
-          { section: 'gallery', cardSel: '.gallery-card', tabs: true, share: true, kind: 'gallery', ig: 'image',
-            label: 'ギャラリーのタイトル一覧',
-            title: function (card) {
-              var s = card.querySelector('figcaption strong');
-              return txt(s) || txt(card.querySelector('figcaption'));
-            },
-            intro: function (card) { return short(txt(card.querySelector('figcaption')), 110); } },
-          { section: 'generations', cardSel: '.gen-card', tabs: true, share: true, kind: 'generation', ig: 'text',
-            label: '世代別のタイトル一覧',
-            title: function (card) { return txt(card.querySelector('h3')); },
-            intro: function (card) {
-              var li = card.querySelector('li');
-              return txt(card.querySelector('h3')) + ' ― ' + short(txt(li), 90);
-            } },
-          { section: 'projects', cardSel: '.official-card', tabs: true, share: true, kind: 'project', ig: 'text',
-            label: 'プロジェクトのタイトル一覧',
-            title: function (card) { return txt(card.querySelector('h3')).replace(/\s*PDF\s*$/, ''); },
-            intro: function (card) {
-              var p = card.querySelector('p');
-              return txt(card.querySelector('h3')).replace(/\s*PDF\s*$/, '') + ' ― ' + short(txt(p), 90);
-            } },
-          { section: 'jisseki', cardSel: '.reform-card', tabs: false, share: true, kind: 'jisseki', ig: 'text',
-            intro: function (card) {
-              var li = card.querySelector('li');
-              return txt(card.querySelector('h4')) + ' ― ' + short(txt(li), 90);
-            } },
-          { section: 'jisseki', cardSel: '.legacy-card', tabs: false, share: true, kind: 'jisseki', ig: 'text',
-            intro: function (card) {
-              var items = Array.prototype.slice.call(card.querySelectorAll('.legacy-list li')).slice(0, 3).map(function (li) { return txt(li); });
-              return txt(card.querySelector('h4')) + ' ― ' + items.join('／');
-            } }
-        ];
-        CONFIGS.forEach(buildViewer);
-
-        function selectById(id, scroll) {
-          var v = viewerByCardId[id];
-          if (!v) return false;
-          v.api.select(v.idx, scroll);
-          return true;
-        }
-        window.__selectViewerItem = selectById;
-
-        /* サイト内検索・目次など、openSectionById 経由の移動でも項目を選ぶ */
-        if (typeof window.openSectionById === 'function') {
-          var origOpen = window.openSectionById;
-          window.openSectionById = function (id) {
-            origOpen(id);
-            if (selectById(id, false)) {
-              var el = document.getElementById(id);
-              if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 90);
-            }
-          };
-        }
-        document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-          if (!a) return;
-          var id = (a.getAttribute('href') || '').slice(1);
-          if (id && viewerByCardId[id]) setTimeout(function () { selectById(id, true); }, 40);
-        });
-        var h = window.location.hash ? window.location.hash.slice(1) : '';
-        if (h && viewerByCardId[h]) {
-          selectById(h, false);
-          setTimeout(function () {
-            var el = document.getElementById(h);
-            if (el) el.scrollIntoView({ block: 'start' });
-          }, 160);
-        }
-      })();
-    </script>
-<script>
-      /* ========= v3.33：ページの最初へ勝手に戻ってしまう不具合の対策 =========
-         原因は2つありました。
-         1) ページ内リンク（#…）をブラウザ標準のジャンプに任せていたこと。
-            閉じたセクションの中や、ビューアで非表示になっている項目への
-            リンク（チャットの「詳しくは」リンクなど）は、対象が画面に
-            出ていない状態で標準ジャンプが走り、スマホのWebViewでは
-            ページの先頭へ戻ってしまいました。href="#" の保存リンクも同様です。
-            → リンクは標準ジャンプを止め、先に対象を開いてから移動します。
-         2) ページが再読み込みされると、読んでいた位置が失われていたこと。
-            → 読んでいた位置をこのタブのセッション内だけに控え、
-               ハッシュなしで開かれたときは、その位置へ戻します。 */
-      (function () {
-        function openTarget(id) {
-          var el = document.getElementById(id);
-          if (!el) return null;
-          if (typeof window.openSectionById === 'function') {
-            try { window.openSectionById(id); } catch (e) {}
-          }
-          if (typeof window.__selectViewerItem === 'function') {
-            try { window.__selectViewerItem(id, false); } catch (e) {}
-          }
-          return document.getElementById(id) || el;
-        }
-        document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-          if (!a) return;
-          var href = a.getAttribute('href') || '';
-          if (href === '#') { e.preventDefault(); return; }
-          var id = href.slice(1);
-          if (!id) { e.preventDefault(); return; }
-          var el = openTarget(id);
-          e.preventDefault();
-          if (!el) return;
-          try { history.pushState(null, '', '#' + id); } catch (err) {}
-          setTimeout(function () {
-            var t = document.getElementById(id) || el;
-            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 80);
-        }, false);
-
-        /* 読んでいる位置の控え（このタブのセッション内のみ・個人情報は含みません） */
-        var KEY = 'fukushuto-scroll-v1-media';
-        var store = null;
-        try { store = window.sessionStorage; } catch (e) { store = null; }
-        if (store) {
-          var userMoved = false;
-          ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
-            window.addEventListener(ev, function () { userMoved = true; }, { passive: true });
-          });
-          var saveTimer = null;
-          function save() {
-            try { store.setItem(KEY, String(window.scrollY || window.pageYOffset || 0)); } catch (e) {}
-          }
-          window.addEventListener('scroll', function () {
-            if (saveTimer) return;
-            saveTimer = setTimeout(function () { saveTimer = null; save(); }, 200);
-          }, { passive: true });
-          window.addEventListener('pagehide', save);
-          if (!window.location.hash) {
-            var saved = 0;
-            try { saved = parseInt(store.getItem(KEY) || '0', 10) || 0; } catch (e) {}
-            if (saved > 0) {
-              window.scrollTo(0, saved);
-              window.addEventListener('load', function () {
-                if (!userMoved) window.scrollTo(0, saved);
-              });
-            }
-          }
-        }
-      })();
-    </script>
-<script>
-/* 「このページの内容」：今見ている見出しをハイライト（v3.67・固定バーではなく目次内の目印） */
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a[href^="#"]:not([data-qa-theme])'));
-  if (!links.length) return;
-  var items = [];
-  links.forEach(function (a) {
-    var el = document.getElementById(a.getAttribute('href').slice(1));
-    if (el) items.push({ a: a, el: el });
-  });
-  if (!items.length) return;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var limit = window.innerHeight * 0.4, current = null;
-    for (var i = 0; i < items.length; i++) {
-      var el = items[i].el;
-      if (!el.getClientRects().length) continue;
-      if (el.getBoundingClientRect().top <= limit) current = items[i];
-    }
-    items.forEach(function (it) {
-      var on = it === current;
-      it.a.classList.toggle('is-current', on);
-      if (on) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current');
-    });
-  }
-  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  document.addEventListener('click', function () { setTimeout(update, 400); });
-  update();
-})();
-</script>
-<script>
-/* ========= とこカイ最新動画（v3.71） =========
-   チャンネル「とこカイ」（@tokousou2027）の「アップロード済み動画」プレイリストを
-   埋め込むので、サイトを編集しなくても常に新しい順に並びます。
-   ページを開いただけでは動画を読み込まず、サムネイルをタップしたときに初めて
-   youtube-nocookie の iframe を読み込みます。読み込んだ動画は音声ありで
-   自動再生します（埋め込みURLに mute=0 を明示し、ミュート指定は入れていません）。 */
-(function () {
-  var btn = document.getElementById('tokokai-play');
-  var facade = document.getElementById('tokokai-facade');
-  if (!btn || !facade) return;
-  btn.addEventListener('click', function () {
-    var wrap = document.createElement('div');
-    wrap.className = 'tokokai-frame';
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UU3Zs99RjGYDcNsyD-qRONXA&autoplay=1&rel=0&mute=0';
-    f.title = 'とこカイ最新動画（YouTube）';
-    f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share');
-    f.setAttribute('allowfullscreen', '');
-    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    wrap.appendChild(f);
-    facade.replaceChildren(wrap);
-  });
-})();
-</script>
-<script>
-/* ========= 内部リンクの開閉連動（v3.71で強化） =========
-   目次・カード・ボタンなどのページ内リンク（#…）を押したとき、
-   リンク先が閉じたセクション／道具／項目の中にあれば、先に開いてから移動します。
-   開いた直後はレイアウトが動き続けるため、タイミングをずらして数回、
-   対象の位置へ合わせ直します（実機で「開くのに飛ばない」ことがあった対策）。
-   ページを開いたときに #… が付いていた場合も、同じ手順で開いて移動します。 */
-(function () {
-  function openTarget(el) {
-    if (!el) return;
-    var sec = el.tagName === 'SECTION' ? el : (el.closest ? el.closest('section') : null);
-    if (sec) {
-      var panel = sec.querySelector('.acc-panel');
-      if (panel && panel.hidden) {
-        var btn = sec.querySelector('.acc-toggle');
-        if (btn) btn.click();
-      }
-    }
-    var fold = el.classList && el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
-    if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
-    if (el.id && typeof window.__selectViewerItem === 'function') {
-      try { window.__selectViewerItem(el.id, false); } catch (e) {}
-    }
-    if (el.tagName === 'BUTTON' && el.classList && (el.classList.contains('manga-tab') || el.classList.contains('video-tab') || el.classList.contains('gif-tab'))) el.click();
-  }
-  function scrollToEl(el) {
-    if (!el) return;
-    try { el.scrollIntoView({ block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.length < 2) return;
-    var id = href.slice(1);
-    var el = document.getElementById(id);
-    if (!el) return;
-    openTarget(el);
-    [150, 450, 900].forEach(function (ms) {
-      setTimeout(function () {
-        var t = document.getElementById(id) || el;
-        if (!t || !t.getClientRects().length) return;
-        var r = t.getBoundingClientRect();
-        if (r.top < -120 || r.top > window.innerHeight * 0.6) scrollToEl(t);
-      }, ms);
-    });
-  }, false);
-  if (window.location.hash) {
-    var h = window.location.hash.slice(1);
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        var el = document.getElementById(h);
-        if (el) { openTarget(el); scrollToEl(el); }
-      }, 350);
-    });
-  }
-})();
-</script>
-<script>
-/* 動画は再生が始まったら音声ありにする（v3.72）：
-   どの動画も、再生が始まった時点でミュート指定が残っていれば外します
-   （一時停止のためのタップなど、再生開始以外の操作では音声状態を変えません）。
-   トップの公式動画ヒーローだけは自動再生まわりの専用処理があるため対象外です。 */
-document.addEventListener('play', function (e) {
-  var v = e.target;
-  if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
-}, true);
-</script>
-<script src="seasonal.js?v=2110"></script>
-<script src="enhance.js?v=2110"></script>
+<script src="seasonal.js?v=2120"></script>
+<script src="enhance.js?v=2120"></script>
 </body>
 </html>
