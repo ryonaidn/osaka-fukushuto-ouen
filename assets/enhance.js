@@ -1278,7 +1278,7 @@
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var GROUPS = [
     ["📚 知る", [["index.html", "🏠 トップ"], ["concept.html", "📘 構想の中身・ヒストリー"], ["jisseki.html", "📊 実績と課題"], ["kawaranai.html", "🏡 変わらないこと・わたしの区"], ["vision.html", "🔭 ビジョン・未来・世代"], ["news.html", "📰 ニュース"], ["numbers.html", "🔢 数字で見る大阪"], ["kyotei.html", "📜 協定書案の読み解き"], ["blog.html", "✏️ ブログ"], ["myward.html", "📍 あなたの区"], ["video.html", "🎬 動画"], ["radio.html", "📻 副首都ラジオ"], ["shindan.html", "🧭 関心別診断"], ["hikaku.html", "↔️ 比べてみる"], ["michinori.html", "🗓️ 2031年までの道のり"], ["ichinichi.html", "🌅 特別区の1日"], ["search.html", "🔍 横断検索"], ["moshi.html", "🕰️ もし、維新がいなかったら"], ["moshi2.html", "🕰️ もし、維新がいなかったら 第2弾"], ["tohyo-no-ato.html", "🔀 投票のあと"]]],
-    ["❓ 疑問に答える", [["qa.html", "💬 チャット・Q&A"], ["taian.html", "⚖️ うそ？ほんと？判定所"], ["taian.html#taian-map", "🗺️ 論点マップ"]]],
+    ["❓ 疑問に答える", [["qa.html", "💬 チャット・Q&A"], ["taian.html", "⚖️ うそ？ほんと？判定所"], ["ronten.html", "🗺️ 論点マップ"]]],
     ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
     ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"]]],
     ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
@@ -1287,8 +1287,7 @@
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
      全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
-     論点マップ＝taian.html#taian-map を含む。ronten.html は転送ページのため
-     論点マップのリンクで代表させる）に加え、応援ツールは本体の道具と、
+     論点マップ＝ronten.html を含む）に加え、応援ツールは本体の道具と、
      v21.50 で #tools-more へ移した9件まで、個別アンカーで記載する（全59リンク）。
      補助リンク（使い方／ライブラリ／ぐるりんに聞く）は従来どおり上部のピル。 */
   var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['gururin-chat.html', '💬 ぐるりんに聞く']];

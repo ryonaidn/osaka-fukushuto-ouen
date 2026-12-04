@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2250" />
+    <link rel="stylesheet" href="site.css?v=2260" />
       
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -150,6 +150,7 @@
           <span class="nav-group-label">疑問に答える</span>
           <a class="navlink nav-qa navlink-qa" href="qa.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3c-.9.4-1.3 1-1.3 1.9"/><path d="M12.2 16.9h.01"/></svg></span>チャット・Q&amp;A</a>
           <a class="navlink nav-taian" href="taian.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.8v3.7M12 17.5v3.7M2.8 12h3.7M17.5 12h3.7"/></svg></span>うそ？ほんと？判定所</a>
+          <a class="navlink nav-ronten" href="ronten.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>論点マップ</a>
         </div>
         <div class="nav-group nav-group-fun">
           <span class="nav-group-label">楽しむ</span>
@@ -204,12 +205,12 @@
 
         <div class="gen-themes" id="taian-view-toggle" role="group" aria-label="判定所の見方を切り替える" style="margin:0 0 14px;">
           <button type="button" class="gen-theme" id="taian-view-list" aria-pressed="true">主張から探す（一覧）</button>
-          <button type="button" class="gen-theme" id="taian-view-map" aria-pressed="false">論点マップ（テーマ別に見る）</button>
+          <a class="gen-theme" href="ronten.html" style="text-decoration:none;">論点マップ（テーマ別に見る）</a>
         </div>
         <div class="tool-block reveal" id="tool-myth">
           <h3>主張から探す <span class="new-badge">全47件</span></h3>
           <p>SNSなどで見かける主張に、事実で答えるための道具です。相手を言い負かすためではなく、読んだ人が判断できるように、根拠とあわせて短く説明します。よくある主張への説明文・根拠・図解を用意しました。画像カード作りは、この下にあります。</p>
-          <p>テーマ別に主張と答えを見渡したいときは → <a href="#taian-map" id="taian-map-link"><strong>論点マップ</strong></a>（全57件をテーマ別に並べています）。気になった主張は「☆ お気に入り」で<a href="memo.html">わたしの投票メモ</a>に残せます。</p>
+          <p>テーマ別に主張と答えを見渡したいときは → <a href="ronten.html"><strong>論点マップ</strong></a>（全57件をテーマ別に並べています）。気になった主張は「☆ お気に入り」で<a href="memo.html">わたしの投票メモ</a>に残せます。</p>
           <p class="tool-howto">使い方（主張から探す）：①気になる主張を選ぶ（キーワード検索もできます）　②説明文・根拠・図解や動画がその場に表示されます　③「文をコピー」「Xで投稿する」で、そのまま発信できます</p>
           <div class="form-row">
             <label>キーワードで探す
@@ -408,416 +409,11 @@
           </div>
         </div>
               </div><!-- /#tool-myth -->
-              <style>
-                #taian-map .rm-t1 { --tc: #00582f; }
-                #taian-map .rm-t2 { --tc: #a86e00; }
-                #taian-map .rm-t3 { --tc: #0e7c86; }
-                #taian-map .rm-t4 { --tc: #6d4fa1; }
-                #taian-map .rm-t5 { --tc: #2563a8; }
-                #taian-map .rm-t6 { --tc: #b5502f; }
-                #taian-map .rm-board { background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; margin: 18px 0 10px; }
-                #taian-map .rm-board-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 1.05rem; }
-                #taian-map .rm-board-total { background: #00582f; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; white-space: nowrap; }
-                #taian-map .rm-board-lead { margin: 8px 0 0; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
-                #taian-map .rm-board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
-                @media (max-width: 900px) { #taian-map .rm-board-grid { grid-template-columns: 1fr 1fr; } }
-                @media (max-width: 560px) { #taian-map .rm-board-grid { grid-template-columns: 1fr; } }
-                #taian-map .rm-block { display: block; background: var(--surface); border: 2px solid var(--tc); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
-                #taian-map .rm-block-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--tc); color: #fff; font-weight: 800; padding: 10px 14px; }
-                #taian-map .rm-block-count { background: rgba(255, 255, 255, .25); border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 800; white-space: nowrap; }
-                #taian-map .rm-block-body { display: block; padding: 12px 14px; }
-                #taian-map .rm-block-desc { display: block; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
-                #taian-map .rm-block-go { display: block; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--blue); }
-                #taian-map .rm-theme { margin-top: 38px; }
-                #taian-map .rm-theme h3 { background: var(--tc); color: #fff; border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; scroll-margin-top: 96px; }
-                #taian-map .rm-theme > p { margin: 0 0 6px; line-height: 1.65; }
-                #taian-map .rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 8px; }
-                @media (max-width: 720px) { #taian-map .rm-grid { grid-template-columns: 1fr; } }
-                #taian-map .rm-card { background: var(--surface); border: 1.5px solid var(--line); border-left: 6px solid var(--tc, var(--line)); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
-                #taian-map .rm-claim { margin: 0; font-weight: 800; }
-                #taian-map .rm-reply { margin: 8px 0 0; font-size: .92rem; line-height: 1.65; }
-                #taian-map .rm-links { margin: 10px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; font-weight: 700; }
-              </style>
-              <div id="taian-map" hidden>
-
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-blue">MAP</span>
-          <h2>論点マップ ― 主張と答えを、見渡す</h2>
-          <p>大阪副首都構想をめぐって、どんな論点があるのかを全体で見渡せる地図です。テーマごとに、<strong>反対側の主張</strong>と<strong>応援側の答え（要約）</strong>を並べ、詳しく読める判定所・Q&amp;Aへのリンクを付けました（全57件）。答えの全文と根拠の要点は、判定所の各項目にあります。</p>
-          <p class="note-small">このページの主張と答えは、<a href="#taian">うそ？ほんと？判定所</a>の収録内容をそのままテーマ別に並べ替えたものです。数字は判定所・Q&amp;Aで裏取りしたものだけを使っています。</p>
-        </div>
-                <div class="rm-board" aria-label="論点マップ全体図">
-          <p class="rm-board-title"><span>🗺️ 全体マップ ― 6つのテーマ</span><span class="rm-board-total">全57件</span></p>
-          <p class="rm-board-lead">論点は、大きく6つのテーマに分かれます。気になるテーマのブロックを選ぶと、そのテーマの主張と答えへ進めます。</p>
-          <div class="rm-board-grid">
-          <a class="rm-block rm-t1" href="#ronten-t1">
-            <span class="rm-block-head">制度の仕組み<span class="rm-block-count">15件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">府と市の役割分担、二重行政、対案とされる進め方など、仕組みそのものをめぐる論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          <a class="rm-block rm-t2" href="#ronten-t2">
-            <span class="rm-block-head">お金と財政<span class="rm-block-count">11件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">移行コスト、税金の配り方、財産と借金など、お金をめぐる論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          <a class="rm-block rm-t3" href="#ronten-t3">
-            <span class="rm-block-head">暮らしとサービス<span class="rm-block-count">10件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">窓口・施設・料金など、日々の暮らしに近い論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          <a class="rm-block rm-t4" href="#ronten-t4">
-            <span class="rm-block-head">人と組織<span class="rm-block-count">8件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">議員・職員・区長など、人と組織をめぐる論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          <a class="rm-block rm-t5" href="#ronten-t5">
-            <span class="rm-block-head">投票と決め方<span class="rm-block-count">9件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">住民投票の進め方や、過去の経緯をめぐる論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          <a class="rm-block rm-t6" href="#ronten-t6">
-            <span class="rm-block-head">まち・防災・将来<span class="rm-block-count">4件</span></span>
-            <span class="rm-block-body">
-              <span class="rm-block-desc">防災、IR・万博、まちの将来をめぐる論点です。</span>
-              <span class="rm-block-go">このテーマの主張を見る →</span>
-            </span>
-          </a>
-          </div>
-        </div>
-        <section class="rm-theme rm-t1">
-        <h3 id="ronten-t1">制度の仕組み（15件）</h3>
-        <p>府と市の役割分担、二重行政、対案とされる進め方など、仕組みそのものをめぐる論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「政令市と知事も同じ。特別市になっても何も変わらない」</p>
-            <p class="rm-reply">政令市は広域の権限も持つので、府と役割が重なります。その結果が、WTCとりんくうゲートタワーの高さ競争や、なにわ筋線の長年の停滞です。</p>
-            <p class="rm-links"><a href="#claim-1">判定所で詳しく</a><a href="qa.html#qa-71">Q&amp;A qa-71</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「バーチャル大阪都（今の府市連携）で十分では」</p>
-            <p class="rm-reply">今の府市連携で成果が出ていること自体は事実です。ただ、その連携は知事と市長が同じ方向を向いているという人の組み合わせに支えられた運用で、法的な裏付けのある制度ではありません。</p>
-            <p class="rm-links"><a href="#claim-10">判定所で詳しく</a><a href="qa.html#qa-92">Q&amp;A qa-92</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「連携協約の方が『早い・安い・うまい』と聞いた」</p>
-            <p class="rm-reply">連携協約ルートは効力発生が2028年4月ごろの想定で、特別区ルートより早いのは事実です。ただ、副首都の指定に先着順や数の上限はなく、同時指定も想定されています。</p>
-            <p class="rm-links"><a href="#claim-11">判定所で詳しく</a><a href="qa.html#qa-105">Q&amp;A qa-105</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区だと副首都の効力発生が2031年で遅すぎるのでは」</p>
-            <p class="rm-reply">特別区ルートでは効力発生が2031年1月1日になり、集中推進期間の残りが約3か月という計算は事実です。ただし、期間が終わっても指定は失効しません。</p>
-            <p class="rm-links"><a href="#claim-12">判定所で詳しく</a><a href="qa.html#qa-91">Q&amp;A qa-91</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「二重行政は連携でもう解消されているのでは」</p>
-            <p class="rm-reply">連携で重なりの整理が進んだ部分があるのは事実です。ただ、それは制度として解消されたのではなく、今の知事と市長が同じ方向を向いている間、運用で抑えられている状態です。</p>
-            <p class="rm-links"><a href="#claim-14">判定所で詳しく</a><a href="qa.html#qa-69">Q&amp;A qa-69</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「同じ政党の人が知事・市長なら、問題ないのでは」</p>
-            <p class="rm-reply">人同士の仲の良さに頼る解決は、長続きしません。今うまくいっているのは知事と市長が協力できているからで、意見がぶつかれば二重行政が表に出てしまいます。</p>
-            <p class="rm-links"><a href="#claim-15">判定所で詳しく</a><a href="qa.html#qa-1">Q&amp;A qa-1</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「堺市も政令市なのに、なぜ堺市は問題にならないの？」</p>
-            <p class="rm-reply">論点は政令市かどうかではなく、府庁所在地で府の3分の1を占める大阪市が広域権限を持ち、府と重なることです。高さ競争やなにわ筋線の停滞はその弊害。</p>
-            <p class="rm-links"><a href="#claim-32">判定所で詳しく</a><a href="qa.html#qa-39">Q&amp;A qa-39</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「住民に近いところは大阪府域ではないのでは？特別区長は、何をするの？」</p>
-            <p class="rm-reply">『住民に近いところ』は地理の話ではなく、仕事の性質の話です。福祉・子育て・教育・ごみ・窓口など日々の暮らしの仕事が住民に近い行政で、特別区長が担います。</p>
-            <p class="rm-links"><a href="#claim-34">判定所で詳しく</a><a href="qa.html#qa-10">Q&amp;A qa-10</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「区長に権限が残るなら、二重行政も残るのでは？区長と知事で対立するのでは？」</p>
-            <p class="rm-reply">二重行政とは、同じ仕事を府と市が両方やることです。特別区では仕事そのものを分けます。</p>
-            <p class="rm-links"><a href="#claim-35">判定所で詳しく</a><a href="qa.html#qa-13">Q&amp;A qa-13</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「府と特別区の二重行政に置き換わるだけで、税金の使い道を区が独自に決められなくなり、住民自治が後退するのでは」</p>
-            <p class="rm-reply">仕事の分け方は、協定書案で先に決められています。広域の仕事は大阪府、住民に身近な仕事は特別区と、担当そのものを分けるので、同じ仕事を2つの役所が持つ今の形とは異なります。</p>
-            <p class="rm-links"><a href="#claim-39">判定所で詳しく</a><a href="qa.html#qa-13">Q&amp;A qa-13</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「副首都の指定だけなら連携協約で十分では？大阪市を残す連携協約が、構想への対案になるのでは」</p>
-            <p class="rm-reply">連携協約は、副首都の指定を受けるための手続きの一つで、構想そのものへの『対案』という位置づけではありません。問われているのは、指定を受けた後の体制が続くかどうかです。</p>
-            <p class="rm-links"><a href="#claim-40">判定所で詳しく</a><a href="qa.html#qa-105">Q&amp;A qa-105</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「経済発展が目的なら、副首都より地域未来戦略を重視すべきでは」</p>
-            <p class="rm-reply">比べる土俵が違う話です。国の「基本的考え方」（2026年11月27日決定）は、副首都の機能を十分に発揮させるための施策として、地域未来戦略そのものを挙げています。</p>
-            <p class="rm-links"><a href="#claim-41">判定所で詳しく</a><a href="qa.html#qa-49">Q&amp;A qa-49</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「都構想ではなく、道州制こそ本筋では？道州制で十分では」</p>
-            <p class="rm-reply">道州制は、都道府県を廃止して、その区域を越える「道・州」を置く、国全体の制度の作り替えです。第28次地方制度調査会が2006年に導入の検討を答申しましたが、制度は法律で定めるもので、大阪だけでは決められません。</p>
-            <p class="rm-links"><a href="#claim-42">判定所で詳しく</a><a href="qa.html#qa-88">Q&amp;A qa-88</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「広域の仕事は、広域連合や一部事務組合で共同処理すれば十分では」</p>
-            <p class="rm-reply">一部事務組合や広域連合は、ごみ処理や介護保険など、個別の事務を共同で処理するための道具です（地方自治法 第284条）。扱えるのは構成団体が持ち寄った事務だけで、「府と市のどちらが広域行政の司令塔になるか」という権限の配分は決められません。</p>
-            <p class="rm-links"><a href="#claim-43">判定所で詳しく</a><a href="qa.html#qa-107">Q&amp;A qa-107</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「国家戦略特区やスーパーシティがあるから、都構想はいらないのでは」</p>
-            <p class="rm-reply">国家戦略特区は、地域を限って規制改革を進める枠組みで、自治体の権限の配分や制度の形を変えるものではありません。大阪市域は2022年4月にスーパーシティ型国家戦略特別区域に指定され、大阪府と大阪市が共同で取り組みを進めています。</p>
-            <p class="rm-links"><a href="#claim-44">判定所で詳しく</a><a href="qa.html#qa-66">Q&amp;A qa-66</a></p>
-          </div>
-        </div>
-        </section>
-        <section class="rm-theme rm-t2">
-        <h3 id="ronten-t2">お金と財政（11件）</h3>
-        <p>移行コスト、税金の配り方、財産と借金など、お金をめぐる論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「市民税が廃止になってしまうのでは」</p>
-            <p class="rm-reply">市民税がなくなることはありません。個人市民税は特別区の税として残り、住んでいる特別区に納めます。</p>
-            <p class="rm-links"><a href="#claim-3">判定所で詳しく</a><a href="qa.html#qa-14">Q&amp;A qa-14</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「設置コストに624億円もかかるのでは」</p>
-            <p class="rm-reply">2026年の協定書案では、初期コスト624億円・毎年のランニングコスト80億円と試算されています。内訳はシステム改修561億円が約9割で、庁舎改修48億円などです。</p>
-            <p class="rm-links"><a href="#claim-7">判定所で詳しく</a><a href="qa.html#qa-100">Q&amp;A qa-100</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「都構想には1,340億円かかるのでは」</p>
-            <p class="rm-reply">その『1,340億円』は、2020年の住民投票に向けた当時の案の初期費用として示された数字です。2026年に決まった新しい協定書案の初期コストは624億円で、別の数字です。</p>
-            <p class="rm-links"><a href="#claim-8">判定所で詳しく</a><a href="qa.html#qa-56">Q&amp;A qa-56</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「市を4つに分けると行政コストが増えるのでは」</p>
-            <p class="rm-reply">移行にコストがかかること自体は事実です。ただ、特別区の庁舎は新しく4つ建てるのではなく、今ある区役所などの庁舎を使い、職員も仕事と一緒に移る設計です。</p>
-            <p class="rm-links"><a href="#claim-16">判定所で詳しく</a><a href="qa.html#qa-84">Q&amp;A qa-84</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区の税金が府に吸い上げられて、他の市町村に使われるのでは」</p>
-            <p class="rm-reply">固定資産税などは、いったん府が受け取り『特別区財政調整交付金』として特別区に配分されます。この交付金は法律上、特別区にしか配れません。</p>
-            <p class="rm-links"><a href="#claim-19">判定所で詳しく</a><a href="qa.html#qa-25">Q&amp;A qa-25</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「区によって税収に差があり、サービスに格差が出るのでは」</p>
-            <p class="rm-reply">特別区同士では、人口1人当たりの税収に調整前で最大約2.3倍の差があると試算されています。偏りの大きい税収の一部を府に集めて配り直す財政調整で、差を最大約1.1倍まで縮める制度案が、法定協議会で了承されました。</p>
-            <p class="rm-links"><a href="#claim-20">判定所で詳しく</a><a href="qa.html#qa-41">Q&amp;A qa-41</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「大阪市の借金だけが特別区に押し付けられるのでは」</p>
-            <p class="rm-reply">協定書案の総括表では、財産12兆6,088億円のうち8兆9,617億円を4つの特別区と広域連合が、3兆6,471億円を府が引き継ぎます。市債の残高はほぼ全額を府が引き継ぎ、返済費用は特別区65%・府35%の負担です。</p>
-            <p class="rm-links"><a href="#claim-21">判定所で詳しく</a><a href="qa.html#qa-99">Q&amp;A qa-99</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区の財政は大阪メトロの配当や税収頼みで、業績が悪くなれば火の車になるのでは」</p>
-            <p class="rm-reply">特別区の財源の中心は、大阪メトロの配当ではありません。柱は、偏りのある税収を大阪府が集めて特別区に配り直す『財政調整交付金』（府に移った税の75.1％を配分する試算）と、特別区自身の税収です。</p>
-            <p class="rm-links"><a href="#claim-38">判定所で詳しく</a><a href="qa.html#qa-59">Q&amp;A qa-59</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「大阪メトロ株は、府へ売却する分も含めて財産目録に載っている。売却する株数や代金が示されていないのでは」</p>
-            <p class="rm-reply">数字そのものは、指摘のとおりです。財産目録には、大阪市高速電気軌道株式会社（大阪メトロ）の株式が、淀川区・北区・中央区に各1,172億774万1千円、天王寺区に1,172億774万4,733円、4区の合計で約4,688億円と記載されています。</p>
-            <p class="rm-links"><a href="#claim-47">判定所で詳しく</a><a href="qa.html#qa-98">Q&amp;A qa-98</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「大阪市がカジノ業者に100億円払った。「税金は使わない」と言ったのはウソでは？」</p>
-            <p class="rm-reply">約100億円の支出はありましたが、中身は建物の建設費ではありません。夢洲の土地の液状化・土壌汚染などへの対策費で、地主の大阪市が負担する分です。</p>
-            <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a><a href="qa.html#qa-43">Q&amp;A qa-43</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「夢洲のインフラ整備費は、全部税金なのでは？」</p>
-            <p class="rm-reply">夢洲のインフラ整備費は、全部が税金というわけではありません。大阪府の公表資料では、事業ごとに国・大阪市・鉄道事業者の負担が分かれています。</p>
-            <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a><a href="qa.html#qa-43">Q&amp;A qa-43</a></p>
-          </div>
-        </div>
-        </section>
-        <section class="rm-theme rm-t3">
-        <h3 id="ronten-t3">暮らしとサービス（10件）</h3>
-        <p>窓口・施設・料金など、日々の暮らしに近い論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「大阪市がなくなる。住所も消えてしまうのでは」</p>
-            <p class="rm-reply">引っ越しは不要で、家も今の場所のままです。変わるのは住所の『表記』だけで、特別区の名前の後に今の行政区の名前を続けるのが原則です。</p>
-            <p class="rm-links"><a href="#claim-2">判定所で詳しく</a><a href="qa.html#qa-8">Q&amp;A qa-8</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「窓口が遠くなって不便になるのでは」</p>
-            <p class="rm-reply">今の24区は『地域自治区』として残り、事務所は今の区役所の場所のままで、窓口の手続きも続けられます。手続きのために遠くの本庁舎まで行く必要はありません。</p>
-            <p class="rm-links"><a href="#claim-5">判定所で詳しく</a><a href="qa.html#qa-24">Q&amp;A qa-24</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「市民利用施設が廃止・縮減されるのでは」</p>
-            <p class="rm-reply">『17億円』という数字は、2020年案の改革効果額の内訳として当時示されたものです。制度が変わった瞬間に施設が一斉に廃止・縮減される決まりはなく、施設をどうするかは設置後の各特別区が地域の実情を見て決めることです。</p>
-            <p class="rm-links"><a href="#claim-22">判定所で詳しく</a><a href="qa.html#qa-61">Q&amp;A qa-61</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「子ども医療費助成や敬老パスは見直されるのでは」</p>
-            <p class="rm-reply">子ども医療費の助成や高齢者向けの支援は、特別区が担う身近なサービスの中心で、制度変更で自動的に廃止や見直しが決まるものではありません。財源は財政調整の仕組みで配られる設計で、続けるか見直すかを決めるのは、選挙で選ばれた区長と区議会です。</p>
-            <p class="rm-links"><a href="#claim-23">判定所で詳しく</a><a href="qa.html#qa-62">Q&amp;A qa-62</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「水道料金が値上げされるのでは」</p>
-            <p class="rm-reply">2020年の住民投票の際、読売新聞のファクトチェックは『水道料金は値上げ』という主張を『誤り』と判定しました。水道の供給体制は変わらず、大阪市水道局も『値上げされることはなく、特別区で料金のばらつきも生じない』と説明してきました。</p>
-            <p class="rm-links"><a href="#claim-24">判定所で詳しく</a><a href="qa.html#qa-82">Q&amp;A qa-82</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「プールは24箇所から9箇所に減らされるのでは」</p>
-            <p class="rm-reply">『プールが24箇所から9箇所になる』という具体的な統廃合の計画が決まった事実はありません。この数字は、財政試算の歳出削減の見通しをめぐる議論から出てきたもので、読売新聞のファクトチェックも『削減されるとの主張は言い過ぎ』と判定しました。</p>
-            <p class="rm-links"><a href="#claim-25">判定所で詳しく</a><a href="qa.html#qa-83">Q&amp;A qa-83</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「災害対策本部は4箇所にしか置かれなくなるのでは」</p>
-            <p class="rm-reply">2020年の住民投票の際、産経新聞のファクトチェックはこの主張を『根拠不明』と判定しました。法定協議会では、移行後も今と同じように24の区役所単位で災害対策本部を置く方針が確認されています。</p>
-            <p class="rm-links"><a href="#claim-26">判定所で詳しく</a><a href="qa.html#qa-81">Q&amp;A qa-81</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区になると、世帯が分かれて家族がバラバラに住まなければならなくなるのでは」</p>
-            <p class="rm-reply">分かれるのは行政の組織の話で、住民の家族や世帯の話ではありません。引っ越しは不要で、変わるのは住所の表記だけです。</p>
-            <p class="rm-links"><a href="#claim-36">判定所で詳しく</a><a href="qa.html#qa-8">Q&amp;A qa-8</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「水道は民営化されて、民間の会社に売られるのでは」</p>
-            <p class="rm-reply">水道事業の運営主体は、民間企業ではなく大阪府です。法定協議会での協議では、水道事業・下水道事業・港湾事業は大阪府が担うものとされています。</p>
-            <p class="rm-links"><a href="#claim-49">判定所で詳しく</a><a href="qa.html#qa-82">Q&amp;A qa-82</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「ごみ収集は民営化されるのでは」</p>
-            <p class="rm-reply">ごみ収集は、協定書案の事務分担で、特別区が担う身近な仕事として位置づけられています。協定書案にごみ収集を民営化するという記載はなく、民営化が決まった事実はありません。</p>
-            <p class="rm-links"><a href="#claim-50">判定所で詳しく</a><a href="qa.html#qa-10">Q&amp;A qa-10</a></p>
-          </div>
-        </div>
-        </section>
-        <section class="rm-theme rm-t4">
-        <h3 id="ronten-t4">人と組織（8件）</h3>
-        <p>議員・職員・区長など、人と組織をめぐる論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区は『村以下』の権限しかないのでは」</p>
-            <p class="rm-reply">今の行政区は、区長が市長の任命で、区の議会も独自の予算もありません。特別区になれば、区長は住民の選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。</p>
-            <p class="rm-links"><a href="#claim-4">判定所で詳しく</a><a href="qa.html#qa-13">Q&amp;A qa-13</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「議員や職員が増えて無駄になるのでは」</p>
-            <p class="rm-reply">特別区議会の定数は4区あわせて70人で、今の大阪市議会の81人より少なくなります。本庁舎は新しく建てず、今ある庁舎を活用する計画です。</p>
-            <p class="rm-links"><a href="#claim-6">判定所で詳しく</a><a href="qa.html#qa-5">Q&amp;A qa-5</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「議員の数が半分に減らされるのでは」</p>
-            <p class="rm-reply">数字で見ると、特別区議会の定数は4区あわせて70人で、今の大阪市議会の81人から『半分』にはなりません。特別区には選挙で選ばれる区長と区議会が置かれます。</p>
-            <p class="rm-links"><a href="#claim-17">判定所で詳しく</a><a href="qa.html#qa-74">Q&amp;A qa-74</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「職員が足りなくて仕事が回らないのでは」</p>
-            <p class="rm-reply">協定書案では特別区ごとの職員配置の目安が示されています（4区あわせて約12,800人）。職員は仕事と一緒に移る設計で、広域の仕事は府へ移るため、特別区の仕事は身近なものに絞られます。</p>
-            <p class="rm-links"><a href="#claim-18">判定所で詳しく</a><a href="qa.html#qa-63">Q&amp;A qa-63</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区長は知事の傀儡では？選挙で選ばれた特別区長は何のために存在するの？」</p>
-            <p class="rm-reply">傀儡とは逆です。今の大阪市の区長は選挙で選ばれず、市長が任命する職員です。</p>
-            <p class="rm-links"><a href="#claim-33">判定所で詳しく</a><a href="qa.html#qa-13">Q&amp;A qa-13</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「市の局が内部で「職員が足りなくて、サービスの維持は困難」と訴えていたのでは」</p>
-            <p class="rm-reply">現場の4局（福祉局・こども青少年局・健康局・教育委員会事務局）が内部で試算した数字が、報道で明らかになりました。業務量の積み上げなどでは最大2,321人の増員が必要という内容です。</p>
-            <p class="rm-links"><a href="#claim-46">判定所で詳しく</a><a href="qa.html#qa-63">Q&amp;A qa-63</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「府議会では大阪市域の議員は3割しかいなくて、市の事業が後回しにされるのでは」</p>
-            <p class="rm-reply">割合の数字そのものは、概ねそのとおりです。大阪府議会の定数79人のうち、大阪市域の選挙区から選ばれる議員は25人で、約3割です。</p>
-            <p class="rm-links"><a href="#claim-48">判定所で詳しく</a><a href="qa.html#qa-13">Q&amp;A qa-13</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「教員の任命や給与は府が担うので、大阪市が続けてきた教育の工夫は続けられないのでは」</p>
-            <p class="rm-reply">給与と任命の建て付けについては、指摘のとおりの面があります。市町村立学校の教員の給与は、法律（市町村立学校職員給与負担法）で都道府県が負担すると定められていて、特別区もその対象に含まれます。</p>
-            <p class="rm-links"><a href="#claim-51">判定所で詳しく</a><a href="qa.html#qa-31">Q&amp;A qa-31</a></p>
-          </div>
-        </div>
-        </section>
-        <section class="rm-theme rm-t5">
-        <h3 id="ronten-t5">投票と決め方（9件）</h3>
-        <p>住民投票の進め方や、過去の経緯をめぐる論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「過去2回も否決されたのに、なぜ3回目をやるのか」</p>
-            <p class="rm-reply">2015年と2020年の住民投票は、いずれも僅差で否決になりました。今回は、副首都構想の成長ビジョンと『成長の果実を住民サービスへ還元する』仕組みを組み込んだ新しい設計で、2026年11月に協定書案が法定協議会で決まっています。</p>
-            <p class="rm-links"><a href="#claim-9">判定所で詳しく</a><a href="qa.html#qa-3">Q&amp;A qa-3</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「特別区と副首都は、分けて問うべきでは」</p>
-            <p class="rm-reply">住民投票で問われるのは、特別区設置協定書への賛否です。副首都の指定は副首都法に基づく国の手続きで、住民投票で副首都への賛否を問う仕組み自体が法律にありません。</p>
-            <p class="rm-links"><a href="#claim-13">判定所で詳しく</a><a href="qa.html#qa-104">Q&amp;A qa-104</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「一度可決したら元に戻せないのでは」</p>
-            <p class="rm-reply">率直に言うと、特別区を元の政令市に戻すための法律は、現時点ではありません。だからこそ住民投票は重い判断です。</p>
-            <p class="rm-links"><a href="#claim-27">判定所で詳しく</a><a href="qa.html#qa-54">Q&amp;A qa-54</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「副首都法は『維新のための法案』なのでは」</p>
-            <p class="rm-reply">副首都法は大阪だけを対象にした法律ではなく、指定の要件と手続きを定めた一般の枠組み法です。候補には北海道・愛知・福岡も挙がっており、特別区の設置も必須とされていません。</p>
-            <p class="rm-links"><a href="#claim-28">判定所で詳しく</a><a href="qa.html#qa-73">Q&amp;A qa-73</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「『3度目はない』と言ったのに約束違反では」</p>
-            <p class="rm-reply">2020年の否決後に吉村知事が『僕が3度目に挑戦することはありません』と述べたのは事実で、『約束と違う』という批判が出るのは無理のないことだと思います。その後、副首都法の成立など状況が変わりました。</p>
-            <p class="rm-links"><a href="#claim-29">判定所で詳しく</a><a href="qa.html#qa-80">Q&amp;A qa-80</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「『大阪副首都構想』は名前のすり替えで、実態は『大阪市廃止・特別区設置構想』では」</p>
-            <p class="rm-reply">住民投票で法的に問われるのは、特別区設置協定書への賛否です。これは呼び方がどう変わっても一貫しています。</p>
-            <p class="rm-links"><a href="#claim-37">判定所で詳しく</a><a href="qa.html#qa-104">Q&amp;A qa-104</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「『副首都』という名前自体が印象操作では？正式な言葉でもないのでは」</p>
-            <p class="rm-reply">「副首都」は、2026年に成立した法律で定義された言葉です（「首都の有する機能の代替及び我が国の経済の発展に資する機能を有する地域」）。「大阪副首都構想」は、その言葉を使って、大阪府と大阪市が2026年2月に取りまとめた構想全体の名前です。</p>
-            <p class="rm-links"><a href="#claim-45">判定所で詳しく</a><a href="qa.html#qa-49">Q&amp;A qa-49</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「最初の特別区議会の選挙区は、方針変更の当日に即決されたのでは」</p>
-            <p class="rm-reply">経緯は、公開の会議と報道で追うことができます。当初は2026年9月18日の法定協議会で、特別区の全域を1つの選挙区とする「大選挙区制」が提案され、異論なく進んでいました。</p>
-            <p class="rm-links"><a href="#claim-52">判定所で詳しく</a><a href="qa.html#qa-37">Q&amp;A qa-37</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「住民投票で問う範囲まで、法定協議会で決められる仕組みなのでは」</p>
-            <p class="rm-reply">住民投票で問う範囲は、法定協議会が自由に決められるものではありません。大都市法の手続きとして、協議会が作る協定書について、関係自治体の議会の承認を経て、住民投票で賛否を問うことが法律で定められています。</p>
-            <p class="rm-links"><a href="#claim-53">判定所で詳しく</a><a href="qa.html#qa-55">Q&amp;A qa-55</a></p>
-          </div>
-        </div>
-        </section>
-        <section class="rm-theme rm-t6">
-        <h3 id="ronten-t6">まち・防災・将来（4件）</h3>
-        <p>防災、IR・万博、まちの将来をめぐる論点です。</p>
-        <div class="rm-grid">
-          <div class="rm-card reveal">
-            <p class="rm-claim">「南海トラフのリスクがあるのに、副首都で大丈夫？」</p>
-            <p class="rm-reply">大阪に南海トラフ地震のリスクがあることは事実です。ただ、副首都の要件が『首都直下地震の想定区域の外』を求めるのは、副首都の役割が『東京が止まったときに代わりに機能すること』だからです。</p>
-            <p class="rm-links"><a href="#claim-30">判定所で詳しく</a><a href="qa.html#qa-76">Q&amp;A qa-76</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「都構想は今本当に必要なの？ 混乱するのでは」</p>
-            <p class="rm-reply">『なぜ今か』の理由は、国が副首都整備のスケジュールを示し始めたことです。指定の手続きが2027年から動き出す見通しの中で、大阪が役割分担を示せるかが問われています。</p>
-            <p class="rm-links"><a href="#claim-31">判定所で詳しく</a><a href="qa.html#qa-65">Q&amp;A qa-65</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「万博は大赤字だったのでは？」</p>
-            <p class="rm-reply">会期中の運営費の収支については、日本国際博覧会協会が320億〜370億円の黒字になる見通しを公表しています。ただし、これは入場券やグッズ販売などの運営収支の話で、会場建設費とは別の枠組みです。</p>
-            <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a></p>
-          </div>
-          <div class="rm-card reveal">
-            <p class="rm-claim">「IRができると、治安が悪化したり、ギャンブル依存が増えたりするのでは？」</p>
-            <p class="rm-reply">懸念への対策は、IR整備法と大阪府市の計画で、制度として決められています。日本人などのカジノ入場には1回6,000円の入場料がかかり、入場回数は7日間で3回・28日間で10回までに制限され、マイナンバーカードによる本人確認が行われます。</p>
-            <p class="rm-links"><a href="taian.html#tool-myth-other">判定所で詳しく</a><a href="qa.html#qa-43">Q&amp;A qa-43</a></p>
-          </div>
-        </div>
-        </section>
-
-        
-        </div>
+              <div class="tool-block" id="taian-map">
+                <h3>🗺️ 論点マップは、独立ページになりました</h3>
+                <p>テーマ別に主張と答えを見渡せる「論点マップ」は、専用のページに引っ越しました。判定所の全57件を、6つのテーマ（制度の仕組み／お金と財政／暮らしとサービス／人と組織／投票と決め方／まち・防災・将来）に分けて並べています。</p>
+                <p><a class="btn btn-primary" href="ronten.html">論点マップを見る →</a></p>
+              </div>
       </section>
 </main>
 <footer>
@@ -830,6 +426,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月5日 ― v22.60：論点マップを独立ページにしました。</li>
                                                 <li>2026年12月4日 ― v22.50：新ページ「投票のあと ― 賛成・反対で、どう変わる？」を追加しました。住民投票の結果で、その後がどう変わるかを分岐で読み比べられるシミュレーションです。</li>
                                                 <li>2026年12月4日 ― v22.50：応援ツールに「ぐるりんスタンプ風メーカー」を追加しました。ぐるりんの絵柄と一言を選んで、スタンプ風の正方形画像が作れます。</li>
                                                 <li>2026年12月4日 ― v22.50：季節演出の予定を変更しました。紅葉は12月9日までとし、12月10日から25日まではクリスマスツリーとイルミネーションの演出に切り替わります。</li>
@@ -1155,7 +752,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v22.50</p>
+        <p class="version">バージョン v22.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3123,44 +2720,8 @@ document.addEventListener('play', function (e) {
       })();
     </script>
 
-<script>
-(function () {
-  var sec = document.getElementById('taian');
-  var map = document.getElementById('taian-map');
-  var bList = document.getElementById('taian-view-list');
-  var bMap = document.getElementById('taian-view-map');
-  var toggle = document.getElementById('taian-view-toggle');
-  if (!sec || !map || !bList || !bMap || !toggle) return;
-  function setView(useMap) {
-    var kids = sec.children;
-    for (var i = 0; i < kids.length; i++) {
-      var el = kids[i];
-      if (el === map || el === toggle) continue;
-      el.style.display = useMap ? 'none' : '';
-    }
-    map.hidden = !useMap;
-    bList.setAttribute('aria-pressed', useMap ? 'false' : 'true');
-    bMap.setAttribute('aria-pressed', useMap ? 'true' : 'false');
-  }
-  bList.addEventListener('click', function () { setView(false); });
-  bMap.addEventListener('click', function () { setView(true); });
-  var link = document.getElementById('taian-map-link');
-  if (link) link.addEventListener('click', function () { setView(true); });
-  function openMapFromHash() {
-    if (location.hash === '#taian-map' || location.hash.indexOf('#ronten-') === 0) {
-      setView(true);
-      var t = map;
-      if (location.hash !== '#taian-map') {
-        try { t = document.querySelector(location.hash) || map; } catch (e) { t = map; }
-      }
-      if (t && t.scrollIntoView) t.scrollIntoView();
-    }
-  }
-  openMapFromHash();
-  window.addEventListener('hashchange', openMapFromHash);
-})();
-</script>
-<script src="seasonal.js?v=2250"></script>
-<script src="enhance.js?v=2250"></script>
+
+<script src="seasonal.js?v=2260"></script>
+<script src="enhance.js?v=2260"></script>
 </body>
 </html>
