@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=2220" />
+    <link rel="stylesheet" href="assets/site.css?v=2230" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -86,34 +86,12 @@
       </div>
     </header>
 
-    <!-- 大阪ニュース帯（v21.90）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
+    <!-- 大阪ニュース帯（v21.90新設・v22.30でティッカー形式に）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
     <style>
-      #news-band { background: #fff; border-bottom: 1px solid var(--line); }
-      #news-band .nb-row { display: flex; align-items: center; gap: 12px; padding-top: 7px; padding-bottom: 7px; }
-      #news-band .nb-label { flex: none; background: #00582f; color: #fff; font-weight: 800; font-size: .78rem; padding: 3px 10px; border-radius: 999px; }
-      #news-band .nb-list { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; flex: 1; min-width: 0; }
-      #news-band .nb-list li { font-size: .82rem; line-height: 1.5; color: #1d2417; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-      #news-band .nb-d { font-weight: 800; color: #00582f; margin-right: 6px; }
-      #news-band .nb-src { color: #46523c; font-size: .76rem; margin-left: 6px; }
-      #news-band .nb-more { flex: none; font-size: .8rem; font-weight: 700; color: #00582f; white-space: nowrap; }
-      @media (max-width: 640px) {
-        #news-band .nb-row { flex-wrap: wrap; gap: 6px 10px; }
-        #news-band .nb-list { flex-direction: column; gap: 2px; }
-        #news-band .nb-list li { white-space: normal; }
-      }
+      #news-band .news-ticker-track { animation-duration: 24s; }
     </style>
-    <div id="news-band" role="region" aria-label="大阪ニュースの最新情報">
-      <div class="wrap nb-row">
-        <span class="nb-label">大阪ニュース</span>
-        <!-- NEWS-BAND-ITEMS-START -->
-        <ul class="nb-list">
-          <li><span class="nb-d"><time datetime="2026-12-04">12月4日</time></span>大型クレーンゲーム専門店『クレーンプラネット高槻店』、12月4日オープン<span class="nb-src">出典：関西ニューオープン情報</span></li>
-          <li><span class="nb-d"><time datetime="2026-12-04">12月4日</time></span>天六の隠れ家焼鳥『BIRDIE HOUSE』、12月4日オープン<span class="nb-src">出典：関西ニューオープン情報</span></li>
-          <li><span class="nb-d"><time datetime="2026-12-04">12月4日</time></span>煮干しラーメン『麺屋うさぎ 和泉中央』、12月4日オープン<span class="nb-src">出典：関西ニューオープン情報</span></li>
-        </ul>
-        <!-- NEWS-BAND-ITEMS-END -->
-        <a class="nb-more" href="assets/news.html">もっと見る →</a>
-      </div>
+    <div id="news-band">
+      <a class="news-ticker" href="assets/news.html" aria-label="大阪ニュースを開く（最新のニュース3件）"><span class="news-ticker-label">大阪ニュース</span><span class="news-ticker-view"><span class="news-ticker-track"><!-- NEWS-BAND-ITEMS-START --><span class="news-ticker-item">12月4日｜大型クレーンゲーム専門店『クレーンプラネット高槻店』、12月4日オープン（出典：関西ニューオープン情報）</span><span class="news-ticker-item">12月4日｜天六の隠れ家焼鳥『BIRDIE HOUSE』、12月4日オープン（出典：関西ニューオープン情報）</span><span class="news-ticker-item">12月4日｜煮干しラーメン『麺屋うさぎ 和泉中央』、12月4日オープン（出典：関西ニューオープン情報）</span><!-- NEWS-BAND-ITEMS-END --><span class="news-ticker-item" aria-hidden="true">12月4日｜大型クレーンゲーム専門店『クレーンプラネット高槻店』、12月4日オープン（出典：関西ニューオープン情報）</span><span class="news-ticker-item" aria-hidden="true">12月4日｜天六の隠れ家焼鳥『BIRDIE HOUSE』、12月4日オープン（出典：関西ニューオープン情報）</span><span class="news-ticker-item" aria-hidden="true">12月4日｜煮干しラーメン『麺屋うさぎ 和泉中央』、12月4日オープン（出典：関西ニューオープン情報）</span></span></span></a>
     </div>
 
     <!-- 案内バナー2枚（v20.80）：トップの先頭・トップページのみ。バナー全体がリンク -->
@@ -1018,6 +996,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v22.30：トップのニュース帯を、見出しが横に流れるティッカー形式に戻しました（流れは少し速めにしました）。</li>
                                                 <li>2026年12月4日 ― v22.20：チラシ作成機（専用ページ）を追加しました。テンプレート3種（知ってから決めよう型／道のり型／ぐるりん案内型）から選んで、A4判のチラシが作れます。</li>
                                                 <li>2026年12月4日 ― v22.10：印刷用チラシをライブラリに組み込み、印刷物の置き場を作りました。</li>
                                                 <li>2026年12月4日 ― v22.00：論点マップが開けるよう直しました（リンクから開いても中身が表示されない不具合の修正です）。あわせて、論点マップのカードの見た目を整えました。</li>
@@ -1390,7 +1369,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v22.20</p>
+        <p class="version">バージョン v22.30</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2774,7 +2753,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2220"></script>
-<script src="assets/enhance.js?v=2220"></script>
+<script src="assets/seasonal.js?v=2230"></script>
+<script src="assets/enhance.js?v=2230"></script>
 </body>
 </html>
