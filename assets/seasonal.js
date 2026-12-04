@@ -1,8 +1,8 @@
-/* 季節演出（v3.83）：端末の日付で自動で切り替わる期間限定の演出。
-   〜12/25 クリスマス（雪＋装飾＋約3分に1回、サイト名などヘッダーの文字より上の帯を横切って飛ぶサンタとトナカイ。ソリから小さなプレゼントも落とす）／12/26〜31 坊さんが走る師走／1/1〜15 正月（獅子舞）／
-   1/16〜31 干支の羊が走る／2/1〜3 節分（豆から逃げる鬼）／2/4〜2月末 雪／3/1〜31 桜の花びら。
-   12月中は紅葉（赤・橙・黄のモミジの葉）も舞う。クリスマス期間は雪と一緒に、師走は紅葉だけが舞い、
-   走る坊さんもクリスマス期間に時々横切る（師走では従来どおり主役）。
+/* 季節演出：端末の日付で自動で切り替わる期間限定の演出。
+   〜12/9 紅葉（赤・橙・黄のモミジの葉が舞う。雪と一緒に）／12/10〜25 クリスマス（雪＋装飾＋約3分に1回、サイト名などヘッダーの文字より上の帯を横切って飛ぶサンタとトナカイ。ソリから小さなプレゼントも落とす。ヘッダーに小さなクリスマスツリー、ヘッダー下にイルミネーション）／
+   12/26〜31 坊さんが走る師走／12/31 トップページに年越しカウントダウン（サーバー時刻で補正）／1/1〜7 正月仕様（門松・しめ縄・鏡餅＋獅子舞。坊さんと雪は出さない）／
+   1/1〜3 トップページに「あけましておめでとうございます」＋紙吹雪／1/8〜15 通常表示／1/16〜31 干支の羊が走る／2/1〜3 節分（豆から逃げる鬼）／2/4〜2月末 雪／3/1〜31 桜の花びら。
+   紅葉は12/9までで終了し、12/10以降は舞わない（師走も含む）。
    雪の期間（クリスマスと2月の雪）は画面の隅に小さな雪だるまも置く。
    期間外は何も表示しない。演出は軽量に保ち、雪・花びら・紅葉・サンタ・雪だるまはクリック透過、
    アニメーションはタブが非表示のとき止める。 */
@@ -15,8 +15,8 @@
   var season = null;
   if (month === 12 && day <= 25) season = "xmas";
   else if (month === 12) season = "shiwasu";
-  else if (month === 1 && day <= 15) season = "newyear";
-  else if (month === 1) season = "sheep";
+  else if (month === 1 && day <= 7) season = "newyear";
+  else if (month === 1 && day >= 16) season = "sheep";
   else if (month === 2 && day <= 3) season = "setsubun";
   else if (month === 2) season = "snow";
   else if (month === 3) season = "sakura";
@@ -31,7 +31,7 @@
   var PILLS = {
     xmas: "❄ クリスマス仕様（12/25まで）",
     shiwasu: "師走モード（12/31まで）",
-    newyear: "お正月仕様（1/15まで）",
+    newyear: "🎍 お正月仕様（1/7まで）",
     sheep: "ひつじの季節（1/31まで）",
     setsubun: "節分仕様（2/3まで）",
     snow: "❄ 冬の雪仕様（2月末まで）",
@@ -42,6 +42,7 @@
     var pill = document.createElement("span");
     pill.className = "season-pill";
     pill.textContent = PILLS[season];
+    if (season === "xmas" && day >= 10) pill.textContent = "🎄 クリスマス仕様（12/25まで）";
     var sns = headerInner.querySelector(".site-sns");
     if (sns) headerInner.insertBefore(pill, sns);
     else headerInner.appendChild(pill);
@@ -50,8 +51,8 @@
   /* ---------- 雪・桜・紅葉のキャンバス ---------- */
   /* 12月中は紅葉も舞う：クリスマス期間は雪と一緒に、師走は紅葉だけ。
      雪と紅葉が同時に出るときは、どちらも量を控えめにして画面がうるさくならないようにする。 */
-  var momijiSeason = month === 12;
-  var canvasType = season === "xmas" || season === "snow" ? "snow" : season === "sakura" ? "sakura" : season === "shiwasu" ? "momiji" : null;
+  var momijiSeason = month === 12 && day <= 9;
+  var canvasType = season === "xmas" || season === "snow" ? "snow" : season === "sakura" ? "sakura" : season === "shiwasu" && momijiSeason ? "momiji" : null;
   var rafId = null;
   var startCanvas = null;
   var stopCanvas = null;
@@ -633,6 +634,189 @@
     snowman.setAttribute("aria-hidden", "true");
     snowman.innerHTML = SNOWMAN_SVG;
     document.body.appendChild(snowman);
+  }
+
+  /* ---------- クリスマスツリー＋イルミネーション（12/10〜12/25） ---------- */
+  if (season === "xmas" && day >= 10) {
+    var TREE_SVG =
+      '<svg viewBox="0 0 40 48" aria-hidden="true">' +
+      '<path d="M20 1l1.8 3.8 4.2.5-3.1 2.9.8 4.1L20 10.2l-3.7 2.1.8-4.1-3.1-2.9 4.2-.5z" fill="#f2c230"/>' +
+      '<path d="M20 8 L29 20 H11 Z" fill="#2e7d46"/>' +
+      '<path d="M20 16 L32 30 H8 Z" fill="#27803f"/>' +
+      '<path d="M20 25 L34 40 H6 Z" fill="#1e7d46"/>' +
+      '<circle cx="16" cy="24" r="1.7" fill="#e2574c"/><circle cx="24" cy="27" r="1.7" fill="#f2c230"/>' +
+      '<circle cx="20" cy="33" r="1.7" fill="#4a86c5"/><circle cx="14" cy="35" r="1.7" fill="#e88bb0"/><circle cx="27" cy="36" r="1.7" fill="#e2574c"/>' +
+      '<rect x="17.5" y="40" width="5" height="5" fill="#7a4a21"/>' +
+      "</svg>";
+    if (headerInner) {
+      var tree = document.createElement("span");
+      tree.className = "season-tree";
+      tree.setAttribute("aria-hidden", "true");
+      tree.innerHTML = TREE_SVG;
+      headerInner.appendChild(tree);
+    }
+    var headerEl = document.querySelector(".site-header");
+    if (headerEl && headerEl.parentNode) {
+      var lights = document.createElement("div");
+      lights.className = "season-lights";
+      lights.setAttribute("aria-hidden", "true");
+      var LCOLORS = ["#e2574c", "#f2c230", "#3fae5a", "#4a86c5", "#e88bb0"];
+      var lhtml = "";
+      for (var li = 0; li < 36; li++) {
+        lhtml += '<span class="season-light" style="background:' + LCOLORS[li % LCOLORS.length] + (li % 2 ? ";margin-top:7px" : "") + '"></span>';
+      }
+      lights.innerHTML = lhtml;
+      headerEl.parentNode.insertBefore(lights, headerEl.nextSibling);
+    }
+  }
+
+  /* ---------- 正月仕様の装飾（1/1〜1/7：門松・しめ縄・鏡餅。坊さん・雪は出さない） ---------- */
+  if (season === "newyear") {
+    var KADOMATSU_SVG =
+      '<svg viewBox="0 0 44 52" aria-hidden="true">' +
+      '<path d="M20.5 15 L10 5 M20.5 15 L20.5 3 M20.5 15 L31 5" stroke="#1e7d46" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+      '<path d="M8 24 L13 21 V47 H8 Z" fill="#43a047"/>' +
+      '<path d="M18 18 L23 15 V47 H18 Z" fill="#2e7d32"/>' +
+      '<path d="M28 24 L33 21 V47 H28 Z" fill="#43a047"/>' +
+      '<path d="M8 34 H13 M18 32 H23 M28 34 H33" stroke="#1b5e20" stroke-width="1.6"/>' +
+      '<circle cx="6" cy="12" r="2.6" fill="#e88bb0"/><circle cx="38" cy="10" r="2.6" fill="#e88bb0"/><circle cx="35" cy="17" r="2" fill="#f2a7bc"/>' +
+      '<rect x="5" y="44" width="31" height="4" rx="2" fill="#c1272d"/>' +
+      "</svg>";
+    if (headerInner) {
+      var kado = document.createElement("span");
+      kado.className = "season-kadomatsu";
+      kado.setAttribute("aria-hidden", "true");
+      kado.innerHTML = KADOMATSU_SVG;
+      headerInner.appendChild(kado);
+    }
+    var headerEl2 = document.querySelector(".site-header");
+    if (headerEl2 && headerEl2.parentNode) {
+      var nawa = document.createElement("div");
+      nawa.className = "season-shimenawa";
+      nawa.setAttribute("aria-hidden", "true");
+      nawa.innerHTML =
+        '<svg viewBox="0 0 340 36" aria-hidden="true">' +
+        '<path d="M6 10 Q170 26 334 10" stroke="#c9a86a" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<path d="M6 10 Q170 26 334 10" stroke="#a8823f" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="5 7"/>' +
+        '<path d="M96 15 l5 6 -4 3 5 6" stroke="#ffffff" stroke-width="3" fill="none" stroke-linejoin="round"/>' +
+        '<path d="M236 15 l5 6 -4 3 5 6" stroke="#ffffff" stroke-width="3" fill="none" stroke-linejoin="round"/>' +
+        '<circle cx="170" cy="8" r="7" fill="#f28c28"/>' +
+        '<path d="M170 2 Q174 -3 179 -2 Q175 3 170 2" fill="#2e7d46"/>' +
+        "</svg>";
+      headerEl2.parentNode.insertBefore(nawa, headerEl2.nextSibling);
+    }
+    var KAGAMI_SVG =
+      '<svg viewBox="0 0 60 56" aria-hidden="true">' +
+      '<ellipse cx="30" cy="50" rx="20" ry="4" fill="#8a4a2b"/>' +
+      '<ellipse cx="30" cy="42" rx="17" ry="9" fill="#ffffff" stroke="#e3d9c8" stroke-width="1.2"/>' +
+      '<ellipse cx="30" cy="30" rx="12" ry="7.5" fill="#ffffff" stroke="#e3d9c8" stroke-width="1.2"/>' +
+      '<circle cx="30" cy="19" r="6" fill="#f28c28"/>' +
+      '<path d="M30 13 Q33 8 38 9 Q34 13 30 13" fill="#2e7d46"/>' +
+      "</svg>";
+    var kagami = document.createElement("div");
+    kagami.className = "season-kagami";
+    kagami.setAttribute("aria-hidden", "true");
+    kagami.innerHTML = KAGAMI_SVG;
+    document.body.appendChild(kagami);
+  }
+
+  /* ---------- 年越しカウントダウン（12/31）＋あけおめ（1/1〜1/3）：トップページのみ ---------- */
+  var isTopPage = !!document.querySelector(".hub-strip");
+  var nyMode = (month === 12 && day === 31) ? "countdown" : (month === 1 && day <= 3) ? "akeome" : null;
+  if (isTopPage && nyMode) {
+    var mainEl = document.querySelector("main");
+    if (mainEl) {
+      var ny = document.createElement("section");
+      ny.className = "ny-banner";
+      ny.setAttribute("aria-label", "年越しカウントダウン");
+      ny.innerHTML =
+        '<img class="ny-guru" src="assets/gururin-base.webp" alt="" width="84" height="87" />' +
+        '<div class="ny-body">' +
+        '<p class="ny-title" id="ny-title"></p>' +
+        '<p class="ny-time" id="ny-time"></p>' +
+        '<p class="ny-sub" id="ny-sub"></p>' +
+        "</div>";
+      mainEl.insertBefore(ny, mainEl.firstChild);
+      var nyTitle = document.getElementById("ny-title");
+      var nyTime = document.getElementById("ny-time");
+      var nySub = document.getElementById("ny-sub");
+      var nyTarget = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      var nyOffset = 0;
+      var confettiDone = false;
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function fireConfetti() {
+        if (reduced || confettiDone) return;
+        confettiDone = true;
+        var cv = document.createElement("canvas");
+        cv.className = "ny-confetti";
+        cv.setAttribute("aria-hidden", "true");
+        document.body.appendChild(cv);
+        var cx2 = cv.getContext("2d");
+        cv.width = window.innerWidth;
+        cv.height = window.innerHeight;
+        var CCOLORS = ["#c1272d", "#f2c230", "#2e7d46", "#ffffff", "#e88bb0"];
+        var ps = [];
+        for (var ci = 0; ci < 140; ci++) {
+          ps.push({
+            x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.4,
+            w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+            vy: 1.6 + Math.random() * 2.4, vx: (Math.random() - 0.5) * 1.2,
+            rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.2,
+            c: CCOLORS[ci % CCOLORS.length]
+          });
+        }
+        var cStart = null;
+        function cFrame(ts) {
+          if (!cStart) cStart = ts;
+          var el = ts - cStart;
+          cx2.clearRect(0, 0, cv.width, cv.height);
+          for (var i = 0; i < ps.length; i++) {
+            var pp = ps[i];
+            pp.y += pp.vy;
+            pp.x += pp.vx + Math.sin(el / 300 + i) * 0.6;
+            pp.rot += pp.vr;
+            cx2.save();
+            cx2.translate(pp.x, pp.y);
+            cx2.rotate(pp.rot);
+            cx2.fillStyle = pp.c;
+            cx2.fillRect(-pp.w / 2, -pp.h / 2, pp.w, pp.h);
+            cx2.restore();
+          }
+          if (el < 5200) requestAnimationFrame(cFrame);
+          else { cx2.clearRect(0, 0, cv.width, cv.height); if (cv.parentNode) cv.parentNode.removeChild(cv); }
+        }
+        requestAnimationFrame(cFrame);
+      }
+      function nyRender() {
+        var remain = nyTarget - (Date.now() + nyOffset);
+        if (remain > 0) {
+          nyTitle.textContent = "2027年まで、あと";
+          var s = Math.floor(remain / 1000);
+          nyTime.textContent = Math.floor(s / 3600) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
+          nySub.textContent = "ぐるりんと一緒に、2027年の始まりを待ちましょう。";
+        } else {
+          nyTitle.textContent = "あけましておめでとうございます";
+          nyTime.textContent = "2027年";
+          nySub.textContent = "2027年が始まりました。今年は、大阪の未来を決める住民投票の年です。";
+          fireConfetti();
+        }
+      }
+      nyRender();
+      window.setInterval(nyRender, 250);
+      /* サーバー（GitHub Pages）の応答時刻（Dateヘッダ）と照合して端末時計のズレを補正する。
+         補正できない環境では端末時計のまま動く。 */
+      try {
+        var t0 = Date.now();
+        fetch(location.href, { method: "HEAD", cache: "no-store" }).then(function (res) {
+          var dh = res.headers.get("date");
+          if (dh) {
+            var t1 = Date.now();
+            var serverMs = new Date(dh).getTime();
+            if (!isNaN(serverMs)) { nyOffset = serverMs - (t0 + t1) / 2; nyRender(); }
+          }
+        }).catch(function () { /* 端末時計のまま */ });
+      } catch (e) { /* 端末時計のまま */ }
+    }
   }
 
   /* ---------- タブの表示・非表示で止める／再開する ---------- */

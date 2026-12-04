@@ -150,4 +150,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tohyo-no-ato.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/stamp-maker.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
 </urlset>

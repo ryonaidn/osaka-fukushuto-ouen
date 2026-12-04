@@ -2225,6 +2225,64 @@
         }
       }
 
+      /* クリスマスツリー（12/10〜25・ヘッダー内・クリック透過） */
+      .season-tree { width: 30px; flex: none; pointer-events: none; align-self: center; }
+      .season-tree svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2)); }
+      @media (max-width: 560px) { .season-tree { width: 24px; } }
+
+      /* イルミネーション（12/10〜25・ヘッダー下の帯・クリック透過。点滅は控えめで、動きを減らす設定では点滅しない） */
+      .season-lights {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        padding: 3px 10px 0; pointer-events: none; overflow: hidden;
+      }
+      .season-light {
+        width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+        flex: none; opacity: 0.92; box-shadow: 0 0 6px 1px currentColor;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .season-light { animation: seasonTwinkle 2.8s ease-in-out infinite alternate; }
+        .season-light:nth-child(3n) { animation-delay: 0.7s; }
+        .season-light:nth-child(4n) { animation-delay: 1.3s; }
+        .season-light:nth-child(5n) { animation-delay: 1.9s; }
+        @keyframes seasonTwinkle { from { opacity: 0.55; } to { opacity: 1; } }
+      }
+
+      /* 門松（1/1〜7・ヘッダー内・クリック透過） */
+      .season-kadomatsu { width: 30px; flex: none; pointer-events: none; align-self: center; }
+      .season-kadomatsu svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2)); }
+      @media (max-width: 560px) { .season-kadomatsu { width: 24px; } }
+
+      /* しめ縄（1/1〜7・ヘッダー下・クリック透過） */
+      .season-shimenawa { text-align: center; padding: 2px 10px 0; pointer-events: none; }
+      .season-shimenawa svg { width: min(340px, 80vw); height: auto; display: inline-block; }
+
+      /* 鏡餅（1/1〜7・左下の隅・クリック透過） */
+      .season-kagami {
+        position: fixed; left: 10px; bottom: 10px; z-index: 70;
+        width: 52px; pointer-events: none;
+      }
+      .season-kagami svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); }
+      @media (max-width: 560px) { .season-kagami { width: 44px; left: 7px; bottom: 7px; } }
+
+      /* 年越しカウントダウン＋あけおめ（トップページ・12/31〜1/3） */
+      .ny-banner {
+        display: flex; align-items: center; gap: 16px;
+        background: linear-gradient(120deg, #00582f, #0a7a43);
+        color: #ffffff; border-radius: 16px; padding: 18px 22px; margin: 18px 0 6px;
+        box-shadow: 0 4px 14px rgba(0, 40, 20, 0.25);
+      }
+      .ny-guru { width: 84px; height: auto; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .ny-body { min-width: 0; }
+      .ny-title { font-weight: 800; font-size: 1.25rem; margin: 0 0 2px; }
+      .ny-time {
+        font-weight: 800; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; margin: 0;
+        font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: #ffe9a8;
+      }
+      .ny-sub { margin: 4px 0 0; font-size: 0.95rem; line-height: 1.6; }
+      @media (max-width: 560px) { .ny-banner { padding: 14px 16px; gap: 12px; } .ny-guru { width: 62px; } }
+
+      /* あけおめの紙吹雪（クリック透過） */
+      .ny-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 120; }
       /* ===== タブナビのジャンル分け＋タブごとの特色（v4.36） =====
          4グループ（知る／疑問に答える／楽しむ／参加する・広める）を見出しピル＋枠で区切り、
          各タブには固有のアクセントカラー（--tab-accent）と小さな線アイコンを持たせる。
