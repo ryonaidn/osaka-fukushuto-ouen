@@ -1273,7 +1273,10 @@
   var scriptEl = document.currentScript;
   var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var GROUPS = [["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]], ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"]]], ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]], ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"]]]];
+  var GROUPS = [["知る", [["index.html", "トップ"], ["concept.html", "構想の中身・ヒストリー"], ["jisseki.html", "実績と課題"], ["kawaranai.html", "変わらないこと・わたしの区"], ["vision.html", "ビジョン・未来・世代"], ["news.html", "ニュース"], ["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"], ["blog.html", "ブログ"], ["myward.html", "あなたの区"], ["video.html", "動画"], ["radio.html", "副首都ラジオ"], ["shindan.html", "関心別診断"], ["hikaku.html", "比べてみる"], ["michinori.html", "2031年までの道のり"], ["ichinichi.html", "特別区の1日"], ["search.html", "横断検索"], ["moshi.html", "もし、維新がいなかったら"], ["moshi2.html", "もし、維新がいなかったら 第2弾"]]], ["疑問に答える", [["qa.html", "チャット・Q&A"], ["taian.html", "うそ？ほんと？判定所"]]], ["楽しむ", [["manga.html", "4コマ漫画"], ["longmanga.html", "長編マンガ"], ["quiz.html", "クイズ"], ["breakroom.html", "休憩室"]]], ["参加する・広める", [["vote.html", "住民投票"], ["tool.html", "応援ツール・シェア"], ["info.html", "公式情報・プロジェクト"], ["family.html", "家族で話すネタ集"], ["memo.html", "わたしの投票メモ"]]], ["その他の道具", [["tool.html#tools-more", "応援ツール（その他の道具）"]]]];
+  /* v21.50：拡散ツール再編で、使う場面が限られる応援ツール9件を tool.html 内の
+     #tools-more セクションへ移設。サイドタブ欄の末尾に「その他の道具」として
+     控えめな導線を1件だけ追加した（tool.html の一覧・目次からは外してある）。 */
   var UTILS = [['guide.html', '使い方'], ['library.html', 'ライブラリ'], ['gururin-chat.html', 'ぐるりんに聞く']];
 
   function hrefFor(f) {

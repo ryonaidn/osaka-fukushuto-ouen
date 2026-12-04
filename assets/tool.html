@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2140" />
+    <link rel="stylesheet" href="site.css?v=2150" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -170,24 +170,15 @@
         <span class="page-toc-title">このページの内容</span>
         <a href="#tool-gen">投稿文ジェネレーター</a>
         <a href="#tool-frame">輪っかフレームメーカー</a>
-        <a href="#tool-videoring">動画輪っかメーカー</a>
         <a href="#tool-videokit">動画作成キット</a>
-        <a href="#tool-gifkit">GIF作成キット</a>
-        <a href="#tool-gifmaker">図解GIFメーカー</a>
         <a href="#tool-checker">暮らしチェッカー</a>
         <a href="#tool-vote">投票できる？チェック</a>
-        <a href="#tool-countdown">住民投票カウントダウン</a>
         <a href="#tool-quiz">クイズ（専用ページへ）</a>
         <a href="#tool-copy">ハッシュタグ・文面コピペ集</a>
-        <a href="#tool-poster">応援カード作成機</a>
-        <a href="#tool-cdimg">カウントダウン画像メーカー</a>
         <a href="#tool-reason">賛成理由カード</a>
         <a href="#tool-qacard">Q&amp;A画像カード</a>
-        <a href="#tool-header">SNSヘッダー作成機</a>
         <a href="#tool-wallpaper">スマホ壁紙メーカー</a>
-        <a href="#tool-pcwallpaper">PC壁紙メーカー</a>
         <a href="#tool-flyer">チラシ作成機</a>
-        <a href="#tool-shindan">賛成理由診断</a>
         <a href="#tool-myth">うそ？ほんと？判定所（移転しました）</a>
         <a href="taian.html#tool-myth-other">大阪副首都構想以外の誤解（判定所へ）</a>
         <a href="concept.html#tool-warddetail">特別区ごとの詳細（構想の中身へ）</a>
@@ -310,88 +301,7 @@
           <p class="share-status" id="frame-share-status" aria-live="polite"></p>
         </div>
 
-        <div class="tool-block reveal" id="tool-videoring">
-          <h3>動画輪っかメーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>動画にも3色の渦巻き輪っかを付けられます。「輪っか付き動画を書き出す」を押すと、回転する輪っかを焼き込んだファイルを作れます。動画は端末の中だけで処理されます。</p>
-          <p class="tool-howto">使い方：①動画を選ぶ　②輪っかの色を決める　③「輪っか付き動画を書き出す」を押して保存する</p>
-          <div class="form-row">
-            <label>動画（サイト内から選ぶ）
-              <select id="vr-source">
-                <option value="video-fukushuto.mp4">動画でわかる大阪副首都構想</option>
-                <option value="video-kuwari.mp4">4つの特別区を知ろう（25秒）</option>
-                <option value="video-sedai.mp4">世代で見る、大阪副首都構想（30秒）</option>
-                <option value="video-mirai.mp4">未来の大阪、まち歩き（29秒）</option>
-                <option value="video-jisseki.mp4">大阪の実績と、これから（25秒）</option>
-                <option value="video-nijyu.mp4">二重行政の実例（42秒）</option>
-                <option value="video-zaisei.mp4">財政の話（39秒）</option>
-                <option value="video-bousai.mp4">防災と副首都（39秒）</option>
-                <option value="video-kosodate.mp4">子育て支援の中身（39秒）</option>
-                <option value="video-naniwa.mp4">なにわ筋線とインフラ（41秒）</option>
-                <option value="video-kangen.mp4">成長の果実の還元先（41秒）</option>
-                <option value="upload">自分の動画（下の欄からアップロード）</option>
-              </select>
-            </label>
-            <label>自分の動画をアップロード
-              <input type="file" id="vr-file" accept="video/*" />
-            </label>
-          </div>
-          <div class="form-row">
-            <label>輪っかの大きさ（<span id="vr-size-label">24%</span>）
-              <input type="range" id="vr-size" min="14" max="40" step="1" value="24" />
-            </label>
-            <label>輪っかの位置
-              <select id="vr-pos">
-                <option value="tr" selected>右上</option>
-                <option value="tl">左上</option>
-                <option value="br">右下</option>
-                <option value="bl">左下</option>
-              </select>
-            </label>
-            <label>回る速さ
-              <select id="vr-speed">
-                <option value="16">ゆっくり（16秒で1周）</option>
-                <option value="10" selected>ふつう（10秒で1周）</option>
-                <option value="6">はやい（6秒で1周）</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">輪っかの色</span>
-              <div class="color-swatches" id="vr-swatches" role="group" aria-label="輪っかの色のプリセット">
-                <button type="button" class="color-swatch" data-color="orig" aria-pressed="true"><span class="chip" style="background:conic-gradient(#1668b4 0 33%,#00a550 33% 66%,#dd7a08 66% 100%)"></span>標準（3色）</button>
-                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
-                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
-                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
-                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
-                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
-                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
-              </div>
-              <label class="color-picker-label">自由に選ぶ
-                <input type="color" id="vr-ring-color" value="#00a550" aria-label="輪っかの色を自由に選ぶ" />
-              </label>
-            </div>
-          </div>
-          <canvas id="vr-canvas" class="vr-canvas" width="960" height="540" aria-label="輪っか付き動画のプレビュー"></canvas>
-          <p class="note-small" id="vr-meta">動画を選ぶと、ここに輪っか付きのプレビューが出ます。プレビューの回転は、書き出し後の動画と同じ動きです。</p>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-ghost" id="vr-play">再生／止める</button>
-            <button type="button" class="btn btn-primary" id="vr-export">輪っか付き動画を書き出す</button>
-            <button type="button" class="share-btn x x-post" id="vr-x-post"><span>Xで投稿する</span></button>
-            <button type="button" class="share-btn ig" id="vr-ig-share"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="vr-tt-share"><span>TikTok用に共有／保存</span></button>
-          </div>
-          <p class="share-status" id="vr-status" aria-live="polite"></p>
-          <div id="vr-result" hidden>
-            <p><strong>書き出した動画（回転する輪っか入り）</strong> ― 再生すると、輪っかが動画の中で回っているのが確認できます。</p>
-            <div id="vr-result-slot"></div>
-            <div class="tool-actions">
-              <a class="btn btn-primary" id="vr-download" download="osaka-fukushuto-videoring.webm">書き出した動画を保存</a>
-            </div>
-          </div>
-          <p class="note-small">※ 書き出しは動画を再生しながら記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。形式は対応環境ではMP4、そうでない環境ではWebMです。</p>
-        </div>
+
 
         <div class="tool-block reveal" id="tool-videokit">
           <h3>動画作成キット <span class="new-badge">新着 12/1</span></h3>
@@ -465,166 +375,9 @@
           <p class="note-small">※ 書き出しは、スライドショーを再生しながらブラウザの録画機能で記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。保存形式は端末・ブラウザによって変わります（対応環境ではMP4、そうでない環境ではWebM）。実際に書き出された形式とファイルサイズは、書き出し後に正直に表示します。録画機能のないブラウザでは使えません（その旨を表示します）。</p>
         </div>
 
-        <div class="tool-block reveal" id="tool-gifkit">
-          <h3>GIF作成キット <span class="new-badge">新着 12/1</span></h3>
-          <p>自分の写真を複数枚アップロードすると、パラパラ切り替わるアニメーションGIFが作れます。切り替え間隔とサイズが選べて、応援メッセージの文字も入れられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
-          <p class="tool-howto">使い方：①写真を複数枚アップロードする　②切り替え間隔とサイズ、入れる文字を決める　③書き出して保存・共有する</p>
-          <div class="form-row">
-            <label>写真（複数選べます・12枚まで）
-              <input type="file" id="gk-file" accept="image/*" multiple />
-            </label>
-            <label>切り替え間隔
-              <select id="gk-interval">
-                <option value="30">0.3秒</option>
-                <option value="50" selected>0.5秒</option>
-                <option value="80">0.8秒</option>
-                <option value="100">1秒</option>
-                <option value="200">2秒</option>
-              </select>
-            </label>
-            <label>サイズ（横幅）
-              <select id="gk-size">
-                <option value="480">480px（軽い）</option>
-                <option value="640" selected>640px（ふつう）</option>
-                <option value="800">800px（大きめ）</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>入れる文字（任意・下の帯に出ます）
-              <input type="text" id="gk-text" maxlength="30" placeholder="例：無駄をなくして、暮らしに返す" />
-            </label>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">文字の帯の色</span>
-              <div class="color-swatches" id="gk-swatches" role="group" aria-label="文字の帯の色のプリセット">
-                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（黒っぽい帯）</button>
-                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
-                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
-                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
-                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
-                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
-                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
-                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
-              </div>
-              <label class="color-picker-label">自由に選ぶ
-                <input type="color" id="gk-color" value="#00693a" aria-label="文字の帯の色を自由に選ぶ" />
-              </label>
-              <p class="note-small">色は、次に「GIFを作る」を押したときに反映されます。</p>
-            </div>
-          </div>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="gk-make">GIFを作る</button>
-          </div>
-          <p class="share-status" id="gk-status" aria-live="polite">写真を選んで「GIFを作る」を押してください。</p>
-          <div id="gk-result" hidden>
-            <p><strong>作ったGIF</strong> ― <span id="gk-result-meta"></span></p>
-            <img id="gk-img" class="canvas-preview" alt="作ったアニメーションGIFのプレビュー" />
-            <div class="tool-actions">
-              <a class="btn btn-primary" id="gk-download" download="osaka-fukushuto.gif">GIFを保存</a>
-              <button type="button" class="share-btn x" id="gk-x-share"><span>Xでシェア</span></button>
-              <button type="button" class="share-btn ig" id="gk-ig-share"><span>Instagramで共有</span></button>
-              <button type="button" class="share-btn tt" id="gk-tt-share"><span>TikTok用に共有／保存</span></button>
-            </div>
-            <p class="note-small" id="gk-advice"></p>
-          </div>
-          <p class="note-small">※ ファイルサイズの目安は750KB以下です（SNSに上げやすい大きさ）。写真の枚数が多い・サイズが大きいとファイルも重くなります。重くなりすぎたときは、サイズを小さくするか、写真の枚数を減らして作り直すのがおすすめです。作成には少し時間がかかることがあります。</p>
-        </div>
 
-        <div class="tool-block reveal" id="tool-gifmaker">
-          <h3>図解GIFメーカー <span class="new-badge">新着 12/3</span></h3>
-          <p>タイトルと文章を入れるだけで、箱と矢印が1つずつ出てくる「図解GIF」が作れます。型は3つあります。流れ図型は手順や流れの説明に、比較型は「今」と「これから」の対比に、一問一答型は質問と答えの紹介に向いています。処理は端末の中だけで行われ、外部に送信されることはありません。</p>
-          <p class="tool-howto">使い方：①型を選ぶ　②タイトルと各箱の文を入れる（空欄の箱は飛ばされます）　③「プレビュー再生」で動きを確認して、「GIFを保存」か「Xで共有」を押す</p>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">型</span>
-              <div class="color-swatches" id="gm-type" role="group" aria-label="図解GIFの型">
-                <button type="button" class="color-swatch" data-type="flow" aria-pressed="true">流れ図型</button>
-                <button type="button" class="color-swatch" data-type="compare" aria-pressed="false">比較型</button>
-                <button type="button" class="color-swatch" data-type="qa" aria-pressed="false">一問一答型</button>
-              </div>
-            </div>
-          </div>
-          <div class="form-row">
-            <label>タイトル
-              <input type="text" id="gm-title" maxlength="40" value="特別区になると、どうなる？" />
-            </label>
-          </div>
-          <div id="gm-fields-flow">
-            <div class="form-row">
-              <label>箱1<input type="text" id="gm-flow-1" maxlength="60" value="今の大阪市と大阪府で、仕事が重なっている" /></label>
-              <label>箱2<input type="text" id="gm-flow-2" maxlength="60" value="広域の仕事は府へ、身近な仕事は特別区へ" /></label>
-            </div>
-            <div class="form-row">
-              <label>箱3<input type="text" id="gm-flow-3" maxlength="60" value="決める人が近くなって、ムダが減る" /></label>
-              <label>箱4<input type="text" id="gm-flow-4" maxlength="60" placeholder="（任意）" /></label>
-            </div>
-            <div class="form-row">
-              <label>箱5<input type="text" id="gm-flow-5" maxlength="60" placeholder="（任意）" /></label>
-            </div>
-          </div>
-          <div id="gm-fields-compare" hidden>
-            <div class="form-row">
-              <label>左の見出し<input type="text" id="gm-cmp-lh" maxlength="12" value="今" /></label>
-              <label>右の見出し<input type="text" id="gm-cmp-rh" maxlength="12" value="これから" /></label>
-            </div>
-            <div class="form-row">
-              <label>左1<input type="text" id="gm-cmp-l1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
-              <label>右1<input type="text" id="gm-cmp-r1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
-            </div>
-            <div class="form-row">
-              <label>左2<input type="text" id="gm-cmp-l2" maxlength="40" placeholder="（任意）" /></label>
-              <label>右2<input type="text" id="gm-cmp-r2" maxlength="40" placeholder="（任意）" /></label>
-            </div>
-            <div class="form-row">
-              <label>左3<input type="text" id="gm-cmp-l3" maxlength="40" placeholder="（任意）" /></label>
-              <label>右3<input type="text" id="gm-cmp-r3" maxlength="40" placeholder="（任意）" /></label>
-            </div>
-            <div class="form-row">
-              <label>左4<input type="text" id="gm-cmp-l4" maxlength="40" placeholder="（任意）" /></label>
-              <label>右4<input type="text" id="gm-cmp-r4" maxlength="40" placeholder="（任意）" /></label>
-            </div>
-          </div>
-          <div id="gm-fields-qa" hidden>
-            <div class="form-row">
-              <label>質問<input type="text" id="gm-qa-q" maxlength="60" placeholder="例：区役所の窓口は、どうなるの？" /></label>
-            </div>
-            <div class="form-row">
-              <label>答え1<input type="text" id="gm-qa-a1" maxlength="80" placeholder="例：今の区役所の場所のまま、窓口は変わりません" /></label>
-            </div>
-            <div class="form-row">
-              <label>答え2<input type="text" id="gm-qa-a2" maxlength="80" placeholder="（任意）" /></label>
-              <label>答え3<input type="text" id="gm-qa-a3" maxlength="80" placeholder="（任意）" /></label>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">テーマカラー</span>
-              <div class="color-swatches" id="gm-swatches" role="group" aria-label="テーマカラーのプリセット">
-                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>深緑</button>
-                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-                <button type="button" class="color-swatch" data-color="#b3541e" aria-pressed="false"><span class="chip" style="background:#b3541e"></span>テラコッタ</button>
-                <button type="button" class="color-swatch" data-color="#6a4bc4" aria-pressed="false"><span class="chip" style="background:#6a4bc4"></span>紫</button>
-                <button type="button" class="color-swatch" data-color="#a61e4d" aria-pressed="false"><span class="chip" style="background:#a61e4d"></span>えんじ</button>
-              </div>
-            </div>
-            <label>色を直接選ぶ
-              <input type="color" id="gm-color" value="#00693a" />
-            </label>
-          </div>
-          <div class="form-row">
-            <button type="button" class="share-btn" id="gm-preview-btn"><span>プレビュー再生</span></button>
-          </div>
-          <canvas id="gm-canvas" width="800" height="460" style="width:100%;max-width:800px;height:auto;border:1px solid #dfe5e1;border-radius:12px;background:#fff;margin:6px 0"></canvas>
-          <div class="form-row">
-            <button type="button" class="share-btn save" id="gm-save"><span>GIFを保存</span></button>
-            <button type="button" class="share-btn x" id="gm-x-share"><span>Xで共有</span></button>
-          </div>
-          <p class="note-small" id="gm-status" role="status"></p>
-          <p class="note-small">※ 幅800pxで書き出します。ファイルサイズの目安は750KB以下です。重くなりすぎたときは、自動で幅を小さく（640px→520px）して作り直します。作成には少し時間がかかることがあります。</p>
-        </div>
+
+
 
         <div class="tool-block reveal" id="tool-checker">
           <h3>暮らしチェッカー <span class="new-badge">新着 11/29</span></h3>
@@ -673,22 +426,7 @@
           <p class="note-small">※ これは目安の確認です。実際に投票できるかどうかは、選挙人名簿への登録で確定します。</p>
         </div>
 
-        <div class="tool-block reveal" id="tool-countdown">
-          <h3>住民投票カウントダウン <span class="new-badge">新着 11/29</span></h3>
-          <p>住民投票は2027年4月11日（予定）です。その日をスマホのカレンダーに登録しておけます（正式な日は今後決まるため、「（予定）」として登録されます）。</p>
-          <p class="tool-howto">使い方：①残り日数を確認する　②ボタンを押して、スマホのカレンダーに登録する</p>
-          <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
-          <div class="tool-actions">
-            <button type="button" class="share-btn dl ics-btn"><span>カレンダーに登録（.ics）</span></button>
-            <a class="share-btn" id="countdown-gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE"><span>Googleカレンダーに登録</span></a>
-            <a class="share-btn x" id="countdown-x" target="_blank" rel="noopener"><span>Xで広める</span></a>
-            <button type="button" class="share-btn ig" id="countdown-ig"><span>Instagram用にコピー</span></button>
-          <button type="button" class="share-btn tt" id="countdown-tt"><span>TikTok用にコピーして開く</span></button>
-            <button type="button" class="share-btn copy share-copy" id="countdown-copy"><span>文面をコピー</span></button>
-          </div>
-          <p class="share-status" id="countdown-status" aria-live="polite"></p>
-          <p class="note-small">※ 日数は、2027年4月11日（予定）で計算しています。正式な投票日は今後決まります。</p>
-        </div>
+
 
         <div class="tool-block reveal" id="tool-quiz">
           <h3>大阪副首都構想クイズ <span class="new-badge">専用ページへ移転 12/1</span></h3>
@@ -705,181 +443,9 @@
           <div class="copy-list" id="copy-list"></div>
         </div>
 
-        <div class="tool-block reveal" id="tool-poster">
-          <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
-          <p>写真の上に大きな見出しを載せた、ポスター風の応援カードを作れます。見出しもサブ情報も自由に入力でき、「文案を自動生成」でテーマ別の候補も作れます。サイズで横長（1200×630）を選ぶと、SNS投稿向けの画像カードになります。</p>
-          <p class="tool-howto">使い方：①写真を選ぶ　②見出しとサブ情報を入れる（「文案を自動生成」でも作れます）　③サイズを選んで保存・共有する</p>
-          <div class="form-row">
-            <label>写真（サイト内から選ぶ）
-              <select id="poster-photo">
-                <option value="none">背景なし（白）</option>
-                <option value="umekita-night4.jpg">うめきたの夜景</option>
-                <option value="osaka-castle-wide.jpg">大阪城</option>
-                <option value="expo-ring-night2.jpg">大屋根リングの夜景</option>
-                <option value="expo-ring-sea.jpg">大屋根リングと海</option>
-                <option value="umekita-park.jpg">うめきた公園</option>
-                <option value="morinomiya-station2.jpg">森之宮のまち</option>
-                <option value="upload">自分の写真（下の欄からアップロード）</option>
-              </select>
-            </label>
-            <label>自分の写真をアップロード
-              <input type="file" id="poster-file" accept="image/*" />
-            </label>
-          </div>
-          <div class="form-row">
-            <label>見出し（1〜2行・自由入力）
-              <textarea id="poster-headline" rows="2" maxlength="40" placeholder="例：大阪副首都構想賛成！"></textarea>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>サブ情報（名前・ひとこと・日時など、複数行OK）
-              <textarea id="poster-sub" rows="3" maxlength="120" placeholder="例：大阪副首都構想を応援しています&#10;住民投票は2027年4月11日（予定）"></textarea>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>文案のテーマ（自動生成用）
-              <select id="poster-gen-theme">
-                <option value="auto">おまかせ（全テーマから）</option>
-                <option value="0">副首都そのもの</option>
-                <option value="1">二重行政の解消</option>
-                <option value="2">成長と還元</option>
-                <option value="3">子育て・教育</option>
-                <option value="4">防災・安心</option>
-                <option value="5">次の世代・将来</option>
-                <option value="6">暮らし・窓口</option>
-                <option value="7">まちづくり・交通</option>
-              </select>
-            </label>
-          </div>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-ghost" id="poster-gen-btn">文案を自動生成</button>
-            <button type="button" class="btn btn-ghost" id="poster-gen-more" hidden>別の案を見る</button>
-          </div>
-          <div class="poster-cands" id="poster-cands" hidden>
-            <p class="note-small">候補をタップすると、見出しとサブ情報に反映されます。反映したあとも、そのまま自由に手直しできます。</p>
-            <div class="poster-cand-list" id="poster-cand-list"></div>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">見出しの文字色</span>
-              <div class="color-swatches" id="poster-color-swatches" role="group" aria-label="見出しの文字色のプリセット">
-                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="true"><span class="chip" style="background:#00a550"></span>緑</button>
-                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
-                <button type="button" class="color-swatch" data-color="#ffffff" aria-pressed="false"><span class="chip" style="background:#ffffff"></span>白</button>
-                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
-                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
-                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
-                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
-                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
-              </div>
-              <label class="color-picker-label">自由に選ぶ
-                <input type="color" id="poster-head-color" value="#00a550" aria-label="見出しの文字色を自由に選ぶ" />
-              </label>
-              <p class="color-warn" id="poster-color-warn" hidden></p>
-              <p class="note-small">帯は白帯が基本です。帯の色を「自動」にすると、文字色に合わせて読みやすい帯の色に切り替わります。</p>
-            </div>
-          </div>
-          <div class="form-row">
-            <label>レイアウト
-              <select id="poster-layout">
-                <option value="top">写真の上に大きな見出し帯</option>
-                <option value="bottom">写真＋下部に太い見出し帯</option>
-                <option value="side">緑基調＋写真＋縦組み風の見出し</option>
-              </select>
-            </label>
-            <label>帯の色
-              <select id="poster-band">
-                <option value="auto">自動（文字色に合わせて読みやすく）</option>
-                <option value="white">白帯</option>
-                <option value="green">濃緑の帯</option>
-              </select>
-            </label>
-            <label>サイズ
-              <select id="poster-size">
-                <option value="1080x1080">正方形（1080×1080）</option>
-                <option value="1200x630">横長（1200×630・X投稿向け）</option>
-                <option value="1080x1350">縦長（1080×1350）</option>
-              </select>
-            </label>
-          </div>
-          <canvas id="poster-canvas" class="canvas-preview" width="1080" height="1080" aria-label="応援カードのプレビュー"></canvas>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
-            <button type="button" class="share-btn x x-post" id="poster-x-post"><span>Xで投稿する</span></button>
-            <button type="button" class="share-btn ig" id="poster-ig-share"><span>Instagram用に共有／保存</span></button>
-          <button type="button" class="share-btn tt" id="poster-tt-share"><span>TikTok用に共有／保存</span></button>
-          </div>
-          <p class="share-status" id="poster-share-status" aria-live="polite"></p>
-          <p class="note-small">※ Xボタン：対応している端末では、作った画像と投稿文を共有シートからXアプリなどへ直接渡せます。対応していない場合は、画像を保存して投稿画面を開きます（保存した画像は、投稿画面の写真アイコンから選んで添付してください）。</p>
-          <p class="note-small">※「Instagram用に共有／保存」：対応環境では共有シートでアプリへ画像とキャプションを渡し、非対応の環境では画像保存＋キャプションコピーでInstagramを開きます。</p>
-          <p class="note-small">※「TikTok用に共有／保存」：対応環境では共有シートでアプリへ渡し、非対応の環境では画像保存＋キャプションコピーでTikTokを開きます。</p>
-          <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
-        </div>
 
-        <div class="tool-block reveal" id="tool-cdimg">
-          <h3>「あと○日」カウントダウン画像メーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>住民投票（2027年4月11日（予定））までの残り日数を自動で計算して大きく表示する画像を作れます。背景はサイト内の写真・色から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。隅には「非公式の応援画像です」と小さく入ります。</p>
-          <p class="tool-howto">使い方：①背景を選ぶ（自分の写真も使えます）　②残り日数は自動で入ります　③保存して投稿する</p>
-          <div class="form-row">
-            <label>背景
-              <select id="cdimg-bg">
-                <option value="none">背景なし（白）</option>
-                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
-                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
-                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
-                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
-                <option value="umekita-park.jpg">写真：うめきた公園</option>
-                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
-                <option value="color:#00693a">色：濃緑</option>
-                <option value="color:#f7f7f4">色：白</option>
-                <option value="color:#00a550">色：緑</option>
-                <option value="color:#1668b4">色：青</option>
-                <option value="color:#dd7a08">色：オレンジ</option>
-                <option value="color:#d43a2a">色：赤</option>
-                <option value="color:#d6337f">色：ピンク</option>
-                <option value="color:#1d2417">色：黒</option>
-                <option value="upload">自分の写真（下の欄からアップロード）</option>
-              </select>
-            </label>
-            <label>自分の写真をアップロード
-              <input type="file" id="cdimg-file" accept="image/*" />
-            </label>
-          </div>
-          <div class="form-row">
-            <label>下のメッセージ（自由入力・改行できます）
-              <textarea id="cdimg-message" rows="2" maxlength="60">決めるのは、あなたの一票です</textarea>
-            </label>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">テーマ色（数字と見出しの色）</span>
-              <div class="color-swatches" id="cdimg-swatches" role="group" aria-label="テーマ色（数字と見出しの色）のプリセット">
-                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（背景に合わせる）</button>
-                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
-                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
-                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
-                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
-                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
-                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
-                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
-              </div>
-              <label class="color-picker-label">自由に選ぶ
-                <input type="color" id="cdimg-color" value="#00693a" aria-label="テーマ色（数字と見出しの色）を自由に選ぶ" />
-              </label>
-            </div>
-          </div>
-          <canvas id="cdimg-canvas" class="canvas-preview" width="1200" height="630" aria-label="カウントダウン画像のプレビュー"></canvas>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="cdimg-download">PNGで保存</button>
-            <button type="button" class="share-btn x x-post" id="cdimg-x-post"><span>Xで投稿する</span></button>
-            <button type="button" class="share-btn ig" id="cdimg-ig-share"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="cdimg-tt-share"><span>TikTok用に共有／保存</span></button>
-          </div>
-          <p class="share-status" id="cdimg-share-status" aria-live="polite"></p>
-          <p class="note-small">※ 投票日は2027年4月11日（予定）です。正式な投票日は今後決まります。</p>
-        </div>
+
+
 
         <div class="tool-block reveal" id="tool-reason">
           <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
@@ -1044,63 +610,7 @@
           <p class="share-status" id="qacard-share-status" aria-live="polite"></p>
         </div>
 
-        <div class="tool-block reveal" id="tool-header">
-          <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
-          <p>Xのヘッダーサイズ（1500×500）で、写真と見出し文字入りのバナーを作れます。写真はサイト内の写真から選ぶか、自分の写真をアップロードできます。隅には「非公式の応援画像です」と小さく入ります。</p>
-          <p class="tool-howto">使い方：①写真を選ぶ　②見出しの文字を入れる　③Xのヘッダーサイズで保存する</p>
-          <div class="form-row">
-            <label>写真（サイト内から選ぶ）
-              <select id="header-photo">
-                <option value="none">背景なし（白）</option>
-                <option value="umekita-night4.jpg">うめきたの夜景</option>
-                <option value="osaka-castle-wide.jpg">大阪城</option>
-                <option value="expo-ring-night2.jpg">大屋根リングの夜景</option>
-                <option value="expo-ring-sea.jpg">大屋根リングと海</option>
-                <option value="umekita-park.jpg">うめきた公園</option>
-                <option value="morinomiya-station2.jpg">森之宮のまち</option>
-                <option value="upload">自分の写真（下の欄からアップロード）</option>
-              </select>
-            </label>
-            <label>自分の写真をアップロード
-              <input type="file" id="header-file" accept="image/*" />
-            </label>
-          </div>
-          <div class="form-row">
-            <label>見出し（自由入力・改行できます）
-              <textarea id="header-headline" rows="2" maxlength="60">大阪副首都構想を応援しています</textarea>
-            </label>
-            <label>見出しの色
-              <select id="header-style">
-                <option value="gw">緑文字＋白帯</option>
-                <option value="wg">白抜き＋緑の帯</option>
-                <option value="yg">黄文字＋緑の帯</option>
-                <option value="kb">白文字＋黒の帯</option>
-                <option value="ob">白文字＋オレンジの帯</option>
-                <option value="pb">白文字＋ピンクの帯</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <span class="color-field-label">帯と文字の色（自由に選べます）</span>
-              <label class="color-picker-label">帯の色
-                <input type="color" id="header-band-color" value="#00693a" aria-label="帯の色を自由に選ぶ" />
-              </label>
-              <label class="color-picker-label">文字の色
-                <input type="color" id="header-text-color" value="#ffffff" aria-label="文字の色を自由に選ぶ" />
-              </label>
-              <p class="note-small">色を選ぶと、その色で描かれます。上の「配色」を選び直すと、配色の色に戻ります。</p>
-            </div>
-          </div>
-          <canvas id="header-canvas" class="canvas-preview" width="1500" height="500" aria-label="ヘッダー画像のプレビュー"></canvas>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="header-download">PNGで保存</button>
-            <button type="button" class="share-btn x x-post" id="header-x-post"><span>Xで投稿する</span></button>
-            <button type="button" class="share-btn ig" id="header-ig-share"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="header-tt-share"><span>TikTok用に共有／保存</span></button>
-          </div>
-          <p class="share-status" id="header-share-status" aria-live="polite"></p>
-        </div>
+
 
         <div class="tool-block reveal" id="tool-wallpaper">
           <h3>スマホ壁紙メーカー <span class="new-badge">新着 11/29</span></h3>
@@ -1162,73 +672,7 @@
           <p class="share-status" id="wp-share-status" aria-live="polite"></p>
         </div>
 
-        <div class="tool-block reveal" id="tool-pcwallpaper">
-          <h3>PC壁紙メーカー <span class="new-badge">新着 12/1</span></h3>
-          <p>PCのデスクトップ用に、横長の応援壁紙を作れます。渦巻きの輪と応援メッセージは右側に寄せてあるので、左側にアイコンが並んでも文字と重ならず、読みやすいレイアウトです。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
-          <p class="tool-howto">使い方：①背景を選ぶ　②メッセージを確認する　③保存して、PCの壁紙に設定する</p>
-          <div class="form-row">
-            <label>サイズ
-              <select id="pcwp-size">
-                <option value="1920x1080">1920×1080（フルHD・16:9）</option>
-                <option value="2560x1440">2560×1440（WQHD・16:9）</option>
-                <option value="3840x2160">3840×2160（4K・16:9）</option>
-                <option value="1366x768">1366×768（ノートPC）</option>
-              </select>
-            </label>
-            <label>メッセージ
-              <select id="pcwp-message">
-                <option>無駄をなくして、暮らしに返す</option>
-                <option>決めるのは、住民投票</option>
-                <option>窓口は、今の区役所のまま</option>
-                <option>大阪の成長を、暮らしの豊かさへ</option>
-                <option>4つの特別区で、新しい大阪へ</option>
-              </select>
-            </label>
-            <label>背景
-              <select id="pcwp-bg">
-                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
-                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
-                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
-                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
-                <option value="umekita-park.jpg">写真：うめきた公園</option>
-                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
-                <option value="color:#00693a">シンプル（濃緑）</option>
-                <option value="color:#f7f7f4">シンプル（白）</option>
-                <option value="color:#00a550">シンプル（緑）</option>
-                <option value="color:#1668b4">シンプル（青）</option>
-                <option value="color:#dd7a08">シンプル（オレンジ）</option>
-                <option value="color:#d43a2a">シンプル（赤）</option>
-                <option value="color:#d6337f">シンプル（ピンク）</option>
-                <option value="color:#1d2417">シンプル（黒）</option>
-                <option value="upload">自分の写真（下の欄からアップロード）</option>
-              </select>
-            </label>
-            <label>自分の写真をアップロード
-              <input type="file" id="pcwp-file" accept="image/*" />
-            </label>
-          </div>
-          <div class="form-row">
-            <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
-              <textarea id="pcwp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
-            </label>
-          </div>
-          <div class="form-row">
-            <div class="color-field">
-              <label class="color-picker-label">背景の色を自由に選ぶ
-                <input type="color" id="pcwp-bgcolor" value="#00693a" aria-label="背景の色を自由に選ぶ" />
-              </label>
-              <p class="note-small">色を選ぶと、背景がその色になります。写真の背景に戻すときは、上の「背景」から選び直してください。</p>
-            </div>
-          </div>
-          <canvas id="pcwp-canvas" class="canvas-preview" width="1920" height="1080" aria-label="PC壁紙のプレビュー"></canvas>
-          <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="pcwp-download">PNGで保存</button>
-            <button type="button" class="share-btn x x-post" id="pcwp-x-post"><span>Xで投稿する</span></button>
-            <button type="button" class="share-btn ig" id="pcwp-ig-share"><span>Instagramで共有</span></button>
-            <button type="button" class="share-btn tt" id="pcwp-tt-share"><span>TikTok用に共有／保存</span></button>
-          </div>
-          <p class="share-status" id="pcwp-share-status" aria-live="polite"></p>
-        </div>
+
 
         <div class="tool-block reveal" id="tool-flyer">
           <h3>チラシ作成機（A4・1枚） <span class="new-badge">新着 11/30</span></h3>
@@ -1307,6 +751,618 @@
           <p class="note-small">掲示・配布用のポスター（A4・PDF）も用意しました。<a href="poster-a.pdf" download="osaka-fukushuto-poster-a.pdf">ポスターA「大阪の未来は、住民投票で決まります」</a>／<a href="poster-b.pdf" download="osaka-fukushuto-poster-b.pdf">ポスターB「特別区の設置が、副首都への道です」</a>。プレビューは<a href="flyer-print.html#poster">印刷用チラシのページ</a>で見られます。</p>
         </div>
 
+
+
+        <div class="tool-block reveal" id="tool-myth">
+          <h3>うそ？ほんと？判定所（旧・誤解バスター） <span class="new-badge">移転 12/2</span></h3>
+          <p>「誤解バスター」は、対案への回答をまとめたページと合体して、「うそ？ほんと？判定所」として引っ越しました。主張から探す（全47件）と「大阪副首都構想以外の誤解」（全4件）、画像カード作りは、引っ越し先でそのまま使えます。</p>
+          <p><a class="btn btn-primary" href="taian.html#tool-myth">うそ？ほんと？判定所へ</a></p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-warddetail">
+          <h3>特別区ごとの詳細 <span class="new-badge">移転 12/3</span></h3>
+          <p>「特別区ごとの詳細」は、「構想の中身・ヒストリー」のページへ引っ越しました。4つの特別区ごとの人口・議員定数・本庁舎・職員数・暮らしのポイントと、各区の画像カードは、引っ越し先でそのまま使えます。</p>
+          <p><a class="btn btn-primary" href="concept.html#tool-warddetail">構想の中身・ヒストリーで見る</a></p>
+        </div>
+
+        <div class="tool-block reveal" id="tool-hallintro">
+          <h3>本庁舎と窓口の紹介 <span class="new-badge">移転 12/3</span></h3>
+          <p>「本庁舎と窓口の紹介」は、「構想の中身・ヒストリー」のページへ引っ越しました。4つの特別区の本庁舎と、窓口になる今の区役所の一覧は、引っ越し先でそのまま見られます。</p>
+          <p><a class="btn btn-primary" href="concept.html#tool-hallintro">構想の中身・ヒストリーで見る</a></p>
+        </div>
+      </section>
+<section id="share">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-cyan">SHARE</span>
+          <h2>テーマ別に、SNSで広める</h2>
+          <p>テーマを選ぶと、要点とSNS投稿の文案が表示されます。Xでそのまま投稿でき、Instagram・TikTok用にコピーもできます。</p>
+        </div>
+        <div class="share-tabs" id="share-tabs" role="group" aria-label="テーマ一覧"></div>
+        <div class="share-panel reveal">
+          <figure class="share-figure">
+            <img id="share-img" src="gif-nijyu-vs-seiri.gif" alt="" />
+            <figcaption><strong id="share-caption-title"></strong><span id="share-caption"></span></figcaption>
+          </figure>
+          <div class="share-body">
+            <h3 id="share-title"></h3>
+            <p id="share-point"></p>
+            <p class="share-draft-label">投稿文案（この文面で広められます。欄の中で自由に直せます）</p>
+            <textarea class="share-draft" id="share-draft" rows="7" aria-label="投稿文案（自由に編集・改行できます）"></textarea>
+            <p class="share-status" id="share-xcount" aria-live="polite"></p>
+            <div class="share-actions" id="share-actions"></div>
+          </div>
+        </div>
+      </section>
+<div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="tool" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
+<section id="library">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-blue">STORAGE</span>
+          <h2>保管庫 ― 独立ページへ引っ越しました</h2>
+          <p>サイトの素材（動画・図解GIF・地図・イラスト・写真・カード素材）をまとめた「保管庫」は、専用ページになりました。種類を選んでその場で見られる形はそのままです。</p>
+          <p><a class="btn btn-primary" href="library.html">保管庫のページへ</a></p>
+        </div>
+      </section>
+<section id="tools-more">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-blue">TOOLS</span>
+          <h2>応援ツール（その他の道具）</h2>
+          <p>応援ツールのうち、使う場面が限られる道具をこちらにまとめました。ふだん使う道具は、上の「応援ツール」にあります。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-videoring">
+          <h3>動画輪っかメーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>動画にも3色の渦巻き輪っかを付けられます。「輪っか付き動画を書き出す」を押すと、回転する輪っかを焼き込んだファイルを作れます。動画は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①動画を選ぶ　②輪っかの色を決める　③「輪っか付き動画を書き出す」を押して保存する</p>
+          <div class="form-row">
+            <label>動画（サイト内から選ぶ）
+              <select id="vr-source">
+                <option value="video-fukushuto.mp4">動画でわかる大阪副首都構想</option>
+                <option value="video-kuwari.mp4">4つの特別区を知ろう（25秒）</option>
+                <option value="video-sedai.mp4">世代で見る、大阪副首都構想（30秒）</option>
+                <option value="video-mirai.mp4">未来の大阪、まち歩き（29秒）</option>
+                <option value="video-jisseki.mp4">大阪の実績と、これから（25秒）</option>
+                <option value="video-nijyu.mp4">二重行政の実例（42秒）</option>
+                <option value="video-zaisei.mp4">財政の話（39秒）</option>
+                <option value="video-bousai.mp4">防災と副首都（39秒）</option>
+                <option value="video-kosodate.mp4">子育て支援の中身（39秒）</option>
+                <option value="video-naniwa.mp4">なにわ筋線とインフラ（41秒）</option>
+                <option value="video-kangen.mp4">成長の果実の還元先（41秒）</option>
+                <option value="upload">自分の動画（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の動画をアップロード
+              <input type="file" id="vr-file" accept="video/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>輪っかの大きさ（<span id="vr-size-label">24%</span>）
+              <input type="range" id="vr-size" min="14" max="40" step="1" value="24" />
+            </label>
+            <label>輪っかの位置
+              <select id="vr-pos">
+                <option value="tr" selected>右上</option>
+                <option value="tl">左上</option>
+                <option value="br">右下</option>
+                <option value="bl">左下</option>
+              </select>
+            </label>
+            <label>回る速さ
+              <select id="vr-speed">
+                <option value="16">ゆっくり（16秒で1周）</option>
+                <option value="10" selected>ふつう（10秒で1周）</option>
+                <option value="6">はやい（6秒で1周）</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">輪っかの色</span>
+              <div class="color-swatches" id="vr-swatches" role="group" aria-label="輪っかの色のプリセット">
+                <button type="button" class="color-swatch" data-color="orig" aria-pressed="true"><span class="chip" style="background:conic-gradient(#1668b4 0 33%,#00a550 33% 66%,#dd7a08 66% 100%)"></span>標準（3色）</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="vr-ring-color" value="#00a550" aria-label="輪っかの色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
+          <canvas id="vr-canvas" class="vr-canvas" width="960" height="540" aria-label="輪っか付き動画のプレビュー"></canvas>
+          <p class="note-small" id="vr-meta">動画を選ぶと、ここに輪っか付きのプレビューが出ます。プレビューの回転は、書き出し後の動画と同じ動きです。</p>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-ghost" id="vr-play">再生／止める</button>
+            <button type="button" class="btn btn-primary" id="vr-export">輪っか付き動画を書き出す</button>
+            <button type="button" class="share-btn x x-post" id="vr-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="vr-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="vr-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="vr-status" aria-live="polite"></p>
+          <div id="vr-result" hidden>
+            <p><strong>書き出した動画（回転する輪っか入り）</strong> ― 再生すると、輪っかが動画の中で回っているのが確認できます。</p>
+            <div id="vr-result-slot"></div>
+            <div class="tool-actions">
+              <a class="btn btn-primary" id="vr-download" download="osaka-fukushuto-videoring.webm">書き出した動画を保存</a>
+            </div>
+          </div>
+          <p class="note-small">※ 書き出しは動画を再生しながら記録するため、動画の長さと同じ時間がかかります。書き出し中は、このページを閉じないでください。形式は対応環境ではMP4、そうでない環境ではWebMです。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-gifkit">
+          <h3>GIF作成キット <span class="new-badge">新着 12/1</span></h3>
+          <p>自分の写真を複数枚アップロードすると、パラパラ切り替わるアニメーションGIFが作れます。切り替え間隔とサイズが選べて、応援メッセージの文字も入れられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①写真を複数枚アップロードする　②切り替え間隔とサイズ、入れる文字を決める　③書き出して保存・共有する</p>
+          <div class="form-row">
+            <label>写真（複数選べます・12枚まで）
+              <input type="file" id="gk-file" accept="image/*" multiple />
+            </label>
+            <label>切り替え間隔
+              <select id="gk-interval">
+                <option value="30">0.3秒</option>
+                <option value="50" selected>0.5秒</option>
+                <option value="80">0.8秒</option>
+                <option value="100">1秒</option>
+                <option value="200">2秒</option>
+              </select>
+            </label>
+            <label>サイズ（横幅）
+              <select id="gk-size">
+                <option value="480">480px（軽い）</option>
+                <option value="640" selected>640px（ふつう）</option>
+                <option value="800">800px（大きめ）</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>入れる文字（任意・下の帯に出ます）
+              <input type="text" id="gk-text" maxlength="30" placeholder="例：無駄をなくして、暮らしに返す" />
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">文字の帯の色</span>
+              <div class="color-swatches" id="gk-swatches" role="group" aria-label="文字の帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（黒っぽい帯）</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="gk-color" value="#00693a" aria-label="文字の帯の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色は、次に「GIFを作る」を押したときに反映されます。</p>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="gk-make">GIFを作る</button>
+          </div>
+          <p class="share-status" id="gk-status" aria-live="polite">写真を選んで「GIFを作る」を押してください。</p>
+          <div id="gk-result" hidden>
+            <p><strong>作ったGIF</strong> ― <span id="gk-result-meta"></span></p>
+            <img id="gk-img" class="canvas-preview" alt="作ったアニメーションGIFのプレビュー" />
+            <div class="tool-actions">
+              <a class="btn btn-primary" id="gk-download" download="osaka-fukushuto.gif">GIFを保存</a>
+              <button type="button" class="share-btn x" id="gk-x-share"><span>Xでシェア</span></button>
+              <button type="button" class="share-btn ig" id="gk-ig-share"><span>Instagramで共有</span></button>
+              <button type="button" class="share-btn tt" id="gk-tt-share"><span>TikTok用に共有／保存</span></button>
+            </div>
+            <p class="note-small" id="gk-advice"></p>
+          </div>
+          <p class="note-small">※ ファイルサイズの目安は750KB以下です（SNSに上げやすい大きさ）。写真の枚数が多い・サイズが大きいとファイルも重くなります。重くなりすぎたときは、サイズを小さくするか、写真の枚数を減らして作り直すのがおすすめです。作成には少し時間がかかることがあります。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-gifmaker">
+          <h3>図解GIFメーカー <span class="new-badge">新着 12/3</span></h3>
+          <p>タイトルと文章を入れるだけで、箱と矢印が1つずつ出てくる「図解GIF」が作れます。型は3つあります。流れ図型は手順や流れの説明に、比較型は「今」と「これから」の対比に、一問一答型は質問と答えの紹介に向いています。処理は端末の中だけで行われ、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①型を選ぶ　②タイトルと各箱の文を入れる（空欄の箱は飛ばされます）　③「プレビュー再生」で動きを確認して、「GIFを保存」か「Xで共有」を押す</p>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">型</span>
+              <div class="color-swatches" id="gm-type" role="group" aria-label="図解GIFの型">
+                <button type="button" class="color-swatch" data-type="flow" aria-pressed="true">流れ図型</button>
+                <button type="button" class="color-swatch" data-type="compare" aria-pressed="false">比較型</button>
+                <button type="button" class="color-swatch" data-type="qa" aria-pressed="false">一問一答型</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>タイトル
+              <input type="text" id="gm-title" maxlength="40" value="特別区になると、どうなる？" />
+            </label>
+          </div>
+          <div id="gm-fields-flow">
+            <div class="form-row">
+              <label>箱1<input type="text" id="gm-flow-1" maxlength="60" value="今の大阪市と大阪府で、仕事が重なっている" /></label>
+              <label>箱2<input type="text" id="gm-flow-2" maxlength="60" value="広域の仕事は府へ、身近な仕事は特別区へ" /></label>
+            </div>
+            <div class="form-row">
+              <label>箱3<input type="text" id="gm-flow-3" maxlength="60" value="決める人が近くなって、ムダが減る" /></label>
+              <label>箱4<input type="text" id="gm-flow-4" maxlength="60" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>箱5<input type="text" id="gm-flow-5" maxlength="60" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div id="gm-fields-compare" hidden>
+            <div class="form-row">
+              <label>左の見出し<input type="text" id="gm-cmp-lh" maxlength="12" value="今" /></label>
+              <label>右の見出し<input type="text" id="gm-cmp-rh" maxlength="12" value="これから" /></label>
+            </div>
+            <div class="form-row">
+              <label>左1<input type="text" id="gm-cmp-l1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
+              <label>右1<input type="text" id="gm-cmp-r1" maxlength="40" placeholder="例：窓口は区役所のまま" /></label>
+            </div>
+            <div class="form-row">
+              <label>左2<input type="text" id="gm-cmp-l2" maxlength="40" placeholder="（任意）" /></label>
+              <label>右2<input type="text" id="gm-cmp-r2" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>左3<input type="text" id="gm-cmp-l3" maxlength="40" placeholder="（任意）" /></label>
+              <label>右3<input type="text" id="gm-cmp-r3" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+            <div class="form-row">
+              <label>左4<input type="text" id="gm-cmp-l4" maxlength="40" placeholder="（任意）" /></label>
+              <label>右4<input type="text" id="gm-cmp-r4" maxlength="40" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div id="gm-fields-qa" hidden>
+            <div class="form-row">
+              <label>質問<input type="text" id="gm-qa-q" maxlength="60" placeholder="例：区役所の窓口は、どうなるの？" /></label>
+            </div>
+            <div class="form-row">
+              <label>答え1<input type="text" id="gm-qa-a1" maxlength="80" placeholder="例：今の区役所の場所のまま、窓口は変わりません" /></label>
+            </div>
+            <div class="form-row">
+              <label>答え2<input type="text" id="gm-qa-a2" maxlength="80" placeholder="（任意）" /></label>
+              <label>答え3<input type="text" id="gm-qa-a3" maxlength="80" placeholder="（任意）" /></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">テーマカラー</span>
+              <div class="color-swatches" id="gm-swatches" role="group" aria-label="テーマカラーのプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>深緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#b3541e" aria-pressed="false"><span class="chip" style="background:#b3541e"></span>テラコッタ</button>
+                <button type="button" class="color-swatch" data-color="#6a4bc4" aria-pressed="false"><span class="chip" style="background:#6a4bc4"></span>紫</button>
+                <button type="button" class="color-swatch" data-color="#a61e4d" aria-pressed="false"><span class="chip" style="background:#a61e4d"></span>えんじ</button>
+              </div>
+            </div>
+            <label>色を直接選ぶ
+              <input type="color" id="gm-color" value="#00693a" />
+            </label>
+          </div>
+          <div class="form-row">
+            <button type="button" class="share-btn" id="gm-preview-btn"><span>プレビュー再生</span></button>
+          </div>
+          <canvas id="gm-canvas" width="800" height="460" style="width:100%;max-width:800px;height:auto;border:1px solid #dfe5e1;border-radius:12px;background:#fff;margin:6px 0"></canvas>
+          <div class="form-row">
+            <button type="button" class="share-btn save" id="gm-save"><span>GIFを保存</span></button>
+            <button type="button" class="share-btn x" id="gm-x-share"><span>Xで共有</span></button>
+          </div>
+          <p class="note-small" id="gm-status" role="status"></p>
+          <p class="note-small">※ 幅800pxで書き出します。ファイルサイズの目安は750KB以下です。重くなりすぎたときは、自動で幅を小さく（640px→520px）して作り直します。作成には少し時間がかかることがあります。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-countdown">
+          <h3>住民投票カウントダウン <span class="new-badge">新着 11/29</span></h3>
+          <p>住民投票は2027年4月11日（予定）です。その日をスマホのカレンダーに登録しておけます（正式な日は今後決まるため、「（予定）」として登録されます）。</p>
+          <p class="tool-howto">使い方：①残り日数を確認する　②ボタンを押して、スマホのカレンダーに登録する</p>
+          <p class="countdown-line">あと <span class="countdown-num" id="countdown-days">―</span> 日</p>
+          <div class="tool-actions">
+            <button type="button" class="share-btn dl ics-btn"><span>カレンダーに登録（.ics）</span></button>
+            <a class="share-btn" id="countdown-gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE"><span>Googleカレンダーに登録</span></a>
+            <a class="share-btn x" id="countdown-x" target="_blank" rel="noopener"><span>Xで広める</span></a>
+            <button type="button" class="share-btn ig" id="countdown-ig"><span>Instagram用にコピー</span></button>
+          <button type="button" class="share-btn tt" id="countdown-tt"><span>TikTok用にコピーして開く</span></button>
+            <button type="button" class="share-btn copy share-copy" id="countdown-copy"><span>文面をコピー</span></button>
+          </div>
+          <p class="share-status" id="countdown-status" aria-live="polite"></p>
+          <p class="note-small">※ 日数は、2027年4月11日（予定）で計算しています。正式な投票日は今後決まります。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-poster">
+          <h3>応援カード作成機 <span class="new-badge">統合 11/30</span></h3>
+          <p>写真の上に大きな見出しを載せた、ポスター風の応援カードを作れます。見出しもサブ情報も自由に入力でき、「文案を自動生成」でテーマ別の候補も作れます。サイズで横長（1200×630）を選ぶと、SNS投稿向けの画像カードになります。</p>
+          <p class="tool-howto">使い方：①写真を選ぶ　②見出しとサブ情報を入れる（「文案を自動生成」でも作れます）　③サイズを選んで保存・共有する</p>
+          <div class="form-row">
+            <label>写真（サイト内から選ぶ）
+              <select id="poster-photo">
+                <option value="none">背景なし（白）</option>
+                <option value="umekita-night4.jpg">うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">大阪城</option>
+                <option value="expo-ring-night2.jpg">大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">大屋根リングと海</option>
+                <option value="umekita-park.jpg">うめきた公園</option>
+                <option value="morinomiya-station2.jpg">森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="poster-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>見出し（1〜2行・自由入力）
+              <textarea id="poster-headline" rows="2" maxlength="40" placeholder="例：大阪副首都構想賛成！"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>サブ情報（名前・ひとこと・日時など、複数行OK）
+              <textarea id="poster-sub" rows="3" maxlength="120" placeholder="例：大阪副首都構想を応援しています&#10;住民投票は2027年4月11日（予定）"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>文案のテーマ（自動生成用）
+              <select id="poster-gen-theme">
+                <option value="auto">おまかせ（全テーマから）</option>
+                <option value="0">副首都そのもの</option>
+                <option value="1">二重行政の解消</option>
+                <option value="2">成長と還元</option>
+                <option value="3">子育て・教育</option>
+                <option value="4">防災・安心</option>
+                <option value="5">次の世代・将来</option>
+                <option value="6">暮らし・窓口</option>
+                <option value="7">まちづくり・交通</option>
+              </select>
+            </label>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-ghost" id="poster-gen-btn">文案を自動生成</button>
+            <button type="button" class="btn btn-ghost" id="poster-gen-more" hidden>別の案を見る</button>
+          </div>
+          <div class="poster-cands" id="poster-cands" hidden>
+            <p class="note-small">候補をタップすると、見出しとサブ情報に反映されます。反映したあとも、そのまま自由に手直しできます。</p>
+            <div class="poster-cand-list" id="poster-cand-list"></div>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">見出しの文字色</span>
+              <div class="color-swatches" id="poster-color-swatches" role="group" aria-label="見出しの文字色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="true"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#ffffff" aria-pressed="false"><span class="chip" style="background:#ffffff"></span>白</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="poster-head-color" value="#00a550" aria-label="見出しの文字色を自由に選ぶ" />
+              </label>
+              <p class="color-warn" id="poster-color-warn" hidden></p>
+              <p class="note-small">帯は白帯が基本です。帯の色を「自動」にすると、文字色に合わせて読みやすい帯の色に切り替わります。</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>レイアウト
+              <select id="poster-layout">
+                <option value="top">写真の上に大きな見出し帯</option>
+                <option value="bottom">写真＋下部に太い見出し帯</option>
+                <option value="side">緑基調＋写真＋縦組み風の見出し</option>
+              </select>
+            </label>
+            <label>帯の色
+              <select id="poster-band">
+                <option value="auto">自動（文字色に合わせて読みやすく）</option>
+                <option value="white">白帯</option>
+                <option value="green">濃緑の帯</option>
+              </select>
+            </label>
+            <label>サイズ
+              <select id="poster-size">
+                <option value="1080x1080">正方形（1080×1080）</option>
+                <option value="1200x630">横長（1200×630・X投稿向け）</option>
+                <option value="1080x1350">縦長（1080×1350）</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="poster-canvas" class="canvas-preview" width="1080" height="1080" aria-label="応援カードのプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="poster-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="poster-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="poster-ig-share"><span>Instagram用に共有／保存</span></button>
+          <button type="button" class="share-btn tt" id="poster-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="poster-share-status" aria-live="polite"></p>
+          <p class="note-small">※ Xボタン：対応している端末では、作った画像と投稿文を共有シートからXアプリなどへ直接渡せます。対応していない場合は、画像を保存して投稿画面を開きます（保存した画像は、投稿画面の写真アイコンから選んで添付してください）。</p>
+          <p class="note-small">※「Instagram用に共有／保存」：対応環境では共有シートでアプリへ画像とキャプションを渡し、非対応の環境では画像保存＋キャプションコピーでInstagramを開きます。</p>
+          <p class="note-small">※「TikTok用に共有／保存」：対応環境では共有シートでアプリへ渡し、非対応の環境では画像保存＋キャプションコピーでTikTokを開きます。</p>
+          <p class="note-small">※ 作った画像は、SNSへの投稿などに自由に使えます。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-cdimg">
+          <h3>「あと○日」カウントダウン画像メーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>住民投票（2027年4月11日（予定））までの残り日数を自動で計算して大きく表示する画像を作れます。背景はサイト内の写真・色から選ぶか、自分の写真をアップロードできます（端末の中だけで処理されます）。隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ（自分の写真も使えます）　②残り日数は自動で入ります　③保存して投稿する</p>
+          <div class="form-row">
+            <label>背景
+              <select id="cdimg-bg">
+                <option value="none">背景なし（白）</option>
+                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="umekita-park.jpg">写真：うめきた公園</option>
+                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="color:#00693a">色：濃緑</option>
+                <option value="color:#f7f7f4">色：白</option>
+                <option value="color:#00a550">色：緑</option>
+                <option value="color:#1668b4">色：青</option>
+                <option value="color:#dd7a08">色：オレンジ</option>
+                <option value="color:#d43a2a">色：赤</option>
+                <option value="color:#d6337f">色：ピンク</option>
+                <option value="color:#1d2417">色：黒</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="cdimg-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>下のメッセージ（自由入力・改行できます）
+              <textarea id="cdimg-message" rows="2" maxlength="60">決めるのは、あなたの一票です</textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">テーマ色（数字と見出しの色）</span>
+              <div class="color-swatches" id="cdimg-swatches" role="group" aria-label="テーマ色（数字と見出しの色）のプリセット">
+                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（背景に合わせる）</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="cdimg-color" value="#00693a" aria-label="テーマ色（数字と見出しの色）を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
+          <canvas id="cdimg-canvas" class="canvas-preview" width="1200" height="630" aria-label="カウントダウン画像のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="cdimg-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="cdimg-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="cdimg-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="cdimg-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="cdimg-share-status" aria-live="polite"></p>
+          <p class="note-small">※ 投票日は2027年4月11日（予定）です。正式な投票日は今後決まります。</p>
+        </div>
+        <div class="tool-block reveal" id="tool-header">
+          <h3>SNSヘッダー画像メーカー <span class="new-badge">新着 11/30</span></h3>
+          <p>Xのヘッダーサイズ（1500×500）で、写真と見出し文字入りのバナーを作れます。写真はサイト内の写真から選ぶか、自分の写真をアップロードできます。隅には「非公式の応援画像です」と小さく入ります。</p>
+          <p class="tool-howto">使い方：①写真を選ぶ　②見出しの文字を入れる　③Xのヘッダーサイズで保存する</p>
+          <div class="form-row">
+            <label>写真（サイト内から選ぶ）
+              <select id="header-photo">
+                <option value="none">背景なし（白）</option>
+                <option value="umekita-night4.jpg">うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">大阪城</option>
+                <option value="expo-ring-night2.jpg">大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">大屋根リングと海</option>
+                <option value="umekita-park.jpg">うめきた公園</option>
+                <option value="morinomiya-station2.jpg">森之宮のまち</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="header-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>見出し（自由入力・改行できます）
+              <textarea id="header-headline" rows="2" maxlength="60">大阪副首都構想を応援しています</textarea>
+            </label>
+            <label>見出しの色
+              <select id="header-style">
+                <option value="gw">緑文字＋白帯</option>
+                <option value="wg">白抜き＋緑の帯</option>
+                <option value="yg">黄文字＋緑の帯</option>
+                <option value="kb">白文字＋黒の帯</option>
+                <option value="ob">白文字＋オレンジの帯</option>
+                <option value="pb">白文字＋ピンクの帯</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">帯と文字の色（自由に選べます）</span>
+              <label class="color-picker-label">帯の色
+                <input type="color" id="header-band-color" value="#00693a" aria-label="帯の色を自由に選ぶ" />
+              </label>
+              <label class="color-picker-label">文字の色
+                <input type="color" id="header-text-color" value="#ffffff" aria-label="文字の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、その色で描かれます。上の「配色」を選び直すと、配色の色に戻ります。</p>
+            </div>
+          </div>
+          <canvas id="header-canvas" class="canvas-preview" width="1500" height="500" aria-label="ヘッダー画像のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="header-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="header-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="header-ig-share"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="header-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="header-share-status" aria-live="polite"></p>
+        </div>
+        <div class="tool-block reveal" id="tool-pcwallpaper">
+          <h3>PC壁紙メーカー <span class="new-badge">新着 12/1</span></h3>
+          <p>PCのデスクトップ用に、横長の応援壁紙を作れます。渦巻きの輪と応援メッセージは右側に寄せてあるので、左側にアイコンが並んでも文字と重ならず、読みやすいレイアウトです。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ　②メッセージを確認する　③保存して、PCの壁紙に設定する</p>
+          <div class="form-row">
+            <label>サイズ
+              <select id="pcwp-size">
+                <option value="1920x1080">1920×1080（フルHD・16:9）</option>
+                <option value="2560x1440">2560×1440（WQHD・16:9）</option>
+                <option value="3840x2160">3840×2160（4K・16:9）</option>
+                <option value="1366x768">1366×768（ノートPC）</option>
+              </select>
+            </label>
+            <label>メッセージ
+              <select id="pcwp-message">
+                <option>無駄をなくして、暮らしに返す</option>
+                <option>決めるのは、住民投票</option>
+                <option>窓口は、今の区役所のまま</option>
+                <option>大阪の成長を、暮らしの豊かさへ</option>
+                <option>4つの特別区で、新しい大阪へ</option>
+              </select>
+            </label>
+            <label>背景
+              <select id="pcwp-bg">
+                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="umekita-park.jpg">写真：うめきた公園</option>
+                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="color:#00693a">シンプル（濃緑）</option>
+                <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="color:#00a550">シンプル（緑）</option>
+                <option value="color:#1668b4">シンプル（青）</option>
+                <option value="color:#dd7a08">シンプル（オレンジ）</option>
+                <option value="color:#d43a2a">シンプル（赤）</option>
+                <option value="color:#d6337f">シンプル（ピンク）</option>
+                <option value="color:#1d2417">シンプル（黒）</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="pcwp-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
+              <textarea id="pcwp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <label class="color-picker-label">背景の色を自由に選ぶ
+                <input type="color" id="pcwp-bgcolor" value="#00693a" aria-label="背景の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、背景がその色になります。写真の背景に戻すときは、上の「背景」から選び直してください。</p>
+            </div>
+          </div>
+          <canvas id="pcwp-canvas" class="canvas-preview" width="1920" height="1080" aria-label="PC壁紙のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="pcwp-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="pcwp-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="pcwp-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="pcwp-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="pcwp-share-status" aria-live="polite"></p>
+        </div>
         <div class="tool-block reveal" id="tool-shindan">
           <h3>賛成理由診断 <span class="new-badge">新着 11/30</span></h3>
           <p>3つの質問に答えると、あなたに合った「賛成な理由」を診断し、そのままシェアできる画像カードになります。背景は写真6点・自分の写真・「背景なし」から選べます。</p>
@@ -1363,56 +1419,7 @@
           </div>
           <p class="share-status" id="shindan-share-status" aria-live="polite"></p>
         </div>
-
-        <div class="tool-block reveal" id="tool-myth">
-          <h3>うそ？ほんと？判定所（旧・誤解バスター） <span class="new-badge">移転 12/2</span></h3>
-          <p>「誤解バスター」は、対案への回答をまとめたページと合体して、「うそ？ほんと？判定所」として引っ越しました。主張から探す（全47件）と「大阪副首都構想以外の誤解」（全4件）、画像カード作りは、引っ越し先でそのまま使えます。</p>
-          <p><a class="btn btn-primary" href="taian.html#tool-myth">うそ？ほんと？判定所へ</a></p>
-        </div>
-
-        <div class="tool-block reveal" id="tool-warddetail">
-          <h3>特別区ごとの詳細 <span class="new-badge">移転 12/3</span></h3>
-          <p>「特別区ごとの詳細」は、「構想の中身・ヒストリー」のページへ引っ越しました。4つの特別区ごとの人口・議員定数・本庁舎・職員数・暮らしのポイントと、各区の画像カードは、引っ越し先でそのまま使えます。</p>
-          <p><a class="btn btn-primary" href="concept.html#tool-warddetail">構想の中身・ヒストリーで見る</a></p>
-        </div>
-
-        <div class="tool-block reveal" id="tool-hallintro">
-          <h3>本庁舎と窓口の紹介 <span class="new-badge">移転 12/3</span></h3>
-          <p>「本庁舎と窓口の紹介」は、「構想の中身・ヒストリー」のページへ引っ越しました。4つの特別区の本庁舎と、窓口になる今の区役所の一覧は、引っ越し先でそのまま見られます。</p>
-          <p><a class="btn btn-primary" href="concept.html#tool-hallintro">構想の中身・ヒストリーで見る</a></p>
-        </div>
-      </section>
-<section id="share">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-cyan">SHARE</span>
-          <h2>テーマ別に、SNSで広める</h2>
-          <p>テーマを選ぶと、要点とSNS投稿の文案が表示されます。Xでそのまま投稿でき、Instagram・TikTok用にコピーもできます。</p>
-        </div>
-        <div class="share-tabs" id="share-tabs" role="group" aria-label="テーマ一覧"></div>
-        <div class="share-panel reveal">
-          <figure class="share-figure">
-            <img id="share-img" src="gif-nijyu-vs-seiri.gif" alt="" />
-            <figcaption><strong id="share-caption-title"></strong><span id="share-caption"></span></figcaption>
-          </figure>
-          <div class="share-body">
-            <h3 id="share-title"></h3>
-            <p id="share-point"></p>
-            <p class="share-draft-label">投稿文案（この文面で広められます。欄の中で自由に直せます）</p>
-            <textarea class="share-draft" id="share-draft" rows="7" aria-label="投稿文案（自由に編集・改行できます）"></textarea>
-            <p class="share-status" id="share-xcount" aria-live="polite"></p>
-            <div class="share-actions" id="share-actions"></div>
-          </div>
-        </div>
-      </section>
-<div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="tool" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
-<section id="library">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-blue">STORAGE</span>
-          <h2>保管庫 ― 独立ページへ引っ越しました</h2>
-          <p>サイトの素材（動画・図解GIF・地図・イラスト・写真・カード素材）をまとめた「保管庫」は、専用ページになりました。種類を選んでその場で見られる形はそのままです。</p>
-          <p><a class="btn btn-primary" href="library.html">保管庫のページへ</a></p>
-        </div>
-      </section>
+</section>
 </main>
 <footer>
       <div class="wrap">
@@ -1424,6 +1431,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月4日 ― v21.50：応援ツールの並びを見直しました。使う場面が限られる9つの道具（PC壁紙メーカー／動画輪っかメーカー／GIF作成キット／図解GIFメーカー／住民投票カウントダウン／「あと○日」カウントダウン画像メーカー／SNSヘッダー画像メーカー／賛成理由診断／応援カード作成機）は、応援ツールの一覧・目次から外し、ページ内の「応援ツール（その他の道具）」にまとめました。入口は、画面左端のサイドタブ（ページ一覧）の「その他の道具」だけにしています。道具そのものはこれまでどおり使えます。あわせて、応援ツールの素材スロットとブログの動画データに、解説動画100〜109本目の登録漏れがあったため追加しました（動画は全109本でそろいました）。</li>
                                                 <li>2026年12月4日 ― v21.40：4コマ漫画に第225〜230話を追加しました（全230話。交付金の配分の仕組み／投票に行く回数／施設を減らすという数字の出どころ／介護保険を4区で一緒にする理由／事務の分け方の見直し／救助実施市の指定）。解説動画に108本目「住民投票と選挙は、どう違うのですか？」・109本目「特別区ごとに、独自の施策はできるのですか？」を追加しました（自作動画は全109本、副首都ラジオにも追加）。ブログに第161〜163記事（ピクル制作120〜122）を追加しました（全146記事。制作122は、サイトが23ページだった時点の原稿のため、ページ数と掲載数を現在の実数に訂正して掲載しました）。横断検索の対象も合わせて348件に更新しました。</li>
                                                 <li>2026年12月4日 ― v21.30：4コマ漫画に第219〜224話を追加しました（全224話。国保の手続き／「協議」と「決定」の違い／特別区の職員の集め方／ごみの分別のルール／引っ越したての投票権／75歳からの医療）。解説動画に106本目「最初の特別区議会の選挙区は、どうやって決まったのですか？」・107本目「住民投票で問う範囲は、誰が決めるのですか？」を追加しました（自作動画は全107本、副首都ラジオにも追加。判定所の該当2件からも動画へ進めるようにしました）。ブログに第158〜160記事（ピクル制作117〜119）を追加しました（全143記事）。横断検索の対象も合わせて345件に更新しました。</li>
                                                 <li>2026年12月4日 ― v21.20：サイトの構成を見直しました。使い方ガイド・ライブラリ・ぐるりんに聞くは、ヘッダー右上の小さなリンクに移しました。図解GIFと記者会見まとめはライブラリの中に収め、論点マップは「うそ？ほんと？判定所」の表示切替に統合しました。「わたしの区」ツールは「あなたの区・未来カルテ」へ、構想ページのロードマップ詳説は年表「2031年までの道のり」へ引っ越しし、移転案内だけだった旧ページ（media）は閉じました（隠れぐるりんは4コマ漫画のページへ移しています）。画面の左端から開く「ページ一覧」のサイドタブも追加しました。新コンテンツは、反実仮想シリーズ第2弾「うめきた編」の専用ページと、新ページ「特別区の1日 ― 2031年の家族の1日」、解説動画105本目「特別区の1日」（自作動画は全105本、副首都ラジオにも追加）、「数字で見る大阪」の「早わかり10」です。</li>
@@ -1736,7 +1744,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v21.40</p>
+        <p class="version">バージョン v21.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1934,7 +1942,17 @@
           { src: 'video-saigai-shiki.mp4', title: '災害のとき、指揮は誰が取るの？（88秒）', caption: 'Q&A「消防や広域のインフラはどうなるの？」「災害対策本部は、新しい特別区の4箇所にしか置かれなくなるのでは？」をもとにした解説動画です。広域の防災は大阪府が一本化して指揮も一本になる一方、避難所など身近な防災は特別区が担い、災害対策本部は今の区役所単位でも置く方針です。近くの消防署や119番の仕組みはそのままです。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-saigai-shiki-poster.jpg', vtt: 'sub-saigai-shiki.vtt' },
           { src: 'video-shobocho.mp4', title: '『大阪消防庁』『大阪警視庁』（仮称）は、何をする組織なの？（85秒）', caption: 'Q&A「警察はどうなるの？『大阪警視庁』って何？」をもとにした解説動画です。「大阪消防庁」「大阪警視庁」（いずれも仮称）は、協定書案に盛り込まれた国への提起で、あくまで提案段階の話です。狙いは非常時に首都機能を代替できる体制づくりで、近くの消防署・交番や119番・110番の仕組みは変わりません。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-shobocho-poster.jpg', vtt: 'sub-shobocho.vtt' },
           { src: 'video-yottsu-wakeru.mp4', title: '市を4つに分けると、コストが増えるの？（63秒）', caption: 'Q&A「市を4つに分ければ、家を4つに分けるのと同じで行政コストが増えるのでは？」をもとにした解説動画です。移行にコストがかかることは事実として認めたうえで、庁舎は今ある区役所などを使い、職員は仕事と一緒に移る設計であること、比べるべきは今の府市並立を続ける費用であることを説明します。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-yottsu-wakeru-poster.jpg', vtt: 'sub-yottsu-wakeru.vtt' },
-          { src: 'video-chomei.mp4', title: '町名は、誰がどうやって決めるの？（71秒）', caption: 'Q&A「町名は誰がどうやって決めるの？ 住民の意見は聞いてもらえる？」をもとにした解説動画です。原則は「特別区名＋今の行政区名＋今の町名」で、正式決定の前に住民の意見を聞く手続きが協定書案に盛り込まれていることを説明します。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-chomei-poster.jpg', vtt: 'sub-chomei.vtt' }
+          { src: 'video-chomei.mp4', title: '町名は、誰がどうやって決めるの？（71秒）', caption: 'Q&A「町名は誰がどうやって決めるの？ 住民の意見は聞いてもらえる？」をもとにした解説動画です。原則は「特別区名＋今の行政区名＋今の町名」で、正式決定の前に住民の意見を聞く手続きが協定書案に盛り込まれていることを説明します。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-chomei-poster.jpg', vtt: 'sub-chomei.vtt' },
+          { src: 'video-daiichi.mp4', title: '『第1副首都』って、どういう意味ですか？（89秒）', caption: '「第1副首都」という言葉についての解説動画です。副首都は法律で「首都の有する機能の代替及び我が国の経済の発展に資する機能を有する地域」と定められ、指定に先着順や数の上限はありません。「第1」は順位ではなく、大阪が担う役割の重さを示す言葉として、2026年11月27日の吉村知事の会見で使われました。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-daiichi-poster.jpg', vtt: 'sub-daiichi.vtt' },
+          { src: 'video-junbikikan.mp4', title: '可決されても、すぐには変わらないのですか？（93秒）', caption: '「可決されても、すぐには変わらないのですか？」への答えです。可決のあとは総務大臣への設置申請と政令を経て、4つの特別区が始まるのは2031年1月1日の想定です。その間の3年9か月は、庁舎の整備・職員の配置・システムの組み替えなどを進める準備期間で、初期コスト624億円の約9割はシステム改修費です。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-junbikikan-poster.jpg', vtt: 'sub-junbikikan.vtt' },
+          { src: 'video-moshi.mp4', title: 'もし、維新がいなかったら ― 大阪の「もう一つの予想図」（89秒）', caption: 'これは仮定のシナリオです。「もし橋下徹氏や大阪維新の会が登場していなかったら、大阪はどうなっていたか」を、公開されている事実をもとに想像する特集動画です。舞台は天王寺公園で、リニューアル前の公園にあったブルーシートの仮住まいと、今の「てんしば」を対比します。想定は断定ではなく、改革への評価は人によって分かれます。特集ページ「もし、維新がいなかったら」もあわせてどうぞ。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-moshi-poster.jpg', vtt: 'sub-moshi.vtt' },
+          { src: 'video-ku-namae.mp4', title: '特別区の名前『北区』『中央区』は、東京と紛らわしくないですか？（99秒）', caption: '東京都北区の区長から、災害時の混同を心配して再考を求める要請があったこと、それでも2026年の協定書案で「北区」の名称が維持されたことを紹介します。住所は「大阪府」から書くため、実務上の区別はつきます。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-ku-namae-poster.jpg', vtt: 'sub-ku-namae.vtt' },
+          { src: 'video-suiage.mp4', title: '特別区の税金が大阪府に吸い上げられて、他の市町村に使われるのでは？（95秒）', caption: '固定資産税など偏りの大きい税は府が受け取りますが、「特別区財政調整交付金」として特別区に戻り、法律上、特別区にしか配れません。他の市町村の予算に回る仕組みではないことを、試算の数字と一緒に紹介します。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-suiage-poster.jpg', vtt: 'sub-suiage.vtt' },
+          { src: 'video-ichinichi.mp4', title: '特別区の1日 ― 2031年の家族の1日（110秒）', caption: '2031年1月1日に特別区が設置された場合の、家族の1日をたどる動画です。これは想像です。朝のごみ出しから夜の食卓まで、8つの場面で「変わらないこと／変わること」を紹介します。水道料金の決め方など、まだ決まっていないことは、そのようにお伝えします。特集ページ「特別区の1日」もあわせてどうぞ。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-ichinichi-poster.jpg', vtt: 'sub-ichinichi.vtt' },
+          { src: 'video-senkyoku-kettei.mp4', title: '最初の特別区議会の選挙区は、どうやって決まったのですか？（94秒）', caption: '判定所「最初の特別区議会の選挙区は、方針変更の当日に即決されたのでは」をもとにした解説動画です。2026年9月18日の法定協議会では特別区の全域を1つの選挙区とする大選挙区制が提案され、その後「人口の多い地域に議員が偏るのでは」という声を受けて、10月10日の法定協議会で、最初の選挙に限って今の24行政区を単位とする案が改めて提案され、了承されました。議論自体は9月から続いていて、会議は公開され、議事録も残ります。2回目以降の選挙区は、設置後に各特別区の議会が決めます。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-senkyoku-kettei-poster.jpg', vtt: 'sub-senkyoku-kettei.vtt' },
+          { src: 'video-tohyo-hani.mp4', title: '住民投票で問う範囲は、誰が決めるのですか？（90秒）', caption: '判定所「住民投票で問う範囲まで、法定協議会で決められる仕組みなのでは」をもとにした解説動画です。住民投票で問う範囲は、法定協議会が自由に決められるものではありません。大都市法の手続きとして、協議会が作る協定書について、関係自治体の議会の承認を経て、住民投票で賛否を問うことが法律で定められています。「都」への名称変更は、道府県議会の議決を経た申請と国会の承認による、別の手続きです。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-tohyo-hani-poster.jpg', vtt: 'sub-tohyo-hani.vtt' },
+          { src: 'video-tohyo-senkyo.mp4', title: '住民投票と選挙は、どう違うのですか？（87秒）', caption: '「住民投票と選挙は、どう違うのですか？」への答えです。選挙は「誰がやるか」を選ぶもの、住民投票は「やるかどうか」を決めるものです。今回の住民投票で問われるのは、特別区を設置するかどうかという制度の是非そのもので、大都市法では住民投票が必須とされています。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-tohyo-senkyo-poster.jpg', vtt: 'sub-tohyo-senkyo.vtt' },
+          { src: 'video-dokuji-shisaku.mp4', title: '特別区ごとに、独自の施策はできるのですか？（81秒）', caption: '「特別区ごとに、独自の施策はできるのですか？」への答えです。特別区は基礎自治体として、条例を作り、地域に合わせた独自の施策を行うことができます。広域の仕事は府が担い、身近な施策は各特別区が決める、という役割分担です。公式マスコット「ぐるりん」と一緒に紹介します。', poster: 'video-dokuji-shisaku-poster.jpg', vtt: 'sub-dokuji-shisaku.vtt' }
         ]
       };
 
@@ -5053,9 +5071,12 @@ head.appendChild(wrap);
          最初の「SNS投稿文ジェネレーター」だけは開いた状態で始めます。
          アンカー（#tool-poster など）で飛んできたときは、対象の道具を開きます。 */
       (function () {
-        var toolSec = document.getElementById('tool');
-        if (!toolSec) return;
-        var blocks = toolSec.querySelectorAll('.tool-gen, .tool-block');
+        var blocks = [];
+        ['tool', 'tools-more'].forEach(function (sid) {
+          var s = document.getElementById(sid);
+          if (s) s.querySelectorAll('.tool-gen, .tool-block').forEach(function (b) { blocks.push(b); });
+        });
+        if (!blocks.length) return;
         blocks.forEach(function (block, bi) {
           var head = block.querySelector(':scope > h3') || block.querySelector('h3');
           if (!head) return;
@@ -6902,8 +6923,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=2140"></script>
-<script src="enhance.js?v=2140"></script>
+    <script src="seasonal.js?v=2150"></script>
+<script src="enhance.js?v=2150"></script>
 <script src="vendor/html-to-image.js"></script>
 <script>
 (function () {
