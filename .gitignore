@@ -2,3 +2,7 @@ node_modules/
 tools/ogp-gen/fonts/
 .bin/
 tools/textlint-check/work/
+.space-build*/
+.harness/
+audits/
+space.json

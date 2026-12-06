@@ -1,10 +1,9 @@
 /* 季節演出：端末の日付で自動で切り替わる期間限定の演出。
-   〜12/9 紅葉（赤・橙・黄のモミジの葉が舞う。雪と一緒に）／12/10〜25 クリスマス（雪＋装飾＋約3分に1回、サイト名などヘッダーの文字より上の帯を横切って飛ぶサンタとトナカイ。ソリから小さなプレゼントも落とす。ヘッダーに小さなクリスマスツリー、ヘッダー下にイルミネーション）／
+   12/10〜25 クリスマス（雪＋装飾＋約3分に1回、サイト名などヘッダーの文字より上の帯を横切って飛ぶサンタとトナカイ。ソリから小さなプレゼントも落とす。ヘッダーに小さなクリスマスツリー、ヘッダー下にイルミネーション）／
    12/26〜31 坊さんが走る師走／12/31 トップページに年越しカウントダウン（サーバー時刻で補正）／1/1〜7 正月仕様（門松・しめ縄・鏡餅＋獅子舞。坊さんと雪は出さない）／
    1/1〜3 トップページに「あけましておめでとうございます」＋紙吹雪／1/8〜15 通常表示／1/16〜31 干支の羊が走る／2/1〜3 節分（豆から逃げる鬼）／2/4〜2月末 雪／3/1〜31 桜の花びら。
-   紅葉は12/9までで終了し、12/10以降は舞わない（師走も含む）。
    雪の期間（クリスマスと2月の雪）は画面の隅に小さな雪だるまも置く。
-   期間外は何も表示しない。演出は軽量に保ち、雪・花びら・紅葉・サンタ・雪だるまはクリック透過、
+   期間外は何も表示しない。演出は軽量に保ち、雪・花びら・サンタ・雪だるまはクリック透過、
    アニメーションはタブが非表示のとき止める。 */
 (function () {
   "use strict";
@@ -48,11 +47,9 @@
     else headerInner.appendChild(pill);
   }
 
-  /* ---------- 雪・桜・紅葉のキャンバス ---------- */
-  /* 12月中は紅葉も舞う：クリスマス期間は雪と一緒に、師走は紅葉だけ。
-     雪と紅葉が同時に出るときは、どちらも量を控えめにして画面がうるさくならないようにする。 */
-  var momijiSeason = month === 12 && day <= 9;
-  var canvasType = season === "xmas" || season === "snow" ? "snow" : season === "sakura" ? "sakura" : season === "shiwasu" && momijiSeason ? "momiji" : null;
+  /* ---------- 雪・桜のキャンバス ---------- */
+  /* 紅葉（モミジの葉が舞う演出）は、見づらいとの声があったため取りやめました（2026-12-07）。 */
+  var canvasType = season === "xmas" || season === "snow" ? "snow" : season === "sakura" ? "sakura" : null;
   var rafId = null;
   var startCanvas = null;
   var stopCanvas = null;
@@ -64,39 +61,11 @@
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, parts = [];
 
-    var MOMIJI_COLORS = [
-      { fill: "rgba(214,69,38,", stroke: "rgba(160,44,22,0.40)" },
-      { fill: "rgba(226,116,32,", stroke: "rgba(172,82,18,0.40)" },
-      { fill: "rgba(228,166,34,", stroke: "rgba(178,128,20,0.40)" }
-    ];
-
-    function makeMomiji() {
-      var c = MOMIJI_COLORS[Math.floor(Math.random() * MOMIJI_COLORS.length)];
-      return {
-        kind: "momiji",
-        x: Math.random() * W, y: Math.random() * H,
-        r: 6 + Math.random() * 6,
-        vy: 0.45 + Math.random() * 0.6,
-        sway: 18 + Math.random() * 30,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.005 + Math.random() * 0.009,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.03,
-        o: 0.6 + Math.random() * 0.35,
-        fill: c.fill, stroke: c.stroke
-      };
-    }
-
     function makeParts() {
       parts = [];
       var i, n;
       if (canvasType === "snow") {
-        if (momijiSeason) {
-          /* 紅葉と併用のときは雪を控えめに */
-          n = Math.min(52, Math.max(26, Math.floor(W / 26)));
-        } else {
-          n = Math.min(80, Math.max(34, Math.floor(W / 18)));
-        }
+        n = Math.min(80, Math.max(34, Math.floor(W / 18)));
         for (i = 0; i < n; i++) {
           parts.push({
             kind: "snow",
@@ -109,13 +78,6 @@
             o: 0.35 + Math.random() * 0.55
           });
         }
-        if (momijiSeason) {
-          n = Math.min(15, Math.max(9, Math.floor(W / 115)));
-          for (i = 0; i < n; i++) parts.push(makeMomiji());
-        }
-      } else if (canvasType === "momiji") {
-        n = Math.min(18, Math.max(10, Math.floor(W / 95)));
-        for (i = 0; i < n; i++) parts.push(makeMomiji());
       } else {
         n = Math.min(36, Math.max(18, Math.floor(W / 40)));
         for (i = 0; i < n; i++) {
@@ -171,41 +133,8 @@
       ctx.restore();
     }
 
-    /* モミジの葉：中心から7方向に裂けた星型の輪郭＋葉柄で、それらしく見せる */
-    var MOMIJI_TIPS = [-172, -152, -124, -90, -56, -28, -8];
-    function drawMomiji(p) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      var s = p.r, i, a;
-      ctx.beginPath();
-      for (i = 0; i < MOMIJI_TIPS.length; i++) {
-        a = MOMIJI_TIPS[i] * Math.PI / 180;
-        if (i === 0) ctx.moveTo(Math.cos(a) * s, Math.sin(a) * s);
-        else ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
-        if (i < MOMIJI_TIPS.length - 1) {
-          var ma = (MOMIJI_TIPS[i] + MOMIJI_TIPS[i + 1]) / 2 * Math.PI / 180;
-          ctx.lineTo(Math.cos(ma) * s * 0.42, Math.sin(ma) * s * 0.42);
-        }
-      }
-      ctx.closePath();
-      ctx.fillStyle = p.fill + p.o + ")";
-      ctx.fill();
-      ctx.strokeStyle = p.stroke;
-      ctx.lineWidth = 0.6;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0, s * 0.2);
-      ctx.lineTo(0, s * 1.2);
-      ctx.strokeStyle = "rgba(140,90,40,0.55)";
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-      ctx.restore();
-    }
-
     function drawPart(p) {
       if (p.kind === "sakura") drawPetal(p);
-      else if (p.kind === "momiji") drawMomiji(p);
       else drawSnow(p);
     }
 
@@ -216,7 +145,7 @@
         p.phase += p.speed * 16;
         p.y += p.vy;
         var x = p.x + Math.sin(p.phase) * p.sway * 0.35;
-        if (p.kind === "sakura" || p.kind === "momiji") p.rot += p.vr;
+        if (p.kind === "sakura") p.rot += p.vr;
         var keep = p.x; p.x = x; drawPart(p); p.x = keep;
         if (p.y > H + 16) {
           p.y = -16;
@@ -236,7 +165,7 @@
 
     resize();
     if (reduced) {
-      /* 動きを減らす設定のときは、静止した雪・花びら・紅葉を1回だけ描く */
+      /* 動きを減らす設定のときは、静止した雪・花びらを1回だけ描く */
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < parts.length; i++) drawPart(parts[i]);
     } else {
@@ -1512,7 +1441,7 @@
 ;
 /* サイト内検索の索引データ（v8.38で index.html のインライン実装から分離）。
    全ページ共通ヘッダーの検索窓（site-search.js）が、入力開始時に遅延読み込みします。 */
-window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/media.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/gif.html", "manga": "assets/manga.html", "movie": "assets/video.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/family.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/library.html", "myward-page": "assets/myward.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html", "numbers": "assets/numbers.html", "numbers-suido": "assets/numbers.html", "numbers-okane": "assets/numbers.html", "numbers-jumin": "assets/numbers.html", "numbers-expo": "assets/numbers.html", "numbers-yonku": "assets/numbers.html", "kyotei": "assets/kyotei.html", "kyotei-items": "assets/kyotei.html", "kyotei-flow": "assets/kyotei.html", "kyotei-links": "assets/kyotei.html", "blog": "assets/blog.html", "blog-1": "assets/blog.html", "blog-2": "assets/blog.html", "blog-3": "assets/blog.html", "blog-4": "assets/blog.html", "blog-5": "assets/blog.html", "blog-6": "assets/blog.html", "blog-7": "assets/blog.html", "blog-8": "assets/blog.html", "blog-9": "assets/blog.html", "blog-10": "assets/blog.html", "blog-11": "assets/blog.html", "blog-12": "assets/blog.html", "blog-13": "assets/blog.html", "blog-14": "assets/blog.html", "blog-15": "assets/blog.html", "blog-16": "assets/blog.html", "blog-17": "assets/blog.html", "blog-18": "assets/blog.html", "blog-19": "assets/blog.html", "blog-20": "assets/blog.html", "blog-21": "assets/blog.html", "blog-22": "assets/blog.html", "blog-23": "assets/blog.html", "blog-24": "assets/blog.html", "blog-25": "assets/blog.html", "blog-26": "assets/blog.html", "blog-27": "assets/blog.html", "blog-28": "assets/blog.html", "blog-29": "assets/blog.html", "blog-30": "assets/blog.html", "blog-31": "assets/blog.html", "blog-32": "assets/blog.html", "blog-33": "assets/blog.html"};
+window.SITE_SEARCH_PAGE_FILES = {"concept": "assets/concept.html", "media": "assets/manga.html", "info": "assets/info.html", "change": "assets/concept.html", "jisseki": "assets/jisseki.html", "qa": "assets/qa.html", "qachat": "assets/qa.html", "kawaranai": "assets/kawaranai.html", "staff": "assets/qa.html", "glossary": "assets/qa.html", "vision": "assets/vision.html", "merits": "assets/vision.html", "generations": "assets/vision.html", "roadmap": "assets/concept.html", "renkei-mondai": "assets/taian.html", "chiiki-mondai": "assets/taian.html", "doshusei-mondai": "assets/taian.html", "koiki-mondai": "assets/taian.html", "taian": "assets/taian.html", "renkei-youten": "index.html", "history": "assets/concept.html", "news": "assets/info.html", "gov": "assets/info.html", "projects": "assets/info.html", "gif": "assets/gif.html", "manga": "assets/manga.html", "movie": "assets/video.html", "tool-videoring": "assets/tool.html", "myward": "assets/kawaranai.html", "tool": "assets/tool.html", "family": "assets/family.html", "official": "assets/info.html", "share": "assets/tool.html", "library": "assets/library.html", "myward-page": "assets/myward.html", "breakroom": "assets/breakroom.html", "tool-myth": "assets/taian.html", "tool-myth-other": "assets/taian.html", "other-claim-0": "assets/taian.html", "other-claim-1": "assets/taian.html", "other-claim-2": "assets/taian.html", "other-claim-3": "assets/taian.html", "numbers": "assets/numbers.html", "numbers-suido": "assets/numbers.html", "numbers-okane": "assets/numbers.html", "numbers-jumin": "assets/numbers.html", "numbers-expo": "assets/numbers.html", "numbers-yonku": "assets/numbers.html", "kyotei": "assets/kyotei.html", "kyotei-items": "assets/kyotei.html", "kyotei-flow": "assets/kyotei.html", "kyotei-links": "assets/kyotei.html", "blog": "assets/blog.html", "blog-1": "assets/blog.html", "blog-2": "assets/blog.html", "blog-3": "assets/blog.html", "blog-4": "assets/blog.html", "blog-5": "assets/blog.html", "blog-6": "assets/blog.html", "blog-7": "assets/blog.html", "blog-8": "assets/blog.html", "blog-9": "assets/blog.html", "blog-10": "assets/blog.html", "blog-11": "assets/blog.html", "blog-12": "assets/blog.html", "blog-13": "assets/blog.html", "blog-14": "assets/blog.html", "blog-15": "assets/blog.html", "blog-16": "assets/blog.html", "blog-17": "assets/blog.html", "blog-18": "assets/blog.html", "blog-19": "assets/blog.html", "blog-20": "assets/blog.html", "blog-21": "assets/blog.html", "blog-22": "assets/blog.html", "blog-23": "assets/blog.html", "blog-24": "assets/blog.html", "blog-25": "assets/blog.html", "blog-26": "assets/blog.html", "blog-27": "assets/blog.html", "blog-28": "assets/blog.html", "blog-29": "assets/blog.html", "blog-30": "assets/blog.html", "blog-31": "assets/blog.html", "blog-32": "assets/blog.html", "blog-33": "assets/blog.html"};
 window.SITE_SEARCH_INDEX = [
 { label: '構想の中身（副首都構想とは・区割り・ロードマップ）', keys: '構想 中身 全体像 仕組み 流れ まとめて', target: 'concept'},
 { label: 'マンガ・動画・図解', keys: 'マンガ 動画 図解 作品 まとめて', target: 'media'},
