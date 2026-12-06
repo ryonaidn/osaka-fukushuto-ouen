@@ -37,14 +37,6 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
-    <!-- Google tag (gtag.js) : GitHub Pages only, injected by apply_pages_extras.py -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-116560TLS8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-116560TLS8');
-    </script>
 </head>
 <body>
 
@@ -86,6 +78,176 @@
         </div>
       </div>
     </header>
+
+    <!-- ファーストビュー（v26.50新設・トップの3入口化）：見出し＋一文 → 住民投票カウントダウン → 3入口カード → 検索窓。既存の要素（ニュース帯・案内バナー・公式動画・賛成バンド・タブナビなど）は消さず、この下に並ぶ -->
+    <style>
+      #first-view { background: var(--bg); border-bottom: 1px solid var(--line); }
+      #first-view .fv-intro { padding: 24px 0 4px; text-align: center; }
+      #first-view .fv-badge { display: inline-block; background: #00693a; color: #fff; font-weight: 700; font-size: .82rem; padding: 3px 12px; border-radius: 999px; }
+      #first-view .fv-title { margin: 10px 0 0; font-size: 1.65rem; font-weight: 800; line-height: 1.35; }
+      #first-view .fv-lead { margin: 10px auto 0; max-width: 44em; line-height: 1.8; color: var(--ink-soft); text-align: left; }
+      #first-view .fv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 0 2px; }
+      #first-view .fv-card { background: var(--card); border: 2px solid var(--green-d); border-radius: 16px 20px 15px 19px; padding: 16px 18px 14px; box-shadow: var(--shadow); }
+      #first-view .fv-card.c2 { border-color: #b35f06; }
+      #first-view .fv-card.c3 { border-color: var(--cyan); }
+      #first-view .fv-card-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
+      #first-view .fv-card-title a { color: var(--ink); text-decoration: none; }
+      #first-view .fv-card-title a:hover { text-decoration: underline; }
+      #first-view .fv-card-text { margin: 7px 0 0; font-size: .92rem; line-height: 1.65; color: var(--ink-soft); }
+      #first-view .fv-card-go { margin: 10px 0 0; font-weight: 700; }
+      #first-view .fv-card-sub { margin: 6px 0 0; font-size: .88rem; color: var(--ink-soft); }
+      #first-view .fv-search { padding: 12px 0 18px; }
+      @media (max-width: 760px) {
+        #first-view .fv-cards { grid-template-columns: 1fr; }
+        #first-view .fv-title { font-size: 1.38rem; }
+        #first-view .fv-intro { padding-top: 18px; }
+      }
+    </style>
+    <div id="first-view">
+      <div class="wrap">
+        <div class="fv-intro">
+          <span class="fv-badge">非公式・応援サイト</span>
+          <p class="fv-title">大阪副首都構想 応援サイト</p>
+          <p class="fv-lead">大阪市を4つの特別区に作り替える「大阪副首都構想」を応援する、非公式の応援サイトです。構想の中身、疑問への答え、マンガや動画をまとめています。是非を決める住民投票は、2027年4月11日（予定）です。</p>
+        </div>
+      </div>
+    <!-- 住民投票カウントダウン（v20.50）：v26.50でファーストビュー内（見出し＋一文の直下）へ移設。JS無効時のフォールバック文と noscript は一緒に移している -->
+    <style>
+      #vote-countdown { background: var(--card2); border-bottom: 1px solid var(--line); }
+      #vote-countdown .wrap { padding-top: 13px; padding-bottom: 13px; text-align: center; }
+      #vote-countdown .cd-main { margin: 0; font-size: 1.25rem; font-weight: 800; }
+      #vote-countdown .cd-main strong { color: var(--green); font-size: 1.85rem; }
+      #vote-countdown .cd-sub { margin: 5px 0 0; color: var(--ink-soft); }
+      #vote-countdown .cd-note { margin: 3px 0 0; font-size: .85rem; color: var(--ink-soft); }
+    </style>
+    <section id="vote-countdown" aria-label="住民投票までの日数">
+      <div class="wrap">
+        <p class="cd-main">住民投票まで、あと <strong id="cd-days">―</strong> 日</p>
+        <p class="cd-sub" id="cd-next">投票日は2027年4月11日（予定）です。</p>
+        <p class="cd-note">投票日は2027年4月11日（予定）です。正式な日付は今後決まります。流れ全体は<a href="assets/michinori.html">「2031年までの道のり」</a>へ。</p>
+        <noscript>
+          <style>#vote-countdown .cd-main { display: none; }</style>
+          <p class="cd-sub">住民投票は、2027年4月11日（予定）に行われます。「あと何日」かの表示は、JavaScriptが使える環境でご覧ください。</p>
+        </noscript>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var daysEl = document.getElementById('cd-days');
+      var nextEl = document.getElementById('cd-next');
+      if (!daysEl) return;
+      var MILESTONES = [
+        { d: '2027-02-01', t: '2027年2月 ― 府議会・市議会で協定書案の承認（予定）' },
+        { d: '2027-04-11', t: '2027年4月11日（予定）― 住民投票' },
+        { d: '2027-06-01', t: '2027年6月以降 ― 副首都の指定の申出が可能に（想定）' },
+        { d: '2031-01-01', t: '2031年1月1日 ― 特別区の設置（可決の場合）' }
+      ];
+      function dayNum(iso) {
+        var p = iso.split('-');
+        return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000;
+      }
+      var now = new Date();
+      var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+      var vote = dayNum('2027-04-11');
+      if (today <= vote) {
+        daysEl.textContent = String(vote - today);
+      } else {
+        daysEl.parentNode.textContent = '住民投票は終わりました。結果と今後の流れは、ニュースと「2031年までの道のり」でお知らせします。';
+      }
+      for (var i = 0; i < MILESTONES.length; i++) {
+        if (dayNum(MILESTONES[i].d) >= today) {
+          nextEl.textContent = '次の節目：' + MILESTONES[i].t;
+          break;
+        }
+      }
+    })();
+    </script>
+      <div class="wrap">
+        <div class="fv-cards">
+          <div class="fv-card c1">
+            <p class="fv-card-title"><a href="#top-movie">🎬 まず60秒で知る</a></p>
+            <p class="fv-card-text">「副首都構想って、そもそも何？」を、1分の動画でざっとつかめます。はじめての方は、まずこちらからどうぞ。</p>
+            <p class="fv-card-go"><a href="#top-movie">動画を見る →</a></p>
+          </div>
+          <div class="fv-card c2">
+            <p class="fv-card-title"><a href="assets/mayoi.html">❓ 疑問・反論を確かめる</a></p>
+            <p class="fv-card-text">「本当に大丈夫？」という疑問や、広まっている主張への答えを、資料をもとにまとめています。</p>
+            <p class="fv-card-go"><a href="assets/mayoi.html">迷っているあなたに →</a></p>
+            <p class="fv-card-sub">自分の考えも確かめられます：<a href="assets/tool.html#tool-shindan">賛成割合診断はこちら</a></p>
+          </div>
+          <div class="fv-card c3">
+            <p class="fv-card-title"><a href="assets/tool.html">📣 広める・参加する</a></p>
+            <p class="fv-card-text">チラシや画像カードを作って広めたり、家族で話すネタをそろえたりできます。</p>
+            <p class="fv-card-go"><a href="assets/tool.html">応援ツールへ →</a></p>
+            <p class="fv-card-sub"><a href="#cta">住民投票に向けた入口はこちら</a></p>
+          </div>
+        </div>
+        <div class="fv-search">
+        <div class="xs-box top-search-box">
+          <label for="top-search-input">サイト内を検索（Q&amp;A・判定所・ブログ・用語集）</label>
+          <input type="search" id="top-search-input" class="xs-input top-search-input" placeholder="例：区役所、水道、保険料、住民投票…" autocomplete="off" />
+          <p class="top-search-count" id="top-search-count" aria-live="polite"></p>
+          <div class="top-search-results" id="top-search-results"></div>
+          <p class="top-search-more">もっとくわしく探すときは <a href="assets/search.html">横断検索のページ</a> へ。</p>
+        </div>
+        </div>
+      </div>
+    </div>
+<script>
+      (function () {
+        var input = document.getElementById('top-search-input');
+        var results = document.getElementById('top-search-results');
+        var count = document.getElementById('top-search-count');
+        if (!input || !results) return;
+        var data = null, loading = false;
+        var KIND_LABEL = { qa: 'Q&A', claim: '判定所', blog: 'ブログ', term: '用語集' };
+        function norm(s) { return (s || '').toLowerCase().replace(/[\s　]/g, ''); }
+        function load(cb) {
+          if (data) { cb(); return; }
+          if (loading) return;
+          loading = true;
+          var s = document.createElement('script');
+          s.src = 'assets/search-index-full.js?v=2640';
+          s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
+          s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
+          document.head.appendChild(s);
+        }
+        function run() {
+          var q = norm(input.value);
+          results.innerHTML = '';
+          if (!q) { count.textContent = ''; return; }
+          if (!data) { load(run); count.textContent = '検索データを読み込んでいます…'; return; }
+          var hits = [];
+          data.forEach(function (e) {
+            var tt = norm(e.t), ss = norm(e.s), score = -1;
+            if (tt.indexOf(q) >= 0) score = 2; else if (ss.indexOf(q) >= 0) score = 1;
+            if (score >= 0) hits.push({ e: e, score: score });
+          });
+          hits.sort(function (a, b) { return b.score - a.score; });
+          var shown = hits.slice(0, 8);
+          count.textContent = '「' + input.value.trim() + '」の結果：' + hits.length + '件' + (hits.length > shown.length ? '（上位' + shown.length + '件を表示）' : '');
+          if (!shown.length) { count.textContent += ' ― 別の言葉で探してみてください。'; return; }
+          shown.forEach(function (h) {
+            var a = document.createElement('a');
+            a.className = 'xs-card top-search-card';
+            a.href = 'assets/' + h.e.h;
+            var b = document.createElement('span');
+            b.className = 'xs-badge ' + h.e.k;
+            b.textContent = KIND_LABEL[h.e.k] || '';
+            var st = document.createElement('strong');
+            st.textContent = h.e.t;
+            var sn = document.createElement('span');
+            sn.className = 'xs-snip';
+            sn.textContent = h.e.s;
+            a.appendChild(b); a.appendChild(st); a.appendChild(sn);
+            results.appendChild(a);
+          });
+        }
+        var timer = null;
+        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+        input.addEventListener('focus', function () { if (!data) load(function () {}); });
+      })();
+    </script>
 
     <!-- 大阪ニュース帯（v21.90新設・v22.30でティッカー形式に）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
     <style>
@@ -208,58 +370,6 @@
       </div>
     </div>
 
-
-    <!-- 住民投票カウントダウン（v20.50）：トップ常設。並び（公式動画→バンド→検索・テロップ→タブナビ→60秒動画）は変更しない -->
-    <style>
-      #vote-countdown { background: var(--card2); border-bottom: 1px solid var(--line); }
-      #vote-countdown .wrap { padding-top: 13px; padding-bottom: 13px; text-align: center; }
-      #vote-countdown .cd-main { margin: 0; font-size: 1.25rem; font-weight: 800; }
-      #vote-countdown .cd-main strong { color: var(--green); font-size: 1.85rem; }
-      #vote-countdown .cd-sub { margin: 5px 0 0; color: var(--ink-soft); }
-      #vote-countdown .cd-note { margin: 3px 0 0; font-size: .85rem; color: var(--ink-soft); }
-    </style>
-    <section id="vote-countdown" aria-label="住民投票までの日数">
-      <div class="wrap">
-        <p class="cd-main">住民投票まで、あと <strong id="cd-days">―</strong> 日</p>
-        <p class="cd-sub" id="cd-next">投票日は2027年4月11日（予定）です。</p>
-        <p class="cd-note">投票日は2027年4月11日（予定）です。正式な日付は今後決まります。流れ全体は<a href="assets/michinori.html">「2031年までの道のり」</a>へ。</p>
-        <noscript>
-          <style>#vote-countdown .cd-main { display: none; }</style>
-          <p class="cd-sub">住民投票は、2027年4月11日（予定）に行われます。「あと何日」かの表示は、JavaScriptが使える環境でご覧ください。</p>
-        </noscript>
-      </div>
-    </section>
-    <script>
-    (function () {
-      var daysEl = document.getElementById('cd-days');
-      var nextEl = document.getElementById('cd-next');
-      if (!daysEl) return;
-      var MILESTONES = [
-        { d: '2027-02-01', t: '2027年2月 ― 府議会・市議会で協定書案の承認（予定）' },
-        { d: '2027-04-11', t: '2027年4月11日（予定）― 住民投票' },
-        { d: '2027-06-01', t: '2027年6月以降 ― 副首都の指定の申出が可能に（想定）' },
-        { d: '2031-01-01', t: '2031年1月1日 ― 特別区の設置（可決の場合）' }
-      ];
-      function dayNum(iso) {
-        var p = iso.split('-');
-        return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000;
-      }
-      var now = new Date();
-      var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
-      var vote = dayNum('2027-04-11');
-      if (today <= vote) {
-        daysEl.textContent = String(vote - today);
-      } else {
-        daysEl.parentNode.textContent = '住民投票は終わりました。結果と今後の流れは、ニュースと「2031年までの道のり」でお知らせします。';
-      }
-      for (var i = 0; i < MILESTONES.length; i++) {
-        if (dayNum(MILESTONES[i].d) >= today) {
-          nextEl.textContent = '次の節目：' + MILESTONES[i].t;
-          break;
-        }
-      }
-    })();
-    </script>
 
     <!-- サイト内検索（v8.38）：全ページ共通 -->
     <div class="wrap">
@@ -558,14 +668,7 @@
 
 <section class="top-find reveal" id="top-find" aria-label="探す・入口">
         <h2>探す・入口 ― 知りたいことへ、すぐ行けます</h2>
-        <p class="top-find-lead">言葉で探すか、4つの入口から選んでください。全ページの一覧は<a href="assets/contents.html">全体目次</a>にあります。</p>
-        <div class="xs-box top-search-box">
-          <label for="top-search-input">サイト内を検索（Q&amp;A・判定所・ブログ・用語集）</label>
-          <input type="search" id="top-search-input" class="xs-input top-search-input" placeholder="例：区役所、水道、保険料、住民投票…" autocomplete="off" />
-          <p class="top-search-count" id="top-search-count" aria-live="polite"></p>
-          <div class="top-search-results" id="top-search-results"></div>
-          <p class="top-search-more">もっとくわしく探すときは <a href="assets/search.html">横断検索のページ</a> へ。</p>
-        </div>
+        <p class="top-find-lead">4つの入口から選んでください。言葉で探すときは、ページ先頭の検索窓からどうぞ。全ページの一覧は<a href="assets/contents.html">全体目次</a>にあります。</p>
         <a class="doubt-band" href="assets/taian.html">
           <span class="doubt-band-main">❓ 疑問がある方はこちら</span>
           <span class="doubt-band-sub">「うそ？ほんと？判定所」とQ&amp;Aで、広まる主張や疑問に、資料をもとに答えます</span>
@@ -609,61 +712,6 @@
           </div>
         </div>
       </section>
-<script>
-      (function () {
-        var input = document.getElementById('top-search-input');
-        var results = document.getElementById('top-search-results');
-        var count = document.getElementById('top-search-count');
-        if (!input || !results) return;
-        var data = null, loading = false;
-        var KIND_LABEL = { qa: 'Q&A', claim: '判定所', blog: 'ブログ', term: '用語集' };
-        function norm(s) { return (s || '').toLowerCase().replace(/[\s　]/g, ''); }
-        function load(cb) {
-          if (data) { cb(); return; }
-          if (loading) return;
-          loading = true;
-          var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=2640';
-          s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
-          s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
-          document.head.appendChild(s);
-        }
-        function run() {
-          var q = norm(input.value);
-          results.innerHTML = '';
-          if (!q) { count.textContent = ''; return; }
-          if (!data) { load(run); count.textContent = '検索データを読み込んでいます…'; return; }
-          var hits = [];
-          data.forEach(function (e) {
-            var tt = norm(e.t), ss = norm(e.s), score = -1;
-            if (tt.indexOf(q) >= 0) score = 2; else if (ss.indexOf(q) >= 0) score = 1;
-            if (score >= 0) hits.push({ e: e, score: score });
-          });
-          hits.sort(function (a, b) { return b.score - a.score; });
-          var shown = hits.slice(0, 8);
-          count.textContent = '「' + input.value.trim() + '」の結果：' + hits.length + '件' + (hits.length > shown.length ? '（上位' + shown.length + '件を表示）' : '');
-          if (!shown.length) { count.textContent += ' ― 別の言葉で探してみてください。'; return; }
-          shown.forEach(function (h) {
-            var a = document.createElement('a');
-            a.className = 'xs-card top-search-card';
-            a.href = 'assets/' + h.e.h;
-            var b = document.createElement('span');
-            b.className = 'xs-badge ' + h.e.k;
-            b.textContent = KIND_LABEL[h.e.k] || '';
-            var st = document.createElement('strong');
-            st.textContent = h.e.t;
-            var sn = document.createElement('span');
-            sn.className = 'xs-snip';
-            sn.textContent = h.e.s;
-            a.appendChild(b); a.appendChild(st); a.appendChild(sn);
-            results.appendChild(a);
-          });
-        }
-        var timer = null;
-        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-        input.addEventListener('focus', function () { if (!data) load(function () {}); });
-      })();
-    </script>
 
 <section class="today-osaka reveal" id="today-osaka">
         <div class="today-head">
@@ -962,6 +1010,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v26.50：トップページの先頭に「ファーストビュー」を新設し、並びを組み替えました。先頭は、見出しと一文の紹介 → 住民投票カウントダウン → 3つの入口カード（まず60秒で知る／疑問・反論を確かめる／広める・参加する）→ 検索窓、という順になりました。検索窓は「探す・入口」から、カウントダウンは公式動画の下から、それぞれこの場所へ移しています。ニュース帯・案内バナー・ポッドキャスト案内・公式動画・賛成バンド・タブナビなどの要素は、消さずにファーストビューの下へ、従来の順序のまま並べています。</li>
                                                 <li>2026年12月7日 ― v26.40：見やすさと使い勝手の「小物5点」をまとめて改善しました。①季節の演出（雪・桜など）を、ヘッダーのボタンでオン／オフできるようにしました（設定は端末に保存されます）。②賛成割合診断で、前回の結果が端末に保存され、結果画面で「前回は○%でした」と比べられるようにしました。③動画ページに、YouTubeで公開しているオンライン演説2本の構造化データ（VideoObject）を追加しました。④トップの住民投票カウントダウンに、JavaScriptが使えない環境でも投票日（2027年4月11日（予定））が読める案内を入れました。⑤トップの写真と実績のスライドに一時停止ボタンを付け、「動きを減らす」設定の端末では自動の切り替えと季節演出のアニメーションを止める配慮を加えました。</li>
                                                 <li>2026年12月7日 ― v26.30：図解イラスト「決める人が、近くになる」を追加しました。今の市長（約280万人に1人）と、特別区の区長・区議会（各区に1人、約53万〜89万人に1人）の「近さ」の違いを、左右の対比で一目で分かるようにした図です。構想の中身ページと「わたしの区」ページに載せています。</li>
                                                 <li>2026年12月7日 ― v26.20：賛成割合診断に「簡易版（5問）」と「じっくり版（20問）」の2つの版を追加しました。簡易版は、まず試したい人向けに論点を絞った5問です。じっくり版は20問で、割合に加えてテーマ別の傾向も出ます。あわせて、答えの選択肢を4段階から5段階にし、「どちらでもない」を真ん中に加えました。上部の「はじめての人へ」のタブにも、賛成割合診断へのリンクを追加しました。</li>
@@ -1380,7 +1429,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.40</p>
+        <p class="version">バージョン v26.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
