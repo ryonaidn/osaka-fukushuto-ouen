@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ryonaidn.github.io/osaka-fukushuto-ouen/sitemap.xml
+Sitemap: https://ryonaidn.github.io/osaka-next/sitemap.xml
