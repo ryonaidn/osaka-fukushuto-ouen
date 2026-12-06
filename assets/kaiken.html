@@ -19,14 +19,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2640" />
+    <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
+    <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <link rel="stylesheet" href="site.css?v=2660" />
       <style>
       .kaiken-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
       .kaiken-points li { margin-bottom: 4px; }
       .kaiken-note { margin-top: 18px; line-height: 1.8; }
       .kaiken-day { display: grid; gap: 12px; }
       .kaiken-day-title { font-size: 1.3rem; margin: 16px 0 2px; padding: 6px 0 6px 12px; border-left: 7px solid #a61e4d; }
-      @media (prefers-color-scheme: dark) { .kaiken-day-title { border-left-color: #f783ac; } }
+      @media (prefers-color-scheme: dark) {
+:where(html:not([data-theme="light"])) .kaiken-day-title { border-left-color: #f783ac; }
+}
+:where(html[data-theme="dark"]) .kaiken-day-title { border-left-color: #f783ac; }
       .kaiken-clips { margin: 4px 0 12px; }
       .kaiken-clips-title { font-weight: 700; margin: 10px 0 6px; }
       .kaiken-clip { margin-bottom: 12px; }
@@ -1041,7 +1046,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.50</p>
+        <p class="version">バージョン v26.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2399,7 +2404,7 @@ document.querySelectorAll('.kaiken-play').forEach(function (btn) {
   });
 });
 </script>
-<script src="seasonal.js?v=2640"></script>
-<script src="enhance.js?v=2640"></script>
+<script src="seasonal.js?v=2660"></script>
+<script src="enhance.js?v=2660"></script>
 </body>
 </html>

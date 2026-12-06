@@ -19,7 +19,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2640" />
+    <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
+    <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <link rel="stylesheet" href="site.css?v=2660" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -44,8 +46,20 @@
       .kread p { margin: 0; line-height: 1.9; font-size: .97rem; }
       .kread .point-list { margin-top: 10px; }
       .kread .point-list li { line-height: 1.85; margin: 4px 0; }
-      @media (prefers-color-scheme: dark) { .kread h3 { border-left-color: #15803d; } }
-      @media (prefers-color-scheme: dark) { .ncard .ncard-big, .kflow-date, .kflow-arrow { color: #4ade80; } .kitem-no { background: #15803d; } .ncard { border-top-color: #15803d; } .kflow-step { border-left-color: #15803d; } }
+      @media (prefers-color-scheme: dark) {
+:where(html:not([data-theme="light"])) .kread h3 { border-left-color: #15803d; }
+}
+:where(html[data-theme="dark"]) .kread h3 { border-left-color: #15803d; }
+      @media (prefers-color-scheme: dark) {
+:where(html:not([data-theme="light"])) .ncard .ncard-big, :where(html:not([data-theme="light"])) .kflow-date, :where(html:not([data-theme="light"])) .kflow-arrow { color: #4ade80; }
+:where(html:not([data-theme="light"])) .kitem-no { background: #15803d; }
+:where(html:not([data-theme="light"])) .ncard { border-top-color: #15803d; }
+:where(html:not([data-theme="light"])) .kflow-step { border-left-color: #15803d; }
+}
+:where(html[data-theme="dark"]) .ncard .ncard-big, :where(html[data-theme="dark"]) .kflow-date, :where(html[data-theme="dark"]) .kflow-arrow { color: #4ade80; }
+:where(html[data-theme="dark"]) .kitem-no { background: #15803d; }
+:where(html[data-theme="dark"]) .ncard { border-top-color: #15803d; }
+:where(html[data-theme="dark"]) .kflow-step { border-left-color: #15803d; }
     </style>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -678,7 +692,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.50</p>
+        <p class="version">バージョン v26.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2020,7 +2034,7 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=2640"></script>
-<script src="enhance.js?v=2640"></script>
+<script src="seasonal.js?v=2660"></script>
+<script src="enhance.js?v=2660"></script>
 </body>
 </html>

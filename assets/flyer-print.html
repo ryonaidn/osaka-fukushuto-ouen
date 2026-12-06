@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
+<script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <title>印刷用チラシ（A4） ― 大阪副首都構想の要点を1枚に｜大阪副首都構想 応援サイト</title>
 <meta name="description" content="大阪副首都構想の要点をA4判1枚にまとめた、配布用の印刷チラシです。ブラウザの印刷からPDF保存もできます。非公式の応援サイトが作成しました。" />
 <meta property="og:type" content="website" />
@@ -137,7 +139,7 @@
   公式サイト「大阪副首都構想、はじまる。」： https://fukushutokoso.oneosaka.jp</p>
 
   <p class="unofficial">このチラシは非公式の応援資料です。大阪維新の会の公式資料ではありません。内容は公式サイト・大阪府・大阪市の公表資料および報道をもとに、個人が応援する立場からまとめたものです。日程には予定・想定を含みます。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
-  <p class="version">バージョン v26.50</p>
+  <p class="version">バージョン v26.60</p>
 </div>
 </body>
 </html>

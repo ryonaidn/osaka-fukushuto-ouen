@@ -38,6 +38,12 @@
        左端の細いタブから開くサイドバー式のページ一覧で、構成は
        再編後のトップナビ＋右上の補助リンクと一致させている。
        v21.60 で全ページ・応援ツールの全項目を載せる形に拡充した。
+   24) ダークモード切替ボタン（v26.60、全ページ＝flyer-print は対象外）。
+       ヘッダーに「ダークモード：オン／オフ」ボタンを差し込む。テーマの
+       適用そのものは各ページ <head> の早期スクリプトが html の
+       data-theme 属性で行い（未設定時は端末の prefers-color-scheme に
+       追随）、ここでは表示の反映とクリック時の切替・保存
+       （localStorage の fukushuto.theme）だけを担う。
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -1600,6 +1606,63 @@
     wrap.insertBefore(bar, groups[0]);
     nav.classList.add('topnav-tabs');
     activate(0);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+/* ---------------- 24) ダークモード切替（v26.60） ----------------
+   ヘッダーに「ダークモード：オン／オフ」ボタンを差し込む。
+   テーマの適用は <head> の早期スクリプトが html[data-theme] で行うため、
+   ここではボタンの表示反映と、クリック時の切替＋localStorage
+   （fukushuto.theme）への保存だけを行う（再読み込みなしで即時切替）。
+   保存値が無い端末では、OS側の配色変更にも追随する。 */
+(function () {
+  'use strict';
+  var KEY = 'fukushuto.theme';
+  function current() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function stored() {
+    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function render(btn) {
+    var dark = current() === 'dark';
+    btn.textContent = dark ? 'ダークモード：オン' : 'ダークモード：オフ';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function init() {
+    var hi = document.querySelector('.site-header-inner');
+    if (!hi || document.getElementById('theme-toggle')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'theme-toggle';
+    btn.className = 'theme-toggle';
+    btn.setAttribute('title', '画面の明るさ（ダークモード）を切り替えます');
+    render(btn);
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { window.localStorage.setItem(KEY, next); } catch (e) {}
+      render(btn);
+    });
+    var snsEl = hi.querySelector('.site-sns');
+    if (snsEl) hi.insertBefore(btn, snsEl);
+    else hi.appendChild(btn);
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var s = stored();
+        if (s === 'dark' || s === 'light') return;
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        render(btn);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
