@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2690" />
+    <link rel="stylesheet" href="site.css?v=2700" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -800,6 +800,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.00：「あなたの区」に、24行政区ごとの専用ページを作りました。各区の専用ページ（ward-article）では、その区が入る特別区・本庁舎・窓口・住所の変わり方・変わること／変わらないことを、その区だけのページで読めます。「あなたの区」のページは入口として残し、区を選ぶと専用ページへも進めるようにしました。横断検索にも24区分を追加しました（全375件）。</li>
                                                 <li>2026年12月7日 ― v26.80：ポッドキャスト第3回「2度の否決から、3度目の挑戦へ ― 投票日に行けないときはどうする？」（朝6時の回、約10分）を追加しました。きょうの6時枠は3本立てです。</li>
                                                 <li>2026年12月7日 ― v26.70：4コマ漫画に第236話「東京一極集中って、副首都で解消するん？」を追加しました（全236話。東京に人ばかり集まる一極集中の話。副首都だけで解消するとまでは言えないけれど、副首都の指定は大阪一つに限らず、要件を満たす複数の地域が候補になり得る多極分散の枠組み。「ミニ東京を作る」のではなく「東京が止まっても国が止まらない備え」と「成長の柱を複数持つ国づくり」が目的。qa-77の題材です）。長編マンガ「あかりとしおりの まち日記」に第30話「『都構想』から『副首都構想』へ」を追加しました（全30話。2015年・2020年は「都構想」と呼ばれ、2026年に副首都法ができて「副首都構想」へ。特別区への再編と副首都の指定を合わせた構想で、住民投票で問うのは特別区設置協定書への賛否。府の名前は変わりません）。解説動画に117本目「税金は、どこに納めて何に使われるのですか？」を追加しました（自作動画は全117本、副首都ラジオにも追加）。休憩室に大阪の小ネタ2件（大阪市章みおつくし・阪堺電車）を追加しました（全16件）。</li>
                                                 <li>2026年12月7日 ― v26.40：見やすさと使い勝手の「小物5点」をまとめて改善しました。①季節の演出（雪・桜など）を、ヘッダーのボタンでオン／オフできるようにしました（設定は端末に保存されます）。②賛成割合診断で、前回の結果が端末に保存され、結果画面で「前回は○%でした」と比べられるようにしました。③動画ページに、YouTubeで公開しているオンライン演説2本の構造化データ（VideoObject）を追加しました。④トップの住民投票カウントダウンに、JavaScriptが使えない環境でも投票日（2027年4月11日（予定））が読める案内を入れました。⑤トップの写真と実績のスライドに一時停止ボタンを付け、「動きを減らす」設定の端末では自動の切り替えと季節演出のアニメーションを止める配慮を加えました。</li>
@@ -1167,7 +1168,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.90</p>
+        <p class="version">バージョン v27.00</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2519,8 +2520,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=2690"></script>
-<script src="enhance.js?v=2690"></script>
+<script src="seasonal.js?v=2700"></script>
+<script src="enhance.js?v=2700"></script>
 
 <script>
 /* 特別区ごとの詳細（v10.79で応援ツールから移設）：カード描画に必要な共通部品 */
