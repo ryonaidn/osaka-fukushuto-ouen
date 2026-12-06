@@ -17,7 +17,10 @@
 
 追加要素の構成:
     - Google アナリティクス (GA4): トップページのみ
-    - みんなの声セクション: トップページのみ
+
+撤去済みの要素 (過去に注入された分を取り除く処理だけを残す。再注入はしない):
+    - 「分かりやすかったですか？」フィードバック: 2026-12-07 撤去
+    - 「みんなの声」セクション: 2026-12-07 撤去
 
 変更履歴:
     - 2026-11-30: GA4・みんなの声・質問箱・質問への回答を追加
@@ -25,13 +28,17 @@
       Ryo の指示)。代わりに全ページへ「分かりやすかったですか？」
       フィードバック (Google フォームへの事前入力リンク) を追加。
       質問箱の Google フォーム本体も同日削除済み (Drive のゴミ箱へ移動)。
+    - 2026-12-07: フィードバックを全ページから撤去 (Ryo 指示「ゴチャッてる」)。
+    - 2026-12-07: 「みんなの声」セクションを撤去 (Ryo 指示「いらへんわ」)。
+      声の投稿フォームと voices.json のデータは残してある (サイトから
+      外しただけ)。あわせて「質問への回答」コーナーの表示が残っていない
+      ことも確認済み (コーナー自体は 2026-12-06 に廃止済みで、
+      qa-answers.json は未使用のまま残置)。
 """
 
 from pathlib import Path
-import html as html_lib
 import re
 import sys
-import urllib.parse
 
 # ---------------------------------------------------------------------------
 # 追加要素 1: Google アナリティクス (GA4)
@@ -61,151 +68,28 @@ def inject_ga4(html: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 追加要素 2: 「みんなの声」セクション (2026-11-30 追加)
-# 声は Google フォームで集め、承認済みのものだけを voices.json に載せる。
-# セクションは voices.json を fetch して一覧とワードクラウドを描画する。
+# 旧・追加要素 2: 「みんなの声」セクション (2026-11-30 追加)
+# 2026-12-07、Ryo 指示 (「いらへんわ」) で撤去しました。
+# 声の投稿フォーム (Google フォーム) と voices.json のデータは残して
+# あります (サイトから外しただけ)。
+# ここでは、過去に注入されたセクションが残っているファイルから
+# 取り除く処理だけを残します。再注入はしません。
 # ---------------------------------------------------------------------------
 
 VOICES_MARKER = "pages-extra-voices"
 
-VOICES_SNIPPET = """      <!-- pages-extra-voices: みんなの声 (GitHub Pages only, injected by apply_pages_extras.py) -->
-      <section id="voices">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">VOICES</span>
-          <h2>みんなの声</h2>
-          <p>この応援サイトに寄せられた、大阪副首都構想への応援の声を紹介します。寄せられた声は、内容を確認のうえで掲載しています。あなたの声もぜひ聞かせてください。</p>
-          <p class="note-small">掲載について：この場は応援の声を紹介する場所です。いただいた声は内容を確認し、個人が特定される情報は載せない形で掲載します。</p>
-        </div>
-        <div class="voices-cloud" id="voices-cloud" aria-label="声によく出てくる言葉"></div>
-        <div class="voices-list" id="voices-list"></div>
-        <p class="voices-empty" id="voices-empty" hidden>まだ声が届いていません。最初の声をお待ちしています。</p>
-        <div class="voices-cta">
-          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdcJfmRkMITajhxhx5kAMuq3k1MgAJ0P9t4rMph2E_fMQFLGQ/viewform" target="_blank" rel="noopener">声を投稿する（Googleフォーム）</a>
-          <p class="note-small">投稿フォームは、この非公式の応援サイトが用意したものです（大阪維新の会の公式フォームではありません）。</p>
-        </div>
-        <style>
-          #voices .voices-cloud { display: flex; flex-wrap: wrap; gap: 0.35em 0.75em; align-items: baseline; justify-content: center; padding: 22px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; line-height: 1.5; text-align: center; }
-          #voices .voices-cloud span { font-weight: 700; white-space: nowrap; }
-          #voices .voices-list { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 18px; }
-          @media (min-width: 640px) { #voices .voices-list { grid-template-columns: 1fr 1fr; } }
-          #voices .voice-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
-          #voices .voice-card .voice-name { font-weight: 700; color: var(--green); margin: 0 0 6px; font-size: 0.9rem; }
-          #voices .voice-card .voice-text { margin: 0; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
-          #voices .voices-empty { color: var(--ink-soft); text-align: center; padding: 4px 0 18px; }
-          #voices .voices-cta { text-align: center; }
-          #voices .voices-cta .note-small { margin-top: 10px; }
-        </style>
-        <script>
-          (function () {
-            var section = document.getElementById('voices');
-            if (!section) return;
-            fetch('voices.json', { cache: 'no-store' })
-              .then(function (r) { if (!r.ok) throw new Error('fetch failed'); return r.json(); })
-              .then(function (voices) {
-                if (!Array.isArray(voices)) voices = [];
-                var list = document.getElementById('voices-list');
-                var cloud = document.getElementById('voices-cloud');
-                var empty = document.getElementById('voices-empty');
-                if (voices.length === 0) {
-                  cloud.style.display = 'none';
-                  list.style.display = 'none';
-                  empty.hidden = false;
-                  return;
-                }
-                voices.forEach(function (v) {
-                  var card = document.createElement('article');
-                  card.className = 'voice-card';
-                  var name = document.createElement('p');
-                  name.className = 'voice-name';
-                  var rawName = (v && v.name != null) ? String(v.name).trim() : '';
-                  name.textContent = rawName ? rawName : '匿名';
-                  var text = document.createElement('p');
-                  text.className = 'voice-text';
-                  text.textContent = (v && v.text != null) ? String(v.text) : '';
-                  card.appendChild(name);
-                  card.appendChild(text);
-                  list.appendChild(card);
-                });
-                // ワードクラウド: 簡易トークナイズで頻出語を数える
-                var stopWords = {};
-                ['です', 'ます', 'こと', 'もの', 'ため', 'よう', 'これ', 'それ', 'あれ', 'この', 'その', 'あの', 'ここ', 'そこ', 'とき', 'ところ', 'さん', 'たち', 'だけ', 'ほど', 'など', 'なん', 'かも', 'でも', 'けど', 'ので', 'から', 'まで', 'より', 'して', 'した', 'する', 'なる', 'ある', 'いる', '思う', '思い', 'たい', 'ない', 'れる', 'られる', 'せる', 'させる', 'てい', 'では', 'には', 'とは', 'ても', 'てもら', 'てほし'].forEach(function (w) { stopWords[w] = true; });
-                var counts = {};
-                voices.forEach(function (v) {
-                  var t = (v && v.text != null) ? String(v.text) : '';
-                  var tokens = t.split(/[^\\p{L}\\p{N}]+/u);
-                  var words = [];
-                  tokens.forEach(function (tok) {
-                    if (!tok) return;
-                    if (tok.length > 4) {
-                      tok.split(/(?:は|が|を|の|と|も)/).forEach(function (p) { if (p) words.push(p); });
-                    } else {
-                      words.push(tok);
-                    }
-                  });
-                  words.forEach(function (w) {
-                    w = w.replace(/(です|でした|ます|ました|ください|思います|ほしい|したい|ている|ていた|して|した|する|なる|ある|いる)+$/g, '');
-                    if (w.length < 2) return;
-                    if (stopWords[w]) return;
-                    if (/^[0-9]+$/.test(w)) return;
-                    counts[w] = (counts[w] || 0) + 1;
-                  });
-                });
-                var entries = Object.keys(counts).map(function (k) { return [k, counts[k]]; });
-                entries.sort(function (a, b) { return b[1] - a[1]; });
-                entries = entries.slice(0, 30);
-                if (entries.length === 0) { cloud.style.display = 'none'; return; }
-                var max = entries[0][1];
-                var min = entries[entries.length - 1][1];
-                var colors = ['var(--green)', 'var(--blue)', 'var(--cyan)', 'var(--orange)', 'var(--ink-soft)'];
-                entries.forEach(function (e, i) {
-                  var span = document.createElement('span');
-                  var ratio = (max === min) ? 1 : (e[1] - min) / (max - min);
-                  span.style.fontSize = (0.95 + ratio * 1.35).toFixed(2) + 'rem';
-                  span.style.color = colors[i % colors.length];
-                  if (ratio > 0.66) span.style.fontWeight = '800';
-                  span.textContent = e[0];
-                  cloud.appendChild(span);
-                });
-              })
-              .catch(function () {
-                section.style.display = 'none';
-              });
-          })();
-        </script>
-      </section>
-
-"""
-
-
-# ---------------------------------------------------------------------------
-# 共通アンカー: 「最新情報を追うならここ」(情報ハブ) セクションの開始タグ。
-# v3.49 のページ分割でトップページのマークアップが変わり、旧アンカーの
-# コメント <!-- 情報ハブ導線（最新情報を追うならここ） --> は無くなった。
-# 代わりに hub-strip コンテナの開始タグを使う。reveal クラスの有無で
-# 壊れないよう、候補を2つ用意する。
-# 「みんなの声」は、このアンカーの直前に注入される。
-# ---------------------------------------------------------------------------
-
-HUB_ANCHORS = (
-    '<div class="hub-strip reveal" id="hub">',
-    '<div class="hub-strip reveal">',
-    '<div class="hub-strip">',
+_VOICES_RE = re.compile(
+    r" *<!-- pages-extra-voices:.*?-->\n"
+    r" *<section id=\"voices\">.*?</section>\n\n?",
+    re.S,
 )
 
 
-def hub_anchor_index(html: str, feature: str) -> int:
-    """情報ハブセクションの開始位置を返す。見つからなければ ValueError。"""
-    for anchor in HUB_ANCHORS:
-        idx = html.find(anchor)
-        if idx != -1:
-            return idx
-    raise ValueError(f"情報ハブのアンカーが見つからないため「{feature}」を注入できません")
-
-
-def inject_voices(html: str) -> str:
-    """「みんなの声」セクションを、情報ハブ (最新情報を追うならここ) の直前に注入する。"""
-    idx = hub_anchor_index(html, "みんなの声")
-    return html[:idx] + VOICES_SNIPPET + html[idx:]
+def strip_voices(html: str) -> str:
+    """過去に注入された「みんなの声」セクションがあれば取り除く (無ければそのまま)。"""
+    if VOICES_MARKER not in html:
+        return html
+    return _VOICES_RE.sub("", html)
 
 
 # ---------------------------------------------------------------------------
@@ -238,7 +122,6 @@ def strip_feedback(html: str) -> str:
 
 INDEX_EXTRAS = [
     ("Google Analytics (GA4)", GA4_MEASUREMENT_ID, inject_ga4),
-    ("みんなの声セクション", VOICES_MARKER, inject_voices),
 ]
 
 
@@ -261,6 +144,12 @@ def process_file(target: Path, script_dir: Path, is_index: bool) -> bool:
         html = stripped
         changed = True
         print(f"[remove] {target.name}: フィードバック欄を撤去しました (2026-12-07 Ryo指示)")
+
+    stripped = strip_voices(html)
+    if stripped != html:
+        html = stripped
+        changed = True
+        print(f"[remove] {target.name}: 「みんなの声」セクションを撤去しました (2026-12-07 Ryo指示)")
 
     if changed:
         target.write_text(html, encoding="utf-8")

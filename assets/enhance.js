@@ -79,7 +79,7 @@
     if (!window.customElements || !customElements.get('budoux-ja')) return;
     var els = document.querySelectorAll('p, li, dd, td');
     els.forEach(function (el) {
-      if (el.closest('header, nav, footer, script, style, form, .tool-block, #glossary, .update-history, .voices-cta')) return;
+      if (el.closest('header, nav, footer, script, style, form, .tool-block, #glossary, .update-history')) return;
       if (el.querySelector('button, input, select, textarea, canvas, video, iframe, svg, form, div, ul, ol, table, section, article')) return;
       var text = el.textContent.replace(/\s+/g, '');
       if (text.length < 10) return;
