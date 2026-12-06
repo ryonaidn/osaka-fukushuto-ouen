@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="site.css?v=2610" />
+    <link rel="stylesheet" href="site.css?v=2620" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -116,6 +116,7 @@
           <a class="navlink nav-ichinichi" href="ichinichi.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 20h18"/></svg></span>特別区の1日</a>
           <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
           <a class="navlink nav-shindan" href="shindan.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h8l-2 2.5L20 10h-8"/><path d="M12 13H4l2 2.5L4 18h8"/></svg></span>関心別診断</a>
+          <a class="navlink nav-votematch" href="tool.html#tool-shindan"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M17.5 4.5 6.5 19.5"/></svg></span>賛成割合診断</a>
           <a class="navlink nav-qa navlink-qa" href="qa.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3c-.9.4-1.3 1-1.3 1.9"/><path d="M12.2 16.9h.01"/></svg></span>チャット・Q&A</a>
           <a class="navlink nav-ronten" href="ronten.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>論点マップ</a>
           <a class="navlink nav-mayoi" href="mayoi.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 3.5L17 11H5"/></svg>12の論点</a>
@@ -450,14 +451,20 @@
 
 
         <div class="tool-block reveal" id="tool-shindan">
-          <h3>賛成割合診断 <span class="new-badge">作り替え 12/7</span></h3>
-          <p>賛成か反対か、迷っている人のための診断です。副首都構想の主な論点について、10の文に「そう思う」から「そう思わない」までの4段階で答えると、あなたの考えが賛成寄りか反対寄りかを、割合（％）で表示します。選挙のときのボートマッチ（投票マッチング）と同じ考え方の道具です。賛成への後押しではなく、自分の考えを整理するための目安として作っています。答えは、このページの中だけで処理され、外部へ送信されることはありません。</p>
-          <p class="tool-howto">使い方：①10の文それぞれに、自分の気持ちにいちばん近いものを選ぶ　②「診断する」を押すと、賛成割合と結果が出ます　③結果は画像カードにしてシェアもできます</p>
+          <h3>賛成割合診断 <span class="new-badge">簡易版・じっくり版 12/7</span></h3>
+          <p>賛成か反対か、迷っている人のための診断です。副首都構想の主な論点についての文に、「そう思う」から「そう思わない」までの5段階で答えると、あなたの考えが賛成寄りか反対寄りかを、割合（％）で表示します。選挙のときのボートマッチ（投票マッチング）と同じ考え方の道具です。賛成への後押しではなく、自分の考えを整理するための目安として作っています。答えは、このページの中だけで処理され、外部へ送信されることはありません。</p>
+          <p>診断は2つの版から選べます。まず試すなら「簡易版（5問）」、しっかり考えたいときは「じっくり版（20問）」をどうぞ。じっくり版では、割合に加えてテーマ別の傾向も出ます。版を切り替えても、それぞれの版の答えはそのまま残ります。</p>
+          <p class="tool-howto">使い方：①版を選ぶ　②それぞれの文に、自分の気持ちにいちばん近いものを選ぶ　③「診断する」を押すと、賛成割合と結果が出ます　④結果は画像カードにしてシェアもできます</p>
+          <div class="vm-mode-switch" role="group" aria-label="診断の版を選ぶ">
+            <button type="button" class="vm-mode-btn" id="vm-mode-simple" aria-pressed="true"><strong>簡易版（5問）</strong><span>さくっと約1分で終わります</span></button>
+            <button type="button" class="vm-mode-btn" id="vm-mode-full" aria-pressed="false"><strong>じっくり版（20問）</strong><span>テーマ別の傾向も出ます</span></button>
+          </div>
           <div id="vm-questions"></div>
           <button type="button" class="btn btn-primary gen-btn" id="vm-go">診断する</button>
           <button type="button" class="btn" id="vm-reset">答えを全部消す</button>
           <p class="share-status" id="vm-status" aria-live="polite"></p>
           <div class="vm-result" id="vm-result" hidden>
+            <p class="vm-result-mode" id="vm-result-mode"></p>
             <p class="vm-pct-line">あなたの賛成割合は <strong id="vm-pct">―</strong> です</p>
             <div class="vm-meter" aria-hidden="true">
               <div class="vm-seg" data-band="4" style="width:25%"><span>反対寄り</span></div>
@@ -469,6 +476,7 @@
             </div>
             <p class="vm-band" id="vm-band"></p>
             <div id="vm-points"></div>
+            <div id="vm-themes"></div>
             <div id="vm-links"></div>
             <p class="note-small">※ この診断は、あくまで目安です。割合は「賛成に近い考えの割合」を示すもので、答えに正解・不正解はありません。最後は、自分の判断で決めてください。</p>
           </div>
@@ -1448,6 +1456,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v26.20：賛成割合診断に「簡易版（5問）」と「じっくり版（20問）」の2つの版を追加しました。簡易版は、まず試したい人向けに論点を絞った5問です。じっくり版は20問で、割合に加えてテーマ別の傾向も出ます。あわせて、答えの選択肢を4段階から5段階にし、「どちらでもない」を真ん中に加えました。上部の「はじめての人へ」のタブにも、賛成割合診断へのリンクを追加しました。</li>
                                                 <li>2026年12月7日 ― v26.10：「賛成理由診断」を「賛成割合診断」に作り替えました。選挙のボートマッチのように、副首都構想の主な論点10問に4段階で答えると、賛成割合（％）と5段階の目安が出る診断です。賛成側の考えだけでなく、反対側の懸念に寄った質問も混ぜて、割合は正直に出るようにしています。迷っている人の判断を助ける道具として応援ツールの本体側へ移し、「迷っているあなたに知ってほしい12のこと」のページからも行けるようにしました。トップページでは、使い方ポップアップと重ならない形で、診断への案内ポップアップも出すようにしました。</li>
                                                 <li>2026年12月7日 ― v26.00：「みんなの声」と「質問への回答」のコーナーを撤去しました。投稿フォームへの案内も含め、サイトの表示と導線をすべて取り除いています（いただいた声と質問の記録データは手元に残しています）。あわせて、全文検索の索引を今のページ構成に合わせて作り直しました。</li>
                                                 <li>2026年12月7日 ― v25.90：ポッドキャスト「大阪副首都構想って、つまりどういうこと？」（朝6時の回、約5分）を追加しました。きょうの6時枠は2本立てです。</li>
@@ -1640,7 +1649,7 @@
                         <li>2026年12月1日 ― v3.95：応援ツールの「応援フレームメーカー」を「輪っかフレームメーカー」に改名し、単機能版の旧「輪っかフレームメーカー」（写真が円いっぱい・外側は真っ白のアイコン用）は本ツールへ統合してセクションを削除しました。デザインは「輪っか＋応援メッセージ帯」「輪っかだけ（円形・外側は白）」「帯だけ」の3種類から選べ、帯の文字の自由入力に加えて、写真の大きさ・位置（ドラッグ／ピンチ）・収め方（円いっぱい／全体を収める）・出力サイズ（1080／1440／2048px）も調整できます。帯の文字は幅に合わせて自動で折り返し・縮小するようにし、スマホでもはみ出さないようにしました。あわせて、色を選べる作成ツール全般にプリセットの色を増やし、カラーピッカーで自由に色を指定できるようにしました（輪っかフレームメーカーの輪っかと帯、カウントダウン画像メーカーのテーマ色、賛成理由カードとQ&amp;A画像カードの帯、SNSヘッダー作成機の帯と文字、チラシ作成機の見出し帯、スマホ壁紙メーカーとPC壁紙メーカーの背景色、動画輪っかメーカーの輪っか、動画作成キットの締め画面、GIF作成キットの文字の帯、トップの30秒まとめの見出し。応援カード作成機は従来のピッカーをそのまま使えます）</li>
 <li>2026年12月1日 ― v3.85：Q&amp;A（よくある質問と答え）に「バーチャル大阪都で十分では？」を追加しました（全92項目・テーマは「制度」）。「バーチャル大阪都」は法律上の制度名ではなく、今の大阪府市の体制を指す呼び名で、2011年の府市統合本部以来、副首都推進本部会議や共同設置の組織（副首都推進局・大阪港湾局・大阪都市計画局など）、2021年施行の府市一元化条例、事務の委託を使って、大阪市を残したまま実質的に一体運営してきた状態を指すこと。府市連携によって大学・研究所・港湾などの統合が実際に進んだことは事実として認めた上で、府と大阪市は別の自治体で、首長・議会・権限・財源は分かれたままであり、府市一元化条例も法律による自治体再編ではなく条例・規約のレベルで変更できる仕組みであること。松井一郎氏自身が2025年に現状を「制度上の担保がない中で大阪府市が連携する『バーチャル大阪都』。人間関係による脆弱な運営」と表現し、吉村知事も府市一元化条例について都構想と完全に同じ意味での代案ではないという趣旨を述べたことがあること。問いは「連携の成果があるかどうか」ではなく「その成果を何が担保しているか」であり、特別区の設置は、首長同士の関係に依存する今の運営を法律上の役割分担として固定するための制度変更であることをまとめました。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
                         <li>2026年12月1日 ― v3.84：Q&amp;A（よくある質問と答え）に「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」を追加しました（全91項目・テーマは「副首都」）。特別区ルートでは、副首都指定の効力発生日が特別区の設置がなされた日となるため、大阪の計画（設置は2031年1月1日）では、法律の集中推進期間（施行日から2031年3月31日まで）の残りが約3か月になるという計算は事実である一方、集中推進期間が終わっても副首都指定は失効しないこと（法律の附則第3条第2項で、期間が過ぎた後も実施状況を検証して施策に反映させることになっており、指定が解除されるのは要件を満たさなくなった場合のみ＝第18条第6項）、指定に数や先着の定めはなく、内閣府「副首都の指定に係る基本方針の策定等に関する基本的考え方」でも複数の道府県を同時に指定することが想定されていること、連携協約ルートは効力発生が早い想定（2028年4月ごろ）でも、府と市という別の自治体が協約と調整会議で一体性を保つ仕組みで、二重行政の構造そのものは残ることをまとめました。出典は内閣府の基本的考え方など一次資料に基づきます。Q&amp;A画像カードの選択肢・テーマ別絞り込み・チャット窓口の知識ベース・チラシ作成機の項目数表記もあわせて更新しました</li>
-                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=2610／seasonal.js?v=2610）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
+                        <li>2026年12月1日 ― v3.83：古いCSS・JSがブラウザにキャッシュとして残り、更新が反映されない不具合を修正しました。全11ページで、共通CSS（site.css）と季節演出JS（seasonal.js）の読み込み指定にバージョン付きクエリ（例：site.css?v=2620／seasonal.js?v=2620）を付け、更新のたびに新しいファイルが読み込まれるようにしました。今後バージョンを上げるときは、このクエリの数字もバージョンに合わせて更新します。あわせて、サンタとトナカイの飛行経路を、サイト名などヘッダーの文字に被らないよう、文字より上の帯を横切る形に改めました（約3分に1回の間隔・プレゼントを落とす仕様・雪や雪だるまなど他の演出、トップへボタンの見た目は変更していません）</li>
 <li>2026年12月1日 ― v3.80：クリスマス期間（〜12月25日）の演出に、サンタとトナカイが画面の上の方をたまに横切って飛ぶ演出を追加しました。あわせて、雪の期間（クリスマス期間と2月4日〜2月末）には画面の隅に小さな雪だるまが現れて、たまに手を振ります。どちらも軽量でクリックを邪魔せず、本文の読みやすさはそのままです</li>
             <li>2026年12月1日 ― v3.79：日付で自動で切り替わる「季節演出」を入れました（〜12月25日は雪と赤・緑の装飾のクリスマス仕様、12月26日〜31日は吹き出しつきで走る坊さん〈たまに2人〉、1月1日〜15日は紅白・金の正月仕様〈獅子舞が横切ることも〉、1月16日〜31日は草を食べたり群れで渡ったりする2027年の干支の羊、2月1日〜3日は豆から逃げる鬼の節分仕様、2月4日〜2月末は雪、3月1日〜31日は桜の花びら。期間外は通常表示に戻ります）。いずれも軽量で、雪・花びらはクリックを邪魔せず、タブが非表示のときは止まります。走るキャラはタップすると跳ねて速くなります</li>
             <li>2026年12月1日 ― v3.78：公式情報ページに「発信リンク集」のセクションを追加しました。この応援サイト（非公式）の発信先であるX・note・TikTok・LINE公式アカウントの4つを、各アカウントのアイコン画像つきのカード形式で並べ（LINE公式は輪っか「Yes！都構想」のアイコン）、それぞれ何を扱っているかの説明（更新情報やマンガ・動画の紹介／解説記事と更新のお知らせ／解説動画の投稿／更新情報のLINE配信）を添えました。あわせて、トップページの案内欄（最新情報を追うならここ）から発信リンク集へ辿れるリンクを1つ追加しました。いずれもこのサイト自身の発信用アカウントで、大阪維新の会の公式アカウントではありません</li>
@@ -1810,7 +1819,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.10</p>
+        <p class="version">バージョン v26.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -5311,40 +5320,94 @@ head.appendChild(wrap);
           el.scrollIntoView({ block: 'start' });
         }, 120);
       })();
-      /* ========= 賛成割合診断（v26.10：賛成理由診断からボートマッチ式に作り替え） =========
-         副首都構想の主な論点10問に4段階で答えると、賛成割合（％）と
-         5段階の目安を表示します。賛成側の価値観だけでなく、反対側の
-         懸念に寄った文（逆転項目）も混ぜ、割合は正直に計算します。
+      /* ========= 賛成割合診断（v26.20：簡易版5問・じっくり版20問の2つの版と、5段階の回答を追加） =========
+         副首都構想の主な論点についての文に5段階で答えると、賛成割合（％）と
+         5段階の目安を表示します。簡易版は5問、じっくり版は20問でテーマ別の
+         傾向も出します。賛成側の価値観だけでなく、反対側の懸念に寄った文
+         （逆転項目）も混ぜ、割合は正直に計算します。
          処理はこのページの中だけで完結し、外部へ送信しません。 */
       (function () {
         var root = document.getElementById('tool-shindan');
         if (!root) return;
-        /* dir: 1=「そう思う」が賛成寄り、-1=「そう思う」が反対寄り（逆転項目） */
+        /* dir: 1=「そう思う」が賛成寄り、-1=「そう思う」が反対寄り（逆転項目）
+           group: じっくり版のテーマ別集計のグループ */
         var QUESTIONS = [
-          { q: '大阪府と大阪市で似た仕事が重なり、無駄や行き違いが生まれていると思う', view: '二重行政', dir: 1,
+          { key: 'nijyu', group: '成長と備え', dir: 1, view: '二重行政',
+            q: '大阪府と大阪市で似た仕事が重なり、無駄や行き違いが生まれていると思う',
             pro: '二重行政の無駄をなくしたい気持ちが強めです', con: '二重行政は、今の府と市の連携で足りていると感じているようです' },
-          { q: '大きな災害などで首都機能が止まったときに備えて、大阪が首都機能の一部を担える「副首都」になっておくべきだと思う', view: '首都機能の備え', dir: 1,
+          { key: 'saigai', group: '成長と備え', dir: 1, view: '首都機能の備え',
+            q: '大きな災害などで首都機能が止まったときに備えて、大阪が首都機能の一部を担える「副首都」になっておくべきだと思う',
             pro: '首都機能の備えを、大事に考えているようです', con: '副首都としての備えには、あまり必要性を感じていないようです' },
-          { q: '大阪の成長のためには、都市計画や成長戦略のような広域の仕事を、府と市で分けずに1つにまとめた方がよいと思う', view: '大阪の成長', dir: 1,
-            pro: '成長のために広域の仕事をまとめる考えに、前向きなようです', con: '成長戦略は、今の府と市の分担でも進められると考えているようです' },
-          { q: '大阪府と大阪市の試算では、特別区を設置する場合の方が、今の仕組みを続ける場合より財政が安定するとされています。この見通しは、おおむね信頼できると思う', view: '財政の見通し', dir: 1,
+          { key: 'zaisei', group: 'お金の見通し', dir: 1, view: '財政の見通し',
+            q: '大阪府と大阪市の試算では、特別区を設置する場合の方が、今の仕組みを続ける場合より財政が安定するとされています。この見通しは、おおむね信頼できると思う',
             pro: '財政の見通しに、おおむね納得しているようです', con: '財政の見通しには、まだ納得しきれていないようです' },
-          { q: '区長や区議会を選挙で選べるようになり、区役所がもっと身近な存在になることに期待する', view: '身近な区政', dir: 1,
-            pro: '区役所が身近になることへの期待が、大きめなようです', con: '区長や窓口のあり方は、今のままでもよいと感じているようです' },
-          { q: '特別区の設置にかかる初期コスト（約624億円）は、大きすぎると思う', view: '設置コスト', dir: -1,
+          { key: 'cost', group: 'お金の見通し', dir: -1, view: '設置コスト',
+            q: '特別区の設置にかかる初期コスト（約624億円）は、大きすぎると思う',
             pro: '設置コストは、将来への投資として受け止めているようです', con: '設置コストの大きさが、気になっているようです' },
-          { q: '仕組みが変わると、福祉・子育て・窓口など、今受けている行政サービスの水準が下がってしまうのではないかと不安だ', view: 'サービスの不安', dir: -1,
+          { key: 'midika', group: '暮らしとサービス', dir: 1, view: '身近な区政',
+            q: '区長や区議会を選挙で選べるようになり、区役所がもっと身近な存在になることに期待する',
+            pro: '区役所が身近になることへの期待が、大きめなようです', con: '区長や窓口のあり方は、今のままでもよいと感じているようです' },
+          { key: 'service', group: '暮らしとサービス', dir: -1, view: 'サービスの不安',
+            q: '仕組みが変わると、福祉・子育て・窓口など、今受けている行政サービスの水準が下がってしまうのではないかと不安だ',
             pro: 'サービスの水準は保てると、受け止めているようです', con: '行政サービスが下がらないか、不安が残っているようです' },
-          { q: '人や企業が東京に集まりすぎている今の日本の形は、変えていくべきだと思う', view: '東京一極集中', dir: 1,
+          { key: 'kosodate', group: '暮らしとサービス', dir: 1, view: '子育て・福祉',
+            q: '子育て支援や福祉のサービスは、身近な区役所で決められる方が、その地域に合った内容になると思う',
+            pro: '子育てや福祉を身近な区役所で決めることに、期待しているようです', con: '子育てや福祉の決め方は、今のままでもよいと感じているようです' },
+          { key: 'suido', group: '暮らしとサービス', dir: 1, view: 'インフラの維持',
+            q: '水道や道路などのインフラは、府域全体でまとめて管理する方が、維持や更新がしやすくなると思う',
+            pro: 'インフラを広域でまとめて管理する考えに、前向きなようです', con: 'インフラの管理は、今の分担でもよいと感じているようです' },
+          { key: 'jusho', group: '暮らしとサービス', dir: -1, view: '住所や名前の変化',
+            q: '特別区になると、住所の表示や区の名前が変わります。その変化には、抵抗がある',
+            pro: '住所や区の名前が変わることも、受け止めているようです', con: '住所や区の名前が変わることに、抵抗があるようです' },
+          { key: 'seicho', group: '成長と備え', dir: 1, view: '大阪の成長',
+            q: '大阪の成長のためには、都市計画や成長戦略のような広域の仕事を、府と市で分けずに1つにまとめた方がよいと思う',
+            pro: '成長のために広域の仕事をまとめる考えに、前向きなようです', con: '成長戦略は、今の府と市の分担でも進められると考えているようです' },
+          { key: 'kitai', group: '成長と備え', dir: 1, view: '成長への期待',
+            q: 'これからの大阪の成長に向けた大きな開発や投資の計画には、期待している',
+            pro: '大阪の成長に向けた計画に、期待しているようです', con: '大きな開発や投資には、あまり期待していないようです' },
+          { key: 'tokyo', group: '成長と備え', dir: 1, view: '東京一極集中',
+            q: '人や企業が東京に集まりすぎている今の日本の形は、変えていくべきだと思う',
             pro: '東京一極集中を変えたい気持ちが、強めなようです', con: '東京一極集中は、そこまで問題ではないと感じているようです' },
-          { q: '過去2回の住民投票で否決されたのだから、同じような提案はもう出すべきではないと思う', view: '過去の住民投票', dir: -1,
+          { key: 'tokubetsuku', group: '成長と備え', dir: 1, view: '東京との比較',
+            q: '東京では23の特別区の仕組みが長く続いています。大阪でも、同じような仕組みはうまく機能すると思う',
+            pro: '東京で続いている特別区の仕組みが、大阪でも機能すると考えているようです', con: '東京と大阪では事情が違うと、感じているようです' },
+          { key: 'shokuin', group: 'お金の見通し', dir: -1, view: '職員数',
+            q: '特別区になると、職員は今より約620人増えると試算されています。行政の人数が増えるのは、できるだけ避けるべきだと思う',
+            pro: '職員が増えることは、身近な行政のためなら受け止めているようです', con: '職員数が増えることに、抵抗があるようです' },
+          { key: 'gikai', group: '制度への納得感', dir: 1, view: '議会のチェック',
+            q: '選挙で選ばれた区長や区議会が行政をチェックする仕組みは、あった方がよいと思う',
+            pro: '選挙で選ばれた区長・区議会によるチェックを、大事に考えているようです', con: 'チェックの仕組みは、今の市議会で足りていると感じているようです' },
+          { key: 'jumintohyo', group: '制度への納得感', dir: 1, view: '住民投票で決めること',
+            q: '副首都構想のような大きな変更は、最後は住民投票で市民が直接決めるべきだと思う',
+            pro: '最後は住民投票で市民が決める進め方に、納得しているようです', con: '住民投票で決める進め方には、納得しきれていないようです' },
+          { key: 'speed', group: '制度への納得感', dir: 1, view: '実現までの進め方',
+            q: '住民投票で決まっても、実際に特別区が始まるまでには数年の準備期間があります。それでも、進める価値はあると思う',
+            pro: '準備に時間がかかっても、進める価値があると考えているようです', con: '実現まで時間がかかる進め方には、疑問を感じているようです' },
+          { key: 'kako', group: '制度への納得感', dir: -1, view: '過去の住民投票',
+            q: '過去2回の住民投票で否決されたのだから、同じような提案はもう出すべきではないと思う',
             pro: '過去の結果があっても、改めて問うことに意味を感じているようです', con: '過去2回の否決を、重く受け止めているようです' },
-          { q: '大きな制度変更は、メリットがはっきりしないうちは、しない方がよいと思う', view: '制度変更への慎重さ', dir: -1,
+          { key: 'osakashi', group: '制度への納得感', dir: -1, view: '大阪市への愛着',
+            q: '「大阪市」という自治体がなくなることには、やはり寂しさや抵抗がある',
+            pro: '「大阪市」がなくなることも、新しい形として受け止めているようです', con: '「大阪市」がなくなることに、寂しさや抵抗があるようです' },
+          { key: 'shinchou', group: '制度への納得感', dir: -1, view: '制度変更への慎重さ',
+            q: '大きな制度変更は、メリットがはっきりしないうちは、しない方がよいと思う',
             pro: '制度変更には、比較的前向きなようです', con: '大きな制度変更には、慎重な立場のようです' }
         ];
+        /* 簡易版は、二重行政・首都機能の備え・財政の見通し（必須）と、
+           逆転項目のサービスの不安・制度変更への慎重さの5問 */
+        var SIMPLE_KEYS = ['nijyu', 'saigai', 'zaisei', 'service', 'shinchou'];
+        var GROUPS = ['お金の見通し', '暮らしとサービス', '成長と備え', '制度への納得感'];
+        var BY_KEY = {};
+        QUESTIONS.forEach(function (item) { BY_KEY[item.key] = item; });
+        var MODES = {
+          simple: { label: '簡易版', keys: SIMPLE_KEYS, fileSuffix: 'simple' },
+          full: { label: 'じっくり版', keys: QUESTIONS.map(function (item) { return item.key; }), fileSuffix: 'full' }
+        };
+        /* 5段階：「どちらでもない」を真ん中（2点）として等間隔に数える */
         var OPTS = [
-          { label: 'そう思う', v: 3 },
-          { label: 'どちらかといえばそう思う', v: 2 },
+          { label: 'そう思う', v: 4 },
+          { label: 'どちらかといえばそう思う', v: 3 },
+          { label: 'どちらでもない', v: 2 },
           { label: 'どちらかといえばそう思わない', v: 1 },
           { label: 'そう思わない', v: 0 }
         ];
@@ -5383,61 +5446,85 @@ head.appendChild(wrap);
         var SEG_COLORS = ['#cfc9b8', '#ddd6c2', '#efe9d6', '#c4dcb2', '#7fb069'];
         var SEG_LABELS = ['反対寄り', 'どちらかといえば反対', '迷い中', 'どちらかといえば賛成', '賛成寄り'];
         var SEG_WIDTHS = [25, 19, 10, 20, 26];
-        var answers = {};
-        var result = null;
+        var mode = 'simple';
+        var states = {
+          simple: { answers: {}, result: null },
+          full: { answers: {}, result: null }
+        };
         var qBox = document.getElementById('vm-questions');
         var status = document.getElementById('vm-status');
         var resultBox = document.getElementById('vm-result');
 
-        QUESTIONS.forEach(function (item, qi) {
-          var wrap = document.createElement('div');
-          wrap.className = 'vm-q';
-          wrap.setAttribute('data-q', String(qi));
-          var p = document.createElement('p');
-          var strong = document.createElement('strong');
-          strong.textContent = 'Q' + (qi + 1) + '. ' + item.q;
-          p.appendChild(strong);
-          wrap.appendChild(p);
-          var g = document.createElement('div');
-          g.className = 'gen-themes vm-opts';
-          g.setAttribute('role', 'group');
-          g.setAttribute('aria-label', 'Q' + (qi + 1) + 'への答え');
-          OPTS.forEach(function (o) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'gen-theme vm-opt';
-            b.textContent = o.label;
-            b.setAttribute('aria-pressed', 'false');
-            b.addEventListener('click', function () {
-              g.querySelectorAll('.vm-opt').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-              b.setAttribute('aria-pressed', 'true');
-              answers[qi] = o.v;
-              wrap.classList.remove('vm-missing');
-            });
-            g.appendChild(b);
-          });
-          wrap.appendChild(g);
-          qBox.appendChild(wrap);
-        });
-
-        function proScore(qi) {
-          var raw = answers[qi];
-          return QUESTIONS[qi].dir > 0 ? raw : 3 - raw;
+        function curState() { return states[mode]; }
+        function curList() { return MODES[mode].keys.map(function (k) { return BY_KEY[k]; }); }
+        function proScore(item, st) {
+          var raw = st.answers[item.key];
+          return item.dir > 0 ? raw : 4 - raw;
         }
         function bandOf(pct) {
           for (var i = 0; i < BANDS.length; i++) { if (pct >= BANDS[i].min) return BANDS[i]; }
           return BANDS[BANDS.length - 1];
         }
-        function topPoints() {
-          var arr = QUESTIONS.map(function (item, qi) {
-            var ps = proScore(qi);
-            return { strength: Math.abs(ps - 1.5), text: ps >= 2 ? item.pro : item.con, idx: qi, view: item.view };
+        function topPoints(list, st) {
+          var arr = list.map(function (item, idx) {
+            var ps = proScore(item, st);
+            return { strength: Math.abs(ps - 2), text: ps >= 2 ? item.pro : item.con, idx: idx, view: item.view };
           });
           arr.sort(function (a, b) { return (b.strength - a.strength) || (a.idx - b.idx); });
           return arr.slice(0, 3);
         }
+        function themeScores(list, st) {
+          var sums = {}, counts = {};
+          list.forEach(function (item) {
+            sums[item.group] = (sums[item.group] || 0) + proScore(item, st);
+            counts[item.group] = (counts[item.group] || 0) + 1;
+          });
+          return GROUPS.filter(function (g) { return counts[g]; }).map(function (g) {
+            return { name: g, pct: Math.round(sums[g] * 100 / (counts[g] * 4)) };
+          });
+        }
+
+        function renderQuestions() {
+          var st = curState();
+          qBox.innerHTML = '';
+          curList().forEach(function (item, qi) {
+            var wrap = document.createElement('div');
+            wrap.className = 'vm-q';
+            wrap.setAttribute('data-key', item.key);
+            var p = document.createElement('p');
+            var strong = document.createElement('strong');
+            strong.textContent = 'Q' + (qi + 1) + '. ' + item.q;
+            p.appendChild(strong);
+            wrap.appendChild(p);
+            var g = document.createElement('div');
+            g.className = 'gen-themes vm-opts';
+            g.setAttribute('role', 'group');
+            g.setAttribute('aria-label', 'Q' + (qi + 1) + 'への答え');
+            OPTS.forEach(function (o) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'gen-theme vm-opt';
+              b.textContent = o.label;
+              b.setAttribute('aria-pressed', st.answers[item.key] === o.v ? 'true' : 'false');
+              b.addEventListener('click', function () {
+                g.querySelectorAll('.vm-opt').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+                b.setAttribute('aria-pressed', 'true');
+                st.answers[item.key] = o.v;
+                wrap.classList.remove('vm-missing');
+              });
+              g.appendChild(b);
+            });
+            wrap.appendChild(g);
+            qBox.appendChild(wrap);
+          });
+        }
+
         function renderResult() {
-          if (!result) return;
+          var st = curState();
+          var result = st.result;
+          if (!result) { resultBox.hidden = true; return; }
+          var m = MODES[mode];
+          document.getElementById('vm-result-mode').textContent = m.label + '（' + m.keys.length + '問）の結果';
           document.getElementById('vm-pct').textContent = result.pct + '%';
           var marker = document.getElementById('vm-marker');
           if (marker) marker.style.left = result.pct + '%';
@@ -5457,6 +5544,33 @@ head.appendChild(wrap);
             ul.appendChild(li);
           });
           points.appendChild(ul);
+          var themes = document.getElementById('vm-themes');
+          themes.innerHTML = '';
+          if (result.themes) {
+            var th = document.createElement('h4');
+            th.textContent = 'テーマ別の傾向（賛成寄りの強さ）';
+            themes.appendChild(th);
+            result.themes.forEach(function (t) {
+              var row = document.createElement('div');
+              row.className = 'vm-theme-row';
+              var nm = document.createElement('span');
+              nm.className = 'vm-theme-name';
+              nm.textContent = t.name;
+              var track = document.createElement('div');
+              track.className = 'vm-theme-track';
+              var fill = document.createElement('div');
+              fill.className = 'vm-theme-fill';
+              fill.style.width = t.pct + '%';
+              track.appendChild(fill);
+              var pv = document.createElement('span');
+              pv.className = 'vm-theme-pct';
+              pv.textContent = t.pct + '%';
+              row.appendChild(nm);
+              row.appendChild(track);
+              row.appendChild(pv);
+              themes.appendChild(row);
+            });
+          }
           var links = document.getElementById('vm-links');
           links.innerHTML = '';
           var lh = document.createElement('h4');
@@ -5486,6 +5600,8 @@ head.appendChild(wrap);
           if (!vmCanvas || typeof vmCanvas.getContext !== 'function') return;
           var ctx = vmCanvas.getContext('2d');
           if (!ctx) return;
+          var result = curState().result;
+          var m = MODES[mode];
           var W = 1200, H = 630;
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
           var hasBg = (typeof drawCardBg === 'function') && drawCardBg(ctx, vmBg, W, H);
@@ -5495,13 +5611,13 @@ head.appendChild(wrap);
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 40px ' + IMG_HEAD_FONT;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-          ctx.fillText('賛成割合診断 ― 私の結果は…', 56, 76);
+          ctx.fillText('賛成割合診断（' + m.label + '）― 私の結果は…', 56, 76);
           ctx.save();
           ctx.translate(vmOff.x, vmOff.y);
           if (!result) {
             ctx.fillStyle = '#46523c';
             ctx.font = '700 32px ' + IMG_BODY_FONT;
-            ctx.fillText('10の文に答えて「診断する」を押すと、', 56, 300);
+            ctx.fillText(m.keys.length + 'つの文に答えて「診断する」を押すと、', 56, 300);
             ctx.fillText('あなたの賛成割合のカードがここに出ます。', 56, 352);
           } else {
             ctx.fillStyle = IMG_INK;
@@ -5557,50 +5673,74 @@ head.appendChild(wrap);
           if (typeof imgNote === 'function') imgNote(ctx, W, H, true);
         }
         function vmShareText() {
-          if (!result) return toolPostText('賛成割合診断', '10の文に答えると、賛成割合（％）が分かるボートマッチ式の診断です。賛成か反対か迷っている人の、判断の材料に。', ITEM_SHARE_BASE + '#tool-shindan');
-          return toolPostText('賛成割合診断', '診断結果は、賛成割合' + result.pct + '%（' + result.band.label + '）でした。あなたも診断してみませんか。', ITEM_SHARE_BASE + '#tool-shindan');
+          var result = curState().result;
+          var m = MODES[mode];
+          if (!result) return toolPostText('賛成割合診断', '簡易版（5問）とじっくり版（20問）から選べる、ボートマッチ式の診断です。賛成か反対か迷っている人の、判断の材料に。', ITEM_SHARE_BASE + '#tool-shindan');
+          return toolPostText('賛成割合診断', '診断結果（' + m.label + '・' + m.keys.length + '問）は、賛成割合' + result.pct + '%（' + result.band.label + '）でした。あなたも診断してみませんか。', ITEM_SHARE_BASE + '#tool-shindan');
         }
         var goBtn = document.getElementById('vm-go');
         if (goBtn) goBtn.addEventListener('click', function () {
-          var missing = [];
-          QUESTIONS.forEach(function (item, qi) { if (answers[qi] === undefined) missing.push(qi); });
+          var st = curState();
+          var list = curList();
+          var missing = list.filter(function (item) { return st.answers[item.key] === undefined; });
           if (missing.length) {
             if (status) status.textContent = 'まだ答えていない文が ' + missing.length + ' つあります。全部の文に答えてから「診断する」を押してください。';
-            missing.forEach(function (qi) {
-              var w = qBox.querySelector('[data-q="' + qi + '"]');
+            missing.forEach(function (item) {
+              var w = qBox.querySelector('[data-key="' + item.key + '"]');
               if (w) w.classList.add('vm-missing');
             });
-            var first = qBox.querySelector('[data-q="' + missing[0] + '"]');
+            var first = qBox.querySelector('[data-key="' + missing[0].key + '"]');
             if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center' });
             return;
           }
           var total = 0;
-          QUESTIONS.forEach(function (item, qi) { total += proScore(qi); });
-          var pct = Math.round(total / (QUESTIONS.length * 3) * 100);
-          result = { pct: pct, band: bandOf(pct), points: topPoints() };
+          list.forEach(function (item) { total += proScore(item, st); });
+          var pct = Math.round(total * 100 / (list.length * 4));
+          st.result = {
+            pct: pct,
+            band: bandOf(pct),
+            points: topPoints(list, st),
+            themes: mode === 'full' ? themeScores(list, st) : null
+          };
           renderResult();
           drawCard();
-          if (status) status.textContent = '診断結果が出ました。賛成割合は ' + pct + '%（' + result.band.label + '）です。結果は下のカードで、そのままシェアできます。';
+          if (status) status.textContent = '診断結果（' + MODES[mode].label + '）が出ました。賛成割合は ' + pct + '%（' + st.result.band.label + '）です。結果は下のカードで、そのままシェアできます。';
           if (resultBox && resultBox.scrollIntoView) resultBox.scrollIntoView({ block: 'nearest' });
         });
         var resetBtn = document.getElementById('vm-reset');
         if (resetBtn) resetBtn.addEventListener('click', function () {
-          answers = {};
-          result = null;
-          root.querySelectorAll('.vm-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-          root.querySelectorAll('.vm-q').forEach(function (w) { w.classList.remove('vm-missing'); });
+          var st = curState();
+          st.answers = {};
+          st.result = null;
+          renderQuestions();
           if (resultBox) resultBox.hidden = true;
-          if (status) status.textContent = '答えを全部消しました。';
+          if (status) status.textContent = MODES[mode].label + 'の答えを全部消しました。';
           drawCard();
         });
+        function setMode(next) {
+          if (next === mode || !MODES[next]) return;
+          mode = next;
+          document.getElementById('vm-mode-simple').setAttribute('aria-pressed', mode === 'simple' ? 'true' : 'false');
+          document.getElementById('vm-mode-full').setAttribute('aria-pressed', mode === 'full' ? 'true' : 'false');
+          renderQuestions();
+          renderResult();
+          if (status) status.textContent = MODES[mode].label + '（' + MODES[mode].keys.length + '問）に切り替えました。' + (curState().result ? 'この版の診断結果も、そのまま残っています。' : '');
+          drawCard();
+        }
+        var modeSimpleBtn = document.getElementById('vm-mode-simple');
+        var modeFullBtn = document.getElementById('vm-mode-full');
+        if (modeSimpleBtn) modeSimpleBtn.addEventListener('click', function () { setMode('simple'); });
+        if (modeFullBtn) modeFullBtn.addEventListener('click', function () { setMode('full'); });
         var dlBtn = document.getElementById('shindan-download');
-        if (dlBtn && vmCanvas) dlBtn.addEventListener('click', function () { downloadCanvas(vmCanvas, 'osaka-fukushuto-votematch.png'); });
+        if (dlBtn && vmCanvas) dlBtn.addEventListener('click', function () { downloadCanvas(vmCanvas, 'osaka-fukushuto-votematch-' + MODES[mode].fileSuffix + '.png'); });
         if (typeof attachTextDrag === 'function' && vmCanvas) attachTextDrag(vmCanvas, vmOff, drawCard);
+        renderQuestions();
         drawCard();
         if (typeof wireCanvasShare === 'function') {
           wireCanvasShare(document.getElementById('shindan-x-post'), document.getElementById('shindan-ig-share'), document.getElementById('shindan-share-status'), vmCanvas, 'osaka-fukushuto-votematch.png', function () { return vmShareText(); }, document.getElementById('shindan-tt-share'));
         }
       })();
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
@@ -6082,7 +6222,7 @@ if (flyerBandCi) flyerBandCi.addEventListener('input', function () { flyerBand =
           'tool-wallpaper': ['スマホ壁紙メーカー', '応援デザインのスマホ壁紙が作れます。'],
           'tool-pcwallpaper': ['PC壁紙メーカー', 'PCのデスクトップ用に、横長の応援壁紙が作れます。アイコンと重ならない右寄せレイアウトです。'],
           'tool-flyer': ['チラシ作成機', 'テンプレートから選んで編集し、A4チラシを印刷・PNG保存できます。QRコードと非公式の注記入りです。'],
-          'tool-shindan': ['賛成割合診断', '10の文に答えると、賛成割合（％）が分かるボートマッチ式の診断です。賛成か反対か迷っている人の、判断の材料に。'],
+          'tool-shindan': ['賛成割合診断', '簡易版（5問）とじっくり版（20問）から選べる、ボートマッチ式の診断です。賛成か反対か迷っている人の、判断の材料に。'],
           'tool-myth': ['うそ？ほんと？判定所', '「誤解バスター」は、対案のページと合体して「うそ？ほんと？判定所」へ移りました。主張への説明文・根拠・図解は、引っ越し先でそのまま使えます。'],
           'tool-warddetail': ['特別区ごとの詳細', '4つの特別区ごとに、人口・議員定数・本庁舎・含まれる今の区・特徴が分かり、画像カードで共有できます。'],
           'tool-hallintro': ['本庁舎と窓口の紹介', '4つの特別区の本庁舎と、窓口になる今の区役所の一覧を、アクセスとあわせて分けて紹介します。']
@@ -7287,8 +7427,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=2610"></script>
-<script src="enhance.js?v=2610"></script>
+    <script src="seasonal.js?v=2620"></script>
+<script src="enhance.js?v=2620"></script>
 <script src="vendor/html-to-image.js"></script>
 <script>
 (function () {
