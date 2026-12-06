@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ryonaidn.github.io/osaka-next/preview/sitemap.xml
