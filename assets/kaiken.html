@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2660" />
+    <link rel="stylesheet" href="site.css?v=2670" />
       <style>
       .kaiken-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
       .kaiken-points li { margin-bottom: 4px; }
@@ -681,6 +681,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v26.70：4コマ漫画に第236話「東京一極集中って、副首都で解消するん？」を追加しました（全236話。東京に人ばかり集まる一極集中の話。副首都だけで解消するとまでは言えないけれど、副首都の指定は大阪一つに限らず、要件を満たす複数の地域が候補になり得る多極分散の枠組み。「ミニ東京を作る」のではなく「東京が止まっても国が止まらない備え」と「成長の柱を複数持つ国づくり」が目的。qa-77の題材です）。長編マンガ「あかりとしおりの まち日記」に第30話「『都構想』から『副首都構想』へ」を追加しました（全30話。2015年・2020年は「都構想」と呼ばれ、2026年に副首都法ができて「副首都構想」へ。特別区への再編と副首都の指定を合わせた構想で、住民投票で問うのは特別区設置協定書への賛否。府の名前は変わりません）。解説動画に117本目「税金は、どこに納めて何に使われるのですか？」を追加しました（自作動画は全117本、副首都ラジオにも追加）。休憩室に大阪の小ネタ2件（大阪市章みおつくし・阪堺電車）を追加しました（全16件）。</li>
                                                 <li>2026年12月7日 ― v26.40：見やすさと使い勝手の「小物5点」をまとめて改善しました。①季節の演出（雪・桜など）を、ヘッダーのボタンでオン／オフできるようにしました（設定は端末に保存されます）。②賛成割合診断で、前回の結果が端末に保存され、結果画面で「前回は○%でした」と比べられるようにしました。③動画ページに、YouTubeで公開しているオンライン演説2本の構造化データ（VideoObject）を追加しました。④トップの住民投票カウントダウンに、JavaScriptが使えない環境でも投票日（2027年4月11日（予定））が読める案内を入れました。⑤トップの写真と実績のスライドに一時停止ボタンを付け、「動きを減らす」設定の端末では自動の切り替えと季節演出のアニメーションを止める配慮を加えました。</li>
                                                 <li>2026年12月7日 ― v26.30：図解イラスト「決める人が、近くになる」を追加しました。今の市長（約280万人に1人）と、特別区の区長・区議会（各区に1人、約53万〜89万人に1人）の「近さ」の違いを、左右の対比で一目で分かるようにした図です。構想の中身ページと「わたしの区」ページに載せています。</li>
                                                 <li>2026年12月7日 ― v26.20：賛成割合診断に「簡易版（5問）」と「じっくり版（20問）」の2つの版を追加しました。簡易版は、まず試したい人向けに論点を絞った5問です。じっくり版は20問で、割合に加えてテーマ別の傾向も出ます。あわせて、答えの選択肢を4段階から5段階にし、「どちらでもない」を真ん中に加えました。上部の「はじめての人へ」のタブにも、賛成割合診断へのリンクを追加しました。</li>
@@ -1046,7 +1047,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v26.60</p>
+        <p class="version">バージョン v26.70</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2404,7 +2405,7 @@ document.querySelectorAll('.kaiken-play').forEach(function (btn) {
   });
 });
 </script>
-<script src="seasonal.js?v=2660"></script>
-<script src="enhance.js?v=2660"></script>
+<script src="seasonal.js?v=2670"></script>
+<script src="enhance.js?v=2670"></script>
 </body>
 </html>
