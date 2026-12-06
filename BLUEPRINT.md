@@ -94,8 +94,8 @@
 
 | ファイル | 役割 |
 |---|---|
-| `assets/qa.html` | Q&A（全107項目、カード形式。各項目に id `qa-1`〜`qa-107`）と用語集（`#glossary`、全38語） |
-| `assets/taian.html` | うそ？ほんと？判定所。反対側の主張58件に、事実で確かめる回答を付けたページ（データ構造は4.2参照）。特別市構想の不足点セクション（`#tokubetsushi-mondai`）もここ |
+| `assets/qa.html` | Q&Aの目次ページ（全107項目をテーマ別に並べたタイトル一覧。各項目の専用ページへリンク）と用語集（`#glossary`、全38語）。`#qa-N` の古い形式で来た場合は専用ページへ自動転送する（v26.90） |
+| `assets/taian.html` | うそ？ほんと？判定所の目次ページ。反対側の主張58件（本体54件＋「以外の誤解」4件）を、判定チップ＋1行要約つきで並べ、各件の専用ページへリンクする（データ構造は4.2参照）。対案の穴セクション（`#renkei-mondai` など）と特別市構想の不足点セクション（`#tokubetsushi-mondai`）は従来どおりこのページにあります。`#claim-N`／`#other-claim-N` の古い形式で来た場合は専用ページへ自動転送する（v26.90） |
 | `assets/kaiken.html` | 記者会見まとめ。知事・市長らの記者会見の要約（事実のみ） |
 | `assets/info.html` | 公式情報・プロジェクト。公式の発表や報道の見出し欄（日付＋見出し＋出典のみを載せる） |
 | `assets/news.html` | 大阪ニュース。大阪全般のニュース見出し（日付＋見出し＋出典のみ）。最新3件はトップのニュース帯と同期する（3.2参照） |
@@ -109,6 +109,8 @@
 | `assets/breakroom.html` | 休憩室。さんぽ・雑談などの軽い読み物と「ぐるりんの部屋」、ミニゲーム・おみくじ |
 | `assets/blog.html` | ブログ（全148記事）。記事データは `blog-data.js`（4.3参照）、一覧は分割描画（最初は新しい40件、ボタンで追加表示）。目次・共有リンクは記事ごとの専用ページへつながり、`#blog-N` の古い形式で来た場合は専用ページへ自動転送する（v25.80） |
 | `assets/blog-article.html` | ブログの記事専用ページ（2026-12-07、v25.80で新設）。`?no=N` で `blog-data.js` から該当記事だけを描画する（タイトル・タグ・表紙・本文・関連Q&A・共有行・前後の記事へのリンク）。1記事だけのURLになるため、共有や検索から直接その記事へ着地できる |
+| `assets/qa-article.html` | Q&Aの項目専用ページ（2026-12-07、v26.90で新設）。`?no=N` で `qa-data.js` から該当項目だけを描画する（質問・回答全文・出典・関連Q&A・共有行・前後の質問へのリンク・その項目だけのFAQPage構造化データ）。1項目だけのURLになるため、共有や検索から直接その質問へ着地できる |
+| `assets/claim-article.html` | 判定所の専用ページ（2026-12-07、v26.90で新設）。`?id=claim-N`（本体）／`?id=other-claim-N`（「以外の誤解」）で `claim-data.js` から該当の主張だけを描画する（主張・説明文・根拠の要点・関連Q&A・図解・解説動画リンク・共有行・前後の主張へのリンク） |
 | `assets/video.html` | 動画。自作の解説動画（全114本）の一覧と、YouTube演説コーナー（`#youtube`） |
 | `assets/radio.html` | 副首都ラジオ。解説動画の音声だけを連続再生できるページ（データは `TRACKS` 配列、4.4参照） |
 | `assets/gif.html` | 図解GIF置き場。図解GIFアニメーション全86点の一覧（各点にXシェアボタン） |
@@ -136,6 +138,8 @@
 | `assets/enhance.js` | 全ページ共通の動き（JavaScript）。左サイドパネル、タブ式ナビの切替、使い方ポップアップ、共有ボタン、用語ポップアップ（Tippy.js）、全文検索（Pagefind）の接続など、多数の拡張を1本に集約。flyer-print.html は読み込まない |
 | `assets/seasonal.js` | 季節演出（3.5参照）。約1,700行 |
 | `assets/blog-data.js` | ブログ記事データ（`window.BLOG_ARTICLES` 配列）。4.3参照 |
+| `assets/qa-data.js` | Q&Aデータ（`window.QA_DATA` 配列、全107項目）。4.1参照 |
+| `assets/claim-data.js` | 判定所データ（`window.CLAIM_DATA` オブジェクト、本体54件＋「以外の誤解」4件）。4.2参照 |
 | `assets/blog-video-data.js` | ブログと応援ツールで使う動画データ（`window.BLOG_VIDEOS`）。4.4参照 |
 | `assets/search-index-full.js` | 横断検索のインデックス（`window.SEARCH_INDEX_FULL` 配列）。生成スクリプトで作る。4.6参照 |
 | `assets/glossary-terms.js` | 用語集データ（`window.GLOSSARY_TERMS`、全38語）。qa.html の用語集から生成され、用語ポップアップに使う |
@@ -259,16 +263,16 @@ Q&Aや判定所などの項目には、X（旧Twitter）へ投稿するための
 
 このサイトにはデータベースがありません。コンテンツは「HTMLに直接書く」か「JavaScriptの配列（データの並び）に書く」かのどちらかです。配列形式のものは、ページを開いたときにスクリプトが自動でカードや一覧を組み立てます。
 
-### 4.1 Q&A（qa.html）
+### 4.1 Q&A（qa.html と qa-data.js）
 
-- 形式：HTMLに直接書かれたカード（`<article id="qa-1" class="qa-card">` 〜 `qa-107`）。見出し＝有権者の具体的な疑問、本文＝短く直接の答え、という書き方が基本です。
-- 各カードには「☆ お気に入り」ボタン（`data-fav-key="qa:qa-1"` など）があり、memo.html のお気に入り機能と連動します。
+- 形式（v26.90〜）：データは `assets/qa-data.js` の `window.QA_DATA` 配列（全107項目）。1項目のフィールドは `{ no, title, cat, catLabel, catSlug, body, text, relQa, relClaim }`＝body は回答全文のHTML、text は構造化データ用の平文、relQa／relClaim は本文中リンクから抽出した関連項目です。見出し＝有権者の具体的な疑問、本文＝短く直接の答え、という書き方が基本です。
+- 表示：`qa.html` はテーマ別（税金・財政／暮らし・手続き／制度・仕組み／住民投票・手続き／副首都）のタイトル目次で、各項目は専用ページ `qa-article.html?no=N` で読みます。専用ページには「☆ お気に入り」ボタン（保存キー `qa:qa-N`）があり、memo.html のお気に入り機能と連動します。
 - ページ末尾には用語集（`#glossary`、全38語）があります。用語集を変えたら `glossary-terms.js` の再生成も必要です（4.6の考え方と同じ）。
-- 項目を足すときは次の空き番号を使います（第5章）。他のページからは `qa.html#qa-番号` の形でリンクします。
+- 項目を足すときは次の空き番号を使います（第5章）。他のページからは `qa.html#qa-番号` の形でリンクしてよく、その場合は専用ページへ自動転送されます（直接 `qa-article.html?no=番号` にリンクしても同じです）。
 
 ### 4.2 判定所（taian.html）
 
-- 形式：ページ内スクリプトの配列 `CLAIMS`（本体）と `OTHER_CLAIMS`（「以外の誤解」枠）の2つ。表示順がそのまま項目番号（`#claim-1` 〜）になります。
+- 形式（v26.90〜）：データは `assets/claim-data.js` の `window.CLAIM_DATA` オブジェクト（`claims`＝本体、`others`＝「以外の誤解」枠）の2配列です。各要素には `id`（本体は `claim-1` 〜、誤解枠は `other-claim-0` 〜）が付いています。表示順がそのまま項目番号になります。`taian.html` はチップ＋1行要約（`card`）の目次で、各件は専用ページ `claim-article.html?id=…` で読みます。
 - 1件のフィールド（項目）は次のとおりです。
 
 | フィールド | 意味 |
@@ -325,7 +329,7 @@ Q&Aや判定所などの項目には、X（旧Twitter）へ投稿するための
 
 ### 4.6 検索とRSS（生成物）
 
-- **横断検索インデックス**：`assets/search-index-full.js`（`window.SEARCH_INDEX_FULL` 配列。1件は `{ k, t, s, h }`＝k：種類（qa／判定所／ブログ／用語）、t：タイトル、s：要約、h：リンク先）。手で書かず、生成スクリプト `~/workspace/fukushuto-assets/hokyo-batch-20261204/gen_search_index.js` で、Q&A・判定所・ブログ・用語集のデータから再生成します。コンテンツの件数が変わったら再生成してください。
+- **横断検索インデックス**：`assets/search-index-full.js`（`window.SEARCH_INDEX_FULL` 配列。1件は `{ k, t, s, h }`＝k：種類（qa／判定所／ブログ／用語）、t：タイトル、s：要約、h：リンク先）。手で書かず、生成スクリプト `~/workspace/fukushuto-assets/hokyo-batch-20261204/gen_search_index.js` で、Q&A・判定所・ブログ・用語集のデータから再生成します。コンテンツの件数が変わったら再生成してください。Q&A・判定所のリンク先（h）は専用ページ形式（`qa-article.html?no=N`／`claim-article.html?id=claim-N`・`other-claim-N`）です（v26.90）。
 - **全文検索（Pagefind）**：`enhance.js` 経由で使う全文検索のインデックスは、デプロイ側の `pagefind/` にあります。ページ構成が大きく変わったら再生成が必要です。
 - **RSSフィード**：ルートの `feed.xml` は、生成スクリプト `~/workspace/fukushuto-assets/feed-batch-20261205/gen_feed.py` が、**トップページの更新履歴リストから自動生成**します（最新30件）。手順は「更新履歴に行を足す → gen_feed.py を再実行する → feed.xml も一緒に同期する」です。手作業で feed.xml を編集しないでください。
 
@@ -352,8 +356,8 @@ GitHub Pages 版には、ソースには無い要素が3つあります。これ
 
 | 種類 | 採番の場所 | 現在の到達点（2026-12-05時点） | 次に使う番号 |
 |---|---|---|---|
-| Q&A | `qa.html` の `qa-N` | 107 | 108 |
-| 判定所 | `taian.html` の `CLAIMS` 配列の順番 | 本体54件＋「以外の誤解」4件＝58件 | 本体55件目 |
+| Q&A | `qa-data.js` の `no`（旧 `qa.html` の `qa-N`） | 107 | 108 |
+| 判定所 | `claim-data.js` の `claims` 配列の順番 | 本体54件＋「以外の誤解」4件＝58件 | 本体55件目 |
 | ブログ | `blog-data.js` の `no` | 147記事 | 148 |
 | 解説動画 | video.html 等の4か所登録（4.4） | 114本 | 115本目 |
 | 4コマ | `MANGA_EPISODES` | 233話 | 第234話 |

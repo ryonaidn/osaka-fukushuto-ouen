@@ -1,4 +1,4 @@
-/* 判定所データ（本体54件＋「副首都構想以外の誤解」4件）。v26.70で taian.html のスクリプトから分離し、claim-article.html の専用ページと taian.html の目次で共用します。文言は移行前のままです。 */
+/* 判定所データ（本体54件＋「副首都構想以外の誤解」4件）。v26.90で taian.html のスクリプトから分離し、claim-article.html の専用ページと taian.html の目次で共用します。文言は移行前のままです。 */
 window.CLAIM_DATA = {
  "claims": [
   {

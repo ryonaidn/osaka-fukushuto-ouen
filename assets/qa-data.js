@@ -1,4 +1,4 @@
-/* Q&Aデータ（全107項目）。v26.70で qa.html のカードから分離し、qa-article.html の専用ページと qa.html の目次で共用します。本文（body）は qa.html にあった回答全文のHTMLで、項目内リンクは専用ページ形式に付け替えてあります。 */
+/* Q&Aデータ（全107項目）。v26.90で qa.html のカードから分離し、qa-article.html の専用ページと qa.html の目次で共用します。本文（body）は qa.html にあった回答全文のHTMLで、項目内リンクは専用ページ形式に付け替えてあります。 */
 window.QA_DATA = [
  {
   "no": 1,
