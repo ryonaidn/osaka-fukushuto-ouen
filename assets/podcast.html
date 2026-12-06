@@ -208,7 +208,7 @@
           <span class="sec-tag" style="background: #00693a;">PODCAST</span>
           <h2>ポッドキャスト ― 耳で聞く大阪副首都構想</h2>
           <p>毎日3回（朝6時・昼11時・夕方17時）、新しい回を配信しています。通勤・通学の途中や家事の合間に、耳だけで構想のポイントが分かります。</p>
-          <p>届いた回を、新しい順に並べています。各回の再生ボタンから、その場で聞けます。音声だけのラジオ形式で聞きたいときは<a href="radio.html">副首都ラジオ</a>もどうぞ。</p>
+          <p>届いた回は、朝の回（6時）・昼の回（11時）・夜の回（17時）の3つに分けて、新しい順に並べています。各回の再生ボタンから、その場で聞けます。音声だけのラジオ形式で聞きたいときは<a href="radio.html">副首都ラジオ</a>もどうぞ。</p>
         </div>
         <div id="podcast-list"><p>読み込んでいます…</p></div>
       </section>
@@ -224,6 +224,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v25.80：見つけやすさと見やすさを、まとめて改善しました。ブログは記事ごとの専用ページを作り、目次・横断検索・共有リンクから、その記事だけのページへ直接行けるようにしました（古い形式のリンクからは自動で転送されます）。ポッドキャストは、朝の回（6時）・昼の回（11時）・夜の回（17時）に分けて並べる形に変えました。サイトの全ページを1行説明つきで案内する「全体目次」のページを新しく作り、トップページには大きな検索窓と、4つの入口（知る／疑問に答える／楽しむ／参加する・広める）を置きました。紅葉の落ち葉の演出は、見づらいとの声があったため取りやめました（雪など、他の季節の演出はそのままです）。あわせて、概要の説明に役割の1行を添え、「特別区」「連携協約」「副首都法」にはその場で意味が分かる仕組みを入れ、記者会見の動画にはポイントを1行添えました。オレンジ色のラベルは、文字が読みやすい濃さに調整しました。</li>
                                                 <li>2026年12月7日 ― v25.80：ポッドキャスト第1回「バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す」（朝6時の回、約10分）を追加しました。音声はその場で聞けます。</li>
                                                 <li>2026年12月7日 ― v25.70：ポッドキャストのページを新しく作りました。毎日3回（朝6時・昼11時・夕方17時）に届く回を、新しい順に並べてその場で聞けるページです（副首都ラジオとは別枠です）。トップページの案内バナーの下に、ポッドキャストへのバナーも置きました。あわせて見やすさの調整を2点しました。1つは、全ページに入れていた「このページは分かりやすかったですか？」のアンケート欄を、画面が混み合って見えるため取り除いたこと（アンケートのフォーム自体は残してあります）。もう1つは、ページの上の方が暗く見える原因だった、濃い緑のグラデーションを明るい緑に変えたことです。</li>
                                                 <li>2026年12月7日 ― v25.60：Q&amp;Aページで質問が1件しか表示されない不具合を直しました。</li>
@@ -611,7 +612,7 @@
     </button>
 <script>
 /* ポッドキャストの回一覧：データは podcast-data.js（window.PODCAST_EPISODES）。
-   新しい回はデータの末尾に1件足すだけで、ここへ新しい順で表示されます。 */
+   新しい回はデータの末尾に1件足すだけで、朝・昼・夜の区分の中へ新しい順で表示されます。 */
 (function () {
   var list = document.getElementById('podcast-list');
   if (!list) return;
@@ -627,6 +628,11 @@
     var w = ['日', '月', '火', '水', '木', '金', '土'][dt.getDay()];
     return (+m[2]) + '月' + (+m[3]) + '日（' + w + '）';
   }
+  var SLOT_GROUPS = [
+    { slot: '朝6時', label: '朝の回（6時）', icon: '🌅' },
+    { slot: '昼11時', label: '昼の回（11時）', icon: '☀️' },
+    { slot: '夕方17時', label: '夜の回（17時）', icon: '🌆' }
+  ];
   function render() {
     var eps = window.PODCAST_EPISODES || [];
     list.innerHTML = '';
@@ -636,10 +642,34 @@
       empty.innerHTML = '<p><strong>今日から、毎日3回（朝6時・昼11時・夕方17時）に新しい回を配信します。</strong></p>' +
         '<p>第1回が届き次第、ここに載ります。もう少しだけお待ちください。配信が始まったら、このページでそのまま聞けるようになります。</p>';
       list.appendChild(empty);
-      return;
     }
-    for (var i = eps.length - 1; i >= 0; i--) {
-      (function (ep, idx) {
+    /* 朝・昼・夜の3区分に分けて表示する。区分はデータの slot で自動判定。
+       どの区分にも入らない回は「その他の回」にまとめる。 */
+    var grouped = SLOT_GROUPS.map(function (g) { return { g: g, items: [] }; });
+    var others = [];
+    eps.forEach(function (ep, idx) {
+      var placed = false;
+      grouped.forEach(function (grp) {
+        if (ep.slot === grp.g.slot) { grp.items.push({ ep: ep, idx: idx }); placed = true; }
+      });
+      if (!placed) others.push({ ep: ep, idx: idx });
+    });
+    if (others.length) grouped.push({ g: { slot: '', label: 'その他の回', icon: '🎧' }, items: others });
+    grouped.forEach(function (grp) {
+      var sec = document.createElement('section');
+      sec.className = 'podcast-group';
+      var h = document.createElement('h3');
+      h.className = 'podcast-group-title';
+      h.textContent = grp.g.icon + ' ' + grp.g.label;
+      sec.appendChild(h);
+      if (!grp.items.length) {
+        var none = document.createElement('p');
+        none.className = 'podcast-none';
+        none.textContent = 'まだ回が届いていません。';
+        sec.appendChild(none);
+      }
+      for (var i = grp.items.length - 1; i >= 0; i--) {
+        (function (ep, idx) {
         var item = document.createElement('article');
         item.className = 'podcast-item';
         item.id = 'ep-' + (idx + 1);
@@ -676,9 +706,11 @@
           bp.textContent = para;
           item.appendChild(bp);
         });
-        list.appendChild(item);
-      })(eps[i], i);
-    }
+          sec.appendChild(item);
+        })(grp.items[i].ep, grp.items[i].idx);
+      }
+      list.appendChild(sec);
+    });
   }
   if (window.PODCAST_EPISODES) { render(); return; }
   var s = document.createElement('script');

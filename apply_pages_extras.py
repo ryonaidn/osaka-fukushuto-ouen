@@ -74,6 +74,7 @@ VOICES_SNIPPET = """      <!-- pages-extra-voices: みんなの声 (GitHub Pages
           <span class="sec-tag tag-green">VOICES</span>
           <h2>みんなの声</h2>
           <p>この応援サイトに寄せられた、大阪副首都構想への応援の声を紹介します。寄せられた声は、内容を確認のうえで掲載しています。あなたの声もぜひ聞かせてください。</p>
+          <p class="note-small">掲載について：この場は応援の声を紹介する場所です。いただいた声は内容を確認し、個人が特定される情報は載せない形で掲載します。</p>
         </div>
         <div class="voices-cloud" id="voices-cloud" aria-label="声によく出てくる言葉"></div>
         <div class="voices-list" id="voices-list"></div>

@@ -510,7 +510,7 @@
       }
       .tag-blue { background: var(--blue); }
       .tag-green { background: var(--green); }
-      .tag-orange { background: var(--orange); }
+      .tag-orange { background: #b35f06; } /* v25.80: 白文字とのコントラスト確保（3.06→4.61） */
       .tag-cyan { background: var(--cyan); }
       .tag-red { background: #c81e1e; }
 
@@ -2879,6 +2879,7 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 }
 .blog-search-count { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .blog-list { display: grid; gap: 12px; }
+.blog-single-link { margin: 8px 0 0; font-size: 0.85rem; }
 .blog-item {
   background: var(--surface); border: 1.5px solid var(--line);
   border-radius: 16px; scroll-margin-top: 14px; overflow: hidden;
@@ -3289,6 +3290,9 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       }
 
 /* ポッドキャスト（podcast.html） */
+.podcast-group { margin: 0 0 26px; }
+.podcast-group-title { font-size: 1.2rem; margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.podcast-none { color: var(--ink-soft); background: var(--surface-2); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; }
 .podcast-item { border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px 18px; margin: 0 0 16px; box-shadow: var(--shadow); }
 .podcast-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; font-size: 0.85rem; }
 .podcast-date { font-weight: 800; color: var(--blue); }
@@ -3297,3 +3301,29 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 .podcast-title { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.5; }
 .podcast-audio { width: 100%; margin: 6px 0 10px; }
 .podcast-empty { border: 2px dashed var(--green); border-radius: 14px; background: var(--surface-2); padding: 18px 20px; line-height: 1.8; }
+
+/* v25.80 トップ「探す・入口」まわり */
+.top-find { margin: 0 0 30px; }
+.top-find > h2 { font-size: clamp(1.3rem, 3.6vw, 1.7rem); font-weight: 800; margin: 0 0 6px; }
+.top-find-lead { color: var(--ink-soft); margin: 0 0 12px; line-height: 1.7; }
+.top-search-box { margin: 0 0 14px; }
+.top-search-input { font-size: 1.15rem; padding: 14px 16px; }
+.top-search-count { margin: 10px 0 0; font-weight: 700; }
+.top-search-results { display: grid; gap: 8px; margin-top: 10px; }
+.top-search-more { margin: 10px 0 0; font-size: .9rem; color: var(--ink-soft); }
+.doubt-band { display: block; background: var(--blue); color: #fff; border-radius: 14px; padding: 14px 18px; text-decoration: none; margin: 0 0 14px; box-shadow: var(--shadow); }
+.doubt-band:hover { filter: brightness(1.1); }
+.doubt-band-main { display: block; font-weight: 800; font-size: 1.1rem; }
+.doubt-band-sub { display: block; font-size: .9rem; margin-top: 2px; line-height: 1.6; }
+.top-entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .top-entry-grid { grid-template-columns: 1fr; } }
+.top-entry-card { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.top-entry-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.top-entry-card ul { margin: 0 0 8px; padding-left: 1.2em; line-height: 1.9; }
+.top-entry-card p { margin: 0; font-size: .9rem; }
+.role-line { font-weight: 700; color: var(--blue); font-size: .92rem; margin: 0 0 8px; }
+.pv-point { background: var(--surface-2); border-left: 4px solid var(--green); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; line-height: 1.7; }
+/* 用語のその場説明（タップ／ホバーで表示） */
+.term { border-bottom: 2px dotted var(--green); cursor: help; position: relative; font-weight: 700; }
+.term::after { content: attr(data-def); position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 60; width: max-content; max-width: min(78vw, 320px); background: #1d2417; color: #fff; font-weight: 400; font-size: .85rem; line-height: 1.6; padding: 8px 12px; border-radius: 10px; box-shadow: 0 6px 20px rgba(20,30,10,.3); opacity: 0; pointer-events: none; transition: opacity .15s ease; white-space: normal; }
+.term:hover::after, .term:focus::after { opacity: 1; }
