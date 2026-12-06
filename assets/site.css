@@ -1680,6 +1680,7 @@
       .vm-marker { position: absolute; top: -16px; left: 50%; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 13px solid #d43a2a; transform: translateX(-50%); pointer-events: none; }
       .vm-marker i { position: absolute; top: -1px; left: -1.5px; width: 3px; height: 52px; background: #d43a2a; display: block; }
       .vm-band { font-weight: 700; margin: 10px 0 4px; }
+      .vm-prev { margin: 2px 0 4px; color: var(--ink-soft); font-size: 0.92rem; }
       .vm-result h4 { margin: 16px 0 6px; font-size: 1rem; }
       .vm-result ul { margin: 0; padding-left: 1.25em; }
       .vm-result li { margin: 0 0 4px; }
@@ -2143,6 +2144,34 @@
         font-size: 0.8rem; font-weight: 800;
       }
       @media (max-width: 560px) { .season-pill { font-size: 0.74rem; padding: 2px 10px; } }
+
+      /* 季節演出のオン／オフボタン（v26.40）：ヘッダーの季節バッジの隣に seasonal.js が差し込む */
+      .season-fx-toggle {
+        display: inline-flex; align-items: center; min-height: 2rem;
+        padding: 3px 11px; border-radius: 999px; white-space: nowrap;
+        background: transparent; color: var(--ink-soft, var(--ink));
+        border: 1.5px solid var(--line);
+        font-size: 0.74rem; font-weight: 700; cursor: pointer;
+        font-family: inherit;
+      }
+      .season-fx-toggle:hover { border-color: var(--season-accent, var(--line)); color: var(--ink); }
+      .season-fx-toggle[aria-pressed="true"] { opacity: 0.75; }
+      @media (max-width: 560px) { .season-fx-toggle { font-size: 0.7rem; padding: 2px 9px; } }
+
+      /* 動きを減らす設定の端末では、カルーセルの切り替えと季節演出のCSSアニメーションを止める（v26.40）。
+         季節演出のJS側（キャンバス・走るキャラ・サンタ）は seasonal.js が個別に停止済み。 */
+      @media (prefers-reduced-motion: reduce) {
+        .carousel-slide, .record-slide { transition: none !important; }
+        body.season-active .season-runner .char-bob,
+        body.season-active .season-runner.is-hopping svg,
+        body.season-active .season-runner .shishi-jaw,
+        body.season-active .season-bean,
+        body.season-active .season-fly-group .fly-star,
+        body.season-active .season-snowman .snowman-arm,
+        body.season-active .season-light {
+          animation: none !important;
+        }
+      }
 
       /* 休憩室（暖色）では季節色をくすませて馴染ませる */
       body.page-break.season-xmas    { --season-accent: #a63a2e; --season-accent-2: #5d7a3a; }

@@ -21,6 +21,36 @@
   else if (month === 3) season = "sakura";
   if (!season || !document.body) return;
 
+  /* ---------- 季節演出のオン／オフ切り替え（v26.40） ----------
+     ヘッダーに小さなボタンを置き、設定は端末の localStorage に保存する。
+     オフのときは演出の要素を一切作らず、ボタンだけを出す（オンに戻せるように）。 */
+  var FX_KEY = "fukushuto.seasonFx";
+  var fxOff = false;
+  try { fxOff = window.localStorage.getItem(FX_KEY) === "off"; } catch (e) {}
+  function renderFxToggle() {
+    var hi = document.querySelector(".site-header-inner");
+    if (!hi || document.getElementById("season-fx-toggle")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "season-fx-toggle";
+    btn.className = "season-fx-toggle";
+    btn.setAttribute("aria-pressed", fxOff ? "true" : "false");
+    btn.setAttribute("title", "季節の演出（雪・桜などの飾り）の表示を切り替えます");
+    btn.textContent = fxOff ? "季節演出：オフ" : "季節演出：オン";
+    btn.addEventListener("click", function () {
+      try { window.localStorage.setItem(FX_KEY, fxOff ? "on" : "off"); } catch (e) {}
+      window.location.reload();
+    });
+    var snsEl = hi.querySelector(".site-sns");
+    if (snsEl) hi.insertBefore(btn, snsEl);
+    else hi.appendChild(btn);
+  }
+  if (fxOff) {
+    document.documentElement.classList.add("season-fx-off");
+    renderFxToggle();
+    return;
+  }
+
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.documentElement.classList.add("season-active", "season-" + season);
@@ -46,6 +76,7 @@
     if (sns) headerInner.insertBefore(pill, sns);
     else headerInner.appendChild(pill);
   }
+  renderFxToggle();
 
   /* ---------- 雪・桜のキャンバス ---------- */
   /* 紅葉（モミジの葉が舞う演出）は、見づらいとの声があったため取りやめました（2026-12-07）。 */
