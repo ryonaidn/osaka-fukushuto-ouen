@@ -1263,6 +1263,109 @@
   }
 })();
 
+/* ---------------- 23) 「賛成割合診断」ポップアップ（トップページのみ） ----------------
+   v26.10 で追加。トップページを開いたときに右下へ小さく表示し、
+   賛成割合診断（tool.html#tool-shindan）へ案内する。
+   使い方ポップアップ（22）と同時に出て重ならないよう、使い方
+   ポップアップが表示される回（＝「次回から表示しない」が未設定の
+   端末）ではそちらを優先し、このポップアップは出さない。使い方
+   ポップアップを出さない設定にした端末で、次回以降に表示される。
+   こちらも「次回から表示しない」にチェックして閉じた端末では
+   localStorage に記録し、以後は表示しない（作法は 22 と同じ）。 */
+(function () {
+  'use strict';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page !== 'index.html' && page !== '') return;
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var KEY = 'fukushuto.vmPopup.hide';
+  var GUIDE_KEY = 'fukushuto.guidePopup.hide';
+
+  function get(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  if (get(KEY) === '1') return;
+  /* 使い方ポップアップが表示される回は、そちらを優先して出さない */
+  if (get(GUIDE_KEY) !== '1') return;
+
+  var css = [
+    '.vm-pop{position:fixed;right:16px;bottom:16px;z-index:9989;width:min(342px,calc(100vw - 32px));',
+    'background:var(--surface,#fff);color:var(--ink,#1d2417);border:1px solid var(--line,#d8dcd0);',
+    'border-radius:14px;box-shadow:0 10px 32px rgba(20,30,10,.28);padding:14px 16px 12px;',
+    'font-size:14px;line-height:1.55;opacity:0;transform:translateY(10px);',
+    'transition:opacity .35s ease,transform .35s ease}',
+    '.vm-pop.show{opacity:1;transform:none}',
+    '.vm-pop h2{font-size:16px;margin:0 28px 4px 0;line-height:1.4}',
+    '.vm-pop p{margin:0 0 8px;color:var(--ink-soft,#46523c)}',
+    '.vm-pop .vp-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:none;border-radius:50%;',
+    'background:var(--surface-2,#eff1ea);color:var(--ink,#1d2417);font-size:16px;line-height:1;cursor:pointer}',
+    '.vm-pop .vp-cta{margin:0 0 10px}',
+    '.vm-pop .vp-cta a{display:block;text-align:center;padding:10px 8px;border-radius:9px;',
+    'background:var(--blue,#00693a);color:#fff;font-weight:700;text-decoration:none}',
+    '.vm-pop .vp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;',
+    'border-top:1px solid var(--line,#d8dcd0);padding-top:10px}',
+    '.vm-pop .vp-foot label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}',
+    '.vm-pop .vp-foot input{width:16px;height:16px;accent-color:var(--blue,#00693a)}',
+    '.vm-pop .vp-close{border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;',
+    'background:var(--surface-2,#eff1ea);color:var(--ink,#1d2417);font-size:14px}',
+    '@media (prefers-reduced-motion: reduce){.vm-pop{transition:none}}',
+    '@media print{.vm-pop{display:none}}'
+  ].join('');
+
+  function build() {
+    if (get(KEY) === '1' || document.querySelector('.vm-pop, .guide-pop')) return;
+    var style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+    var pop = document.createElement('div');
+    pop.className = 'vm-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', '賛成割合診断のご案内');
+    pop.innerHTML =
+      '<button type="button" class="vp-x" aria-label="閉じる">×</button>' +
+      '<h2>📊 賛成か反対か、迷っていませんか？</h2>' +
+      '<p>副首都構想の主な論点10問に答えると、あなたの「賛成割合」が分かる診断ができました。選挙のボートマッチのような道具です。</p>' +
+      '<p class="vp-cta"><a href="' + base + 'tool.html#tool-shindan">賛成割合診断をやってみる →</a></p>' +
+      '<div class="vp-foot">' +
+      '<label><input type="checkbox" class="vp-noshow"> 次回から表示しない</label>' +
+      '<button type="button" class="vp-close">閉じる</button>' +
+      '</div>';
+    document.body.appendChild(pop);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { pop.classList.add('show'); });
+    });
+    function close() {
+      var chk = pop.querySelector('.vp-noshow');
+      if (chk && chk.checked) {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      pop.classList.remove('show');
+      setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 380);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    pop.querySelector('.vp-x').addEventListener('click', close);
+    pop.querySelector('.vp-close').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+  }
+
+  function tryShow(tries) {
+    /* 使い方ポップアップやガイドツアー表示中は重ならないよう少し待つ */
+    if (document.querySelector('.guide-pop, .driver-overlay, .driver-active-element, .driver-popover')) {
+      if (tries < 6) setTimeout(function () { tryShow(tries + 1); }, 1500);
+      return;
+    }
+    build();
+  }
+
+  function start() { setTimeout(function () { tryShow(0); }, 1200); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+
 /* ============ v21.20 拡張（横開閉サイドタブ欄） ============
    画面の左端に常駐する細いタブから開く、サイドバー式のページ一覧。
    閉じた状態が既定で、本文や既存のUI（ヘッダーナビ・使い方ポップアップ・
@@ -1282,8 +1385,8 @@
     ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
     ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"]]],
     ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
-    ["🧰 応援ツール", [["tool.html#tool-gen", "✍️ SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "⭕ 輪っかフレームメーカー"], ["tool.html#tool-videokit", "🎥 動画作成キット"], ["tool.html#tool-checker", "✅ 暮らしチェッカー"], ["tool.html#tool-vote", "☑️ 投票できる？チェック"], ["tool.html#tool-copy", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "❤️ 「私が賛成な理由」カード"], ["tool.html#tool-qacard", "🎴 Q&A画像カード"], ["tool.html#tool-wallpaper", "📱 スマホ壁紙メーカー"], ["tool.html#tool-flyer", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
-    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool.html#tool-videoring", "🔄 動画輪っかメーカー"], ["tool.html#tool-gifkit", "✨ GIF作成キット"], ["tool.html#tool-gifmaker", "🧩 図解GIFメーカー"], ["tool.html#tool-countdown", "⏳ 住民投票カウントダウン"], ["tool.html#tool-cdimg", "📅 「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "🎫 応援カード作成機"], ["tool.html#tool-header", "🌐 SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "💻 PC壁紙メーカー"], ["tool.html#tool-shindan", "🔮 賛成理由診断"]]]
+    ["🧰 応援ツール", [["tool.html#tool-gen", "✍️ SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "⭕ 輪っかフレームメーカー"], ["tool.html#tool-videokit", "🎥 動画作成キット"], ["tool.html#tool-checker", "✅ 暮らしチェッカー"], ["tool.html#tool-vote", "☑️ 投票できる？チェック"], ["tool.html#tool-shindan", "📊 賛成割合診断"], ["tool.html#tool-copy", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "❤️ 「私が賛成な理由」カード"], ["tool.html#tool-qacard", "🎴 Q&A画像カード"], ["tool.html#tool-wallpaper", "📱 スマホ壁紙メーカー"], ["tool.html#tool-flyer", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
+    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool.html#tool-videoring", "🔄 動画輪っかメーカー"], ["tool.html#tool-gifkit", "✨ GIF作成キット"], ["tool.html#tool-gifmaker", "🧩 図解GIFメーカー"], ["tool.html#tool-countdown", "⏳ 住民投票カウントダウン"], ["tool.html#tool-cdimg", "📅 「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "🎫 応援カード作成機"], ["tool.html#tool-header", "🌐 SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "💻 PC壁紙メーカー"]]]
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
      全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
