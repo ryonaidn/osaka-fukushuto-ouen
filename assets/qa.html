@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2740" />
+    <link rel="stylesheet" href="site.css?v=2750" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -564,6 +564,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.50：動画ページのYouTubeコーナーで、再生できなくなっていたオンライン演説の動画2本を差し替えました。短編は「手つき版」（3分13秒）、1時間版はリメイク版「知ってから、決めよう ― 1時間でわかる！大阪副首都構想」（53分29秒）です。あわせて構造化データ（VideoObject）も新しい動画に合わせました。</li>
                                                 <li>2026年12月7日 ― v27.40：ブログ・動画・ポッドキャスト・論点マップの一覧に、ジャンルやテーマでの絞り込みを追加しました。ブログは記事のタグ（ジャンル）とキーワード、動画（全117本）は論点マップと同じ6テーマとキーワード、ポッドキャストは配信の枠（朝・昼・夜）とジャンルとキーワード、論点マップ（全58件）はテーマとキーワードで絞り込めます。ポッドキャストの各回にはジャンルも表示するようにしました。</li>
                                                 <li>2026年12月7日 ― v27.30：ポッドキャストを見やすく整理しました。回の一覧は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ替え、どの回がいつ出たか一目で分かるようにしました。各回に専用ページ（podcast-article）も作り、目次から回ごとのページへ進めます。あわせて、全ページで「このページを広める」が2か所に重なって表示されていたのを、1か所に直しました。</li>
                                                 <li>2026年12月7日 ― v27.20：ポッドキャスト第4回「東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ」（昼11時の回、約12分）を追加しました。きょう初めての昼の回です。</li>
@@ -937,7 +938,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.40</p>
+        <p class="version">バージョン v27.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2699,8 +2700,8 @@ head.appendChild(wrap);
     location.href = 'qa-article.html?no=' + m[1];
   }, true);
 </script>
-<script src="seasonal.js?v=2740"></script>
-<script src="enhance.js?v=2740"></script>
+<script src="seasonal.js?v=2750"></script>
+<script src="enhance.js?v=2750"></script>
 
   <script>
     /* テーマで探す かんたん案内（v12.10）：文面はサイト内の検証済み内容の要約 */
