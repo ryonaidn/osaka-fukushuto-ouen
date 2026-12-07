@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2730" />
+    <link rel="stylesheet" href="site.css?v=2740" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -211,7 +211,19 @@
           <span class="sec-tag" style="background: #00693a;">PODCAST</span>
           <h2>ポッドキャスト ― 耳で聞く大阪副首都構想</h2>
           <p>毎日3回（朝6時・昼11時・夕方17時）、新しい回を配信しています。通勤・通学の途中や家事の合間に、耳だけで構想のポイントが分かります。</p>
-          <p>届いた回は、日付の新しい順に並べています（同じ日は、夕方・昼・朝の順です）。各回の再生ボタンから、その場で聞けるほか、回だけの専用ページでも開けます。音声だけのラジオ形式で聞きたいときは<a href="radio.html">副首都ラジオ</a>もどうぞ。</p>
+          <p>届いた回は、日付の新しい順に並べています（同じ日は、夕方・昼・朝の順です）。各回の再生ボタンから、その場で聞けるほか、回だけの専用ページでも開けます。音声だけのラジオ形式で聞きたいときは<a href="radio.html">副首都ラジオ</a>もどうぞ。枠（朝・昼・夜）やジャンル、キーワードで絞り込むこともできます。</p>
+        </div>
+        <div class="podcast-filter">
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="podcast-search" placeholder="例：税金、住民投票、連携協約…" autocomplete="off" />
+            </label>
+          </div>
+          <p class="genre-cap">枠で絞り込む</p>
+          <div class="checker-chips" id="podcast-slot-chips" role="group" aria-label="枠で絞り込む"></div>
+          <p class="genre-cap">ジャンルで絞り込む</p>
+          <div class="checker-chips" id="podcast-genre-chips" role="group" aria-label="ジャンルで絞り込む"></div>
+          <p class="note-small" id="podcast-count" aria-live="polite"></p>
         </div>
         <div id="podcast-list"><p>読み込んでいます…</p></div>
       </section>
@@ -227,6 +239,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.40：ブログ・動画・ポッドキャスト・論点マップの一覧に、ジャンルやテーマでの絞り込みを追加しました。ブログは記事のタグ（ジャンル）とキーワード、動画（全117本）は論点マップと同じ6テーマとキーワード、ポッドキャストは配信の枠（朝・昼・夜）とジャンルとキーワード、論点マップ（全58件）はテーマとキーワードで絞り込めます。ポッドキャストの各回にはジャンルも表示するようにしました。</li>
                                                 <li>2026年12月7日 ― v27.30：ポッドキャストを見やすく整理しました。回の一覧は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ替え、どの回がいつ出たか一目で分かるようにしました。各回に専用ページ（podcast-article）も作り、目次から回ごとのページへ進めます。あわせて、全ページで「このページを広める」が2か所に重なって表示されていたのを、1か所に直しました。</li>
                                                 <li>2026年12月7日 ― v27.20：ポッドキャスト第4回「東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ」（昼11時の回、約12分）を追加しました。きょう初めての昼の回です。</li>
                                                 <li>2026年12月7日 ― v27.10：大阪ニュースに『しまじろうストア ジュンク堂書店 難波店』12月18日オープン（予定）と『OSHMAN'S ルクア イーレ店』12月12日オープン（予定）を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページのニュース帯と全ページのテロップも最新の見出しに差し替えました。</li>
@@ -598,7 +611,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.30</p>
+        <p class="version">バージョン v27.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -628,7 +641,8 @@
 <script>
 /* ポッドキャストの回一覧：データは podcast-data.js（window.PODCAST_EPISODES）。
    新しい回はデータの末尾に1件足すだけで、日付の新しい順（同じ日は夕方・昼・朝の順）に表示されます。
-   各回には、その回だけの専用ページ（podcast-article.html?no=N）へのリンクも付けます。 */
+   各回には、その回だけの専用ページ（podcast-article.html?no=N）へのリンクも付けます。
+   枠（朝・昼・夜）とジャンル（genre）とキーワードで絞り込むこともできます（v27.40）。 */
 (function () {
   var list = document.getElementById('podcast-list');
   if (!list) return;
@@ -654,9 +668,97 @@
     if (slot === '夕方17時') return '夜の回（17時）';
     return slot ? slot + 'の回' : '';
   }
+  /* ===== 絞り込み（枠・ジャンル・キーワード） ===== */
+  var SLOT_FILTERS = [
+    { slot: '', label: 'すべて' },
+    { slot: '朝6時', label: '朝の回（6時）' },
+    { slot: '昼11時', label: '昼の回（11時）' },
+    { slot: '夕方17時', label: '夜の回（17時）' }
+  ];
+  var GENRE_ORDER = ['制度の仕組み', 'お金と財政', '暮らしとサービス', '人と組織', '投票と決め方', 'まち・防災・将来'];
+  var pFilter = { slot: '', genre: '', q: '' };
+  var rendered = [];
+  var sections = [];
+  var filterBuilt = false;
+  function applyFilter() {
+    var shown = 0;
+    var secShown = {};
+    rendered.forEach(function (r) {
+      var hit = (!pFilter.slot || r.ep.slot === pFilter.slot) &&
+        (!pFilter.genre || r.ep.genre === pFilter.genre) &&
+        (!pFilter.q || r.el.textContent.toLowerCase().indexOf(pFilter.q) !== -1);
+      r.el.style.display = hit ? '' : 'none';
+      if (hit) { shown++; secShown[r.secIdx] = true; }
+    });
+    sections.forEach(function (sec, i) {
+      sec.style.display = secShown[i] ? '' : 'none';
+    });
+    var count = document.getElementById('podcast-count');
+    if (count) {
+      var active = !!(pFilter.slot || pFilter.genre || pFilter.q);
+      count.textContent = active
+        ? '全' + rendered.length + '回中 ' + shown + '回を表示しています。' + (shown === 0 ? ' 別の言葉で探してみてください。' : '')
+        : '';
+    }
+  }
+  function chipRow(boxId, options, key) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    options.forEach(function (opt) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'checker-chip' + (pFilter[key] === opt.value ? ' is-active' : '');
+      b.textContent = opt.label + '（' + opt.n + '）';
+      b.setAttribute('aria-pressed', pFilter[key] === opt.value ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        pFilter[key] = opt.value;
+        Array.prototype.forEach.call(box.children, function (c) {
+          var on = c === b;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildFilter(eps) {
+    if (filterBuilt) return;
+    filterBuilt = true;
+    var slotOpts = SLOT_FILTERS.map(function (s) {
+      var n = s.slot ? eps.filter(function (ep) { return ep.slot === s.slot; }).length : eps.length;
+      return { value: s.slot, label: s.label, n: n };
+    });
+    chipRow('podcast-slot-chips', slotOpts, 'slot');
+    var genreCount = {};
+    eps.forEach(function (ep) { if (ep.genre) genreCount[ep.genre] = (genreCount[ep.genre] || 0) + 1; });
+    var genreOpts = [{ value: '', label: 'すべて', n: eps.length }];
+    Object.keys(genreCount).forEach(function (g) {
+      genreOpts.push({ value: g, label: g, n: genreCount[g] });
+    });
+    genreOpts.sort(function (a, b) {
+      if (!a.value) return -1;
+      if (!b.value) return 1;
+      var ia = GENRE_ORDER.indexOf(a.value);
+      var ib = GENRE_ORDER.indexOf(b.value);
+      if (ia === -1) ia = 99;
+      if (ib === -1) ib = 99;
+      return ia - ib;
+    });
+    chipRow('podcast-genre-chips', genreOpts, 'genre');
+    var input = document.getElementById('podcast-search');
+    if (input) {
+      input.addEventListener('input', function () {
+        pFilter.q = input.value.trim().toLowerCase();
+        applyFilter();
+      });
+    }
+  }
   function render() {
     var eps = window.PODCAST_EPISODES || [];
     list.innerHTML = '';
+    rendered = [];
+    sections = [];
     if (!eps.length) {
       var empty = document.createElement('div');
       empty.className = 'podcast-empty';
@@ -676,6 +778,7 @@
     });
     var currentDate = null;
     var sec = null;
+    var secIdx = -1;
     items.forEach(function (it) {
       var ep = it.ep;
       if (ep.date !== currentDate) {
@@ -687,6 +790,8 @@
         h.textContent = '📅 ' + dateLabel(ep.date);
         sec.appendChild(h);
         list.appendChild(sec);
+        sections.push(sec);
+        secIdx = sections.length - 1;
       }
       var item = document.createElement('article');
       item.className = 'podcast-item';
@@ -695,6 +800,7 @@
       head.className = 'podcast-meta';
       head.innerHTML = '<span class="podcast-date">' + esc(dateLabel(ep.date)) + '</span>' +
         (ep.slot ? '<span class="podcast-slot">' + esc(slotLabel(ep.slot)) + '</span>' : '') +
+        (ep.genre ? '<span class="podcast-genre">' + esc(ep.genre) + '</span>' : '') +
         '<span class="podcast-no">第' + it.no + '回</span>';
       item.appendChild(head);
       var title = document.createElement('h3');
@@ -732,11 +838,14 @@
       pl.appendChild(pa);
       item.appendChild(pl);
       sec.appendChild(item);
+      rendered.push({ el: item, secIdx: secIdx, ep: ep });
     });
+    buildFilter(eps);
+    applyFilter();
   }
   if (window.PODCAST_EPISODES) { render(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=2730';
+  s.src = 'podcast-data.js?v=2740';
   s.onload = render;
   s.onerror = function () {
     list.innerHTML = '<p>回のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>';
@@ -744,7 +853,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=2730"></script>
-<script src="enhance.js?v=2730"></script>
+<script src="seasonal.js?v=2740"></script>
+<script src="enhance.js?v=2740"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 {
 date: "2026-12-07", // 配信日（YYYY-MM-DD）
 slot: "朝6時", // "朝6時" / "昼11時" / "夕方17時" のいずれか
+  genre: "制度の仕組み", // ジャンル（論点マップの6テーマから1つ：制度の仕組み／お金と財政／暮らしとサービス／人と組織／投票と決め方／まち・防災・将来）
 title: "回のタイトル",
 audio: "audio/podcast-20261207-06.mp3", // 音声ファイルのパス（assets フォルダからの相対）。無い回は "" にして link を使う
 link: "", // 外部ページで聞く場合のURL（audio が "" のときに表示されます）
@@ -16,6 +17,7 @@ window.PODCAST_EPISODES = [
 {
   date: "2026-12-07",
   slot: "朝6時",
+  genre: "制度の仕組み",
   title: "バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す",
   audio: "audio/podcast-20261207-06.mp3",
   link: "",
@@ -24,6 +26,7 @@ window.PODCAST_EPISODES = [
 {
   date: "2026-12-07",
   slot: "朝6時",
+  genre: "制度の仕組み",
   title: "大阪副首都構想って、つまりどういうこと？",
   audio: "audio/podcast-20261207-06-2.mp3",
   link: "",
@@ -32,6 +35,7 @@ window.PODCAST_EPISODES = [
 {
   date: "2026-12-07",
   slot: "朝6時",
+  genre: "投票と決め方",
   title: "2度の否決から、3度目の挑戦へ ― 投票日に行けないときはどうする？",
   audio: "audio/podcast-20261207-06-3.mp3",
   link: "",
@@ -40,6 +44,7 @@ window.PODCAST_EPISODES = [
 {
   date: "2026-12-07",
   slot: "昼11時",
+  genre: "お金と財政",
   title: "東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ",
   audio: "audio/podcast-20261207-11.mp3",
   link: "",

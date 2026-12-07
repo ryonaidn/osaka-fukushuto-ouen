@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2730" />
+    <link rel="stylesheet" href="site.css?v=2740" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -289,6 +289,16 @@
             </span>
           </a>
           </div>
+        </div>
+        <div class="ronten-filter">
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="ronten-search" placeholder="例：税金、住所、コスト、連携…" autocomplete="off" />
+            </label>
+          </div>
+          <p class="genre-cap">テーマで絞り込む</p>
+          <div class="checker-chips" id="ronten-theme-chips" role="group" aria-label="テーマで絞り込む"></div>
+          <p class="note-small" id="ronten-count" aria-live="polite"></p>
         </div>
         <section class="rm-theme rm-t1">
         <h3 id="ronten-t1">制度の仕組み（15件）</h3>
@@ -632,6 +642,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.40：ブログ・動画・ポッドキャスト・論点マップの一覧に、ジャンルやテーマでの絞り込みを追加しました。ブログは記事のタグ（ジャンル）とキーワード、動画（全117本）は論点マップと同じ6テーマとキーワード、ポッドキャストは配信の枠（朝・昼・夜）とジャンルとキーワード、論点マップ（全58件）はテーマとキーワードで絞り込めます。ポッドキャストの各回にはジャンルも表示するようにしました。</li>
                                                 <li>2026年12月7日 ― v27.30：ポッドキャストを見やすく整理しました。回の一覧は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ替え、どの回がいつ出たか一目で分かるようにしました。各回に専用ページ（podcast-article）も作り、目次から回ごとのページへ進めます。あわせて、全ページで「このページを広める」が2か所に重なって表示されていたのを、1か所に直しました。</li>
                                                 <li>2026年12月7日 ― v27.20：ポッドキャスト第4回「東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ」（昼11時の回、約12分）を追加しました。きょう初めての昼の回です。</li>
                                                 <li>2026年12月7日 ― v27.10：大阪ニュースに『しまじろうストア ジュンク堂書店 難波店』12月18日オープン（予定）と『OSHMAN'S ルクア イーレ店』12月12日オープン（予定）を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページのニュース帯と全ページのテロップも最新の見出しに差し替えました。</li>
@@ -1003,7 +1014,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.30</p>
+        <p class="version">バージョン v27.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1082,7 +1093,81 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=2730"></script>
-<script src="enhance.js?v=2730"></script>
+<script>
+      /* 論点マップのテーマ・キーワード絞り込み（v27.40）。カードの内容とリンクは変更しません。 */
+      (function () {
+        var input = document.getElementById('ronten-search');
+        var chipsBox = document.getElementById('ronten-theme-chips');
+        var count = document.getElementById('ronten-count');
+        var sections = Array.prototype.slice.call(document.querySelectorAll('.rm-theme'));
+        if (!sections.length) return;
+        var THEMES = [
+          { id: 'ronten-t1', name: '制度の仕組み' },
+          { id: 'ronten-t2', name: 'お金と財政' },
+          { id: 'ronten-t3', name: '暮らしとサービス' },
+          { id: 'ronten-t4', name: '人と組織' },
+          { id: 'ronten-t5', name: '投票と決め方' },
+          { id: 'ronten-t6', name: 'まち・防災・将来' }
+        ];
+        var theme = '';
+        var cards = [];
+        sections.forEach(function (sec) {
+          var h = sec.querySelector('h3');
+          var tid = h ? h.id : '';
+          Array.prototype.forEach.call(sec.querySelectorAll('.rm-card'), function (card) {
+            cards.push({ el: card, sec: sec, theme: tid });
+          });
+        });
+        function apply() {
+          var q = input ? input.value.trim().toLowerCase() : '';
+          var shown = 0;
+          var perSec = {};
+          cards.forEach(function (c) {
+            var hit = (!theme || c.theme === theme) &&
+              (!q || c.el.textContent.toLowerCase().indexOf(q) !== -1);
+            c.el.style.display = hit ? '' : 'none';
+            if (hit) { shown++; perSec[c.theme] = (perSec[c.theme] || 0) + 1; }
+          });
+          sections.forEach(function (sec) {
+            var h = sec.querySelector('h3');
+            var tid = h ? h.id : '';
+            sec.style.display = perSec[tid] ? '' : 'none';
+          });
+          if (count) {
+            count.textContent = '全' + cards.length + '件中 ' + shown + '件を表示しています。' +
+              (shown === 0 ? ' 別の言葉で探してみてください。' : '');
+          }
+        }
+        if (chipsBox) {
+          function addChip(label, value, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'checker-chip' + (value === theme ? ' is-active' : '');
+            b.textContent = label + '（' + n + '）';
+            b.setAttribute('aria-pressed', value === theme ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              theme = value;
+              Array.prototype.forEach.call(chipsBox.children, function (c) {
+                var on = c === b;
+                c.classList.toggle('is-active', on);
+                c.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+              apply();
+            });
+            chipsBox.appendChild(b);
+          }
+          addChip('すべて', '', cards.length);
+          THEMES.forEach(function (th) {
+            var n = 0;
+            cards.forEach(function (c) { if (c.theme === th.id) n++; });
+            if (n) addChip(th.name, th.id, n);
+          });
+        }
+        if (input) input.addEventListener('input', apply);
+        apply();
+      })();
+    </script>
+<script src="seasonal.js?v=2740"></script>
+<script src="enhance.js?v=2740"></script>
 </body>
 </html>

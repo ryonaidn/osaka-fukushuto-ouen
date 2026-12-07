@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2730" />
+    <link rel="stylesheet" href="site.css?v=2740" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -248,6 +248,16 @@
             <p class="note-small">動画のBGM：「夏休みの探検」甘茶の音楽工房（フリーBGM素材）</p>
           </div>
         <!-- ▼ 動画素材の差し替え場所：下の script 内 MEDIA.video に { src, title, caption, poster } を追加すると、タイトルボタンと表示が自動で増えます -->
+                <div class="video-filter">
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="video-search" placeholder="例：税金、住所、住民投票…" autocomplete="off" />
+            </label>
+          </div>
+          <p class="genre-cap">テーマで絞り込む</p>
+          <div class="checker-chips" id="video-genre-chips" role="group" aria-label="テーマで絞り込む"></div>
+          <p class="note-small" id="video-count" aria-live="polite"></p>
+        </div>
         <div class="manga-tabs" id="video-tabs" role="group" aria-label="動画の一覧"></div>
         </div>
         <div class="sub-block" id="speech">
@@ -372,6 +382,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.40：ブログ・動画・ポッドキャスト・論点マップの一覧に、ジャンルやテーマでの絞り込みを追加しました。ブログは記事のタグ（ジャンル）とキーワード、動画（全117本）は論点マップと同じ6テーマとキーワード、ポッドキャストは配信の枠（朝・昼・夜）とジャンルとキーワード、論点マップ（全58件）はテーマとキーワードで絞り込めます。ポッドキャストの各回にはジャンルも表示するようにしました。</li>
                                                 <li>2026年12月7日 ― v27.30：ポッドキャストを見やすく整理しました。回の一覧は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ替え、どの回がいつ出たか一目で分かるようにしました。各回に専用ページ（podcast-article）も作り、目次から回ごとのページへ進めます。あわせて、全ページで「このページを広める」が2か所に重なって表示されていたのを、1か所に直しました。</li>
                                                 <li>2026年12月7日 ― v27.20：ポッドキャスト第4回「東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ」（昼11時の回、約12分）を追加しました。きょう初めての昼の回です。</li>
                                                 <li>2026年12月7日 ― v27.10：大阪ニュースに『しまじろうストア ジュンク堂書店 難波店』12月18日オープン（予定）と『OSHMAN'S ルクア イーレ店』12月12日オープン（予定）を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページのニュース帯と全ページのテロップも最新の見出しに差し替えました。</li>
@@ -743,7 +754,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.30</p>
+        <p class="version">バージョン v27.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2064,6 +2075,145 @@
           tabsWrap.appendChild(b);
           tabsWrap.appendChild(panel);
         });
+        /* ========= テーマ分類（v27.40）：論点マップと同じ6テーマ。
+           各動画のタイトルと説明文の内容で分類した対応表（データ自体は変更しません） ========= */
+        var VIDEO_THEMES = [
+          { key: 't1', name: '制度の仕組み' },
+          { key: 't2', name: 'お金と財政' },
+          { key: 't3', name: '暮らしとサービス' },
+          { key: 't4', name: '人と組織' },
+          { key: 't5', name: '投票と決め方' },
+          { key: 't6', name: 'まち・防災・将来' }
+        ];
+        var VIDEO_GENRE = {
+          'video-fukushuto.mp4': 't1',
+          'video-kuwari.mp4': 't1',
+          'video-sedai.mp4': 't3',
+          'video-mirai.mp4': 't6',
+          'video-jisseki.mp4': 't6',
+          'video-nijyu.mp4': 't1',
+          'video-zaisei.mp4': 't2',
+          'video-bousai.mp4': 't6',
+          'video-kosodate.mp4': 't3',
+          'video-naniwa.mp4': 't6',
+          'video-kangen.mp4': 't6',
+          'video-kucho.mp4': 't4',
+          'video-gokai.mp4': 't3',
+          'video-zeikin.mp4': 't2',
+          'video-agaru.mp4': 't2',
+          'video-kuyakusho.mp4': 't3',
+          'video-ichiban.mp4': 't1',
+          'video-kyotei.mp4': 't1',
+          'video-shitei.mp4': 't1',
+          'video-1340.mp4': 't2',
+          'video-jusho.mp4': 't3',
+          'video-michi.mp4': 't1',
+          'video-shokuin.mp4': 't4',
+          'video-dojitsu.mp4': 't5',
+          'video-modosenai.mp4': 't5',
+          'video-zaisei2.mp4': 't2',
+          'video-shisetsu.mp4': 't3',
+          'video-suido.mp4': 't3',
+          'video-pool.mp4': 't3',
+          'video-yakusoku.mp4': 't5',
+          'video-merit.mp4': 't6',
+          'video-kokuhi.mp4': 't2',
+          'video-osakakaigi.mp4': 't1',
+          'video-sogoku.mp4': 't1',
+          'video-honchosha.mp4': 't3',
+          'video-shieijuutaku.mp4': 't3',
+          'video-jidousoudansho.mp4': 't3',
+          'video-zaisan.mp4': 't2',
+          'video-secchi.mp4': 't2',
+          'video-touhyouritsu.mp4': 't5',
+          'video-shuhen.mp4': 't1',
+          'video-hokenryou42.mp4': 't3',
+          'video-kaikaku.mp4': 't2',
+          'video-taian2020.mp4': 't1',
+          'video-giin-teisu.mp4': 't4',
+          'video-onaji-namae.mp4': 't3',
+          'video-tohyo-kaisuu.mp4': 't5',
+          'video-virtual-to.mp4': 't1',
+          'video-keiro-pass.mp4': 't3',
+          'video-keisatsu.mp4': 't6',
+          'video-hokensho.mp4': 't3',
+          'video-kokko.mp4': 't3',
+          'video-tohyo-toumon.mp4': 't5',
+          'video-shuto-chigai.mp4': 't1',
+          'video-naze-osaka.mp4': 't1',
+          'video-saigai-honbu.mp4': 't3',
+          'video-tohyobi.mp4': 't5',
+          'video-metro.mp4': 't3',
+          'video-jorei.mp4': 't1',
+          'video-muraika.mp4': 't4',
+          'video-ima.mp4': 't6',
+          'video-ishin.mp4': 't5',
+          'video-tetsuzuki.mp4': 't5',
+          'video-wakeru.mp4': 't5',
+          'video-tokoso.mp4': 't1',
+          'video-fukushuto-toha.mp4': 't1',
+          'video-doshusei.mp4': 't1',
+          'video-koiki-rengo.mp4': 't1',
+          'video-tokku.mp4': 't1',
+          'video-namae.mp4': 't5',
+          'video-naibu-shisan.mp4': 't4',
+          'video-metro-kabu.mp4': 't2',
+          'video-wakeru-cost.mp4': 't2',
+          'video-undo-seigen.mp4': 't5',
+          'video-tohyoken.mp4': 't5',
+          'video-jimin.mp4': 't1',
+          'video-tokubetsushi.mp4': 't1',
+          'video-innovation.mp4': 't6',
+          'video-seireishi-plan.mp4': 't1',
+          'video-chiiki-mirai.mp4': 't1',
+          'video-ir-chian.mp4': 't6',
+          'video-expo-shushi.mp4': 't2',
+          'video-ir-100oku.mp4': 't2',
+          'video-metro-zaisei.mp4': 't2',
+          'video-nijyu-okikae.mp4': 't1',
+          'video-yumeshima-seibi.mp4': 't2',
+          'video-jidou-soudan.mp4': 't3',
+          'video-kenhikaku.mp4': 't1',
+          'video-toshokan.mp4': 't3',
+          'video-shisetsu-shoyu.mp4': 't3',
+          'video-tohyo-yoshi.mp4': 't5',
+          'video-senkyo.mp4': 't5',
+          'video-nankai.mp4': 't6',
+          'video-menkyo.mp4': 't3',
+          'video-hoteikyo.mp4': 't5',
+          'video-saigai-shiki.mp4': 't6',
+          'video-shobocho.mp4': 't6',
+          'video-yottsu-wakeru.mp4': 't2',
+          'video-chomei.mp4': 't3',
+          'video-daiichi.mp4': 't1',
+          'video-junbikikan.mp4': 't5',
+          'video-moshi.mp4': 't6',
+          'video-ku-namae.mp4': 't3',
+          'video-suiage.mp4': 't2',
+          'video-ichinichi.mp4': 't3',
+          'video-senkyoku-kettei.mp4': 't5',
+          'video-tohyo-hani.mp4': 't5',
+          'video-tohyo-senkyo.mp4': 't5',
+          'video-dokuji-shisaku.mp4': 't1',
+          'video-tohyosha.mp4': 't5',
+          'video-kyushoku.mp4': 't3',
+          'video-hiketsu.mp4': 't5',
+          'video-tokubetsushi-koso.mp4': 't1',
+          'video-end-ishin.mp4': 't5',
+          'video-giin-shokuin.mp4': 't4',
+          'video-onaji-seitou.mp4': 't1',
+          'video-zeikin-doko.mp4': 't2'
+        };
+        var FILTER = { genre: '', q: '' };
+        function matchFilter(i) {
+          var item = MEDIA.video[i];
+          if (FILTER.genre && (VIDEO_GENRE[item.src] || 't1') !== FILTER.genre) return false;
+          if (FILTER.q) {
+            var hay = ((item.title || '') + ' ' + (item.caption || '')).toLowerCase();
+            if (hay.indexOf(FILTER.q) === -1) return false;
+          }
+          return true;
+        }
         /* ========= 目次（タイトル一覧）の10件ごとグループタブ（v11.39） =========
            項目が多いときは、10件ごとのタブで表示範囲を切り替えます。
            項目が10件以下のときはタブを出しません（仕組みだけ入れておき、
@@ -2074,22 +2224,32 @@
         var groupBar = null;
         function groupOf(i) { return Math.floor(i / GROUP_SIZE); }
         function applyGroup() {
+          var filtering = !!(FILTER.genre || FILTER.q);
+          var shown = 0;
           items.forEach(function (it, i) {
-            var inG = groupOf(i) === activeGroup;
-            it.btn.style.display = inG ? '' : 'none';
-            if (!inG) {
+            var vis = matchFilter(i) && (filtering || groupOf(i) === activeGroup);
+            it.btn.style.display = vis ? '' : 'none';
+            if (!vis) {
               if (!it.panel.hidden) setOpen(i, false);
               it.panel.style.display = 'none';
             } else {
               it.panel.style.display = '';
+              shown++;
             }
           });
           if (groupBar) {
+            groupBar.style.display = filtering ? 'none' : '';
             Array.prototype.forEach.call(groupBar.children, function (gb, g) {
               var on = g === activeGroup;
               gb.classList.toggle('is-active', on);
               gb.setAttribute('aria-selected', on ? 'true' : 'false');
             });
+          }
+          var countEl = document.getElementById('video-count');
+          if (countEl) {
+            countEl.textContent = filtering
+              ? '全' + items.length + '本中 ' + shown + '本を表示しています。' + (shown === 0 ? ' 別の言葉で探してみてください。' : '')
+              : '';
           }
         }
         function ensureGroup(i) {
@@ -2115,6 +2275,43 @@
           }
           tabsWrap.parentNode.insertBefore(groupBar, tabsWrap);
           applyGroup();
+        }
+        /* ========= テーマ・キーワードでの絞り込み（v27.40） ========= */
+        var chipsBox = document.getElementById('video-genre-chips');
+        if (chipsBox) {
+          var genreCounts = {};
+          MEDIA.video.forEach(function (item) {
+            var g = VIDEO_GENRE[item.src] || 't1';
+            genreCounts[g] = (genreCounts[g] || 0) + 1;
+          });
+          function addVideoChip(label, value, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'checker-chip' + (value === FILTER.genre ? ' is-active' : '');
+            b.textContent = label + '（' + n + '）';
+            b.setAttribute('aria-pressed', value === FILTER.genre ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              FILTER.genre = value;
+              Array.prototype.forEach.call(chipsBox.children, function (c) {
+                var on = c === b;
+                c.classList.toggle('is-active', on);
+                c.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+              applyGroup();
+            });
+            chipsBox.appendChild(b);
+          }
+          addVideoChip('すべて', '', MEDIA.video.length);
+          VIDEO_THEMES.forEach(function (th) {
+            if (genreCounts[th.key]) addVideoChip(th.name, th.key, genreCounts[th.key]);
+          });
+        }
+        var videoSearch = document.getElementById('video-search');
+        if (videoSearch) {
+          videoSearch.addEventListener('input', function () {
+            FILTER.q = videoSearch.value.trim().toLowerCase();
+            applyGroup();
+          });
         }
       })();
 
@@ -2896,8 +3093,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=2730"></script>
-<script src="enhance.js?v=2730"></script>
+<script src="seasonal.js?v=2740"></script>
+<script src="enhance.js?v=2740"></script>
 
   <script>
     /* ld-auto: VideoObject一覧を MEDIA.video から自動生成 */
