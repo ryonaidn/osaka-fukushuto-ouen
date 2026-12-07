@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2940" />
+    <link rel="stylesheet" href="site.css?v=2950" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -224,6 +224,7 @@
         <span class="page-toc-title">このページの内容</span>
         <a href="#hikaku">比べてみる</a>
         <a href="#hikaku-howto">使い方</a>
+        <a href="#hikaku-items">項目で比べる</a>
         <a href="#hikaku-links">あわせて読みたい</a>
       </div>
     </nav>
@@ -290,6 +291,46 @@
             </a>
           </div>
         </div>
+      </section>
+<style>
+.hi-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.hi-table th, .hi-table td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+.hi-table th { background: var(--surface-2, var(--surface)); }
+.hi-table td { background: var(--surface); }
+.hi-kind { display: inline-block; font-size: .8rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.hi-links { font-size: .9rem; }
+@media (max-width: 640px) {
+  .hi-table th, .hi-table td { display: block; width: auto; }
+}
+</style>
+<section id="hikaku-items">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">COMPARE</span>
+          <h2>項目で比べる ― 現在の大阪市と、特別区制度案</h2>
+          <p>上のテーマ別とは別に、制度の項目ごとに「現在の大阪市」と「特別区制度案」を横並びで比べられます。項目を選ぶと、両側の内容と、根拠となるページへのリンクが表示されます。</p>
+        </div>
+        <div class="sub-block" id="hikaku-rules">
+          <div class="sub-head">
+            <h3 class="sub-title">この比較の見方（基準と約束）</h3>
+          </div>
+          <ul class="point-list">
+            <li><strong>基準：</strong>2026年11月26日に決定した特別区設置協定書案と、その時点で確認できた公式資料をもとにしています（基準日：2026年11月26日）。</li>
+            <li><strong>「制度案」は案です：</strong>右側の欄は、住民投票で判断される協定書案の内容です。決まった制度ではありません。</li>
+            <li><strong>試算と実績の区別：</strong>数字は、実績と試算を区別して書きます。試算には「試算」と明記し、前提も添えます。</li>
+            <li><strong>情報の種類の区別：</strong>公式情報にもとづく説明／当サイトの解釈／応援としての主張は、分けて表示します。「優れている」などの評価を使う場合は、当サイトの見解として、その理由とともに書きます。</li>
+          </ul>
+        </div>
+        <div class="hk-themes" role="group" aria-label="比べる項目">
+          <button type="button" class="hk-chip hi-chip" data-item="gyosei" aria-pressed="true">行政主体</button>
+          <button type="button" class="hk-chip hi-chip" data-item="mijika" aria-pressed="false">住民に身近な行政</button>
+          <button type="button" class="hk-chip hi-chip" data-item="koiki" aria-pressed="false">広域行政</button>
+          <button type="button" class="hk-chip hi-chip" data-item="zaisei" aria-pressed="false">財政調整の仕組み</button>
+          <button type="button" class="hk-chip hi-chip" data-item="zeikin" aria-pressed="false">税金の流れ</button>
+          <button type="button" class="hk-chip hi-chip" data-item="shisetsu" aria-pressed="false">大きな施設の扱い</button>
+          <button type="button" class="hk-chip hi-chip" data-item="madoguchi" aria-pressed="false">区役所・窓口</button>
+          <button type="button" class="hk-chip hi-chip" data-item="tantai" aria-pressed="false">学校・水道・ごみ等の担い手</button>
+        </div>
+        <div class="hk-panel" id="hi-panel" aria-live="polite"></div>
       </section>
 </main>
 <footer>
@@ -685,7 +726,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.40</p>
+        <p class="version">バージョン v29.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -940,7 +981,63 @@
         show(current);
       })();
     </script>
-<script src="seasonal.js?v=2940"></script>
-<script src="enhance.js?v=2940"></script>
+<script>
+/* ---------- 項目で比べる（現在 vs 特別区制度案） ---------- */
+(function () {
+var panel = document.getElementById('hi-panel');
+if (!panel) return;
+var ITEMS = {
+gyosei: { name: '行政主体', kind: '制度案の説明（公式情報にもとづく）',
+now: '大阪市（政令指定都市）と大阪府の、二層の構造です。大阪市も広域の権限を持つため、大阪府と役割が重なる場面があります。',
+an: '大阪府と4つの特別区（淀川区・北区・中央区・天王寺区）に再編し、広域の仕事は大阪府へ、住民に身近な仕事は特別区へ分ける設計です。',
+links: [['kyotei.html', '協定書案の読み解き'], ['concept.html', '構想の中身']] },
+mijika: { name: '住民に身近な行政', kind: '制度案の説明（公式情報にもとづく）',
+now: '大阪市が担います。24の行政区は大阪市の一部門で、区長は市長が任命した職員です（選挙では選ばれません）。',
+an: '特別区が担います。区長と区議会は、住民の選挙で選ばれます。地域の予算や施策を、自分たちで決められるようになります。',
+links: [['qa-article.html?no=24', 'Q&A「結局は本庁舎まで行くことになるのでは？」']] },
+koiki: { name: '広域行政', kind: '制度案の説明（公式情報にもとづく）',
+now: '大阪府と大阪市で分担しており、水道・まちづくりなどで役割が重なる場面があります。',
+an: '大阪府へ一元化します。水道・下水道・港湾といった事業会計の財産は、大阪府がまとめて引き継ぐ設計です。',
+links: [['claim-article.html?id=claim-49', '判定所「水道は民営化されて、民間の会社に売られるのでは」'], ['qa-article.html?no=82', 'Q&A「水道料金は値上げされるって本当？」']] },
+zaisei: { name: '財政調整の仕組み', kind: '制度案の説明（公式情報にもとづく）＋試算',
+now: '市税は大阪市に、府税は大阪府に、それぞれ入ります。仕事の量に応じてお金を配り直す「財政調整」の仕組みはありません。',
+an: '市税の一部を府税に移し、集まったお金を「財政調整交付金」として、府と特別区それぞれの仕事に必要な額に応じて配り直します。試算では、配分の割合は特別区75.1％・大阪府24.9％です（2023〜2025年度の平均をもとにした試算で、確定した割合ではありません）。',
+links: [['numbers.html#numbers-shisan', '数字で見る大阪 ― 財政試算の比較'], ['claim-article.html?id=claim-54', '判定所「財政試算は、都合よく作られたのですか？」']] },
+zeikin: { name: '税金の流れ', kind: '制度案の説明（公式情報にもとづく）',
+now: '固定資産税・法人市民税などは、市税として大阪市に入ります。',
+an: '固定資産税・法人市民税などが財政調整の中心の財源になり、いったん大阪府に入ってから、財政調整交付金として配り直されます。都市計画税・事業所税は「目的税交付金」として、実際に集まった額に応じて特別区へ戻す設計です。宝くじの収益金は大阪府の収入になりますが、財政調整の財源には含まれません。',
+links: [['blog-article.html?no=165', '特集「宝くじの『96億円』は府に奪われるのか」'], ['blog-article.html?no=166', '特集「東京23区と大阪の特別区は、何が違う？」']] },
+shisetsu: { name: '大きな施設の扱い', kind: '制度案の説明（公式情報にもとづく）',
+now: '大阪市の施設は、大阪市が所有し、運営します。',
+an: '原則として、施設がある特別区が引き継ぎます。市内に1か所しかなく、利用が複数の区に広がる施設は、関係する特別区の間で協議・調整して共同利用する扱いが示されています。天王寺動物園と大阪市立美術館は地方独立行政法人の施設で、大阪市の財産ではないため、財産分けの対象ではなく、運営は今の法人がそのまま続けます。',
+links: [['qa-article.html?no=94', 'Q&A「大きな施設は誰のものになる？」']] },
+madoguchi: { name: '区役所・窓口', kind: '制度案の説明（公式情報にもとづく）',
+now: '日常の手続きは、24の区役所で受けられます。本庁や市税事務所でしか扱わない専門的な手続きもあります。',
+an: '今の24区は「地域自治区」として残り、事務所は今の区役所の場所のままです。日常の手続きは、これまで通り受けられます。特別区の本庁舎も、今ある庁舎を使います。',
+links: [['qa-article.html?no=24', 'Q&A「結局は本庁舎まで行くことになるのでは？」'], ['claim-article.html?id=claim-5', '判定所「窓口が遠くなって不便になるのでは」']] },
+tantai: { name: '学校・水道・ごみ等の担い手', kind: '制度案の説明（公式情報にもとづく）',
+now: '小中学校は大阪市、水道は大阪市水道局、ごみ収集は大阪市が担います。教員の給与・任命は、政令指定都市の特例で大阪市が担っています。',
+an: '小中学校とごみ収集は特別区が、水道は大阪府が担います。教員の給与・任命は、法律の建て付けで府の負担・任命に戻ります。ごみ収集を民営化するという記載は、協定書案にはありません。',
+links: [['qa-article.html?no=31', 'Q&A「市立小中学校はどうなるの？」'], ['claim-article.html?id=claim-49', '判定所「水道は民営化されて…」'], ['claim-article.html?id=claim-50', '判定所「ごみ収集は民営化されるのでは」'], ['claim-article.html?id=claim-51', '判定所「教員の任命や給与は府が担うので…」']] }
+};
+var chips = Array.prototype.slice.call(document.querySelectorAll('.hi-chip'));
+function render(key) {
+var it = ITEMS[key];
+if (!it) return;
+var links = it.links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('／');
+panel.innerHTML = '<span class="hi-kind">' + it.kind + '</span>'
++ '<table class="hi-table"><thead><tr><th scope="col">現在の大阪市</th><th scope="col">特別区制度案（協定書案）</th></tr></thead>'
++ '<tbody><tr><td>' + it.now + '</td><td>' + it.an + '</td></tr></tbody></table>'
++ '<p class="hi-links">根拠・くわしく：' + links + '</p>';
+chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-item') === key ? 'true' : 'false'); });
+}
+chips.forEach(function (c) {
+c.addEventListener('click', function () { render(c.getAttribute('data-item')); });
+});
+render('gyosei');
+})();
+</script>
+<script src="seasonal.js?v=2950"></script>
+<script src="enhance.js?v=2950"></script>
 </body>
 </html>
