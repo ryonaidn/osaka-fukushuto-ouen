@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3030" />
+    <link rel="stylesheet" href="assets/site.css?v=3040" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3030';
+          s.src = 'assets/search-index-full.js?v=3040';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1059,7 +1059,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月8日 ― v30.30：24区マップに「施設ピン」を追加しました。ボタンを押すと、各区の区役所・窓口の位置（概略）にピンが立ち、ピンを選ぶと施設名と「担い手は特別区（今の区役所は、特別区の地域自治区の事務所として残ります）」が分かります。ピンは、施設名・所在地・担い手が検証できている区役所・窓口だけに絞りました。図書館や保健福祉センターは、区ごとの検証済みデータがそろっていないため、この地図には載せていません（その旨もページに明記しています）。</li>
+                                                <li>2026年12月8日 ― v30.40：「数字で見る大阪」の数字を、Excel（.xlsx）とCSVでダウンロードできるようにしました。収録は全122行で、各行に出典・基準日と「試算か実績か」の区別を付けています。もとはこのページに載せている数字だけで、新しい数字は足していません。「簡易試算」の行は、公式の試算ではなく当サイトが前提をそろえて計算し直した目安であることも、ファイルとページの両方に明記しました。</li>
+<li>2026年12月8日 ― v30.30：24区マップに「施設ピン」を追加しました。ボタンを押すと、各区の区役所・窓口の位置（概略）にピンが立ち、ピンを選ぶと施設名と「担い手は特別区（今の区役所は、特別区の地域自治区の事務所として残ります）」が分かります。ピンは、施設名・所在地・担い手が検証できている区役所・窓口だけに絞りました。図書館や保健福祉センターは、区ごとの検証済みデータがそろっていないため、この地図には載せていません（その旨もページに明記しています）。</li>
 <li>2026年12月8日 ― v30.20：読みやすさ支援として、全ページのヘッダーに「ふりがな」と「文字を大きく」の切り替えボタンを付けました。ふりがなは用語集の用語（ふりがなデータがある38語）が対象で、設定は端末に保存され、次に開いたときもそのまま使えます。文字を大きくすると、全体の文字が約1割大きくなります。</li>
 <li>2026年12月8日 ― v30.10：サイトのアプリ化（PWA）を整えました。ホーム画面に追加してアプリのように開ける仕組み（マニフェストとサービスワーカー）は以前から入っていたものを引き継ぎ、サービスワーカーを「HTMLはネットワーク優先（いつも最新、通信が切れたときだけ最後に見たページ）」の方針に作り替えました。トップページに「ホーム画面に追加できます」の案内も置きました。</li>
 <li>2026年12月8日 ― v30.00：ブログのジャンルを、タグ由来の分類から「暮らし／他都市比較／お金の流れ／未来／検証」の5分類に束ね直しました（全178記事に分類を付け、一覧の絞り込みチップと横断検索に反映）。論点マップには、6つのテーマと5分類の対応を表示しました。動画とポッドキャストの分類（6テーマ）は、YouTubeの再生リストの名前とそろえているため、変更していません。</li>
@@ -1517,7 +1518,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.30</p>
+        <p class="version">バージョン v30.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2917,7 +2918,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3030"></script>
-<script src="assets/enhance.js?v=3030"></script>
+<script src="assets/seasonal.js?v=3040"></script>
+<script src="assets/enhance.js?v=3040"></script>
 </body>
 </html>
