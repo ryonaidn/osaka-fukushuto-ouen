@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=2980" />
+    <link rel="stylesheet" href="assets/site.css?v=2990" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -220,7 +220,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=2980';
+          s.src = 'assets/search-index-full.js?v=2990';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1049,7 +1049,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月8日 ― v29.80：「ぐるりんに聞く」を格上げし、自由に質問を書けるようにしました。質問の言葉から、サイトの中のQ&A・判定所・ブログ・動画・用語集・区のページを探して、答えの要点と参照した資料の一覧を必ず並べて出します。該当する資料が無いときは、その旨を正直に伝えて、近い論点を案内します。外部のAIは使わず、処理はすべて端末の中です（入力した内容が外部に送信されることはありません）。</li>
+                                                <li>2026年12月8日 ― v29.90：「あなたの区はどうなる？」の24区マップに、各区の面積を表示しました。大阪府統計年鑑（令和7年度版）第1章の表（資料：国土交通省国土地理院「全国都道府県市区町村別面積調」、令和7年10月1日現在）で24区すべてを確認できた数値だけを載せています。淀川区は豊中市との境界の一部が未定のため参考値です。24区の合計（225.35 km²）と大阪市計（225.34 km²）の0.01 km²の差は、各区の値の丸めによるものであることも明記しました。</li>
+<li>2026年12月8日 ― v29.80：「ぐるりんに聞く」を格上げし、自由に質問を書けるようにしました。質問の言葉から、サイトの中のQ&A・判定所・ブログ・動画・用語集・区のページを探して、答えの要点と参照した資料の一覧を必ず並べて出します。該当する資料が無いときは、その旨を正直に伝えて、近い論点を案内します。外部のAIは使わず、処理はすべて端末の中です（入力した内容が外部に送信されることはありません）。</li>
 <li>2026年12月8日 ― v29.70：ブログに新しい記事を29本追加し、全178記事になりました（制作第5弾の組み込み分です）。各記事には「聴くブログ」の音声も付けました（音量は実測で −14 LUFS）。あわせて横断検索の収録は全408件になりました。記事の内容は、サイト内の最新の件数（動画124本・Q&A108項目・用語集40語など）に合わせて直したうえで載せています。</li>
 <li>2026年12月8日 ― v29.60：「2031年までの道のり」の年表に、過去の出来事を足して、2010年から一続きでたどれるタイムラインにしました。追加したのは、2010年の「大阪都構想」提唱、2011年のダブル選挙、2012年の大都市法成立、2015年5月17日の住民投票（賛成694,844票・反対705,585票、差10,741票で否決）、2020年11月1日の住民投票（賛成675,829票・反対692,996票、差17,167票で否決）、2021年3月の広域行政一元化条例、2026年7月24日成立・10月30日施行の副首都法（令和8年法律第78号）の7件で、各出来事から関連ページへリンクします。日付・票数は、サイト内の既存データと公式資料で確認できたものだけを使っています。インタラクティブ年表は2026年以降の節目を扱う旨を、説明文で正確にしました。</li>
 <li>2026年12月8日 ― v29.50：「比べてみる」（hikaku）を格上げし、項目ごとに「現在の大阪市」と「特別区制度案」を横並びで比べられる「項目で比べる」を追加しました。項目は、行政主体／住民に身近な行政／広域行政／財政調整の仕組み／税金の流れ／大きな施設の扱い／区役所・窓口／学校・水道・ごみ等の担い手の8つで、項目ごとに根拠となるQ&A・判定所・特集記事へリンクします。あわせて「この比較の見方」として、基準日（2026年11月26日の協定書案決定時点）・試算と実績の区別・制度案は住民投票で判断される案であること・公式情報と当サイトの解釈や主張を分けて表示することを明記しました。既存のテーマ別比較はそのまま残しています。</li>
@@ -1502,7 +1503,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.80</p>
+        <p class="version">バージョン v29.90</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2902,7 +2903,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2980"></script>
-<script src="assets/enhance.js?v=2980"></script>
+<script src="assets/seasonal.js?v=2990"></script>
+<script src="assets/enhance.js?v=2990"></script>
 </body>
 </html>

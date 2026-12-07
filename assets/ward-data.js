@@ -5,7 +5,7 @@
 window.WARD_DATA = [
  {
   "key": "konohana",
-  "name": "此花区",
+  "name": "此花区", "area": 19.3,
   "special": "淀川区",
   "pop": "約53万人",
   "seats": 13,
@@ -29,7 +29,7 @@ window.WARD_DATA = [
  },
  {
   "key": "nishiyodogawa",
-  "name": "西淀川区",
+  "name": "西淀川区", "area": 14.21,
   "special": "淀川区",
   "pop": "約53万人",
   "seats": 13,
@@ -53,7 +53,7 @@ window.WARD_DATA = [
  },
  {
   "key": "yodogawa",
-  "name": "淀川区",
+  "name": "淀川区", "area": 12.64,
   "special": "淀川区",
   "pop": "約53万人",
   "seats": 13,
@@ -77,7 +77,7 @@ window.WARD_DATA = [
  },
  {
   "key": "higashiyodogawa",
-  "name": "東淀川区",
+  "name": "東淀川区", "area": 13.27,
   "special": "淀川区",
   "pop": "約53万人",
   "seats": 13,
@@ -101,7 +101,7 @@ window.WARD_DATA = [
  },
  {
   "key": "kita",
-  "name": "北区",
+  "name": "北区", "area": 10.34,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -125,7 +125,7 @@ window.WARD_DATA = [
  },
  {
   "key": "miyakojima",
-  "name": "都島区",
+  "name": "都島区", "area": 6.08,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -149,7 +149,7 @@ window.WARD_DATA = [
  },
  {
   "key": "fukushima",
-  "name": "福島区",
+  "name": "福島区", "area": 4.67,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -172,7 +172,7 @@ window.WARD_DATA = [
  },
  {
   "key": "asahi",
-  "name": "旭区",
+  "name": "旭区", "area": 6.32,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -196,7 +196,7 @@ window.WARD_DATA = [
  },
  {
   "key": "joto",
-  "name": "城東区",
+  "name": "城東区", "area": 8.38,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -220,7 +220,7 @@ window.WARD_DATA = [
  },
  {
   "key": "tsurumi",
-  "name": "鶴見区",
+  "name": "鶴見区", "area": 8.17,
   "special": "北区",
   "pop": "約71万人",
   "seats": 17,
@@ -243,7 +243,7 @@ window.WARD_DATA = [
  },
  {
   "key": "chuo",
-  "name": "中央区",
+  "name": "中央区", "area": 8.87,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -267,7 +267,7 @@ window.WARD_DATA = [
  },
  {
   "key": "nishi",
-  "name": "西区",
+  "name": "西区", "area": 5.21,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -291,7 +291,7 @@ window.WARD_DATA = [
  },
  {
   "key": "minato",
-  "name": "港区",
+  "name": "港区", "area": 7.86,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -315,7 +315,7 @@ window.WARD_DATA = [
  },
  {
   "key": "taisho",
-  "name": "大正区",
+  "name": "大正区", "area": 9.43,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -339,7 +339,7 @@ window.WARD_DATA = [
  },
  {
   "key": "naniwa",
-  "name": "浪速区",
+  "name": "浪速区", "area": 4.39,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -363,7 +363,7 @@ window.WARD_DATA = [
  },
  {
   "key": "suminoe",
-  "name": "住之江区",
+  "name": "住之江区", "area": 20.68,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -387,7 +387,7 @@ window.WARD_DATA = [
  },
  {
   "key": "nishinari",
-  "name": "西成区",
+  "name": "西成区", "area": 7.37,
   "special": "中央区",
   "pop": "約68万人",
   "seats": 18,
@@ -411,7 +411,7 @@ window.WARD_DATA = [
  },
  {
   "key": "tennoji",
-  "name": "天王寺区",
+  "name": "天王寺区", "area": 4.84,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -435,7 +435,7 @@ window.WARD_DATA = [
  },
  {
   "key": "higashinari",
-  "name": "東成区",
+  "name": "東成区", "area": 4.54,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -458,7 +458,7 @@ window.WARD_DATA = [
  },
  {
   "key": "ikuno",
-  "name": "生野区",
+  "name": "生野区", "area": 8.37,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -482,7 +482,7 @@ window.WARD_DATA = [
  },
  {
   "key": "abeno",
-  "name": "阿倍野区",
+  "name": "阿倍野区", "area": 5.98,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -506,7 +506,7 @@ window.WARD_DATA = [
  },
  {
   "key": "sumiyoshi",
-  "name": "住吉区",
+  "name": "住吉区", "area": 9.4,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -530,7 +530,7 @@ window.WARD_DATA = [
  },
  {
   "key": "higashisumiyoshi",
-  "name": "東住吉区",
+  "name": "東住吉区", "area": 9.75,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,
@@ -554,7 +554,7 @@ window.WARD_DATA = [
  },
  {
   "key": "hirano",
-  "name": "平野区",
+  "name": "平野区", "area": 15.28,
   "special": "天王寺区",
   "pop": "約89万人",
   "seats": 22,

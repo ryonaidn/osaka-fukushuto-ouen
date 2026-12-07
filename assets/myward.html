@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2980" />
+    <link rel="stylesheet" href="site.css?v=2990" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -320,7 +320,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">地図で選ぶ</span>
           <h2>24区マップ ― 地図から選ぶ</h2>
-          <p>大阪市24区の地図です。4つの特別区ごとに色分けしています。区を押すと、その区が入る特別区・人口・本庁舎（主たる事務所）・主な見どころが出ます。下の「あなたの区のまとめ」も、選んだ区に合わせて切り替わります。くわしくは各区の専用ページへ。</p>
+          <p>大阪市24区の地図です。4つの特別区ごとに色分けしています。区を押すと、その区が入る特別区・人口・面積・本庁舎（主たる事務所）・主な見どころが出ます。下の「あなたの区のまとめ」も、選んだ区に合わせて切り替わります。くわしくは各区の専用ページへ。</p>
         </div>
         <p class="ward-map-legend"><span class="ward-map-chip"><span class="ward-map-dot" style="background:#a9c46a"></span>淀川区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#6fb98a"></span>北区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8a04c"></span>中央区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8d06a"></span>天王寺区</span></p>
         <div class="ward-map-wrap">
@@ -329,7 +329,7 @@
         <div id="ward-map-detail" aria-live="polite">
           <p class="myward-empty">地図の区を押すと、その区の情報がここに出ます。</p>
         </div>
-        <p class="note-small">区の境界は © OpenStreetMap contributors のデータをもとに、陸側に切り取って簡略化したものです。人口は住民基本台帳（令和8年9月末現在）です。面積は、区ごとの公式統計で確認できた数値がそろっていないため、この地図では表示していません。</p>
+        <p class="note-small">区の境界は © OpenStreetMap contributors のデータをもとに、陸側に切り取って簡略化したものです。人口は住民基本台帳（令和8年9月末現在）です。面積は大阪府統計年鑑（令和7年度版）第1章の表（資料：国土交通省国土地理院「全国都道府県市区町村別面積調」、令和7年10月1日現在）によります。淀川区は豊中市との境界の一部が未定のため参考値です。24区の面積を合計すると225.35 km²で、各区の値の丸めの関係で、大阪市計（225.34 km²）とは0.01 km²の差があります。</p>
       </section>
 <section id="myward-card">
         <div id="myward-result" aria-live="polite">
@@ -918,7 +918,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.80</p>
+        <p class="version">バージョン v29.90</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2608,8 +2608,8 @@ ctx.fill();
         }
 })();
 </script>
-<script src="ward-data.js?v=2980"></script>
-<script src="ward-map-data.js?v=2980"></script>
+<script src="ward-data.js?v=2990"></script>
+<script src="ward-map-data.js?v=2990"></script>
 <script>
 /* インタラクティブ区マップ（バッチ第46弾）：ward-map-data.js の境界＋ ward-data.js の区情報で描く。
    区を選ぶと、既存の区ボタン（#myward）と同じ選択が働き、「あなたの区のまとめ」も切り替わる。 */
@@ -2660,6 +2660,9 @@ ctx.fill();
     h += '<table class="myward-table"><tbody>';
     h += '<tr><th>所属する特別区</th><td>' + esc(w.special) + '（人口' + esc(sp.popApprox || w.pop) + '・区議会' + (sp.seats || w.seats) + '人）</td></tr>';
     h += '<tr><th>' + esc(name) + 'の人口</th><td>' + fmt(w.wpop) + '人（住民基本台帳・令和8年9月末現在）</td></tr>';
+    if (w.area) {
+      h += '<tr><th>' + esc(name) + 'の面積</th><td>' + w.area.toFixed(2) + ' km²（大阪府統計年鑑 令和7年度版・令和7年10月1日現在）' + (name === '淀川区' ? '※豊中市との境界の一部が未定のため参考値' : '') + '</td></tr>';
+    }
     h += '<tr><th>特別区の本庁舎</th><td>' + esc(w.hall) + '（' + esc(w.hallAddr) + '）</td></tr>';
     h += '<tr><th>窓口</th><td>今の' + esc(w.office) + 'のまま使えます（最寄り：' + esc(w.station) + '）</td></tr>';
     if (w.spots && w.spots.length) {
@@ -2674,7 +2677,7 @@ ctx.fill();
   }
 })();
 </script>
-<script src="seasonal.js?v=2980"></script>
-<script src="enhance.js?v=2980"></script>
+<script src="seasonal.js?v=2990"></script>
+<script src="enhance.js?v=2990"></script>
 </body>
 </html>
