@@ -1720,3 +1720,117 @@
     }
   });
 })();
+
+/* ---------------- 26) 読みやすさ支援（v30.20） ----------------
+ヘッダーに「ふりがな：オン／オフ」「文字を大きく：オン／オフ」ボタンを差し込む。
+設定は localStorage（fukushuto.ruby / fukushuto.fontbig）に保存し、次回も維持する。
+ふりがなは ruby-data.js（用語集の用語データ）がある範囲だけが対象で、
+動的に描画される内容には適用されない（他のモジュールと同じ）。 */
+(function () {
+'use strict';
+var RKEY = 'fukushuto.ruby', FKEY = 'fukushuto.fontbig';
+var scriptEl = document.currentScript;
+var base = scriptEl? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, ''): '';
+var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+function get(k) { try { return window.localStorage.getItem(k);} catch (e) { return null;}}
+function set(k, v) { try { window.localStorage.setItem(k, v);} catch (e) {}}
+function loadScript(src) {
+return new Promise(function (res, rej) {
+var s = document.createElement('script');
+s.src = src; s.onload = res; s.onerror = rej;
+document.head.appendChild(s);
+});
+}
+var SKIP = 'a, button, script, style, nav, header, footer, h1, h2, dt, select, textarea, form, ruby, rt, rp,.gloss-term, #glossary, [data-noruby]';
+var rubyOn = false, rubyDone = false;
+function applyRuby() {
+if (rubyDone ||!window.RUBY_GLOSSARY) return;
+var pairs = [];
+window.RUBY_GLOSSARY.forEach(function (e) {
+var tmp = document.createElement('div');
+tmp.innerHTML = e.term;
+tmp.querySelectorAll('rt, rp').forEach(function (n) { n.remove(); });
+var plain = (tmp.textContent || '').replace(/\s+/g, '');
+if (plain.length >= 2) pairs.push({ plain: plain, html: e.term});
+});
+pairs.sort(function (a, b) { return b.plain.length - a.plain.length;});
+var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+acceptNode: function (node) {
+if (!node.nodeValue || node.nodeValue.trim().length < 2) return NodeFilter.FILTER_REJECT;
+var p = node.parentElement;
+if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+var nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+var used = {};
+nodes.forEach(function (node) {
+var text = node.nodeValue;
+for (var i = 0; i < pairs.length; i++) {
+var pr = pairs[i];
+if (used[pr.plain]) continue;
+var idx = text.indexOf(pr.plain);
+if (idx === -1) continue;
+var frag = document.createDocumentFragment();
+if (idx > 0) frag.appendChild(document.createTextNode(text.slice(0, idx)));
+var span = document.createElement('span');
+span.className = 'fuku-ruby';
+span.innerHTML = pr.html;
+frag.appendChild(span);
+var rest = text.slice(idx + pr.plain.length);
+if (rest) frag.appendChild(document.createTextNode(rest));
+node.parentNode.replaceChild(frag, node);
+used[pr.plain] = true;
+break;
+}
+});
+rubyDone = true;
+}
+function setRuby(on, btn) {
+rubyOn = on;
+document.documentElement.classList.toggle('fuku-ruby-on', on);
+if (btn) {
+btn.textContent = on? 'ふりがな：オン': 'ふりがな：オフ';
+btn.setAttribute('aria-pressed', on? 'true': 'false');
+}
+if (on) {
+if (window.RUBY_GLOSSARY) applyRuby();
+else loadScript(base + 'ruby-data.js').then(applyRuby).catch(function () {});
+}
+set(RKEY, on? 'on': 'off');
+}
+function setFont(on, btn) {
+document.documentElement.classList.toggle('fuku-fontbig', on);
+if (btn) {
+btn.textContent = on? '文字を大きく：オン': '文字を大きく：オフ';
+btn.setAttribute('aria-pressed', on? 'true': 'false');
+}
+set(FKEY, on? 'on': 'off');
+}
+function init() {
+if (page === 'flyer-print.html') return;
+var hi = document.querySelector('.site-header-inner');
+if (!hi || document.getElementById('ruby-toggle-btn')) return;
+var rb = document.createElement('button');
+rb.type = 'button'; rb.id = 'ruby-toggle-btn'; rb.className = 'theme-toggle read-toggle';
+rb.setAttribute('title', '用語にふりがなを付けます（用語集にある用語だけ）');
+var fb = document.createElement('button');
+fb.type = 'button'; fb.id = 'fontbig-toggle-btn'; fb.className = 'theme-toggle read-toggle';
+fb.setAttribute('title', '本文の文字を少し大きくします');
+rb.addEventListener('click', function () { setRuby(!rubyOn, rb);});
+fb.addEventListener('click', function () {
+setFont(!document.documentElement.classList.contains('fuku-fontbig'), fb);
+});
+var anchor = document.getElementById('theme-toggle') || hi.querySelector('.site-sns');
+if (anchor) { hi.insertBefore(rb, anchor); hi.insertBefore(fb, anchor);}
+else { hi.appendChild(rb); hi.appendChild(fb);}
+setRuby(get(RKEY) === 'on', rb);
+setFont(get(FKEY) === 'on', fb);
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', init);
+} else {
+init();
+}
+})();

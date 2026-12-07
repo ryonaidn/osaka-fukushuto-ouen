@@ -3689,3 +3689,9 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       html[data-theme="dark"] .quiz-start-btn:hover { background: #dfa800; border-color: #dfa800; color: #3d2c00; }
       html[data-theme="dark"] .share-btn.img { background: #4e7d15; }
       html[data-theme="dark"] .share-btn.copy.copied { background: #4e7d15; border-color: #4e7d15; }
+
+/* 読みやすさ支援（v30.20）：ふりがな・文字拡大（enhance.js モジュール26と対） */
+.read-toggle { font-size:.78rem;}
+html:not(.fuku-ruby-on).fuku-ruby rt { display: none;}
+html.fuku-fontbig { font-size: 17.5px;}
+html.fuku-fontbig p, html.fuku-fontbig li { line-height: 1.95;}
