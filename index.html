@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3080" />
+    <link rel="stylesheet" href="assets/site.css?v=3090" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3080';
+          s.src = 'assets/search-index-full.js?v=3090';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1060,6 +1060,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月8日 ― v30.90：ポッドキャスト第7回「住所は変わる? 学校は? 水道代は? — 特別区になった後の暮らしの疑問に答えます」（朝6時の回、約9分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v30.80：4コマ漫画第238話「東京の特別区と、大阪の特別区って、違うん？」（qa-108の題材）・長編マンガ第32話「万博が残したもの」・解説動画125本目「過去2回、住民投票で否決されたのに？」（qa-3）・休憩室の日常マンガ第15話「こたつとみかん」を追加しました。4コマ・長編・動画の新しい3件は、コレクションの個別リンク（共有スタブ＋カード画像）も合わせて用意しています。4コマ漫画は全238話、長編マンガは全32話、動画は全125本、日常マンガは全15話になりました。</li>
 <li>2026年12月8日 ― v30.70：ポッドキャストの配信用RSSフィード（podcast.xml）を公開しました。ポッドキャストアプリに登録すると、新しい回が自動で届きます。全エピソード分を、サイトの音声ファイル（−14 LUFSにそろえたもの）へのリンクつきで収録しています。カバー画像（1400×1400）も用意し、ポッドキャストのページからフィードへ辿れるようにしました。SpotifyやAppleへの番組登録は、フィード公開後に別途行います。</li>
 <li>2026年12月8日 ― v30.60：ラジオのページに、新コーナー「ボイスドラマ まち日記」を追加しました。長編マンガ「まち日記」の第1〜3話を、台詞そのままに音声ドラマ化したもので、各話1分あまりです。声は登場人物ごとに割り当て（あかり＝Nanami、しおり＝Nanamiのピッチを上げて作り分け、健太＝Keita、ナレーション＝Keitaの低め）、BGMは甘茶の音楽工房、音量は実測で −14 LUFS にそろえています。ポッドキャストとは別のコーナーとして置きました。</li>
@@ -1523,7 +1524,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.80</p>
+        <p class="version">バージョン v30.90</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2923,7 +2924,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3080"></script>
-<script src="assets/enhance.js?v=3080"></script>
+<script src="assets/seasonal.js?v=3090"></script>
+<script src="assets/enhance.js?v=3090"></script>
 </body>
 </html>

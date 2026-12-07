@@ -85,5 +85,16 @@
       <itunes:duration>9:34</itunes:duration>
       <itunes:episode>6</itunes:episode>
     </item>
+    <item>
+      <title>住所は変わる? 学校は? 水道代は? — 特別区になった後の暮らしの疑問に答えます</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=7</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=7</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分25秒。朝に聴くのがおすすめです。
+ミューとハルが、特別区になった後の暮らしの疑問に一つずつ答えます。住所の表記は変わるけれど引っ越しはいらないこと、区役所は今の場所のまま、学校の校区は原則そのまま、水道料金は都構想だから上がるわけではないこと、国民健康保険と介護保険の扱いについて取り上げています。確認できていないことは、確認できていないとはっきり伝えることも大切にしています。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-06-2.mp3" length="9046349" type="audio/mpeg"/>
+      <itunes:duration>9:25</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+    </item>
   </channel>
 </rss>
