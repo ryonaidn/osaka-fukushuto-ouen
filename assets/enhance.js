@@ -1698,3 +1698,25 @@
     init();
   }
 })();
+
+/* ---------------- 27) PWA インストール案内（v30.10） ----------------
+   サービスワーカーの登録はモジュール8が担当する。ここでは、インストール可能な
+   端末で beforeinstallprompt が来たときに、トップページの案内セクション
+   （#pwa-guide）のボタンを有効にするだけを行う。 */
+(function () {
+  'use strict';
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    var btn = document.getElementById('pwa-install-btn');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        if (!deferred) return;
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+      });
+    }
+  });
+})();
