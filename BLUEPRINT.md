@@ -482,3 +482,8 @@ GitHub Pages 版には、ソースには無い要素が3つあります。これ
 | JSON-LD | 検索エンジン向けに、ページの情報を決まった形式で書いたデータ |
 | localStorage | 閲覧者のブラウザの中だけに保存される小さな記録領域。お気に入りやポップアップの非表示設定に使う |
 | OGP | SNSでリンクをシェアしたときに表示されるタイトル・画像などの情報 |
+
+## リンクカード（OGP）と共有用スタブ（v27.60）
+- 全ページ（flyer-print除く47ページ）に専用カード画像 `assets/og-card.jpg`（トップ）／`assets/og-card-<ページ名>.jpg` を og:image・twitter:image に設定（1200×630、ぐるりん＋紙色＋濃緑、ページ別タイトル・帯色・絵文字）。flyer-print は従来の og-image-gururin.jpg のまま。
+- 記事単位の共有はスタブ方式：`assets/blog-pages/no-N.html`（ブログ148）／`qa-pages/no-N.html`（107）／`claim-pages/<id>.html`（58）／`ward-pages/<key>.html`（24）／`podcast-pages/no-N.html`。スタブは記事専用 og メタを持ち、canonical は本編URL、開くと本編へ即転送。対応カードは `blog-cards/`・`qa-cards/`・`claim-cards/`・`ward-cards/`・`podcast-cards/` に同名で置く。スタブは Pagefind 対象外（data-pagefind-ignore）・sitemap 未収載。各レンダラの共有行URLはスタブを指す。
+- 新規記事・回の追加時は、カード画像とスタブの生成もあわせて行うこと（生成スクリプトは ~/workspace/fukushuto-assets/batch-v2760-20261207/ の make_cards.py／make_stubs.py）。
