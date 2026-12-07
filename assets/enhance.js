@@ -1310,7 +1310,7 @@
       '<button type="button" class="vp-x" aria-label="閉じる">×</button>' +
       '<h2>📊 賛成か反対か、迷っていませんか？</h2>' +
       '<p>副首都構想の主な論点10問に答えると、あなたの「賛成割合」が分かる診断ができました。選挙のボートマッチのような道具です。</p>' +
-      '<p class="vp-cta"><a href="' + base + 'tool.html#tool-shindan">あなたの考えチェックをやってみる →</a></p>' +
+      '<p class="vp-cta"><a href="' + base + 'tool-shindan.html">あなたの考えチェックをやってみる →</a></p>' +
       '<div class="vp-foot">' +
       '<label><input type="checkbox" class="vp-noshow"> 次回から表示しない</label>' +
       '<button type="button" class="vp-close">閉じる</button>' +
@@ -1370,8 +1370,8 @@
     ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
     ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"]]],
     ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
-    ["🧰 応援ツール", [["tool.html#tool-gen", "✍️ SNS投稿文ジェネレーター"], ["tool.html#tool-frame", "⭕ 輪っかフレームメーカー"], ["tool.html#tool-videokit", "🎥 動画作成キット"], ["tool.html#tool-checker", "✅ 暮らしチェッカー"], ["tool.html#tool-vote", "☑️ 投票できる？チェック"], ["tool.html#tool-shindan", "📊 あなたの考えチェック"], ["tool.html#tool-copy", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool.html#tool-reason", "❤️ 「私が賛成な理由」カード"], ["tool.html#tool-qacard", "🎴 Q&A画像カード"], ["tool.html#tool-wallpaper", "📱 スマホ壁紙メーカー"], ["tool.html#tool-flyer", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
-    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool.html#tool-videoring", "🔄 動画輪っかメーカー"], ["tool.html#tool-gifkit", "✨ GIF作成キット"], ["tool.html#tool-gifmaker", "🧩 図解GIFメーカー"], ["tool.html#tool-countdown", "⏳ 住民投票カウントダウン"], ["tool.html#tool-cdimg", "📅 「あと○日」カウントダウン画像メーカー"], ["tool.html#tool-poster", "🎫 応援カード作成機"], ["tool.html#tool-header", "🌐 SNSヘッダー画像メーカー"], ["tool.html#tool-pcwallpaper", "💻 PC壁紙メーカー"]]]
+    ["🧰 応援ツール", [["tool-gen.html", "✍️ SNS投稿文ジェネレーター"], ["tool-frame.html", "⭕ 輪っかフレームメーカー"], ["tool-videokit.html", "🎥 動画作成キット"], ["tool-checker.html", "✅ 暮らしチェッカー"], ["tool-checker.html", "☑️ 投票できる？チェック"], ["tool-shindan.html", "📊 あなたの考えチェック"], ["tool-copy.html", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool-reason.html", "❤️ 「私が賛成な理由」カード"], ["tool-qacard.html", "🎴 Q&A画像カード"], ["tool-wallpaper.html", "📱 スマホ壁紙メーカー"], ["tool-flyer.html", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
+    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool-videoring.html", "🔄 動画輪っかメーカー"], ["tool-gifkit.html", "✨ GIF作成キット"], ["tool-gifmaker.html", "🧩 図解GIFメーカー"], ["tool-countdown.html", "⏳ 住民投票カウントダウン"], ["tool-cdimg.html", "📅 「あと○日」カウントダウン画像メーカー"], ["tool-poster.html", "🎫 応援カード作成機"], ["tool-header.html", "🌐 SNSヘッダー画像メーカー"], ["tool-pcwallpaper.html", "💻 PC壁紙メーカー"]]]
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
      全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
