@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3060" />
+    <link rel="stylesheet" href="site.css?v=3070" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -53,6 +53,7 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+      <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）ポッドキャスト" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/podcast.xml" />
     <style>
       .blog-article-no { font-weight: 700; color: var(--ink-soft); margin: 0 0 4px; }
       .blog-article-title { font-size: 1.5rem; font-weight: 800; line-height: 1.5; margin: 0 0 6px; }
@@ -220,6 +221,7 @@
           <h2>ポッドキャスト ― 耳で聞く大阪副首都構想</h2>
           <p>毎日3回（朝6時・昼11時・夕方17時）、新しい回を配信しています。通勤・通学の途中や家事の合間に、耳だけで構想のポイントが分かります。</p>
           <p>届いた回は、日付の新しい順に並べています（同じ日は、夕方・昼・朝の順です）。各回の再生ボタンから、その場で聞けるほか、回だけの専用ページでも開けます。音声だけのラジオ形式で聞きたいときは<a href="radio.html">副首都ラジオ</a>もどうぞ。枠（朝・昼・夜）やジャンル、キーワードで絞り込むこともできます。</p>
+          <p>ポッドキャストアプリで購読する場合は、このフィードを登録してください：<a href="../podcast.xml"><strong>ポッドキャスト用RSSフィード（podcast.xml）</strong></a>。新しい回がサイトに載ると、フィードにも追加されます。</p>
         </div>
         <div class="podcast-filter">
           <div class="form-row">
@@ -629,7 +631,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.60</p>
+        <p class="version">バージョン v30.70</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -863,7 +865,7 @@
   }
   if (window.PODCAST_EPISODES) { render(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=3060';
+  s.src = 'podcast-data.js?v=3070';
   s.onload = render;
   s.onerror = function () {
     list.innerHTML = '<p>回のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>';
@@ -871,7 +873,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=3060"></script>
-<script src="enhance.js?v=3060"></script>
+<script src="seasonal.js?v=3070"></script>
+<script src="enhance.js?v=3070"></script>
 </body>
 </html>
