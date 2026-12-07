@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=2930" />
+    <link rel="stylesheet" href="assets/site.css?v=2940" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -220,7 +220,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=2930';
+          s.src = 'assets/search-index-full.js?v=2940';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1049,7 +1049,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月8日 ― v29.30：ポッドキャスト第6回「東京の特別区と比べてみる。そして「連携協約でも成立する」は本当か」（朝6時の回、約10分）を追加しました。</li>
+                                                <li>2026年12月8日 ― v29.40：暮らしチェッカーを「生活影響シミュレーター」に格上げしました。区・年齢層・関心のあるテーマ（子育て・教育／高齢者福祉・介護／医療・保険料／ごみ収集・防災／図書館・公共施設／区役所の窓口）を選ぶと、テーマごとに「現在の仕組み」「特別区になった場合」「注意点・まだ決まっていないこと」を整理して表示し、根拠となるQ&A・判定所・区の専用ページへリンクします。金額は推測せず、制度上の影響だけを表示する旨も明記しました。内容は協定書案とサイトで裏取り済みのデータの範囲だけで組み立てています。「あなたの区はどうなる？」とも相互に行き来できる導線を整えました。</li>
+<li>2026年12月8日 ― v29.30：ポッドキャスト第6回「東京の特別区と比べてみる。そして「連携協約でも成立する」は本当か」（朝6時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v29.30：ブログ全149記事を音声で聞ける「聴くブログ」を追加しました。各記事ページに再生プレーヤーを付け、一覧にも「聴ける」の印を付けました。音声は解説動画と同じ声（合成音声）で読み上げ、音量は実測で −14 LUFS にそろえています（全149本・合計約22.7時間・ファイル容量は合計約327MB）。ポッドキャスト・副首都ラジオとは別の仕組みで、そちらの登録は変えていません。</li>
 <li>2026年12月8日 ― v29.20：「あなたの区はどうなる？」に、大阪市24区のインタラクティブ地図「24区マップ」を追加しました。4つの特別区ごとに色分けした地図で区を押すと、その区が入る特別区・人口・本庁舎（主たる事務所）・主な見どころが出て、各区の専用ページへ進めます。区の情報は既存の区データ（ward-data.js）をそのまま使い、地図の選択は既存の区の選択と連動します。区の境界は © OpenStreetMap contributors のデータをもとに簡略化したものです。面積は、区ごとの公式統計で確認できた数値がそろっていないため表示していません。</li>
 <li>2026年12月8日 ― v29.10：判定所に「見た主張を、その場で確かめる」チェッカーを追加しました。SNSなどで見た主張の文を貼り付ける（または収録している主張から選ぶ）と、判定所の全58件とQ&A全108項目の中から関係する項目を探して、判定・根拠の要点・くわしい説明をその場で表示します。結果は画像カードにして保存もできます。関係する項目が見つからない場合は「まだ判定できていない主張です」と正直に表示し、近い論点へのリンクを出します。</li>
@@ -1497,7 +1498,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.30</p>
+        <p class="version">バージョン v29.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2897,7 +2898,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2930"></script>
-<script src="assets/enhance.js?v=2930"></script>
+<script src="assets/seasonal.js?v=2940"></script>
+<script src="assets/enhance.js?v=2940"></script>
 </body>
 </html>

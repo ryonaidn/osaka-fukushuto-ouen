@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2930" />
+    <link rel="stylesheet" href="site.css?v=2940" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -188,35 +188,41 @@
     <!-- 現在地表示（v3.54） -->
     <div class="page-band" aria-label="現在のページ">
       <div class="wrap">
-        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><a href="tool.html">応援ツール・シェア</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">暮らしチェッカー</span></nav>
-        <h1 class="page-band-title">いまここ：<strong>暮らしチェッカー</strong></h1>
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><a href="tool.html">応援ツール・シェア</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">生活影響シミュレーター</span></nav>
+        <h1 class="page-band-title">いまここ：<strong>生活影響シミュレーター</strong></h1>
       </div>
     </div>
 
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#tool-top">暮らしチェッカー</a>
+        <a href="#tool-top">生活影響シミュレーター</a>
         <a href="tool.html">応援ツールの一覧へ</a>
       </div>
     </nav>
 
-    <main class="wrap">
+    <style>
+.sim-theme { border: 1px solid var(--line); border-radius: 14px 4px 14px 4px; padding: 12px 14px; margin: 12px 0; background: var(--surface); text-align: left; }
+.sim-theme h4 { margin: 0 0 8px; font-size: 1.02rem; }
+.sim-theme p { margin: 6px 0; }
+.sim-links { font-size: .9rem; }
+</style>
+<main class="wrap">
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
-          <h2>暮らしチェッカー</h2>
-          <p>暮らしがどう変わるかと、投票できるかをチェックできます。（この道具は、応援ツールの一覧から個別ページに分かれました）</p>
+          <h2>生活影響シミュレーター</h2>
+          <p>あなたの区・年齢層・関心のあるテーマを選ぶと、暮らしへの影響を「現在の仕組み」「特別区になった場合」「注意点・まだ決まっていないこと」に整理して表示します。投票できるかのチェックも、このページでできます。（この道具は、暮らしチェッカーと「あなたの区はどうなる？」の内容を合わせて格上げしたものです）</p>
         </div>
 <div class="tool-block reveal" id="tool-checker">
-          <h3>暮らしチェッカー <span class="new-badge">新着 11/29</span></h3>
-          <p>今住んでいる区と世代・立場を選ぶと、特別区の設計で「あなたの暮らし」がどう関わるかを表示します（2026年協定書案をもとにしています）。</p>
-          <p class="tool-howto">使い方：①今住んでいる区を選ぶ　②世代・立場を選ぶ　③あなたの暮らしとの関わりが表示されます</p>
+          <h3>生活影響シミュレーター <span class="new-badge">格上げ 12/8</span></h3>
+          <p>今住んでいる区と年齢層、関心のあるテーマを選ぶと、そのテーマについて「現在の仕組み」「特別区になった場合」「注意点・まだ決まっていないこと」を整理して表示します（2026年協定書案と、このサイトで裏取りしてきたQ&amp;A・判定所の内容をもとにしています。新しい制度説明や数字は作っていません）。</p>
+          <p class="tool-howto">使い方：①今住んでいる区を選ぶ　②年齢層を選ぶ　③関心のあるテーマを選ぶ　④テーマごとに、現在の仕組みと特別区になった場合、注意点が表示されます</p>
           <div class="form-row">
             <label>今の区
               <select id="checker-ward"></select>
             </label>
-            <label>世代・立場
+            <label>年齢層
               <select id="checker-gen">
                 <option value="kosodate">子育て中</option>
                 <option value="hatarakizakari">働き盛り</option>
@@ -224,8 +230,20 @@
                 <option value="wakamono">学生・若者</option>
               </select>
             </label>
+            <label>関心のあるテーマ
+              <select id="checker-theme">
+                <option value="all">ぜんぶ見る</option>
+                <option value="edu">子育て・教育</option>
+                <option value="kaigo">高齢者福祉・介護</option>
+                <option value="iryo">医療・保険料</option>
+                <option value="gomi">ごみ収集・防災</option>
+                <option value="shisetsu">図書館・公共施設</option>
+                <option value="madoguchi">区役所の窓口</option>
+              </select>
+            </label>
           </div>
           <div class="checker-result" id="checker-result" aria-live="polite"></div>
+          <p class="note-small">※ 金額は推測せず、制度上の影響だけを表示します。正確な税額・保険料の変化を算出できる資料がないため、この道具では金額の試算はしません。具体的な金額は、今後の制度運営の中で決まっていきます。</p>
           <div class="tool-actions" id="checker-actions">
             <a class="share-btn x" id="checker-x" target="_blank" rel="noopener"><span>Xでシェア</span></a>
             <button type="button" class="share-btn ig" id="checker-ig"><span>Instagram用にコピー</span></button>
@@ -255,6 +273,7 @@
           <p class="note-small">※ これは目安の確認です。実際に投票できるかどうかは、選挙人名簿への登録で確定します。</p>
         </div>
         <div class="hub-links" style="margin-top: 18px;">
+          <a class="hub-link" href="myward.html"><strong>あなたの区はどうなる？ ― 未来カルテと24区マップ</strong><span>区ごとの本庁舎・住所の変わり方と、地図から選べる24区マップはこちらです。</span></a>
           <a class="hub-link" href="tool.html"><strong>応援ツールの一覧へもどる</strong><span>ほかの道具は、こちらから選べます。</span></a>
         </div>
 </section>
@@ -653,7 +672,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.30</p>
+        <p class="version">バージョン v29.40</p>
       </div>
     </footer>
 <script>
@@ -1708,6 +1727,7 @@ head.appendChild(wrap);
 (function () {
 var wardSel = document.getElementById('checker-ward');
 var genSel = document.getElementById('checker-gen');
+var themeSel = document.getElementById('checker-theme');
 var result = document.getElementById('checker-result');
 if (!wardSel ||!genSel ||!result) return;
 var MAP = {
@@ -1722,23 +1742,72 @@ hatarakizakari: '広域の仕事が府にまとまり、大阪全体の成長戦
 kourei: '見守りなど、地域に密着したサービスは身近な特別区が担う設計です。窓口が遠くなることはありません。',
 wakamono: '特別区の区長は、住民の選挙で選ばれます。まちの将来は、住民投票と選挙で自分たちで決めていけます。'
 };
+var WARDKEY = {
+'此花区': 'konohana', '西淀川区': 'nishiyodogawa', '淀川区': 'yodogawa', '東淀川区': 'higashiyodogawa',
+'北区': 'kita', '都島区': 'miyakojima', '福島区': 'fukushima', '旭区': 'asahi', '城東区': 'joto', '鶴見区': 'tsurumi',
+'中央区': 'chuo', '西区': 'nishi', '港区': 'minato', '大正区': 'taisho', '浪速区': 'naniwa', '住之江区': 'suminoe', '西成区': 'nishinari',
+'天王寺区': 'tennoji', '東成区': 'higashinari', '生野区': 'ikuno', '阿倍野区': 'abeno', '住吉区': 'sumiyoshi', '東住吉区': 'higashisumiyoshi', '平野区': 'hirano'
+};
+var THEMES = {
+edu: { name: '子育て・教育',
+now: '小中学校は大阪市が設置・運営しています。教員の給与・任命は、政令指定都市の特例で大阪市が担っています。子ども医療費助成など、市独自のサービスもあります。',
+after: '小中学校は、住民に身近な仕事として特別区が受け持ちます。通う学校が変わるわけではありません（学校名の表記は変わる見込みです）。高校の一部は、広域的な仕事として大阪府に移ります。子ども医療費助成などの身近なサービスは、特別区が担う仕事の中心で、制度が変わることで自動的に廃止や見直しが決まるものではありません。',
+note: '教員の給与・任命は、法律の建て付けで府の負担・任命に戻るため、市が続けてきた独自の工夫が、そのままでは続けられない面があります。給食などの具体策や運用の細部は、設置までの準備期間に詰める段階です。また、独自のサービスを将来にわたって続けられるかは、設置後の各特別区の財政状況と政策判断にもよります。',
+links: [['qa-article.html?no=31', 'Q&A「市立小中学校はどうなるの？」'], ['qa-article.html?no=62', 'Q&A「子ども医療費助成や敬老パスは見直されるのでは？」'], ['claim-article.html?id=claim-51', '判定所「教員の任命や給与は府が担うので…」']] },
+kaigo: { name: '高齢者福祉・介護',
+now: '介護保険は大阪市が保険者となって運営しています。敬老パスなど、市独自の高齢者向け支援もあります。',
+after: '介護保険は、4つの特別区が共同で広域連合（仮称）を作って実施する設計です。法定協議会の説明資料には「特別区間の保険料のばらつきを生じさせないため」と明記されており、区ごとに保険料がバラバラにならない仕組みです。見守りなど地域に密着したサービスは、身近な特別区が担います。',
+note: '介護保険料の具体的な金額は、今後の制度運営の中で決まっていくため、現時点でいくらになるかは断定できません。敬老パスなどの独自の支援を将来も続けるかどうかは、設置後の各特別区の財政状況と政策判断にもよります。',
+links: [['qa-article.html?no=107', 'Q&A「保険料は、特別区ごとにバラバラになるの？」'], ['qa-article.html?no=62', 'Q&A「子ども医療費助成や敬老パスは見直されるのでは？」']] },
+iryo: { name: '医療・保険料',
+now: '国民健康保険は、2018年度から財政運営を大阪府が担い、保険料の賦課・徴収などの実務を大阪市が担う分担になっています。水道料金は、大阪市の水道事業の経営状況によって決まります。',
+after: '国民健康保険は、財政運営を大阪府が、賦課・徴収などの実務を特別区が担う分担です（今の都道府県単位化と同じ枠組みです）。水道事業は大阪府が担い、供給体制は変わりません。',
+note: '保険料や水道料金の具体的な金額は、現時点では断定できません。水道料金は事業の経営状況によって決まるもので、大阪市のままであっても将来上がる可能性はあります（「都構想で水道料金が値上げされる」という主張は、2020年の住民投票の際に読売新聞のファクトチェックで「誤り」と判定されました）。',
+links: [['qa-article.html?no=107', 'Q&A「保険料は、特別区ごとにバラバラになるの？」'], ['qa-article.html?no=82', 'Q&A「水道料金は値上げされるって本当？」'], ['claim-article.html?id=claim-24', '判定所「水道料金が値上げされるのでは」']] },
+gomi: { name: 'ごみ収集・防災',
+now: 'ごみ収集は大阪市が担っています（収集の一部を民間事業者に委託する形は、現在の大阪市でもすでに行われています）。災害対策本部は、24の区役所単位で置かれています。',
+after: 'ごみ収集は、協定書案の事務分担で、特別区が担う身近な仕事として位置づけられています。災害対策本部は、移行後も今と同じように24の区役所単位で置く方針が、制度設計を行った法定協議会で確認されています。今の24区は「地域自治区」として残り、事務所は今の区役所の場所のままです。',
+note: '協定書案に、ごみ収集を民営化するという記載はなく、民営化が決まった事実はありません。4区でどう運営するか（区同士の応援体制や費用の持ち方など）の細部は、設置までの準備期間に詰める段階です。災害対策本部の最終的な置き方は、各特別区の地域防災計画で定まります。',
+links: [['claim-article.html?id=claim-50', '判定所「ごみ収集は民営化されるのでは」'], ['qa-article.html?no=81', 'Q&A「災害対策本部は4箇所だけになるのでは？」']] },
+shisetsu: { name: '図書館・公共施設',
+now: '図書館や市民利用施設は、大阪市が運営しています。天王寺動物園は地方独立行政法人天王寺動物園が、大阪市立美術館は地方独立行政法人大阪市博物館機構が運営しています。',
+after: '大阪市の施設は、原則として、施設がある特別区が引き継ぎます。市内に1か所しかなく利用が複数の区に広がる施設は、関係する特別区の間で協議・調整して共同利用する扱いが示されています。天王寺動物園と大阪市立美術館は、そもそも大阪市の財産ではないため財産分けの対象ではなく、運営は今の法人がそのまま続けます。',
+note: '図書館について、他の特別区の本が借りられるかなど貸し借りの細かいルールは、確定した一次情報が現時点ではなく、「今と同じ」とは断定できません。区をまたぐサービスは特別区同士の連携で続ける方針が示されています。施設のあり方そのものは、設置後の各特別区が地域の実情を見て決めることです。',
+links: [['qa-article.html?no=30', 'Q&A「図書館は、他の特別区の本も借りられる？」'], ['qa-article.html?no=61', 'Q&A「施設がなくなるのでは？」'], ['qa-article.html?no=94', 'Q&A「大きな施設は誰のものになる？」']] },
+madoguchi: { name: '区役所の窓口',
+now: '日常の手続き（住民票・戸籍・印鑑登録、福祉、子育て、国民健康保険など）は、今の区役所で受けられます。本庁や市税事務所でしかできない専門的な手続きもあります。今の行政区の区長は、市長が任命した職員で、選挙では選ばれません。',
+after: '日常の手続きは、今の区役所の場所にある地域自治区の事務所で、これまで通り受けられます。特別区の本庁舎も、淀川区は今の淀川区役所、天王寺区は今の天王寺区役所など、今ある庁舎を使います。変わるのは窓口の場所ではなく、決める人です。区長と区議会を選挙で選び、地域の予算や施策を自分たちで決められるようになります。',
+note: 'どの自治体でも、本庁でしか扱わない専門的な手続きはあります。「すべての業務が身近な窓口で完結する」自治体はなく、その点は特別区になっても変わりません。',
+links: [['qa-article.html?no=24', 'Q&A「結局は本庁舎まで行くことになるのでは？」'], ['claim-article.html?id=claim-5', '判定所「窓口が遠くなって不便になるのでは」']] }
+};
+var THEME_ORDER = ['edu', 'kaigo', 'iryo', 'gomi', 'shisetsu', 'madoguchi'];
 Object.keys(MAP).forEach(function (w) {
 var o = document.createElement('option');
 o.value = w; o.textContent = w;
 wardSel.appendChild(o);
 });
 var checkerText = '';
+function themeCard(key) {
+var t = THEMES[key];
+var links = t.links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('／');
+return '<div class="sim-theme"><h4>' + t.name + '</h4>'
++ '<p><strong>現在の仕組み：</strong>' + t.now + '</p>'
++ '<p><strong>特別区になった場合：</strong>' + t.after + '</p>'
++ '<p><strong>注意点・まだ決まっていないこと：</strong>' + t.note + '</p>'
++ '<p class="sim-links">根拠・くわしく：' + links + '</p></div>';
+}
 function update() {
 var w = wardSel.value;
 var nk = MAP[w];
-result.innerHTML = '';
-var p1 = document.createElement('p');
-p1.innerHTML = '<strong>' + w + '</strong>にお住まいのあなたは、新しい<strong>「' + nk + '」</strong>になります。';
-var p2 = document.createElement('p');
-p2.textContent = '今の区役所は「地域自治区」として残り、窓口は今の場所のまま使えます。';
-var p3 = document.createElement('p');
-p3.textContent = GEN[genSel.value];
-result.appendChild(p1); result.appendChild(p2); result.appendChild(p3);
+var html = '';
+html += '<p><strong>' + w + '</strong>にお住まいのあなたは、新しい<strong>「' + nk + '」</strong>になります。</p>';
+html += '<p>今の区役所は「地域自治区」として残り、窓口は今の場所のまま使えます。</p>';
+html += '<p>' + GEN[genSel.value] + '</p>';
+var sel = themeSel ? themeSel.value : 'all';
+var keys = (sel === 'all') ? THEME_ORDER : [sel];
+keys.forEach(function (k) { html += themeCard(k); });
+html += '<p class="sim-links"><a href="ward-article.html?ward=' + WARDKEY[w] + '">' + w + 'の専用ページ（住所・本庁舎の変わり方）を見る</a>／<a href="myward.html">あなたの区はどうなる？（未来カルテ・24区マップ）</a></p>';
+result.innerHTML = html;
 checkerText = contentPostText('checker', w + 'は新しい「' + nk + '」になります。窓口は今の区役所のまま使えます。', ITEM_SHARE_BASE + '#tool-checker');
 var cx = document.getElementById('checker-x');
 if (cx) cx.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(checkerText);
@@ -1747,6 +1816,7 @@ if (cc) { cc.setAttribute('data-copy', checkerText); if (!cc.getAttribute('data-
 }
 wardSel.addEventListener('change', update);
 genSel.addEventListener('change', update);
+if (themeSel) themeSel.addEventListener('change', update);
 update();
 var checkerIg = document.getElementById('checker-ig');
 if (checkerIg) checkerIg.addEventListener('click', function () {
@@ -2009,7 +2079,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=2930"></script>
-<script src="enhance.js?v=2930"></script>
+<script src="seasonal.js?v=2940"></script>
+<script src="enhance.js?v=2940"></script>
 </body>
 </html>

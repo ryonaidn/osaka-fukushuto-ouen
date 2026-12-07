@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-copy.html', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifkit.html', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-countdown': 'tool-countdown.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-pcwallpaper.html', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=2930" />
+    <link rel="stylesheet" href="site.css?v=2940" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -204,7 +204,7 @@
         <a href="tool-gen.html">投稿文ジェネレーター</a>
         <a href="tool-frame.html">輪っかフレームメーカー</a>
         <a href="tool-videokit.html">動画作成キット</a>
-        <a href="tool-checker.html">暮らしチェッカー</a>
+        <a href="tool-checker.html">生活影響シミュレーター</a>
         <a href="tool-checker.html">投票できる？チェック</a>
         <a href="tool-shindan.html">あなたの考えチェック</a>
         <a href="quiz.html">クイズ（専用ページへ）</a>
@@ -249,7 +249,7 @@
 
 
         <div class="tool-index-item" id="tool-checker">
-          <a class="hub-link" href="tool-checker.html"><strong>✅ 暮らしチェッカー</strong><span>暮らしがどう変わるかと、投票できるかをチェックできます。（個別ページで開きます）</span></a>
+          <a class="hub-link" href="tool-checker.html"><strong>✅ 生活影響シミュレーター（暮らしチェッカー）</strong><span>区・年齢層・関心テーマを選ぶと、現在の仕組みと特別区になった場合、注意点をテーマ別に整理して表示します。投票できるかのチェックもできます。（個別ページで開きます）</span></a>
         </div>
 
 
@@ -771,7 +771,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.30</p>
+        <p class="version">バージョン v29.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1277,7 +1277,7 @@
           summary: ['30秒まとめ', '⏱️', '応援サイト（非公式）で、30秒まとめを公開中！', 'まとめはこちら'],
           countdown: ['カウントダウン', '⏳', '応援サイト（非公式）で、住民投票までの日数を公開中！', 'カウントダウンはこちら'],
           quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
-          checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
+          checker: ['生活影響シミュレーター', '🔍', '応援サイト（非公式）で、生活影響シミュレーターを公開中！', 'シミュレーターはこちら'],
           qa: ['Q&A', '💡', '応援サイト（非公式）でQ&Aを公開中！', 'Q&Aはこちら'],
           kawaranai: ['変わらないこと', '✅', '応援サイト（非公式）で「変わらないこと」を公開中！', '「変わらないこと」はこちら'],
           myward: ['わたしの区', '🏠', '応援サイト（非公式）で「わたしの区はどうなる？」を公開中！', '「わたしの区」はこちら'],
@@ -3126,8 +3126,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=2930"></script>
-<script src="enhance.js?v=2930"></script>
+    <script src="seasonal.js?v=2940"></script>
+<script src="enhance.js?v=2940"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>
