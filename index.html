@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=2700" />
+    <link rel="stylesheet" href="assets/site.css?v=2710" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -264,7 +264,7 @@
       #news-band .news-ticker-track { animation-duration: 24s; }
     </style>
     <div id="news-band">
-      <a class="news-ticker" href="assets/news.html" aria-label="大阪ニュースを開く（最新のニュース3件）"><span class="news-ticker-label">大阪ニュース</span><span class="news-ticker-view"><span class="news-ticker-track"><!-- NEWS-BAND-ITEMS-START --><span class="news-ticker-item">12月9日｜からあげやさん 寝屋川店、12月9日オープン（予定）（出典：寝屋川つーしん）</span><span class="news-ticker-item">12月9日｜ライフ ヒビエ堺東店、12月9日オープン（予定）（出典：DCSオンライン）</span><span class="news-ticker-item">12月5日｜楽天モバイル イオンタウン松原店、12月5日オープン（出典：楽天モバイル公式ブログ）</span><!-- NEWS-BAND-ITEMS-END --><span class="news-ticker-item" aria-hidden="true">12月9日｜からあげやさん 寝屋川店、12月9日オープン（予定）（出典：寝屋川つーしん）</span><span class="news-ticker-item" aria-hidden="true">12月9日｜ライフ ヒビエ堺東店、12月9日オープン（予定）（出典：DCSオンライン）</span><span class="news-ticker-item" aria-hidden="true">12月5日｜楽天モバイル イオンタウン松原店、12月5日オープン（出典：楽天モバイル公式ブログ）</span></span></span></a>
+      <a class="news-ticker" href="assets/news.html" aria-label="大阪ニュースを開く（最新のニュース3件）"><span class="news-ticker-label">大阪ニュース</span><span class="news-ticker-view"><span class="news-ticker-track"><!-- NEWS-BAND-ITEMS-START --><span class="news-ticker-item">12月18日｜しまじろうストア ジュンク堂書店 難波店、12月18日オープン（予定）（出典：PR TIMES）</span><span class="news-ticker-item">12月12日｜OSHMAN'S ルクア イーレ店、12月12日オープン（予定）（出典：PR TIMES）</span><span class="news-ticker-item">12月9日｜からあげやさん 寝屋川店、12月9日オープン（予定）（出典：寝屋川つーしん）</span><!-- NEWS-BAND-ITEMS-END --><span class="news-ticker-item" aria-hidden="true">12月18日｜しまじろうストア ジュンク堂書店 難波店、12月18日オープン（予定）（出典：PR TIMES）</span><span class="news-ticker-item" aria-hidden="true">12月12日｜OSHMAN'S ルクア イーレ店、12月12日オープン（予定）（出典：PR TIMES）</span><span class="news-ticker-item" aria-hidden="true">12月9日｜からあげやさん 寝屋川店、12月9日オープン（予定）（出典：寝屋川つーしん）</span></span></span></a>
     </div>
 
     <!-- 案内バナー2枚（v20.80）：トップの先頭・トップページのみ。バナー全体がリンク -->
@@ -1020,6 +1020,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.10：大阪ニュースに『しまじろうストア ジュンク堂書店 難波店』12月18日オープン（予定）と『OSHMAN'S ルクア イーレ店』12月12日オープン（予定）を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページのニュース帯と全ページのテロップも最新の見出しに差し替えました。</li>
                                                 <li>2026年12月7日 ― v27.00：「あなたの区」に、24行政区ごとの専用ページを作りました。各区の専用ページ（ward-article）では、その区が入る特別区・本庁舎・窓口・住所の変わり方・変わること／変わらないことを、その区だけのページで読めます。「あなたの区」のページは入口として残し、区を選ぶと専用ページへも進めるようにしました。横断検索にも24区分を追加しました（全375件）。</li>
                                                 <li>2026年12月7日 ― v26.90：Q&A（全107項目）と「うそ？ほんと？判定所」（全58件）に、項目ごとの専用ページを作りました。Q&Aは qa-article、判定所は claim-article の専用ページで1項目ずつ読めるようになり、検索や共有から直接その項目へ着地できます。qa.html と taian.html はテーマ別・種類別の目次ページに変わり、古い形式のリンク（qa.html#qa-1、taian.html#claim-1 など）からは自動で専用ページへ転送されます。横断検索のリンク先も専用ページに付け替えました。</li>
                                                 <li>2026年12月7日 ― v26.80：ポッドキャスト第3回「2度の否決から、3度目の挑戦へ ― 投票日に行けないときはどうする？」（朝6時の回、約10分）を追加しました。きょうの6時枠は3本立てです。</li>
@@ -1444,7 +1445,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.00</p>
+        <p class="version">バージョン v27.10</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2844,7 +2845,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2700"></script>
-<script src="assets/enhance.js?v=2700"></script>
+<script src="assets/seasonal.js?v=2710"></script>
+<script src="assets/enhance.js?v=2710"></script>
 </body>
 </html>
