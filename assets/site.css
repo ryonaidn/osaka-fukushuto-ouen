@@ -3101,6 +3101,7 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 }
 .blog-head-main { flex: 1; min-width: 0; }
 .blog-title { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.5; }
+.blog-listen-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #14532d; color: #ffffff; font-size: 0.78em; font-weight: 700; vertical-align: middle; }
 .blog-tags { display: block; margin-top: 5px; font-size: 0.78rem; line-height: 1.6; color: var(--ink-soft); }
 .blog-head .acc-chevron { flex: none; margin-top: 4px; transition: transform 0.25s ease; }
 .blog-item.open .blog-head .acc-chevron { transform: rotate(180deg); }
