@@ -55,7 +55,7 @@
 
 なお、名前に `-new`、`-fresh`、`-fixed-20261204`、`-damaged-20261204` などが付いた旧デプロイフォルダが残っている場合がありますが、**現行の正本は `~/workspace/fukushuto-deploy/` の1つだけ**です。旧フォルダは削除せず残置されています。
 
-### 2.2 全68ページの一覧と役割（v28.20時点。内訳：従来の48ページ＋reason.html＋応援ツールの個別ページ18ページ＋用語集レンダラ1ページ）
+### 2.2 全48ページの一覧と役割
 
 トップページ（`index.html`）がリポジトリのルートにあり、残り43ページは `assets/` フォルダの中にあります（歴史的経緯でこの形です。URLは `https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/○○.html` になります）。
 
@@ -87,7 +87,7 @@
 | `assets/guide.html` | サイトの使い方。全コーナーの案内と、更新メール登録フォームへの案内（`#subscribe`） |
 | `assets/gururin-chat.html` | ぐるりんに聞く。収録済みの質問チップ（34件）から選ぶと、Q&Aの該当項目へ案内する。自由入力のAI応答ではない |
 | `assets/search.html` | 横断検索。Q&A・判定所・ブログ・用語集をまとめて検索する（データは `search-index-full.js`、4.6参照） |
-| `assets/contents.html` | 全体目次。全ページを既存のタブ分類（はじめての人へ／知る／疑問に答える／楽しむ／参加する・広める）＋ライブラリ・保管庫でグループ化し、各項目に1行説明を付けた案内ページ（2026-12-07、v25.80で新設） |
+| `assets/contents.html` | 全体目次。全48ページを既存のタブ分類（はじめての人へ／知る／疑問に答える／楽しむ／参加する・広める）＋ライブラリ・保管庫でグループ化し、各項目に1行説明を付けた案内ページ（2026-12-07、v25.80で新設） |
 | `assets/podcast.html` | ポッドキャスト。副首都構想を音声で届ける番組のページ（2026-12-07、v25.70で新設）。データは `podcast-data.js` の配列で、末尾に1件足すだけで反映される。表示は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ、各回から専用ページ（`podcast-article.html?no=N`）へ進める（v27.30）。目次では枠（朝・昼・夜）とジャンルとキーワードで絞り込める（v27.40）。回のデータには genre（ジャンル）欄があり、論点マップの6テーマから1つ付ける。トップページのバナーと左サイドパネル「知る」から入れる |
 | `assets/podcast-article.html` | ポッドキャストの回ごとの専用ページ（v27.30で新設）。`podcast-data.js` の回を1つずつ表示し、再生・前後の回への移動・共有ができる。ジャンルも表示する（v27.40）。目次は `podcast.html` |
 
@@ -179,12 +179,6 @@
 
 
 ---
-
-
-### 2.3 v28.10〜v28.20の構成変更（個別ページ化）
-
-- **応援ツールの個別ページ（v28.10）**：tool.html に埋め込まれていた応援ツール18件を `assets/tool-*.html`（tool-gen／tool-frame／tool-videokit／tool-checker／tool-shindan／tool-copy／tool-reason／tool-qacard／tool-wallpaper／tool-flyer／tool-videoring／tool-gifkit／tool-gifmaker／tool-countdown／tool-poster／tool-cdimg／tool-header／tool-pcwallpaper）へ分離。tool.html は目次ページになり、旧アンカー（tool.html#tool-○○）は <head> の転送スクリプトで新ページへ自動転送する。各ツールページには専用OGPカード（assets/og-card-tool-*.jpg）がある。新規ツール追加時は、個別ページ＋カード＋tool.html の目次カード＋転送マップへの登録が必要。
-- **コレクションの個別リンク化（v28.20）**：用語集38語は専用レンダラ `assets/glossary-article.html?no=N`（glossary-terms.js から描画）で1語ずつ開ける。記者会見11件・図解GIF86点・自作動画117本・4コマ236話・長編マンガ30話は、専用カード画像（assets/<種別>-cards/）＋共有スタブ（assets/<種別>-pages/、記事専用OGP＋本編へ即転送、Pagefind対象外・sitemap未収載）を用意し、各コレクションページの「Xでシェア」はスタブURLを使う。項目が増えたら、カード＋スタブの生成も必要（生成スクリプトはワークスペース側 fukushuto-assets/batch-v2820-collections/build_d.py）。
 
 ## 3. 共通部品の仕組み
 
