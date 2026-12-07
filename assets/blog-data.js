@@ -1,7 +1,7 @@
 /* ブログ記事データ（note用原稿89本）。blog.html から遅延読み込みする。 */
 window.BLOG_ARTICLES = [
  {
-  "id": "blog-1",
+  "id": "blog-1", "genre": "未来",
   "no": 1,
   "title": "副首都って何？ いちばんやさしい基礎編",
   "tags": [
@@ -160,7 +160,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-2",
+  "id": "blog-2", "genre": "未来",
   "no": 2,
   "title": "二重行政って何が無駄なの？ 具体例で見る",
   "tags": [
@@ -364,7 +364,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-3",
+  "id": "blog-3", "genre": "暮らし",
   "no": 3,
   "title": "大阪市は4つの特別区に。区割りと各区の姿",
   "tags": [
@@ -521,7 +521,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-4",
+  "id": "blog-4", "genre": "未来",
   "no": 4,
   "title": "副首都のメリット、4つの視点でまるごと図解",
   "tags": [
@@ -668,7 +668,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-5",
+  "id": "blog-5", "genre": "未来",
   "no": 5,
   "title": "特別区になると何が変わる？ 今との違い総まとめ",
   "tags": [
@@ -803,7 +803,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-6",
+  "id": "blog-6", "genre": "未来",
   "no": 6,
   "title": "変わらないこと11項目、暮らしは今のまま",
   "tags": [
@@ -956,7 +956,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-7",
+  "id": "blog-7", "genre": "未来",
   "no": 7,
   "title": "ロードマップ：住民投票から2031年までの道のり",
   "tags": [
@@ -1111,7 +1111,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-8",
+  "id": "blog-8", "genre": "未来",
   "no": 8,
   "title": "協定書案の中身と、まず押さえる6つの言葉",
   "tags": [
@@ -1294,7 +1294,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-9",
+  "id": "blog-9", "genre": "未来",
   "no": 9,
   "title": "成長の果実はどう返ってくる？ 還元の仕組み",
   "tags": [
@@ -1528,7 +1528,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-10",
+  "id": "blog-10", "genre": "暮らし",
   "no": 10,
   "title": "職員はどうなる？ 行き先・配置・給与のルール",
   "tags": [
@@ -1778,7 +1778,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-11",
+  "id": "blog-11", "genre": "未来",
   "no": 11,
   "title": "ヒストリー前編：都構想が生まれ、最初の住民投票へ",
   "tags": [
@@ -1969,7 +1969,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-12",
+  "id": "blog-12", "genre": "未来",
   "no": 12,
   "title": "ヒストリー後編：2度の否決から3度目の挑戦へ",
   "tags": [
@@ -2197,7 +2197,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-13",
+  "id": "blog-13", "genre": "未来",
   "no": 13,
   "title": "「都構想」から「副首都構想」へ、名前の移り変わり",
   "tags": [
@@ -2378,7 +2378,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-14",
+  "id": "blog-14", "genre": "お金の流れ",
   "no": 14,
   "title": "実績編：ムダを削って暮らしへ回した改革の歩み",
   "tags": [
@@ -2606,7 +2606,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-15",
+  "id": "blog-15", "genre": "未来",
   "no": 15,
   "title": "万博2025の実績：2,902万人が来た大阪の力",
   "tags": [
@@ -2788,7 +2788,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-16",
+  "id": "blog-16", "genre": "検証",
   "no": 16,
   "title": "2回の否決は「大善戦」だった？ 専門家の敗因分析",
   "tags": [
@@ -2979,7 +2979,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-17",
+  "id": "blog-17", "genre": "未来",
   "no": 17,
   "title": "副首都が描く3つのビジョン：成長・教育・安心",
   "tags": [
@@ -3256,7 +3256,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-18",
+  "id": "blog-18", "genre": "暮らし",
   "no": 18,
   "title": "世代で見る副首都：子ども・現役・高齢世代に何が届く",
   "tags": [
@@ -3384,7 +3384,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-19",
+  "id": "blog-19", "genre": "お金の流れ",
   "no": 19,
   "title": "お金の仕組み：試算の前提と75.1％の配分ルール",
   "tags": [
@@ -3616,7 +3616,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-20",
+  "id": "blog-20", "genre": "暮らし",
   "no": 20,
   "title": "施設はなくなる？ プール・水道・財産の行き先",
   "tags": [
@@ -3811,7 +3811,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-21",
+  "id": "blog-21", "genre": "暮らし",
   "no": 21,
   "title": "子育て・学校・福祉はどうなる？ 特別区の設計",
   "tags": [
@@ -4042,7 +4042,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-22",
+  "id": "blog-22", "genre": "暮らし",
   "no": 22,
   "title": "保険料は区でバラバラ？ 介護保険と国保の仕組み",
   "tags": [
@@ -4143,7 +4143,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-23",
+  "id": "blog-23", "genre": "暮らし",
   "no": 23,
   "title": "市営住宅と交通はどうなる？ 家賃と運賃の仕組み",
   "tags": [
@@ -4337,7 +4337,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-24",
+  "id": "blog-24", "genre": "未来",
   "no": 24,
   "title": "選挙と定数：区長も議員も自分たちで選ぶ仕組み",
   "tags": [
@@ -4523,7 +4523,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-25",
+  "id": "blog-25", "genre": "未来",
   "no": 25,
   "title": "投票の公正さは？ 同日実施と投票権の論点整理",
   "tags": [
@@ -4721,7 +4721,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-26",
+  "id": "blog-26", "genre": "未来",
   "no": 26,
   "title": "堺市や周辺の市はどうなる？ 対象は大阪市だけ",
   "tags": [
@@ -4868,7 +4868,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-27",
+  "id": "blog-27", "genre": "未来",
   "no": 27,
   "title": "後戻りできる？ 知事の「3度目はない」と今",
   "tags": [
@@ -5106,7 +5106,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-28",
+  "id": "blog-28", "genre": "検証",
   "no": 28,
   "title": "副首都法への3つの疑問：大阪だけの法律？",
   "tags": [
@@ -5345,7 +5345,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-29",
+  "id": "blog-29", "genre": "暮らし",
   "no": 29,
   "title": "二重行政はもう解消した？ 人に頼る連携の限界",
   "tags": [
@@ -5528,7 +5528,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-30",
+  "id": "blog-30", "genre": "未来",
   "no": 30,
   "title": "「急ぎすぎ？」進め方への6つの批判に答える",
   "tags": [
@@ -5724,7 +5724,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-31",
+  "id": "blog-31", "genre": "検証",
   "no": 31,
   "title": "地域未来戦略があれば副首都は要らない？",
   "tags": [
@@ -5950,7 +5950,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-32",
+  "id": "blog-32", "genre": "検証",
   "no": 32,
   "title": "道州制があれば都構想は要らない？ 段階の違い",
   "tags": [
@@ -6066,7 +6066,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-33",
+  "id": "blog-33", "genre": "検証",
   "no": 33,
   "title": "広域連合や一部事務組合で足りる？ 道具の限界",
   "tags": [
@@ -6230,7 +6230,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-34",
+  "id": "blog-34", "genre": "検証",
   "no": 34,
   "title": "市を残す案は、なぜ動かなかった？ 5つの対案の結末",
   "tags": [
@@ -6452,7 +6452,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-35",
+  "id": "blog-35", "genre": "検証",
   "no": 35,
   "title": "うそ？ほんと？判定所の歩き方 主張46件を事実で確かめる",
   "tags": [
@@ -6685,7 +6685,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-36",
+  "id": "blog-36", "genre": "検証",
   "no": 36,
   "title": "構想「以外」の誤解4件：カジノ・万博・IR・夢洲",
   "tags": [
@@ -6905,7 +6905,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-37",
+  "id": "blog-37", "genre": "暮らし",
   "no": 37,
   "title": "中之島庁舎は、誰が使う？ 本庁舎と24の窓口",
   "tags": [
@@ -7091,7 +7091,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-38",
+  "id": "blog-38", "genre": "暮らし",
   "no": 38,
   "title": "用語集で読む副首都構想 前編 19語をやさしく整理",
   "tags": [
@@ -7233,7 +7233,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-39",
+  "id": "blog-39", "genre": "暮らし",
   "no": 39,
   "title": "用語集で読む副首都構想（後編） 法律とお金の19語",
   "tags": [
@@ -7505,7 +7505,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-40",
+  "id": "blog-40", "genre": "検証",
   "no": 40,
   "title": "一次資料の読み方 報道・公式・議事録を自分でたどる",
   "tags": [
@@ -7663,7 +7663,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-41",
+  "id": "blog-41", "genre": "未来",
   "no": 41,
   "title": "大阪市内で進むプロジェクト8件 開業時期と中身をまとめて整理",
   "tags": [
@@ -7808,7 +7808,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-42",
+  "id": "blog-42", "genre": "未来",
   "no": 42,
   "title": "協定書案が決まった1週間 知事と市長の会見をやさしく整理",
   "tags": [
@@ -8012,7 +8012,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-43",
+  "id": "blog-43", "genre": "未来",
   "no": 43,
   "title": "還元策と投票権、11月30日・12月1日の会見を読む",
   "tags": [
@@ -8217,7 +8217,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-44",
+  "id": "blog-44", "genre": "暮らし",
   "no": 44,
   "title": "家族で話すネタ集 世代ごとに3つ、副首都の話",
   "tags": [
@@ -8418,7 +8418,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-45",
+  "id": "blog-45", "genre": "暮らし",
   "no": 45,
   "title": "4コマ全42話、どこから読む？ 副首都マンガの歩き方",
   "tags": [
@@ -8655,7 +8655,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-46",
+  "id": "blog-46", "genre": "暮らし",
   "no": 46,
   "title": "「まち日記」第1〜10話、あかりとしおりと歩く副首都",
   "tags": [
@@ -8875,7 +8875,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-47",
+  "id": "blog-47", "genre": "暮らし",
   "no": 47,
   "title": "動画43本の案内：テーマ別に選ぶ副首都の入口",
   "tags": [
@@ -9156,7 +9156,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-48",
+  "id": "blog-48", "genre": "暮らし",
   "no": 48,
   "title": "あかりとしおりと、道頓堀家の6人 副首都マンガの人物帖",
   "tags": [
@@ -9325,7 +9325,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-49",
+  "id": "blog-49", "genre": "暮らし",
   "no": 49,
   "title": "大阪観光ガイドの歩き方 367スポットの使い方",
   "tags": [
@@ -9571,7 +9571,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-50",
+  "id": "blog-50", "genre": "暮らし",
   "no": 50,
   "title": "大阪の神社お寺1,440件を巡る楽しみ方",
   "tags": [
@@ -9838,7 +9838,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-51",
+  "id": "blog-51", "genre": "暮らし",
   "no": 51,
   "title": "休憩室の日常マンガと大阪さんぽ動画 全13話・全6回ガイド",
   "tags": [
@@ -10052,7 +10052,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-52",
+  "id": "blog-52", "genre": "暮らし",
   "no": 52,
   "title": "大阪の小ネタ14個と、あかりとしおりの雑談11本",
   "tags": [
@@ -10241,7 +10241,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-53",
+  "id": "blog-53", "genre": "未来",
   "no": 53,
   "title": "大阪ニュース月次まとめ 2026年11〜12月の5本",
   "tags": [
@@ -10426,7 +10426,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-54",
+  "id": "blog-54", "genre": "未来",
   "no": 54,
   "title": "住民投票2回の票差、10,741票と17,167票",
   "tags": [
@@ -10615,7 +10615,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-55",
+  "id": "blog-55", "genre": "検証",
   "no": 55,
   "title": "水道管は古いのに事故が少ない？数字で見る水道",
   "tags": [
@@ -10788,7 +10788,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-56",
+  "id": "blog-56", "genre": "検証",
   "no": 56,
   "title": "4つの特別区を数字で比べる：人口・議員・職員",
   "tags": [
@@ -11019,7 +11019,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-57",
+  "id": "blog-57", "genre": "暮らし",
   "no": 57,
   "title": "24区のデータマップで見る、大阪の街のすがた",
   "tags": [
@@ -11195,7 +11195,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-58",
+  "id": "blog-58", "genre": "お金の流れ",
   "no": 58,
   "title": "12兆6,088億円の財産は、誰のものになる？",
   "tags": [
@@ -11383,7 +11383,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-59",
+  "id": "blog-59", "genre": "お金の流れ",
   "no": 59,
   "title": "大阪市の借金は誰が返す？65%と35%の分け方",
   "tags": [
@@ -11571,7 +11571,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-101",
+  "id": "blog-101", "genre": "暮らし",
   "no": 101,
   "title": "「子どもの未来」はどう変わる？ 学校・給食・学費・相談",
   "tags": [
@@ -11764,7 +11764,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-102",
+  "id": "blog-102", "genre": "暮らし",
   "no": 102,
   "title": "お年寄りと医療 救急・病院・敬老パス・介護・お墓を整理",
   "tags": [
@@ -11982,7 +11982,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-103",
+  "id": "blog-103", "genre": "暮らし",
   "no": 103,
   "title": "引っ越さないのに住所が変わる日。郵便・ごみ・水道はどうなる？",
   "tags": [
@@ -12226,7 +12226,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-104",
+  "id": "blog-104", "genre": "未来",
   "no": 104,
   "title": "「特別区」って、どういう区？",
   "tags": [
@@ -12445,7 +12445,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-105",
+  "id": "blog-105", "genre": "未来",
   "no": 105,
   "title": "「大都市法」って、どんな法律？",
   "tags": [
@@ -12668,7 +12668,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-106",
+  "id": "blog-106", "genre": "未来",
   "no": 106,
   "title": "「法定協議会」って、誰が何を決める場所？",
   "tags": [
@@ -12789,7 +12789,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-107",
+  "id": "blog-107", "genre": "未来",
   "no": 107,
   "title": "「協定書」って、契約書と何が違うの？",
   "tags": [
@@ -12958,7 +12958,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-108",
+  "id": "blog-108", "genre": "お金の流れ",
   "no": 108,
   "title": "「財政調整」って、どういう仕組み？",
   "tags": [
@@ -13103,7 +13103,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-109",
+  "id": "blog-109", "genre": "未来",
   "no": 109,
   "title": "「地域自治区」って、行政区とどう違うの？",
   "tags": [
@@ -13291,7 +13291,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-110",
+  "id": "blog-110", "genre": "暮らし",
   "no": 110,
   "title": "「広域連合」って、4区が一緒にするってこと？",
   "tags": [
@@ -13403,7 +13403,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-111",
+  "id": "blog-111", "genre": "他都市比較",
   "no": 111,
   "title": "「政令指定都市」って、特別区と何が違うの？",
   "tags": [
@@ -13533,7 +13533,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-112",
+  "id": "blog-112", "genre": "暮らし",
   "no": 112,
   "title": "窓口は今の区役所のまま：北区エリアの場合",
   "tags": [
@@ -13654,7 +13654,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-113",
+  "id": "blog-113", "genre": "暮らし",
   "no": 113,
   "title": "窓口は今の区役所のまま：天王寺区エリアの場合",
   "tags": [
@@ -13791,7 +13791,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-114",
+  "id": "blog-114", "genre": "暮らし",
   "no": 114,
   "title": "窓口は今の区役所のまま：淀川区エリアの場合",
   "tags": [
@@ -13924,7 +13924,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-115",
+  "id": "blog-115", "genre": "暮らし",
   "no": 115,
   "title": "窓口は今の区役所のまま：中央区エリアの場合",
   "tags": [
@@ -14060,7 +14060,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-116",
+  "id": "blog-116", "genre": "検証",
   "no": 116,
   "title": "人口2,807,535人って、どう数えた数字？",
   "tags": [
@@ -14165,7 +14165,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-117",
+  "id": "blog-117", "genre": "暮らし",
   "no": 117,
   "title": "4つの層を切り替えるデータマップの使い方：24区の境界と数字",
   "tags": [
@@ -14269,7 +14269,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-118",
+  "id": "blog-118", "genre": "検証",
   "no": 118,
   "title": "判定所を読む①「市がなくなる＝サービスがなくなる」？",
   "tags": [
@@ -14395,7 +14395,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-119",
+  "id": "blog-119", "genre": "お金の流れ",
   "no": 119,
   "title": "判定所を読む②「借金は全部、区が背負う」？",
   "tags": [
@@ -14499,7 +14499,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-120",
+  "id": "blog-120", "genre": "検証",
   "no": 120,
   "title": "判定所を読む③「住所が変わる＝引っ越しが必要」？",
   "tags": [
@@ -14606,7 +14606,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-121",
+  "id": "blog-121", "genre": "検証",
   "no": 121,
   "title": "判定所を読む④「議員が減る＝声が届かなくなる」？",
   "tags": [
@@ -14712,7 +14712,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-122",
+  "id": "blog-122", "genre": "検証",
   "no": 122,
   "title": "判定所を読む⑤「水道料金は上がる」？",
   "tags": [
@@ -14819,7 +14819,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-123",
+  "id": "blog-123", "genre": "検証",
   "no": 123,
   "title": "判定所を読む⑥「プールが減らされる」？",
   "tags": [
@@ -14922,7 +14922,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-124",
+  "id": "blog-124", "genre": "暮らし",
   "no": 124,
   "title": "バーチャル大阪都で十分？ ―「今のままでええ」という方へ",
   "tags": [
@@ -15039,7 +15039,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-60",
+  "id": "blog-60", "genre": "未来",
   "no": 60,
   "title": "特別区の名前は、どうやって決まる？",
   "tags": [
@@ -15159,7 +15159,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-61",
+  "id": "blog-61", "genre": "未来",
   "no": 61,
   "title": "大阪市はいつなくなる？2031年1月1日「設置の日」",
   "tags": [
@@ -15300,7 +15300,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-62",
+  "id": "blog-62", "genre": "未来",
   "no": 62,
   "title": "府と特別区、仕事はどう分ける？事務分担の線引き",
   "tags": [
@@ -15432,7 +15432,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-63",
+  "id": "blog-63", "genre": "未来",
   "no": 63,
   "title": "協定書案が描く「副首都の姿」とは",
   "tags": [
@@ -15622,7 +15622,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-64",
+  "id": "blog-64", "genre": "お金の流れ",
   "no": 64,
   "title": "移行コスト624億円、その中身を読む",
   "tags": [
@@ -15832,7 +15832,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-65",
+  "id": "blog-65", "genre": "未来",
   "no": 65,
   "title": "淀川区という特別区：4区の顔ぶれと窓口",
   "tags": [
@@ -16015,7 +16015,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-66",
+  "id": "blog-66", "genre": "未来",
   "no": 66,
   "title": "北区という特別区：6区の顔ぶれと窓口",
   "tags": [
@@ -16210,7 +16210,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-67",
+  "id": "blog-67", "genre": "暮らし",
   "no": 67,
   "title": "中央区という特別区：7区の顔ぶれと窓口",
   "tags": [
@@ -16381,7 +16381,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-68",
+  "id": "blog-68", "genre": "未来",
   "no": 68,
   "title": "天王寺区という特別区：7区の顔ぶれと窓口",
   "tags": [
@@ -16576,7 +16576,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-69",
+  "id": "blog-69", "genre": "未来",
   "no": 69,
   "title": "「あなたの区」で、自分の街のこれからを見る",
   "tags": [
@@ -16759,7 +16759,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-70",
+  "id": "blog-70", "genre": "暮らし",
   "no": 70,
   "title": "24区さんぽ①淀川区グループ：水都の北を歩く",
   "tags": [
@@ -16937,7 +16937,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-71",
+  "id": "blog-71", "genre": "暮らし",
   "no": 71,
   "title": "24区さんぽ②北区グループ：キタと下町のあいだ",
   "tags": [
@@ -17132,7 +17132,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-72",
+  "id": "blog-72", "genre": "暮らし",
   "no": 72,
   "title": "24区さんぽ③中央区グループ：ミナミとベイエリア",
   "tags": [
@@ -17292,7 +17292,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-73",
+  "id": "blog-73", "genre": "暮らし",
   "no": 73,
   "title": "24区さんぽ④天王寺区グループ：南の歴史と住宅地",
   "tags": [
@@ -17496,7 +17496,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-74",
+  "id": "blog-74", "genre": "未来",
   "no": 74,
   "title": "11月27日「基本的考え方」公表、何が書かれた？",
   "tags": [
@@ -17670,7 +17670,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-75",
+  "id": "blog-75", "genre": "未来",
   "no": 75,
   "title": "知事と市長、同じ問いへの答え方を読み比べる",
   "tags": [
@@ -17836,7 +17836,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-76",
+  "id": "blog-76", "genre": "未来",
   "no": 76,
   "title": "会見に出てくる言葉のミニ辞典",
   "tags": [
@@ -18013,7 +18013,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-77",
+  "id": "blog-77", "genre": "未来",
   "no": 77,
   "title": "記者会見まとめ 2026年12月、月次で追う会見の見取り図",
   "tags": [
@@ -18188,7 +18188,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-78",
+  "id": "blog-78", "genre": "暮らし",
   "no": 78,
   "title": "住民サービスは下がる？特別区のサービス水準",
   "tags": [
@@ -18371,7 +18371,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-79",
+  "id": "blog-79", "genre": "未来",
   "no": 79,
   "title": "2度の否決から3度目へ、何が変わった？",
   "tags": [
@@ -18542,7 +18542,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-80",
+  "id": "blog-80", "genre": "検証",
   "no": 80,
   "title": "「大阪市がなくなる」って、本当なの？",
   "tags": [
@@ -18705,7 +18705,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-81",
+  "id": "blog-81", "genre": "他都市比較",
   "no": 81,
   "title": "「東京の真似？」大阪版特別区と東京23区の違い",
   "tags": [
@@ -18864,7 +18864,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-82",
+  "id": "blog-82", "genre": "未来",
   "no": 82,
   "title": "都構想と副首都、なぜ一緒に問うの？",
   "tags": [
@@ -19023,7 +19023,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-83",
+  "id": "blog-83", "genre": "未来",
   "no": 83,
   "title": "投票所に行ったら何をする？住民投票の1日",
   "tags": [
@@ -19182,7 +19182,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-125",
+  "id": "blog-125", "genre": "暮らし",
   "no": 125,
   "title": "「区役所で全部の手続きはできるの？」の答え",
   "tags": [
@@ -19339,7 +19339,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-126",
+  "id": "blog-126", "genre": "暮らし",
   "no": 126,
   "title": "図書館は隣の区の本も借りられる？",
   "tags": [
@@ -19492,7 +19492,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-127",
+  "id": "blog-127", "genre": "未来",
   "no": 127,
   "title": "特別市を目指せばよかった？残された選択肢",
   "tags": [
@@ -19640,7 +19640,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-128",
+  "id": "blog-128", "genre": "お金の流れ",
   "no": 128,
   "title": "市を4つに分けると、行政コストは増える？",
   "tags": [
@@ -19796,7 +19796,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-129",
+  "id": "blog-129", "genre": "検証",
   "no": 129,
   "title": "副首都法は、大阪に有利にできている？",
   "tags": [
@@ -19957,7 +19957,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-130",
+  "id": "blog-130", "genre": "検証",
   "no": 130,
   "title": "特別区と府で、新しい二重行政は生まれない？",
   "tags": [
@@ -20121,7 +20121,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-131",
+  "id": "blog-131", "genre": "検証",
   "no": 131,
   "title": "新聞はどう報じてきた？報道で見る副首都",
   "tags": [
@@ -20280,7 +20280,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-132",
+  "id": "blog-132", "genre": "未来",
   "no": 132,
   "title": "副首都に名乗りを上げる4道県、指定の行方",
   "tags": [
@@ -20436,7 +20436,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-133",
+  "id": "blog-133", "genre": "暮らし",
   "no": 133,
   "title": "公式アンケート「あなたのもっと！」の使い方",
   "tags": [
@@ -20589,7 +20589,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-134",
+  "id": "blog-134", "genre": "未来",
   "no": 134,
   "title": "森之宮のアリーナ開発、何が決まった？",
   "tags": [
@@ -20778,7 +20778,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-135",
+  "id": "blog-135", "genre": "暮らし",
   "no": 135,
   "title": "協定書案PDFの歩き方：一次資料を自分で読む",
   "tags": [
@@ -20982,7 +20982,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-136",
+  "id": "blog-136", "genre": "暮らし",
   "no": 136,
   "title": "図解GIF 86点、どこから見る？",
   "tags": [
@@ -21154,7 +21154,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-137",
+  "id": "blog-137", "genre": "暮らし",
   "no": 137,
   "title": "「まち日記」第10〜23話、14話の見どころ",
   "tags": [
@@ -21328,7 +21328,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-138",
+  "id": "blog-138", "genre": "暮らし",
   "no": 138,
   "title": "動画44本とショート6本、テーマ別の案内",
   "tags": [
@@ -21520,7 +21520,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-139",
+  "id": "blog-139", "genre": "暮らし",
   "no": 139,
   "title": "家族で話すネタ、全7つの使い方",
   "tags": [
@@ -21724,7 +21724,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-140",
+  "id": "blog-140", "genre": "暮らし",
   "no": 140,
   "title": "観光ガイドで歩く大阪・キタ：中之島から十三まで63件",
   "tags": [
@@ -21893,7 +21893,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-141",
+  "id": "blog-141", "genre": "暮らし",
   "no": 141,
   "title": "観光ガイドで歩く大阪・ミナミ：難波から天王寺まで74件",
   "tags": [
@@ -22071,7 +22071,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-142",
+  "id": "blog-142", "genre": "暮らし",
   "no": 142,
   "title": "観光ガイドで歩く大阪・湾岸：天保山から夢洲まで21件",
   "tags": [
@@ -22233,7 +22233,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-143",
+  "id": "blog-143", "genre": "暮らし",
   "no": 143,
   "title": "観光ガイドで歩く大阪・東部と府内：鶴橋から岸和田・関空まで172件",
   "tags": [
@@ -22402,7 +22402,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-144",
+  "id": "blog-144", "genre": "未来",
   "no": 144,
   "title": "大阪ニュース月次まとめ 2026年12月：12月3日時点の全8件",
   "tags": [
@@ -22570,7 +22570,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-145",
+  "id": "blog-145", "genre": "検証",
   "no": 145,
   "title": "特別区の職員は足りる？報道と試算の数字を分けて読む",
   "tags": [
@@ -22720,7 +22720,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-146",
+  "id": "blog-146", "genre": "未来",
   "no": 146,
   "title": "住民投票まで4か月、これからの予定",
   "tags": [
@@ -22878,7 +22878,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-147",
+  "id": "blog-147", "genre": "暮らし",
   "no": 147,
   "title": "消防は府に一本化。119番と消防署はどうなる？",
   "tags": [
@@ -23029,7 +23029,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-148",
+  "id": "blog-148", "genre": "未来",
   "no": 148,
   "title": "「大阪消防庁」「大阪警視庁」は、何をする組織？",
   "tags": [
@@ -23198,7 +23198,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-149",
+  "id": "blog-149", "genre": "暮らし",
   "no": 149,
   "title": "災害対策本部は4か所だけ？ 南海トラフと備え",
   "tags": [
@@ -23353,7 +23353,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-150",
+  "id": "blog-150", "genre": "お金の流れ",
   "no": 150,
   "title": "副首都の整備に、国費はどれだけかかる？",
   "tags": [
@@ -23510,7 +23510,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-151",
+  "id": "blog-151", "genre": "お金の流れ",
   "no": 151,
   "title": "住民税の金額は変わる？ 特別区の税を整理",
   "tags": [
@@ -23669,7 +23669,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-152",
+  "id": "blog-152", "genre": "未来",
   "no": 152,
   "title": "住民投票で問われるのは、何？ 協定書と副首都指定",
   "tags": [
@@ -23817,7 +23817,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-153",
+  "id": "blog-153", "genre": "未来",
   "no": 153,
   "title": "可決のあとに何が起きる？ 準備期間3年9か月",
   "tags": [
@@ -24000,7 +24000,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-154",
+  "id": "blog-154", "genre": "未来",
   "no": 154,
   "title": "『第1副首都』の『第1』は、順位ではありません",
   "tags": [
@@ -24144,7 +24144,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-155",
+  "id": "blog-155", "genre": "未来",
   "no": 155,
   "title": "なにわ筋線：7.2kmに3,300億円、2031年春へ",
   "tags": [
@@ -24298,7 +24298,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-156",
+  "id": "blog-156", "genre": "未来",
   "no": 156,
   "title": "淀川左岸線2期：4.4kmのトンネルが結ぶもの",
   "tags": [
@@ -24418,7 +24418,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-157",
+  "id": "blog-157", "genre": "未来",
   "no": 157,
   "title": "御堂筋フルモール：100周年の2037年に向けて",
   "tags": [
@@ -24566,7 +24566,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-158",
+  "id": "blog-158", "genre": "未来",
   "no": 158,
   "title": "空飛ぶクルマ：大阪港の離着陸場と、2028年の周遊飛行",
   "tags": [
@@ -24710,7 +24710,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-159",
+  "id": "blog-159", "genre": "未来",
   "no": 159,
   "title": "リニア中央新幹線：新大阪までの開業時期は、まだ未定",
   "tags": [
@@ -24845,7 +24845,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-160",
+  "id": "blog-160", "genre": "未来",
   "no": 160,
   "title": "夢洲は万博で終わらない：第1期・第2期・第3期のまちづくり",
   "tags": [
@@ -24989,7 +24989,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-161",
+  "id": "blog-161", "genre": "暮らし",
   "no": 161,
   "title": "4コマ第43〜55話、13話の見どころをまとめて",
   "tags": [
@@ -25139,7 +25139,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-162",
+  "id": "blog-162", "genre": "暮らし",
   "no": 162,
   "title": "論点チェッカーで、自分の関心から読む7つの入口",
   "tags": [
@@ -25304,7 +25304,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-163",
+  "id": "blog-163", "genre": "暮らし",
   "no": 163,
   "title": "サイトの歩き方：37ページを4つの目的で案内",
   "tags": [
@@ -25481,7 +25481,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-164",
+  "id": "blog-164", "genre": "お金の流れ",
   "no": 164,
   "title": "特集：大阪市を残す場合と、特別区にする場合 ― 財政試算で比べる2つの未来",
   "tags": [
@@ -25623,7 +25623,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-165",
+  "id": "blog-165", "genre": "お金の流れ",
   "no": 165,
   "title": "特集：宝くじの『96億円』は府に奪われるのか ― 固定資産税・法人市民税とあわせて、お金の行き先を確かめる",
   "tags": [
@@ -25752,7 +25752,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-166",
+  "id": "blog-166", "genre": "他都市比較",
   "no": 166,
   "title": "東京23区と大阪の特別区は、何が違う？ ― 現在の数字で比べる",
   "tags": [
@@ -25878,7 +25878,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-167",
+  "id": "blog-167", "genre": "他都市比較",
   "no": 167,
   "title": "「比べてみる」の使い方：6テーマを左右で読む",
   "tags": [
@@ -26076,7 +26076,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-168",
+  "id": "blog-168", "genre": "他都市比較",
   "no": 168,
   "title": "比べてみる①窓口・手続き：変わるのは決める人",
   "tags": [
@@ -26289,7 +26289,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-169",
+  "id": "blog-169", "genre": "他都市比較",
   "no": 169,
   "title": "比べてみる②税金と財政：「今のまま」の側を読む",
   "tags": [
@@ -26505,7 +26505,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-170",
+  "id": "blog-170", "genre": "他都市比較",
   "no": 170,
   "title": "比べてみる③福祉・医療：同じところ、違うところ",
   "tags": [
@@ -26682,7 +26682,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-171",
+  "id": "blog-171", "genre": "他都市比較",
   "no": 171,
   "title": "比べてみる④議員と区長：任命か、選挙か",
   "tags": [
@@ -26907,7 +26907,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-172",
+  "id": "blog-172", "genre": "他都市比較",
   "no": 172,
   "title": "比べてみる⑤広域行政：水道・消防・まちづくり",
   "tags": [
@@ -27165,7 +27165,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-173",
+  "id": "blog-173", "genre": "他都市比較",
   "no": 173,
   "title": "比べてみる⑥まちの将来：10年後を左右に並べる",
   "tags": [
@@ -27336,7 +27336,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-174",
+  "id": "blog-174", "genre": "未来",
   "no": 174,
   "title": "2031年までの道のり：7つの節目と、予定・想定の読み分け",
   "tags": [
@@ -27546,7 +27546,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-175",
+  "id": "blog-175", "genre": "暮らし",
   "no": 175,
   "title": "副首都ラジオ：124本を「聞く」でたどる",
   "tags": [
@@ -27747,7 +27747,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-176",
+  "id": "blog-176", "genre": "暮らし",
   "no": 176,
   "title": "配布用ポスターA案・B案：紙で配る2枚",
   "tags": [
@@ -27951,7 +27951,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-177",
+  "id": "blog-177", "genre": "暮らし",
   "no": 177,
   "title": "聞く・見る・読む：ラジオ・動画・Q&Aの使い分け",
   "tags": [
@@ -28125,7 +28125,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-178",
+  "id": "blog-178", "genre": "未来",
   "no": 178,
   "title": "「大阪都」への名称変更は、どう決まる？",
   "tags": [
@@ -28305,7 +28305,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-179",
+  "id": "blog-179", "genre": "暮らし",
   "no": 179,
   "title": "解説動画84〜91本目：暮らし・制度・お金で選ぶ8本",
   "tags": [
@@ -28497,7 +28497,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-180",
+  "id": "blog-180", "genre": "未来",
   "no": 180,
   "title": "最初の区長・区議会選挙は、どう決まる？",
   "tags": [
@@ -28710,7 +28710,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-181",
+  "id": "blog-181", "genre": "お金の流れ",
   "no": 181,
   "title": "内部の試算と公表資料：数字が違って見えるとき",
   "tags": [
@@ -28872,7 +28872,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-182",
+  "id": "blog-182", "genre": "未来",
   "no": 182,
   "title": "区長と知事の意見が割れたら、どうする？",
   "tags": [
@@ -29061,7 +29061,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-183",
+  "id": "blog-183", "genre": "暮らし",
   "no": 183,
   "title": "総合区は、どうなった？ 今の行政区との違い",
   "tags": [
@@ -29319,7 +29319,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-184",
+  "id": "blog-184", "genre": "暮らし",
   "no": 184,
   "title": "免許証や銀行の住所変更は、自分でするの？",
   "tags": [
@@ -29529,7 +29529,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-185",
+  "id": "blog-185", "genre": "検証",
   "no": 185,
   "title": "副首都は「首都」ではない：名前の誤解をほどく",
   "tags": [
@@ -29742,7 +29742,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-186",
+  "id": "blog-186", "genre": "検証",
   "no": 186,
   "title": "なぜ大阪が選ばれる？ 副首都の指定要件を読む",
   "tags": [
@@ -30006,7 +30006,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-187",
+  "id": "blog-187", "genre": "他都市比較",
   "no": 187,
   "title": "東京一極集中は解消する？「ミニ東京」論をほどく",
   "tags": [
@@ -30219,7 +30219,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-188",
+  "id": "blog-188", "genre": "検証",
   "no": 188,
   "title": "2020年の反対派は、どんな対案を出した？",
   "tags": [
@@ -30417,7 +30417,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-189",
+  "id": "blog-189", "genre": "検証",
   "no": 189,
   "title": "府市一体条例で、二重行政はもう解消した？",
   "tags": [
@@ -30618,7 +30618,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-190",
+  "id": "blog-190", "genre": "お金の流れ",
   "no": 190,
   "title": "特別区の税金は、府内の他の市町村に回る？",
   "tags": [
@@ -30813,7 +30813,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-191",
+  "id": "blog-191", "genre": "暮らし",
   "no": 191,
   "title": "「おさんぽ日記」の寄り道：肉まん・ゆず湯・たい焼き",
   "tags": [
@@ -30984,7 +30984,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-192",
+  "id": "blog-192", "genre": "暮らし",
   "no": 192,
   "title": "「今日のおすすめ神社仏閣」1,440件から一社を選ぶ",
   "tags": [
@@ -31191,7 +31191,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-193",
+  "id": "blog-193", "genre": "暮らし",
   "no": 193,
   "title": "休憩室の遊び：おみくじ・たこ焼き・隠れぐるりん",
   "tags": [
@@ -31377,7 +31377,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-194",
+  "id": "blog-194", "genre": "暮らし",
   "no": 194,
   "title": "休憩室の「今日のひとこと」：10の言葉から1つ引く",
   "tags": [
@@ -31614,7 +31614,7 @@ window.BLOG_ARTICLES = [
   }
  },
  {
-  "id": "blog-195",
+  "id": "blog-195", "genre": "暮らし",
   "no": 195,
   "title": "経路プランで作る、自分だけの大阪さんぽ",
   "tags": [
