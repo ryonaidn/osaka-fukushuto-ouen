@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2900" />
+    <link rel="stylesheet" href="site.css?v=2910" />
       
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -231,7 +231,29 @@
           <button type="button" class="gen-theme" id="taian-view-list" aria-pressed="true">主張から探す（一覧）</button>
           <a class="gen-theme" href="ronten.html" style="text-decoration:none;">論点マップ（テーマ別に見る）</a>
         </div>
-        <div class="tool-block reveal" id="tool-myth">
+        <style>
+.checker-hit { border: 1px solid var(--border, #d6d3d1); border-radius: 12px; padding: 14px 16px; margin: 12px 0; background: var(--surface, #fff); }
+.checker-hit h4 { margin: 0 0 8px; }
+.checker-hit ul { margin: 6px 0 10px; padding-left: 1.2em; }
+#checker-input { width: 100%; box-sizing: border-box; }
+#checker-select { width: 100%; box-sizing: border-box; }
+</style>
+        <div class="tool-block reveal" id="claim-checker">
+          <h3>見た主張を、その場で確かめる <span class="new-badge">新機能</span></h3>
+          <p>SNSや動画などで見た主張の文を貼り付けると、判定所の収録項目（全58件）とQ&amp;A（全108項目）の中から関係するものを探して、判定と根拠をその場で表示します。一覧から選んで確かめることもできます。</p>
+          <p class="note-small">このチェッカーの約束：①数字には基準日を書きます　②試算と実績は区別します　③制度案の説明と、実際の制度は区別します　④公式の資料にもとづく部分と、当サイトの解釈・応援としての主張は分けて書きます。収録データは2026年12月8日現在のものです。</p>
+          <div class="form-row">
+            <label for="checker-input">確かめたい主張の文</label>
+            <textarea id="checker-input" rows="3" placeholder="例：水道は民営化されて、民間の会社に売られるらしい"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="checker-select">または、収録している主張から選ぶ</label>
+            <select id="checker-select"><option value="">（読み込み中）</option></select>
+          </div>
+          <p><button type="button" class="btn" id="checker-run">確かめる</button></p>
+          <div id="checker-results" aria-live="polite"></div>
+        </div>
+<div class="tool-block reveal" id="tool-myth">
           <h3>主張から探す <span class="new-badge">全54件</span></h3>
           <p>SNSなどで見かける主張に、事実で答えるための道具です。相手を言い負かすためではなく、読んだ人が判断できるように、根拠とあわせて短く説明します。よくある主張への説明文・根拠・図解を用意しました。画像カード作りは、この下にあります。</p>
           <p>テーマ別に主張と答えを見渡したいときは → <a href="ronten.html"><strong>論点マップ</strong></a>（全58件をテーマ別に並べています）。気になった主張は「☆ お気に入り」で<a href="memo.html">わたしの投票メモ</a>に残せます。</p>
@@ -1111,7 +1133,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.00</p>
+        <p class="version">バージョン v29.10</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2885,7 +2907,220 @@ document.addEventListener('play', function (e) {
         wire('other-claim-search', 'other-claim-index', 'other-claim-count', 'この区分は全');
       })();
     </script>
-<script src="seasonal.js?v=2900"></script>
-<script src="enhance.js?v=2900"></script>
+<script>
+/* デマ判定チェッカー（バッチ第46弾）：判定所58件＋Q&A108件とのクライアント側照合。
+   照合はキーワード（keys）一致＋本文のバイグラム重なりのスコア方式。
+   データは claim-data.js / qa-data.js を必要なときに読み込む。 */
+(function () {
+  var input = document.getElementById('checker-input');
+  if (!input) return;
+  var select = document.getElementById('checker-select');
+  var runBtn = document.getElementById('checker-run');
+  var results = document.getElementById('checker-results');
+  var claims = null;
+  var qas = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[\s　]/g, '')
+      .replace(/[、。・「」『』（）()【】［］\[\]{}!?！？:：;；\/／〜~ー…]/g, '');
+  }
+  function bigramSet(s) {
+    var r = {};
+    for (var i = 0; i < s.length - 1; i++) r[s.substr(i, 2)] = 1;
+    return r;
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = res;
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  function ensureData() {
+    var jobs = [];
+    if (!claims) {
+      jobs.push(loadScript('claim-data.js?v=2910').then(function () {
+        var d = window.CLAIM_DATA || {};
+        claims = (d.claims || []).concat(d.others || []);
+        claims.forEach(function (c) {
+          c._hay = norm(c.claim + ' ' + c.card + ' ' + (c.points || []).join(' ') + ' ' + (c.keys || ''));
+          c._grams = bigramSet(c._hay);
+          c._nclaim = norm(c.claim);
+        });
+        select.innerHTML = '<option value="">（選ばなくてもOK）</option>' + claims.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.claim) + '</option>';
+        }).join('');
+      }));
+    }
+    if (!qas) {
+      jobs.push(loadScript('qa-data.js?v=2910').then(function () {
+        qas = window.QA_DATA || [];
+        qas.forEach(function (a) {
+          a._hay = norm(a.title + ' ' + (a.catLabel || ''));
+          a._grams = bigramSet(a._hay);
+        });
+      }));
+    }
+    return Promise.all(jobs);
+  }
+  function score(q, qg, hay, grams, keysStr) {
+    var s = 0;
+    if (keysStr) {
+      keysStr.split(/\s+/).forEach(function (k) {
+        var nk = norm(k);
+        if (nk && q.indexOf(nk) >= 0) s += 14;
+      });
+    }
+    var hit = 0, tot = 0, g;
+    for (g in qg) { tot++; if (grams[g]) hit++; }
+    if (tot > 0) s += Math.round(34 * hit / tot);
+    return s;
+  }
+  function claimHtml(c) {
+    var url = 'claim-article.html?id=' + encodeURIComponent(c.id);
+    var h = '<div class="checker-hit">';
+    h += '<h4>主張：「' + esc(c.claim) + '」</h4>';
+    h += '<p><strong>このサイトの判定（要約）：</strong>' + esc(c.card) + '</p>';
+    if (c.points && c.points.length) {
+      h += '<p><strong>根拠の要点（公式資料などにもとづく部分）：</strong></p><ul>';
+      c.points.forEach(function (pt) { h += '<li>' + esc(pt) + '</li>'; });
+      h += '</ul>';
+    }
+    h += '<details><summary>くわしい説明（当サイトの解釈）</summary><p>' + esc(c.reply) + '</p></details>';
+    h += '<p class="note-small">見方の分かれ目：この主張には、制度への不安や評価の違いから賛成できないという見解もあります。判定は「根拠の要点＝公式資料にもとづく部分」と「くわしい説明＝当サイトの解釈」を分けて書いています。数字は各項目に書かれた基準日時点のもので、試算は実績ではありません。</p>';
+    h += '<p>';
+    if (c.qa) h += '<a href="qa-article.html?no=' + esc(String(c.qa).replace('qa-', '')) + '">関連するQ&amp;A</a>　';
+    if (c.video) h += '<a href="video.html#' + esc(c.video.anchor) + '">解説動画で見る</a>　';
+    h += '<a href="' + url + '"><strong>この主張の専用ページ →</strong></a></p>';
+    h += '<p><button type="button" class="btn checker-card-btn" data-cid="' + esc(c.id) + '">結果を画像カードにする</button> <span class="note-small checker-card-status" aria-live="polite"></span></p>';
+    h += '</div>';
+    return h;
+  }
+  function wrapText(x, text, maxW, maxLines) {
+    var lines = [], cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (cur && x.measureText(cur + ch).width > maxW) {
+        lines.push(cur);
+        cur = ch;
+        if (lines.length >= maxLines) return lines;
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    return lines;
+  }
+  function makeCard(c) {
+    var cv = document.createElement('canvas');
+    cv.width = 1200; cv.height = 630;
+    var x = cv.getContext('2d');
+    x.fillStyle = '#fff8ec'; x.fillRect(0, 0, 1200, 630);
+    x.strokeStyle = '#14532d'; x.lineWidth = 10; x.strokeRect(16, 16, 1168, 598);
+    x.fillStyle = '#14532d';
+    x.font = 'bold 40px sans-serif';
+    x.fillText('うそ？ほんと？判定チェッカー', 56, 94);
+    x.font = '24px sans-serif'; x.fillStyle = '#57534e';
+    x.fillText('大阪副首都構想 応援サイト（非公式）', 56, 134);
+    x.fillStyle = '#1c1917';
+    x.font = 'bold 33px sans-serif';
+    var l1 = wrapText(x, '主張：「' + c.claim + '」', 1088, 3);
+    l1.forEach(function (ln, i) { x.fillText(ln, 56, 202 + i * 46); });
+    var y = 202 + l1.length * 46 + 26;
+    x.fillStyle = '#14532d'; x.font = 'bold 28px sans-serif';
+    x.fillText('判定（要約）', 56, y);
+    y += 42;
+    x.fillStyle = '#1c1917'; x.font = '27px sans-serif';
+    wrapText(x, c.card, 1088, 5).forEach(function (ln) { x.fillText(ln, 56, y); y += 40; });
+    x.fillStyle = '#57534e'; x.font = '22px sans-serif';
+    x.fillText('根拠と説明は、判定所の専用ページで読めます（収録データは2026年12月8日現在）', 56, 568);
+    return cv;
+  }
+  function render(matches, qaMatches, near, picked) {
+    var h = '';
+    if (matches.length) {
+      h += '<h4>' + (picked ? '選んだ主張の判定' : '照合結果：関係する主張が ' + matches.length + ' 件見つかりました') + '</h4>';
+      matches.forEach(function (c) { h += claimHtml(c); });
+    } else {
+      h += '<h4>このサイトでは、まだ判定できていない主張です</h4>';
+      h += '<p>判定所の収録項目（全58件）とQ&amp;A（全108項目）の中に、貼り付けられた文と十分に関係する項目が見つかりませんでした。言い回しを短くしたり、キーワード（例：水道、税金、住所）だけでもう一度試してみてください。</p>';
+      if (near && near.length) {
+        h += '<p><strong>近い論点はこちら：</strong></p><ul>';
+        near.forEach(function (c) {
+          h += '<li><a href="claim-article.html?id=' + encodeURIComponent(c.id) + '">「' + esc(c.claim) + '」</a></li>';
+        });
+        h += '</ul>';
+      }
+    }
+    if (qaMatches && qaMatches.length) {
+      h += '<h4>関連するQ&amp;A</h4><ul>';
+      qaMatches.forEach(function (a) {
+        h += '<li><a href="qa-article.html?no=' + a.no + '">' + esc(a.title) + '</a>（' + esc(a.catLabel || '') + '）</li>';
+      });
+      h += '</ul>';
+    }
+    h += '<p class="note-small">照合はキーワードと文の重なりによる簡易な仕組みです。最終的な判断は、各項目の専用ページで根拠の資料そのものを確認してください。収録データは2026年12月8日現在のものです。</p>';
+    results.innerHTML = h;
+    Array.prototype.forEach.call(results.querySelectorAll('.checker-card-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var c = claims.filter(function (x2) { return x2.id === btn.getAttribute('data-cid'); })[0];
+        if (!c) return;
+        var status = btn.parentNode.querySelector('.checker-card-status');
+        var cv = makeCard(c);
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'checker-' + c.id + '.png';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            status.textContent = '画像カードを保存しました。';
+          });
+        } else {
+          status.textContent = 'この環境では画像の保存に対応していません。';
+        }
+      });
+    });
+  }
+  function run() {
+    ensureData().then(function () {
+      var qRaw = (input.value || '').trim();
+      if (!qRaw && select.value) {
+        var picked = claims.filter(function (c) { return c.id === select.value; })[0];
+        if (picked) { render([picked], [], [], true); return; }
+      }
+      if (qRaw.length < 4) {
+        results.innerHTML = '<p class="note-small">確かめたい主張の文を入れてください（4文字以上）。または上のリストから選んでください。</p>';
+        return;
+      }
+      var q = norm(qRaw), qg = bigramSet(q);
+      var scored = claims.map(function (c) {
+        var s = score(q, qg, c._hay, c._grams, c.keys);
+        if (c._nclaim.length >= 8 && q.indexOf(c._nclaim) >= 0) s += 45;
+        return { c: c, s: s };
+      }).sort(function (a, b) { return b.s - a.s; });
+      var matches = scored.filter(function (r) { return r.s >= 16; }).slice(0, 3).map(function (r) { return r.c; });
+      var near = scored.filter(function (r) { return r.s >= 6 && r.s < 16; }).slice(0, 3).map(function (r) { return r.c; });
+      var qaScored = qas.map(function (a) {
+        return { a: a, s: score(q, qg, a._hay, a._grams, '') };
+      }).filter(function (r) { return r.s >= 12; })
+        .sort(function (a, b) { return b.s - a.s; }).slice(0, 3).map(function (r) { return r.a; });
+      render(matches, qaScored, near, false);
+    }).catch(function () {
+      results.innerHTML = '<p class="note-small">データの読み込みに失敗しました。通信環境を確認して、もう一度お試しください。</p>';
+    });
+  }
+  runBtn.addEventListener('click', run);
+  ensureData().catch(function () { /* 初回の読み込み失敗は実行時に再試行する */ });
+})();
+</script>
+<script src="seasonal.js?v=2910"></script>
+<script src="enhance.js?v=2910"></script>
 </body>
 </html>

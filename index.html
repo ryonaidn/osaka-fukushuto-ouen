@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=2900" />
+    <link rel="stylesheet" href="assets/site.css?v=2910" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -220,7 +220,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=2900';
+          s.src = 'assets/search-index-full.js?v=2910';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1049,7 +1049,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月8日 ― v29.00：判定所の残り4件（府議会の議席割合・水道の民営化・ごみ収集の民営化・教員の任命・給与）に解説動画121〜124を追加し、判定所の全58件すべてに解説動画が付きました。あわせて訂正：サイトマップ（contents.html）のQ&A件数表記を実数に合わせ、「107項目」を「108項目」に直しました。</li>
+                                                <li>2026年12月8日 ― v29.10：判定所に「見た主張を、その場で確かめる」チェッカーを追加しました。SNSなどで見た主張の文を貼り付ける（または収録している主張から選ぶ）と、判定所の全58件とQ&A全108項目の中から関係する項目を探して、判定・根拠の要点・くわしい説明をその場で表示します。結果は画像カードにして保存もできます。関係する項目が見つからない場合は「まだ判定できていない主張です」と正直に表示し、近い論点へのリンクを出します。</li>
+<li>2026年12月8日 ― v29.00：判定所の残り4件（府議会の議席割合・水道の民営化・ごみ収集の民営化・教員の任命・給与）に解説動画121〜124を追加し、判定所の全58件すべてに解説動画が付きました。あわせて訂正：サイトマップ（contents.html）のQ&A件数表記を実数に合わせ、「107項目」を「108項目」に直しました。</li>
 <li>2026年12月8日 ― v28.90：解説動画に120本目「財政試算は、都合よく作られたのですか？」を追加しました（判定所「財政試算は、維新に都合よく作られた恣意的なものでは」の解説動画です）。あわせて、用語集に「財政調整」「目的税交付金」の2語を追加しました（ブログ第166回「東京23区と大阪の特別区は、何が違う？」で使った言葉です）。動画は全120本、用語集は全40語、横断検索は全379件になりました。</li>
 <li>2026年12月8日 ― v28.80：訂正：ブログ第166回の出典の段落で、リンクの範囲が広がりすぎて開けない不具合がありました。URLの判定のしかたを直し、参考資料へのリンクが正しく開けるように修正しました（ブログ一覧ページの同じ仕組みも合わせて修正）。あわせて、ブログ一覧で第166回の旧タイトルが残って見える場合があったため、記事データの読み込み方法を見直し、古いデータが表示されず最新の内容が表示されるようにしました。</li>
 <li>2026年12月8日 ― v28.70：トップページに、YouTubeチャンネル「大阪副首都構想 応援（非公式）」へのリンクボタンを追加しました。解説動画やポッドキャストの動画版は、YouTubeでもご覧いただけます。</li>
@@ -1493,7 +1494,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.00</p>
+        <p class="version">バージョン v29.10</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2893,7 +2894,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2900"></script>
-<script src="assets/enhance.js?v=2900"></script>
+<script src="assets/seasonal.js?v=2910"></script>
+<script src="assets/enhance.js?v=2910"></script>
 </body>
 </html>
