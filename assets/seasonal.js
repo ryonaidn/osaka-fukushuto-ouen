@@ -823,6 +823,7 @@
 
     var sec = document.createElement('div');
     sec.className = 'page-share-sec';
+    sec.id = 'page-share';
     var title = document.createElement('p');
     title.className = 'page-share-title';
     title.textContent = 'このページを広める';

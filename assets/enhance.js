@@ -365,32 +365,9 @@
     }).catch(function () {});
   }
 
-  /* ---------------- 7) 共有ボタン（sharer.js、フッター） ---------------- */
-  var SHARE_SKIP_PAGES = ['tool.html'];
-  function initShare() {
-    if (SHARE_SKIP_PAGES.indexOf(page) !== -1) return;
-    var foot = document.querySelector('footer .wrap');
-    if (!foot || foot.querySelector('.page-share-row')) return;
-    var url = location.origin + location.pathname;
-    var title = document.title;
-    var row = document.createElement('div');
-    row.className = 'page-share-row';
-    row.id = 'page-share';
-    row.innerHTML =
-      '<span class="page-share-label"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>このページを広める</span>' +
-      '<button type="button" class="page-share-chip" data-sharer="twitter" data-title="" data-url="" data-hashtags="大阪副首都構想,都構想,大阪">Xで共有</button>' +
-      '<button type="button" class="page-share-chip" data-sharer="line" data-title="" data-url="">LINEで送る</button>' +
-      '<button type="button" class="page-share-chip" data-sharer="facebook" data-url="">Facebookで共有</button>';
-    var chips = row.querySelectorAll('.page-share-chip');
-    chips.forEach(function (c) {
-      c.setAttribute('data-url', url);
-      if (c.hasAttribute('data-title')) c.setAttribute('data-title', title);
-    });
-    foot.insertBefore(row, foot.firstChild);
-    loadScript(base + 'vendor/sharer.min.js').then(function () {
-      if (window.Sharer) window.Sharer.init();
-    }).catch(function () {});
-  }
+  /* ---------------- 7) 共有ボタン ----------------
+     フッターの「このページを広める」は seasonal.js 側の共通実装（.page-share-sec）に一本化したため、
+     ここでは注入しない（二重表示の防止。v27.30で一本化） */
 
   /* ---------------- 8) Service Worker 登録 ---------------- */
   function initSw() {
@@ -407,7 +384,6 @@
     initIcs();
     initAnnotate();
     initLenis();
-    initShare();
     initSw();
   }
   if (document.readyState === 'loading') {

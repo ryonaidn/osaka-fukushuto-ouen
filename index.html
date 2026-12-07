@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=2720" />
+    <link rel="stylesheet" href="assets/site.css?v=2730" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -1020,6 +1020,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.30：ポッドキャストを見やすく整理しました。回の一覧は日付の新しい順（同じ日は夕方・昼・朝の順）に並べ替え、どの回がいつ出たか一目で分かるようにしました。各回に専用ページ（podcast-article）も作り、目次から回ごとのページへ進めます。あわせて、全ページで「このページを広める」が2か所に重なって表示されていたのを、1か所に直しました。</li>
                                                 <li>2026年12月7日 ― v27.20：ポッドキャスト第4回「東京一極集中と税金のゆくえ ― 『都構想』から『副首都構想』へ」（昼11時の回、約12分）を追加しました。きょう初めての昼の回です。</li>
                                                 <li>2026年12月7日 ― v27.10：大阪ニュースに『しまじろうストア ジュンク堂書店 難波店』12月18日オープン（予定）と『OSHMAN'S ルクア イーレ店』12月12日オープン（予定）を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページのニュース帯と全ページのテロップも最新の見出しに差し替えました。</li>
                                                 <li>2026年12月7日 ― v27.00：「あなたの区」に、24行政区ごとの専用ページを作りました。各区の専用ページ（ward-article）では、その区が入る特別区・本庁舎・窓口・住所の変わり方・変わること／変わらないことを、その区だけのページで読めます。「あなたの区」のページは入口として残し、区を選ぶと専用ページへも進めるようにしました。横断検索にも24区分を追加しました（全375件）。</li>
@@ -1446,7 +1447,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.20</p>
+        <p class="version">バージョン v27.30</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2846,7 +2847,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=2720"></script>
-<script src="assets/enhance.js?v=2720"></script>
+<script src="assets/seasonal.js?v=2730"></script>
+<script src="assets/enhance.js?v=2730"></script>
 </body>
 </html>
