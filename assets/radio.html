@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3050" />
+    <link rel="stylesheet" href="site.css?v=3060" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -307,6 +307,41 @@
           </div>
           <ol class="rd-list" id="rd-list"></ol>
         </div>
+      </section>
+<style>
+          .drama-list { display: grid; gap: 14px; }
+          .drama-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+          .drama-item h3 { margin: 0 0 6px; font-size: 1.02rem; }
+          .drama-item p { margin: 0 0 8px; }
+          .drama-item audio { width: 100%; }
+        </style>
+<section id="voice-drama">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">VOICE DRAMA</span>
+          <h2>ボイスドラマ まち日記</h2>
+          <p>長編マンガ「まち日記」の第1〜3話を、音声ドラマにしました。台詞はマンガの台詞そのままに、登場人物ごとに声を割り当てています（あかり＝Nanami、しおり＝Nanami（ピッチを上げて作り分け）、健太＝Keita、ナレーション＝Keita（低め）／いずれも合成音声）。BGMは甘茶の音楽工房の楽曲で、音量は実測で −14 LUFS にそろえています。上の「副首都ラジオ」（聞くQ&amp;A）やポッドキャストとは別のコーナーです。</p>
+        </div>
+        <div class="drama-list reveal">
+          <article class="drama-item">
+            <h3>第1話「幕1枚のモヤモヤ」（約1分15秒）</h3>
+            <p>区役所で「この用紙は市役所で」と言われた、あかりのモヤモヤから始まります。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep1.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「夏休みの探検」</p>
+          </article>
+          <article class="drama-item">
+            <h3>第2話「調べてみたら、もっとモヤモヤ」（約1分5秒）</h3>
+            <p>「二重行政って何？」を調べ始めた、あかりとしおりの会話です。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep2.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「夏休みの探検」</p>
+          </article>
+          <article class="drama-item">
+            <h3>第3話「図書館で調べてみた」（約1分7秒）</h3>
+            <p>図書館で都構想の本を開いた、休みの日のお話です。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep3.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「静寂の星空」</p>
+          </article>
+        </div>
+        <p class="reveal">原作マンガは「<a href="longmanga.html">長編マンガ まち日記</a>」で読めます。第4話以降のドラマ化は、今後の更新で少しずつ追加していきます。</p>
       </section>
 </main>
 <footer>
@@ -702,7 +737,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.50</p>
+        <p class="version">バージョン v30.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1073,7 +1108,7 @@
       })();
 
 </script>
-<script src="seasonal.js?v=3050"></script>
-<script src="enhance.js?v=3050"></script>
+<script src="seasonal.js?v=3060"></script>
+<script src="enhance.js?v=3060"></script>
 </body>
 </html>
