@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2910" />
+    <link rel="stylesheet" href="site.css?v=2920" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -221,6 +221,7 @@
         <a href="#myward">区を選ぶ</a>
         <a href="#myward-card">あなたの区のまとめ</a>
         <a href="#ward-pages">区ごとの専用ページ</a>
+        <a href="#ward-map">24区マップ</a>
       </div>
     </nav>
 
@@ -299,6 +300,33 @@
         <div class="myward-picker">
 <div class="myward-group"><p class="myward-group-name">淀川区（特別区）</p><div class="myward-btns"><a class="myward-btn" href="ward-article.html?ward=konohana">此花区</a><a class="myward-btn" href="ward-article.html?ward=nishiyodogawa">西淀川区</a><a class="myward-btn" href="ward-article.html?ward=yodogawa">淀川区</a><a class="myward-btn" href="ward-article.html?ward=higashiyodogawa">東淀川区</a></div></div><div class="myward-group"><p class="myward-group-name">北区（特別区）</p><div class="myward-btns"><a class="myward-btn" href="ward-article.html?ward=kita">北区</a><a class="myward-btn" href="ward-article.html?ward=miyakojima">都島区</a><a class="myward-btn" href="ward-article.html?ward=fukushima">福島区</a><a class="myward-btn" href="ward-article.html?ward=asahi">旭区</a><a class="myward-btn" href="ward-article.html?ward=joto">城東区</a><a class="myward-btn" href="ward-article.html?ward=tsurumi">鶴見区</a></div></div><div class="myward-group"><p class="myward-group-name">中央区（特別区）</p><div class="myward-btns"><a class="myward-btn" href="ward-article.html?ward=chuo">中央区</a><a class="myward-btn" href="ward-article.html?ward=nishi">西区</a><a class="myward-btn" href="ward-article.html?ward=minato">港区</a><a class="myward-btn" href="ward-article.html?ward=taisho">大正区</a><a class="myward-btn" href="ward-article.html?ward=naniwa">浪速区</a><a class="myward-btn" href="ward-article.html?ward=suminoe">住之江区</a><a class="myward-btn" href="ward-article.html?ward=nishinari">西成区</a></div></div><div class="myward-group"><p class="myward-group-name">天王寺区（特別区）</p><div class="myward-btns"><a class="myward-btn" href="ward-article.html?ward=tennoji">天王寺区</a><a class="myward-btn" href="ward-article.html?ward=higashinari">東成区</a><a class="myward-btn" href="ward-article.html?ward=ikuno">生野区</a><a class="myward-btn" href="ward-article.html?ward=abeno">阿倍野区</a><a class="myward-btn" href="ward-article.html?ward=sumiyoshi">住吉区</a><a class="myward-btn" href="ward-article.html?ward=higashisumiyoshi">東住吉区</a><a class="myward-btn" href="ward-article.html?ward=hirano">平野区</a></div></div>
         </div>
+      </section>
+<style>
+.ward-map-wrap { max-width: 720px; margin: 0 auto; }
+#ward-map-svg { width: 100%; height: auto; display: block; }
+.ward-map-path { stroke: rgba(60, 60, 60, 0.45); stroke-width: 1.2; cursor: pointer; }
+.ward-map-path:hover { stroke: #14532d; stroke-width: 2.4; }
+.ward-map-path.sel { stroke: #14532d; stroke-width: 3.2; }
+.ward-map-path:focus { outline: none; stroke: #14532d; stroke-width: 3; }
+.ward-map-label { font-size: 14px; font-weight: 700; fill: #1c1917; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.ward-map-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.ward-map-chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.ward-map-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(60,60,60,0.4); }
+</style>
+<section id="ward-map">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">地図で選ぶ</span>
+          <h2>24区マップ ― 地図から選ぶ</h2>
+          <p>大阪市24区の地図です。4つの特別区ごとに色分けしています。区を押すと、その区が入る特別区・人口・本庁舎（主たる事務所）・主な見どころが出ます。下の「あなたの区のまとめ」も、選んだ区に合わせて切り替わります。くわしくは各区の専用ページへ。</p>
+        </div>
+        <p class="ward-map-legend"><span class="ward-map-chip"><span class="ward-map-dot" style="background:#a9c46a"></span>淀川区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#6fb98a"></span>北区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8a04c"></span>中央区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8d06a"></span>天王寺区</span></p>
+        <div class="ward-map-wrap">
+          <svg id="ward-map-svg" viewBox="0 0 780 600" role="group" aria-label="大阪市24区の地図（特別区ごとに色分け）"></svg>
+        </div>
+        <div id="ward-map-detail" aria-live="polite">
+          <p class="myward-empty">地図の区を押すと、その区の情報がここに出ます。</p>
+        </div>
+        <p class="note-small">区の境界は © OpenStreetMap contributors のデータをもとに、陸側に切り取って簡略化したものです。人口は住民基本台帳（令和8年9月末現在）です。面積は、区ごとの公式統計で確認できた数値がそろっていないため、この地図では表示していません。</p>
       </section>
 <section id="myward-card">
         <div id="myward-result" aria-live="polite">
@@ -887,7 +915,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.10</p>
+        <p class="version">バージョン v29.20</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2577,7 +2605,73 @@ ctx.fill();
         }
 })();
 </script>
-<script src="seasonal.js?v=2910"></script>
-<script src="enhance.js?v=2910"></script>
+<script src="ward-data.js?v=2920"></script>
+<script src="ward-map-data.js?v=2920"></script>
+<script>
+/* インタラクティブ区マップ（バッチ第46弾）：ward-map-data.js の境界＋ ward-data.js の区情報で描く。
+   区を選ぶと、既存の区ボタン（#myward）と同じ選択が働き、「あなたの区のまとめ」も切り替わる。 */
+(function () {
+  var svg = document.getElementById('ward-map-svg');
+  if (!svg || !window.WARD_MAP || !window.WARD_DATA) return;
+  var detail = document.getElementById('ward-map-detail');
+  var COLORS = { '淀川区': '#a9c46a', '北区': '#6fb98a', '中央区': '#e8a04c', '天王寺区': '#e8d06a' };
+  var NS = 'http://www.w3.org/2000/svg';
+  var byName = {};
+  window.WARD_DATA.forEach(function (w) { byName[w.name] = w; });
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var paths = {};
+  Object.keys(window.WARD_MAP).forEach(function (name) {
+    var m = window.WARD_MAP[name];
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', m.d);
+    p.setAttribute('fill', COLORS[m.special] || '#cccccc');
+    p.setAttribute('class', 'ward-map-path');
+    p.setAttribute('tabindex', '0');
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', name + 'の情報を表示');
+    p.addEventListener('click', function () { select(name); });
+    p.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(name); }
+    });
+    svg.appendChild(p);
+    paths[name] = p;
+    var tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('x', m.label[0]);
+    tx.setAttribute('y', m.label[1]);
+    tx.setAttribute('class', 'ward-map-label');
+    tx.textContent = name.replace(/区$/, '');
+    svg.appendChild(tx);
+  });
+  function select(name) {
+    Object.keys(paths).forEach(function (n) {
+      paths[n].classList.toggle('sel', n === name);
+    });
+    var w = byName[name];
+    if (!w) return;
+    var sp = (window.WARD_SPECIAL || {})[w.special] || {};
+    var h = '<article class="myward-card">';
+    h += '<h3>' + esc(name) + ' ― 特別区「' + esc(w.special) + '」に入ります</h3>';
+    h += '<table class="myward-table"><tbody>';
+    h += '<tr><th>所属する特別区</th><td>' + esc(w.special) + '（人口' + esc(sp.popApprox || w.pop) + '・区議会' + (sp.seats || w.seats) + '人）</td></tr>';
+    h += '<tr><th>' + esc(name) + 'の人口</th><td>' + fmt(w.wpop) + '人（住民基本台帳・令和8年9月末現在）</td></tr>';
+    h += '<tr><th>特別区の本庁舎</th><td>' + esc(w.hall) + '（' + esc(w.hallAddr) + '）</td></tr>';
+    h += '<tr><th>窓口</th><td>今の' + esc(w.office) + 'のまま使えます（最寄り：' + esc(w.station) + '）</td></tr>';
+    if (w.spots && w.spots.length) {
+      h += '<tr><th>主な見どころ</th><td>' + w.spots.map(esc).join('、') + '</td></tr>';
+    }
+    h += '</tbody></table>';
+    h += '<p><a href="ward-article.html?ward=' + esc(w.key) + '"><strong>' + esc(name) + 'の専用ページ →</strong></a></p>';
+    h += '</article>';
+    detail.innerHTML = h;
+    var btn = document.querySelector('button.myward-btn[data-ward="' + name + '"]');
+    if (btn) btn.click();
+  }
+})();
+</script>
+<script src="seasonal.js?v=2920"></script>
+<script src="enhance.js?v=2920"></script>
 </body>
 </html>
