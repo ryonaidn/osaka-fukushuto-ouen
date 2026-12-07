@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2970" />
+    <link rel="stylesheet" href="site.css?v=2980" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -66,6 +66,18 @@
       .gc-chip { border: 1.5px solid var(--green); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-size: .92rem; cursor: pointer; }
       .gc-chip[aria-pressed="true"] { background: var(--green); color: #fff; }
       .gc-chip:focus-visible { outline: 3px solid var(--focus, var(--green)); outline-offset: 2px; }
+.gc-form { margin: 14px 0 4px;}
+.gc-form-label { display: block; font-weight: 800; margin-bottom: 6px;}
+.gc-form-row { display: flex; gap: 8px;}
+.gc-input { flex: 1 1 auto; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 1rem; background: var(--surface); color: var(--ink);}
+.gc-send { flex: none; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 800; background: var(--green); color: #fff; cursor: pointer;}
+.gc-send:focus-visible,.gc-input:focus-visible { outline: 3px solid var(--focus, var(--green)); outline-offset: 2px;}
+.gc-refs { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px;}
+.gc-refs-title { font-weight: 800; margin: 0 0 4px;}
+.gc-refs-kind { font-weight: 700; margin: 6px 0 2px; font-size:.9rem;}
+.gc-refs ul { margin: 0; padding-left: 1.1em;}
+.gc-refs li { margin: 2px 0;}
+.gc-refs a { font-weight: 600;}
     </style>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
 </head>
@@ -225,15 +237,22 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">CHAT</span>
           <h2>ぐるりんに聞く ― チャットで疑問に答えます</h2>
-          <p>当サイトのマスコット「ぐるりん」が、チャットの形で疑問に答えるコーナーです。気になる質問のボタンを押すと、ぐるりんが<strong>収録済みのQ&amp;A（全108項目）の内容をもとに</strong>短く答え、詳しいQ&amp;Aへのリンクを案内します。答えはその場で作っているものではなく、Q&amp;Aに書かれている内容だけを出しているので、正確さが保たれます。</p>
-          <p class="note-small">入力した内容が外部に送信されることはありません（処理はすべて端末の中です）。ここに無い質問は、<a href="qa.html">Q&amp;A（全108項目）</a>で探してみてください。</p>
+          <p>当サイトのマスコット「ぐるりん」が、チャットの形で疑問に答えるコーナーです。<strong>質問を自由に入力すると、サイト内のQ&amp;A（全108項目）・判定所（全58件）・ブログ（全178記事）・動画（全124本）・用語集（全40語）の中から関係する資料を探して案内します</strong>。答えには、必ず「参照した資料」を並べて表示します。サイトの中に答えが見つからないときは、そのことを正直にお伝えして、近い論点を案内します。</p>
+          <p class="note-small">外部のAIサービスは使っていません。入力した内容が外部に送信されることもありません（照合はすべて端末の中です）。うまく見つからないときは、<a href="search.html">サイト内検索</a>や<a href="qa.html">Q&amp;A（全108項目）</a>も試してみてください。</p>
         </div>
         <div class="gc-log" id="gc-log" aria-live="polite">
           <div class="gc-row">
             <img class="gc-ava" src="gururin-mini.png" alt="" width="40" height="42" />
-            <div class="gc-bubble"><p>こんにちは、ぐるりんです。大阪副首都構想について、気になることを聞いてください。下のボタンから質問を選ぶと、Q&amp;Aの内容をもとにお答えします。</p></div>
+            <div class="gc-bubble"><p>こんにちは、ぐるりんです。大阪副首都構想について、気になることを聞いてください。下の入力欄に質問を書くか、質問のボタンを選ぶと、サイトの資料の中から探してお答えします。</p></div>
           </div>
         </div>
+        <form class="gc-form" id="gc-form">
+<label class="gc-form-label" for="gc-input">自由に質問できます（サイトの中から探します）</label>
+<div class="gc-form-row">
+<input class="gc-input" id="gc-input" type="text" placeholder="例：水道料金は上がる？／住所は変わる？／財政試算は信用できる？" autocomplete="off" />
+<button class="gc-send" type="submit">聞く</button>
+</div>
+</form>
         <p class="gc-theme">はじめの一歩</p>
         <div class="gc-chips" role="group" aria-label="はじめの一歩の質問">
           <button type="button" class="gc-chip" data-qa="qa-3" aria-pressed="false">過去2回、住民投票で否決されたのに？</button>
@@ -329,6 +348,164 @@
           });
         })();
         </script>
+<script>
+/* ぐるりん案内（v29.80で格上げ）：自由入力の質問に対して、サイト内の
+横断検索インデックス（Q&A・判定所・ブログ・用語集・区）と動画データから
+関連資料を探して案内する。外部AIは使わず、照合はすべて端末内。
+回答・案内には必ず「参照した資料」を並べる。該当が無ければ正直に出す。 */
+(function () {
+var log = document.getElementById('gc-log');
+var form = document.getElementById('gc-form');
+var input = document.getElementById('gc-input');
+if (!log ||!form ||!input) return;
+var INDEX = null, VIDEOS = null, loading = null;
+function loadScript(src) {
+return new Promise(function (res, rej) {
+var s = document.createElement('script');
+s.src = src; s.onload = res; s.onerror = rej;
+document.head.appendChild(s);
+});
+}
+function ensureData() {
+if (INDEX && VIDEOS) return Promise.resolve();
+if (loading) return loading;
+loading = Promise.all([
+loadScript('search-index-full.js?v=2980').catch(function () {}),
+loadScript('blog-video-data.js?v=2980').catch(function () {})
+]).then(function () {
+INDEX = (window.SEARCH_INDEX_FULL || []).slice();
+VIDEOS = [];
+if (window.BLOG_VIDEOS && window.BLOG_VIDEOS.main) {
+window.BLOG_VIDEOS.main.forEach(function (v, i) {
+VIDEOS.push({ k: 'video', t: v.title, s: v.caption || '', h: 'video.html#video-' + (i + 1)});
+});
+}
+});
+return loading;
+}
+function bubble(text, isUser) {
+var row = document.createElement('div');
+row.className = 'gc-row' + (isUser? ' user': '');
+if (!isUser) {
+var img = document.createElement('img');
+img.className = 'gc-ava'; img.src = 'gururin-mini.png'; img.alt = ''; img.width = 40; img.height = 42;
+row.appendChild(img);
+}
+var b = document.createElement('div');
+b.className = 'gc-bubble';
+var p = document.createElement('p');
+p.textContent = text;
+b.appendChild(p);
+row.appendChild(b);
+return { row: row, bubble: b};
+}
+function norm(s) { return (s || '').replace(/[\s　、。・「」『』（）()\[\]？！?!：:；;／/]/g, '');}
+function bigramSet(s) { var r = {}, i; for (i = 0; i < s.length - 1; i++) r[s.substr(i, 2)] = 1; return r;}
+function queryWords(q) {
+return q.split(/[はがをにへとのではもか、。？！\s「」『』（）]+/).filter(function (w) { return w.length >= 2;});
+}
+function score(e, q, qb, words) {
+var t = norm(e.t), s = norm(e.s || ''), hits = 0, total = 0, k, sc = 0;
+for (k in qb) { total++; if (t.indexOf(k)!== -1) hits += 3; else if (s.indexOf(k)!== -1) hits += 1;}
+if (total) sc += 14 * hits / (3 * total);
+words.forEach(function (w) {
+if (t.indexOf(norm(w))!== -1) sc += 6;
+else if (s.indexOf(norm(w))!== -1) sc += 2;
+});
+return sc;
+}
+var KIND_LABEL = { qa: 'Q&A', claim: '判定所', blog: 'ブログ', video: '動画', term: '用語集', ward: 'あなたの区'};
+var KIND_ORDER = ['qa', 'claim', 'blog', 'video', 'term', 'ward'];
+function refsBlock(ranked, heading, limitPerKind) {
+var wrap = document.createElement('div');
+wrap.className = 'gc-refs';
+var title = document.createElement('p');
+title.className = 'gc-refs-title';
+title.textContent = heading;
+wrap.appendChild(title);
+var byKind = {}, total = 0;
+ranked.forEach(function (r) {
+if (total >= 8) return;
+byKind[r.e.k] = byKind[r.e.k] || [];
+if (byKind[r.e.k].length >= (limitPerKind || 2)) return;
+byKind[r.e.k].push(r.e); total++;
+});
+KIND_ORDER.forEach(function (k) {
+if (!byKind[k]) return;
+var kp = document.createElement('p');
+kp.className = 'gc-refs-kind';
+kp.textContent = '';
+wrap.appendChild(kp);
+var ul = document.createElement('ul');
+byKind[k].forEach(function (e) {
+var li = document.createElement('li');
+var a = document.createElement('a');
+a.href = e.h; a.textContent = e.t;
+li.appendChild(a);
+ul.appendChild(li);
+});
+wrap.appendChild(ul);
+});
+return wrap;
+}
+function rankAll(q) {
+var pool = INDEX.concat(VIDEOS);
+var qb = bigramSet(norm(q)), words = queryWords(q);
+var ranked = pool.map(function (e) { return { e: e, sc: score(e, q, qb, words)};})
+.filter(function (r) { return r.sc > 0;})
+.sort(function (a, b) { return b.sc - a.sc;});
+return ranked;
+}
+function answer(q) {
+ensureData().then(function () {
+var ranked = rankAll(q);
+var best = ranked[0];
+var res;
+if (best && best.sc >= 14 && (best.e.k === 'qa' || best.e.k === 'claim' || best.e.k === 'ward')) {
+res = bubble(best.e.s || best.e.t, false);
+res.bubble.appendChild(refsBlock(ranked, '参照した資料', 2));
+} else if (best && best.sc >= 8) {
+res = bubble('「' + q + '」については、サイトの中に次の資料が見つかりました。内容は各資料で確かめてください。', false);
+res.bubble.appendChild(refsBlock(ranked, '見つかった資料', 2));
+} else {
+res = bubble('ごめんなさい。「' + q + '」への答えは、このサイトの中に見つかりませんでした。言い方を変えるか、下の質問ボタンやサイト内検索も試してみてください。', false);
+var near = ranked.filter(function (r) { return r.sc >= 4;}).slice(0, 3);
+if (near.length) res.bubble.appendChild(refsBlock(near, '近い論点はこちら', 3));
+var a = document.createElement('a');
+a.className = 'gc-link'; a.href = 'search.html';
+a.textContent = 'サイト内検索で探す';
+res.bubble.appendChild(a);
+}
+log.appendChild(res.row);
+res.row.scrollIntoView({ behavior: 'smooth', block: 'nearest'});
+});
+}
+form.addEventListener('submit', function (ev) {
+ev.preventDefault();
+var q = input.value.trim();
+if (!q) return;
+input.value = '';
+log.appendChild(bubble('「' + q + '」', true).row);
+answer(q);
+});
+/* チップの回答にも「関連する資料」を付ける（既存の回答処理の後ろに相乗り） */
+document.querySelectorAll('.gc-chip').forEach(function (chip) {
+chip.addEventListener('click', function () {
+var id = chip.getAttribute('data-qa');
+var q = chip.textContent;
+ensureData().then(function () {
+var ranked = rankAll(q).filter(function (r) { return!(r.e.k === 'qa' && r.e.h.indexOf('#' + id)!== -1 && r.e.h.indexOf('qa-article') === -1);});
+var self = INDEX.filter(function (e) { return e.k === 'qa' && e.h === 'qa-article.html?no=' + id.replace('qa-', '');})[0];
+var list = self? [{ e: self, sc: 999}].concat(ranked): ranked;
+if (!list.length) return;
+var res = bubble('関連する資料もあわせてどうぞ。', false);
+res.bubble.appendChild(refsBlock(list, '関連する資料', 2));
+log.appendChild(res.row);
+});
+});
+});
+})();
+</script>
 
 </main>
 <footer>
@@ -724,7 +901,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v29.70</p>
+        <p class="version">バージョン v29.80</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -803,7 +980,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=2970"></script>
-<script src="enhance.js?v=2970"></script>
+<script src="seasonal.js?v=2980"></script>
+<script src="enhance.js?v=2980"></script>
 </body>
 </html>
