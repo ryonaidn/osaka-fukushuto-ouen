@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3070" />
+    <link rel="stylesheet" href="assets/site.css?v=3080" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3070';
+          s.src = 'assets/search-index-full.js?v=3080';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -746,8 +746,8 @@
           <div class="top-entry-card">
             <h3>🎈 楽しむ</h3>
             <ul>
-              <li><a href="assets/manga.html">4コマ漫画（全237話）</a></li>
-              <li><a href="assets/longmanga.html">長編マンガ（全31話）</a></li>
+              <li><a href="assets/manga.html">4コマ漫画（全238話）</a></li>
+              <li><a href="assets/longmanga.html">長編マンガ（全32話）</a></li>
               <li><a href="assets/quiz.html">クイズ（40問）</a></li>
             </ul>
             <p><a href="assets/contents.html#toc-fun">「楽しむ」のページ全部 →</a></p>
@@ -767,7 +767,7 @@
 <section class="today-osaka reveal" id="today-osaka">
         <div class="today-head">
           <h2>今日の大阪</h2>
-          <p class="today-date">2026年12月7日時点の最新情報と今後の予定を、1面風にまとめました</p>
+          <p class="today-date">2026年12月8日時点の最新情報と今後の予定を、1面風にまとめました</p>
         </div>
         <div class="today-grid">
           <div class="today-col">
@@ -783,9 +783,10 @@
           <div class="today-col">
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
-<li><a href="assets/video.html#video-120">動画120本目「財政試算は、都合よく作られたのですか？」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/glossary-article.html?no=39">用語集に「財政調整」を追加しました</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/glossary-article.html?no=40">用語集に「目的税交付金」を追加しました</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/manga.html#manga-ep238">4コマ漫画 第238話「東京の特別区と、大阪の特別区って、違うん？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/longmanga.html#longmanga-ep32">長編マンガ 第32話「万博が残したもの」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/video.html#video-125">動画125本目「過去2回、住民投票で否決されたのに？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/blog.html#blog-195">ブログ第195回「経路プランで作る、自分だけの大阪さんぽ」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/contents.html">全体目次 →</a></p>
           </div>
@@ -1054,12 +1055,13 @@
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
-        <p class="footer-updated">最終更新：2026年12月7日</p>
+        <p class="footer-updated">最終更新：2026年12月8日</p>
         <p class="footer-subscribe">更新情報を受け取る：<a href="assets/guide.html#subscribe">RSS・メール登録のご案内</a>／<a href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml">RSSフィード</a></p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月8日 ― v30.70：ポッドキャストの配信用RSSフィード（podcast.xml）を公開しました。ポッドキャストアプリに登録すると、新しい回が自動で届きます。全エピソード分を、サイトの音声ファイル（−14 LUFSにそろえたもの）へのリンクつきで収録しています。カバー画像（1400×1400）も用意し、ポッドキャストのページからフィードへ辿れるようにしました。SpotifyやAppleへの番組登録は、フィード公開後に別途行います。</li>
+                                                <li>2026年12月8日 ― v30.80：4コマ漫画第238話「東京の特別区と、大阪の特別区って、違うん？」（qa-108の題材）・長編マンガ第32話「万博が残したもの」・解説動画125本目「過去2回、住民投票で否決されたのに？」（qa-3）・休憩室の日常マンガ第15話「こたつとみかん」を追加しました。4コマ・長編・動画の新しい3件は、コレクションの個別リンク（共有スタブ＋カード画像）も合わせて用意しています。4コマ漫画は全238話、長編マンガは全32話、動画は全125本、日常マンガは全15話になりました。</li>
+<li>2026年12月8日 ― v30.70：ポッドキャストの配信用RSSフィード（podcast.xml）を公開しました。ポッドキャストアプリに登録すると、新しい回が自動で届きます。全エピソード分を、サイトの音声ファイル（−14 LUFSにそろえたもの）へのリンクつきで収録しています。カバー画像（1400×1400）も用意し、ポッドキャストのページからフィードへ辿れるようにしました。SpotifyやAppleへの番組登録は、フィード公開後に別途行います。</li>
 <li>2026年12月8日 ― v30.60：ラジオのページに、新コーナー「ボイスドラマ まち日記」を追加しました。長編マンガ「まち日記」の第1〜3話を、台詞そのままに音声ドラマ化したもので、各話1分あまりです。声は登場人物ごとに割り当て（あかり＝Nanami、しおり＝Nanamiのピッチを上げて作り分け、健太＝Keita、ナレーション＝Keitaの低め）、BGMは甘茶の音楽工房、音量は実測で −14 LUFS にそろえています。ポッドキャストとは別のコーナーとして置きました。</li>
 <li>2026年12月8日 ― v30.50：サイトの集大成として、無料配布のガイドブック「副首都の教科書」（A4判PDF・全37ページ・約750KB）を作り、ライブラリ（保管庫）の印刷物の置き場に置きました。副首都構想とは何か／数字で見る大阪／現在と制度案の比較／Q&A全108項目／判定所 全58件／年表／用語集40語を1冊に編んだもので、内容はサイトに載せているものだけを使っています。各章に出典・基準日を付け、冒頭と末尾に非公式の断り書きを入れました。</li>
 <li>2026年12月8日 ― v30.40：「数字で見る大阪」の数字を、Excel（.xlsx）とCSVでダウンロードできるようにしました。収録は全122行で、各行に出典・基準日と「試算か実績か」の区別を付けています。もとはこのページに載せている数字だけで、新しい数字は足していません。「簡易試算」の行は、公式の試算ではなく当サイトが前提をそろえて計算し直した目安であることも、ファイルとページの両方に明記しました。</li>
@@ -1521,7 +1523,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.70</p>
+        <p class="version">バージョン v30.80</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2921,7 +2923,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3070"></script>
-<script src="assets/enhance.js?v=3070"></script>
+<script src="assets/seasonal.js?v=3080"></script>
+<script src="assets/enhance.js?v=3080"></script>
 </body>
 </html>

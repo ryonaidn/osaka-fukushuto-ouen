@@ -989,6 +989,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kyoin-ninmen-poster.jpg",
    "vtt": "sub-kyoin-ninmen.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-nikai-hiketsu.mp4",
+   "title": "過去2回、住民投票で否決されたのに？（88秒）",
+   "caption": "「過去2回、住民投票で否決されたのに？」への答えです。2015年は賛成694,844票・反対705,585票（差10,741票）、2020年は賛成675,829票・反対692,996票（差17,167票）と、いずれも僅差で否決になりました。今回は、成長ビジョンと「成長の果実を住民サービスへ還元する」仕組みを組み込んだ、新しい設計です。2026年11月には協定書案が法定協議会で決まりました（qa-3の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-nikai-hiketsu-poster.jpg",
+   "vtt": "sub-nikai-hiketsu.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
