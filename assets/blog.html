@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2770" />
+    <link rel="stylesheet" href="site.css?v=2780" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -266,6 +266,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v27.80：ページ下部の「画像の出典・ライセンス」と「更新履歴」を、見出しと開閉ボタンだけが見える小さなアコーディオンにまとめました（最初は閉じた状態で、開くと中身が出ます）。中身は消さず、文字も小さめにしました。これまで更新履歴が畳まれていなかったページでも、同じ形で畳まれるようになりました。</li>
                                                 <li>2026年12月7日 ― v27.70：ポッドキャスト第1回・第2回の音量をそろえ直しました（−19 LUFS台のまま公開されていた分を、他の回と同じ−14 LUFS前後へ正規化しました）。あわせて、ポッドキャストの取り込み台帳を作り、届いた音源と掲載済みの回を照合できるようにしました。今回、新しく届いた未掲載の回はありませんでした。</li>
                                                 <li>2026年12月7日 ― v27.60：SNSで共有したときのリンクカード画像を全面リニューアルしました。全ページに専用デザインのカード（ぐるりん入り）を用意し、ブログ・Q&A・判定所・区・ポッドキャストは記事ごとの専用カードと共有用ページも作りました。あわせて「賛成割合診断」を中立な名称の「あなたの考えチェック」に改名しました（過去の更新履歴の表記は当時のまま残しています）。区ページから「変わらないこと」への案内を大きなボタンにし、「変わらないこと」のページはボタンを開かなくても読めるようにしました。わたしの投票メモのお気に入り一覧からは「外す」ボタンを取り除きました（解除は各ページのお気に入りボタンでできます）。</li>
                                                 <li>2026年12月7日 ― v27.50：動画ページのYouTubeコーナーで、再生できなくなっていたオンライン演説の動画2本を差し替えました。短編は「手つき版」（3分13秒）、1時間版はリメイク版「知ってから、決めよう ― 1時間でわかる！大阪副首都構想」（53分29秒）です。あわせて構造化データ（VideoObject）も新しい動画に合わせました。</li>
@@ -641,7 +642,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.70</p>
+        <p class="version">バージョン v27.80</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1257,8 +1258,8 @@
   }
 })();
 </script>
-<script src="seasonal.js?v=2770"></script>
-<script src="enhance.js?v=2770"></script>
+<script src="seasonal.js?v=2780"></script>
+<script src="enhance.js?v=2780"></script>
 
   <script>
     /* ld-auto: BlogPosting一覧を BLOG_ARTICLES の読み込み後に自動生成 */

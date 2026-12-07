@@ -1852,7 +1852,8 @@
       .tts-btn[aria-pressed="true"] { background: var(--green); color: #fff; }
       .map-wrap { position: relative; }
       .update-history h3 { margin: 14px 0 6px; font-size: 1rem; }
-      .update-history ul { margin: 0; padding-left: 1.3em; line-height: 1.8; }
+      .update-history ul { margin: 0; padding-left: 1.3em; line-height: 1.65; font-size: 0.85rem; }
+      .image-credits.is-open .history-toggle .acc-chevron { transform: rotate(180deg); }
       .src-line { margin: 10px 0 0; }
 
       /* ページ分割（v3.45）：タブごとのページ表示と、トップの公式動画ヒーロー */

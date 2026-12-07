@@ -39,6 +39,9 @@
        再編後のトップナビ＋右上の補助リンクと一致させている。
        v21.60 で全ページ・応援ツールの全項目を載せる形に拡充した。
    24) ダークモード切替ボタン（v26.60、全ページ＝flyer-print は対象外）。
+   25) フッターの出典・更新履歴アコーディオン（v27.80、全ページ＝flyer-print は対象外）。
+       「画像の出典・ライセンス」と「更新履歴」を、見出し＋開閉ボタンだけの
+       形に畳む（既定は閉）。ページ側で既に畳まれている場合は二重処理しない。
        ヘッダーに「ダークモード：オン／オフ」ボタンを差し込む。テーマの
        適用そのものは各ページ <head> の早期スクリプトが html の
        data-theme 属性で行い（未設定時は端末の prefers-color-scheme に
@@ -1639,6 +1642,55 @@
       if (mq.addEventListener) mq.addEventListener('change', onChange);
       else if (mq.addListener) mq.addListener(onChange);
     }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+/* ---------------- 25) フッターの出典・更新履歴アコーディオン（v27.80） ----------------
+   全ページ共通：フッターの「画像の出典・ライセンス」と「更新履歴」を、
+   見出し＋小さな開閉ボタンだけが見える形に畳む（既定は閉じた状態）。
+   ページ側のインラインスクリプトで既に畳まれている更新履歴は二重に処理しない。
+   中身（ul）は削除せず、その場で .acc-panel に包むだけなので、id やリンクは壊れない。 */
+(function () {
+  'use strict';
+  function fold(box, openLabel, closeLabel) {
+    if (!box) return;
+    if (box.querySelector('.history-toggle')) return;
+    var ul = box.querySelector('ul');
+    var h = box.querySelector('h3');
+    if (!ul || !h) return;
+    var panel = document.createElement('div');
+    panel.className = 'acc-panel';
+    ul.parentNode.insertBefore(panel, ul);
+    panel.appendChild(ul);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'history-toggle footer-fold-toggle';
+    btn.innerHTML = '<span class="history-toggle-label">' + openLabel + '</span><span class="acc-chevron" aria-hidden="true">▼</span>';
+    h.insertAdjacentElement('afterend', btn);
+    var label = btn.querySelector('.history-toggle-label');
+    function setOpen(o) {
+      panel.hidden = !o;
+      btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      label.textContent = o ? closeLabel : openLabel;
+      box.classList.toggle('is-open', o);
+    }
+    btn.addEventListener('click', function () { setOpen(panel.hidden); });
+    setOpen(false);
+    if (location.hash) {
+      try {
+        var t = document.querySelector(location.hash);
+        if (t && panel.contains(t)) setOpen(true);
+      } catch (e) {}
+    }
+  }
+  function init() {
+    fold(document.querySelector('.update-history'), '更新履歴を開く', '更新履歴を閉じる');
+    fold(document.querySelector('.image-credits'), '出典を開く', '出典を閉じる');
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
