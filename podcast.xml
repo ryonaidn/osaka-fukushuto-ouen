@@ -96,5 +96,27 @@
       <itunes:duration>9:25</itunes:duration>
       <itunes:episode>7</itunes:episode>
     </item>
+    <item>
+      <title>「大阪市がなくなる」ってどういうこと? — 過去の対案と、決まったあとの話</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=8</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=8</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分27秒。朝に聴くのがおすすめです。
+ミューとハルが、「大阪市がなくなる」というのはどういうことなのかを解説します。大阪市という自治体が廃止されて特別区に作り替えられること、まちそのものはなくならないこと、決まったあと制度上は元に戻す道があること、過去の対案3つ（大阪会議・総合区・おおさか政令市プラン）が実現しなかった経緯、投票用紙の「大阪市廃止」表記や住民投票までのスケジュールについて取り上げています。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-06-3.mp3" length="9086285" type="audio/mpeg"/>
+      <itunes:duration>9:28</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+    </item>
+    <item>
+      <title>副首都って何? 南海トラフが来たらどうなるの? — 災害の備えとしての副首都</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=9</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=9</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分17秒。朝に聴くのがおすすめです。
+ミューとハルが、副首都とは何か、副首都法の正式な名前と目的から、南海トラフ地震のリスクと向き合います。マグニチュード8〜9クラス、30年以内の発生確率70〜80%という政府の評価、リスクがあるからこそ備えを強化する考え方、防災計画の詳細は協定書案の範囲外だという課題、批判の声にも正面から向き合います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-06-4.mp3" length="8920397" type="audio/mpeg"/>
+      <itunes:duration>9:17</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+    </item>
   </channel>
 </rss>

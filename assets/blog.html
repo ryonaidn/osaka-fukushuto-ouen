@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3090" />
+    <link rel="stylesheet" href="site.css?v=3110" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -653,7 +653,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v30.90</p>
+        <p class="version">バージョン v31.10</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1066,10 +1066,10 @@
     apply();
   }
   var s = document.createElement('script');
-  s.src = 'blog-data.js?v=3090';
+  s.src = 'blog-data.js?v=3110';
   s.onload = function () {
     var s2 = document.createElement('script');
-    s2.src = 'blog-audio-data.js?v=3090';
+    s2.src = 'blog-audio-data.js?v=3110';
     s2.onload = s2.onerror = function () { if (window.BLOG_ARTICLES) render(window.BLOG_ARTICLES); };
     document.head.appendChild(s2);
   };
@@ -1156,7 +1156,7 @@
     if (videosLoaded) return;
     videosLoaded = true;
     var s = document.createElement('script');
-    s.src = 'blog-video-data.js?v=3090';
+    s.src = 'blog-video-data.js?v=3110';
     s.onload = function () { if (window.BLOG_VIDEOS) renderVideos(window.BLOG_VIDEOS); };
     s.onerror = function () { if (window.BLOG_VIDEOS) renderVideos(window.BLOG_VIDEOS); };
     document.head.appendChild(s);
@@ -1279,8 +1279,8 @@
   }
 })();
 </script>
-<script src="seasonal.js?v=3090"></script>
-<script src="enhance.js?v=3090"></script>
+<script src="seasonal.js?v=3110"></script>
+<script src="enhance.js?v=3110"></script>
 
   <script>
     /* ld-auto: BlogPosting一覧を BLOG_ARTICLES の読み込み後に自動生成 */
