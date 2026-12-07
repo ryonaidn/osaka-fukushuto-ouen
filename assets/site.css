@@ -1655,6 +1655,11 @@
       .form-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0; }
       .form-row label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; flex: 1 1 220px; }
       .form-row select, .form-row input[type="text"], .form-row input[type="search"] { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-weight: 400; }
+      /* スマホ幅で選択肢の長いセレクトが横にはみ出さないように（v28.00）。PC幅の見た目は変えないため小さい画面だけに適用 */
+      @media (max-width: 640px) {
+        .form-row label { min-width: 0; }
+        .form-row select { max-width: 100%; }
+      }
       .form-row input[type="file"] { font-weight: 400; }
       .form-row textarea { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; font-weight: 400; resize: vertical; width: 100%; box-sizing: border-box; line-height: 1.6; }
       .canvas-preview { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: #fff; }
@@ -3557,8 +3562,8 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
 .pv-point { background: var(--surface-2); border-left: 4px solid var(--green); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; line-height: 1.7; }
 /* 用語のその場説明（タップ／ホバーで表示） */
 .term { border-bottom: 2px dotted var(--green); cursor: help; position: relative; font-weight: 700; }
-.term::after { content: attr(data-def); position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 60; width: max-content; max-width: min(78vw, 320px); background: #1d2417; color: #fff; font-weight: 400; font-size: .85rem; line-height: 1.6; padding: 8px 12px; border-radius: 10px; box-shadow: 0 6px 20px rgba(20,30,10,.3); opacity: 0; pointer-events: none; transition: opacity .15s ease; white-space: normal; }
-.term:hover::after, .term:focus::after { opacity: 1; }
+.term::after { content: attr(data-def); position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 60; width: max-content; max-width: min(78vw, 320px); display: none; background: #1d2417; color: #fff; font-weight: 400; font-size: .85rem; line-height: 1.6; padding: 8px 12px; border-radius: 10px; box-shadow: 0 6px 20px rgba(20,30,10,.3); opacity: 0; pointer-events: none; transition: opacity .15s ease; white-space: normal; }
+.term:hover::after, .term:focus::after { display: block; opacity: 1; }
 
       /* ============================================================
          ダークモード（v26.60）：利用者がヘッダーのボタンで切り替える表示テーマ。

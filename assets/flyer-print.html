@@ -58,6 +58,11 @@
   .small { font-size: 9.5pt; color: #46523c; }
   .unofficial { border-top: 2px solid #00693a; margin-top: 18px; padding-top: 8px; font-size: 9.5pt; color: #46523c; }
   .version { font-size: 8.5pt; color: #8a927e; text-align: right; margin-top: 6px; }
+  /* スマホ幅ではA4プレビューを枠の中で横スクロールできるようにする（v28.00、印刷には影響しない） */
+  @media screen and (max-width: 840px) {
+    .pagedjs_pages { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    .pagedjs_page { margin-left: 0; margin-right: 0; }
+  }
 </style>
 <script src="vendor/paged.polyfill.min.js"></script>
     <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
@@ -139,7 +144,28 @@
   公式サイト「大阪副首都構想、はじまる。」： https://fukushutokoso.oneosaka.jp</p>
 
   <p class="unofficial">このチラシは非公式の応援資料です。大阪維新の会の公式資料ではありません。内容は公式サイト・大阪府・大阪市の公表資料および報道をもとに、個人が応援する立場からまとめたものです。日程には予定・想定を含みます。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
-  <p class="version">バージョン v27.90</p>
+  <p class="version">バージョン v28.00</p>
 </div>
+
+<script>
+  // スマホ幅ではA4プレビューを枠の中で横スクロールできるようにする（v28.00、印刷には影響しない）。
+  // Paged.js が生成する .pagedjs_pages は、ポリフィルのCSS処理で画面用CSSが届かないため、生成後に直接スタイルを当てる。
+  (function () {
+    function fit() {
+      if (!window.matchMedia) return;
+      if (!matchMedia('screen').matches) return;
+      if (!matchMedia('(max-width: 840px)').matches) return;
+      var c = document.querySelector('.pagedjs_pages');
+      if (c) { c.style.overflowX = 'auto'; c.style.webkitOverflowScrolling = 'touch'; }
+    }
+    var n = 0;
+    var t = setInterval(function () {
+      fit();
+      n++;
+      if (document.querySelector('.pagedjs_pages') || n > 30) clearInterval(t);
+    }, 300);
+    window.addEventListener('resize', fit);
+  })();
+</script>
 </body>
 </html>

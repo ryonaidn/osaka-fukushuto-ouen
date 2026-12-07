@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=2790" />
+    <link rel="stylesheet" href="site.css?v=2800" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -417,6 +417,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月7日 ― v28.00：スマートフォンでページが横にはみ出す問題を直しました。全ページを実機幅（360〜390px）で点検し、原因は3つでした。①用語の説明吹き出し（マウスを合わせると出る説明）が、画面の右端近くではみ出していたため、普段は畳んでおき、触れたときだけ出すようにしました。②背景色を選ぶプルダウンが長い選択肢の幅に引っ張られてはみ出していたため、小さい画面では枠内に収まるようにしました。③印刷用チラシのプレビュー（A4判）は、枠の中で横スクロールできるようにしました。パソコン幅の見た目は変わっていません。</li>
                                                 <li>2026年12月7日 ― v27.90：新ページ「このサイトを作った理由」を追加しました。市民が大阪副首都構想を理解できる場をつくること、誇張や誤った情報で判断を誤ってほしくないこと、未来のために行ってほしいことの3つの理由と、運営者（大阪市民の一個人）・出典と訂正の方針・反対の主張も取り上げる姿勢を紹介しています。上部のタブに新しいグループ「このサイトについて」を追加し、全ページから開けるようにしました。</li>
                                                 <li>2026年12月7日 ― v27.80：ページ下部の「画像の出典・ライセンス」と「更新履歴」を、見出しと開閉ボタンだけが見える小さなアコーディオンにまとめました（最初は閉じた状態で、開くと中身が出ます）。中身は消さず、文字も小さめにしました。これまで更新履歴が畳まれていなかったページでも、同じ形で畳まれるようになりました。</li>
                                                 <li>2026年12月7日 ― v27.70：ポッドキャスト第1回・第2回の音量をそろえ直しました（−19 LUFS台のまま公開されていた分を、他の回と同じ−14 LUFS前後へ正規化しました）。あわせて、ポッドキャストの取り込み台帳を作り、届いた音源と掲載済みの回を照合できるようにしました。今回、新しく届いた未掲載の回はありませんでした。</li>
@@ -795,7 +796,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v27.90</p>
+        <p class="version">バージョン v28.00</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -874,7 +875,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=2790"></script>
-<script src="enhance.js?v=2790"></script>
+<script src="seasonal.js?v=2800"></script>
+<script src="enhance.js?v=2800"></script>
 </body>
 </html>
