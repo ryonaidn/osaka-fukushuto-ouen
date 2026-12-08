@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3130" />
+    <link rel="stylesheet" href="assets/site.css?v=3140" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3130';
+          s.src = 'assets/search-index-full.js?v=3140';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1060,6 +1060,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月8日 ― v31.40：ポッドキャスト第12回「万博は大赤字？IRに100億円？ — 副首都の周辺の誤解を、数字で確かめる」（昼11時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.30：ポッドキャスト第11回「広域連合・一部事務組合で十分？ — 共同処理の道具と、司令塔の問題」（昼11時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.20：ポッドキャスト第10回「道州制こそ本筋？ — 特別区の設置と、国の制度論は段階が違う」（昼11時の回、約11分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.10：ポッドキャスト第9回「副首都って何? 南海トラフが来たらどうなるの? — 災害の備えとしての副首都」（朝6時の回、約9分）を追加しました。</li>
@@ -1528,7 +1529,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.30</p>
+        <p class="version">バージョン v31.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2928,7 +2929,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3130"></script>
-<script src="assets/enhance.js?v=3130"></script>
+<script src="assets/seasonal.js?v=3140"></script>
+<script src="assets/enhance.js?v=3140"></script>
 </body>
 </html>

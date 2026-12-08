@@ -140,5 +140,16 @@
       <itunes:duration>9:38</itunes:duration>
       <itunes:episode>11</itunes:episode>
     </item>
+    <item>
+      <title>万博は大赤字？IRに100億円？ — 副首都の周辺の誤解を、数字で確かめる</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=12</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=12</guid>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分22秒。昼に聴くのがおすすめです。
+ミューとハルが、判定所の新区分「副首都構想以外の誤解」から、万博とIR、夢洲のインフラをめぐる四つの誤解を数字で確かめます。運営費と建設費、限度額と実際の支出など、枠組みを分けて見ることが大事だという話です。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-11-3.mp3" length="9953357" type="audio/mpeg"/>
+      <itunes:duration>10:22</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+    </item>
   </channel>
 </rss>
