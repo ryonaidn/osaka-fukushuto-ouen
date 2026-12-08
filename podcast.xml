@@ -129,5 +129,16 @@
       <itunes:duration>10:43</itunes:duration>
       <itunes:episode>10</itunes:episode>
     </item>
+    <item>
+      <title>広域連合・一部事務組合で十分？ — 共同処理の道具と、司令塔の問題</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=11</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=11</guid>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分38秒。昼に聴くのがおすすめです。
+ミューとハルが、「広域連合や一部事務組合で十分では」という声を、応援サイトの判定所をもとに確かめます。共同処理の道具としての広域連合の仕組みと限界、関西広域連合の経緯、特別区の案での使い方を整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-11-2.mp3" length="9251789" type="audio/mpeg"/>
+      <itunes:duration>9:38</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+    </item>
   </channel>
 </rss>
