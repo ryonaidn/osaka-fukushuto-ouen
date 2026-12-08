@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3140" />
+    <link rel="stylesheet" href="assets/site.css?v=3150" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -67,7 +67,7 @@
     <header class="site-header">
       <div class="wrap site-header-inner">
         <a class="site-brand" href="index.html" aria-label="大阪副首都構想 応援サイト トップへ">
-          <img class="site-brand-mark" src="assets/gururin-mini.png" alt="" width="44" height="44" />
+          <img class="site-brand-mark" src="assets/gururin-mini.png" alt="当サイトのマスコット「ぐるりん」" width="44" height="44" />
           <span class="site-brand-text">
             <span class="site-brand-name">大阪副首都構想 応援サイト</span>
             <span class="site-brand-sub">非公式・応援サイト</span>
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3140';
+          s.src = 'assets/search-index-full.js?v=3150';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1060,6 +1060,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月8日 ― v31.50：使い勝手と表示の小さな改善をまとめました。①画像の説明文（alt）を見直し、ヘッダーのロゴや休憩室のキャラクター、スタンプメーカーの絵柄など78件に、内容に合った説明を付けました（装飾だけの画像は対象外です）。②印刷用スタイルを整え、通常ページの印刷ではヘッダーやタブナビ、シェア節、季節の演出などの装飾を落とし、本文とフッター（「非公式」の注記を含む）が残るようにしました。③スマートフォンでは、ヘッダーの切替ボタン（ふりがな／文字を大きく／文字サイズ）とSNSボタンの高さを44px以上にして、押しやすくしました。あわせて、Q&A専用ページの構造化データ（FAQ形式）とフォントの読み込み設定は、既に対応済みであることを確認しました。</li>
                                                 <li>2026年12月8日 ― v31.40：ポッドキャスト第12回「万博は大赤字？IRに100億円？ — 副首都の周辺の誤解を、数字で確かめる」（昼11時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.30：ポッドキャスト第11回「広域連合・一部事務組合で十分？ — 共同処理の道具と、司令塔の問題」（昼11時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.20：ポッドキャスト第10回「道州制こそ本筋？ — 特別区の設置と、国の制度論は段階が違う」（昼11時の回、約11分）を追加しました。</li>
@@ -1529,7 +1530,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.40</p>
+        <p class="version">バージョン v31.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2929,7 +2930,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3140"></script>
-<script src="assets/enhance.js?v=3140"></script>
+<script src="assets/seasonal.js?v=3150"></script>
+<script src="assets/enhance.js?v=3150"></script>
 </body>
 </html>

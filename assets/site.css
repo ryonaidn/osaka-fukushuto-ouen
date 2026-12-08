@@ -860,6 +860,22 @@
         @page { size: A4; margin: 8mm; }
       }
 
+      /* 印刷用（v31.50）：通常ページの印刷では、操作・装飾系（ヘッダー／タブナビ／
+         投票バンド／ニュース帯／検索窓／ページ内目次／シェア節／季節演出／
+         サイドパネル／ポップアップ）を落とし、本文とフッターを残す。
+         フッターには「非公式の応援サイトです。大阪維新の会の公式サイトでは
+         ありません」の注記があるため、印刷でも隠さない。
+         リンク先URLの後付け表示は、読みにくくなるため入れない。 */
+      @media print {
+        .site-header, .topnav, .vote-band, .news-ticker, .site-search-head,
+        .page-toc, #page-share, .page-share-sec,
+        .side-tab-toggle, .side-tab-backdrop, .side-tab-panel,
+        .gururin-spot, #season-fx-toggle, [class*="season-"],
+        .guide-pop, .vm-pop, #site-search-overlay, .tour-start-btn {
+          display: none !important;
+        }
+      }
+
       /* フッター */
       footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); }
       footer .wrap { padding-top: 28px; padding-bottom: 28px; }
@@ -3634,6 +3650,13 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .theme-toggle:hover { border-color: var(--green-d, var(--line)); color: var(--ink); }
       .theme-toggle[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
       @media (max-width: 560px) { .theme-toggle { font-size: 0.7rem; padding: 2px 9px; } }
+      /* タッチターゲット（v31.50）：モバイル幅では、ヘッダーの切替ボタン
+         （ふりがな／文字を大きく／テーマ切替＝.theme-toggle、文字サイズ＝.font-switch）と
+         SNSボタン（.sns-btn）の高さを44px以上にして押しやすくする。
+         現行は 2rem〜2.25rem（32〜36px）。デスクトップ幅の見た目は変えない。 */
+      @media (max-width: 640px) {
+        .theme-toggle, .sns-btn, .font-switch button { min-height: 44px; }
+      }
       /* ダーク時の個別補正（v26.60、全ページ機械監査の結果に基づく）：
          白文字を載せる部品の背景が var(--blue)/var(--green) のままだと、ダークでは
          明るい緑（#7fce4f）に反転して白文字が読めなくなるため、サイト既定の

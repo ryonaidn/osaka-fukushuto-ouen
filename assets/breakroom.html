@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3140" />
+    <link rel="stylesheet" href="site.css?v=3150" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -68,7 +68,7 @@
     <header class="site-header">
       <div class="wrap site-header-inner">
         <a class="site-brand" href="../index.html" aria-label="大阪副首都構想 応援サイト トップへ">
-          <img class="site-brand-mark" src="gururin-mini.png" alt="" width="44" height="44" />
+          <img class="site-brand-mark" src="gururin-mini.png" alt="当サイトのマスコット「ぐるりん」" width="44" height="44" />
           <span class="site-brand-text">
             <span class="site-brand-name">大阪副首都構想 応援サイト</span>
             <span class="site-brand-sub">非公式・応援サイト</span>
@@ -223,9 +223,9 @@
           <div class="break-noren" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="break-entrance-title">休憩室</p>
           <p>いらっしゃい。ここは、真面目な話の合間にひと息つくための小さな小部屋です。あかりとしおりの雑談と、大阪の小ネタと写真でのんびりどうぞ。</p>
-          <div class="break-welcome" aria-hidden="true">
-            <img src="char-akari.jpg" alt="" width="240" height="240" loading="lazy" />
-            <img src="char-shiori.jpg" alt="" width="240" height="240" loading="lazy" />
+          <div class="break-welcome">
+            <img src="char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
+            <img src="char-shiori.jpg" alt="中之島しおりの顔イラスト" width="240" height="240" loading="lazy" />
           </div>
         </div>
         <div class="sec-head reveal">
@@ -262,7 +262,7 @@
           <h4 class="gururin-sec-title">応援おみくじ（1日1回）</h4>
           <p>今日の運勢と応援メッセージ、ラッキー区が出ます。引けるのは1日1回までで、結果はその日ずっと同じです。</p>
           <div class="omikuji-box">
-            <img src="gururin-base.webp" alt="" width="96" height="100" loading="lazy" />
+            <img src="gururin-base.webp" alt="ぐるりん" width="96" height="100" loading="lazy" />
             <div><button type="button" class="gururin-btn" id="omikuji-btn">おみくじを引く</button></div>
             <div class="omikuji-result" id="omikuji-result" hidden>
               <p class="omikuji-fortune" id="omikuji-fortune"></p>
@@ -1170,7 +1170,7 @@
             <li>大阪さんぽ動画（第7回）で使った写真「コリアタウン（生野）」― 撮影：Naokijp／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.40</p>
+        <p class="version">バージョン v31.50</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2606,9 +2606,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3140"></script>
-<script src="enhance.js?v=3140"></script>
-<script src="gururin-room.js?v=3140"></script>
+<script src="seasonal.js?v=3150"></script>
+<script src="enhance.js?v=3150"></script>
+<script src="gururin-room.js?v=3150"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>
