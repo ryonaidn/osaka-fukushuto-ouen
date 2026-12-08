@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3150" />
+    <link rel="stylesheet" href="assets/site.css?v=3160" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3150';
+          s.src = 'assets/search-index-full.js?v=3160';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1055,11 +1055,12 @@
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
-        <p class="footer-updated">最終更新：2026年12月8日</p>
+        <p class="footer-updated">最終更新：2026年12月9日</p>
         <p class="footer-subscribe">更新情報を受け取る：<a href="assets/guide.html#subscribe">RSS・メール登録のご案内</a>／<a href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml">RSSフィード</a></p>
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                <li>2026年12月9日 ― v31.6：外部のAIによる刷新提案から、使い勝手に関わる小さな改善だけを取り入れました。①キーボードで操作するとき、選んでいる場所（フォーカス）がはっきり見えるようにしました（マウスでの見た目は変わりません。ダークモードでも見える色にしています）。②ブログ・Q&A・判定所・ポッドキャスト・用語集・区の個別ページに、パンくずリスト（トップ＞一覧＞記事タイトル）を付けました。③全ページのリンクを点検し、飛び先のないページ内目次が残っていた4ページ（サイトの使い方／ぐるりんに聞く／わたしの投票メモ／チラシ作成機）で、それぞれのページ自身の目次に直しました。</li>
                                                 <li>2026年12月8日 ― v31.5：使い勝手と表示の小さな改善をまとめました。①画像の説明文（alt）を見直し、ヘッダーのロゴや休憩室のキャラクター、スタンプメーカーの絵柄など78件に、内容に合った説明を付けました（装飾だけの画像は対象外です）。②印刷用スタイルを整え、通常ページの印刷ではヘッダーやタブナビ、シェア節、季節の演出などの装飾を落とし、本文とフッター（「非公式」の注記を含む）が残るようにしました。③スマートフォンでは、ヘッダーの切替ボタン（ふりがな／文字を大きく／文字サイズ）とSNSボタンの高さを44px以上にして、押しやすくしました。あわせて、Q&A専用ページの構造化データ（FAQ形式）とフォントの読み込み設定は、既に対応済みであることを確認しました。</li>
                                                 <li>2026年12月8日 ― v31.40：ポッドキャスト第12回「万博は大赤字？IRに100億円？ — 副首都の周辺の誤解を、数字で確かめる」（昼11時の回、約10分）を追加しました。</li>
                                                 <li>2026年12月8日 ― v31.30：ポッドキャスト第11回「広域連合・一部事務組合で十分？ — 共同処理の道具と、司令塔の問題」（昼11時の回、約10分）を追加しました。</li>
@@ -1530,7 +1531,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.5</p>
+        <p class="version">バージョン v31.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2930,7 +2931,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3150"></script>
-<script src="assets/enhance.js?v=3150"></script>
+<script src="assets/seasonal.js?v=3160"></script>
+<script src="assets/enhance.js?v=3160"></script>
 </body>
 </html>

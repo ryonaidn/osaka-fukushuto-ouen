@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3150" />
+    <link rel="stylesheet" href="site.css?v=3160" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -223,6 +223,7 @@
           <h2>うそ？ほんと？判定所</h2>
           <p>判定所の主張を1件ずつ表示する専用ページです。ほかの主張は<a href="taian.html">判定所の目次</a>から探せます。</p>
         </div>
+        <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="bc-sep" aria-hidden="true">＞</span><a href="taian.html">うそ？ほんと？判定所</a><span class="bc-sep" aria-hidden="true">＞</span><span id="breadcrumb-current" aria-current="page"></span></nav>
         <p class="claim-back"><a href="taian.html">← 判定所の目次へ戻る</a></p>
         <div id="article-root"><p>読み込んでいます…</p></div>
         <nav class="claim-prevnext" id="article-prevnext" aria-label="前後の主張"></nav>
@@ -623,7 +624,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.5</p>
+        <p class="version">バージョン v31.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -761,6 +762,17 @@
       sc.textContent = JSON.stringify(ld);
       document.head.appendChild(sc);
     } catch (e) {}
+    try {
+      var bcl = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'トップ', 'item': BASE },
+        { '@type': 'ListItem', 'position': 2, 'name': 'うそ？ほんと？判定所', 'item': BASE + 'assets/taian.html' },
+        { '@type': 'ListItem', 'position': 3, 'name': c.claim, 'item': url }
+      ] };
+      var sc2 = document.createElement('script');
+      sc2.type = 'application/ld+json';
+      sc2.textContent = JSON.stringify(bcl);
+      document.head.appendChild(sc2);
+    } catch (e) {}
   }
   function label(text) {
     var lab = document.createElement('span');
@@ -772,6 +784,9 @@
     var c = entry;
     var url = BASE + 'assets/claim-pages/' + c.id + '.html';
     setMeta(c, url);
+    var bcEl = document.getElementById('breadcrumb-current');
+    if (bcEl) bcEl.textContent = '主張：「' + c.claim + '」';
+
     var isOther = c.id.indexOf('other-') === 0;
     var wrap = document.createElement('article');
     wrap.className = 'claim-article-item';
@@ -914,7 +929,7 @@
   if (!m) { showError('主張の指定がありません。'); return; }
   var id = m[1];
   var s = document.createElement('script');
-  s.src = 'claim-data.js?v=3150';
+  s.src = 'claim-data.js?v=3160';
   s.onload = function () {
     var D = window.CLAIM_DATA;
     if (!D) { showError('判定所データを読み込めませんでした。'); return; }
@@ -929,7 +944,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=3150"></script>
-<script src="enhance.js?v=3150"></script>
+<script src="seasonal.js?v=3160"></script>
+<script src="enhance.js?v=3160"></script>
 </body>
 </html>
