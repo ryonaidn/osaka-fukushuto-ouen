@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3170" />
+    <link rel="stylesheet" href="assets/site.css?v=3180" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3170';
+          s.src = 'assets/search-index-full.js?v=3180';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -746,8 +746,8 @@
           <div class="top-entry-card">
             <h3>🎈 楽しむ</h3>
             <ul>
-              <li><a href="assets/manga.html">4コマ漫画（全238話）</a></li>
-              <li><a href="assets/longmanga.html">長編マンガ（全32話）</a></li>
+              <li><a href="assets/manga.html">4コマ漫画（全239話）</a></li>
+              <li><a href="assets/longmanga.html">長編マンガ（全33話）</a></li>
               <li><a href="assets/quiz.html">クイズ（40問）</a></li>
             </ul>
             <p><a href="assets/contents.html#toc-fun">「楽しむ」のページ全部 →</a></p>
@@ -767,7 +767,7 @@
 <section class="today-osaka reveal" id="today-osaka">
         <div class="today-head">
           <h2>今日の大阪</h2>
-          <p class="today-date">2026年12月8日時点の最新情報と今後の予定を、1面風にまとめました</p>
+          <p class="today-date">2026年12月9日時点の最新情報と今後の予定を、1面風にまとめました</p>
         </div>
         <div class="today-grid">
           <div class="today-col">
@@ -783,9 +783,9 @@
           <div class="today-col">
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
-<li><a href="assets/manga.html#manga-ep238">4コマ漫画 第238話「東京の特別区と、大阪の特別区って、違うん？」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/longmanga.html#longmanga-ep32">長編マンガ 第32話「万博が残したもの」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/video.html#video-125">動画125本目「過去2回、住民投票で否決されたのに？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/manga.html#manga-ep239">4コマ漫画 第239話「連携協約って、『早い・安い・うまい』ん？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/longmanga.html#longmanga-ep33">長編マンガ 第33話「2回の否決は『大善戦』やったん？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/video.html#video-126">動画126本目「なぜ、大阪市民だけが投票できるのですか？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/blog.html#blog-195">ブログ第195回「経路プランで作る、自分だけの大阪さんぽ」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/contents.html">全体目次 →</a></p>
@@ -1060,7 +1060,8 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
-                                                <li>2026年12月9日 ― v31.7：文字まわりを点検しました。本文の行間は、実測で目標どおり（1.82）だったため見た目は変えず、基本指定の値だけそろえました。パソコン・スマホの標準フォントでもきれいに表示されるよう、フォントの指定を整えました。見出しと本文の太さの使い分け・画面の幅・余白・色も、点検の結果もとのままで問題なかったため変えていません。</li>
+                                                <li>2026年12月9日 ― v31.8：4コマ漫画第239話「連携協約って、『早い・安い・うまい』ん？」（qa-105の題材）・長編マンガ第33話「2回の否決は『大善戦』やったん？」・解説動画126本目「なぜ、大阪市民だけが投票できるのですか？」（qa-47）・休憩室の大阪さんぽ動画第8回を追加しました。4コマ・長編・動画の新しい3件は、コレクションの個別リンク（共有スタブ＋カード画像）も合わせて用意しています。4コマ漫画は全239話、長編マンガは全33話、動画は全126本、さんぽ動画は全8回になりました。</li>
+<li>2026年12月9日 ― v31.7：文字まわりを点検しました。本文の行間は、実測で目標どおり（1.82）だったため見た目は変えず、基本指定の値だけそろえました。パソコン・スマホの標準フォントでもきれいに表示されるよう、フォントの指定を整えました。見出しと本文の太さの使い分け・画面の幅・余白・色も、点検の結果もとのままで問題なかったため変えていません。</li>
                                                 <li>2026年12月9日 ― v31.6：外部のAIによる刷新提案から、使い勝手に関わる小さな改善だけを取り入れました。①キーボードで操作するとき、選んでいる場所（フォーカス）がはっきり見えるようにしました（マウスでの見た目は変わりません。ダークモードでも見える色にしています）。②ブログ・Q&A・判定所・ポッドキャスト・用語集・区の個別ページに、パンくずリスト（トップ＞一覧＞記事タイトル）を付けました。③全ページのリンクを点検し、飛び先のないページ内目次が残っていた4ページ（サイトの使い方／ぐるりんに聞く／わたしの投票メモ／チラシ作成機）で、それぞれのページ自身の目次に直しました。</li>
                                                 <li>2026年12月8日 ― v31.5：使い勝手と表示の小さな改善をまとめました。①画像の説明文（alt）を見直し、ヘッダーのロゴや休憩室のキャラクター、スタンプメーカーの絵柄など78件に、内容に合った説明を付けました（装飾だけの画像は対象外です）。②印刷用スタイルを整え、通常ページの印刷ではヘッダーやタブナビ、シェア節、季節の演出などの装飾を落とし、本文とフッター（「非公式」の注記を含む）が残るようにしました。③スマートフォンでは、ヘッダーの切替ボタン（ふりがな／文字を大きく／文字サイズ）とSNSボタンの高さを44px以上にして、押しやすくしました。あわせて、Q&A専用ページの構造化データ（FAQ形式）とフォントの読み込み設定は、既に対応済みであることを確認しました。</li>
                                                 <li>2026年12月8日 ― v31.40：ポッドキャスト第12回「万博は大赤字？IRに100億円？ — 副首都の周辺の誤解を、数字で確かめる」（昼11時の回、約10分）を追加しました。</li>
@@ -1532,7 +1533,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v31.7</p>
+        <p class="version">バージョン v31.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2932,7 +2933,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3170"></script>
-<script src="assets/enhance.js?v=3170"></script>
+<script src="assets/seasonal.js?v=3180"></script>
+<script src="assets/enhance.js?v=3180"></script>
 </body>
 </html>

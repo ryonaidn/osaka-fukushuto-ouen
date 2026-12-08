@@ -997,6 +997,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-nikai-hiketsu-poster.jpg",
    "vtt": "sub-nikai-hiketsu.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-fumin-tohyo.mp4",
+   "title": "なぜ、大阪市民だけが投票できるのですか？（82秒）",
+   "caption": "「なぜ、大阪市民だけが投票できるのですか？」への答えです。問われるのは府全体の制度ではなく「大阪市を廃止して特別区を置くかどうか」で、法律ではその市の住民に問う仕組みです。府全体に関わる副首都構想だからこそ、府民の声を聞く場をどう作るかは今後の論点です（qa-47の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-fumin-tohyo-poster.jpg",
+   "vtt": "sub-fumin-tohyo.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
