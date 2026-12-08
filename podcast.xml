@@ -118,5 +118,16 @@
       <itunes:duration>9:17</itunes:duration>
       <itunes:episode>9</itunes:episode>
     </item>
+    <item>
+      <title>道州制こそ本筋？ — 特別区の設置と、国の制度論は段階が違う</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=10</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=10</guid>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分42秒。昼に聴くのがおすすめです。
+ミューとハルが、「道州制こそ本筋では」という声を、応援サイトの判定所をもとに確かめます。道州制とは何か、2006年の第28次地方制度調査会の答申から20年近く法律になっていない理由、都道府県の再編という国の制度論と、今ある法律で住民投票で決める特別区の設置との違いを整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-11.mp3" length="10288205" type="audio/mpeg"/>
+      <itunes:duration>10:43</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+    </item>
   </channel>
 </rss>
