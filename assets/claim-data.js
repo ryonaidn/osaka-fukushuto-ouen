@@ -1239,6 +1239,11 @@ window.CLAIM_DATA = {
    "gif": {
     "src": "gif-shitei.gif",
     "title": "副首都指定までの国の手続き"
+   },
+   "video": {
+    "title": "副首都の本当の目的は、大阪市廃止なのですか？（103秒）",
+    "poster": "video-mokuteki-haishi-poster.jpg",
+    "anchor": "video-129"
    }
   }
  ],

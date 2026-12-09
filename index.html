@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3800" />
+    <link rel="stylesheet" href="assets/site.css?v=3810" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -204,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3800';
+          s.src = 'assets/search-index-full.js?v=3810';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -464,7 +464,7 @@
           </div>
           <div class="pe-card p6">
             <p class="pe-card-title"><a href="assets/manga.html">🎈 子どもと一緒に学びたい</a></p>
-            <p class="pe-card-text">4コマ漫画（全240話）で、仕組みをやさしくたどれます。親子で読むのにも向いています。</p>
+            <p class="pe-card-text">4コマ漫画（全241話）で、仕組みをやさしくたどれます。親子で読むのにも向いています。</p>
             <p class="pe-card-go"><a href="assets/manga.html">4コマ漫画を読む →</a></p>
             <p class="pe-card-sub"><a href="assets/quiz.html">クイズ（40問）</a>／<a href="assets/breakroom.html#gururin-room">ぐるりんの部屋（おみくじ・ミニゲーム）</a>もどうぞ</p>
           </div>
@@ -806,7 +806,7 @@
         </script>
         <div class="today-head">
           <h2>今日の大阪<span class="sec-en" aria-hidden="true">TODAY</span></h2>
-          <p class="today-date">2026年12月9日時点の最新情報と今後の予定を、1面風にまとめました</p>
+          <p class="today-date">2026年12月10日時点の最新情報と今後の予定を、1面風にまとめました</p>
         </div>
         <div class="today-grid">
           <div class="today-col">
@@ -822,10 +822,10 @@
           <div class="today-col">
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
-<li><a href="assets/manga.html#manga-ep240">4コマ漫画 第240話「4つの特別区の名前、どうやって決まったん？」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/manga.html#longmanga-ep34">長編マンガ 第34話「協定書案って、なんやの？」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/video.html#video-127">動画127本目「効力発生は2031年、遅すぎるのですか？」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/blog.html#blog-196">ブログ第196回「大阪五輪招致は、なぜ実らなかったのか ― 2008年招致と夢洲のその後」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/manga.html#manga-ep241">4コマ漫画 第241話「本当の目的は、大阪市廃止なん？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/manga.html#longmanga-ep35">長編マンガ 第35話「副首都のメリット、4つの視点」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/video.html#video-129">動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/blog.html#blog-198">ブログ第198回「タイムトラベル通信 第1号 ― 過去からの便り、未来への便り」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/contents.html">全体目次 →</a></p>
           </div>
@@ -1057,6 +1057,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.1：4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.0：「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。4つのフェーズ（2027年 住民投票／2027〜2028年 指定申請〜本格始動／2031年 特別区設置／2030年代 その先）のタブを選ぶと、その時期の内容だけが表示されます。最初に表示されるのは「2027年 住民投票」のタブです。年表以外の節は変更ありません。</li>
                                                                                                 <li>2026年12月10日 ― v37.9：「手続きすごろく」を大きくしました。マスを12から23に増やし（2010年の提唱・2度の住民投票・副首都法の国会での審議・指定の申請と国の審査など、道のりの節目を細かくたどれるようにしました）、止まったマスの内容と対応した「○マス進む／戻る」「一回休み」の効果も付けました。あわせて、同じ端末を回して2〜4人で交代で遊べる複数人プレイ（パス＆プレイ）に対応し、ゴールした順に順位が表示されるようにしました。1人プレイもこれまでどおりできます。</li>
                                                                                                 <li>2026年12月10日 ― v37.8：「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。年表を4つのフェーズ（フェーズ1：2027年 住民投票で未来が決まる／フェーズ2：2027〜2028年 指定申請から本格始動へ／フェーズ3：2031年 4つの特別区が始まる／フェーズ4：2030年代 その先の大阪）に分け、フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。最初はすべて開いた状態で表示され、ステップごとの細かい開閉はありません。年表以外の節（4つの特別区・暮らしの場面・その先の風景など）は、これまでどおり開いた表示のままです。</li>
@@ -1163,7 +1164,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.0</p>
+        <p class="version">バージョン v38.1</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2457,7 +2458,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3800"></script>
-<script src="assets/enhance.js?v=3800"></script>
+<script src="assets/seasonal.js?v=3810"></script>
+<script src="assets/enhance.js?v=3810"></script>
 </body>
 </html>

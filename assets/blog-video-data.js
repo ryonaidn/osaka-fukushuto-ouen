@@ -1021,6 +1021,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-renkei-tetsuzuki-poster.jpg",
    "vtt": "sub-renkei-tetsuzuki.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-mokuteki-haishi.mp4",
+   "title": "副首都の本当の目的は、大阪市廃止なのですか？（103秒）",
+   "caption": "「副首都の本当の目的は、大阪市廃止なのですか？」への答えです。特別区が設置されれば大阪市という自治体がなくなるのは事実ですが、それは隠された目的ではなく、公表された提案そのもので、住民投票はその是非を有権者が直接判断する場です。副首都の目的と指定の要件は副首都法の条文に定められており、動機の決めつけではなく法律と協定書案に何が書いてあるかで判断します（claim-60の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-mokuteki-haishi-poster.jpg",
+   "vtt": "sub-mokuteki-haishi.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
