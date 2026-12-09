@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3830" />
+    <link rel="stylesheet" href="assets/site.css?v=3840" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -204,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3830';
+          s.src = 'assets/search-index-full.js?v=3840';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1057,6 +1057,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v38.4：ポッドキャスト第18回「特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか」（朝6時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.3：ポッドキャスト第17回「移行に1,340億円もかかるの？ — コストの疑問に、内訳から答える」（朝6時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.2：ポッドキャスト第16回「「看板の掛け替え」と言われた — 12月8日、3会派の共同会見にどう答える？」（朝6時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.1：4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</li>
@@ -1166,7 +1167,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.3</p>
+        <p class="version">バージョン v38.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2460,7 +2461,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3830"></script>
-<script src="assets/enhance.js?v=3830"></script>
+<script src="assets/seasonal.js?v=3840"></script>
+<script src="assets/enhance.js?v=3840"></script>
 </body>
 </html>

@@ -208,5 +208,16 @@
       <itunes:duration>9:32</itunes:duration>
       <itunes:episode>17</itunes:episode>
     </item>
+    <item>
+      <title>特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=18</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=18</guid>
+      <pubDate>Wed, 09 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分40秒。朝に聴くのがおすすめです。
+ミューとハルが、「特別区の権限は、村以下になるのでは」という疑問に答えます。特別区は原則として市と同じ仕事を担う基礎自治体で、住民票や戸籍、国民健康保険、介護保険、小中学校、ごみの収集など身近な仕事を担うこと、水道・下水道・消防などの広域の仕事は大阪府へ移ること、選挙で選ばれた区長と区議会が区の予算や条例を決められることを整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-06-3.mp3" length="9287117" type="audio/mpeg"/>
+      <itunes:duration>9:40</itunes:duration>
+      <itunes:episode>18</itunes:episode>
+    </item>
   </channel>
 </rss>
