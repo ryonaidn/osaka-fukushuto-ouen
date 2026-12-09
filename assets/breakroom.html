@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3900" />
+    <link rel="stylesheet" href="site.css?v=3910" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -53,6 +53,11 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<style>
+    .break-archive-list { list-style: none; padding: 0; margin: 10px 0; }
+    .break-archive-list li { margin: 4px 0; }
+    .break-archive-item { background: none; border: none; color: var(--link, #1668b4); text-decoration: underline; cursor: pointer; font-size: .95rem; text-align: left; padding: 2px 0; }
+</style>
 </head>
 <body class="page-break">
 
@@ -283,6 +288,8 @@
           <div class="break-chat" id="break-chat" aria-live="polite"></div>
           <button type="button" class="btn btn-primary" id="break-chat-btn" style="margin-top: 14px;">次の雑談を見る</button>
           <div id="break-chat-share"></div>
+          <p style="margin-top:12px;"><button type="button" class="btn btn-ghost" id="break-chat-archive-btn">これまでの雑談を一覧で見る</button></p>
+          <ul class="break-archive-list" id="break-chat-archive" hidden></ul>
         </div>
         <div class="sub-block" id="break-trivia-sec">
           <div class="sub-head">
@@ -292,6 +299,8 @@
           <p class="break-trivia" id="break-trivia"><span class="break-trivia-title">小ネタ</span><span id="break-trivia-text" aria-live="polite">（まだ押されてへんよ）</span></p>
           <button type="button" class="btn btn-primary" id="break-trivia-btn">小ネタを見る</button>
           <div id="break-trivia-share"></div>
+          <p style="margin-top:12px;"><button type="button" class="btn btn-ghost" id="break-trivia-archive-btn">これまでの小ネタを一覧で見る</button></p>
+          <ul class="break-archive-list" id="break-trivia-archive" hidden></ul>
         </div>
         <div class="sub-block" id="break-video-sec">
           <div class="sub-head">
@@ -441,6 +450,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
                                                                                                 <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
                                                                                                 <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
@@ -880,7 +890,7 @@
             <li>大阪さんぽ動画（第8回）で使った写真「でんでんタウン」― 撮影：Clemens Vasters／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.0</p>
+        <p class="version">バージョン v39.1</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1578,6 +1588,23 @@ head.appendChild(wrap);
   next();
   /* シェア用：いま表示している雑談の本文を外へ渡します（v3.74） */
   window.__breakChatText = function () { return currentText; };
+  /* 過去の雑談アーカイブ（v39.1）：題名の一覧から選んで読み返せます */
+  var abtn = document.getElementById('break-chat-archive-btn');
+  var alist = document.getElementById('break-chat-archive');
+  if (abtn && alist) {
+    abtn.textContent = 'これまでの雑談を一覧で見る（全' + TALKS.length + '本）';
+    TALKS.forEach(function (tk, i) {
+      var li = document.createElement('li');
+      var bt = document.createElement('button');
+      bt.type = 'button';
+      bt.className = 'break-archive-item';
+      bt.textContent = tk.topic;
+      bt.addEventListener('click', function () { last = i; render(TALKS[i]); alist.hidden = true; box.scrollIntoView({ block: 'start' }); });
+      li.appendChild(bt);
+      alist.appendChild(li);
+    });
+    abtn.addEventListener('click', function () { alist.hidden = !alist.hidden; });
+  }
 })();
 </script>
 <script>
@@ -1615,6 +1642,23 @@ head.appendChild(wrap);
   });
   /* シェア用：いま表示している小ネタを外へ渡します（v3.74） */
   window.__breakTriviaText = function () { return currentNote; };
+  /* 過去の小ネタアーカイブ（v39.1）：一覧から選んで読み返せます */
+  var tbtn = document.getElementById('break-trivia-archive-btn');
+  var tlist = document.getElementById('break-trivia-archive');
+  if (tbtn && tlist) {
+    tbtn.textContent = 'これまでの小ネタを一覧で見る（全' + NOTES.length + '件）';
+    NOTES.forEach(function (nt, i) {
+      var li = document.createElement('li');
+      var bt = document.createElement('button');
+      bt.type = 'button';
+      bt.className = 'break-archive-item';
+      bt.textContent = nt.length > 34 ? nt.slice(0, 34) + '…' : nt;
+      bt.addEventListener('click', function () { last = i; currentNote = NOTES[i]; box.textContent = NOTES[i]; tlist.hidden = true; });
+      li.appendChild(bt);
+      tlist.appendChild(li);
+    });
+    tbtn.addEventListener('click', function () { tlist.hidden = !tlist.hidden; });
+  }
 })();
 </script>
 <script>
@@ -2222,9 +2266,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3900"></script>
-<script src="enhance.js?v=3900"></script>
-<script src="gururin-room.js?v=3900"></script>
+<script src="seasonal.js?v=3910"></script>
+<script src="enhance.js?v=3910"></script>
+<script src="gururin-room.js?v=3910"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>

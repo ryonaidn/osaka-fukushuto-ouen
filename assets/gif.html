@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3900" />
+    <link rel="stylesheet" href="site.css?v=3910" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -53,6 +53,11 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<style>
+    .gif-theme-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .gif-chip { border: 1px solid var(--line, #cfd8cf); background: var(--card, #fff); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+    .gif-chip[aria-pressed="true"] { background: #0f5132; color: #fff; border-color: #0f5132; }
+</style>
 </head>
 <body>
 
@@ -171,10 +176,18 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">GIF</span>
           <h2>図解GIF ― 動く図解でわかる大阪副首都構想</h2>
-          <p>サイトで使っている図解GIF（全87点）を集めました。サムネイルからその場で見られて、ダウンロードもできます。出典・ライセンスはページ末尾にまとめています。</p>
+          <p>サイトで使っている図解GIF（全87点）を集めました。テーマのボタンを押すと、そのテーマの図解だけが表示されます。サムネイルからその場で見られて、ダウンロードもできます。出典・ライセンスはページ末尾にまとめています。</p>
         </div>
 
 <h4 class="lib-cat">図解GIF（全87点）</h4>
+<div class="gif-theme-chips" id="gif-theme-chips" role="group" aria-label="テーマで絞り込む" style="display:none;">
+<button type="button" class="gif-chip" data-gif-theme="system" aria-pressed="true">制度の仕組み（29点）</button>
+<button type="button" class="gif-chip" data-gif-theme="money" aria-pressed="false">お金と財政（14点）</button>
+<button type="button" class="gif-chip" data-gif-theme="life" aria-pressed="false">暮らしとサービス（11点）</button>
+<button type="button" class="gif-chip" data-gif-theme="vote" aria-pressed="false">投票と決め方（11点）</button>
+<button type="button" class="gif-chip" data-gif-theme="taian" aria-pressed="false">対案・誤解への答え（14点）</button>
+<button type="button" class="gif-chip" data-gif-theme="mirai" aria-pressed="false">メリットと将来（8点）</button>
+</div>
           <div class="lib-grid">
             <div class="lib-item" id="gif-gif-vote-step1"><img src="gif-vote-step1.gif" alt="図解アニメーション：ステップ1 入場券が届く" loading="lazy" /><div class="lib-meta"><strong>ステップ1　入場券が届く</strong><a class="lib-dl" href="gif-vote-step1.gif" download>ダウンロード</a><a class="share-btn x lib-share" href="https://twitter.com/intent/tweet?text=%E5%9B%B3%E8%A7%A3GIF%E3%81%A7%E5%88%86%E3%81%8B%E3%82%8B%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%F0%9F%8E%9E%EF%B8%8F%0A%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%A7%E5%9B%B3%E8%A7%A3GIF%E3%82%92%E5%85%AC%E9%96%8B%E4%B8%AD%EF%BC%81%0A%E3%80%8C%E3%82%B9%E3%83%86%E3%83%83%E3%83%971%E3%80%80%E5%85%A5%E5%A0%B4%E5%88%B8%E3%81%8C%E5%B1%8A%E3%81%8F%E3%80%8D%0AGIF%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89%F0%9F%91%87%0Ahttps%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fgif-pages%2Fgif-vote-step1.html%0A%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg><span>Xでシェア</span></a></div></div>
             <div class="lib-item" id="gif-gif-vote-step2"><img src="gif-vote-step2.gif" alt="図解アニメーション：ステップ2 投票所へ行く" loading="lazy" /><div class="lib-meta"><strong>ステップ2　投票所へ行く</strong><a class="lib-dl" href="gif-vote-step2.gif" download>ダウンロード</a><a class="share-btn x lib-share" href="https://twitter.com/intent/tweet?text=%E5%9B%B3%E8%A7%A3GIF%E3%81%A7%E5%88%86%E3%81%8B%E3%82%8B%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%F0%9F%8E%9E%EF%B8%8F%0A%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%A7%E5%9B%B3%E8%A7%A3GIF%E3%82%92%E5%85%AC%E9%96%8B%E4%B8%AD%EF%BC%81%0A%E3%80%8C%E3%82%B9%E3%83%86%E3%83%83%E3%83%972%E3%80%80%E6%8A%95%E7%A5%A8%E6%89%80%E3%81%B8%E8%A1%8C%E3%81%8F%E3%80%8D%0AGIF%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89%F0%9F%91%87%0Ahttps%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fgif-pages%2Fgif-vote-step2.html%0A%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg><span>Xでシェア</span></a></div></div>
@@ -280,6 +293,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
                                                                                                 <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
                                                                                                 <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
@@ -393,7 +407,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.0</p>
+        <p class="version">バージョン v39.1</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1625,8 +1639,30 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3900"></script>
-<script src="enhance.js?v=3900"></script>
+
+<script>
+/* 図解GIFのテーマ別タブ（v39.1）：JSが有効なときだけ絞り込み、無効なときは全点がそのまま見られます */
+(function () {
+  var MAP = {"gif-kuwari": "system", "gif-nijyu-vs-seiri": "system", "gif-futatsu-michi": "system", "gif-two-routes": "system", "gif-renkei-mondai": "system", "gif-shitei": "system", "gif-fukushuto-toha": "system", "gif-osakato": "system", "gif-meisho": "system", "gif-kucho": "system", "gif-koiki": "system", "gif-honchosha": "system", "gif-honchosha-2": "system", "gif-shuhen": "system", "gif-shuhenshi": "system", "gif-tokyo-mane": "system", "gif-tokyo-hikaku": "system", "gif-kenhikaku": "system", "gif-doshusei": "system", "gif-hito-shikumi": "system", "gif-virtual-to": "system", "gif-tokku": "system", "gif-contrast": "system", "gif-tsuyomi": "system", "gif-sakai": "system", "gif-shokuin-haichi": "system", "gif-giin-teisu": "system", "gif-shokuin-fusoku": "system", "gif-jimin": "system", "gif-zaisei-flow": "money", "gif-zaisei-chosei": "money", "gif-kangen": "money", "gif-zaisan": "money", "gif-zaigen": "money", "gif-ir-shunyu": "money", "gif-ir-nyukin": "money", "gif-kokuhi": "money", "gif-iko-cost": "money", "gif-cost-2020": "money", "gif-blackbox": "money", "gif-expo-shushi": "money", "gif-ir-tochi": "money", "gif-yumeshima-infra": "money", "gif-jusho": "life", "gif-madoguchi": "life", "gif-shisetsu": "life", "gif-suido": "life", "gif-pool": "life", "gif-jutaku": "life", "gif-hokensho": "life", "gif-hokenryou": "life", "gif-toshokan": "life", "gif-shogakko": "life", "gif-metro": "life", "gif-vote-step1": "vote", "gif-vote-step2": "vote", "gif-vote-step3": "vote", "gif-vote-step5": "vote", "gif-roadmap": "vote", "gif-vote-vs-election": "vote", "gif-dojitsu": "vote", "gif-undo-kisei": "vote", "gif-yakusoku": "vote", "gif-no-return": "vote", "gif-touhyoken": "vote", "gif-osakakaigi": "taian", "gif-osaka-kaigi": "taian", "gif-sogoku": "taian", "gif-seireishi-plan": "taian", "gif-tokubetsushi": "taian", "gif-taian-2020": "taian", "gif-chiiki-mondai": "taian", "gif-koiki-rengo": "taian", "gif-innovation": "taian", "gif-qa": "taian", "gif-ir-taisaku": "taian", "gif-hodo-koshiki": "taian", "gif-ichiji-shiryo": "taian", "gif-kyotei-gijiroku": "taian", "gif-merit-kuni": "mirai", "gif-merit-osaka": "mirai", "gif-merit-kurashi": "mirai", "gif-merit-mirai": "mirai", "gif-sedai": "mirai", "gif-bousai": "mirai", "gif-machi": "mirai", "gif-jisseki": "mirai"};
+  var box = document.getElementById('gif-theme-chips');
+  if (!box) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.lib-item[id^="gif-gif-"]'));
+  items.forEach(function (it) {
+    var key = it.id.replace('gif-', '');
+    if (MAP[key]) it.setAttribute('data-gif-theme', MAP[key]);
+  });
+  var chips = Array.prototype.slice.call(box.querySelectorAll('.gif-chip'));
+  function select(tid) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-gif-theme') === tid ? 'true' : 'false'); });
+    items.forEach(function (it) { it.style.display = (it.getAttribute('data-gif-theme') === tid) ? '' : 'none'; });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { select(c.getAttribute('data-gif-theme')); }); });
+  box.style.display = '';
+  select('system');
+})();
+</script>
+<script src="seasonal.js?v=3910"></script>
+<script src="enhance.js?v=3910"></script>
 
 <script>
 /* 保管庫：種類を選んで表示（v3.67） */

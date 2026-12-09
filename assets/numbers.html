@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3900" />
+    <link rel="stylesheet" href="site.css?v=3910" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -84,6 +84,13 @@
 .kaigai-index { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.9;}
 .kaigai-note { margin-top: 18px; line-height: 1.8;}
 
+
+    .nb-tabs { display: none; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    html.nb-tabs-on .nb-tabs { display: flex; }
+    .nb-tab { border: 1px solid var(--line, #cfd8cf); background: var(--card, #fff); color: var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+    .nb-tab[aria-selected="true"] { background: #0f5132; color: #fff; border-color: #0f5132; }
+    html.nb-tabs-on .nb-panel { display: none; }
+    html.nb-tabs-on .nb-panel.nb-active { display: block; }
 </style>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -296,25 +303,56 @@
           </ul>
         </div>
 </section>
-<section id="numbers-map">
+<div class="nb-tabs" role="tablist" aria-label="数字のテーマ">
+<button type="button" class="nb-tab" role="tab" id="tab-nb-pop" aria-controls="nb-pop" aria-selected="true">人口・世帯</button>
+<button type="button" class="nb-tab" role="tab" id="tab-nb-money" aria-controls="nb-money" aria-selected="false">お金</button>
+<button type="button" class="nb-tab" role="tab" id="tab-nb-eco" aria-controls="nb-eco" aria-selected="false">経済・観光・交通</button>
+<button type="button" class="nb-tab" role="tab" id="tab-nb-ward" aria-controls="nb-ward" aria-selected="false">区の数字・暮らし</button>
+</div>
+<div class="nb-panel nb-active" role="tabpanel" id="nb-pop" aria-labelledby="tab-nb-pop">
+<section id="numbers-pop">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-green">データマップ</span>
-          <h2>大阪のデータマップ</h2>
-          <p>大阪市24区の地図で、特別区の区割りと区ごとの数字を切り替えて見られます。区をタップすると、その区の要点が出ます。</p>
+          <span class="sec-tag tag-green">人口の推移</span>
+          <h2>大阪市の人口の推移 ― 緩やかに増えています</h2>
+          <p>国勢調査による大阪市の人口の推移です。2000年から2020年にかけて、約15万人増えました。グラフの点に触れると、その年の人口が見られます。下に、数字の表も並べています。</p>
         </div>
-        <div class="map-layers" role="group" aria-label="表示するデータを選ぶ">
-          <button type="button" class="map-layer-btn is-active" data-layer="kuwari">特別区の区割り</button>
-          <button type="button" class="map-layer-btn" data-layer="pop">人口</button>
-          <button type="button" class="map-layer-btn" data-layer="elderly">高齢化率</button>
-          <button type="button" class="map-layer-btn" data-layer="kids">子ども割合</button>
-        </div>
-        <div class="map-wrap">
-          <svg id="ward-map" viewBox="0 0 800 695" role="group" aria-label="大阪市24区の地図"><path class="ward-path" data-ward="北区" d="M481,289L508,290L522,296L547,295L558,286L560,268L545,238L557,212L554,198L547,188L536,184L474,190L409,235L424,254L439,263L445,258L452,258L453,253L460,252L456,266L461,286L447,295L431,320L472,291L481,289Z" fill="#54B07A" tabindex="0" role="button" aria-label="北区の要点を見る"><title>北区</title></path><path class="ward-path" data-ward="都島区" d="M536,184L549,190L557,206L556,217L545,238L561,272L560,282L552,293L561,296L598,279L596,274L600,274L605,254L602,230L608,230L617,218L587,173L570,135L559,138L549,146L536,184Z" fill="#54B07A" tabindex="0" role="button" aria-label="都島区の要点を見る"><title>都島区</title></path><path class="ward-path" data-ward="福島区" d="M372,310L389,316L402,336L425,326L447,295L461,286L456,266L460,252L453,253L452,258L445,258L439,263L424,254L409,235L370,263L378,274L374,279L377,292L372,310Z" fill="#54B07A" tabindex="0" role="button" aria-label="福島区の要点を見る"><title>福島区</title></path><path class="ward-path" data-ward="此花区" d="M268,423L287,415L303,402L333,363L402,336L389,316L372,310L377,292L374,279L378,274L370,263L300,303L240,327L246,339L199,357L198,361L204,355L204,367L201,368L208,373L209,370L229,364L235,374L230,381L231,400L253,392L259,384L251,400L228,409L221,446L227,443L233,416L241,413L237,440L242,438L247,426L243,438L249,424L259,430L268,423ZM111,415L92,444L111,478L152,481L154,485L191,438L176,426L112,414L113,411L133,414L113,410L111,415ZM207,392L204,391L206,381L185,364L139,384L140,380L136,404L207,418L211,392L207,392ZM0,562L7,576L18,566L21,569L24,566L21,568L17,565L67,519L47,537L31,519L39,509L1,556L0,562ZM176,415L179,414L176,415ZM174,422L172,423L174,422ZM195,363L200,367L195,359L195,363Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="此花区の要点を見る"><title>此花区</title></path><path class="ward-path" data-ward="中央区" d="M549,390L553,356L557,353L594,358L598,307L602,296L598,279L559,296L552,293L522,296L508,290L481,289L479,380L493,401L523,404L525,389L549,390Z" fill="#EE7623" tabindex="0" role="button" aria-label="中央区の要点を見る"><title>中央区</title></path><path class="ward-path" data-ward="西区" d="M385,365L409,388L447,376L479,380L481,289L472,291L425,326L370,348L385,365Z" fill="#EE7623" tabindex="0" role="button" aria-label="西区の要点を見る"><title>西区</title></path><path class="ward-path" data-ward="港区" d="M342,464L353,459L383,410L400,392L409,388L372,353L370,348L333,363L303,402L259,430L264,433L267,443L257,447L258,452L264,453L261,451L265,449L268,454L264,449L268,446L281,455L294,449L303,456L298,454L287,459L301,466L315,460L323,464L308,469L315,473L333,465L334,467L342,464ZM263,437L264,443L263,437ZM271,453L268,451L275,455L271,453Z" fill="#EE7623" tabindex="0" role="button" aria-label="港区の要点を見る"><title>港区</title></path><path class="ward-path" data-ward="大正区" d="M332,543L352,549L377,543L400,536L412,524L422,496L423,452L433,419L432,399L428,383L407,388L398,394L380,414L353,459L334,467L337,480L324,485L328,509L341,509L344,531L328,524L328,541L332,543ZM334,481L333,475L334,481Z" fill="#EE7623" tabindex="0" role="button" aria-label="大正区の要点を見る"><title>大正区</title></path><path class="ward-path" data-ward="天王寺区" d="M523,401L519,438L516,438L510,460L547,470L556,467L569,453L594,358L557,353L553,356L549,392L525,389L523,401Z" fill="#F0C631" tabindex="0" role="button" aria-label="天王寺区の要点を見る"><title>天王寺区</title></path><path class="ward-path" data-ward="浪速区" d="M510,460L516,438L519,438L523,404L493,401L481,380L448,376L430,381L433,414L430,433L443,425L443,444L451,438L460,438L489,453L510,460Z" fill="#EE7623" tabindex="0" role="button" aria-label="浪速区の要点を見る"><title>浪速区</title></path><path class="ward-path" data-ward="西淀川区" d="M199,273L211,295L232,307L240,327L287,309L329,288L408,236L354,165L339,156L319,151L327,179L321,192L274,215L255,238L217,254L199,273Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="西淀川区の要点を見る"><title>西淀川区</title></path><path class="ward-path" data-ward="淀川区" d="M319,148L319,151L339,156L354,165L408,236L468,193L479,189L502,188L496,141L498,124L510,92L488,80L489,72L474,66L471,69L460,67L441,82L441,90L431,116L413,124L396,138L395,144L386,145L360,134L339,131L326,134L319,148Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="淀川区の要点を見る"><title>淀川区</title></path><path class="ward-path" data-ward="東淀川区" d="M511,92L498,124L496,141L502,188L535,185L547,148L559,138L572,134L593,137L619,134L638,129L651,121L660,109L667,69L679,56L671,45L648,44L646,28L647,30L649,20L643,14L649,18L649,8L642,2L631,0L620,8L613,29L591,36L580,54L588,63L576,77L568,80L559,76L550,76L549,71L543,72L534,76L517,91L511,92Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="東淀川区の要点を見る"><title>東淀川区</title></path><path class="ward-path" data-ward="東成区" d="M586,392L668,398L669,383L684,384L688,345L671,343L657,335L620,330L615,325L616,332L596,331L594,365L586,392Z" fill="#F0C631" tabindex="0" role="button" aria-label="東成区の要点を見る"><title>東成区</title></path><path class="ward-path" data-ward="生野区" d="M646,395L585,393L566,458L599,493L607,485L629,488L630,497L633,496L654,516L659,515L654,505L655,496L658,496L658,475L681,476L679,451L683,452L683,441L675,441L672,430L687,430L689,421L683,421L681,404L668,401L665,397L646,395Z" fill="#F0C631" tabindex="0" role="button" aria-label="生野区の要点を見る"><title>生野区</title></path><path class="ward-path" data-ward="旭区" d="M580,135L570,135L587,173L617,218L625,209L636,203L687,205L688,196L701,194L688,168L679,166L677,162L662,167L661,144L656,136L678,122L680,114L677,102L666,87L659,112L647,125L612,136L593,137L580,135Z" fill="#54B07A" tabindex="0" role="button" aria-label="旭区の要点を見る"><title>旭区</title></path><path class="ward-path" data-ward="城東区" d="M688,340L695,308L688,311L673,309L678,205L636,203L625,209L608,230L602,230L604,258L600,274L596,274L602,296L598,307L596,331L616,332L615,325L620,330L657,335L671,343L688,345L688,340Z" fill="#54B07A" tabindex="0" role="button" aria-label="城東区の要点を見る"><title>城東区</title></path><path class="ward-path" data-ward="鶴見区" d="M698,308L707,309L711,305L719,309L716,304L728,307L738,301L749,276L746,274L771,260L771,254L786,249L772,233L793,235L800,206L784,210L770,210L761,220L757,217L762,192L756,179L749,174L748,177L746,173L747,182L750,183L747,186L751,192L747,197L724,196L732,213L723,213L722,228L708,228L701,194L688,196L687,205L678,205L673,309L688,311L698,308Z" fill="#54B07A" tabindex="0" role="button" aria-label="鶴見区の要点を見る"><title>鶴見区</title></path><path class="ward-path" data-ward="阿倍野区" d="M480,551L488,547L517,557L517,579L540,581L564,521L565,499L570,501L582,473L566,458L556,467L547,470L515,461L500,504L477,545L476,550L480,551Z" fill="#F0C631" tabindex="0" role="button" aria-label="阿倍野区の要点を見る"><title>阿倍野区</title></path><path class="ward-path" data-ward="住之江区" d="M299,611L322,610L449,657L461,604L456,603L467,553L434,560L432,549L416,539L407,530L395,539L357,548L346,548L328,541L328,548L325,548L328,548L327,558L324,558L327,559L325,574L311,573L306,546L311,546L306,545L306,543L276,555L279,554L280,558L275,559L274,556L274,561L271,561L275,562L275,565L271,566L275,567L275,571L272,571L276,572L276,575L271,575L271,581L280,585L280,593L260,593L258,574L250,570L250,601L294,601L294,611L299,611ZM166,533L172,523L191,522L215,501L223,510L200,530L209,543L241,544L246,559L279,550L308,534L300,485L278,478L278,475L252,480L228,472L193,487L191,492L182,491L172,497L169,495L172,497L172,523L166,533ZM144,534L175,564L180,572L179,576L185,596L181,601L185,596L230,596L231,601L241,601L237,601L237,594L241,593L234,568L192,569L184,563L175,563L144,534ZM191,488L191,491L191,488Z" fill="#EE7623" tabindex="0" role="button" aria-label="住之江区の要点を見る"><title>住之江区</title></path><path class="ward-path" data-ward="住吉区" d="M492,692L496,695L508,693L560,663L559,621L563,606L533,606L534,592L540,581L517,579L517,557L488,547L477,553L467,553L456,603L461,604L449,657L476,665L492,692Z" fill="#F0C631" tabindex="0" role="button" aria-label="住吉区の要点を見る"><title>住吉区</title></path><path class="ward-path" data-ward="東住吉区" d="M534,592L533,606L563,606L559,621L560,663L572,656L576,662L582,664L585,677L583,665L589,656L589,647L625,644L626,606L617,606L617,546L626,546L626,519L639,504L633,496L630,497L629,488L607,485L601,489L600,493L582,473L570,501L565,499L562,528L534,592Z" fill="#F0C631" tabindex="0" role="button" aria-label="東住吉区の要点を見る"><title>東住吉区</title></path><path class="ward-path" data-ward="平野区" d="M625,647L626,660L641,661L644,658L645,662L679,661L690,663L691,657L699,659L702,673L706,679L705,691L712,692L711,672L714,670L711,669L714,669L714,665L730,668L731,665L739,665L739,639L744,639L744,632L751,631L751,628L762,624L761,607L753,607L747,596L728,597L730,586L724,586L719,576L720,590L716,590L706,590L702,582L683,577L684,555L688,561L695,561L724,573L726,550L729,541L727,526L723,526L723,513L704,511L703,497L694,497L693,486L681,487L681,476L658,475L658,496L655,496L654,505L659,515L651,515L639,504L626,519L626,546L617,546L617,606L626,606L625,647Z" fill="#F0C631" tabindex="0" role="button" aria-label="平野区の要点を見る"><title>平野区</title></path><path class="ward-path" data-ward="西成区" d="M430,433L423,452L422,497L414,521L407,530L416,539L432,549L434,560L461,553L477,553L477,545L500,504L515,461L489,453L460,438L451,438L443,444L443,425L430,433Z" fill="#EE7623" tabindex="0" role="button" aria-label="西成区の要点を見る"><title>西成区</title></path><text class="ward-label" x="489" y="258">北区</text><text class="ward-label" x="572" y="224">都島区</text><text class="ward-label" x="416" y="280">福島区</text><text class="ward-label" x="266" y="376">此花区</text><text class="ward-label" x="544" y="339">中央区</text><text class="ward-label" x="428" y="348">西区</text><text class="ward-label" x="309" y="439">港区</text><text class="ward-label" x="372" y="482">大正区</text><text class="ward-label" x="562" y="417">天王寺区</text><text class="ward-label" x="474" y="424">浪速区</text><text class="ward-label" x="282" y="241">西淀川区</text><text class="ward-label" x="419" y="130">淀川区</text><text class="ward-label" x="592" y="77">東淀川区</text><text class="ward-label" x="635" y="358">東成区</text><text class="ward-label" x="653" y="454">生野区</text><text class="ward-label" x="646" y="153">旭区</text><text class="ward-label" x="638" y="293">城東区</text><text class="ward-label" x="737" y="235">鶴見区</text><text class="ward-label" x="526" y="519">阿倍野区</text><text class="ward-label" x="378" y="563">住之江区</text><text class="ward-label" x="504" y="619">住吉区</text><text class="ward-label" x="590" y="574">東住吉区</text><text class="ward-label" x="695" y="593">平野区</text><text class="ward-label" x="449" y="491">西成区</text></svg>
-        </div>
-        <div class="map-legend" id="map-legend"></div>
-        <div class="map-info" id="map-info" aria-live="polite"><p>区をタップすると、その区の要点がここに出ます。</p></div>
-        <p class="map-source">人口・世帯数・年齢構成は、大阪市「住民基本台帳人口（令和8年9月末日現在）行政区別・男女別・5歳階級別人口及び世帯数」に基づきます。高齢化率は65歳以上人口の割合、子ども割合は15歳未満人口の割合で、いずれも同資料から計算しました。区の境界は、国土交通省「国土数値情報（行政区域データ、2024年）」の境界を簡略化して表示しています。</p>
+        <div class="uplot-wrap"><div id="pop-chart" role="img" aria-label="大阪市の人口推移グラフ（国勢調査、2000年から2020年）"></div></div>
+        <table class="myward-table" style="max-width:430px" aria-label="国勢調査による大阪市の人口（年別）">
+          <tr><th>2000年</th><td>2,602,421人</td></tr>
+          <tr><th>2005年</th><td>2,628,811人</td></tr>
+          <tr><th>2010年</th><td>2,665,314人</td></tr>
+          <tr><th>2015年</th><td>2,691,185人</td></tr>
+          <tr><th>2020年</th><td>2,752,410人</td></tr>
+        </table>
+        <p class="map-source">出典：総務省統計局「国勢調査」。大阪市の人口は、2000年 2,602,421人／2005年 2,628,811人／2010年 2,665,314人／2015年 2,691,185人／2020年 2,752,410人です。</p>
       </section>
+<section id="numbers-fupop">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">人口・世帯（大阪府）</span>
+          <h2>大阪府の人口と世帯 ― 人口は横ばい、世帯は増加</h2>
+          <p>市の人口の推移（上の節）は市域の話です。こちらは大阪府全体の人口と世帯です。国勢調査では、府の人口は2010年をピークにほぼ横ばいで、世帯数は増え続け、1世帯当たりの人数は減っています。</p>
+        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 352" role="img" aria-label="大阪府の人口の推移グラフ（国勢調査、1990年から2020年、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="328"/><text class="cm" x="150" y="348" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="328"/><text class="cm" x="425" y="348" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="328"/><text class="cm" x="700" y="348" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">1990年</text><rect x="150" y="14" width="480" height="26" fill="#2e7d4f"/><text class="cv" x="638" y="33">873万5千人</text><text class="cv" x="142" y="79" text-anchor="end">1995年</text><rect x="150" y="60" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="79">879万7千人</text><text class="cv" x="142" y="125" text-anchor="end">2000年</text><rect x="150" y="106" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="125">880万5千人</text><text class="cv" x="142" y="171" text-anchor="end">2005年</text><rect x="150" y="152" width="485" height="26" fill="#2e7d4f"/><text class="cv" x="643" y="171">881万7千人</text><text class="cv" x="142" y="217" text-anchor="end">2010年</text><rect x="150" y="198" width="488" height="26" fill="#2e7d4f"/><text class="cv" x="646" y="217">886万5千人</text><text class="cv" x="142" y="263" text-anchor="end">2015年</text><rect x="150" y="244" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="263">883万9千人</text><text class="cv" x="142" y="309" text-anchor="end">2020年</text><rect x="150" y="290" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="309">883万8千人</text></svg><figcaption>グラフ：大阪府の人口の推移（国勢調査、単位：万人、ゼロ起点）。人口はほぼ横ばいで、世帯数は増え続けています。出典：大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="国勢調査による大阪府の人口・世帯">
+          <tr><th>年</th><th>大阪府の人口</th></tr>
+          <tr><th>1990年</th><td>8,734,516人</td></tr>
+          <tr><th>1995年</th><td>8,797,268人</td></tr>
+          <tr><th>2000年</th><td>8,805,081人</td></tr>
+          <tr><th>2005年</th><td>8,817,166人</td></tr>
+          <tr><th>2010年</th><td>8,865,245人</td></tr>
+          <tr><th>2015年</th><td>8,839,469人</td></tr>
+          <tr><th>2020年</th><td>8,837,685人</td></tr>
+        </table></div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>一般世帯数（2020年）</h3><p class="ncard-big">4,126,995世帯</p><p>2015年から208,554世帯（5.32％）増えました</p></div>
+          <div class="ncard"><h3>1世帯当たり人員</h3><p class="ncard-big">2.10人</p><p>一般世帯。2015年の2.22人から減っています</p></div>
+          <div class="ncard"><h3>65歳以上の割合（2020年）</h3><p class="ncard-big">27.6％</p><p>65歳以上は2,441,984人。0〜14歳は11.7％（1,032,375人）、15〜64歳は60.7％（5,363,326人）です</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="myward.html">自分の区はどうなる？</a>／<a href="qa.html">Q&amp;A・用語集</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪府総務部統計課「<a href="https://www.pref.osaka.lg.jp/documents/12026/r2kokutyo_osakahu_kakuhou_toukeihyo.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果【大阪府 概要版】</a>」（令和3年11月30日）。いずれも各年10月1日現在の国勢調査の数字です。</p>
+</section>
 <section id="numbers-scatter">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">区のくらべ方</span>
@@ -333,131 +371,28 @@
         </div>
         <p class="map-source">数字はデータマップと同じく、大阪市「住民基本台帳人口（令和8年9月末日現在）行政区別・男女別・5歳階級別人口及び世帯数」に基づきます（高齢化率は65歳以上人口の割合、子ども割合は15歳未満人口の割合で、いずれも同資料から計算）。</p>
       </section>
-<section id="numbers-pop">
+<section id="numbers-hikaku-toshi">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-green">人口の推移</span>
-          <h2>大阪市の人口の推移 ― 緩やかに増えています</h2>
-          <p>国勢調査による大阪市の人口の推移です。2000年から2020年にかけて、約15万人増えました。グラフの点に触れると、その年の人口が見られます。下に、数字の表も並べています。</p>
+          <span class="sec-tag tag-green">他都市比較</span>
+          <h2>他都市と比べる ― 人口（2020年国勢調査）</h2>
+          <p>比べるときは、同じ調査・同じ時点の数字で並べます。ここでは全て2020年国勢調査（2020年10月1日現在）の人口です。東京都の特別区部（23区の合計）は、大阪市と比べて約3.5倍の人口規模です。</p>
         </div>
-        <div class="uplot-wrap"><div id="pop-chart" role="img" aria-label="大阪市の人口推移グラフ（国勢調査、2000年から2020年）"></div></div>
-        <table class="myward-table" style="max-width:430px" aria-label="国勢調査による大阪市の人口（年別）">
-          <tr><th>2000年</th><td>2,602,421人</td></tr>
-          <tr><th>2005年</th><td>2,628,811人</td></tr>
-          <tr><th>2010年</th><td>2,665,314人</td></tr>
-          <tr><th>2015年</th><td>2,691,185人</td></tr>
-          <tr><th>2020年</th><td>2,752,410人</td></tr>
-        </table>
-        <p class="map-source">出典：総務省統計局「国勢調査」。大阪市の人口は、2000年 2,602,421人／2005年 2,628,811人／2010年 2,665,314人／2015年 2,691,185人／2020年 2,752,410人です。</p>
-      </section>
-<script>
-(function () {
-  'use strict';
-  var STATS = {"北区": {"sp": "北区", "pop": 144409, "elderly": 17.5, "kids": 10.0, "hh": 92663}, "都島区": {"sp": "北区", "pop": 108148, "elderly": 24.0, "kids": 10.1, "hh": 63237}, "福島区": {"sp": "北区", "pop": 83004, "elderly": 18.2, "kids": 11.3, "hh": 48338}, "此花区": {"sp": "淀川区", "pop": 64145, "elderly": 27.0, "kids": 10.2, "hh": 35862}, "中央区": {"sp": "中央区", "pop": 120987, "elderly": 14.2, "kids": 9.7, "hh": 80326}, "西区": {"sp": "中央区", "pop": 113620, "elderly": 14.6, "kids": 10.7, "hh": 72636}, "港区": {"sp": "中央区", "pop": 80911, "elderly": 25.7, "kids": 8.8, "hh": 48258}, "大正区": {"sp": "中央区", "pop": 61777, "elderly": 30.5, "kids": 8.9, "hh": 35583}, "天王寺区": {"sp": "天王寺区", "pop": 86142, "elderly": 19.5, "kids": 14.0, "hh": 46416}, "浪速区": {"sp": "中央区", "pop": 79483, "elderly": 15.1, "kids": 6.3, "hh": 60841}, "西淀川区": {"sp": "淀川区", "pop": 98852, "elderly": 24.4, "kids": 9.5, "hh": 56415}, "淀川区": {"sp": "淀川区", "pop": 189137, "elderly": 21.3, "kids": 8.8, "hh": 118087}, "東淀川区": {"sp": "淀川区", "pop": 174414, "elderly": 23.9, "kids": 8.7, "hh": 108425}, "東成区": {"sp": "天王寺区", "pop": 89397, "elderly": 22.7, "kids": 9.2, "hh": 54910}, "生野区": {"sp": "天王寺区", "pop": 127956, "elderly": 27.9, "kids": 8.9, "hh": 78515}, "旭区": {"sp": "北区", "pop": 91765, "elderly": 28.1, "kids": 10.2, "hh": 52712}, "城東区": {"sp": "北区", "pop": 171337, "elderly": 24.6, "kids": 11.0, "hh": 93416}, "鶴見区": {"sp": "北区", "pop": 111360, "elderly": 23.0, "kids": 12.8, "hh": 54409}, "阿倍野区": {"sp": "天王寺区", "pop": 113500, "elderly": 24.5, "kids": 12.4, "hh": 59875}, "住之江区": {"sp": "中央区", "pop": 117143, "elderly": 31.0, "kids": 9.2, "hh": 66708}, "住吉区": {"sp": "天王寺区", "pop": 153603, "elderly": 26.6, "kids": 10.3, "hh": 86759}, "東住吉区": {"sp": "天王寺区", "pop": 135300, "elderly": 26.9, "kids": 10.9, "hh": 75984}, "平野区": {"sp": "天王寺区", "pop": 186847, "elderly": 28.1, "kids": 9.8, "hh": 103689}, "西成区": {"sp": "中央区", "pop": 104298, "elderly": 33.4, "kids": 6.3, "hh": 74669}};
-  var KUWARI = { '中央区': '#EE7623', '北区': '#54B07A', '淀川区': '#A8CC3E', '天王寺区': '#F0C631' };
-  var GREENS = ['#e6f2e6', '#bfe0bf', '#8cc48c', '#57a05e', '#2e7d32'];
-  var LAYERS = {
-    pop: { breaks: [80000, 110000, 140000, 170000], labels: ['8万人未満', '8万〜11万人', '11万〜14万人', '14万〜17万人', '17万人以上'], fmt: function (v) { return v.toLocaleString('ja-JP') + '人'; } },
-    elderly: { breaks: [18, 22, 26, 30], labels: ['18％未満', '18〜22％', '22〜26％', '26〜30％', '30％以上'], fmt: function (v) { return v + '％'; } },
-    kids: { breaks: [8, 9.5, 11, 12.5], labels: ['8％未満', '8〜9.5％', '9.5〜11％', '11〜12.5％', '12.5％以上'], fmt: function (v) { return v + '％'; } }
-  };
-  var paths = Array.prototype.slice.call(document.querySelectorAll('.ward-path'));
-  var legend = document.getElementById('map-legend');
-  var info = document.getElementById('map-info');
-  var layerBtns = Array.prototype.slice.call(document.querySelectorAll('.map-layer-btn'));
-  var currentLayer = 'kuwari';
-  var selected = null;
-  function colorFor(layer, ward) {
-    var s = STATS[ward];
-    if (layer === 'kuwari') return KUWARI[s.sp];
-    var cfg = LAYERS[layer];
-    var v = s[layer];
-    var i = 0;
-    while (i < cfg.breaks.length && v >= cfg.breaks[i]) i++;
-    return GREENS[i];
-  }
-  function renderLegend() {
-    if (!legend) return;
-    var h = '';
-    if (currentLayer === 'kuwari') {
-      h = ['中央区', '北区', '淀川区', '天王寺区'].map(function (k) {
-        return '<span class="map-legend-item"><span class="map-chip" style="background:' + KUWARI[k] + '"></span>特別区 ' + k + '</span>';
-      }).join('');
-    } else {
-      var cfg = LAYERS[currentLayer];
-      h = cfg.labels.map(function (lb, i) {
-        return '<span class="map-legend-item"><span class="map-chip" style="background:' + GREENS[i] + '"></span>' + lb + '</span>';
-      }).join('');
-    }
-    legend.innerHTML = h;
-  }
-  function applyLayer(layer) {
-    currentLayer = layer;
-    layerBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-layer') === layer); });
-    paths.forEach(function (p) { p.setAttribute('fill', colorFor(layer, p.getAttribute('data-ward'))); });
-    renderLegend();
-    if (selected) renderInfo(selected);
-  }
-  function renderInfo(ward) {
-    var s = STATS[ward];
-    if (!s || !info) return;
-    info.innerHTML = '<div class="map-info-card"><h3>' + ward + '（特別区 ' + s.sp + '）</h3>'
-      + '<table class="myward-table">'
-      + '<tr><th>人口</th><td>' + s.pop.toLocaleString('ja-JP') + '人</td></tr>'
-      + '<tr><th>高齢化率（65歳以上）</th><td>' + s.elderly + '％</td></tr>'
-      + '<tr><th>子ども割合（15歳未満）</th><td>' + s.kids + '％</td></tr>'
-      + '<tr><th>世帯数</th><td>' + s.hh.toLocaleString('ja-JP') + '世帯</td></tr>'
-      + '</table>'
-      + '<p><a class="map-info-link" href="myward.html#' + ward + '">「あなたの区」で' + ward + 'のまとめを見る →</a></p></div>';
-  }
-  function select(ward) {
-    selected = ward;
-    paths.forEach(function (p) { p.classList.toggle('selected', p.getAttribute('data-ward') === ward); });
-    renderInfo(ward);
-  }
-  paths.forEach(function (p) {
-    var ward = p.getAttribute('data-ward');
-    p.addEventListener('click', function () { select(ward); });
-    p.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(ward); }
-    });
-  });
-  layerBtns.forEach(function (b) {
-    b.addEventListener('click', function () { applyLayer(b.getAttribute('data-layer')); });
-  });
-  applyLayer('kuwari');
-})();
-</script>
-<section id="numbers-suido">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">水道</span>
-          <h2>水道管の数字 ― 古いけれど、事故は少ない</h2>
-          <p>大阪市の水道管は、大都市の中でいちばん古い部類です。でも、配水管の事故の少なさはトップクラス。その両方を、数字で見てみます。</p>
-        </div>
-        <figure class="num-fig reveal">
-          <img src="suido-keinenka-graph.png" alt="水道管の経年化率（法定耐用年数を過ぎた管の割合）の比較。大阪市52.3%で、大都市の中で最も高い" width="1200" height="910" loading="lazy" />
-          <figcaption>出典：大阪市水道局「水道事業の持続性向上有識者会議」資料（2025年10月7日）。令和5年度決算の管路経年化率です。大阪市は明治28年（1895年）に日本で4番目の近代水道として始まり、高度成長期に集中して整備した管が、一斉に更新の時期を迎えています。</figcaption>
-        </figure>
-        <figure class="num-fig reveal">
-          <img src="suido-jiko-graph.png" alt="配水管の事故件数（管路100kmあたり）の比較。大阪市は0.9件で、比較した市の中で最も少ない部類" width="1200" height="800" loading="lazy" />
-          <figcaption>出典：尼崎市「あますいビジョン2029―後期計画―」懇話会資料（2024年8月6日、水道事業ガイドライン業務指標・令和3年度）。配水管の事故件数（管路100kmあたり、令和3年度までの5年平均）です。大阪市の管の83.9%は、強度の高いダクタイル鋳鉄管・鋼管です。</figcaption>
-        </figure>
-        <div class="expo-stats reveal">
-          <div class="expo-stat"><span>管路経年化率（大阪市）</span><strong data-countup="52.3" data-decimals="1" data-suffix="%">52.3%</strong></div>
-          <div class="expo-stat"><span>配水管の事故（大阪市）</span><strong data-countup="0.9" data-decimals="1" data-suffix="件／100km">0.9件／100km</strong></div>
-          <div class="expo-stat"><span>水道料金（大阪市・20㎥）</span><strong data-countup="2112" data-suffix="円">2,112円</strong></div>
-          <div class="expo-stat"><span>管路更新率（大阪市）</span><strong data-countup="0.81" data-decimals="2" data-suffix="%">0.81%</strong></div>
-        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 260" role="img" aria-label="人口の他都市比較グラフ（2020年国勢調査、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="236"/><text class="cm" x="150" y="256" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="236"/><text class="cm" x="425" y="256" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="236"/><text class="cm" x="700" y="256" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">東京都特別区部</text><rect x="150" y="14" width="535" height="26" fill="#c65a12"/><text class="cv" x="693" y="33">9,733,276人</text><text class="cv" x="142" y="79" text-anchor="end">横浜市</text><rect x="150" y="60" width="208" height="26" fill="#c65a12"/><text class="cv" x="366" y="79">3,777,491人</text><text class="cv" x="142" y="125" text-anchor="end">大阪市</text><rect x="150" y="106" width="151" height="26" fill="#c65a12"/><text class="cv" x="309" y="125">2,752,412人</text><text class="cv" x="142" y="171" text-anchor="end">名古屋市</text><rect x="150" y="152" width="128" height="26" fill="#c65a12"/><text class="cv" x="286" y="171">2,332,176人</text><text class="cv" x="142" y="217" text-anchor="end">堺市</text><rect x="150" y="198" width="45" height="26" fill="#c65a12"/><text class="cv" x="203" y="217">826,161人</text></svg><figcaption>グラフ：人口の他都市比較（2020年国勢調査、単位：万人、ゼロ起点）。すべて同じ調査・同じ時点（2020年10月1日）の数字です。東京都特別区部は23区の合計で、総務省統計局の概要では「1市として計算」されています。出典：総務省統計局「令和2年国勢調査 人口等基本集計結果 結果の概要」、大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="人口の他都市比較（2020年国勢調査）">
+          <tr><th>都市</th><th>人口（2020年国勢調査）</th></tr>
+          <tr><th>東京都特別区部</th><td>9,733,276人</td></tr>
+          <tr><th>横浜市</th><td>3,777,491人</td></tr>
+          <tr><th>大阪市</th><td>2,752,412人</td></tr>
+          <tr><th>名古屋市</th><td>2,332,176人</td></tr>
+          <tr><th>堺市</th><td>826,161人</td></tr>
+        </table></div>
         <ul class="point-list reveal">
-          <li>水道料金2,112円は、2025年4月1日現在の金額で、大都市の中で最も安い水準です（大阪市水道局資料）。管路更新率0.81%は、他都市の平均0.99%と大きくは変わりません。</li>
-          <li>「法定耐用年数40年」は、会計のうえでの目安の年数です。過ぎたからといって、すぐに使えなくなるわけではありません。管の更新は、今の大阪市のままでも必要な作業です。</li>
-          <li>正直な課題もあります。水の量で見た漏水率は約6.3%と、大都市の中では高めです。ただし漏水の推計量の約75%は、各家庭への引き込み管（給水管）側の小さな漏れとされていて、配水管そのものの事故は少ない部類に入ります（大阪市水道局の公表資料）。</li>
-          <li>特別区になっても、水道は大阪府の広域の仕事として、施設・水道管・料金収入・更新計画がセットで引き継がれます。「古い管の負担だけが府に来る」という話ではありません。</li>
+          <li>関連ページ：<a href="hikaku.html">比べてみる</a>／<a href="taian.html">判定所</a></li>
         </ul>
-        <figure class="num-fig reveal">
-          <img src="gif-suido-roukyu.gif" alt="図解GIF：水道事業は管だけではなく、施設・料金収入・更新計画ごと引き継がれるという説明" width="800" height="620" loading="lazy" />
-          <figcaption>図解GIF：移るのは「古い管」だけではなく、水道事業そのものです。</figcaption>
-        </figure>
+        <p class="num-src reveal">出典：総務省統計局「<a href="https://warp.ndl.go.jp/info:ndljp/pid/12140602/www.stat.go.jp/data/kokusei/2020/kekka/pdf/outline_01.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果 結果の概要</a>」／大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」（堺市）。</p>
 </section>
+</div>
+<div class="nb-panel" role="tabpanel" id="nb-money" aria-labelledby="tab-nb-money">
 <section id="numbers-okane">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">お金</span>
@@ -563,91 +498,6 @@
         <p class="kind-line reveal"><span class="kind-chip k-yotei">制度上の予定</span>試算の起点となる特別区の設置日（2031年1月1日）は、協定書案で定められた今後の予定です。</p>
         <p class="num-src reveal">出典：第14回「副首都・大阪にふさわしい大都市制度協議会」（2026年11月17日）資料1「財政シミュレーション（一般財源ベース）」（副首都推進局）。試算の期間は、特別区の設置を令和13年（2031年）1月と仮定した令和13〜22年度の10年間で、大阪市「今後の財政収支概算（粗い試算）」（令和8年2月版）をもとにしています。資料は<a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000691/691827/01_siryo1.pdf" target="_blank" rel="noopener">大阪市の公式サイト（PDF）</a>で公開されています。</p>
 </section>
-<section id="numbers-jumin">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">住民投票</span>
-          <h2>過去2回の住民投票の数字</h2>
-          <p>2015年と2020年、2回とも反対がわずかに上回って否決になりました。その差は、どれくらいだったのか。</p>
-        </div>
-        <figure class="num-fig reveal">
-          <img src="numbers-vote-graph.png" alt="過去2回の住民投票の賛成・反対の票数。2015年は賛成694,844票・反対705,585票、2020年は賛成675,829票・反対692,996票" width="1200" height="640" loading="lazy" />
-          <figcaption>出典：大阪市選挙管理委員会の公表結果。賛否の差は、2015年が10,741票、2020年が17,167票でした。</figcaption>
-        </figure>
-        <ul class="point-list reveal">
-          <li>3回目の住民投票は、2027年4月11日（予定）です。正式な日付は今後決まります。</li>
-          <li>住民投票に、投票率の成立要件はありません（何%投票しないと無効、というルールは大都市法にありません）。</li>
-        </ul>
-</section>
-<section id="numbers-expo">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">万博</span>
-          <h2>大阪・関西万博2025の数字</h2>
-          <p>2025年4月13日〜10月13日、夢洲で開かれた大阪・関西万博の実績です。</p>
-        </div>
-        <div class="expo-stats reveal">
-          <div class="expo-stat"><span>総来場者</span><strong data-countup="2902" data-prefix="約" data-suffix="万人">約2,902万人</strong></div>
-          <div class="expo-stat"><span>一般来場者</span><strong data-countup="2558" data-prefix="約" data-suffix="万人">約2,558万人</strong></div>
-          <div class="expo-stat"><span>経済波及効果</span><strong data-countup="3.6" data-decimals="1" data-prefix="約" data-suffix="兆円">約3.6兆円</strong></div>
-          <div class="expo-stat"><span>運営収支</span><strong>最大約370億円の黒字見込み</strong></div>
-        </div>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="大阪・関西万博2025の来場者数（確定値）">
-          <tr><th>総来場者</th><td>29,017,924人</td></tr>
-          <tr><th>一般来場者</th><td>25,578,986人</td></tr>
-          <tr><th>AD証（関係者）入場者</th><td>3,438,938人</td></tr>
-          <tr><th>参加</th><td>158か国・地域、7国際機関</td></tr>
-        </table></div>
-        <p class="map-source">出典：2025年日本国際博覧会協会「<a href="https://www.city.osaka.lg.jp/kankyo/cmsfiles/contents/0000486/486097/R8-jigotyousa.pdf" target="_blank" rel="noopener">2025年日本国際博覧会 事後調査報告書</a>」（令和8年2月）。上のカードの概数は、この確定値を丸めたものです。</p>
-        <ul class="point-list reveal">
-          <li>運営収支の「最大約370億円の黒字」は、万博協会が公表した見込みの数字です。最終的な確定は、精算が終わったあとになります。</li>
-        </ul>
-</section>
-<section id="numbers-yonku">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">4つの特別区</span>
-          <h2>4つの特別区の数字</h2>
-          <p>協定書案の区割りでは、大阪市域は4つの特別区になります。人口は区割りにもとづく目安、議員定数は協定書案の数字です。</p>
-        </div>
-        <div class="num-cards reveal">
-          <div class="ncard"><h3>淀川区</h3><p class="ncard-big">約53万人</p><p>今の此花区・西淀川区・淀川区・東淀川区の区域<br />議員定数 13人／職員 約2,400人</p></div>
-          <div class="ncard"><h3>北区</h3><p class="ncard-big">約71万人</p><p>今の北区・都島区・福島区・旭区・城東区・鶴見区の区域<br />議員定数 17人／職員 約3,100人</p></div>
-          <div class="ncard"><h3>中央区</h3><p class="ncard-big">約68万人</p><p>今の中央区・西区・港区・大正区・浪速区・住之江区・西成区の区域<br />議員定数 18人／職員 約3,300人</p></div>
-          <div class="ncard"><h3>天王寺区</h3><p class="ncard-big">約89万人</p><p>今の天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の区域<br />議員定数 22人／職員 約4,000人</p></div>
-        </div>
-        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 216" role="img" aria-label="4つの特別区の人口比較グラフ（淀川区約53万人、北区約71万人、中央区約68万人、天王寺区約89万人）"><line class="grid" x1="118" y1="6" x2="118" y2="192"/><text class="cm" x="118" y="210" text-anchor="middle">0万人</text><line class="grid" x1="388" y1="6" x2="388" y2="192"/><text class="cm" x="388" y="210" text-anchor="middle">50万人</text><line class="grid" x1="658" y1="6" x2="658" y2="192"/><text class="cm" x="658" y="210" text-anchor="middle">100万人</text><text class="cv" x="110" y="33" text-anchor="end">淀川区（特別区）</text><rect x="118" y="14" width="286" height="26" fill="#5d8a3c"/><text class="cv" x="412" y="33">約53万人</text><text class="cv" x="110" y="79" text-anchor="end">北区（特別区）</text><rect x="118" y="60" width="383" height="26" fill="#2e7d4f"/><text class="cv" x="509" y="79">約71万人</text><text class="cv" x="110" y="125" text-anchor="end">中央区（特別区）</text><rect x="118" y="106" width="367" height="26" fill="#c65a12"/><text class="cv" x="493" y="125">約68万人</text><text class="cv" x="110" y="171" text-anchor="end">天王寺区（特別区）</text><rect x="118" y="152" width="481" height="26" fill="#a8840c"/><text class="cv" x="607" y="171">約89万人</text></svg><figcaption>グラフ：4つの特別区の人口の比較（単位：万人、ゼロ起点）。上のカードと同じ数字をグラフにしたもので、新しい数字は足していません。人口は区割りにもとづく目安です。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="4つの特別区の人口・議員定数・職員数"><tr><th>特別区</th><th>人口（目安）</th><th>議員定数</th><th>職員（目安）</th></tr><tr><th>淀川区</th><td>約53万人</td><td>13人</td><td>約2,400人</td></tr><tr><th>北区</th><td>約71万人</td><td>17人</td><td>約3,100人</td></tr><tr><th>中央区</th><td>約68万人</td><td>18人</td><td>約3,300人</td></tr><tr><th>天王寺区</th><td>約89万人</td><td>22人</td><td>約4,000人</td></tr></table></div>
-        <ul class="point-list reveal">
-          <li>議員定数は4区合計で70人です。区長と区議会議員は、それぞれの区の住民が選挙で選びます。</li>
-          <li>職員は4区あわせて約12,800人（目安）です。住民に身近な仕事をする職員は特別区へ、広域の仕事をする職員は大阪府へ、という振り分けが基本です。</li>
-        </ul>
-        <p class="num-src reveal">出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。協定書案の中身は「<a href="shiryo.html#kyotei">協定書案の読み解き</a>」のページで解説しています。</p>
-</section>
-<section id="numbers-fupop">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">人口・世帯（大阪府）</span>
-          <h2>大阪府の人口と世帯 ― 人口は横ばい、世帯は増加</h2>
-          <p>市の人口の推移（上の節）は市域の話です。こちらは大阪府全体の人口と世帯です。国勢調査では、府の人口は2010年をピークにほぼ横ばいで、世帯数は増え続け、1世帯当たりの人数は減っています。</p>
-        </div>
-        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 352" role="img" aria-label="大阪府の人口の推移グラフ（国勢調査、1990年から2020年、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="328"/><text class="cm" x="150" y="348" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="328"/><text class="cm" x="425" y="348" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="328"/><text class="cm" x="700" y="348" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">1990年</text><rect x="150" y="14" width="480" height="26" fill="#2e7d4f"/><text class="cv" x="638" y="33">873万5千人</text><text class="cv" x="142" y="79" text-anchor="end">1995年</text><rect x="150" y="60" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="79">879万7千人</text><text class="cv" x="142" y="125" text-anchor="end">2000年</text><rect x="150" y="106" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="125">880万5千人</text><text class="cv" x="142" y="171" text-anchor="end">2005年</text><rect x="150" y="152" width="485" height="26" fill="#2e7d4f"/><text class="cv" x="643" y="171">881万7千人</text><text class="cv" x="142" y="217" text-anchor="end">2010年</text><rect x="150" y="198" width="488" height="26" fill="#2e7d4f"/><text class="cv" x="646" y="217">886万5千人</text><text class="cv" x="142" y="263" text-anchor="end">2015年</text><rect x="150" y="244" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="263">883万9千人</text><text class="cv" x="142" y="309" text-anchor="end">2020年</text><rect x="150" y="290" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="309">883万8千人</text></svg><figcaption>グラフ：大阪府の人口の推移（国勢調査、単位：万人、ゼロ起点）。人口はほぼ横ばいで、世帯数は増え続けています。出典：大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="国勢調査による大阪府の人口・世帯">
-          <tr><th>年</th><th>大阪府の人口</th></tr>
-          <tr><th>1990年</th><td>8,734,516人</td></tr>
-          <tr><th>1995年</th><td>8,797,268人</td></tr>
-          <tr><th>2000年</th><td>8,805,081人</td></tr>
-          <tr><th>2005年</th><td>8,817,166人</td></tr>
-          <tr><th>2010年</th><td>8,865,245人</td></tr>
-          <tr><th>2015年</th><td>8,839,469人</td></tr>
-          <tr><th>2020年</th><td>8,837,685人</td></tr>
-        </table></div>
-        <div class="num-cards reveal">
-          <div class="ncard"><h3>一般世帯数（2020年）</h3><p class="ncard-big">4,126,995世帯</p><p>2015年から208,554世帯（5.32％）増えました</p></div>
-          <div class="ncard"><h3>1世帯当たり人員</h3><p class="ncard-big">2.10人</p><p>一般世帯。2015年の2.22人から減っています</p></div>
-          <div class="ncard"><h3>65歳以上の割合（2020年）</h3><p class="ncard-big">27.6％</p><p>65歳以上は2,441,984人。0〜14歳は11.7％（1,032,375人）、15〜64歳は60.7％（5,363,326人）です</p></div>
-        </div>
-        <ul class="point-list reveal">
-          <li>関連ページ：<a href="myward.html">自分の区はどうなる？</a>／<a href="qa.html">Q&amp;A・用語集</a></li>
-        </ul>
-        <p class="num-src reveal">出典：大阪府総務部統計課「<a href="https://www.pref.osaka.lg.jp/documents/12026/r2kokutyo_osakahu_kakuhou_toukeihyo.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果【大阪府 概要版】</a>」（令和3年11月30日）。いずれも各年10月1日現在の国勢調査の数字です。</p>
-</section>
 <section id="numbers-cityfiscal">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">大阪市の財政（決算）</span>
@@ -666,6 +516,8 @@
         </ul>
         <p class="num-src reveal">出典：大阪市「<a href="https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000679/679673/R7.12.aramashi.pdf" target="_blank" rel="noopener">財政のあらまし</a>」（令和7年12月1日公表、主に令和6年度決算の概要）。</p>
 </section>
+</div>
+<div class="nb-panel" role="tabpanel" id="nb-eco" aria-labelledby="tab-nb-eco">
 <section id="numbers-economy">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">経済（大阪府）</span>
@@ -704,6 +556,29 @@
         </ul>
         <p class="num-src reveal">出典：大阪府「観光統計調査」（大阪府公表資料「<a href="https://www.pref.osaka.lg.jp/documents/12078/202607_topics_syoutenngai.pdf" target="_blank" rel="noopener">『商店街』考</a>」図表1）／観光庁「旅行・観光消費動向調査」（大阪市経済戦略局「<a href="https://www.city.osaka.lg.jp/keizaisenryaku/cmsfiles/contents/0000542/542891/03_siryou3(240930).pdf" target="_blank" rel="noopener">内外からの誘客に関する数値目標及び参考指標の状況</a>」）。</p>
 </section>
+<section id="numbers-expo">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">万博</span>
+          <h2>大阪・関西万博2025の数字</h2>
+          <p>2025年4月13日〜10月13日、夢洲で開かれた大阪・関西万博の実績です。</p>
+        </div>
+        <div class="expo-stats reveal">
+          <div class="expo-stat"><span>総来場者</span><strong data-countup="2902" data-prefix="約" data-suffix="万人">約2,902万人</strong></div>
+          <div class="expo-stat"><span>一般来場者</span><strong data-countup="2558" data-prefix="約" data-suffix="万人">約2,558万人</strong></div>
+          <div class="expo-stat"><span>経済波及効果</span><strong data-countup="3.6" data-decimals="1" data-prefix="約" data-suffix="兆円">約3.6兆円</strong></div>
+          <div class="expo-stat"><span>運営収支</span><strong>最大約370億円の黒字見込み</strong></div>
+        </div>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="大阪・関西万博2025の来場者数（確定値）">
+          <tr><th>総来場者</th><td>29,017,924人</td></tr>
+          <tr><th>一般来場者</th><td>25,578,986人</td></tr>
+          <tr><th>AD証（関係者）入場者</th><td>3,438,938人</td></tr>
+          <tr><th>参加</th><td>158か国・地域、7国際機関</td></tr>
+        </table></div>
+        <p class="map-source">出典：2025年日本国際博覧会協会「<a href="https://www.city.osaka.lg.jp/kankyo/cmsfiles/contents/0000486/486097/R8-jigotyousa.pdf" target="_blank" rel="noopener">2025年日本国際博覧会 事後調査報告書</a>」（令和8年2月）。上のカードの概数は、この確定値を丸めたものです。</p>
+        <ul class="point-list reveal">
+          <li>運営収支の「最大約370億円の黒字」は、万博協会が公表した見込みの数字です。最終的な確定は、精算が終わったあとになります。</li>
+        </ul>
+</section>
 <section id="numbers-naniwa">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">交通</span>
@@ -722,25 +597,46 @@
         </ul>
         <p class="num-src reveal">出典：大阪市「<a href="https://www.city.osaka.lg.jp/shiseikaikakushitsu/cmsfiles/contents/0000426/426201/1901_naniwa.pdf" target="_blank" rel="noopener">令和8年度第2回（第19回）大阪市大規模事業リスク管理会議 資料1 ― なにわ筋線整備事業</a>」。事業費・利用者数・B/Cはいずれも見直し後の公表値で、今後の物価の動きなどにより変わる可能性があります。</p>
 </section>
-<section id="numbers-hikaku-toshi">
+</div>
+<div class="nb-panel" role="tabpanel" id="nb-ward" aria-labelledby="tab-nb-ward">
+<section id="numbers-map">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-green">他都市比較</span>
-          <h2>他都市と比べる ― 人口（2020年国勢調査）</h2>
-          <p>比べるときは、同じ調査・同じ時点の数字で並べます。ここでは全て2020年国勢調査（2020年10月1日現在）の人口です。東京都の特別区部（23区の合計）は、大阪市と比べて約3.5倍の人口規模です。</p>
+          <span class="sec-tag tag-green">データマップ</span>
+          <h2>大阪のデータマップ</h2>
+          <p>大阪市24区の地図で、特別区の区割りと区ごとの数字を切り替えて見られます。区をタップすると、その区の要点が出ます。</p>
         </div>
-        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 260" role="img" aria-label="人口の他都市比較グラフ（2020年国勢調査、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="236"/><text class="cm" x="150" y="256" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="236"/><text class="cm" x="425" y="256" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="236"/><text class="cm" x="700" y="256" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">東京都特別区部</text><rect x="150" y="14" width="535" height="26" fill="#c65a12"/><text class="cv" x="693" y="33">9,733,276人</text><text class="cv" x="142" y="79" text-anchor="end">横浜市</text><rect x="150" y="60" width="208" height="26" fill="#c65a12"/><text class="cv" x="366" y="79">3,777,491人</text><text class="cv" x="142" y="125" text-anchor="end">大阪市</text><rect x="150" y="106" width="151" height="26" fill="#c65a12"/><text class="cv" x="309" y="125">2,752,412人</text><text class="cv" x="142" y="171" text-anchor="end">名古屋市</text><rect x="150" y="152" width="128" height="26" fill="#c65a12"/><text class="cv" x="286" y="171">2,332,176人</text><text class="cv" x="142" y="217" text-anchor="end">堺市</text><rect x="150" y="198" width="45" height="26" fill="#c65a12"/><text class="cv" x="203" y="217">826,161人</text></svg><figcaption>グラフ：人口の他都市比較（2020年国勢調査、単位：万人、ゼロ起点）。すべて同じ調査・同じ時点（2020年10月1日）の数字です。東京都特別区部は23区の合計で、総務省統計局の概要では「1市として計算」されています。出典：総務省統計局「令和2年国勢調査 人口等基本集計結果 結果の概要」、大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="人口の他都市比較（2020年国勢調査）">
-          <tr><th>都市</th><th>人口（2020年国勢調査）</th></tr>
-          <tr><th>東京都特別区部</th><td>9,733,276人</td></tr>
-          <tr><th>横浜市</th><td>3,777,491人</td></tr>
-          <tr><th>大阪市</th><td>2,752,412人</td></tr>
-          <tr><th>名古屋市</th><td>2,332,176人</td></tr>
-          <tr><th>堺市</th><td>826,161人</td></tr>
-        </table></div>
+        <div class="map-layers" role="group" aria-label="表示するデータを選ぶ">
+          <button type="button" class="map-layer-btn is-active" data-layer="kuwari">特別区の区割り</button>
+          <button type="button" class="map-layer-btn" data-layer="pop">人口</button>
+          <button type="button" class="map-layer-btn" data-layer="elderly">高齢化率</button>
+          <button type="button" class="map-layer-btn" data-layer="kids">子ども割合</button>
+        </div>
+        <div class="map-wrap">
+          <svg id="ward-map" viewBox="0 0 800 695" role="group" aria-label="大阪市24区の地図"><path class="ward-path" data-ward="北区" d="M481,289L508,290L522,296L547,295L558,286L560,268L545,238L557,212L554,198L547,188L536,184L474,190L409,235L424,254L439,263L445,258L452,258L453,253L460,252L456,266L461,286L447,295L431,320L472,291L481,289Z" fill="#54B07A" tabindex="0" role="button" aria-label="北区の要点を見る"><title>北区</title></path><path class="ward-path" data-ward="都島区" d="M536,184L549,190L557,206L556,217L545,238L561,272L560,282L552,293L561,296L598,279L596,274L600,274L605,254L602,230L608,230L617,218L587,173L570,135L559,138L549,146L536,184Z" fill="#54B07A" tabindex="0" role="button" aria-label="都島区の要点を見る"><title>都島区</title></path><path class="ward-path" data-ward="福島区" d="M372,310L389,316L402,336L425,326L447,295L461,286L456,266L460,252L453,253L452,258L445,258L439,263L424,254L409,235L370,263L378,274L374,279L377,292L372,310Z" fill="#54B07A" tabindex="0" role="button" aria-label="福島区の要点を見る"><title>福島区</title></path><path class="ward-path" data-ward="此花区" d="M268,423L287,415L303,402L333,363L402,336L389,316L372,310L377,292L374,279L378,274L370,263L300,303L240,327L246,339L199,357L198,361L204,355L204,367L201,368L208,373L209,370L229,364L235,374L230,381L231,400L253,392L259,384L251,400L228,409L221,446L227,443L233,416L241,413L237,440L242,438L247,426L243,438L249,424L259,430L268,423ZM111,415L92,444L111,478L152,481L154,485L191,438L176,426L112,414L113,411L133,414L113,410L111,415ZM207,392L204,391L206,381L185,364L139,384L140,380L136,404L207,418L211,392L207,392ZM0,562L7,576L18,566L21,569L24,566L21,568L17,565L67,519L47,537L31,519L39,509L1,556L0,562ZM176,415L179,414L176,415ZM174,422L172,423L174,422ZM195,363L200,367L195,359L195,363Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="此花区の要点を見る"><title>此花区</title></path><path class="ward-path" data-ward="中央区" d="M549,390L553,356L557,353L594,358L598,307L602,296L598,279L559,296L552,293L522,296L508,290L481,289L479,380L493,401L523,404L525,389L549,390Z" fill="#EE7623" tabindex="0" role="button" aria-label="中央区の要点を見る"><title>中央区</title></path><path class="ward-path" data-ward="西区" d="M385,365L409,388L447,376L479,380L481,289L472,291L425,326L370,348L385,365Z" fill="#EE7623" tabindex="0" role="button" aria-label="西区の要点を見る"><title>西区</title></path><path class="ward-path" data-ward="港区" d="M342,464L353,459L383,410L400,392L409,388L372,353L370,348L333,363L303,402L259,430L264,433L267,443L257,447L258,452L264,453L261,451L265,449L268,454L264,449L268,446L281,455L294,449L303,456L298,454L287,459L301,466L315,460L323,464L308,469L315,473L333,465L334,467L342,464ZM263,437L264,443L263,437ZM271,453L268,451L275,455L271,453Z" fill="#EE7623" tabindex="0" role="button" aria-label="港区の要点を見る"><title>港区</title></path><path class="ward-path" data-ward="大正区" d="M332,543L352,549L377,543L400,536L412,524L422,496L423,452L433,419L432,399L428,383L407,388L398,394L380,414L353,459L334,467L337,480L324,485L328,509L341,509L344,531L328,524L328,541L332,543ZM334,481L333,475L334,481Z" fill="#EE7623" tabindex="0" role="button" aria-label="大正区の要点を見る"><title>大正区</title></path><path class="ward-path" data-ward="天王寺区" d="M523,401L519,438L516,438L510,460L547,470L556,467L569,453L594,358L557,353L553,356L549,392L525,389L523,401Z" fill="#F0C631" tabindex="0" role="button" aria-label="天王寺区の要点を見る"><title>天王寺区</title></path><path class="ward-path" data-ward="浪速区" d="M510,460L516,438L519,438L523,404L493,401L481,380L448,376L430,381L433,414L430,433L443,425L443,444L451,438L460,438L489,453L510,460Z" fill="#EE7623" tabindex="0" role="button" aria-label="浪速区の要点を見る"><title>浪速区</title></path><path class="ward-path" data-ward="西淀川区" d="M199,273L211,295L232,307L240,327L287,309L329,288L408,236L354,165L339,156L319,151L327,179L321,192L274,215L255,238L217,254L199,273Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="西淀川区の要点を見る"><title>西淀川区</title></path><path class="ward-path" data-ward="淀川区" d="M319,148L319,151L339,156L354,165L408,236L468,193L479,189L502,188L496,141L498,124L510,92L488,80L489,72L474,66L471,69L460,67L441,82L441,90L431,116L413,124L396,138L395,144L386,145L360,134L339,131L326,134L319,148Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="淀川区の要点を見る"><title>淀川区</title></path><path class="ward-path" data-ward="東淀川区" d="M511,92L498,124L496,141L502,188L535,185L547,148L559,138L572,134L593,137L619,134L638,129L651,121L660,109L667,69L679,56L671,45L648,44L646,28L647,30L649,20L643,14L649,18L649,8L642,2L631,0L620,8L613,29L591,36L580,54L588,63L576,77L568,80L559,76L550,76L549,71L543,72L534,76L517,91L511,92Z" fill="#A8CC3E" tabindex="0" role="button" aria-label="東淀川区の要点を見る"><title>東淀川区</title></path><path class="ward-path" data-ward="東成区" d="M586,392L668,398L669,383L684,384L688,345L671,343L657,335L620,330L615,325L616,332L596,331L594,365L586,392Z" fill="#F0C631" tabindex="0" role="button" aria-label="東成区の要点を見る"><title>東成区</title></path><path class="ward-path" data-ward="生野区" d="M646,395L585,393L566,458L599,493L607,485L629,488L630,497L633,496L654,516L659,515L654,505L655,496L658,496L658,475L681,476L679,451L683,452L683,441L675,441L672,430L687,430L689,421L683,421L681,404L668,401L665,397L646,395Z" fill="#F0C631" tabindex="0" role="button" aria-label="生野区の要点を見る"><title>生野区</title></path><path class="ward-path" data-ward="旭区" d="M580,135L570,135L587,173L617,218L625,209L636,203L687,205L688,196L701,194L688,168L679,166L677,162L662,167L661,144L656,136L678,122L680,114L677,102L666,87L659,112L647,125L612,136L593,137L580,135Z" fill="#54B07A" tabindex="0" role="button" aria-label="旭区の要点を見る"><title>旭区</title></path><path class="ward-path" data-ward="城東区" d="M688,340L695,308L688,311L673,309L678,205L636,203L625,209L608,230L602,230L604,258L600,274L596,274L602,296L598,307L596,331L616,332L615,325L620,330L657,335L671,343L688,345L688,340Z" fill="#54B07A" tabindex="0" role="button" aria-label="城東区の要点を見る"><title>城東区</title></path><path class="ward-path" data-ward="鶴見区" d="M698,308L707,309L711,305L719,309L716,304L728,307L738,301L749,276L746,274L771,260L771,254L786,249L772,233L793,235L800,206L784,210L770,210L761,220L757,217L762,192L756,179L749,174L748,177L746,173L747,182L750,183L747,186L751,192L747,197L724,196L732,213L723,213L722,228L708,228L701,194L688,196L687,205L678,205L673,309L688,311L698,308Z" fill="#54B07A" tabindex="0" role="button" aria-label="鶴見区の要点を見る"><title>鶴見区</title></path><path class="ward-path" data-ward="阿倍野区" d="M480,551L488,547L517,557L517,579L540,581L564,521L565,499L570,501L582,473L566,458L556,467L547,470L515,461L500,504L477,545L476,550L480,551Z" fill="#F0C631" tabindex="0" role="button" aria-label="阿倍野区の要点を見る"><title>阿倍野区</title></path><path class="ward-path" data-ward="住之江区" d="M299,611L322,610L449,657L461,604L456,603L467,553L434,560L432,549L416,539L407,530L395,539L357,548L346,548L328,541L328,548L325,548L328,548L327,558L324,558L327,559L325,574L311,573L306,546L311,546L306,545L306,543L276,555L279,554L280,558L275,559L274,556L274,561L271,561L275,562L275,565L271,566L275,567L275,571L272,571L276,572L276,575L271,575L271,581L280,585L280,593L260,593L258,574L250,570L250,601L294,601L294,611L299,611ZM166,533L172,523L191,522L215,501L223,510L200,530L209,543L241,544L246,559L279,550L308,534L300,485L278,478L278,475L252,480L228,472L193,487L191,492L182,491L172,497L169,495L172,497L172,523L166,533ZM144,534L175,564L180,572L179,576L185,596L181,601L185,596L230,596L231,601L241,601L237,601L237,594L241,593L234,568L192,569L184,563L175,563L144,534ZM191,488L191,491L191,488Z" fill="#EE7623" tabindex="0" role="button" aria-label="住之江区の要点を見る"><title>住之江区</title></path><path class="ward-path" data-ward="住吉区" d="M492,692L496,695L508,693L560,663L559,621L563,606L533,606L534,592L540,581L517,579L517,557L488,547L477,553L467,553L456,603L461,604L449,657L476,665L492,692Z" fill="#F0C631" tabindex="0" role="button" aria-label="住吉区の要点を見る"><title>住吉区</title></path><path class="ward-path" data-ward="東住吉区" d="M534,592L533,606L563,606L559,621L560,663L572,656L576,662L582,664L585,677L583,665L589,656L589,647L625,644L626,606L617,606L617,546L626,546L626,519L639,504L633,496L630,497L629,488L607,485L601,489L600,493L582,473L570,501L565,499L562,528L534,592Z" fill="#F0C631" tabindex="0" role="button" aria-label="東住吉区の要点を見る"><title>東住吉区</title></path><path class="ward-path" data-ward="平野区" d="M625,647L626,660L641,661L644,658L645,662L679,661L690,663L691,657L699,659L702,673L706,679L705,691L712,692L711,672L714,670L711,669L714,669L714,665L730,668L731,665L739,665L739,639L744,639L744,632L751,631L751,628L762,624L761,607L753,607L747,596L728,597L730,586L724,586L719,576L720,590L716,590L706,590L702,582L683,577L684,555L688,561L695,561L724,573L726,550L729,541L727,526L723,526L723,513L704,511L703,497L694,497L693,486L681,487L681,476L658,475L658,496L655,496L654,505L659,515L651,515L639,504L626,519L626,546L617,546L617,606L626,606L625,647Z" fill="#F0C631" tabindex="0" role="button" aria-label="平野区の要点を見る"><title>平野区</title></path><path class="ward-path" data-ward="西成区" d="M430,433L423,452L422,497L414,521L407,530L416,539L432,549L434,560L461,553L477,553L477,545L500,504L515,461L489,453L460,438L451,438L443,444L443,425L430,433Z" fill="#EE7623" tabindex="0" role="button" aria-label="西成区の要点を見る"><title>西成区</title></path><text class="ward-label" x="489" y="258">北区</text><text class="ward-label" x="572" y="224">都島区</text><text class="ward-label" x="416" y="280">福島区</text><text class="ward-label" x="266" y="376">此花区</text><text class="ward-label" x="544" y="339">中央区</text><text class="ward-label" x="428" y="348">西区</text><text class="ward-label" x="309" y="439">港区</text><text class="ward-label" x="372" y="482">大正区</text><text class="ward-label" x="562" y="417">天王寺区</text><text class="ward-label" x="474" y="424">浪速区</text><text class="ward-label" x="282" y="241">西淀川区</text><text class="ward-label" x="419" y="130">淀川区</text><text class="ward-label" x="592" y="77">東淀川区</text><text class="ward-label" x="635" y="358">東成区</text><text class="ward-label" x="653" y="454">生野区</text><text class="ward-label" x="646" y="153">旭区</text><text class="ward-label" x="638" y="293">城東区</text><text class="ward-label" x="737" y="235">鶴見区</text><text class="ward-label" x="526" y="519">阿倍野区</text><text class="ward-label" x="378" y="563">住之江区</text><text class="ward-label" x="504" y="619">住吉区</text><text class="ward-label" x="590" y="574">東住吉区</text><text class="ward-label" x="695" y="593">平野区</text><text class="ward-label" x="449" y="491">西成区</text></svg>
+        </div>
+        <div class="map-legend" id="map-legend"></div>
+        <div class="map-info" id="map-info" aria-live="polite"><p>区をタップすると、その区の要点がここに出ます。</p></div>
+        <p class="map-source">人口・世帯数・年齢構成は、大阪市「住民基本台帳人口（令和8年9月末日現在）行政区別・男女別・5歳階級別人口及び世帯数」に基づきます。高齢化率は65歳以上人口の割合、子ども割合は15歳未満人口の割合で、いずれも同資料から計算しました。区の境界は、国土交通省「国土数値情報（行政区域データ、2024年）」の境界を簡略化して表示しています。</p>
+      </section>
+<section id="numbers-yonku">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">4つの特別区</span>
+          <h2>4つの特別区の数字</h2>
+          <p>協定書案の区割りでは、大阪市域は4つの特別区になります。人口は区割りにもとづく目安、議員定数は協定書案の数字です。</p>
+        </div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>淀川区</h3><p class="ncard-big">約53万人</p><p>今の此花区・西淀川区・淀川区・東淀川区の区域<br />議員定数 13人／職員 約2,400人</p></div>
+          <div class="ncard"><h3>北区</h3><p class="ncard-big">約71万人</p><p>今の北区・都島区・福島区・旭区・城東区・鶴見区の区域<br />議員定数 17人／職員 約3,100人</p></div>
+          <div class="ncard"><h3>中央区</h3><p class="ncard-big">約68万人</p><p>今の中央区・西区・港区・大正区・浪速区・住之江区・西成区の区域<br />議員定数 18人／職員 約3,300人</p></div>
+          <div class="ncard"><h3>天王寺区</h3><p class="ncard-big">約89万人</p><p>今の天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の区域<br />議員定数 22人／職員 約4,000人</p></div>
+        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 216" role="img" aria-label="4つの特別区の人口比較グラフ（淀川区約53万人、北区約71万人、中央区約68万人、天王寺区約89万人）"><line class="grid" x1="118" y1="6" x2="118" y2="192"/><text class="cm" x="118" y="210" text-anchor="middle">0万人</text><line class="grid" x1="388" y1="6" x2="388" y2="192"/><text class="cm" x="388" y="210" text-anchor="middle">50万人</text><line class="grid" x1="658" y1="6" x2="658" y2="192"/><text class="cm" x="658" y="210" text-anchor="middle">100万人</text><text class="cv" x="110" y="33" text-anchor="end">淀川区（特別区）</text><rect x="118" y="14" width="286" height="26" fill="#5d8a3c"/><text class="cv" x="412" y="33">約53万人</text><text class="cv" x="110" y="79" text-anchor="end">北区（特別区）</text><rect x="118" y="60" width="383" height="26" fill="#2e7d4f"/><text class="cv" x="509" y="79">約71万人</text><text class="cv" x="110" y="125" text-anchor="end">中央区（特別区）</text><rect x="118" y="106" width="367" height="26" fill="#c65a12"/><text class="cv" x="493" y="125">約68万人</text><text class="cv" x="110" y="171" text-anchor="end">天王寺区（特別区）</text><rect x="118" y="152" width="481" height="26" fill="#a8840c"/><text class="cv" x="607" y="171">約89万人</text></svg><figcaption>グラフ：4つの特別区の人口の比較（単位：万人、ゼロ起点）。上のカードと同じ数字をグラフにしたもので、新しい数字は足していません。人口は区割りにもとづく目安です。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="4つの特別区の人口・議員定数・職員数"><tr><th>特別区</th><th>人口（目安）</th><th>議員定数</th><th>職員（目安）</th></tr><tr><th>淀川区</th><td>約53万人</td><td>13人</td><td>約2,400人</td></tr><tr><th>北区</th><td>約71万人</td><td>17人</td><td>約3,100人</td></tr><tr><th>中央区</th><td>約68万人</td><td>18人</td><td>約3,300人</td></tr><tr><th>天王寺区</th><td>約89万人</td><td>22人</td><td>約4,000人</td></tr></table></div>
         <ul class="point-list reveal">
-          <li>関連ページ：<a href="hikaku.html">比べてみる</a>／<a href="taian.html">判定所</a></li>
+          <li>議員定数は4区合計で70人です。区長と区議会議員は、それぞれの区の住民が選挙で選びます。</li>
+          <li>職員は4区あわせて約12,800人（目安）です。住民に身近な仕事をする職員は特別区へ、広域の仕事をする職員は大阪府へ、という振り分けが基本です。</li>
         </ul>
-        <p class="num-src reveal">出典：総務省統計局「<a href="https://warp.ndl.go.jp/info:ndljp/pid/12140602/www.stat.go.jp/data/kokusei/2020/kekka/pdf/outline_01.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果 結果の概要</a>」／大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」（堺市）。</p>
+        <p class="num-src reveal">出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。協定書案の中身は「<a href="shiryo.html#kyotei">協定書案の読み解き</a>」のページで解説しています。</p>
 </section>
 <section id="numbers-kurashi">
         <div class="sec-head reveal">
@@ -758,6 +654,147 @@
         </ul>
         <p class="num-src reveal">出典：大阪府「<a href="https://www.pref.osaka.lg.jp/hodo/fumin/o090120/prs_50731.html" target="_blank" rel="noopener">府内の保育所等利用待機児童数等の状況（令和7年4月1日時点）について（訂正）</a>」（令和7年8月29日報道提供）。当初の公表値に誤りがあり訂正されたため、このページでは訂正後の数字を使っています。</p>
 </section>
+<section id="numbers-suido">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">水道</span>
+          <h2>水道管の数字 ― 古いけれど、事故は少ない</h2>
+          <p>大阪市の水道管は、大都市の中でいちばん古い部類です。でも、配水管の事故の少なさはトップクラス。その両方を、数字で見てみます。</p>
+        </div>
+        <figure class="num-fig reveal">
+          <img src="suido-keinenka-graph.png" alt="水道管の経年化率（法定耐用年数を過ぎた管の割合）の比較。大阪市52.3%で、大都市の中で最も高い" width="1200" height="910" loading="lazy" />
+          <figcaption>出典：大阪市水道局「水道事業の持続性向上有識者会議」資料（2025年10月7日）。令和5年度決算の管路経年化率です。大阪市は明治28年（1895年）に日本で4番目の近代水道として始まり、高度成長期に集中して整備した管が、一斉に更新の時期を迎えています。</figcaption>
+        </figure>
+        <figure class="num-fig reveal">
+          <img src="suido-jiko-graph.png" alt="配水管の事故件数（管路100kmあたり）の比較。大阪市は0.9件で、比較した市の中で最も少ない部類" width="1200" height="800" loading="lazy" />
+          <figcaption>出典：尼崎市「あますいビジョン2029―後期計画―」懇話会資料（2024年8月6日、水道事業ガイドライン業務指標・令和3年度）。配水管の事故件数（管路100kmあたり、令和3年度までの5年平均）です。大阪市の管の83.9%は、強度の高いダクタイル鋳鉄管・鋼管です。</figcaption>
+        </figure>
+        <div class="expo-stats reveal">
+          <div class="expo-stat"><span>管路経年化率（大阪市）</span><strong data-countup="52.3" data-decimals="1" data-suffix="%">52.3%</strong></div>
+          <div class="expo-stat"><span>配水管の事故（大阪市）</span><strong data-countup="0.9" data-decimals="1" data-suffix="件／100km">0.9件／100km</strong></div>
+          <div class="expo-stat"><span>水道料金（大阪市・20㎥）</span><strong data-countup="2112" data-suffix="円">2,112円</strong></div>
+          <div class="expo-stat"><span>管路更新率（大阪市）</span><strong data-countup="0.81" data-decimals="2" data-suffix="%">0.81%</strong></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>水道料金2,112円は、2025年4月1日現在の金額で、大都市の中で最も安い水準です（大阪市水道局資料）。管路更新率0.81%は、他都市の平均0.99%と大きくは変わりません。</li>
+          <li>「法定耐用年数40年」は、会計のうえでの目安の年数です。過ぎたからといって、すぐに使えなくなるわけではありません。管の更新は、今の大阪市のままでも必要な作業です。</li>
+          <li>正直な課題もあります。水の量で見た漏水率は約6.3%と、大都市の中では高めです。ただし漏水の推計量の約75%は、各家庭への引き込み管（給水管）側の小さな漏れとされていて、配水管そのものの事故は少ない部類に入ります（大阪市水道局の公表資料）。</li>
+          <li>特別区になっても、水道は大阪府の広域の仕事として、施設・水道管・料金収入・更新計画がセットで引き継がれます。「古い管の負担だけが府に来る」という話ではありません。</li>
+        </ul>
+        <figure class="num-fig reveal">
+          <img src="gif-suido-roukyu.gif" alt="図解GIF：水道事業は管だけではなく、施設・料金収入・更新計画ごと引き継がれるという説明" width="800" height="620" loading="lazy" />
+          <figcaption>図解GIF：移るのは「古い管」だけではなく、水道事業そのものです。</figcaption>
+        </figure>
+</section>
+</div>
+
+
+
+
+<script>
+(function () {
+  'use strict';
+  var STATS = {"北区": {"sp": "北区", "pop": 144409, "elderly": 17.5, "kids": 10.0, "hh": 92663}, "都島区": {"sp": "北区", "pop": 108148, "elderly": 24.0, "kids": 10.1, "hh": 63237}, "福島区": {"sp": "北区", "pop": 83004, "elderly": 18.2, "kids": 11.3, "hh": 48338}, "此花区": {"sp": "淀川区", "pop": 64145, "elderly": 27.0, "kids": 10.2, "hh": 35862}, "中央区": {"sp": "中央区", "pop": 120987, "elderly": 14.2, "kids": 9.7, "hh": 80326}, "西区": {"sp": "中央区", "pop": 113620, "elderly": 14.6, "kids": 10.7, "hh": 72636}, "港区": {"sp": "中央区", "pop": 80911, "elderly": 25.7, "kids": 8.8, "hh": 48258}, "大正区": {"sp": "中央区", "pop": 61777, "elderly": 30.5, "kids": 8.9, "hh": 35583}, "天王寺区": {"sp": "天王寺区", "pop": 86142, "elderly": 19.5, "kids": 14.0, "hh": 46416}, "浪速区": {"sp": "中央区", "pop": 79483, "elderly": 15.1, "kids": 6.3, "hh": 60841}, "西淀川区": {"sp": "淀川区", "pop": 98852, "elderly": 24.4, "kids": 9.5, "hh": 56415}, "淀川区": {"sp": "淀川区", "pop": 189137, "elderly": 21.3, "kids": 8.8, "hh": 118087}, "東淀川区": {"sp": "淀川区", "pop": 174414, "elderly": 23.9, "kids": 8.7, "hh": 108425}, "東成区": {"sp": "天王寺区", "pop": 89397, "elderly": 22.7, "kids": 9.2, "hh": 54910}, "生野区": {"sp": "天王寺区", "pop": 127956, "elderly": 27.9, "kids": 8.9, "hh": 78515}, "旭区": {"sp": "北区", "pop": 91765, "elderly": 28.1, "kids": 10.2, "hh": 52712}, "城東区": {"sp": "北区", "pop": 171337, "elderly": 24.6, "kids": 11.0, "hh": 93416}, "鶴見区": {"sp": "北区", "pop": 111360, "elderly": 23.0, "kids": 12.8, "hh": 54409}, "阿倍野区": {"sp": "天王寺区", "pop": 113500, "elderly": 24.5, "kids": 12.4, "hh": 59875}, "住之江区": {"sp": "中央区", "pop": 117143, "elderly": 31.0, "kids": 9.2, "hh": 66708}, "住吉区": {"sp": "天王寺区", "pop": 153603, "elderly": 26.6, "kids": 10.3, "hh": 86759}, "東住吉区": {"sp": "天王寺区", "pop": 135300, "elderly": 26.9, "kids": 10.9, "hh": 75984}, "平野区": {"sp": "天王寺区", "pop": 186847, "elderly": 28.1, "kids": 9.8, "hh": 103689}, "西成区": {"sp": "中央区", "pop": 104298, "elderly": 33.4, "kids": 6.3, "hh": 74669}};
+  var KUWARI = { '中央区': '#EE7623', '北区': '#54B07A', '淀川区': '#A8CC3E', '天王寺区': '#F0C631' };
+  var GREENS = ['#e6f2e6', '#bfe0bf', '#8cc48c', '#57a05e', '#2e7d32'];
+  var LAYERS = {
+    pop: { breaks: [80000, 110000, 140000, 170000], labels: ['8万人未満', '8万〜11万人', '11万〜14万人', '14万〜17万人', '17万人以上'], fmt: function (v) { return v.toLocaleString('ja-JP') + '人'; } },
+    elderly: { breaks: [18, 22, 26, 30], labels: ['18％未満', '18〜22％', '22〜26％', '26〜30％', '30％以上'], fmt: function (v) { return v + '％'; } },
+    kids: { breaks: [8, 9.5, 11, 12.5], labels: ['8％未満', '8〜9.5％', '9.5〜11％', '11〜12.5％', '12.5％以上'], fmt: function (v) { return v + '％'; } }
+  };
+  var paths = Array.prototype.slice.call(document.querySelectorAll('.ward-path'));
+  var legend = document.getElementById('map-legend');
+  var info = document.getElementById('map-info');
+  var layerBtns = Array.prototype.slice.call(document.querySelectorAll('.map-layer-btn'));
+  var currentLayer = 'kuwari';
+  var selected = null;
+  function colorFor(layer, ward) {
+    var s = STATS[ward];
+    if (layer === 'kuwari') return KUWARI[s.sp];
+    var cfg = LAYERS[layer];
+    var v = s[layer];
+    var i = 0;
+    while (i < cfg.breaks.length && v >= cfg.breaks[i]) i++;
+    return GREENS[i];
+  }
+  function renderLegend() {
+    if (!legend) return;
+    var h = '';
+    if (currentLayer === 'kuwari') {
+      h = ['中央区', '北区', '淀川区', '天王寺区'].map(function (k) {
+        return '<span class="map-legend-item"><span class="map-chip" style="background:' + KUWARI[k] + '"></span>特別区 ' + k + '</span>';
+      }).join('');
+    } else {
+      var cfg = LAYERS[currentLayer];
+      h = cfg.labels.map(function (lb, i) {
+        return '<span class="map-legend-item"><span class="map-chip" style="background:' + GREENS[i] + '"></span>' + lb + '</span>';
+      }).join('');
+    }
+    legend.innerHTML = h;
+  }
+  function applyLayer(layer) {
+    currentLayer = layer;
+    layerBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-layer') === layer); });
+    paths.forEach(function (p) { p.setAttribute('fill', colorFor(layer, p.getAttribute('data-ward'))); });
+    renderLegend();
+    if (selected) renderInfo(selected);
+  }
+  function renderInfo(ward) {
+    var s = STATS[ward];
+    if (!s || !info) return;
+    info.innerHTML = '<div class="map-info-card"><h3>' + ward + '（特別区 ' + s.sp + '）</h3>'
+      + '<table class="myward-table">'
+      + '<tr><th>人口</th><td>' + s.pop.toLocaleString('ja-JP') + '人</td></tr>'
+      + '<tr><th>高齢化率（65歳以上）</th><td>' + s.elderly + '％</td></tr>'
+      + '<tr><th>子ども割合（15歳未満）</th><td>' + s.kids + '％</td></tr>'
+      + '<tr><th>世帯数</th><td>' + s.hh.toLocaleString('ja-JP') + '世帯</td></tr>'
+      + '</table>'
+      + '<p><a class="map-info-link" href="myward.html#' + ward + '">「あなたの区」で' + ward + 'のまとめを見る →</a></p></div>';
+  }
+  function select(ward) {
+    selected = ward;
+    paths.forEach(function (p) { p.classList.toggle('selected', p.getAttribute('data-ward') === ward); });
+    renderInfo(ward);
+  }
+  paths.forEach(function (p) {
+    var ward = p.getAttribute('data-ward');
+    p.addEventListener('click', function () { select(ward); });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(ward); }
+    });
+  });
+  layerBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyLayer(b.getAttribute('data-layer')); });
+  });
+  applyLayer('kuwari');
+})();
+</script>
+
+
+
+<section id="numbers-jumin">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">住民投票</span>
+          <h2>過去2回の住民投票の数字</h2>
+          <p>2015年と2020年、2回とも反対がわずかに上回って否決になりました。その差は、どれくらいだったのか。</p>
+        </div>
+        <figure class="num-fig reveal">
+          <img src="numbers-vote-graph.png" alt="過去2回の住民投票の賛成・反対の票数。2015年は賛成694,844票・反対705,585票、2020年は賛成675,829票・反対692,996票" width="1200" height="640" loading="lazy" />
+          <figcaption>出典：大阪市選挙管理委員会の公表結果。賛否の差は、2015年が10,741票、2020年が17,167票でした。</figcaption>
+        </figure>
+        <ul class="point-list reveal">
+          <li>3回目の住民投票は、2027年4月11日（予定）です。正式な日付は今後決まります。</li>
+          <li>住民投票に、投票率の成立要件はありません（何%投票しないと無効、というルールは大都市法にありません）。</li>
+        </ul>
+</section>
+
+
+
+
+
+
+
+
+
 <section id="numbers-download">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">データで持ち帰る</span>
@@ -994,6 +1031,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
                                                                                                 <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
                                                                                                 <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
@@ -1108,7 +1146,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.0</p>
+        <p class="version">バージョン v39.1</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2340,8 +2378,48 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3900"></script>
-<script src="enhance.js?v=3900"></script>
+
+<script>
+/* 数字ページのテーマ別タブ（v39.1）：JSが有効なときだけタブ化し、無効なときは全節がそのまま読めます */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.nb-tab'));
+  if (!tabs.length) return;
+  document.documentElement.classList.add('nb-tabs-on');
+  function activate(gid, focus) {
+    tabs.forEach(function (tb) {
+      var on = tb.getAttribute('aria-controls') === gid;
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById(tb.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('nb-active', on);
+    });
+  }
+  tabs.forEach(function (tb) {
+    tb.addEventListener('click', function () { activate(tb.getAttribute('aria-controls')); });
+  });
+  function fromHash() {
+    var h = location.hash ? location.hash.slice(1) : '';
+    if (!h) return;
+    var el = document.getElementById(h);
+    if (el && el.closest) {
+      var panel = el.closest('.nb-panel');
+      if (panel) activate(panel.id);
+    }
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && el.closest) {
+      var panel = el.closest('.nb-panel');
+      if (panel) activate(panel.id);
+    }
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+<script src="seasonal.js?v=3910"></script>
+<script src="enhance.js?v=3910"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {
