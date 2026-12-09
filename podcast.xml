@@ -197,5 +197,16 @@
       <itunes:duration>9:39</itunes:duration>
       <itunes:episode>16</itunes:episode>
     </item>
+    <item>
+      <title>移行に1,340億円もかかるの？ — コストの疑問に、内訳から答える</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=17</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=17</guid>
+      <pubDate>Wed, 09 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分31秒。朝に聴くのがおすすめです。
+ミューとハルが、移行費1,340億円の内訳（初期投資約241億円、10年間の経費約1,099億円、システム関連費約500億円超）を、2020年案に基づく試算である前提とともに確かめます。現在の案の数字はまだ出ていないこと、改革効果額はあくまで見込みの財源であることも伝えます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-06-2.mp3" length="9145805" type="audio/mpeg"/>
+      <itunes:duration>9:32</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+    </item>
   </channel>
 </rss>
