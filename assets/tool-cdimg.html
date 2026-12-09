@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3780" />
+    <link rel="stylesheet" href="site.css?v=3790" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -254,6 +254,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.9：「手続きすごろく」を大きくしました。マスを12から23に増やし（2010年の提唱・2度の住民投票・副首都法の国会での審議・指定の申請と国の審査など、道のりの節目を細かくたどれるようにしました）、止まったマスの内容と対応した「○マス進む／戻る」「一回休み」の効果も付けました。あわせて、同じ端末を回して2〜4人で交代で遊べる複数人プレイ（パス＆プレイ）に対応し、ゴールした順に順位が表示されるようにしました。1人プレイもこれまでどおりできます。</li>
                                                                                                 <li>2026年12月10日 ― v37.8：「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。年表を4つのフェーズ（フェーズ1：2027年 住民投票で未来が決まる／フェーズ2：2027〜2028年 指定申請から本格始動へ／フェーズ3：2031年 4つの特別区が始まる／フェーズ4：2030年代 その先の大阪）に分け、フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。最初はすべて開いた状態で表示され、ステップごとの細かい開閉はありません。年表以外の節（4つの特別区・暮らしの場面・その先の風景など）は、これまでどおり開いた表示のままです。</li>
                                                                                                 <li>2026年12月10日 ― v37.7：インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
@@ -358,7 +359,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.8</p>
+        <p class="version">バージョン v37.9</p>
       </div>
     </footer>
 <script>
@@ -1727,7 +1728,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3780"></script>
-<script src="enhance.js?v=3780"></script>
+<script src="seasonal.js?v=3790"></script>
+<script src="enhance.js?v=3790"></script>
 </body>
 </html>
