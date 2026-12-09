@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3840" />
+    <link rel="stylesheet" href="assets/site.css?v=3850" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -204,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3840';
+          s.src = 'assets/search-index-full.js?v=3850';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -843,15 +843,9 @@
       </div>
 <div class="spotlight reveal" id="renkei-youten">
         <h2>連携協約という『対案』について ― 要点</h2>
-        <p>「大阪市を残す<span class="term" tabindex="0" data-def="連携協約：府と政令市が、役割分担を約束して協力する仕組み。首長同士の合意が土台です">連携協約</span>で十分では」という声があります。連携協約の問題点を、法律や国の資料などの一次資料で確認できる範囲で、5つに整理しました。</p>
-        <ol class="summary30-list">
-          <li><strong>「対案」ではない</strong> ― 連携協約は、副首都の指定を受けるための手続き（道）の一つです。構想そのものへの対案という位置づけではありません。</li>
-          <li><strong>合意への依存</strong> ― 土台は府と市の首長同士の合意です。人が代わったり対立したりすれば、体制が止まり得ます。</li>
-          <li><strong>指定取消しのリスク</strong> ― 協約が解消され要件を失えば、副首都の指定が取り消される場合があります（<span class="term" tabindex="0" data-def="副首都法：副首都の指定や、特別区・連携協約の進め方を定めた法律。2026年10月に施行されました">副首都法</span> 第18条第6項）。</li>
-          <li><strong>二重行政は残る</strong> ― 役割分担の制度そのものは変わらないため、府と市の権限の重なりは解消されません。</li>
-          <li><strong>運用の継続負担</strong> ― 共同の組織と調整会議（年度2回以上）を、回し続けなければなりません。</li>
-        </ol>
+        <p>「大阪市を残す連携協約で十分では」という声があります。連携協約は、副首都の指定を受けるための手続き（道）の一つで、構想そのものへの対案ではありません。合意への依存、指定取消しのリスク、二重行政が残ることなど、要点の整理は判定所とブログにまとめています。</p>
         <p style="margin-top: 12px;"><a class="btn btn-primary" href="assets/taian.html#renkei-mondai">連携協約の問題点を、詳しく読む</a></p>
+        <p style="margin-top: 8px;">あわせて：<a href="assets/claim-article.html?id=claim-40">判定所「連携協約が対案になるのでは」</a>／<a href="assets/blog-article.html?no=197">ブログ第197回「連携協約は『簡単にできる』のか」</a></p>
       </div>
 <section class="top-numbers reveal" id="top-numbers" aria-label="数字ハイライト">
   <div class="tn-head">
@@ -1044,7 +1038,7 @@
       </div>
 <div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="index" aria-label="かくれているぐるりん"><img src="assets/gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
 </main>
-<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="assets/tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="assets/tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="assets/ronten.html">論点マップ（論点から探す）</a></li><li><a href="assets/contents.html">全体目次（すべてのページ）</a></li><li><a href="assets/tool.html">応援ツール集</a></li><li><a href="index.html">トップページ</a></li></ul></section>
+<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="assets/tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="assets/tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="assets/taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="assets/contents.html">全体目次（すべてのページ）</a></li><li><a href="assets/tool.html">応援ツール集</a></li><li><a href="index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
@@ -1057,6 +1051,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.4：ポッドキャスト第18回「特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか」（朝6時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.3：ポッドキャスト第17回「移行に1,340億円もかかるの？ — コストの疑問に、内訳から答える」（朝6時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.2：ポッドキャスト第16回「「看板の掛け替え」と言われた — 12月8日、3会派の共同会見にどう答える？」（朝6時の回、約10分）を追加しました。</li>
@@ -1167,7 +1162,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.4</p>
+        <p class="version">バージョン v38.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2461,7 +2456,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3840"></script>
-<script src="assets/enhance.js?v=3840"></script>
+<script src="assets/seasonal.js?v=3850"></script>
+<script src="assets/enhance.js?v=3850"></script>
 </body>
 </html>
