@@ -1442,7 +1442,7 @@
   var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['gururin-chat.html', '💬 ぐるりんに聞く']];
 
   function hrefFor(f) {
-    if (f === 'index.html') return base ? 'index.html' : '../index.html';
+    if (f === 'index.html') return base ? base.replace(/[^/]+\/$/, '') + 'index.html' : '../index.html';
     return base + f;
   }
 
