@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3640" />
+    <link rel="stylesheet" href="assets/site.css?v=3650" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -178,25 +178,7 @@
     })();
     </script>
       <div class="wrap">
-        <div class="fv-cards">
-          <div class="fv-card c1">
-            <p class="fv-card-title"><a href="#top-movie">🎬 まず60秒で知る</a></p>
-            <p class="fv-card-text">「副首都構想って、そもそも何？」を、1分の動画でざっとつかめます。はじめての方は、まずこちらからどうぞ。</p>
-            <p class="fv-card-go"><a href="#top-movie">動画を見る →</a></p>
-          </div>
-          <div class="fv-card c2">
-            <p class="fv-card-title"><a href="assets/mayoi.html">❓ 疑問・反論を確かめる</a></p>
-            <p class="fv-card-text">「本当に大丈夫？」という疑問や、広まっている主張への答えを、資料をもとにまとめています。</p>
-            <p class="fv-card-go"><a href="assets/mayoi.html">迷っているあなたに →</a></p>
-            <p class="fv-card-sub">自分の考えも確かめられます：<a href="assets/tool-shindan.html">あなたの考えチェックはこちら</a></p>
-          </div>
-          <div class="fv-card c3">
-            <p class="fv-card-title"><a href="assets/tool.html">📣 広める・参加する</a></p>
-            <p class="fv-card-text">チラシや画像カードを作って広めたり、家族で話すネタをそろえたりできます。</p>
-            <p class="fv-card-go"><a href="assets/tool.html">応援ツールへ →</a></p>
-            <p class="fv-card-sub"><a href="#cta">住民投票に向けた入口はこちら</a></p>
-          </div>
-        </div>
+        
         <div class="fv-search">
         <div class="xs-box top-search-box">
           <label for="top-search-input">サイト内を検索（Q&amp;A・判定所・ブログ・用語集）</label>
@@ -222,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3640';
+          s.src = 'assets/search-index-full.js?v=3650';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -290,315 +272,7 @@
         #purpose-entries .pe-title { font-size: 1.18rem; }
       }
     </style>
-    <section id="purpose-entries" aria-label="目的別の入り口">
-      <div class="wrap">
-        <div class="pe-head">
-          <h2 class="pe-title">目的別の入り口 ― 関心から、深くたどれます</h2>
-          <p class="pe-lead">上の3つの入口は「まず何から始めるか」の案内です。こちらは、知りたいことがはっきりしている方のための、関心別の近道です。あてはまる目的を選んでください。</p>
-        </div>
-        <div class="pe-grid">
-          <div class="pe-card p1">
-            <p class="pe-card-title"><a href="assets/concept.html">🧭 まず全体像を知りたい</a></p>
-            <p class="pe-card-text">副首都構想とは何か、制度の仕組み・区割り・これまでの歩みを、まとめて解説しています。</p>
-            <p class="pe-card-go"><a href="assets/concept.html">構想の中身を見る →</a></p>
-            <p class="pe-card-sub">目指す姿は<a href="assets/vision.html">副首都ビジョン</a>へ</p>
-          </div>
-          <div class="pe-card p2">
-            <p class="pe-card-title"><a href="assets/tool-checker.html">🏠 暮らしへの影響を知りたい</a></p>
-            <p class="pe-card-text">今の区・年齢層・関心テーマを選ぶと、特別区になった場合の暮らしへの影響を、制度の範囲で表示します。</p>
-            <p class="pe-card-go"><a href="assets/tool-checker.html">生活影響シミュレーターで確かめる →</a></p>
-            <p class="pe-card-sub">1日の流れで見る<a href="assets/ichinichi.html">特別区の1日</a>／<a href="assets/kawaranai.html">変わらないこと</a>もどうぞ</p>
-          </div>
-          <div class="pe-card p3">
-            <p class="pe-card-title"><a href="assets/numbers.html">💰 お金のことを知りたい</a></p>
-            <p class="pe-card-text">財政試算・財産・コストなど、お金まわりの数字を出典つきでまとめています。試算と実績の区別も明記しています。</p>
-            <p class="pe-card-go"><a href="assets/numbers.html">数字で見る大阪へ →</a></p>
-            <p class="pe-card-sub">財政試算の比較は<a href="assets/numbers.html#numbers-shisan">こちら</a>／今と制度案は<a href="assets/hikaku.html">比べてみる</a>へ</p>
-          </div>
-          <div class="pe-card p4">
-            <p class="pe-card-title"><a href="assets/taian.html">⚖️ 反対意見への答えを見たい</a></p>
-            <p class="pe-card-text">広まっている主張59件を、資料をもとに1件ずつ確かめる「うそ？ほんと？判定所」です。</p>
-            <p class="pe-card-go"><a href="assets/taian.html">判定所で確かめる →</a></p>
-            <p class="pe-card-sub">迷っている方は<a href="assets/mayoi.html">迷っているあなたに</a>へ</p>
-          </div>
-          <div class="pe-card p5">
-            <p class="pe-card-title"><a href="assets/vote.html">🗳️ 投票について知りたい</a></p>
-            <p class="pe-card-text">住民投票の仕組みと、2027年4月11日（予定）の投票日に向けた情報をまとめています。</p>
-            <p class="pe-card-go"><a href="assets/vote.html">住民投票のページへ →</a></p>
-            <p class="pe-card-sub">設置までの流れは<a href="assets/michinori.html">2031年までの道のり</a>へ</p>
-          </div>
-          <div class="pe-card p6">
-            <p class="pe-card-title"><a href="assets/manga.html">🎈 子どもと一緒に学びたい</a></p>
-            <p class="pe-card-text">4コマ漫画（全240話）で、仕組みをやさしくたどれます。親子で読むのにも向いています。</p>
-            <p class="pe-card-go"><a href="assets/manga.html">4コマ漫画を読む →</a></p>
-            <p class="pe-card-sub"><a href="assets/quiz.html">クイズ（40問）</a>／<a href="assets/breakroom.html#gururin-room">ぐるりんの部屋（おみくじ・ミニゲーム）</a>もどうぞ</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 大阪ニュース帯（v21.90新設・v22.30でティッカー形式に）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
-    <style>
-      #news-band .news-ticker-track { animation-duration: 24s; }
-    </style>
-    <div id="news-band">
-      <a class="news-ticker" href="assets/news.html" aria-label="大阪ニュースを開く（最新のニュース3件）"><span class="news-ticker-label">大阪ニュース</span><span class="news-ticker-view"><span class="news-ticker-track"><!-- NEWS-BAND-ITEMS-START --><span class="news-ticker-item">12月9日｜新生「大阪マルビル」12月9日着工、「パーク ハイアット 大阪」2032年開業へ（出典：大和ハウス工業）</span><span class="news-ticker-item">12月9日｜クレーンプラネットなんば店、12月9日オープン（出典：PR TIMES）</span><span class="news-ticker-item">12月9日｜麺屋いっぺい 南船場、12月9日オープン（出典：newscast）</span><!-- NEWS-BAND-ITEMS-END --><span class="news-ticker-item" aria-hidden="true">12月9日｜新生「大阪マルビル」12月9日着工、「パーク ハイアット 大阪」2032年開業へ（出典：大和ハウス工業）</span><span class="news-ticker-item" aria-hidden="true">12月9日｜クレーンプラネットなんば店、12月9日オープン（出典：PR TIMES）</span><span class="news-ticker-item" aria-hidden="true">12月9日｜麺屋いっぺい 南船場、12月9日オープン（出典：newscast）</span></span></span></a>
-    </div>
-
-    <!-- 案内バナー2枚（v20.80）：トップの先頭・トップページのみ。バナー全体がリンク -->
-    <style>
-      #top-banners { border-bottom: 1px solid var(--line); }
-      #top-banners .tb-row { display: flex; gap: 0; padding-top: 14px; padding-bottom: 14px; }
-      #top-banners .tb-card { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; border: 2px solid transparent; }
-      #top-banners .tb-card:hover { filter: brightness(0.98); }
-      #top-banners .tb-speech { background: #e9f6ef; border-color: #00693a; color: #124d2c; border-radius: 14px 0 0 14px; }
-      #top-banners .tb-vol { background: #fdf3e0; border-color: #d98a16; color: #6b4a08; border-radius: 0 14px 14px 0; border-left: 0; }
-      #top-banners .tb-img { width: 72px; height: 75px; object-fit: contain; flex: none; }
-      #top-banners .tb-icon { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; background: #f6c453; border-radius: 50%; }
-      #top-banners .tb-body { flex: 1; min-width: 0; }
-      #top-banners .tb-title { margin: 0; font-weight: 800; font-size: 1.12rem; }
-      #top-banners .tb-text { margin: 4px 0 0; font-size: .92rem; line-height: 1.5; }
-      #top-banners .tb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; color: #fff; white-space: nowrap; }
-      #top-banners .tb-speech .tb-btn { background: #00693a; }
-      #top-banners .tb-vol .tb-btn { background: #d98a16; }
-      @media (max-width: 640px) {
-        #top-banners .tb-card { flex-wrap: wrap; gap: 8px; padding: 10px; }
-        #top-banners .tb-img { width: 46px; height: 48px; }
-        #top-banners .tb-icon { width: 44px; height: 44px; }
-        #top-banners .tb-icon svg { width: 24px; height: 24px; }
-        #top-banners .tb-title { font-size: 1rem; }
-        #top-banners .tb-text { font-size: .82rem; line-height: 1.45; }
-        #top-banners .tb-btn { margin-left: auto; font-size: .82rem; padding: 6px 12px; }
-      }
-      /* ぐるりん案内バンド（v21.80・C案）：バナー2枚と公式動画の間 */
-      #guru-band { background: #e9f6ef; border-bottom: 1px solid var(--line); }
-      #guru-band .gb-row { display: flex; align-items: center; gap: 22px; padding-top: 18px; padding-bottom: 18px; }
-      #guru-band .gb-img { width: 158px; height: 164px; object-fit: contain; flex: none; }
-      #guru-band .gb-bubble { position: relative; background: #fff; border: 2px solid #00693a; border-radius: 16px; padding: 14px 20px; flex: 1; min-width: 0; color: #1d2417; }
-      #guru-band .gb-bubble::before { content: ""; position: absolute; left: -14px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 14px solid #00693a; }
-      #guru-band .gb-bubble::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -7px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 11px solid #fff; }
-      #guru-band .gb-name { margin: 0; font-weight: 800; color: #124d2c; font-size: 1.02rem; }
-      #guru-band .gb-text { margin: 4px 0 0; font-size: .95rem; line-height: 1.65; color: #1d2417; font-weight: 500; }
-      #guru-band .gb-bubble a { color: #00582f; font-weight: 700; text-decoration: underline; }
-      @media (max-width: 640px) {
-        #guru-band .gb-row { gap: 14px; padding-top: 12px; padding-bottom: 12px; }
-        #guru-band .gb-img { width: 92px; height: 96px; }
-        #guru-band .gb-bubble { padding: 10px 14px; }
-        #guru-band .gb-text { font-size: .88rem; line-height: 1.55; }
-      }
-    </style>
-    <div id="top-banners">
-      <div class="wrap tb-row">
-        <a class="tb-card tb-speech" href="https://www.youtube.com/watch?v=93dq73wl6qM" target="_blank" rel="noopener">
-          <img class="tb-img" src="assets/gururin-base.webp" alt="マスコット「ぐるりん」" width="462" height="480">
-          <span class="tb-body">
-            <span class="tb-title">ぐるりんのオンライン演説</span>
-            <span class="tb-text" style="display:block">約1時間、副首都構想をまるごと語ります</span>
-          </span>
-          <span class="tb-btn">演説を見る</span>
-        </a>
-        <a class="tb-card tb-vol" href="https://fukushutokoso.oneosaka.jp/volunteer/recruit/" target="_blank" rel="noopener">
-          <span class="tb-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6b4a08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13v-2z" fill="#fff7e6"/><path d="M7 13.5V17a2 2 0 0 0 4 .5V15"/><path d="M17 8.5a4 4 0 0 1 0 6"/></svg></span>
-          <span class="tb-body">
-            <span class="tb-title">ボランティア</span>
-            <span class="tb-text" style="display:block">大阪維新の会が、副首都構想のボランティアスタッフを募集しています</span>
-          </span>
-          <span class="tb-btn">公式フォームへ</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- ポッドキャスト案内バナー（v25.70）：案内バナー2枚の直下 -->
-    <style>
-      #podcast-banner { background: #124d2c; border-bottom: 1px solid var(--line); }
-      #podcast-banner .pb-row { display: flex; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; text-decoration: none; color: #fff; }
-      #podcast-banner .pb-body { flex: 1; min-width: 0; }
-      #podcast-banner .pb-title { display: block; font-weight: 800; font-size: 1.08rem; }
-      #podcast-banner .pb-text { display: block; font-size: .9rem; line-height: 1.5; margin-top: 2px; }
-      #podcast-banner .pb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; background: #fff; color: #124d2c; white-space: nowrap; }
-      @media (max-width: 640px) {
-        #podcast-banner .pb-row { flex-wrap: wrap; gap: 8px; }
-        #podcast-banner .pb-btn { margin-left: auto; font-size: .85rem; padding: 6px 12px; }
-      }
-    </style>
-    <div id="podcast-banner">
-      <a class="wrap pb-row" href="assets/podcast.html">
-        <span class="pb-body"><strong class="pb-title">🎙️ ポッドキャスト配信中</strong><span class="pb-text">毎日6時・11時・17時に、新しい回をお届けします。耳だけで大阪副首都構想が分かります。</span></span>
-        <span class="pb-btn">聞いてみる</span>
-      </a>
-    </div>
-
-    <!-- YouTubeチャンネル案内（v28.70）：ポッドキャストバナーの直下。リンクはチャンネルの1本だけ -->
-    <style>
-      #youtube-channel { background: var(--surface); border-bottom: 1px solid var(--line); }
-      #youtube-channel .yc-row { display: flex; align-items: center; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
-      #youtube-channel .yc-body { flex: 1; min-width: 0; }
-      #youtube-channel .yc-title { margin: 0; font-weight: 800; font-size: 1.08rem; }
-      #youtube-channel .yc-text { margin: 2px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
-      #youtube-channel .yc-btn { flex: none; display: inline-block; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: #c4302b; color: #fff; text-decoration: none; white-space: nowrap; }
-      #youtube-channel .yc-btn:hover { opacity: .88; }
-      @media (max-width: 640px) {
-        #youtube-channel .yc-row { flex-wrap: wrap; gap: 8px; }
-        #youtube-channel .yc-btn { margin-left: auto; font-size: .85rem; padding: 7px 14px; }
-      }
-    </style>
-    <section id="youtube-channel" aria-label="YouTubeチャンネルへの案内">
-      <div class="wrap yc-row">
-        <div class="yc-body">
-          <p class="yc-title">📺 YouTubeでも見られます</p>
-          <p class="yc-text">解説動画とポッドキャストの動画版を、YouTubeチャンネル「大阪副首都構想 応援（非公式）」でも公開しています。</p>
-        </div>
-        <a class="yc-btn" href="https://www.youtube.com/@osaka_fukushuto" target="_blank" rel="noopener">チャンネルを見る</a>
-      </div>
-    </section>
-      <section id="pwa-guide">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">アプリのように使う</span>
-          <h2>ホーム画面に追加できます</h2>
-          <p>このサイトは、スマートフォンのホーム画面に追加して、アプリのように開けます。追加の方法は、iPhoneではSafariの共有ボタンから「ホーム画面に追加」、Androidではブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」です。一度開いたページは、通信が不安定なときでも最後に見た内容が開けます（最新の情報は、通信がつながったときに更新されます）。</p>
-          <p><button type="button" class="btn btn-primary" id="pwa-install-btn" hidden>ホーム画面に追加する</button></p>
-        </div>
-      </section>
-
-    <!-- ぐるりん案内バンド（v21.80・C案）：公式動画への案内 -->
-    <div id="guru-band">
-      <div class="wrap gb-row">
-        <img class="gb-img" src="assets/gururin-base.webp" alt="マスコット「ぐるりん」" width="462" height="480" loading="lazy">
-        <div class="gb-bubble">
-          <p class="gb-name">ぐるりん</p>
-          <p class="gb-text">副首都構想の目指す姿は、下の公式動画でわかります。気になるところは、<a href="assets/qa.html">Q&amp;A</a>や「<a href="assets/gururin-chat.html">ぐるりんに聞く</a>」で案内します。</p>
-        </div>
-      </div>
-    </div>
-
- <!-- 公式動画（v21.80でバナー2枚の下へ並び替え）：自動再生はせず、タップで再生 -->
-    <div class="hero-video" id="hero-video">
-      <video id="official-video-el" loop playsinline controls preload="metadata" poster="assets/official-video-poster.jpg" src="assets/official-video.mp4"></video>
-      <div class="wrap hero-video-bar">
-        <p class="hero-video-title">大阪維新の会 公式動画 ― 大阪副首都構想の目指す姿</p>
-        <p class="ov-source">出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。再生ボタンを押すと、音声つきで再生されます。</p>
-        <button type="button" class="mute-btn" id="official-mute" aria-pressed="false"></button>
-      </div>
-    </div>
-
-    <!-- 住民投票 全幅帯（v15.60）：全ページ共通・サイト最重要の導線。通常のタブ／ナビから切り離した独立した全幅の帯 -->
-    <div class="vote-band" role="region" aria-label="住民投票への案内">
-      <div class="vote-band-inner">
-        <p class="vote-band-main">住民投票で、大阪の未来が決まります</p>
-        <p class="vote-band-sub">投票日：2027年4月11日（予定） ― 大阪の未来は、あなたの一票で決まります。</p>
-        <a class="vote-band-btn" href="assets/vote.html">住民投票のページを見る</a>
-      </div>
-    </div>
-
-
-    <!-- サイト内検索（v8.38）：全ページ共通 -->
-    <div class="wrap">
-      <div class="site-search site-search-head">
-        <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
-        <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
-        <div class="search-results" id="search-results" hidden></div>
-      </div>
-    </div>
-
-    <nav class="topnav" aria-label="ページ内メニュー">
-      <div class="wrap">
-        <div class="nav-group nav-group-know">
-          <span class="nav-group-label">知る</span>
-          <a class="navlink nav-concept" href="assets/concept.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4-2.2-8-2.2v14.4c4 0 6.2.6 8 2.2 1.8-1.6 4-2.2 8-2.2V3.8c-4 0-6.2.6-8 2.2Z"/><path d="M12 6v14.4"/></svg></span>構想の中身・ヒストリー</a>
-          <a class="navlink nav-numbers" href="assets/numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
-          <a class="navlink nav-blog" href="assets/blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
-          <a class="navlink nav-myward" href="assets/myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
-          <a class="navlink nav-michinori" href="assets/michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-video" href="assets/video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>60秒でわかる動画</a>
-          <a class="navlink nav-podcast" href="assets/podcast.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>ポッドキャスト</a>
-          <a class="navlink nav-news" href="assets/news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
-        </div>
-        <div class="nav-group nav-group-qa">
-          <span class="nav-group-label">疑問に答える</span>
-          <a class="navlink nav-qa navlink-qa" href="assets/qa.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3c-.9.4-1.3 1-1.3 1.9"/><path d="M12.2 16.9h.01"/></svg></span>チャット・Q&A</a>
-          <a class="navlink nav-taian" href="assets/taian.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.8v3.7M12 17.5v3.7M2.8 12h3.7M17.5 12h3.7"/></svg></span>うそ？ほんと？判定所</a>
-          <a class="navlink nav-mayoi" href="assets/mayoi.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 3.5L17 11H5"/></svg>12の論点</a>
-          <a class="navlink nav-search" href="assets/search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
-        </div>
-        <div class="nav-group nav-group-fun">
-          <span class="nav-group-label">楽しむ</span>
-          <a class="navlink nav-manga" href="assets/manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>4コマ漫画</a>
-          <a class="navlink nav-longmanga" href="assets/longmanga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9.5 8h6M9.5 12h6"/></svg></span>長編マンガ</a>
-          <a class="navlink nav-quiz navlink-quiz" href="assets/quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
-          <a class="navlink nav-break navlink-break" href="assets/breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
-        </div>
-        <div class="nav-group nav-group-join">
-          <span class="nav-group-label">参加する・広める</span>
-          <a class="navlink nav-vote" href="assets/vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
-          <a class="navlink nav-tool" href="assets/tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-family" href="assets/family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
-          <a class="navlink nav-library" href="assets/library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- 入門動画（v17.10）：タブナビの下に配置。幅を抑えた配置は維持 -->
-    <section id="top-movie" aria-label="入門動画「60秒でわかる大阪副首都構想」" style="background:var(--surface);padding:16px 0 4px;">
-      <div class="wrap">
-        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">まず動画でわかる ― 60秒でわかる大阪副首都構想</h2>
-        <p class="role-line" style="text-align:center;">入口その1 ― まずは動画で、全体像を60秒でつかむ</p>
-        <div style="max-width:560px;margin:0 auto;">
-            <div class="tokokai-facade" id="movie1-facade">
-              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
-                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
-                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
-              </button>
-            </div>
-        </div>
-        <p style="text-align:center;color:var(--ink-soft);margin:8px 0 14px;">当サイトのマスコット「ぐるりん」が案内する入門動画です。再生ボタンを押すと、ここでそのまま見られます。</p>
-      </div>
-        <script>
-        (function () {
-          var btn = document.getElementById('movie1-play');
-          var facade = document.getElementById('movie1-facade');
-          if (!btn || !facade) return;
-          btn.addEventListener('click', function () {
-            var vid = document.createElement('video');
-            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
-            vid.poster = 'assets/movie1.jpg';
-            vid.src = 'assets/movie1.mp4';
-            var track = document.createElement('track');
-            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
-            vid.appendChild(track);
-            facade.replaceChildren(vid);
-          });
-        })();
-        </script>
-    </section>
-
-    <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
-    <div class="page-band" aria-label="現在のページ">
-      <div class="wrap">
-        <nav class="crumb" aria-label="パンくずリスト"><span aria-current="page">トップ</span></nav>
-        <p class="page-band-title">いまここ：<strong>トップ</strong></p>
-      </div>
-    </div>
-
-    <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
-    <nav class="page-toc" aria-label="このページの内容">
-      <div class="wrap">
-        <span class="page-toc-title">このページの内容</span>
-        <a href="#top-find">探す・入口</a>
-        <a href="#top-movie">まず動画でわかる（60秒）</a>
-        <a href="#record-show">実績 ― 変わってきた大阪</a>
-        <a href="#hitokoto">ひとことで言うと</a>
-        <a href="#summary30">30秒まとめ</a>
-        <a href="#press">発表記者会見</a>
-        <a href="#live">制度設計の生配信</a>
-        <a href="#hub">最新情報を追うならここ</a>
-        <a href="#cta">住民投票へ</a>
-      </div>
-    </nav>
-
-    <!-- 1. ヒーロー -->
-    
-<header class="hero">
+    <header class="hero">
       <div class="wrap">
         <div class="hero-inner">
           <div class="hero-text">
@@ -750,55 +424,337 @@
         </div>
       </div>
     </header>
+
+    <section id="purpose-entries" aria-label="目的別の入り口">
+      <div class="wrap">
+        <div class="pe-head">
+          <h2 class="pe-title">目的別の入り口 ― 関心から、深くたどれます</h2>
+          <p class="pe-lead">上の3つの入口は「まず何から始めるか」の案内です。こちらは、知りたいことがはっきりしている方のための、関心別の近道です。あてはまる目的を選んでください。</p>
+        </div>
+        <div class="pe-grid">
+          <div class="pe-card p1">
+            <p class="pe-card-title"><a href="assets/concept.html">🧭 まず全体像を知りたい</a></p>
+            <p class="pe-card-text">副首都構想とは何か、制度の仕組み・区割り・これまでの歩みを、まとめて解説しています。</p>
+            <p class="pe-card-go"><a href="assets/concept.html">構想の中身を見る →</a></p>
+            <p class="pe-card-sub">目指す姿は<a href="assets/vision.html">副首都ビジョン</a>へ</p>
+          </div>
+          <div class="pe-card p2">
+            <p class="pe-card-title"><a href="assets/tool-checker.html">🏠 暮らしへの影響を知りたい</a></p>
+            <p class="pe-card-text">今の区・年齢層・関心テーマを選ぶと、特別区になった場合の暮らしへの影響を、制度の範囲で表示します。</p>
+            <p class="pe-card-go"><a href="assets/tool-checker.html">生活影響シミュレーターで確かめる →</a></p>
+            <p class="pe-card-sub">1日の流れで見る<a href="assets/ichinichi.html">特別区の1日</a>／<a href="assets/kawaranai.html">変わらないこと</a>もどうぞ</p>
+          </div>
+          <div class="pe-card p3">
+            <p class="pe-card-title"><a href="assets/numbers.html">💰 お金のことを知りたい</a></p>
+            <p class="pe-card-text">財政試算・財産・コストなど、お金まわりの数字を出典つきでまとめています。試算と実績の区別も明記しています。</p>
+            <p class="pe-card-go"><a href="assets/numbers.html">数字で見る大阪へ →</a></p>
+            <p class="pe-card-sub">財政試算の比較は<a href="assets/numbers.html#numbers-shisan">こちら</a>／今と制度案は<a href="assets/hikaku.html">比べてみる</a>へ</p>
+          </div>
+          <div class="pe-card p4">
+            <p class="pe-card-title"><a href="assets/taian.html">⚖️ 反対意見への答えを見たい</a></p>
+            <p class="pe-card-text">広まっている主張59件を、資料をもとに1件ずつ確かめる「うそ？ほんと？判定所」です。</p>
+            <p class="pe-card-go"><a href="assets/taian.html">判定所で確かめる →</a></p>
+            <p class="pe-card-sub">迷っている方は<a href="assets/mayoi.html">迷っているあなたに</a>へ</p>
+          </div>
+          <div class="pe-card p5">
+            <p class="pe-card-title"><a href="assets/vote.html">🗳️ 投票について知りたい</a></p>
+            <p class="pe-card-text">住民投票の仕組みと、2027年4月11日（予定）の投票日に向けた情報をまとめています。</p>
+            <p class="pe-card-go"><a href="assets/vote.html">住民投票のページへ →</a></p>
+            <p class="pe-card-sub">設置までの流れは<a href="assets/michinori.html">2031年までの道のり</a>へ</p>
+          </div>
+          <div class="pe-card p6">
+            <p class="pe-card-title"><a href="assets/manga.html">🎈 子どもと一緒に学びたい</a></p>
+            <p class="pe-card-text">4コマ漫画（全240話）で、仕組みをやさしくたどれます。親子で読むのにも向いています。</p>
+            <p class="pe-card-go"><a href="assets/manga.html">4コマ漫画を読む →</a></p>
+            <p class="pe-card-sub"><a href="assets/quiz.html">クイズ（40問）</a>／<a href="assets/breakroom.html#gururin-room">ぐるりんの部屋（おみくじ・ミニゲーム）</a>もどうぞ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 大阪ニュース帯（v21.90新設・v22.30でティッカー形式に）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
+    <style>
+      #news-band .news-ticker-track { animation-duration: 24s; }
+    </style>
+    
+
+    <!-- 案内バナー2枚（v20.80）：トップの先頭・トップページのみ。バナー全体がリンク -->
+    <style>
+      #top-banners { border-bottom: 1px solid var(--line); }
+      #top-banners .tb-row { display: flex; gap: 0; padding-top: 14px; padding-bottom: 14px; }
+      #top-banners .tb-card { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; border: 2px solid transparent; }
+      #top-banners .tb-card:hover { filter: brightness(0.98); }
+      #top-banners .tb-speech { background: #e9f6ef; border-color: #00693a; color: #124d2c; border-radius: 14px 0 0 14px; }
+      #top-banners .tb-vol { background: #fdf3e0; border-color: #d98a16; color: #6b4a08; border-radius: 0 14px 14px 0; border-left: 0; }
+      #top-banners .tb-img { width: 72px; height: 75px; object-fit: contain; flex: none; }
+      #top-banners .tb-icon { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; background: #f6c453; border-radius: 50%; }
+      #top-banners .tb-body { flex: 1; min-width: 0; }
+      #top-banners .tb-title { margin: 0; font-weight: 800; font-size: 1.12rem; }
+      #top-banners .tb-text { margin: 4px 0 0; font-size: .92rem; line-height: 1.5; }
+      #top-banners .tb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; color: #fff; white-space: nowrap; }
+      #top-banners .tb-speech .tb-btn { background: #00693a; }
+      #top-banners .tb-vol .tb-btn { background: #d98a16; }
+      @media (max-width: 640px) {
+        #top-banners .tb-card { flex-wrap: wrap; gap: 8px; padding: 10px; }
+        #top-banners .tb-img { width: 46px; height: 48px; }
+        #top-banners .tb-icon { width: 44px; height: 44px; }
+        #top-banners .tb-icon svg { width: 24px; height: 24px; }
+        #top-banners .tb-title { font-size: 1rem; }
+        #top-banners .tb-text { font-size: .82rem; line-height: 1.45; }
+        #top-banners .tb-btn { margin-left: auto; font-size: .82rem; padding: 6px 12px; }
+      }
+      /* ぐるりん案内バンド（v21.80・C案）：バナー2枚と公式動画の間 */
+      #guru-band { background: #e9f6ef; border-bottom: 1px solid var(--line); }
+      #guru-band .gb-row { display: flex; align-items: center; gap: 22px; padding-top: 18px; padding-bottom: 18px; }
+      #guru-band .gb-img { width: 158px; height: 164px; object-fit: contain; flex: none; }
+      #guru-band .gb-bubble { position: relative; background: #fff; border: 2px solid #00693a; border-radius: 16px; padding: 14px 20px; flex: 1; min-width: 0; color: #1d2417; }
+      #guru-band .gb-bubble::before { content: ""; position: absolute; left: -14px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 14px solid #00693a; }
+      #guru-band .gb-bubble::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -7px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 11px solid #fff; }
+      #guru-band .gb-name { margin: 0; font-weight: 800; color: #124d2c; font-size: 1.02rem; }
+      #guru-band .gb-text { margin: 4px 0 0; font-size: .95rem; line-height: 1.65; color: #1d2417; font-weight: 500; }
+      #guru-band .gb-bubble a { color: #00582f; font-weight: 700; text-decoration: underline; }
+      @media (max-width: 640px) {
+        #guru-band .gb-row { gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+        #guru-band .gb-img { width: 92px; height: 96px; }
+        #guru-band .gb-bubble { padding: 10px 14px; }
+        #guru-band .gb-text { font-size: .88rem; line-height: 1.55; }
+      }
+    </style>
+    
+
+    <!-- ポッドキャスト案内バナー（v25.70）：案内バナー2枚の直下 -->
+    <style>
+      #podcast-banner { background: #124d2c; border-bottom: 1px solid var(--line); }
+      #podcast-banner .pb-row { display: flex; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; text-decoration: none; color: #fff; }
+      #podcast-banner .pb-body { flex: 1; min-width: 0; }
+      #podcast-banner .pb-title { display: block; font-weight: 800; font-size: 1.08rem; }
+      #podcast-banner .pb-text { display: block; font-size: .9rem; line-height: 1.5; margin-top: 2px; }
+      #podcast-banner .pb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; background: #fff; color: #124d2c; white-space: nowrap; }
+      @media (max-width: 640px) {
+        #podcast-banner .pb-row { flex-wrap: wrap; gap: 8px; }
+        #podcast-banner .pb-btn { margin-left: auto; font-size: .85rem; padding: 6px 12px; }
+      }
+    </style>
+    
+
+    <!-- YouTubeチャンネル案内（v28.70）：ポッドキャストバナーの直下。リンクはチャンネルの1本だけ -->
+    <style>
+      #youtube-channel { background: var(--surface); border-bottom: 1px solid var(--line); }
+      #youtube-channel .yc-row { display: flex; align-items: center; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+      #youtube-channel .yc-body { flex: 1; min-width: 0; }
+      #youtube-channel .yc-title { margin: 0; font-weight: 800; font-size: 1.08rem; }
+      #youtube-channel .yc-text { margin: 2px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+      #youtube-channel .yc-btn { flex: none; display: inline-block; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: #c4302b; color: #fff; text-decoration: none; white-space: nowrap; }
+      #youtube-channel .yc-btn:hover { opacity: .88; }
+      @media (max-width: 640px) {
+        #youtube-channel .yc-row { flex-wrap: wrap; gap: 8px; }
+        #youtube-channel .yc-btn { margin-left: auto; font-size: .85rem; padding: 7px 14px; }
+      }
+    </style>
+    
+      
+
+    <!-- ぐるりん案内バンド（v21.80・C案）：公式動画への案内 -->
+    
+
+ <!-- 公式動画（v21.80でバナー2枚の下へ並び替え）：自動再生はせず、タップで再生 -->
+    
+
+    <!-- 住民投票 全幅帯（v15.60）：全ページ共通・サイト最重要の導線。通常のタブ／ナビから切り離した独立した全幅の帯 -->
+    <div class="vote-band" role="region" aria-label="住民投票への案内">
+      <div class="vote-band-inner">
+        <p class="vote-band-main">住民投票で、大阪の未来が決まります</p>
+        <p class="vote-band-sub">投票日：2027年4月11日（予定） ― 大阪の未来は、あなたの一票で決まります。</p>
+        <a class="vote-band-btn" href="assets/vote.html">住民投票のページを見る</a>
+      </div>
+    </div>
+
+
+    <!-- サイト内検索（v8.38）：全ページ共通 -->
+    
+
+    <nav class="topnav" aria-label="ページ内メニュー">
+      <div class="wrap">
+        <div class="nav-group nav-group-know">
+          <span class="nav-group-label">知る</span>
+          <a class="navlink nav-concept" href="assets/concept.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4-2.2-8-2.2v14.4c4 0 6.2.6 8 2.2 1.8-1.6 4-2.2 8-2.2V3.8c-4 0-6.2.6-8 2.2Z"/><path d="M12 6v14.4"/></svg></span>構想の中身・ヒストリー</a>
+          <a class="navlink nav-numbers" href="assets/numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
+          <a class="navlink nav-blog" href="assets/blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
+          <a class="navlink nav-myward" href="assets/myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
+          <a class="navlink nav-michinori" href="assets/michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
+          <a class="navlink nav-video" href="assets/video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>60秒でわかる動画</a>
+          <a class="navlink nav-podcast" href="assets/podcast.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>ポッドキャスト</a>
+          <a class="navlink nav-news" href="assets/news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
+        </div>
+        <div class="nav-group nav-group-qa">
+          <span class="nav-group-label">疑問に答える</span>
+          <a class="navlink nav-qa navlink-qa" href="assets/qa.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3c-.9.4-1.3 1-1.3 1.9"/><path d="M12.2 16.9h.01"/></svg></span>チャット・Q&A</a>
+          <a class="navlink nav-taian" href="assets/taian.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.8v3.7M12 17.5v3.7M2.8 12h3.7M17.5 12h3.7"/></svg></span>うそ？ほんと？判定所</a>
+          <a class="navlink nav-mayoi" href="assets/mayoi.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 3.5L17 11H5"/></svg>12の論点</a>
+          <a class="navlink nav-search" href="assets/search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
+        </div>
+        <div class="nav-group nav-group-fun">
+          <span class="nav-group-label">楽しむ</span>
+          <a class="navlink nav-manga" href="assets/manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>4コマ漫画</a>
+          <a class="navlink nav-longmanga" href="assets/longmanga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9.5 8h6M9.5 12h6"/></svg></span>長編マンガ</a>
+          <a class="navlink nav-quiz navlink-quiz" href="assets/quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-break navlink-break" href="assets/breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
+        </div>
+        <div class="nav-group nav-group-join">
+          <span class="nav-group-label">参加する・広める</span>
+          <a class="navlink nav-vote" href="assets/vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
+          <a class="navlink nav-tool" href="assets/tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
+          <a class="navlink nav-family" href="assets/family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
+          <a class="navlink nav-library" href="assets/library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 入門動画（v17.10）：タブナビの下に配置。幅を抑えた配置は維持 -->
+    
+
+    <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><span aria-current="page">トップ</span></nav>
+        <p class="page-band-title">いまここ：<strong>トップ</strong></p>
+      </div>
+    </div>
+
+    <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
+    <nav class="page-toc" aria-label="このページの内容">
+      <div class="wrap">
+        <span class="page-toc-title">このページの内容</span>
+        <a href="#purpose-entries">目的別の入り口</a>
+        <a href="#top-movie">まず動画でわかる（60秒）</a>
+        <a href="#summary30">30秒まとめ</a>
+        <a href="#today-osaka">今日の大阪</a>
+        <a href="#top-numbers">数字ハイライト</a>
+        <a href="#hub">最新情報を追うならここ</a>
+        <a href="#cta">住民投票へ</a>
+      </div>
+    </nav>
+
+    <!-- 1. ヒーロー -->
+    
+
+<section id="top-movie" aria-label="入門動画「60秒でわかる大阪副首都構想」" style="background:var(--surface);padding:16px 0 4px;">
+      <div class="wrap">
+        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">まず動画でわかる ― 60秒でわかる大阪副首都構想</h2>
+        <p class="role-line" style="text-align:center;">入口その1 ― まずは動画で、全体像を60秒でつかむ</p>
+        <div style="max-width:560px;margin:0 auto;">
+            <div class="tokokai-facade" id="movie1-facade">
+              <button type="button" class="tokokai-play" id="movie1-play" aria-label="動画「60秒でわかる大阪副首都構想」を再生する">
+                <img src="assets/movie1.jpg" alt="動画「60秒でわかる大阪副首都構想」のポスター" width="1280" height="720" loading="lazy" />
+                <span class="tokokai-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="tokokai-play-label">60秒でわかる大阪副首都構想</span>
+              </button>
+            </div>
+        </div>
+        <p style="text-align:center;color:var(--ink-soft);margin:8px 0 14px;">当サイトのマスコット「ぐるりん」が案内する入門動画です。再生ボタンを押すと、ここでそのまま見られます。</p>
+      </div>
+        <script>
+        (function () {
+          var btn = document.getElementById('movie1-play');
+          var facade = document.getElementById('movie1-facade');
+          if (!btn || !facade) return;
+          btn.addEventListener('click', function () {
+            var vid = document.createElement('video');
+            vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = 'none';
+            vid.poster = 'assets/movie1.jpg';
+            vid.src = 'assets/movie1.mp4';
+            var track = document.createElement('track');
+            track.kind = 'subtitles'; track.src = 'assets/sub-movie1.vtt'; track.srclang = 'ja'; track.label = '日本語字幕';
+            vid.appendChild(track);
+            facade.replaceChildren(vid);
+          });
+        })();
+        </script>
+    </section>
+
+<div class="contrast-band reveal" id="hitokoto">
+        <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す<span class="sec-en" aria-hidden="true">IN ONE LINE</span></h2>
+        <p class="role-line">入口その2 ― 「今」と「これから」の違いを、図で見る</p>
+        <p>大阪副首都構想の中心は、この「今」と「これから」の違いです。</p>
+        <div class="contrast-grid">
+          <div class="contrast-card now">
+            <span class="contrast-label">いま</span>
+            <strong>府と市で仕事が重なっていて、無駄が多い</strong>
+            <p>同じような事業を府と市が別々に進めてきました。競い合いや重複で、お金と時間がかかっています。</p>
+          </div>
+          <div class="contrast-arrow" aria-hidden="true">→</div>
+          <div class="contrast-card future">
+            <span class="contrast-label">これから</span>
+            <strong>無駄をなくして、浮いた分を住民に還元する</strong>
+            <p>広域の仕事は府にまとめ、身近なことは特別区が担当。浮いた力を、子育て・教育・福祉など暮らしのサービスに回します。</p>
+          </div>
+        </div>
+        <figure class="media-figure reveal">
+          <img src="assets/gif-contrast.gif" alt="図解アニメーション：上の「いま」は府と市で仕事が重なり無駄が多い姿、中央の下矢印を経て、下の「これから」は無駄をなくして浮いた分を住民サービスに還元する姿を示す、縦の流れの図解" width="800" height="640" loading="lazy" />
+          <figcaption>図解：今とこれから ― 無駄をなくして、暮らしに返す</figcaption>
+        </figure>
+      </div>
+<div class="summary30 reveal" id="summary30">
+        <h2>30秒まとめ ― つまり、どういうこと？<span class="sec-en" aria-hidden="true">SUMMARY</span> <span class="new-badge">新着 11/29</span></h2>
+        <p class="role-line">入口その3 ― 要点を文章で読む（この内容は、下の道具でカード画像にして共有もできます）</p>
+        <ol class="summary30-list" id="summary30-list">
+          <li>大阪市を、淀川・北・中央・天王寺の<strong class="hl-g">4つの特別区</strong>に作り替える提案です。</li>
+          <li>府と市で重なっていた仕事を整理し、<strong class="hl">無駄をなくして、浮いた分を暮らしに返します</strong>。</li>
+          <li>窓口は<strong class="hl-g">今の区役所のまま</strong>。決めるのは<strong class="hl">2027年4月11日（予定）の住民投票</strong>です。</li>
+        </ol>
+        <div class="form-row">
+          <label>カード画像の背景（写真は本人撮影です）
+            <select id="summary30-bg">
+              <option value="none">背景なし（白）</option>
+              <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
+              <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
+              <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+              <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
+              <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
+              <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
+              <option value="upload">自分の写真（右の欄からアップロード）</option>
+            </select>
+          </label>
+          <label>自分の写真をアップロード
+            <input type="file" id="summary30-file" accept="image/*" />
+          </label>
+        </div>
+        <div class="form-row">
+          <div class="color-field">
+            <span class="color-field-label">見出し「30秒まとめ」の色</span>
+            <div class="color-swatches" id="summary30-swatches" role="group" aria-label="見出しの色のプリセット">
+              <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+              <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+              <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+              <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+              <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+              <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+              <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+            </div>
+            <label class="color-picker-label">自由に選ぶ
+              <input type="color" id="summary30-color" value="#00693a" aria-label="見出しの色を自由に選ぶ" />
+            </label>
+          </div>
+        </div>
+        <canvas id="summary30-canvas" class="canvas-preview" width="1200" height="630" aria-label="30秒まとめカードのプレビュー"></canvas>
+        <div class="summary30-actions">
+          <button type="button" class="share-btn img" id="summary30-img"><span>画像で保存（おすすめ）</span></button>
+          <a class="share-btn x" id="summary30-x" target="_blank" rel="noopener"><span>Xに投稿</span></a>
+          <a class="share-btn line" id="summary30-line" target="_blank" rel="noopener"><span>LINEで送る</span></a>
+          <button type="button" class="share-btn copy share-copy" id="summary30-copy"><span>文面をコピー</span></button>
+          <button type="button" class="share-btn ig" id="summary30-ig"><span>Instagramで共有</span></button>
+          <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
+        </div>
+        <p class="share-status" id="summary30-status" aria-live="polite"></p>
+        <p class="note-small">プレビューが、そのまま保存・共有されるカード画像（1200×630）です。文字はドラッグで動かせます（微調整・リセットボタンつき）。背景の写真も上の欄で選べます。アップロードした写真は端末の中だけで処理され、外部に送られません。</p>
+        <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="assets/qa.html#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
+      </div>
+<div class="slot-grid video-embed" id="video-slot-intro"></div>
+
 <main class="wrap">
 
 
-<section class="top-find reveal" id="top-find" aria-label="探す・入口">
-        <h2>探す・入口 ― 知りたいことへ、すぐ行けます<span class="sec-en" aria-hidden="true">FIND</span></h2>
-        <p class="top-find-lead">4つの入口から選んでください。言葉で探すときは、ページ先頭の検索窓からどうぞ。全ページの一覧は<a href="assets/contents.html">全体目次</a>にあります。</p>
-        <a class="doubt-band" href="assets/taian.html">
-          <span class="doubt-band-main">❓ 疑問がある方はこちら</span>
-          <span class="doubt-band-sub">「うそ？ほんと？判定所」とQ&amp;Aで、広まる主張や疑問に、資料をもとに答えます</span>
-        </a>
-        <div class="top-entry-grid">
-          <div class="top-entry-card">
-            <h3>📚 知る</h3>
-            <ul>
-              <li><a href="assets/concept.html">構想の中身・ヒストリー</a></li>
-              <li><a href="assets/numbers.html">数字で見る大阪</a></li>
-              <li><a href="assets/blog.html">ブログ（全180記事）</a></li>
-            </ul>
-            <p><a href="assets/contents.html#toc-know">「知る」のページ全部 →</a></p>
-          </div>
-          <div class="top-entry-card">
-            <h3>❓ 疑問に答える</h3>
-            <ul>
-              <li><a href="assets/qa.html">チャット・Q&amp;A（全109項目）</a></li>
-              <li><a href="assets/taian.html">うそ？ほんと？判定所</a></li>
-              <li><a href="assets/ronten.html">論点マップ</a></li>
-            </ul>
-            <p><a href="assets/contents.html#toc-qa">「疑問に答える」のページ全部 →</a></p>
-          </div>
-          <div class="top-entry-card">
-            <h3>🎈 楽しむ</h3>
-            <ul>
-              <li><a href="assets/manga.html">4コマ漫画（全240話）</a></li>
-              <li><a href="assets/longmanga.html">長編マンガ（全34話）</a></li>
-              <li><a href="assets/quiz.html">クイズ（40問）</a></li>
-            </ul>
-            <p><a href="assets/contents.html#toc-fun">「楽しむ」のページ全部 →</a></p>
-          </div>
-          <div class="top-entry-card">
-            <h3>📣 参加する・広める</h3>
-            <ul>
-              <li><a href="assets/vote.html">住民投票</a></li>
-              <li><a href="assets/tool.html">応援ツール・シェア</a></li>
-              <li><a href="assets/family.html">家族で話すネタ集</a></li>
-            </ul>
-            <p><a href="assets/contents.html#toc-join">「参加する・広める」のページ全部 →</a></p>
-          </div>
-        </div>
-      </section>
+
 
 <section class="today-osaka reveal" id="today-osaka">
         <!-- きょうのごよみ（v33.4・姉妹サイト「おおさか未来ごよみ」の日めくり要素を取り込み）：日付と二十四節気は端末の時計で計算します -->
@@ -897,116 +853,71 @@
         </ol>
         <p style="margin-top: 12px;"><a class="btn btn-primary" href="assets/taian.html#renkei-mondai">連携協約の問題点を、詳しく読む</a></p>
       </div>
-<div class="contrast-band reveal" id="hitokoto">
-        <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す<span class="sec-en" aria-hidden="true">IN ONE LINE</span></h2>
-        <p class="role-line">入口その2 ― 「今」と「これから」の違いを、図で見る</p>
-        <p>大阪副首都構想の中心は、この「今」と「これから」の違いです。</p>
-        <div class="contrast-grid">
-          <div class="contrast-card now">
-            <span class="contrast-label">いま</span>
-            <strong>府と市で仕事が重なっていて、無駄が多い</strong>
-            <p>同じような事業を府と市が別々に進めてきました。競い合いや重複で、お金と時間がかかっています。</p>
-          </div>
-          <div class="contrast-arrow" aria-hidden="true">→</div>
-          <div class="contrast-card future">
-            <span class="contrast-label">これから</span>
-            <strong>無駄をなくして、浮いた分を住民に還元する</strong>
-            <p>広域の仕事は府にまとめ、身近なことは特別区が担当。浮いた力を、子育て・教育・福祉など暮らしのサービスに回します。</p>
-          </div>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="assets/gif-contrast.gif" alt="図解アニメーション：上の「いま」は府と市で仕事が重なり無駄が多い姿、中央の下矢印を経て、下の「これから」は無駄をなくして浮いた分を住民サービスに還元する姿を示す、縦の流れの図解" width="800" height="640" loading="lazy" />
-          <figcaption>図解：今とこれから ― 無駄をなくして、暮らしに返す</figcaption>
-        </figure>
-      </div>
-<div class="summary30 reveal" id="summary30">
-        <h2>30秒まとめ ― つまり、どういうこと？<span class="sec-en" aria-hidden="true">SUMMARY</span> <span class="new-badge">新着 11/29</span></h2>
-        <p class="role-line">入口その3 ― 要点を文章で読む（この内容は、下の道具でカード画像にして共有もできます）</p>
-        <ol class="summary30-list" id="summary30-list">
-          <li>大阪市を、淀川・北・中央・天王寺の<strong class="hl-g">4つの特別区</strong>に作り替える提案です。</li>
-          <li>府と市で重なっていた仕事を整理し、<strong class="hl">無駄をなくして、浮いた分を暮らしに返します</strong>。</li>
-          <li>窓口は<strong class="hl-g">今の区役所のまま</strong>。決めるのは<strong class="hl">2027年4月11日（予定）の住民投票</strong>です。</li>
-        </ol>
-        <div class="form-row">
-          <label>カード画像の背景（写真は本人撮影です）
-            <select id="summary30-bg">
-              <option value="none">背景なし（白）</option>
-              <option value="assets/umekita-night4.jpg">写真：うめきたの夜景</option>
-              <option value="assets/osaka-castle-wide.jpg">写真：大阪城</option>
-              <option value="assets/expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
-              <option value="assets/expo-ring-sea.jpg">写真：大屋根リングと海</option>
-              <option value="assets/umekita-park.jpg">写真：うめきた公園</option>
-              <option value="assets/morinomiya-station2.jpg">写真：森之宮のまち</option>
-              <option value="upload">自分の写真（右の欄からアップロード）</option>
-            </select>
-          </label>
-          <label>自分の写真をアップロード
-            <input type="file" id="summary30-file" accept="image/*" />
-          </label>
-        </div>
-        <div class="form-row">
-          <div class="color-field">
-            <span class="color-field-label">見出し「30秒まとめ」の色</span>
-            <div class="color-swatches" id="summary30-swatches" role="group" aria-label="見出しの色のプリセット">
-              <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
-              <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
-              <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
-              <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
-              <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
-              <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
-              <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
-            </div>
-            <label class="color-picker-label">自由に選ぶ
-              <input type="color" id="summary30-color" value="#00693a" aria-label="見出しの色を自由に選ぶ" />
-            </label>
-          </div>
-        </div>
-        <canvas id="summary30-canvas" class="canvas-preview" width="1200" height="630" aria-label="30秒まとめカードのプレビュー"></canvas>
-        <div class="summary30-actions">
-          <button type="button" class="share-btn img" id="summary30-img"><span>画像で保存（おすすめ）</span></button>
-          <a class="share-btn x" id="summary30-x" target="_blank" rel="noopener"><span>Xに投稿</span></a>
-          <a class="share-btn line" id="summary30-line" target="_blank" rel="noopener"><span>LINEで送る</span></a>
-          <button type="button" class="share-btn copy share-copy" id="summary30-copy"><span>文面をコピー</span></button>
-          <button type="button" class="share-btn ig" id="summary30-ig"><span>Instagramで共有</span></button>
-          <button type="button" class="share-btn tt" id="summary30-tt"><span>TikTok用に共有／保存</span></button>
-        </div>
-        <p class="share-status" id="summary30-status" aria-live="polite"></p>
-        <p class="note-small">プレビューが、そのまま保存・共有されるカード画像（1200×630）です。文字はドラッグで動かせます（微調整・リセットボタンつき）。背景の写真も上の欄で選べます。アップロードした写真は端末の中だけで処理され、外部に送られません。</p>
-        <p class="qa-guide">「ほんまに大丈夫なん？」「いらんのでは？」といった疑問や質問への答えは、<a href="assets/qa.html#qa">Q&amp;A（よくある質問と答え）</a>にまとめています。</p>
-      </div>
-<div class="slot-grid video-embed" id="video-slot-intro"></div>
-<div class="live-grid">
-      <!-- 記者会見のライブ配信（YouTube「とこカイ」公式埋め込み） -->
-      <div class="press-video reveal" id="press">
-        <h2>大阪副首都構想 発表記者会見（2026年11月27日）</h2>
-        <p class="pv-lead">協定書案が発表された、大阪維新の会の記者会見のライブ配信です。</p>
-        <p class="pv-point">ポイント：協定書案の中身と、今後の進め方が発表された会見です。まず全体の流れを知りたい方へ。</p>
-        <div class="pv-player">
-          <div class="yt-wrap">
-            <iframe src="https://www.youtube.com/embed/bRJKF1VHCjk" title="【LIVE配信】2026年11月27日 大阪維新の会 記者会見（YouTube「とこカイ」）" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-        </div>
-        <p class="pv-source">出典：<a href="https://www.youtube.com/live/bRJKF1VHCjk" target="_blank" rel="noopener">とこカイ（YouTube）</a>「【LIVE配信】2026年11月27日 大阪維新の会 記者会見」（2026年11月27日配信）</p>
-      </div>
+<section class="top-numbers reveal" id="top-numbers" aria-label="数字ハイライト">
+  <div class="tn-head">
+    <h2>数字で見る ― まず3つだけ<span class="sec-en" aria-hidden="true">NUMBERS</span></h2>
+    <p>細かい数字と出典・計算の前提は「数字で見る大阪」にまとめています。ここでは入口として、よく聞かれる3つだけを挙げます。</p>
+  </div>
+  <div class="tn-grid">
+    <div class="tn-card"><p class="tn-num">75.1<span class="tn-unit">％</span></p><p class="tn-label">財政調整で特別区へ渡る割合（残り24.9％は大阪府へ。2023〜2025年度平均の試算）</p></div>
+    <div class="tn-card"><p class="tn-num">624<span class="tn-unit">億円</span></p><p class="tn-label">特別区の設置にかかる初期コスト（システム移行・庁舎など。協定書案の試算）</p></div>
+    <div class="tn-card"><p class="tn-num">約281<span class="tn-unit">万人</span></p><p class="tn-label">4つの特別区の人口の合計（淀川・北・中央・天王寺。現在の大阪市の区域）</p></div>
+  </div>
+  <p class="tn-more"><a href="assets/numbers.html">数字で見る大阪 ― 出典つきで全部見る →</a></p>
+</section>
 
-      <!-- 吉村洋文チャンネルの生配信（YouTube公式埋め込み） -->
-      <div class="press-video reveal" id="live">
-        <h2>新しい大阪の制度設計・今後の方向性（2026年11月27日 生配信）</h2>
-        <p class="pv-lead">吉村洋文知事が、構想の制度設計と今後の方向性を語る生配信です。</p>
-        <p class="pv-point">ポイント：特別区の制度設計と今後の方向性を、知事本人が自分の言葉で説明しています。</p>
-        <div class="pv-player">
-          <div class="yt-wrap">
-            <iframe src="https://www.youtube.com/embed/9-aocz4-NSE" title="新しい大阪の制度設計・今後の方向性（吉村洋文チャンネル／YouTube）" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-        </div>
-        <p class="pv-source">出典：<a href="https://www.youtube.com/live/9-aocz4-NSE" target="_blank" rel="noopener">吉村洋文チャンネル（YouTube）</a>「新しい大阪の制度設計・今後の方向性」（2026年11月27日配信）</p>
-      </div>
-      </div>
+
+
+
+<!-- 記者会見・生配信の動画は動画ページへ移設（再設計 v36.5） -->
 <div class="acc-controls reveal">
         <span class="acc-controls-label">セクションは見出しのボタンで開いたり閉じたりできます</span>
         <button type="button" id="acc-open-all">全部開く</button>
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
+<div id="top-banners">
+      <div class="wrap tb-row">
+        <a class="tb-card tb-speech" href="https://www.youtube.com/watch?v=93dq73wl6qM" target="_blank" rel="noopener">
+          <img class="tb-img" src="assets/gururin-base.webp" alt="マスコット「ぐるりん」" width="462" height="480">
+          <span class="tb-body">
+            <span class="tb-title">ぐるりんのオンライン演説</span>
+            <span class="tb-text" style="display:block">約1時間、副首都構想をまるごと語ります</span>
+          </span>
+          <span class="tb-btn">演説を見る</span>
+        </a>
+        <a class="tb-card tb-vol" href="https://fukushutokoso.oneosaka.jp/volunteer/recruit/" target="_blank" rel="noopener">
+          <span class="tb-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6b4a08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13v-2z" fill="#fff7e6"/><path d="M7 13.5V17a2 2 0 0 0 4 .5V15"/><path d="M17 8.5a4 4 0 0 1 0 6"/></svg></span>
+          <span class="tb-body">
+            <span class="tb-title">ボランティア</span>
+            <span class="tb-text" style="display:block">大阪維新の会が、副首都構想のボランティアスタッフを募集しています</span>
+          </span>
+          <span class="tb-btn">公式フォームへ</span>
+        </a>
+      </div>
+    </div>
+<div id="podcast-banner">
+      <a class="wrap pb-row" href="assets/podcast.html">
+        <span class="pb-body"><strong class="pb-title">🎙️ ポッドキャスト配信中</strong><span class="pb-text">毎日6時・11時・17時に、新しい回をお届けします。耳だけで大阪副首都構想が分かります。</span></span>
+        <span class="pb-btn">聞いてみる</span>
+      </a>
+    </div>
+<section id="youtube-channel" aria-label="YouTubeチャンネルへの案内">
+      <div class="wrap yc-row">
+        <div class="yc-body">
+          <p class="yc-title">📺 YouTubeでも見られます</p>
+          <p class="yc-text">解説動画とポッドキャストの動画版を、YouTubeチャンネル「大阪副首都構想 応援（非公式）」でも公開しています。</p>
+        </div>
+        <a class="yc-btn" href="https://www.youtube.com/@osaka_fukushuto" target="_blank" rel="noopener">チャンネルを見る</a>
+      </div>
+    </section>
+<section id="pwa-guide">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">アプリのように使う</span>
+          <h2>ホーム画面に追加できます</h2>
+          <p>このサイトは、スマートフォンのホーム画面に追加して、アプリのように開けます。追加の方法は、iPhoneではSafariの共有ボタンから「ホーム画面に追加」、Androidではブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」です。一度開いたページは、通信が不安定なときでも最後に見た内容が開けます（最新の情報は、通信がつながったときに更新されます）。</p>
+          <p><button type="button" class="btn btn-primary" id="pwa-install-btn" hidden>ホーム画面に追加する</button></p>
+        </div>
+      </section>
 <div class="hub-strip reveal" id="hub">
         <h2>最新情報を追うならここ<span class="sec-en" aria-hidden="true">FOLLOW</span></h2>
         <p>構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で確認できます。</p>
@@ -1146,6 +1057,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.5：再設計の第2段階として、トップページの並びを組み替えました。入口は「目的別の入り口」に一本化し、検索窓はトップの1つだけにしました。見出しと実績の紹介を上の方へ寄せ、入門動画→30秒まとめ→今日の大阪→数字ハイライト（まず3つだけ）の順に整理しています。記者会見・生配信と公式動画は動画ページへ移し、ポッドキャストやYouTubeチャンネルなどの案内はページ下部のフォロー欄の手前にまとめました。</li>
                                                                                                 <li>2026年12月9日 ― v36.4：サイトの抜本的な見直し（再設計）の第1段階として、全ページの共通部分を軽くしました。上部のタブメニューは4つのグループ・20リンクに絞り、左のサイドメニューも柱となる15ページと全体目次への入口だけにしました（残りのページは全体目次・各ページのリンク・検索から辿れます）。各ページ下部の「関連するページへ」は小さな案内に置き換え、更新履歴は新しい12件だけをページに残し、過去分は開いたときに読み込む形にしました（履歴そのものは消していません）。</li>
                                                                                                 <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
                                                                                                 <li>2026年12月9日 ― v36.2：副首都法の国会採決と政党・会派別の賛否を掲載しました（項目36）。「2031年までの道のり」のページに、成立までの経過（2026年6月24日提出→7月15日衆議院で可決→7月24日参議院本会議で賛成123・反対121で可決・成立→7月31日公布→10月30日施行）と、衆議院・参議院それぞれの会派別賛否の一覧、採決の場で述べられた各党の見解を、参議院調査室の論文・参議院公報・衆議院委員会ニュースなどの公式記録に基づいて追加しました。衆議院は起立採決のため票数の公式記録がないこと、参議院委員会の会派別内訳は未確認であること、れいわ新選組の衆議院での態度は記録がないことも、そのまま明記しています。判定所の関連する主張（claim-11・12・13・40）からも、この賛否一覧へ辿れるようにしました。</li>
@@ -1236,7 +1148,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.4</p>
+        <p class="version">バージョン v36.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2636,7 +2548,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3640"></script>
-<script src="assets/enhance.js?v=3640"></script>
+<script src="assets/seasonal.js?v=3650"></script>
+<script src="assets/enhance.js?v=3650"></script>
 </body>
 </html>

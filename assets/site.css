@@ -3884,3 +3884,15 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
 .history-more-btn:disabled{opacity:.6;cursor:wait;}
 /* フッターの「このサイトについて」行 */
 .footer-about{font-size:.9rem;}
+
+/* 数字ハイライト（再設計 v36.5・トップ） */
+.top-numbers{margin:34px 0 6px}
+.top-numbers .tn-head h2{margin:0 0 6px}
+.top-numbers .tn-head p{margin:0;color:var(--muted);font-size:.95rem}
+.tn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tn-card{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:var(--card,#fff)}
+.tn-num{margin:0;font-size:2.1rem;font-weight:800;color:var(--green-d,#14532d);line-height:1.1}
+.tn-unit{font-size:1.1rem;font-weight:700;margin-left:2px}
+.tn-label{margin:8px 0 0;font-size:.9rem;line-height:1.6}
+.tn-more{margin:14px 0 0}
+@media (max-width:640px){.tn-grid{grid-template-columns:1fr}.tn-num{font-size:1.9rem}}

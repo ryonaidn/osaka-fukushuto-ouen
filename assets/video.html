@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3640" />
+    <link rel="stylesheet" href="site.css?v=3650" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -204,6 +204,88 @@
 
     
 <main class="wrap">
+<!-- トップページから移設（再設計 v36.5）：ぐるりん案内と公式動画、記者会見・生配信の記録 -->
+<style>
+      #top-banners { border-bottom: 1px solid var(--line); }
+      #top-banners .tb-row { display: flex; gap: 0; padding-top: 14px; padding-bottom: 14px; }
+      #top-banners .tb-card { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; border: 2px solid transparent; }
+      #top-banners .tb-card:hover { filter: brightness(0.98); }
+      #top-banners .tb-speech { background: #e9f6ef; border-color: #00693a; color: #124d2c; border-radius: 14px 0 0 14px; }
+      #top-banners .tb-vol { background: #fdf3e0; border-color: #d98a16; color: #6b4a08; border-radius: 0 14px 14px 0; border-left: 0; }
+      #top-banners .tb-img { width: 72px; height: 75px; object-fit: contain; flex: none; }
+      #top-banners .tb-icon { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; background: #f6c453; border-radius: 50%; }
+      #top-banners .tb-body { flex: 1; min-width: 0; }
+      #top-banners .tb-title { margin: 0; font-weight: 800; font-size: 1.12rem; }
+      #top-banners .tb-text { margin: 4px 0 0; font-size: .92rem; line-height: 1.5; }
+      #top-banners .tb-btn { flex: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; color: #fff; white-space: nowrap; }
+      #top-banners .tb-speech .tb-btn { background: #00693a; }
+      #top-banners .tb-vol .tb-btn { background: #d98a16; }
+      @media (max-width: 640px) {
+        #top-banners .tb-card { flex-wrap: wrap; gap: 8px; padding: 10px; }
+        #top-banners .tb-img { width: 46px; height: 48px; }
+        #top-banners .tb-icon { width: 44px; height: 44px; }
+        #top-banners .tb-icon svg { width: 24px; height: 24px; }
+        #top-banners .tb-title { font-size: 1rem; }
+        #top-banners .tb-text { font-size: .82rem; line-height: 1.45; }
+        #top-banners .tb-btn { margin-left: auto; font-size: .82rem; padding: 6px 12px; }
+      }
+      /* ぐるりん案内バンド（v21.80・C案）：バナー2枚と公式動画の間 */
+      #guru-band { background: #e9f6ef; border-bottom: 1px solid var(--line); }
+      #guru-band .gb-row { display: flex; align-items: center; gap: 22px; padding-top: 18px; padding-bottom: 18px; }
+      #guru-band .gb-img { width: 158px; height: 164px; object-fit: contain; flex: none; }
+      #guru-band .gb-bubble { position: relative; background: #fff; border: 2px solid #00693a; border-radius: 16px; padding: 14px 20px; flex: 1; min-width: 0; color: #1d2417; }
+      #guru-band .gb-bubble::before { content: ""; position: absolute; left: -14px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 14px solid #00693a; }
+      #guru-band .gb-bubble::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -7px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 11px solid #fff; }
+      #guru-band .gb-name { margin: 0; font-weight: 800; color: #124d2c; font-size: 1.02rem; }
+      #guru-band .gb-text { margin: 4px 0 0; font-size: .95rem; line-height: 1.65; color: #1d2417; font-weight: 500; }
+      #guru-band .gb-bubble a { color: #00582f; font-weight: 700; text-decoration: underline; }
+      @media (max-width: 640px) {
+        #guru-band .gb-row { gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+        #guru-band .gb-img { width: 92px; height: 96px; }
+        #guru-band .gb-bubble { padding: 10px 14px; }
+        #guru-band .gb-text { font-size: .88rem; line-height: 1.55; }
+      }
+    </style>
+<div id="guru-band">
+      <div class="wrap gb-row">
+        <img class="gb-img" src="gururin-base.webp" alt="マスコット「ぐるりん」" width="462" height="480" loading="lazy">
+        <div class="gb-bubble">
+          <p class="gb-name">ぐるりん</p>
+          <p class="gb-text">副首都構想の目指す姿は、下の公式動画でわかります。気になるところは、<a href="qa.html">Q&amp;A</a>や「<a href="gururin-chat.html">ぐるりんに聞く</a>」で案内します。</p>
+        </div>
+      </div>
+    </div>
+<div class="hero-video" id="hero-video">
+      <video id="official-video-el" loop playsinline controls preload="metadata" poster="official-video-poster.jpg" src="official-video.mp4"></video>
+      <div class="wrap hero-video-bar">
+        <p class="hero-video-title">大阪維新の会 公式動画 ― 大阪副首都構想の目指す姿</p>
+        <p class="ov-source">出典：<a href="https://x.com/oneosaka/status/2126318768406282315" target="_blank" rel="noopener">大阪維新の会 公式X投稿</a>（@oneosaka）。再生ボタンを押すと、音声つきで再生されます。</p>
+        <button type="button" class="mute-btn" id="official-mute" aria-pressed="false"></button>
+      </div>
+    </div>
+<div class="press-video reveal" id="press">
+        <h2>大阪副首都構想 発表記者会見（2026年11月27日）</h2>
+        <p class="pv-lead">協定書案が発表された、大阪維新の会の記者会見のライブ配信です。</p>
+        <p class="pv-point">ポイント：協定書案の中身と、今後の進め方が発表された会見です。まず全体の流れを知りたい方へ。</p>
+        <div class="pv-player">
+          <div class="yt-wrap">
+            <iframe src="https://www.youtube.com/embed/bRJKF1VHCjk" title="【LIVE配信】2026年11月27日 大阪維新の会 記者会見（YouTube「とこカイ」）" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+        <p class="pv-source">出典：<a href="https://www.youtube.com/live/bRJKF1VHCjk" target="_blank" rel="noopener">とこカイ（YouTube）</a>「【LIVE配信】2026年11月27日 大阪維新の会 記者会見」（2026年11月27日配信）</p>
+      </div>
+<div class="press-video reveal" id="live">
+        <h2>新しい大阪の制度設計・今後の方向性（2026年11月27日 生配信）</h2>
+        <p class="pv-lead">吉村洋文知事が、構想の制度設計と今後の方向性を語る生配信です。</p>
+        <p class="pv-point">ポイント：特別区の制度設計と今後の方向性を、知事本人が自分の言葉で説明しています。</p>
+        <div class="pv-player">
+          <div class="yt-wrap">
+            <iframe src="https://www.youtube.com/embed/9-aocz4-NSE" title="新しい大阪の制度設計・今後の方向性（吉村洋文チャンネル／YouTube）" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+        <p class="pv-source">出典：<a href="https://www.youtube.com/live/9-aocz4-NSE" target="_blank" rel="noopener">吉村洋文チャンネル（YouTube）</a>「新しい大阪の制度設計・今後の方向性」（2026年11月27日配信）</p>
+      </div>
+
 <section id="media">
         <div class="sec-head reveal">
           <span class="sec-tag tag-orange">動画</span>
@@ -355,6 +437,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.5：再設計の第2段階として、トップページの並びを組み替えました。入口は「目的別の入り口」に一本化し、検索窓はトップの1つだけにしました。見出しと実績の紹介を上の方へ寄せ、入門動画→30秒まとめ→今日の大阪→数字ハイライト（まず3つだけ）の順に整理しています。記者会見・生配信と公式動画は動画ページへ移し、ポッドキャストやYouTubeチャンネルなどの案内はページ下部のフォロー欄の手前にまとめました。</li>
                                                                                                 <li>2026年12月9日 ― v36.4：サイトの抜本的な見直し（再設計）の第1段階として、全ページの共通部分を軽くしました。上部のタブメニューは4つのグループ・20リンクに絞り、左のサイドメニューも柱となる15ページと全体目次への入口だけにしました（残りのページは全体目次・各ページのリンク・検索から辿れます）。各ページ下部の「関連するページへ」は小さな案内に置き換え、更新履歴は新しい12件だけをページに残し、過去分は開いたときに読み込む形にしました（履歴そのものは消していません）。</li>
                                                                                                 <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
                                                                                                 <li>2026年12月9日 ― v36.2：副首都法の国会採決と政党・会派別の賛否を掲載しました（項目36）。「2031年までの道のり」のページに、成立までの経過（2026年6月24日提出→7月15日衆議院で可決→7月24日参議院本会議で賛成123・反対121で可決・成立→7月31日公布→10月30日施行）と、衆議院・参議院それぞれの会派別賛否の一覧、採決の場で述べられた各党の見解を、参議院調査室の論文・参議院公報・衆議院委員会ニュースなどの公式記録に基づいて追加しました。衆議院は起立採決のため票数の公式記録がないこと、参議院委員会の会派別内訳は未確認であること、れいわ新選組の衆議院での態度は記録がないことも、そのまま明記しています。判定所の関連する主張（claim-11・12・13・40）からも、この賛否一覧へ辿れるようにしました。</li>
@@ -445,7 +528,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.4</p>
+        <p class="version">バージョン v36.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2809,8 +2892,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3640"></script>
-<script src="enhance.js?v=3640"></script>
+<script src="seasonal.js?v=3650"></script>
+<script src="enhance.js?v=3650"></script>
 
   <script>
     /* ld-auto: VideoObject一覧を MEDIA.video から自動生成 */
