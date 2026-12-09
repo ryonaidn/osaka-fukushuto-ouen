@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-copy.html', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifkit.html', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-countdown': 'tool-countdown.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-pcwallpaper.html', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3580" />
+    <link rel="stylesheet" href="site.css?v=3590" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -211,6 +211,7 @@
         <a href="quiz.html">クイズ（専用ページへ）</a>
         <a href="tool-copy.html">ハッシュタグ・文面コピペ集</a>
         <a href="tool-reason.html">賛成理由カード</a>
+        <a href="tool-vote.html">投票に行く宣言カード</a>
         <a href="tool-qacard.html">Q&amp;A画像カード</a>
         <a href="taian.html#tool-myth">判定所カード画像（判定所へ）</a>
         <a href="tool-wallpaper.html">スマホ壁紙メーカー</a>
@@ -279,6 +280,9 @@
           <a class="hub-link" href="tool-reason.html"><strong>❤️ 「私が賛成な理由」カードメーカー</strong><span>賛成な理由を入れた画像カードが作れます。（個別ページで開きます）</span></a>
         </div>
 
+        <div class="tool-index-item" id="tool-vote-card">
+          <a class="hub-link" href="tool-vote.html"><strong>🗳️ 「投票に行く」宣言カードメーカー</strong><span>「投票に行く」「期日前投票に行く」宣言カードの画像が作れます。（個別ページで開きます）</span></a>
+        </div>
         <div class="tool-index-item" id="tool-qacard">
           <a class="hub-link" href="tool-qacard.html"><strong>🎴 Q&A画像カード</strong><span>Q&Aを画像カードにして、そのまま広められます。（個別ページで開きます）</span></a>
         </div>
@@ -466,7 +470,7 @@
         </div>
 </section>
 </main>
-<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">画像作成機</a>：伝えたい一文を画像にできます。</li><li><a href="tool-copy.html">文案自動生成</a>：SNS投稿の文案のたたき台を作れます。</li><li><a href="tool-countdown.html">住民投票カウントダウン</a>：2027年4月11日（予定）までの日数を表示・共有できます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">賛成理由カード</a>：自分の賛成理由をカード画像にできます。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙</a>／<a href="tool-pcwallpaper.html">PC壁紙</a>：端末用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifkit.html">GIF作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
+<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">画像作成機</a>：伝えたい一文を画像にできます。</li><li><a href="tool-copy.html">文案自動生成</a>：SNS投稿の文案のたたき台を作れます。</li><li><a href="tool-countdown.html">住民投票カウントダウン</a>：2027年4月11日（予定）までの日数を表示・共有できます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">賛成理由カード</a>：自分の賛成理由をカード画像にできます。</li><li><a href="tool-vote.html">「投票に行く」宣言カード</a>：投票に行く／期日前投票に行く宣言をカード画像にできます（2027年4月11日（予定）入り）。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙</a>／<a href="tool-pcwallpaper.html">PC壁紙</a>：端末用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifkit.html">GIF作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
 <section id="v3540-hub" aria-label="関連するページへの案内" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>関連するページへ ― 論点から、次へ進めます</h2><p>同じ論点の記事・Q&A・判定・動画・ポッドキャスト・用語は、論点マップを経由地にすると2〜3クリックで行き来できます。このページとあわせてどうぞ。</p><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul><li><a href="ronten.html">論点マップ（全体の経由地）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="qa.html">Q&A・用語集</a></li><li><a href="taian.html">判定所</a></li><li><a href="video.html">動画</a></li><li><a href="podcast.html">ポッドキャスト</a></li><li><a href="manga.html">マンガ</a></li><li><a href="numbers.html">数字で見る大阪</a></li><li><a href="myward.html">自分の区はどうなる？</a></li><li><a href="gururin-chat.html">ぐるりんに聞く</a></li><li><a href="moshimoshi.html">もしもし、ぐるりん</a></li><li><a href="shiryo.html">資料室</a></li><li><a href="contents.html">全体目次</a></li><li><a href="../index.html">トップページ</a></li></ul><p>住民投票は2027年4月11日（予定）です。日程や数字は、各ページの出典もあわせてご確認ください。</p></section>
 <footer>
       <div class="wrap">
@@ -479,6 +483,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v35.9：「投票に行く」シェアカードと行動導線を強化しました（項目33）。応援ツールに「投票に行く」宣言カードメーカー（tool-vote.html）を新設し、「投票に行く／期日前投票に行く／投票に行きました／期日前投票に行きました」の4文言（自由編集可）で、サイト名「大阪副首都構想 応援サイト（非公式）」とURL入りの画像カード（1200×630・端末内canvas生成・PNG保存）が作れるようにしました。カードとページの投票日表記は「2027年4月11日（予定）」です。あわせて、トップページの呼びかけ欄と住民投票のページから、投票のしかた・期日前投票ガイド（vote.html#vote-how）と応援チェックリストのカレンダー登録確認（tool.html#ouen-checklist）、宣言カードへの導線を強めました（トップの並び順は変更していません）。応援ツールの一覧・ページ内目次・ツール早見ガイド・共通メニューにも宣言カードを登録しました。</li>
                                                                                                 <li>2026年12月9日 ― v35.8：期日前投票・投票ガイドを拡充しました（項目32）。新ページは作らず、住民投票のページの「投票のしかた」を投票ガイドとして厚くしました。冒頭に「2027年分の期日前投票・不在者投票の期間・場所・時間はまだ公式発表がなく、詳細は告示後に大阪市選挙管理委員会の発表で更新します」というお知らせを明記し、期日前投票は一般の枠組み（告示日の翌日から投票日の前日まで／原則午前8時30分から午後8時まで／大阪市では名簿に登録されている区の区役所など、登録区以外では投票できないこと／宣誓書の手続き）を、総務省と大阪市選挙管理委員会の公式案内をもとに整理しました。不在者投票（滞在地での投票／指定された病院・施設での投票／郵便などによる投票と、事前の請求や証明書が必要なこと）も新たに加えました。あわせて、過去2回の住民投票の結果（2015年：賛成694,844票／反対705,585票・投票率66.83％、2020年：賛成675,829票／反対692,996票・投票率62.35％、いずれも大阪市の公式記録）を「どちらも僅差でした」として出典つきで掲載し、道のりのページの「住民投票とは」からもガイドへ進めるようにしました。住民投票の日は2027年4月11日（予定）の表記のままです。</li>
                                                                                                 <li>2026年12月9日 ― v35.7：不安解消コンテンツを補強しました（項目31）。「変わらないこと」のページに、「大阪」の名前（大阪府のままで、可決しても「大阪都」にはなりません）／水道と水道料金／子ども医療費助成・敬老パスの3項目を追加し、ごみ収集（協定書案に民営化の定めはないこと）と町名（原則として今の町名が残り、決める前に住民の意見を聞く手続きがあること）の説明を厚くしました。「迷っているあなたに知ってほしい12のこと」には、漠然とした不安の言葉（名前が消える？／住所が変わる？／区役所が遠くなる？／水道・料金が上がる？／サービスが悪くなる？／学校は？など10件）から、対応するQ&amp;A・判定所・「変わらないこと」へ直接進める「不安から探す」の入口を新設しました（ページのタイトルは変更していません）。あわせて、ごみ収集についてのQ&amp;Aを1件追加し、Q&amp;Aは全109項目になりました。追加分は横断検索（サイト内検索の対象データ）にも反映しています。</li>
                                                                                                 <li>2026年12月9日 ― v35.6：「数字で見る大阪」を大きく拡張しました（項目30）。公式統計・公式発表で確認できた数字だけを52件追加し、テーマは7つ増えました。大阪府の人口と世帯（国勢調査：人口は2010年の8,865,245人をピークにほぼ横ばい、一般世帯は4,126,995世帯まで増加）／大阪市の決算（市税収入8,305億円は3年連続で過去最高、市債現在高は1兆9,623億円）／大阪の経済（府内総生産は令和5年度44兆9,924億円で全国の7.6％、事業所・従業者は全国2位）／観光（来阪外国人旅行者は2024年に推計1,409万4千人）／交通（なにわ筋線は2026年度の精査で総事業費6,425億円・想定利用者24.3万人／日・B/C 1.05）／他都市比較（2020年国勢調査で東京都特別区部9,733,276人・横浜市3,777,491人・大阪市2,752,412人など、同じ調査・同じ時点の数字だけを並べました）／保育（府内の保育所等は2,979か所・定員207,700人、待機児童は194人）。万博の節には、協会の事後調査報告書による来場者の確定値（総来場者29,017,924人・一般来場者25,578,986人）も追加しました。新しいグラフは3点（大阪府の人口の推移、府内総生産の推移、他都市比較）で、いずれもゼロ起点です。各数字には出典（機関名・資料名・URL）と基準時点を付け、推計・試算はその旨を明記しています。ダウンロード用のExcel・CSVも同じ52行を追加し、全174行になりました。経済産業省の経済波及効果の推計は、公式資料を実地で確認できなかったため今回は載せていません。</li>
@@ -898,7 +903,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v35.8</p>
+        <p class="version">バージョン v35.9</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3256,8 +3261,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3580"></script>
-<script src="enhance.js?v=3580"></script>
+    <script src="seasonal.js?v=3590"></script>
+<script src="enhance.js?v=3590"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>
