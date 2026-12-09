@@ -164,5 +164,16 @@
       <itunes:duration>9:43</itunes:duration>
       <itunes:episode>13</itunes:episode>
     </item>
+    <item>
+      <title>区によって税収に差があるのに、サービスに格差が出ない？ — 財政調整の仕組み</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=14</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=14</guid>
+      <pubDate>Wed, 09 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分38秒。夜に聴くのがおすすめです。
+ミューとハルが、特別区財政調整交付金の仕組みと、府税収入の75.1%という試算、東京との違い、試算の前提への異論まで、数字と一緒に丁寧に解説します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-17-2.mp3" length="9262157" type="audio/mpeg"/>
+      <itunes:duration>9:39</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+    </item>
   </channel>
 </rss>
