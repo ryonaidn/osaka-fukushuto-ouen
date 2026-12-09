@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3240" />
+    <link rel="stylesheet" href="site.css?v=3250" />
       
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -209,6 +209,7 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
+        <a href="#gyakubari-best10">特集：逆張りベスト10</a>
         <a href="#tool-myth">主張から探す</a>
         <a href="#tool-myth-other">副首都構想以外の誤解</a>
         <a href="#tool-myth-card">画像カードを作る</a>
@@ -253,6 +254,116 @@
           </div>
           <p><button type="button" class="btn" id="checker-run">確かめる</button></p>
           <div id="checker-results" aria-live="polite"></div>
+        </div>
+        <style>
+.gyaku-list { list-style: none; margin: 14px 0 4px; padding: 0; }
+.gyaku-item { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line, #d6d3d1); }
+.gyaku-item:first-child { border-top: none; }
+.gyaku-rank { flex: 0 0 auto; min-width: 3.2em; height: fit-content; text-align: center; font-weight: 800; padding: 4px 6px; border-radius: 8px; background: var(--surface-2, #f3f0e9); color: var(--ink, #222); border: 1px solid var(--line, #d6d3d1); }
+.gyaku-body { min-width: 0; }
+.gyaku-claim { font-weight: 700; margin: 0 0 6px; }
+.gyaku-card { margin: 0 0 6px; }
+.gyaku-memo { margin: 0 0 6px; font-size: .9rem; }
+.gyaku-memo-label { display: inline-block; font-size: .78rem; font-weight: 700; border: 1px solid var(--line, #d6d3d1); border-radius: 999px; padding: 0 8px; margin-right: 6px; }
+.gyaku-link { margin: 0; }
+@media (max-width: 640px) { .gyaku-item { gap: 8px; } .gyaku-rank { min-width: 2.8em; } }
+</style>
+        <div class="tool-block reveal" id="gyakubari-best10">
+          <h3>特集：逆張りベスト10 ― 通説と数字が逆だった主張 <span class="new-badge">特集</span></h3>
+          <p>判定所の全58件の中から、「世間ではこう信じられているのに、数字や制度を確かめると逆だった」という意外性のある10件を選び、10位から1位の順に並べました。各項目の主張と要約は、判定所の既存の判定文そのままです。「編集メモ」は、なぜこの特集に入れたかを書いた当サイトの編集コメントで、判定の本文とは分けて表示しています。</p>
+          <ol class="gyaku-list">
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第10位">10位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「市の局が内部で「職員が足りなくて、サービスの維持は困難」と訴えていたのでは」</p>
+              <p class="gyaku-card">内部試算は、公式試算が示される直前に作られた設計途中の意見・要望です。公式試算（差し引き620人増）は法定協議会で了承され、配置は準備期間中に精査されます。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>「内部で訴えがあった」という話だけが広まりやすいですが、公式試算の結論はその逆側にあります。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-46">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第9位">9位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「特別区の税金が府に吸い上げられて、他の市町村に使われるのでは」</p>
+              <p class="gyaku-card">財政調整交付金は、法律上、特別区にしか配れません。試算では75.1%が交付金として特別区に戻る設計です。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>「吸い上げられる」という言葉の印象と違い、お金の行き先は法律で決まっています。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-19">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第8位">8位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「特別区は『村以下』の権限しかないのでは」</p>
+              <p class="gyaku-card">特別区長は住民の選挙で選ばれ、区議会ができ、条例も予算も自分たちで決められます。今の行政区より権限は大きくなります。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>「村以下」という強い言葉の印象と、実際の権限の中身が正反対です。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-4">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第7位">7位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「都構想には1,340億円かかるのでは」</p>
+              <p class="gyaku-card">「1,340億円」は2020年案の初期費用です。2026年の協定書案の初期コストは624億円で、別の数字です。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>よく聞く大きな数字は、別の年の案の数字でした。今の案と並べると印象が変わります。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-8">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第6位">6位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「プールは24箇所から9箇所に減らされるのでは」</p>
+              <p class="gyaku-card">24箇所から9箇所への統廃合が決まった事実はありません。数字の出どころは、2020年案の試算をめぐる議論です。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>「24から9へ」という具体的な数字ほど広まりやすいですが、決まった計画ではありませんでした。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-25">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第5位">5位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「災害対策本部は4箇所にしか置かれなくなるのでは」</p>
+              <p class="gyaku-card">産経新聞のファクトチェックが「根拠不明」と判定しました。移行後も24の区役所単位で置く方針が、法定協議会で確認されています。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>災害の話は不安が大きい分、新聞のファクトチェックで確かめられた例です。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-26">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第4位">4位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「議員や職員が増えて無駄になるのでは」</p>
+              <p class="gyaku-card">特別区議会の定数は4区あわせて70人で、今の大阪市議会の81人より少なくなります。庁舎も新しく建てません。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>区が増える＝人も増える、と思いがちですが、議員の定数は今より少なくなります。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-6">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第3位">3位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「区によって税収に差があり、サービスに格差が出るのでは」</p>
+              <p class="gyaku-card">税収の差は調整前で最大約2.3倍ですが、財政調整で最大約1.1倍まで縮める制度案が法定協議会で了承されています。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>格差の話は「差がある」で終わりがちですが、調整後の数字まで見ると見え方が変わります。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-20">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第2位">2位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「水道料金が値上げされるのでは」</p>
+              <p class="gyaku-card">読売新聞のファクトチェックが「誤り」と判定しました（2020年）。大阪市水道局も「値上げされることはない」と説明しています。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>料金が上がるという不安に対し、新聞のファクトチェックがはっきり「誤り」と判定した例です。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=claim-24">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          <li class="gyaku-item">
+            <span class="gyaku-rank" aria-label="第1位">1位</span>
+            <div class="gyaku-body">
+              <p class="gyaku-claim">「万博は大赤字だったのでは？」</p>
+              <p class="gyaku-card">会期中の運営収支は、博覧会協会が320億〜370億円の黒字になる見通しを公表しています。ただしこれは見通しで、会場建設費とは別の枠組みです。</p>
+              <p class="gyaku-memo"><span class="gyaku-memo-label">編集メモ</span>「大赤字」という受け止めが広まりましたが、運営収支の見通しは黒字の側でした。</p>
+              <p class="gyaku-link"><a href="claim-article.html?id=other-claim-1">この判定をくわしく読む →</a></p>
+            </div>
+          </li>
+          </ol>
+          <p class="note-small">順位は意外性の大きさで付けた当サイトの編集上の並びです。判定の内容そのものは、各項目の専用ページで根拠とあわせて確認してください。</p>
         </div>
 <div class="tool-block reveal" id="tool-myth">
           <h3>主張から探す <span class="new-badge">全54件</span></h3>
@@ -751,6 +862,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.5：判定所に特集「逆張りベスト10」を追加しました。全58件の中から、通説や思い込みに対して数字や制度を確かめると逆だった10件を、10位から1位の順に並べ、各判定の専用ページへリンクしました。判定の文言そのものは変えていません。</li>
                                                                                                 <li>2026年12月9日 ― v32.4：アプリとして使う仕組み（PWA）を強化しました。主なページと共通のファイルを端末へ先に保存しておき、通信が切れても読めるようにしたほか、オフラインのときに案内ページを表示するようにしました。新しい版の準備ができたときは、画面下の通知から、自分のタイミングで更新できます。</li>
                                                                                                 <li>2026年12月9日 ― v32.3：トップページに「目的別の入り口」を追加しました。「まず全体像を知りたい」「暮らしへの影響を知りたい」「お金のことを知りたい」「反対意見への答えを見たい」「投票について知りたい」「子どもと一緒に学びたい」の6つの目的から、既存の解説ページ・道具へ進める、関心別の近道です。</li>
                                                                                                 <li>2026年12月9日 ― v32.2：ブログに新記事「大阪五輪招致は、なぜ実らなかったのか ― 2008年招致と夢洲のその後」を追加しました（全179記事）。2008年大会の招致の経緯とIOC総会の投票、選手村の予定地だった夢洲が2025年万博の会場になるまでの流れを、資料で確かめた記事です。音声（聴くブログ）も付けました。</li>
@@ -1140,7 +1252,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.4</p>
+        <p class="version">バージョン v32.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2952,7 +3064,7 @@ document.addEventListener('play', function (e) {
   function ensureData() {
     var jobs = [];
     if (!claims) {
-      jobs.push(loadScript('claim-data.js?v=3240').then(function () {
+      jobs.push(loadScript('claim-data.js?v=3250').then(function () {
         var d = window.CLAIM_DATA || {};
         claims = (d.claims || []).concat(d.others || []);
         claims.forEach(function (c) {
@@ -2966,7 +3078,7 @@ document.addEventListener('play', function (e) {
       }));
     }
     if (!qas) {
-      jobs.push(loadScript('qa-data.js?v=3240').then(function () {
+      jobs.push(loadScript('qa-data.js?v=3250').then(function () {
         qas = window.QA_DATA || [];
         qas.forEach(function (a) {
           a._hay = norm(a.title + ' ' + (a.catLabel || ''));
@@ -3127,7 +3239,7 @@ document.addEventListener('play', function (e) {
   ensureData().catch(function () { /* 初回の読み込み失敗は実行時に再試行する */ });
 })();
 </script>
-<script src="seasonal.js?v=3240"></script>
-<script src="enhance.js?v=3240"></script>
+<script src="seasonal.js?v=3250"></script>
+<script src="enhance.js?v=3250"></script>
 </body>
 </html>
