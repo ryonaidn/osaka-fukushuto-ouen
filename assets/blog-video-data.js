@@ -1013,6 +1013,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-koryoku-2031-poster.jpg",
    "vtt": "sub-koryoku-2031.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-renkei-tetsuzuki.mp4",
+   "title": "連携協約は「簡単」に結べますか？ 手続きの段取り（118秒）",
+   "caption": "「連携協約って、簡単に結べるんですか？」への答えです。締結には府・市双方の議会の議決が法律で必須で、8分野の役割分担の具体化、共同組織の設置（規約と議決）、指定の申出（府議会の議決）と、議決は最低3回通ります。指定後も年2回以上の調整会議と議会報告・公表の義務が続き、協約が解消されれば指定解除の対象になります。各段階の重さを星で示しました。効力発生の早さ（2028年4月頃の想定）は連携協約が上という事実も、あわせて紹介します（Q&A第110問・ブログ第197回の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-renkei-tetsuzuki-poster.jpg",
+   "vtt": "sub-renkei-tetsuzuki.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
