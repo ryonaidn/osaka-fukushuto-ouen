@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>SNS投稿文ジェネレーター｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
-    <meta name="description" content="テーマを選ぶと、X・Instagram・TikTok向けの投稿文が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+        <title>文案ツール｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
+    <meta name="description" content="SNS投稿文ジェネレーターと、ハッシュタグ・文面コピペ集が使えます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-gen.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-gen.html" />
-    <meta property="og:title" content="SNS投稿文ジェネレーター｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
-    <meta property="og:description" content="テーマを選ぶと、X・Instagram・TikTok向けの投稿文が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+    <meta property="og:title" content="文案ツール｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
+    <meta property="og:description" content="SNS投稿文ジェネレーターと、ハッシュタグ・文面コピペ集が使えます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-tool-gen.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3710" />
+    <link rel="stylesheet" href="site.css?v=3720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -169,8 +169,18 @@
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
-          <h2>SNS投稿文ジェネレーター</h2>
-          <p>テーマを選ぶと、X・Instagram・TikTok向けの投稿文が作れます。（この道具は、応援ツールの一覧から個別ページに分かれました）</p>
+          <h2>文案ツール</h2>
+          <p>テーマを選んで投稿文を作る「SNS投稿文ジェネレーター」と、そのまま使える文面の「ハッシュタグ・文面コピペ集」が使えます。（コピペ集は、このページに合併しました）</p>
+        </div>
+        <div class="tool-block reveal" id="tool-copy">
+          <h3>ハッシュタグ・文面コピペ集 <span class="new-badge">新着 11/29</span></h3>
+          <p>そのまま使える応援文面です。コピーして、XやLINEに貼って使えます。</p>
+          <p class="tool-howto">使い方：①使いたい文面を選ぶ　②「コピー」を押す　③XやLINEに貼り付ける</p>
+          <div class="copy-list" id="copy-list"></div>
+        </div>
+        <div class="hub-links" style="margin: 14px 0 18px;">
+          <a class="hub-link" href="#tool-gen"><strong>SNS投稿文ジェネレーター</strong><span>テーマを選んで投稿文を作る道具はこちらです。</span></a>
+          <a class="hub-link" href="#tool-copy"><strong>ハッシュタグ・文面コピペ集</strong><span>そのまま使える文面の一覧はこちらです。</span></a>
         </div>
 <div class="tool-gen reveal" id="tool-gen">
           <h3>SNS投稿文ジェネレーター</h3>
@@ -211,6 +221,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
@@ -308,7 +319,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.1</p>
+        <p class="version">バージョン v37.2</p>
       </div>
     </footer>
 <script>
@@ -1520,6 +1531,57 @@ head.appendChild(wrap);
 
 </script>
 <script>
+/* ---------- ハッシュタグ・文面コピペ集 ---------- */
+(function () {
+var list = document.getElementById('copy-list');
+if (!list) return;
+var ITEMS = [
+{ label: 'ハッシュタグ', text: '#大阪副首都構想 #大阪都構想 #住民投票'},
+{ label: 'X用・その1', text: contentPostText('summary', '大阪市を4つの特別区に作り替える提案です。窓口は今の区役所のまま、広域の仕事は府にまとめる仕組みです。決めるのは2027年4月11日（予定）の住民投票です。', ITEM_SHARE_BASE + '#summary30')},
+{ label: 'X用・その2', text: contentPostText('theme', '二重行政の無駄をなくして、浮いた分を暮らしに返す。それが大阪副首都構想の中心です。', ITEM_SHARE_BASE + '#share')},
+{ label: 'LINEで家族に送る用', text: '大阪の制度を変える「大阪副首都構想」の住民投票が、2027年4月11日（予定）にあるそうです。区役所は今の場所のまま使える設計だそうなので、よかったら公式ページを見てみてください。 https://fukushutokoso.oneosaka.jp'}
+];
+ITEMS.forEach(function (item) {
+var row = document.createElement('div');
+row.className = 'copy-item';
+var p = document.createElement('p');
+var strong = document.createElement('strong');
+strong.textContent = item.label + '：';
+p.appendChild(strong);
+var cnt = null;
+if (item.label.indexOf('X用') === 0) {
+cnt = document.createElement('span');
+cnt.className = 'note-small';
+cnt.textContent = '（' + xCountLabel(item.text, false) + '）';
+p.appendChild(cnt);
+}
+row.appendChild(p);
+/* 文面は欄の中で自由に直せます。コピー・共有ボタンは直した文面を使います（v3.65） */
+var ta = document.createElement('textarea');
+ta.className = 'copy-edit';
+ta.rows = item.text.length > 90 ? 4 : 2;
+ta.value = item.text;
+ta.setAttribute('aria-label', item.label + 'の文面（自由に編集できます）');
+row.appendChild(ta);
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'share-btn copy share-copy';
+b.setAttribute('data-copy', item.text);
+b.innerHTML = '<span>コピー</span>';
+b.setAttribute('data-orig', b.innerHTML);
+ta.addEventListener('input', function () {
+b.setAttribute('data-copy', ta.value);
+if (cnt) cnt.textContent = '（' + xCountLabel(ta.value, false) + '）';
+});
+row.appendChild(b);
+row.appendChild(makeIgTextButton(function () { return ta.value; }, row, 'Instagram用にコピー'));
+row.appendChild(makeTtTextButton(function () { return ta.value; }, row, 'TikTok用にコピーして開く'));
+list.appendChild(row);
+});
+})();
+
+</script>
+<script>
 
       (function () {
         var btn = document.getElementById('to-top');
@@ -1746,7 +1808,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3710"></script>
-<script src="enhance.js?v=3710"></script>
+<script src="seasonal.js?v=3720"></script>
+<script src="enhance.js?v=3720"></script>
 </body>
 </html>

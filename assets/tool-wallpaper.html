@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>スマホ壁紙メーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
-    <meta name="description" content="スマホ用の壁紙画像が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+        <title>壁紙メーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
+    <meta name="description" content="スマホ用とPC用の壁紙画像が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-wallpaper.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-wallpaper.html" />
-    <meta property="og:title" content="スマホ壁紙メーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
-    <meta property="og:description" content="スマホ用の壁紙画像が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+    <meta property="og:title" content="壁紙メーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
+    <meta property="og:description" content="スマホ用とPC用の壁紙画像が作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-tool-wallpaper.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3710" />
+    <link rel="stylesheet" href="site.css?v=3720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -169,8 +169,79 @@
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
-          <h2>スマホ壁紙メーカー</h2>
-          <p>スマホ用の壁紙画像が作れます。（この道具は、応援ツールの一覧から個別ページに分かれました）</p>
+          <h2>壁紙メーカー</h2>
+          <p>スマホ用とPC用の壁紙が作れます。（PC壁紙メーカーは、このページに合併しました）</p>
+        </div>
+        <div class="tool-block reveal" id="tool-pcwallpaper">
+          <h3>PC壁紙メーカー <span class="new-badge">新着 12/1</span></h3>
+          <p>PCのデスクトップ用に、横長の応援壁紙を作れます。渦巻きの輪と応援メッセージは右側に寄せてあるので、左側にアイコンが並んでも文字と重ならず、読みやすいレイアウトです。背景は写真6点・自分の写真・シンプルな色から選べます。写真は端末の中だけで処理されます。</p>
+          <p class="tool-howto">使い方：①背景を選ぶ　②メッセージを確認する　③保存して、PCの壁紙に設定する</p>
+          <div class="form-row">
+            <label>サイズ
+              <select id="pcwp-size">
+                <option value="1920x1080">1920×1080（フルHD・16:9）</option>
+                <option value="2560x1440">2560×1440（WQHD・16:9）</option>
+                <option value="3840x2160">3840×2160（4K・16:9）</option>
+                <option value="1366x768">1366×768（ノートPC）</option>
+              </select>
+            </label>
+            <label>メッセージ
+              <select id="pcwp-message">
+                <option>無駄をなくして、暮らしに返す</option>
+                <option>決めるのは、住民投票</option>
+                <option>窓口は、今の区役所のまま</option>
+                <option>大阪の成長を、暮らしの豊かさへ</option>
+                <option>4つの特別区で、新しい大阪へ</option>
+              </select>
+            </label>
+            <label>背景
+              <select id="pcwp-bg">
+                <option value="umekita-night4.jpg">写真：うめきたの夜景</option>
+                <option value="osaka-castle-wide.jpg">写真：大阪城</option>
+                <option value="expo-ring-night2.jpg">写真：大屋根リングの夜景</option>
+                <option value="expo-ring-sea.jpg">写真：大屋根リングと海</option>
+                <option value="umekita-park.jpg">写真：うめきた公園</option>
+                <option value="morinomiya-station2.jpg">写真：森之宮のまち</option>
+                <option value="color:#00693a">シンプル（濃緑）</option>
+                <option value="color:#f7f7f4">シンプル（白）</option>
+                <option value="color:#00a550">シンプル（緑）</option>
+                <option value="color:#1668b4">シンプル（青）</option>
+                <option value="color:#dd7a08">シンプル（オレンジ）</option>
+                <option value="color:#d43a2a">シンプル（赤）</option>
+                <option value="color:#d6337f">シンプル（ピンク）</option>
+                <option value="color:#1d2417">シンプル（黒）</option>
+                <option value="upload">自分の写真（下の欄からアップロード）</option>
+              </select>
+            </label>
+            <label>自分の写真をアップロード
+              <input type="file" id="pcwp-file" accept="image/*" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>メッセージの文字（候補を選ぶと入ります。自由に編集・改行できます）
+              <textarea id="pcwp-text" rows="2" maxlength="60" placeholder="候補から選ぶか、自分の言葉で書けます"></textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <label class="color-picker-label">背景の色を自由に選ぶ
+                <input type="color" id="pcwp-bgcolor" value="#00693a" aria-label="背景の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色を選ぶと、背景がその色になります。写真の背景に戻すときは、上の「背景」から選び直してください。</p>
+            </div>
+          </div>
+          <canvas id="pcwp-canvas" class="canvas-preview" width="1920" height="1080" aria-label="PC壁紙のプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="pcwp-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="pcwp-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="pcwp-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="pcwp-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="pcwp-share-status" aria-live="polite"></p>
+        </div>
+        <div class="hub-links" style="margin: 14px 0 18px;">
+          <a class="hub-link" href="#tool-wallpaper"><strong>スマホ壁紙メーカー</strong><span>スマホ用の壁紙はこちらです。</span></a>
+          <a class="hub-link" href="#tool-pcwallpaper"><strong>PC壁紙メーカー</strong><span>PC用の壁紙はこちらです。</span></a>
         </div>
 <div class="tool-block reveal" id="tool-wallpaper">
           <h3>スマホ壁紙メーカー <span class="new-badge">新着 11/29</span></h3>
@@ -250,6 +321,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
@@ -347,7 +419,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.1</p>
+        <p class="version">バージョン v37.2</p>
       </div>
     </footer>
 <script>
@@ -1498,6 +1570,135 @@ draw();
 
 </script>
 <script>
+/* ---------- PC壁紙メーカー ----------
+   スマホ壁紙メーカーと同じ流儀（背景の選択肢・渦巻きの輪・応援メッセージ）で、
+   横長（16:9など）のPC用レイアウトにしています。渦巻きとメッセージは
+   右側のパネルに寄せ、左側はデスクトップのアイコン置き場として空けます。 */
+(function () {
+  var sizeSel = document.getElementById('pcwp-size');
+  var msgSel = document.getElementById('pcwp-message');
+  var msgText = document.getElementById('pcwp-text');
+  var bgSel = document.getElementById('pcwp-bg');
+  var fileInput = document.getElementById('pcwp-file');
+  var canvas = document.getElementById('pcwp-canvas');
+  var dl = document.getElementById('pcwp-download');
+  if (!sizeSel || !msgSel || !bgSel || !canvas || !dl) return;
+  var ctx = canvas.getContext('2d');
+  var uploadImg = null;
+  var off = { x: 0, y: 0 };
+  function pcRoundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function currentMsg() {
+    return (msgText && msgText.value.trim()) ? msgText.value : msgSel.value;
+  }
+  function draw() {
+    var parts = sizeSel.value.split('x');
+    var W = parseInt(parts[0], 10), H = parseInt(parts[1], 10);
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    var u = W / 1920;
+    var bg = bgSel.value;
+    var msg = currentMsg();
+    function overlay(lightBg) {
+      loadImgCached('ring-frame.png').then(function (ring) {
+        ctx.save();
+        ctx.translate(off.x, off.y);
+        var pw = W * 0.40, ph = H * 0.80;
+        var px = W - 72 * u - pw, py = (H - ph) / 2;
+        ctx.fillStyle = lightBg ? 'rgba(255,255,255,0.88)' : 'rgba(6,26,15,0.55)';
+        pcRoundRect(ctx, px, py, pw, ph, 28 * u);
+        ctx.fill();
+        var cx = px + pw / 2;
+        var ringSize = Math.min(pw * 0.52, ph * 0.42);
+        ctx.drawImage(ring, cx - ringSize / 2, py + 52 * u, ringSize, ringSize);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = lightBg ? '#1d2417' : '#ffffff';
+        var lines = msg.split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+        if (!lines.length) lines = [msgSel.value];
+        var mSize = 92 * u;
+        ctx.font = '700 ' + mSize + 'px "M PLUS Rounded 1c", sans-serif';
+        while (mSize > 30 * u) {
+          var ok = true;
+          for (var i = 0; i < lines.length; i++) { if (ctx.measureText(lines[i]).width > pw - 72 * u) { ok = false; break; } }
+          if (ok) break;
+          mSize -= 4 * u;
+          ctx.font = '700 ' + mSize + 'px "M PLUS Rounded 1c", sans-serif';
+        }
+        var startY = py + 52 * u + ringSize + mSize * 1.55;
+        lines.forEach(function (ln, i) { ctx.fillText(ln, cx, startY + i * mSize * 1.35); });
+        ctx.font = '400 ' + (32 * u) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillStyle = lightBg ? '#46523c' : 'rgba(255,255,255,0.92)';
+        ctx.fillText('大阪副首都構想 応援サイト（非公式）', cx, py + ph - 44 * u);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      });
+    }
+    if (bg.indexOf('color:') === 0) {
+      var col = bg.slice(6);
+      ctx.fillStyle = col;
+      ctx.fillRect(0, 0, W, H);
+      overlay(isLightHex(col));
+    } else if (bg === 'upload') {
+      if (uploadImg) {
+        drawCover(ctx, uploadImg, 0, 0, W, H);
+        ctx.fillStyle = 'rgba(10, 20, 12, 0.25)';
+        ctx.fillRect(0, 0, W, H);
+        overlay(false);
+      } else {
+        ctx.fillStyle = '#dfe5d2';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#46523c';
+        ctx.font = '700 ' + (40 * u) + 'px "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('自分の写真をアップロードしてください', W / 2, H / 2);
+        ctx.textAlign = 'left';
+      }
+    } else {
+      loadImgCached(bg).then(function (img) {
+        drawCover(ctx, img, 0, 0, W, H);
+        ctx.fillStyle = 'rgba(10, 20, 12, 0.25)';
+        ctx.fillRect(0, 0, W, H);
+        overlay(false);
+      });
+    }
+  }
+  sizeSel.addEventListener('change', draw);
+  msgSel.addEventListener('change', function () { if (msgText) msgText.value = msgSel.value; draw(); });
+  if (msgText) msgText.addEventListener('input', draw);
+  bgSel.addEventListener('change', draw);
+  if (fileInput) fileInput.addEventListener('change', function () {
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    var im = new Image();
+    im.onload = function () { uploadImg = im; bgSel.value = 'upload'; draw(); };
+    im.src = URL.createObjectURL(f);
+  });
+  dl.addEventListener('click', function () { downloadCanvas(canvas, 'osaka-fukushuto-pc-wallpaper.png'); });
+  wireCanvasShare(document.getElementById('pcwp-x-post'), document.getElementById('pcwp-ig-share'), document.getElementById('pcwp-share-status'), canvas, 'osaka-fukushuto-pc-wallpaper.png', function () {
+    return toolPostText('PC壁紙メーカー', '「' + currentMsg().replace(/\n/g, ' ') + '」の応援メッセージ入り、PC用（横長）の壁紙です。', ITEM_SHARE_BASE + '#tool-pcwallpaper');
+  });
+  var pcwpBgColor = document.getElementById('pcwp-bgcolor');
+if (pcwpBgColor) pcwpBgColor.addEventListener('input', function () {
+var v = 'color:' + pcwpBgColor.value;
+var found = false;
+for (var i = 0; i < bgSel.options.length; i++) { if (bgSel.options[i].value === v) { found = true; break; } }
+if (!found) { var o = document.createElement('option'); o.value = v; o.textContent = '色：自由に選んだ色'; bgSel.appendChild(o); }
+bgSel.value = v;
+draw();
+});
+attachTextDrag(canvas, off, draw);
+  draw();
+})();
+
+</script>
+<script>
 
       (function () {
         var btn = document.getElementById('to-top');
@@ -1724,7 +1925,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3710"></script>
-<script src="enhance.js?v=3710"></script>
+<script src="seasonal.js?v=3720"></script>
+<script src="enhance.js?v=3720"></script>
 </body>
 </html>

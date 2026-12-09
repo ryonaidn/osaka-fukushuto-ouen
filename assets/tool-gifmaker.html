@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>図解GIFメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
-    <meta name="description" content="図解GIFアニメーションが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+        <title>GIFメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
+    <meta name="description" content="図解GIFと、写真から作るGIFが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-gifmaker.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-gifmaker.html" />
-    <meta property="og:title" content="図解GIFメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
-    <meta property="og:description" content="図解GIFアニメーションが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+    <meta property="og:title" content="GIFメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
+    <meta property="og:description" content="図解GIFと、写真から作るGIFが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-tool-gifmaker.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3710" />
+    <link rel="stylesheet" href="site.css?v=3720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -169,8 +169,79 @@
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
-          <h2>図解GIFメーカー</h2>
-          <p>図解GIFアニメーションが作れます。（この道具は、応援ツールの一覧から個別ページに分かれました）</p>
+          <h2>GIFメーカー</h2>
+          <p>タイトルと文章から作る「図解GIF」と、自分の写真から作る「写真GIF」が作れます。（GIF作成キットは、このページに合併しました）</p>
+        </div>
+        <div class="tool-block reveal" id="tool-gifkit">
+          <h3>GIF作成キット <span class="new-badge">新着 12/1</span></h3>
+          <p>自分の写真を複数枚アップロードすると、パラパラ切り替わるアニメーションGIFが作れます。切り替え間隔とサイズが選べて、応援メッセージの文字も入れられます。写真は端末の中だけで処理され、外部に送信されることはありません。</p>
+          <p class="tool-howto">使い方：①写真を複数枚アップロードする　②切り替え間隔とサイズ、入れる文字を決める　③書き出して保存・共有する</p>
+          <div class="form-row">
+            <label>写真（複数選べます・12枚まで）
+              <input type="file" id="gk-file" accept="image/*" multiple />
+            </label>
+            <label>切り替え間隔
+              <select id="gk-interval">
+                <option value="30">0.3秒</option>
+                <option value="50" selected>0.5秒</option>
+                <option value="80">0.8秒</option>
+                <option value="100">1秒</option>
+                <option value="200">2秒</option>
+              </select>
+            </label>
+            <label>サイズ（横幅）
+              <select id="gk-size">
+                <option value="480">480px（軽い）</option>
+                <option value="640" selected>640px（ふつう）</option>
+                <option value="800">800px（大きめ）</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>入れる文字（任意・下の帯に出ます）
+              <input type="text" id="gk-text" maxlength="30" placeholder="例：無駄をなくして、暮らしに返す" />
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">文字の帯の色</span>
+              <div class="color-swatches" id="gk-swatches" role="group" aria-label="文字の帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="auto" aria-pressed="true"><span class="chip" style="background:auto"></span>自動（黒っぽい帯）</button>
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="false"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+                <button type="button" class="color-swatch" data-color="#d6337f" aria-pressed="false"><span class="chip" style="background:#d6337f"></span>ピンク</button>
+                <button type="button" class="color-swatch" data-color="#f2b705" aria-pressed="false"><span class="chip" style="background:#f2b705"></span>黄色</button>
+                <button type="button" class="color-swatch" data-color="#1d2417" aria-pressed="false"><span class="chip" style="background:#1d2417"></span>黒</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="gk-color" value="#00693a" aria-label="文字の帯の色を自由に選ぶ" />
+              </label>
+              <p class="note-small">色は、次に「GIFを作る」を押したときに反映されます。</p>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="gk-make">GIFを作る</button>
+          </div>
+          <p class="share-status" id="gk-status" aria-live="polite">写真を選んで「GIFを作る」を押してください。</p>
+          <div id="gk-result" hidden>
+            <p><strong>作ったGIF</strong> ― <span id="gk-result-meta"></span></p>
+            <img id="gk-img" class="canvas-preview" alt="作ったアニメーションGIFのプレビュー" />
+            <div class="tool-actions">
+              <a class="btn btn-primary" id="gk-download" download="osaka-fukushuto.gif">GIFを保存</a>
+              <button type="button" class="share-btn x" id="gk-x-share"><span>Xでシェア</span></button>
+              <button type="button" class="share-btn ig" id="gk-ig-share"><span>Instagramで共有</span></button>
+              <button type="button" class="share-btn tt" id="gk-tt-share"><span>TikTok用に共有／保存</span></button>
+            </div>
+            <p class="note-small" id="gk-advice"></p>
+          </div>
+          <p class="note-small">※ ファイルサイズの目安は750KB以下です（SNSに上げやすい大きさ）。写真の枚数が多い・サイズが大きいとファイルも重くなります。重くなりすぎたときは、サイズを小さくするか、写真の枚数を減らして作り直すのがおすすめです。作成には少し時間がかかることがあります。</p>
+        </div>
+        <div class="hub-links" style="margin: 14px 0 18px;">
+          <a class="hub-link" href="#tool-gifmaker"><strong>図解GIFメーカー</strong><span>箱＋矢印の図解GIFはこちらです。</span></a>
+          <a class="hub-link" href="#tool-gifkit"><strong>写真GIF（GIF作成キット）</strong><span>自分の写真から作るGIFはこちらです。</span></a>
         </div>
 <div class="tool-block reveal" id="tool-gifmaker">
           <h3>図解GIFメーカー <span class="new-badge">新着 12/3</span></h3>
@@ -283,6 +354,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
@@ -380,7 +452,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.1</p>
+        <p class="version">バージョン v37.2</p>
       </div>
     </footer>
 <script>
@@ -1694,6 +1766,295 @@ head.appendChild(wrap);
 
 </script>
 <script>
+/* ---------- GIF作成キット ----------
+   自分の写真から、パラパラ切り替わるアニメーションGIFを作ります。
+   エンコーダーはこのページ内に置いた最小実装（メディアンカットで
+   最大256色のパレットを作り、GIF形式のLZW圧縮をかける）で、
+   外部ライブラリも外部送信も使いません。 */
+(function () {
+  var fileInput = document.getElementById('gk-file');
+  var intervalSel = document.getElementById('gk-interval');
+  var sizeSel = document.getElementById('gk-size');
+  var textInput = document.getElementById('gk-text');
+  var makeBtn = document.getElementById('gk-make');
+  var status = document.getElementById('gk-status');
+  var resultBox = document.getElementById('gk-result');
+  var resultMeta = document.getElementById('gk-result-meta');
+  var imgEl = document.getElementById('gk-img');
+  var dlLink = document.getElementById('gk-download');
+  var advice = document.getElementById('gk-advice');
+  if (!fileInput || !makeBtn) return;
+  var imgs = [];
+  var gifBlob = null;
+  var MAX_PHOTOS = 12;
+  var gkBand = null;
+  function setStatus(m) { if (status) status.textContent = m; }
+  fileInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    imgs = [];
+    gifBlob = null;
+    if (resultBox) resultBox.hidden = true;
+    if (!files.length) { setStatus('写真を選んで「GIFを作る」を押してください。'); return; }
+    var note = '';
+    if (files.length > MAX_PHOTOS) { note = '（' + MAX_PHOTOS + '枚まで使うため、先頭の' + MAX_PHOTOS + '枚だけ使います）'; files = files.slice(0, MAX_PHOTOS); }
+    var remain = files.length;
+    files.forEach(function (f) {
+      var im = new Image();
+      im.onload = im.onerror = function () {
+        remain--;
+        if (remain <= 0) setStatus('写真' + imgs.length + '枚を読み込みました。「GIFを作る」を押してください。' + note);
+      };
+      im.src = URL.createObjectURL(f);
+      imgs.push(im);
+    });
+    setStatus('写真を読み込んでいます…');
+  });
+
+  var gkSw = wireSwatches('gk-swatches', function (hex) { gkBand = hex === 'auto' ? null : hex; var ci = document.getElementById('gk-color'); if (ci && gkBand) ci.value = gkBand; });
+  var gkCi = document.getElementById('gk-color');
+  if (gkCi) gkCi.addEventListener('input', function () { gkBand = gkCi.value; if (gkSw) gkSw.mark(null); });
+
+  /* --- パレット作成（メディアンカット） --- */
+  function buildPalette(frames) {
+    var samples = [];
+    var totalPx = 0;
+    frames.forEach(function (f) { totalPx += f.width * f.height; });
+    var step = Math.max(1, Math.floor(totalPx / 50000));
+    frames.forEach(function (f) {
+      var d = f.data;
+      var n = f.width * f.height;
+      for (var p = 0; p < n; p += step) {
+        var i = p * 4;
+        samples.push([d[i], d[i + 1], d[i + 2]]);
+      }
+    });
+    if (!samples.length) samples.push([0, 0, 0]);
+    function rangeOf(box) {
+      var mn = [255, 255, 255], mx = [0, 0, 0];
+      for (var i = 0; i < box.length; i++) {
+        for (var c = 0; c < 3; c++) {
+          if (box[i][c] < mn[c]) mn[c] = box[i][c];
+          if (box[i][c] > mx[c]) mx[c] = box[i][c];
+        }
+      }
+      return [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]];
+    }
+    var boxes = [samples];
+    while (boxes.length < 256) {
+      var bi = -1, bch = 0, brange = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].length < 2) continue;
+        var r = rangeOf(boxes[i]);
+        var m = Math.max(r[0], r[1], r[2]);
+        if (m > brange) { brange = m; bi = i; bch = r.indexOf(m); }
+      }
+      if (bi < 0) break;
+      var box = boxes.splice(bi, 1)[0];
+      box.sort(function (a, b) { return a[bch] - b[bch]; });
+      var mid = box.length >> 1;
+      boxes.push(box.slice(0, mid));
+      boxes.push(box.slice(mid));
+    }
+    var palette = [];
+    boxes.forEach(function (box) {
+      var sr = 0, sg = 0, sb = 0;
+      box.forEach(function (px) { sr += px[0]; sg += px[1]; sb += px[2]; });
+      var n = Math.max(1, box.length);
+      palette.push([Math.round(sr / n), Math.round(sg / n), Math.round(sb / n)]);
+    });
+    while (palette.length < 256) palette.push([0, 0, 0]);
+    return palette;
+  }
+  function makeMapper(palette) {
+    var cache = {};
+    return function (r, g, b) {
+      var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+      var hit = cache[key];
+      if (hit !== undefined) return hit;
+      var best = 0, bd = Infinity;
+      for (var i = 0; i < palette.length; i++) {
+        var dr = r - palette[i][0], dg = g - palette[i][1], db = b - palette[i][2];
+        var dd = dr * dr + dg * dg + db * db;
+        if (dd < bd) { bd = dd; best = i; if (dd === 0) break; }
+      }
+      cache[key] = best;
+      return best;
+    };
+  }
+  /* --- GIF形式のLZW圧縮 --- */
+  function lzwGif(indices, minCode) {
+    var out = [];
+    var bitBuf = 0, bitCnt = 0, curBits = minCode + 1;
+    function emit(code) {
+      bitBuf |= code << bitCnt;
+      bitCnt += curBits;
+      while (bitCnt >= 8) { out.push(bitBuf & 0xff); bitBuf >>= 8; bitCnt -= 8; }
+    }
+    var clear = 1 << minCode;
+    var eoi = clear + 1;
+    var freeEnt = eoi + 1;
+    var maxcode = (1 << curBits) - 1;
+    var dict = {};
+    emit(clear);
+    var ent = indices[0];
+    for (var i = 1; i < indices.length; i++) {
+      var k = indices[i];
+      var key = ent * 256 + k;
+      if (dict[key] !== undefined) { ent = dict[key]; continue; }
+      emit(ent);
+      ent = k;
+      if (freeEnt < 4096) {
+        dict[key] = freeEnt++;
+        if (freeEnt > maxcode && curBits < 12) { curBits++; maxcode = (1 << curBits) - 1; }
+      } else {
+        emit(clear);
+        dict = {};
+        freeEnt = eoi + 1;
+        curBits = minCode + 1;
+        maxcode = (1 << curBits) - 1;
+      }
+    }
+    emit(ent);
+    emit(eoi);
+    if (bitCnt > 0) out.push(bitBuf & 0xff);
+    return out;
+  }
+  function encodeGif(frames, delayCs) {
+    var W = frames[0].width, H = frames[0].height;
+    var palette = buildPalette(frames);
+    var mapper = makeMapper(palette);
+    var bytes = [];
+    function pushStr(s) { for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+    function push16(v) { bytes.push(v & 0xff, (v >> 8) & 0xff); }
+    pushStr('GIF89a');
+    push16(W); push16(H);
+    bytes.push(0xf7, 0, 0);
+    for (var i = 0; i < 256; i++) { var c = palette[i]; bytes.push(c[0], c[1], c[2]); }
+    bytes.push(0x21, 0xff, 11);
+    pushStr('NETSCAPE2.0');
+    bytes.push(3, 1, 0, 0, 0);
+    frames.forEach(function (f) {
+      bytes.push(0x21, 0xf9, 4, 0, delayCs & 0xff, (delayCs >> 8) & 0xff, 0, 0);
+      bytes.push(0x2c);
+      push16(0); push16(0); push16(W); push16(H);
+      bytes.push(0);
+      var d = f.data;
+      var n = f.width * f.height;
+      var indices = new Uint8Array(n);
+      for (var p = 0; p < n; p++) {
+        var j = p * 4;
+        indices[p] = mapper(d[j], d[j + 1], d[j + 2]);
+      }
+      var comp = lzwGif(indices, 8);
+      bytes.push(8);
+      for (var s = 0; s < comp.length; s += 255) {
+        var chunk = comp.slice(s, s + 255);
+        bytes.push(chunk.length);
+        for (var q = 0; q < chunk.length; q++) bytes.push(chunk[q]);
+      }
+      bytes.push(0);
+    });
+    bytes.push(0x3b);
+    return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+  }
+
+  makeBtn.addEventListener('click', function () {
+    if (!imgs.length) { setStatus('先に写真を選んでください。'); return; }
+    var ready = imgs.every(function (im) { return im.width > 0; });
+    if (!ready) { setStatus('写真の読み込みが終わっていません。少し待ってから、もう一度押してください。'); return; }
+    makeBtn.disabled = true;
+    setStatus('作成中です。写真の枚数やサイズによっては、少し時間がかかります…');
+    setTimeout(function () {
+      try {
+        var W = parseInt(sizeSel.value, 10) || 640;
+        var first = imgs[0];
+        var H = Math.round(W * (first.height / first.width));
+        if (H < 120) H = 120;
+        if (H > Math.round(W * 1.25)) H = Math.round(W * 1.25);
+        var cvs = document.createElement('canvas');
+        cvs.width = W; cvs.height = H;
+        var c2 = cvs.getContext('2d');
+        var text = textInput ? textInput.value.trim() : '';
+        var frames = [];
+        imgs.forEach(function (im) {
+          drawCover(c2, im, 0, 0, W, H);
+          if (text) {
+            var bh = Math.max(36, Math.round(H * 0.13));
+            c2.fillStyle = gkBand ? gkBand : 'rgba(0,0,0,0.55)';
+            c2.fillRect(0, H - bh, W, bh);
+            c2.fillStyle = gkBand ? lumTextColor(gkBand) : '#ffffff';
+            c2.textAlign = 'center';
+            var fs = Math.round(bh * 0.52);
+            c2.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif';
+            while (fs > 12 && c2.measureText(text).width > W - 24) { fs -= 2; c2.font = '700 ' + fs + 'px "M PLUS Rounded 1c", sans-serif'; }
+            c2.fillText(text, W / 2, H - bh / 2 + fs * 0.36);
+            c2.textAlign = 'left';
+          }
+          frames.push(c2.getImageData(0, 0, W, H));
+        });
+        gifBlob = encodeGif(frames, parseInt(intervalSel.value, 10) || 50);
+        var url = URL.createObjectURL(gifBlob);
+        if (imgEl) imgEl.src = url;
+        if (dlLink) dlLink.href = url;
+        var kb = gifBlob.size / 1024;
+        if (resultMeta) resultMeta.textContent = '大きさ：' + W + '×' + H + 'px／' + frames.length + '枚／ファイルサイズ：約' + (kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : Math.round(kb) + 'KB');
+        if (advice) advice.textContent = kb <= 750
+          ? '目安の750KB以下に収まっています。SNSにも上げやすい大きさです。'
+          : '目安の750KBを超えています。サイズを小さくするか、写真の枚数を減らして作り直すと軽くなります（切り替え間隔を変えても、ファイルサイズはあまり変わりません）。';
+        if (resultBox) resultBox.hidden = false;
+        setStatus('GIFができました。下のプレビューで確認して、「GIFを保存」からファイルを受け取ってください。');
+      } catch (e) {
+        setStatus('GIFの作成に失敗しました。写真の枚数やサイズを減らして、もう一度試してください。');
+      }
+      makeBtn.disabled = false;
+    }, 60);
+  });
+  function gkText() {
+    return toolPostText('GIF作成キット', '自分の写真で作った、パラパラ切り替わるアニメーションGIFです。', ITEM_SHARE_BASE + '#tool-gifkit');
+  }
+  function gkShare(openUrl, sharedMsg, fallbackMsg) {
+    var t = gkText();
+    if (!gifBlob) {
+      copyTextAuto(t);
+      window.open(openUrl(t), '_blank', 'noopener');
+      setStatus('まだGIFを作っていないため、投稿文だけを準備しました。先に「GIFを作る」でGIFを作ると、そのファイルも一緒に共有できます。');
+      return;
+    }
+    shareBlobOrFallback(gifBlob, 'osaka-fukushuto.gif', t, {
+      onShared: function () { setStatus(sharedMsg); },
+      onAbort: function () { setStatus('共有はキャンセルされました。'); },
+      fallback: function () {
+        downloadBlob(gifBlob, 'osaka-fukushuto.gif');
+        copyTextAuto(t);
+        window.open(openUrl(t), '_blank', 'noopener');
+        setStatus(fallbackMsg);
+      }
+    });
+  }
+  var gx = document.getElementById('gk-x-share');
+  if (gx) gx.addEventListener('click', function () {
+    gkShare(function (t) { return xIntentUrl(t); },
+      '共有シートを開きました。Xなどの送り先では、GIFと投稿文が入った状態で開きます。',
+      'GIFを保存し、投稿文が入った状態でXの投稿画面を開きました。手順：①GIFはこの端末に保存されています ②投稿画面の写真アイコンから、保存したGIFを選んで添付してください（投稿文は念のためコピーもしてあります）。');
+  });
+  var gi = document.getElementById('gk-ig-share');
+  if (gi) gi.addEventListener('click', function () {
+    gkShare(function () { return 'https://www.instagram.com/'; },
+      '共有シートを開きました。Instagramでは、GIFとキャプションが入った状態で開きます。',
+      'GIFを保存し、キャプションをコピーしてInstagramを開きました。保存したGIFを選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+  });
+  var gt = document.getElementById('gk-tt-share');
+  if (gt) gt.addEventListener('click', function () {
+    gkShare(function () { return TIKTOK_URL; },
+      '共有シートを開きました。TikTokでは、GIFとキャプションが入った状態で開きます。',
+      'GIFを保存し、キャプションをコピーしてTikTokを開きました。保存したGIFを選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+  });
+  /* 図解GIFメーカー（v10.48）が、GIFエンコーダを共用できるように公開します */
+  window.__gifEncode = encodeGif;
+})();
+
+</script>
+<script>
 
       (function () {
         var btn = document.getElementById('to-top');
@@ -1920,7 +2281,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3710"></script>
-<script src="enhance.js?v=3710"></script>
+<script src="seasonal.js?v=3720"></script>
+<script src="enhance.js?v=3720"></script>
 </body>
 </html>

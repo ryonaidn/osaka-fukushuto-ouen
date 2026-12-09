@@ -26,9 +26,9 @@
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     <script>
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
-      (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-copy.html', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifkit.html', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-pcwallpaper.html', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
+      (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-gen.html#tool-copy', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifmaker.html#tool-gifkit', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-wallpaper.html#tool-pcwallpaper', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3710" />
+    <link rel="stylesheet" href="site.css?v=3720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -172,13 +172,13 @@
         <a href="tool-checker.html">投票できる？チェック</a>
         <a href="tool-shindan.html">あなたの考えチェック</a>
         <a href="quiz.html">クイズ（専用ページへ）</a>
-        <a href="tool-copy.html">ハッシュタグ・文面コピペ集</a>
+        <a href="tool-gen.html#tool-copy">ハッシュタグ・文面コピペ集</a>
         <a href="tool-sokuto.html">言い分への即答集</a>
         <a href="tool-reason.html">賛成理由カード</a>
-        <a href="tool-vote.html">投票に行く宣言カード</a>
+        <a href="tool-reason.html#tool-vote">投票に行く宣言カード</a>
         <a href="tool-qacard.html">Q&amp;A画像カード</a>
         <a href="taian.html#tool-myth">判定所カード画像（判定所へ）</a>
-        <a href="tool-wallpaper.html">スマホ壁紙メーカー</a>
+        <a href="tool-wallpaper.html">壁紙メーカー</a>
         <a href="tool-flyer.html">チラシ作成機</a>
         <a href="#tool-myth">うそ？ほんと？判定所（移転しました）</a>
         <a href="taian.html#tool-myth-other">大阪副首都構想以外の誤解（判定所へ）</a>
@@ -198,7 +198,7 @@
           <p>構想を広めるための道具を集めたページです。道具は1つずつ個別ページに分かれました。使いたい道具を選ぶと、その道具のページが開きます。</p>
         </div>
         <div class="tool-index-item" id="tool-gen">
-          <a class="hub-link" href="tool-gen.html"><strong>✍️ SNS投稿文ジェネレーター</strong><span>テーマを選ぶと、X・Instagram・TikTok向けの投稿文が作れます。（個別ページで開きます）</span></a>
+          <a class="hub-link" href="tool-gen.html"><strong>✍️ 文案ツール</strong><span>テーマを選んで投稿文を作るジェネレーターと、文面コピペ集が使えます。（個別ページで開きます）</span></a>
         </div>
         <div class="tool-index-item" id="tool-frame">
           <a class="hub-link" href="tool-frame.html"><strong>⭕ 輪っかフレームメーカー</strong><span>写真に、ぐるりんの輪っかフレームを付けて保存できます。（個別ページで開きます）</span></a>
@@ -232,10 +232,6 @@
           </div>
         </div>
 
-        <div class="tool-index-item" id="tool-copy">
-          <a class="hub-link" href="tool-copy.html"><strong>#️⃣ ハッシュタグ・文面コピペ集</strong><span>投稿に使える文面とハッシュタグのコピペ集です。（個別ページで開きます）</span></a>
-        </div>
-
         <div class="tool-index-item" id="tool-sokuto">
           <a class="hub-link" href="tool-sokuto.html"><strong>⚡ 言い分への即答集</strong><span>定番の言い分に、その場で返せる一言と、くわしい判定へのリンク集です。（個別ページで開きます）</span></a>
         </div>
@@ -245,11 +241,7 @@
 
 
         <div class="tool-index-item" id="tool-reason">
-          <a class="hub-link" href="tool-reason.html"><strong>❤️ 「私が賛成な理由」カードメーカー</strong><span>賛成な理由を入れた画像カードが作れます。（個別ページで開きます）</span></a>
-        </div>
-
-        <div class="tool-index-item" id="tool-vote-card">
-          <a class="hub-link" href="tool-vote.html"><strong>🗳️ 「投票に行く」宣言カードメーカー</strong><span>「投票に行く」「期日前投票に行く」宣言カードの画像が作れます。（個別ページで開きます）</span></a>
+          <a class="hub-link" href="tool-reason.html"><strong>❤️ メッセージカードメーカー</strong><span>「私が賛成な理由」カードと「投票に行く」宣言カードが作れます。（個別ページで開きます）</span></a>
         </div>
         <div class="tool-index-item" id="tool-qacard">
           <a class="hub-link" href="tool-qacard.html"><strong>🎴 Q&A画像カード</strong><span>Q&Aを画像カードにして、そのまま広められます。（個別ページで開きます）</span></a>
@@ -261,7 +253,7 @@
 
 
         <div class="tool-index-item" id="tool-wallpaper">
-          <a class="hub-link" href="tool-wallpaper.html"><strong>📱 スマホ壁紙メーカー</strong><span>スマホ用の壁紙画像が作れます。（個別ページで開きます）</span></a>
+          <a class="hub-link" href="tool-wallpaper.html"><strong>📱 壁紙メーカー</strong><span>スマホ用とPC用の壁紙画像が作れます。（個別ページで開きます）</span></a>
         </div>
 
 
@@ -415,11 +407,8 @@
         <div class="tool-index-item" id="tool-videoring">
           <a class="hub-link" href="tool-videoring.html"><strong>🔄 動画輪っかメーカー</strong><span>動画に輪っかの枠を付ける道具です。（個別ページで開きます）</span></a>
         </div>
-        <div class="tool-index-item" id="tool-gifkit">
-          <a class="hub-link" href="tool-gifkit.html"><strong>✨ GIF作成キット</strong><span>GIFアニメーションを作るためのキットです。（個別ページで開きます）</span></a>
-        </div>
         <div class="tool-index-item" id="tool-gifmaker">
-          <a class="hub-link" href="tool-gifmaker.html"><strong>🧩 図解GIFメーカー</strong><span>図解GIFアニメーションが作れます。（個別ページで開きます）</span></a>
+          <a class="hub-link" href="tool-gifmaker.html"><strong>🧩 GIFメーカー</strong><span>図解GIFと、写真から作るGIFが作れます。（個別ページで開きます）</span></a>
         </div>
         <div class="tool-index-item" id="tool-poster">
           <a class="hub-link" href="tool-poster.html"><strong>🎫 応援カード作成機</strong><span>応援カードの画像が作れます。（個別ページで開きます）</span></a>
@@ -430,12 +419,9 @@
         <div class="tool-index-item" id="tool-header">
           <a class="hub-link" href="tool-header.html"><strong>🌐 SNSヘッダー画像メーカー</strong><span>SNSのヘッダー画像が作れます。（個別ページで開きます）</span></a>
         </div>
-        <div class="tool-index-item" id="tool-pcwallpaper">
-          <a class="hub-link" href="tool-pcwallpaper.html"><strong>💻 PC壁紙メーカー</strong><span>パソコン用の壁紙画像が作れます。（個別ページで開きます）</span></a>
-        </div>
 </section>
 </main>
-<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">画像作成機</a>：伝えたい一文を画像にできます。</li><li><a href="tool-copy.html">文案自動生成</a>：SNS投稿の文案のたたき台を作れます。</li><li><a href="tool-sokuto.html">言い分への即答集</a>：定番の言い分への一言と、判定へのリンクをコピーしてその場で使えます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">賛成理由カード</a>：自分の賛成理由をカード画像にできます。</li><li><a href="tool-vote.html">「投票に行く」宣言カード</a>：投票に行く／期日前投票に行く宣言をカード画像にできます（2027年4月11日（予定）入り）。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙</a>／<a href="tool-pcwallpaper.html">PC壁紙</a>：端末用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifkit.html">GIF作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
+<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">文案ツール</a>：投稿文ジェネレーターでSNS投稿の文案が作れ、文面コピペ集も使えます。</li><li><a href="tool-sokuto.html">言い分への即答集</a>：定番の言い分への一言と、判定へのリンクをコピーしてその場で使えます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">メッセージカードメーカー</a>：自分の賛成理由のカードと、「投票に行く」宣言カード（2027年4月11日（予定）入り）が作れます。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙メーカー</a>：スマホ用とPC用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます（GIFは図解と写真の2種類が作れます）。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
@@ -449,6 +435,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
@@ -546,7 +533,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.1</p>
+        <p class="version">バージョン v37.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2904,8 +2891,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3710"></script>
-<script src="enhance.js?v=3710"></script>
+    <script src="seasonal.js?v=3720"></script>
+<script src="enhance.js?v=3720"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>

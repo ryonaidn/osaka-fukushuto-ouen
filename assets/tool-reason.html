@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>「私が賛成な理由」カードメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
-    <meta name="description" content="賛成な理由を入れた画像カードが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+        <title>メッセージカードメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）</title>
+    <meta name="description" content="「私が賛成な理由」カードと「投票に行く」宣言カードが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-reason.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-reason.html" />
-    <meta property="og:title" content="「私が賛成な理由」カードメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
-    <meta property="og:description" content="賛成な理由を入れた画像カードが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
+    <meta property="og:title" content="メッセージカードメーカー｜応援ツール｜大阪副首都構想 応援サイト（非公式）" />
+    <meta property="og:description" content="「私が賛成な理由」カードと「投票に行く」宣言カードが作れます。大阪副首都構想 応援サイト（非公式）の応援ツールです。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-tool-reason.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3710" />
+    <link rel="stylesheet" href="site.css?v=3720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -169,8 +169,65 @@
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
-          <h2>「私が賛成な理由」カードメーカー</h2>
-          <p>賛成な理由を入れた画像カードが作れます。（この道具は、応援ツールの一覧から個別ページに分かれました）</p>
+          <h2>メッセージカードメーカー</h2>
+          <p>「私が賛成な理由」カードと、「投票に行く」宣言カードが作れます。（「投票に行く」宣言カードメーカーは、このページに合併しました）</p>
+        </div>
+        <div class="tool-block reveal" id="tool-vote">
+          <h3>「投票に行く」宣言カードメーカー <span class="new-badge">新着 12/9</span></h3>
+          <p>住民投票（2027年4月11日（予定））へ「投票に行く」「期日前投票に行く」「投票に行きました」「期日前投票に行きました」の宣言カード画像を作れます。文言を選ぶか自由に書けます（名前は任意）。入力内容は端末の中だけで処理されます。カードには、サイト名「大阪副首都構想 応援サイト（非公式）」とURLが必ず入ります。</p>
+          <p class="tool-howto">使い方：①宣言の文言を選ぶか、自分で書く　②色を選ぶ　③カードを保存して投稿する。あわせて、投票日をカレンダーに登録し、<a href="vote.html#vote-how">投票のしかた・期日前投票ガイド</a>も確認してください。</p>
+          <div class="form-row">
+            <label>宣言の文言
+              <select id="vote-card-pattern">
+                <option value="go">私は投票に行きます</option>
+                <option value="early">私は期日前投票に行きます</option>
+                <option value="done">私は投票に行きました</option>
+                <option value="early-done">私は期日前投票に行きました</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>宣言の文字（候補を選ぶと入ります。自由に編集・改行できます）
+              <textarea id="vote-card-free" rows="2" maxlength="80">私は投票に行きます</textarea>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>ひとこと（任意・改行できます）
+              <textarea id="vote-card-message" rows="2" maxlength="80">大阪の未来は、あなたの一票で決まります。</textarea>
+            </label>
+            <label>名前（任意）
+              <input type="text" id="vote-card-name" maxlength="20" placeholder="例：大阪太郎" />
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="color-field">
+              <span class="color-field-label">上の帯の色</span>
+              <div class="color-swatches" id="vote-card-swatches" role="group" aria-label="上の帯の色のプリセット">
+                <button type="button" class="color-swatch" data-color="#00693a" aria-pressed="true"><span class="chip" style="background:#00693a"></span>濃緑</button>
+                <button type="button" class="color-swatch" data-color="#00a550" aria-pressed="false"><span class="chip" style="background:#00a550"></span>緑</button>
+                <button type="button" class="color-swatch" data-color="#1668b4" aria-pressed="false"><span class="chip" style="background:#1668b4"></span>青</button>
+                <button type="button" class="color-swatch" data-color="#dd7a08" aria-pressed="false"><span class="chip" style="background:#dd7a08"></span>オレンジ</button>
+                <button type="button" class="color-swatch" data-color="#d43a2a" aria-pressed="false"><span class="chip" style="background:#d43a2a"></span>赤</button>
+              </div>
+              <label class="color-picker-label">自由に選ぶ
+                <input type="color" id="vote-card-color" value="#00693a" aria-label="上の帯の色を自由に選ぶ" />
+              </label>
+            </div>
+          </div>
+          <canvas id="vote-card-canvas" class="canvas-preview" width="1200" height="630" aria-label="投票に行く宣言カードのプレビュー"></canvas>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="vote-card-download">PNGで保存</button>
+            <button type="button" class="share-btn x x-post" id="vote-card-x-post"><span>Xで投稿する</span></button>
+            <button type="button" class="share-btn ig" id="vote-card-ig-share"><span>Instagramで共有</span></button>
+            <button type="button" class="share-btn tt" id="vote-card-tt-share"><span>TikTok用に共有／保存</span></button>
+          </div>
+          <p class="share-status" id="vote-card-share-status" aria-live="polite"></p>
+          <p class="note-small">※ 投票日は2027年4月11日（予定）です。正式な投票日は今後決まります。期日前投票の期間・場所・時間の詳細は告示後に大阪市選挙管理委員会の発表でご確認ください。</p>
+          <p>次の行動へ：<a href="vote.html#vote-how">投票のしかた・期日前投票ガイドを見る</a>／<a href="tool.html#ouen-checklist">応援チェックリストでカレンダー登録を確認する</a>／<a href="vote.html">住民投票のページを見る</a></p>
+        </div>
+        <div class="hub-links" style="margin: 14px 0 18px;">
+          <a class="hub-link" href="#tool-reason"><strong>「私が賛成な理由」カードメーカー</strong><span>賛成な理由を入れたカードはこちらです。</span></a>
+          <a class="hub-link" href="#tool-vote"><strong>「投票に行く」宣言カードメーカー</strong><span>投票宣言のカードはこちらです。</span></a>
         </div>
 <div class="tool-block reveal" id="tool-reason">
           <h3>「私が賛成な理由」カードメーカー <span class="new-badge">新着 11/30</span></h3>
@@ -291,6 +348,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
@@ -388,7 +446,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.1</p>
+        <p class="version">バージョン v37.2</p>
       </div>
     </footer>
 <script>
@@ -1702,6 +1760,64 @@ draw();
 
 </script>
 <script>
+(function () {
+var patternSel = document.getElementById('vote-card-pattern');
+var freeInput = document.getElementById('vote-card-free');
+var msgInput = document.getElementById('vote-card-message');
+var nameInput = document.getElementById('vote-card-name');
+var canvas = document.getElementById('vote-card-canvas');
+var dl = document.getElementById('vote-card-download');
+var statusEl = document.getElementById('vote-card-share-status');
+if (!patternSel || !canvas || !dl) return;
+var ctx = canvas.getContext('2d');
+var W = 1200, H = 630;
+var bandColor = '#00693a';
+var PATTERNS = { 'go': '私は投票に行きます', 'early': '私は期日前投票に行きます', 'done': '私は投票に行きました', 'early-done': '私は期日前投票に行きました' };
+function linesOf(s, fallback) { var a = String(s || '').split(String.fromCharCode(10)).map(function (x) { return x.trim(); }).filter(function (x) { return x; }); return a.length ? a : [fallback]; }
+function draw() {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = bandColor; ctx.fillRect(0, 0, W, 150);
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 44px "M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+  ctx.fillText('大阪副首都構想 住民投票', W / 2, 75);
+  ctx.fillStyle = '#1d2417';
+  var mainLines = linesOf(freeInput ? freeInput.value : '', PATTERNS[patternSel.value] || '私は投票に行きます');
+  ctx.font = '800 64px "M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+  mainLines.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, W / 2, 235 + i * 76); });
+  ctx.font = '700 40px "Noto Sans JP", sans-serif'; ctx.fillStyle = bandColor;
+  ctx.fillText('投票日：2027年4月11日（予定）', W / 2, 395);
+  ctx.fillStyle = '#333333'; ctx.font = '400 32px "Noto Sans JP", sans-serif';
+  var msgLines = linesOf(msgInput ? msgInput.value : '', '');
+  msgLines.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, W / 2, 455 + i * 42); });
+  var name = nameInput && nameInput.value ? nameInput.value.trim() : '';
+  if (name) { ctx.font = '700 30px "Noto Sans JP", sans-serif'; ctx.fillText(name, W / 2, 545); }
+  ctx.fillStyle = bandColor; ctx.fillRect(0, H - 62, W, 62);
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 24px "Noto Sans JP", sans-serif';
+  ctx.fillText('大阪副首都構想 応援サイト（非公式） https://ryonaidn.github.io/osaka-fukushuto-ouen/', W / 2, H - 31);
+  ctx.textAlign = 'left';
+}
+function downloadCard() {
+  if (canvas.toBlob) { canvas.toBlob(function (b) { if (!b) return; var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'osaka-fukushuto-vote-card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); if (statusEl) statusEl.textContent = '宣言カードの画像を保存しました。'; }); }
+  else { var a2 = document.createElement('a'); a2.href = canvas.toDataURL('image/png'); a2.download = 'osaka-fukushuto-vote-card.png'; a2.click(); }
+}
+patternSel.addEventListener('change', function () { if (freeInput) freeInput.value = PATTERNS[patternSel.value] || ''; draw(); });
+[freeInput, msgInput, nameInput].forEach(function (el) { if (el) el.addEventListener('input', draw); });
+var sw = document.getElementById('vote-card-swatches');
+if (sw) sw.querySelectorAll('.color-swatch').forEach(function (b) { b.addEventListener('click', function () { bandColor = b.getAttribute('data-color'); var ci = document.getElementById('vote-card-color'); if (ci) ci.value = bandColor; sw.querySelectorAll('.color-swatch').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); }); });
+var ci2 = document.getElementById('vote-card-color');
+if (ci2) ci2.addEventListener('input', function () { bandColor = ci2.value; draw(); });
+dl.addEventListener('click', downloadCard);
+function shareText() { return (freeInput ? freeInput.value.trim() : '') + ' ― 住民投票は2027年4月11日（予定）です。大阪副首都構想 応援サイト（非公式） https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool-vote.html'; }
+var xBtn = document.getElementById('vote-card-x-post');
+if (xBtn) xBtn.addEventListener('click', function () { downloadCard(); window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()), '_blank', 'noopener'); });
+var igBtn = document.getElementById('vote-card-ig-share');
+if (igBtn) igBtn.addEventListener('click', function () { downloadCard(); if (statusEl) statusEl.textContent = '画像を保存しました。Instagramの投稿画面で保存した画像を選んでください。'; });
+var ttBtn = document.getElementById('vote-card-tt-share');
+if (ttBtn) ttBtn.addEventListener('click', function () { downloadCard(); if (statusEl) statusEl.textContent = '画像を保存しました。TikTok用に保存した画像をお使いください。'; });
+draw();
+})();
+</script>
+<script>
 
       (function () {
         var btn = document.getElementById('to-top');
@@ -1928,8 +2044,8 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3710"></script>
-<script src="enhance.js?v=3710"></script>
+<script src="seasonal.js?v=3720"></script>
+<script src="enhance.js?v=3720"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>
