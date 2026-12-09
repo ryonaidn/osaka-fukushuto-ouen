@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3790" />
+    <link rel="stylesheet" href="site.css?v=3800" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -51,14 +51,17 @@ html[data-theme="dark"] .mr-fig figcaption { color: #b9cdb4; }
 .mr-date { display: inline-block; font-weight: 800; font-size: 1.05em; color: #0f5132; border: 2px solid #0f5132; border-radius: 999px; padding: 2px 14px; margin-bottom: 8px; background: var(--card, #fff); }
 html[data-theme="dark"] .mr-date { color: #9fd3ae; border-color: #9fd3ae; }
 .mr-step h3 { margin: 2px 0 8px; font-size: 1.12em; }
-.mr-phase { margin: 0; }
-.mr-phase > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12em; color: #0f5132; background: var(--card, #fff); border: 2px solid #0f5132; border-radius: 12px; padding: 10px 16px; margin: 16px 0 18px; }
-.mr-phase:first-child > summary { margin-top: 4px; }
-.mr-phase > summary::-webkit-details-marker { display: none; }
-.mr-phase > summary::after { content: "閉じる ▴"; margin-left: auto; font-size: .78em; font-weight: 700; white-space: nowrap; }
-.mr-phase:not([open]) > summary::after { content: "開く ▾"; }
-html[data-theme="dark"] .mr-phase > summary { color: #9fd3ae; border-color: #9fd3ae; }
-.mr-phase .mr-step:last-child { margin-bottom: 14px; }
+.mr-tabs { display: none; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+html.mr-tabs-on .mr-tabs { display: flex; }
+.mr-tab { font: inherit; font-weight: 700; font-size: .97em; line-height: 1.4; color: #0f5132; background: var(--card, #fff); border: 2px solid #0f5132; border-radius: 999px; padding: 8px 14px; cursor: pointer; flex: 1 1 42%; }
+.mr-tab[aria-selected="true"] { background: #0f5132; color: #fff; }
+html[data-theme="dark"] .mr-tab { color: #9fd3ae; border-color: #9fd3ae; }
+html[data-theme="dark"] .mr-tab[aria-selected="true"] { background: #0f5132; color: #fff; border-color: #0f5132; }
+.mr-panel-title { font-weight: 800; font-size: 1.12em; color: #0f5132; margin: 14px 0 16px; }
+html[data-theme="dark"] .mr-panel-title { color: #9fd3ae; }
+html.mr-tabs-on .mr-panel { display: none; }
+html.mr-tabs-on .mr-panel.mr-active { display: block; }
+.mr-panel .mr-step:last-child { margin-bottom: 14px; }
 .mr-step p, .mr-scene p { line-height: 1.9; }
 .mr-wards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
 .mr-ward { background: var(--card, #fff); border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 16px; line-height: 1.8; }
@@ -302,12 +305,18 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <section id="mirai-timeline">
 <div class="sec-head reveal">
 <h2>年表で見る未来 ― 2027年から、その先へ</h2>
-<p>実現までの段階を、時間の流れに沿って4つのフェーズ（時期のまとまり）と5つのステップで見ていきます。フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。各ステップに、制度の裏付けと想像の部分をバッジで示しています。</p>
+<p>実現までの段階を、時間の流れに沿って4つのフェーズ（時期のまとまり）と5つのステップで見ていきます。上のタブを押すと、その時期の内容に切り替わります。各ステップに、制度の裏付けと想像の部分をバッジで示しています。</p>
+</div>
+<div class="mr-tabs" role="tablist" aria-label="未来年表のフェーズ">
+<button type="button" class="mr-tab" role="tab" id="mr-tab-1" aria-controls="mr-panel-1" aria-selected="true">2027年 住民投票</button>
+<button type="button" class="mr-tab" role="tab" id="mr-tab-2" aria-controls="mr-panel-2" aria-selected="false" tabindex="-1">2027〜2028年 指定申請〜本格始動</button>
+<button type="button" class="mr-tab" role="tab" id="mr-tab-3" aria-controls="mr-panel-3" aria-selected="false" tabindex="-1">2031年 特別区設置</button>
+<button type="button" class="mr-tab" role="tab" id="mr-tab-4" aria-controls="mr-panel-4" aria-selected="false" tabindex="-1">2030年代 その先</button>
 </div>
 <div class="mr-tl">
 
-<details class="mr-phase" open>
-<summary>フェーズ1：2027年 ― 住民投票で未来が決まる</summary>
+<div class="mr-panel" id="mr-panel-1" role="tabpanel" aria-labelledby="mr-tab-1">
+<h3 class="mr-panel-title">フェーズ1：2027年 ― 住民投票で未来が決まる</h3>
 <div class="mr-step">
 <span class="mr-date">2027年4月11日（予定）</span>
 <h3>ステップ1：住民投票で、未来の行き先が決まる</h3>
@@ -321,10 +330,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
-</details>
+</div>
 
-<details class="mr-phase" open>
-<summary>フェーズ2：2027〜2028年 ― 指定申請から、本格始動へ</summary>
+<div class="mr-panel" id="mr-panel-2" role="tabpanel" aria-labelledby="mr-tab-2">
+<h3 class="mr-panel-title">フェーズ2：2027〜2028年 ― 指定申請から、本格始動へ</h3>
 <div class="mr-step">
 <span class="mr-date">2027年 6〜9月</span>
 <h3>ステップ2：副首都の指定を申し出る</h3>
@@ -351,10 +360,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
-</details>
+</div>
 
-<details class="mr-phase" open>
-<summary>フェーズ3：2031年 ― 4つの特別区が始まる</summary>
+<div class="mr-panel" id="mr-panel-3" role="tabpanel" aria-labelledby="mr-tab-3">
+<h3 class="mr-panel-title">フェーズ3：2031年 ― 4つの特別区が始まる</h3>
 <div class="mr-step">
 <span class="mr-date">2031年1月1日</span>
 <h3>ステップ4：4つの特別区が始まる</h3>
@@ -368,10 +377,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
-</details>
+</div>
 
-<details class="mr-phase" open>
-<summary>フェーズ4：2030年代 ― その先の大阪</summary>
+<div class="mr-panel" id="mr-panel-4" role="tabpanel" aria-labelledby="mr-tab-4">
+<h3 class="mr-panel-title">フェーズ4：2030年代 ― その先の大阪</h3>
 <div class="mr-step">
 <span class="mr-date">2030年代〜</span>
 <h3>ステップ5：その先の大阪</h3>
@@ -380,9 +389,36 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <p>特別区が始まってからも、まちは1日で変わるわけではありません。区ごとに選ばれた区長と区議会が、それぞれの地域の課題に向き合い、大阪府は広域の成長戦略や防災の連携を担う。その積み重ねの先に、どんな大阪があるかは、これからの選択次第です。</p>
 <p>お金の面では、大阪府・大阪市自身の財政試算で、特別区案は10年間すべて黒字が続き、累積で8,833億円の黒字になるという結果が出ています（前提によって変わる試算であり、確定した未来ではありません）。数字の出典と前提は「<a href="numbers.html">数字で見る大阪</a>」で確かめられます。</p>
 </div>
-</details>
+</div>
 
 </div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#mirai-timeline .mr-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('#mirai-timeline .mr-panel'));
+  if (tabs.length !== 4 || panels.length !== 4) return;
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach(function (p, j) { p.classList.toggle('mr-active', j === i); });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      if (n !== null) { e.preventDefault(); select(n, true); }
+    });
+  });
+  document.documentElement.classList.add('mr-tabs-on');
+  select(0, false);
+})();
+</script>
 </section>
 
 <section id="merits">
@@ -1048,6 +1084,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.0：「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。4つのフェーズ（2027年 住民投票／2027〜2028年 指定申請〜本格始動／2031年 特別区設置／2030年代 その先）のタブを選ぶと、その時期の内容だけが表示されます。最初に表示されるのは「2027年 住民投票」のタブです。年表以外の節は変更ありません。</li>
                                                                                                 <li>2026年12月10日 ― v37.9：「手続きすごろく」を大きくしました。マスを12から23に増やし（2010年の提唱・2度の住民投票・副首都法の国会での審議・指定の申請と国の審査など、道のりの節目を細かくたどれるようにしました）、止まったマスの内容と対応した「○マス進む／戻る」「一回休み」の効果も付けました。あわせて、同じ端末を回して2〜4人で交代で遊べる複数人プレイ（パス＆プレイ）に対応し、ゴールした順に順位が表示されるようにしました。1人プレイもこれまでどおりできます。</li>
                                                                                                 <li>2026年12月10日 ― v37.8：「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。年表を4つのフェーズ（フェーズ1：2027年 住民投票で未来が決まる／フェーズ2：2027〜2028年 指定申請から本格始動へ／フェーズ3：2031年 4つの特別区が始まる／フェーズ4：2030年代 その先の大阪）に分け、フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。最初はすべて開いた状態で表示され、ステップごとの細かい開閉はありません。年表以外の節（4つの特別区・暮らしの場面・その先の風景など）は、これまでどおり開いた表示のままです。</li>
                                                                                                 <li>2026年12月10日 ― v37.7：インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</li>
@@ -1153,7 +1190,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.9</p>
+        <p class="version">バージョン v38.0</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2431,7 +2468,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=3790"></script>
-<script src="enhance.js?v=3790"></script>
+<script src="seasonal.js?v=3800"></script>
+<script src="enhance.js?v=3800"></script>
 </body>
 </html>
