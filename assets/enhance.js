@@ -1428,7 +1428,7 @@
   var GROUPS = [
     ["\u{1F4DA} 主なページ", [["index.html", "\u{1F3E0} トップ"], ["concept.html", "\u{1F4D8} 構想の中身・ヒストリー"], ["numbers.html", "\u{1F522} 数字で見る大阪"], ["myward.html", "\u{1F4CD} あなたの区"], ["michinori.html", "\u{1F5D3}\u{FE0F} 2031年までの道のり"], ["vote.html", "\u{1F5F3}\u{FE0F} 住民投票"]]],
     ["\u{1F4D6} 読む・聞く・見る", [["blog.html", "\u{270F}\u{FE0F} ブログ"], ["qa.html", "\u{1F4AC} チャット・Q&A"], ["taian.html", "\u{2696}\u{FE0F} うそ？ほんと？判定所"], ["video.html", "\u{1F3AC} 動画・音声"], ["manga.html", "\u{1F5BC}\u{FE0F} マンガ"]]],
-    ["\u{1F50D} 探す・使う", [["search.html", "\u{1F50D} 横断検索"], ["tool.html", "\u{1F4E4} 応援ツール集"], ["contents.html", "\u{1F5C2}\u{FE0F} 全体目次（すべてのページ）"]]]
+    ["\u{1F50D} 探す・使う", [["search.html", "\u{1F50D} 横断検索"], ["tool.html", "\u{1F4E4} 応援ツール集"], ["guide.html", "\u{1F5C2}\u{FE0F} サイトの使い方・全体目次"]]]
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した（全59リンク）。
      v36.4（再設計・Ryo承認）：「全部載せ」を改め、柱ページ15件＋全体目次への入口に

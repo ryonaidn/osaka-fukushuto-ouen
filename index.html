@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3860" />
+    <link rel="stylesheet" href="assets/site.css?v=3870" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -204,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3860';
+          s.src = 'assets/search-index-full.js?v=3870';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -827,7 +827,7 @@
 <li><a href="assets/video.html#video-129">動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/blog.html#blog-198">ブログ第198回「タイムトラベル通信 第1号 ― 過去からの便り、未来への便り」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
-            <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/contents.html">全体目次 →</a></p>
+            <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/guide.html#contents">全体目次 →</a></p>
           </div>
         </div>
       </section>
@@ -1038,11 +1038,11 @@
       </div>
 <div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="index" aria-label="かくれているぐるりん"><img src="assets/gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
 </main>
-<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="assets/tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="assets/tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="assets/taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="assets/contents.html">全体目次（すべてのページ）</a></li><li><a href="assets/tool.html">応援ツール集</a></li><li><a href="index.html">トップページ</a></li></ul></section>
+<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="assets/tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="assets/tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="assets/taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="assets/guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="assets/tool.html">応援ツール集</a></li><li><a href="index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
-        <p class="footer-about">このサイトについて：<a href="assets/reason.html">このサイトを作った理由</a>／<a href="assets/guide.html">使い方ガイド</a></p>
+        <p class="footer-about">このサイトについて：<a href="assets/concept.html#site-about">このサイトを作った理由</a>／<a href="assets/guide.html">使い方ガイド</a></p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
@@ -1051,6 +1051,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
                                                                                                 <li>2026年12月9日 ― v38.4：ポッドキャスト第18回「特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか」（朝6時の回、約10分）を追加しました。</li>
@@ -1163,7 +1164,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.6</p>
+        <p class="version">バージョン v38.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2457,7 +2458,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3860"></script>
-<script src="assets/enhance.js?v=3860"></script>
+<script src="assets/seasonal.js?v=3870"></script>
+<script src="assets/enhance.js?v=3870"></script>
 </body>
 </html>

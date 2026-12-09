@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3860" />
+    <link rel="stylesheet" href="site.css?v=3870" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -54,6 +54,9 @@
     </script>
     <style>
       /* サイトの使い方（v20.60）：ページ内スタイル。色は既存のCSS変数のみ使用 */
+      .toc-group { margin: 0 0 34px; }
+      .toc-group > h2 { font-size: 1.3rem; margin: 0 0 6px; }
+      .toc-group > .toc-lead { color: var(--ink-soft); margin: 0 0 12px; line-height: 1.7; }
       .gd-grid { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 12px 0 6px; }
       @media (min-width: 720px) { .gd-grid { grid-template-columns: 1fr 1fr; } }
       .gd-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; text-decoration: none; color: var(--ink); }
@@ -193,6 +196,7 @@
         <a href="#accessibility">読みやすく・聞きやすく</a>
         <a href="#info-kinds">情報の種類</a>
         <a href="#subscribe">更新を受け取る</a>
+        <a href="#contents">全体目次</a>
       </div>
     </nav>
 
@@ -202,7 +206,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">GUIDE</span>
           <h2>サイトの使い方 ― はじめての方へ</h2>
-          <p>このサイトは、大阪副首都構想（大阪都構想）を応援する<strong>非公式</strong>の応援サイトです。ページがたくさんあるので、「何がどこにあるか」「どう使うか」を、目的別に案内します。迷ったら、このページに戻ってきてください。</p>
+          <p>このサイトは、大阪副首都構想（大阪都構想）を応援する<strong>非公式</strong>の応援サイトです。ページがたくさんあるので、「何がどこにあるか」「どう使うか」を、目的別に案内します。迷ったら、このページに戻ってきてください。全ページの目次も、このページの下部にまとめました。</p>
         </div>
 
         <h3 style="margin-top:24px;">まずここから（おすすめの入口）</h3>
@@ -388,12 +392,122 @@
         <p>このほか、LINE公式アカウント・note・X・YouTubeでも更新をお知らせしています（リンクは<a href="shiryo.html#links">リンク集</a>にあります）。新しい内容は、トップページのテロップと<a href="news.html">ニュース</a>のページ、各ページ末尾の「更新履歴」でも確認できます。</p>
         </section>
 
-</main>
-<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
+<section id="contents">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">INDEX</span>
+          <h2>全体目次 ― どこに何があるか</h2>
+          <p>サイトの全ページを、目的別に1行説明つきで並べています。（全体目次は、この「サイトの使い方」のページに統合しました）</p>
+        </div>
+<div class="toc-group" id="toc-first">
+          <h2>はじめての人へ</h2>
+          <p class="toc-lead">初めての方は、まずこのあたりから。短い順に読める入口を集めました。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="guide.html"><strong>サイトの使い方</strong><span>診断・ラジオ・ポッドキャストなど、サイトの道具と読み方の案内です。</span></a>
+            <a class="hub-link" href="concept.html#site-about"><strong>このサイトを作った理由</strong><span>市民が理解できる場を／誤った情報で判断を誤らないで／未来のために。このサイトを作った3つの理由と、運営についてです。</span></a>
+            <a class="hub-link" href="concept.html"><strong>構想の中身・ヒストリー</strong><span>副首都構想とは何か。制度・区割り・ロードマップの基本を解説します。</span></a>
+            <a class="hub-link" href="video.html"><strong>動画・音声</strong><span>解説動画・ポッドキャスト・ラジオ・音声Q&amp;Aを、1つのページでタブ切り替えで楽しめます。</span></a>
+            <a class="hub-link" href="qa.html"><strong>チャット・Q&A</strong><span>よくある疑問110項目と用語集。チャットでも聞けます。</span></a>
+            <a class="hub-link" href="mayoi.html"><strong>迷っているあなたに知ってほしい12のこと</strong><span>迷っている人に向けて、12の論点を順に確かめるページです。</span></a>
+            <a class="hub-link" href="tool-shindan.html"><strong>あなたの考えチェック</strong><span>賛成か反対か迷っている人のためのボートマッチ式診断です。簡易版（5問）とじっくり版（20問）から選べます。</span></a>
+            
+          </div>
+        </div>
+<div class="toc-group" id="toc-know">
+          <h2>知る</h2>
+          <p class="toc-lead">構想の中身と大阪の今を、くわしく知るためのページです。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="../index.html"><strong>トップ</strong><span>最新情報と、各ページへの入口です。</span></a>
+            <a class="hub-link" href="concept.html"><strong>構想の中身・ヒストリー</strong><span>制度・区割り・ロードマップと、これまでの歩みを解説します。</span></a>
+            <a class="hub-link" href="jisseki.html"><strong>実績と課題</strong><span>府市改革で何が変わり、何が残っているかを整理します。</span></a>
+            <a class="hub-link" href="kawaranai.html"><strong>変わらないこと・わたしの区</strong><span>特別区になっても変わらない、窓口・住所・学校などの案内です。</span></a>
+           
+            <a class="hub-link" href="news.html"><strong>大阪ニュース</strong><span>副首都構想と大阪の動きを、見出しで追えます。</span></a>
+            <a class="hub-link" href="numbers.html"><strong>数字で見る大阪</strong><span>財政試算・コスト・財産の分け方を、出典つきで比べます。</span></a>
+            <a class="hub-link" href="kyotei.html"><strong>協定書案の読み解き</strong><span>特別区設置協定書案の区割り・定数・財政調整を読み解きます。</span></a>
+            <a class="hub-link" href="blog.html"><strong>ブログ</strong><span>財政・暮らし・制度の疑問をやさしく解説する全198記事です。</span></a>
+            <a class="hub-link" href="blog-article.html"><strong>ブログ記事（専用ページ）</strong><span>記事1本だけを表示するページ。ブログの目次・検索・共有リンクから移動します。</span></a>
+            <a class="hub-link" href="qa-article.html"><strong>Q&A記事（専用ページ）</strong><span>Q&Aの項目1つだけを表示するページ。Q&Aの目次・検索・共有リンクから移動します。</span></a>
+            <a class="hub-link" href="claim-article.html"><strong>判定所（専用ページ）</strong><span>判定所の主張1件だけを表示するページ。判定所の目次・検索・共有リンクから移動します。</span></a>
+            <a class="hub-link" href="glossary-article.html"><strong>用語集（専用ページ）</strong><span>用語1つだけを表示するページ。用語集の目次・検索・共有リンクから移動します。</span></a>
+            <a class="hub-link" href="ward-article.html"><strong>区ごとの専用ページ</strong><span>24行政区ごとに、その区が入る特別区・本庁舎・住所の変わり方を示すページ。「あなたの区」や検索から移動します。</span></a>
+            <a class="hub-link" href="myward.html"><strong>あなたの区</strong><span>24行政区ごとに、どの特別区になるかと未来カルテを示します。区ごとの専用ページもあります。</span></a>
+            <a class="hub-link" href="ichinichi.html"><strong>特別区の1日</strong><span>特別区になったら、1日の暮らしがどう変わるかを描きます。</span></a>
+            <a class="hub-link" href="shindan.html"><strong>関心別診断</strong><span>気になることから、おすすめの解説ページへ案内します。</span></a>
+            <a class="hub-link" href="hikaku.html"><strong>比べてみる</strong><span>特別区と今のままを、税金・窓口・福祉など6テーマで比べます。</span></a>
+            <a class="hub-link" href="kaigai.html"><strong>世界の副首都・行政首都</strong><span>首都機能を分けた海外の4都市（世宗・ボン・プトラジャヤ・キャンベラ）を、出典つきで比べます。</span></a>
+            <a class="hub-link" href="tracker.html"><strong>まちの変化トラッカー</strong><span>なにわ筋線・大阪IR・うめきた2期など、大阪の大型プロジェクトの進み具合を公式発表で追います。</span></a>
+            <a class="hub-link" href="michinori.html"><strong>2031年までの道のり</strong><span>住民投票から特別区設置までの年表です。</span></a>  <a class="hub-link" href="story.html"><strong>あなたが決める大阪（分岐ストーリー）</strong><span>知事・市長の立場で選択肢を選んで進むゲームブック形式の読み物です。各選択の後に論点の解説（出典つき）が読め、エンディングは複数あります。</span></a> <a class="hub-link" href="mirai.html"><strong>未来の大阪</strong><span>都構想と副首都構想が実現した先の大阪を、年表と場面のイラストで見渡す想像の未来像のページです。副首都ビジョンと「2031年の大阪」の内容もこのページに統合しました。制度として決まっていること・計画と、想像の描写はバッジで区別しています。</span></a> <a class="hub-link" href="blog-article.html?no=198"><strong>タイムトラベル通信</strong><span>過去の事実と未来の計画を行き来する特集です。第1号を発行しました。</span></a> <a class="hub-link" href="shiryo.html#pubcomment"><strong>パブリックコメントの歴史</strong><span>副首都・特別区について行政が行った意見公募を、公式資料で確認できた4回分、出典つきで時系列にまとめました。</span></a> <a class="hub-link" href="shiryo.html"><strong>資料室</strong><span>国・大阪府・大阪市が公表した公式資料と議事録を、種別（公式資料／議事録・発言／政党公表物）つきで並べた置き場です。コアファクトと公式文書の抜き書きは全文が読めます。</span></a>
+             
+            
+            <a class="hub-link" href="podcast-article.html"><strong>ポッドキャストの回（専用ページ）</strong><span>ポッドキャストの回1つだけを表示するページ。ポッドキャストの目次から移動します。</span></a>
+            <a class="hub-link" href="search.html"><strong>横断検索</strong><span>Q&A・判定所・ブログ・用語集をまとめて探せます。</span></a>
+            <a class="hub-link" href="guide.html#contents"><strong>サイトの使い方・全体目次</strong><span>このページです。使い方の案内と、全ページの目次をまとめています。</span></a>
+            <a class="hub-link" href="moshi.html"><strong>もし、維新がいなかったら</strong><span>事実をもとにした仮定シナリオ（天王寺公園編）です。</span></a>
+            <a class="hub-link" href="moshi2.html"><strong>もし、維新がいなかったら 第2弾</strong><span>仮定シナリオの第2弾（うめきた編）です。</span></a>
+            
+          </div>
+        </div>
+<div class="toc-group" id="toc-qa">
+          <h2>疑問に答える</h2>
+          <p class="toc-lead">「ほんまに大丈夫なん？」に、資料と数字で答えるページです。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="qa.html"><strong>チャット・Q&A</strong><span>よくある疑問110項目と用語集（40語）です。各項目には専用ページがあります。</span></a>
+            <a class="hub-link" href="taian.html"><strong>うそ？ほんと？判定所</strong><span>広まる主張60件を、一次資料で1件ずつ確かめます。各件に専用ページがあります。</span></a>
+            <a class="hub-link" href="taian.html"><strong>論点マップ</strong><span>反対側の主張と答えを、テーマ別に一覧できます。</span></a>
+          </div>
+        </div>
+<div class="toc-group" id="toc-fun">
+          <h2>楽しむ</h2>
+          <p class="toc-lead">マンガとクイズで、楽しく分かるページです。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="manga.html"><strong>マンガ（4コマ・長編）</strong><span>あかりとしおりの4コマ、全235話です。</span></a>
+            
+            <a class="hub-link" href="quiz.html"><strong>クイズ</strong><span>都構想・特別区・住民投票の知識チェック40問です。</span></a>
+            <a class="hub-link" href="breakroom.html"><strong>休憩室</strong><span>大阪観光ガイド・神社お寺めぐりと日常マンガの置き場です。</span></a>
+          </div>
+        </div>
+<div class="toc-group" id="toc-join">
+          <h2>参加する・広める</h2>
+          <p class="toc-lead">投票の準備と、周りに広めるための道具です。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="vote.html"><strong>住民投票</strong><span>2027年4月11日（予定）の住民投票の案内と、賛成の理由です。</span></a>
+            <a class="hub-link" href="tool.html"><strong>応援ツール・シェア</strong><span>応援カード・画像作成・カウントダウンなどの道具集です。</span></a>
+            <a class="hub-link" href="tool-flyer.html"><strong>チラシ作成機</strong><span>A4・1枚のチラシが作れます。テンプレートと写真背景が選べます。</span></a>
+            <a class="hub-link" href="tool-poster.html"><strong>応援カード作成機</strong><span>応援カードの画像が作れます。</span></a>
+            <a class="hub-link" href="tool-reason.html"><strong>メッセージカードメーカー</strong><span>賛成理由カードと「投票に行く」宣言カードが作れます。</span></a>
+            <a class="hub-link" href="tool-checker.html"><strong>暮らしチェッカー</strong><span>暮らしがどう変わるかと、投票できるかをチェックできます。</span></a>
+            <a class="hub-link" href="tool-gen.html"><strong>文案ツール</strong><span>投稿文ジェネレーターと文面コピペ集が使えます。</span></a>
+            <a class="hub-link" href="tool-sokuto.html"><strong>言い分への即答集</strong><span>定番の言い分に、その場で返せる一言と、くわしい判定へのリンク集です。</span></a>
+            <a class="hub-link" href="tool-cdimg.html"><strong>「あと○日」カウントダウン画像メーカー</strong><span>投票まで「あと○日」の画像が作れます。</span></a>
+            <a class="hub-link" href="tool-qacard.html"><strong>Q&A画像カード</strong><span>Q&Aを画像カードにして、そのまま広められます。</span></a>
+            <a class="hub-link" href="tool-frame.html"><strong>輪っかフレームメーカー</strong><span>写真に、ぐるりんの輪っかフレームを付けて保存できます。</span></a>
+            <a class="hub-link" href="tool-header.html"><strong>SNSヘッダー画像メーカー</strong><span>SNSのヘッダー画像が作れます。</span></a>
+            <a class="hub-link" href="tool-wallpaper.html"><strong>壁紙メーカー</strong><span>スマホ用とPC用の壁紙画像が作れます。</span></a>
+            <a class="hub-link" href="tool-gifmaker.html"><strong>GIFメーカー</strong><span>図解GIFと、写真から作るGIFが作れます。</span></a>
+            
+            
+            <a class="hub-link" href="memo.html"><strong>わたしの投票メモ</strong><span>お気に入りQ&Aと自分の区の情報を、端末に保存できます。</span></a>
+            <a class="hub-link" href="flyer-maker.html"><strong>チラシ作成機</strong><span>テンプレートでA4チラシを作れます。</span></a>
+            <a class="hub-link" href="stamp-maker.html"><strong>ぐるりんスタンプメーカー</strong><span>LINEスタンプ風の透過PNG（正方形）を作れます。</span></a>
+          </div>
+        </div>
+<div class="toc-group" id="toc-lib">
+          <h2>ライブラリ・保管庫</h2>
+          <p class="toc-lead">素材と記録の置き場です。</p>
+          <div class="hub-links">
+            <a class="hub-link" href="library.html"><strong>保管庫</strong><span>地図・イラスト・ポスターなど素材の一覧です。</span></a>
+            <a class="hub-link" href="gif.html"><strong>図解GIF置き場</strong><span>仕組みを動く図で解説する図解GIF、全87点です。</span></a>
+            <a class="hub-link" href="kaiken.html"><strong>記者会見まとめ</strong><span>知事・市長の記者会見の発言を、日付ごとに整理しています。</span></a>
+            <a class="hub-link" href="flyer-print.html"><strong>印刷用チラシ（A4）</strong><span>要点を1枚にまとめた、印刷用チラシです。</span></a>
+          </div>
+        </div>
+      </section>
+      </main>
+<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
-        <p class="footer-about">このサイトについて：<a href="reason.html">このサイトを作った理由</a>／<a href="guide.html">使い方ガイド</a></p>
+        <p class="footer-about">このサイトについて：<a href="concept.html#site-about">このサイトを作った理由</a>／<a href="guide.html">使い方ガイド</a></p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
         <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
@@ -402,6 +516,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.1：4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</li>
@@ -511,7 +626,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.6</p>
+        <p class="version">バージョン v38.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -590,7 +705,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3860"></script>
-<script src="enhance.js?v=3860"></script>
+<script src="seasonal.js?v=3870"></script>
+<script src="enhance.js?v=3870"></script>
 </body>
 </html>
