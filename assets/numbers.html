@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3250" />
+    <link rel="stylesheet" href="site.css?v=3260" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -55,6 +55,17 @@
 :where(html[data-theme="dark"]) .ncard { border-top-color: #15803d; }
 :where(html[data-theme="dark"]) .kflow-step { border-left-color: #15803d; }
     
+
+    /* グラフ（v32.6・案F）：インラインSVGの手組み。色はサイトの紙色＋深緑に合わせる */
+    .chart-fig { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 10px; }
+    .chart-fig svg { width: 100%; height: auto; display: block; }
+    .chart-fig figcaption { font-size: .86rem; line-height: 1.7; color: var(--muted, #5a625e); margin-top: 8px; }
+    .chart-fig .cv { fill: var(--ink, #1d2417); font-size: 12px; font-weight: 700; }
+    .chart-fig .cm { fill: var(--muted, #5a625e); font-size: 11px; }
+    .chart-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+    .chart-table-wrap .myward-table th { white-space: normal; }
+    .chart-fig .grid { stroke: var(--line, #d8dccf); stroke-width: 1; }
+    .chart-fig .zero { stroke: var(--muted, #5a625e); stroke-width: 1.4; }
     /* 情報の種類ラベル（試験導入 v24.80） */
     .kind-legend { border: 1px solid #cfd8cf; background: #f6f8f3; border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: .92em; }
     .kind-legend p { margin: 0; }
@@ -458,6 +469,7 @@
           <li>初期コスト624億円の内訳は、システム改修561億円・庁舎改修48億円などが主なものです。</li>
           <li>※ 2020年案の初期コストは1,340億円でした。今回の案の624億円とは別の数字なので、混同にご注意ください。</li>
         </ul>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 168" role="img" aria-label="設置の初期コスト624億円の内訳グラフ（システム改修561億円、庁舎改修48億円、その他15億円）"><line class="grid" x1="118" y1="6" x2="118" y2="144"/><text class="cm" x="118" y="162" text-anchor="middle">0億円</text><line class="grid" x1="388" y1="6" x2="388" y2="144"/><text class="cm" x="388" y="162" text-anchor="middle">300億円</text><line class="grid" x1="658" y1="6" x2="658" y2="144"/><text class="cm" x="658" y="162" text-anchor="middle">600億円</text><text class="cv" x="110" y="32" text-anchor="end">システム改修</text><rect x="118" y="14" width="505" height="24" fill="#00693a"/><text class="cv" x="631" y="32">561億円</text><text class="cv" x="110" y="74" text-anchor="end">庁舎改修</text><rect x="118" y="56" width="43" height="24" fill="#5d8a3c"/><text class="cv" x="169" y="74">48億円</text><text class="cv" x="110" y="116" text-anchor="end">その他</text><rect x="118" y="98" width="14" height="24" fill="#8a6d3b"/><text class="cv" x="140" y="116">15億円</text></svg><figcaption>グラフ：設置の初期コスト624億円の内訳（単位：億円、ゼロ起点）。本文に載っている内訳（システム改修561億円・庁舎改修48億円）をグラフにしたもので、「その他」は合計624億円との差し引きです。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
         <p class="num-src reveal">出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</p>
 </section>
 <section id="numbers-shisan">
@@ -489,6 +501,7 @@
           <tr><th>令和22年度</th><td>837</td><td>▲193</td></tr>
         </table>
         <p class="map-source"><span class="kind-chip k-yosoku">試算・予測</span>単位は億円。特別区の数字は、設置コストや組織体制の影響まで入れた「収支差」です。市存続ケースでマイナスになった分は、貯めてきた財源（活用可能財源）を取り崩して埋める想定で、その額が「財源対策」の必要額です。特別区の4区はいずれも全年度黒字の試算です（令和13年度は、淀川区116億円・北区196億円・中央区167億円・天王寺区202億円）。</p>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 372" role="img" aria-label="財政試算の年度推移グラフ（公式試算、令和13年度から令和22年度。特別区ケースは全年度黒字、市存続ケースは令和18年度からマイナス）"><line class="grid" x1="46" y1="274.2" x2="752" y2="274.2"/><text class="cm" x="40" y="278.2" text-anchor="end">-200</text><line class="zero" x1="46" y1="230.5" x2="752" y2="230.5"/><text class="cm" x="40" y="234.5" text-anchor="end">0</text><line class="grid" x1="46" y1="143.2" x2="752" y2="143.2"/><text class="cm" x="40" y="147.2" text-anchor="end">400</text><line class="grid" x1="46" y1="55.8" x2="752" y2="55.8"/><text class="cm" x="40" y="59.8" text-anchor="end">800</text><text class="cm" x="40" y="20" text-anchor="end">億円</text><rect x="55.3" y="81.8" width="24" height="148.7" fill="#00693a"/><text class="cv" x="67.3" y="76.8" text-anchor="middle">681</text><rect x="83.3" y="128.1" width="24" height="102.4" fill="#8a6d3b"/><text class="cv" x="95.3" y="123.1" text-anchor="middle">469</text><text class="cm" x="81.3" y="320.0" text-anchor="middle">令和13</text><rect x="125.9" y="104.1" width="24" height="126.4" fill="#00693a"/><text class="cv" x="137.9" y="99.1" text-anchor="middle">579</text><rect x="153.9" y="161.3" width="24" height="69.2" fill="#8a6d3b"/><text class="cv" x="165.9" y="156.3" text-anchor="middle">317</text><text class="cm" x="151.9" y="320.0" text-anchor="middle">令和14</text><rect x="196.5" y="109.5" width="24" height="121.0" fill="#00693a"/><text class="cv" x="208.5" y="104.5" text-anchor="middle">554</text><rect x="224.5" y="181.4" width="24" height="49.1" fill="#8a6d3b"/><text class="cv" x="236.5" y="176.4" text-anchor="middle">225</text><text class="cm" x="222.5" y="320.0" text-anchor="middle">令和15</text><rect x="267.1" y="117.6" width="24" height="112.9" fill="#00693a"/><text class="cv" x="279.1" y="112.6" text-anchor="middle">517</text><rect x="295.1" y="203.6" width="24" height="26.9" fill="#8a6d3b"/><text class="cv" x="307.1" y="198.6" text-anchor="middle">123</text><text class="cm" x="293.1" y="320.0" text-anchor="middle">令和16</text><rect x="337.7" y="114.6" width="24" height="115.9" fill="#00693a"/><text class="cv" x="349.7" y="109.6" text-anchor="middle">531</text><rect x="365.7" y="222.2" width="24" height="8.3" fill="#8a6d3b"/><text class="cv" x="377.7" y="217.2" text-anchor="middle">38</text><text class="cm" x="363.7" y="320.0" text-anchor="middle">令和17</text><rect x="408.3" y="119.6" width="24" height="110.9" fill="#00693a"/><text class="cv" x="420.3" y="114.6" text-anchor="middle">508</text><rect x="436.3" y="230.5" width="24" height="9.2" fill="#a33b32"/><text class="cv" x="448.3" y="254.7" text-anchor="middle">▲42</text><text class="cm" x="434.3" y="320.0" text-anchor="middle">令和18</text><rect x="478.9" y="119.4" width="24" height="111.1" fill="#00693a"/><text class="cv" x="490.9" y="114.4" text-anchor="middle">509</text><rect x="506.9" y="230.5" width="24" height="29.3" fill="#a33b32"/><text class="cv" x="518.9" y="274.8" text-anchor="middle">▲134</text><text class="cm" x="504.9" y="320.0" text-anchor="middle">令和19</text><rect x="549.5" y="95.6" width="24" height="134.9" fill="#00693a"/><text class="cv" x="561.5" y="90.6" text-anchor="middle">618</text><rect x="577.5" y="230.5" width="24" height="34.1" fill="#a33b32"/><text class="cv" x="589.5" y="279.6" text-anchor="middle">▲156</text><text class="cm" x="575.5" y="320.0" text-anchor="middle">令和20</text><rect x="620.1" y="72.0" width="24" height="158.5" fill="#00693a"/><text class="cv" x="632.1" y="67.0" text-anchor="middle">726</text><rect x="648.1" y="230.5" width="24" height="35.4" fill="#a33b32"/><text class="cv" x="660.1" y="280.9" text-anchor="middle">▲162</text><text class="cm" x="646.1" y="320.0" text-anchor="middle">令和21</text><rect x="690.7" y="47.8" width="24" height="182.7" fill="#00693a"/><text class="cv" x="702.7" y="42.8" text-anchor="middle">837</text><rect x="718.7" y="230.5" width="24" height="42.1" fill="#a33b32"/><text class="cv" x="730.7" y="287.6" text-anchor="middle">▲193</text><text class="cm" x="716.7" y="320.0" text-anchor="middle">令和22</text><rect x="430" y="6" width="12" height="12" fill="#00693a"/><text class="cv" x="447" y="16">特別区を設置した場合</text><rect x="598" y="6" width="12" height="12" fill="#8a6d3b"/><text class="cv" x="615" y="16">市を存続させた場合</text></svg><figcaption><span class="kind-chip k-yosoku">試算・予測</span>グラフ：財政試算（公式試算）の年度推移（単位：億円、ゼロ起点。マイナスの年度は赤色で示しています）。上の表と同じ数字をグラフにしたもので、新しい数字は足していません。実績ではなく、一定の前提のもとでの試算です。出典：第14回「副首都・大阪にふさわしい大都市制度協議会」（2026年11月17日）資料1「財政シミュレーション（一般財源ベース）」（副首都推進局）。試算の期間は令和13〜22年度の10年間です。</figcaption></figure>
         <ul class="point-list reveal">
           <li><strong>試算の目的</strong>：この試算は、特別区に移っても各特別区の財政運営が成り立つかを確認するための参考資料です。府市自身も「一定の前提のもとに行った粗い試算であり、相当の幅をもって見る必要がある」と資料に書いています。</li>
           <li><strong>前提の違い（1）成長率</strong>：特別区ケースは内閣府の見通しの「成長戦略実現ケース②」（税収は名目成長率3%程度に連動）、市存続ケースは「現状投影ケース」（同2%台程度）を使っています。内閣府の見通しは3ケースあり、特別区ケースで使ったのは最も高いものではなく真ん中のケースで、「固く見積もるため」と協議会で説明されています。</li>
@@ -583,6 +596,8 @@
           <div class="ncard"><h3>中央区</h3><p class="ncard-big">約68万人</p><p>今の中央区・西区・港区・大正区・浪速区・住之江区・西成区の区域<br />議員定数 18人／職員 約3,300人</p></div>
           <div class="ncard"><h3>天王寺区</h3><p class="ncard-big">約89万人</p><p>今の天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の区域<br />議員定数 22人／職員 約4,000人</p></div>
         </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 216" role="img" aria-label="4つの特別区の人口比較グラフ（淀川区約53万人、北区約71万人、中央区約68万人、天王寺区約89万人）"><line class="grid" x1="118" y1="6" x2="118" y2="192"/><text class="cm" x="118" y="210" text-anchor="middle">0万人</text><line class="grid" x1="388" y1="6" x2="388" y2="192"/><text class="cm" x="388" y="210" text-anchor="middle">50万人</text><line class="grid" x1="658" y1="6" x2="658" y2="192"/><text class="cm" x="658" y="210" text-anchor="middle">100万人</text><text class="cv" x="110" y="33" text-anchor="end">淀川区（特別区）</text><rect x="118" y="14" width="286" height="26" fill="#5d8a3c"/><text class="cv" x="412" y="33">約53万人</text><text class="cv" x="110" y="79" text-anchor="end">北区（特別区）</text><rect x="118" y="60" width="383" height="26" fill="#2e7d4f"/><text class="cv" x="509" y="79">約71万人</text><text class="cv" x="110" y="125" text-anchor="end">中央区（特別区）</text><rect x="118" y="106" width="367" height="26" fill="#c65a12"/><text class="cv" x="493" y="125">約68万人</text><text class="cv" x="110" y="171" text-anchor="end">天王寺区（特別区）</text><rect x="118" y="152" width="481" height="26" fill="#a8840c"/><text class="cv" x="607" y="171">約89万人</text></svg><figcaption>グラフ：4つの特別区の人口の比較（単位：万人、ゼロ起点）。上のカードと同じ数字をグラフにしたもので、新しい数字は足していません。人口は区割りにもとづく目安です。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="4つの特別区の人口・議員定数・職員数"><tr><th>特別区</th><th>人口（目安）</th><th>議員定数</th><th>職員（目安）</th></tr><tr><th>淀川区</th><td>約53万人</td><td>13人</td><td>約2,400人</td></tr><tr><th>北区</th><td>約71万人</td><td>17人</td><td>約3,100人</td></tr><tr><th>中央区</th><td>約68万人</td><td>18人</td><td>約3,300人</td></tr><tr><th>天王寺区</th><td>約89万人</td><td>22人</td><td>約4,000人</td></tr></table></div>
         <ul class="point-list reveal">
           <li>議員定数は4区合計で70人です。区長と区議会議員は、それぞれの区の住民が選挙で選びます。</li>
           <li>職員は4区あわせて約12,800人（目安）です。住民に身近な仕事をする職員は特別区へ、広域の仕事をする職員は大阪府へ、という振り分けが基本です。</li>
@@ -614,6 +629,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.6：「数字で見る大阪」に、公式データだけのグラフを3点追加しました。財政試算（公式試算）の年度推移、設置の初期コスト624億円の内訳、4つの特別区の人口の比較で、いずれもこのページに載せている出典つきの数字だけをグラフにしたもので、新しい数字は足していません。棒グラフはゼロ起点にし、もとの表や数字のテキストも併記しています。</li>
                                                                                                 <li>2026年12月9日 ― v32.5：判定所に特集「逆張りベスト10」を追加しました。全58件の中から、通説や思い込みに対して数字や制度を確かめると逆だった10件を、10位から1位の順に並べ、各判定の専用ページへリンクしました。判定の文言そのものは変えていません。</li>
                                                                                                 <li>2026年12月9日 ― v32.4：アプリとして使う仕組み（PWA）を強化しました。主なページと共通のファイルを端末へ先に保存しておき、通信が切れても読めるようにしたほか、オフラインのときに案内ページを表示するようにしました。新しい版の準備ができたときは、画面下の通知から、自分のタイミングで更新できます。</li>
                                                                                                 <li>2026年12月9日 ― v32.3：トップページに「目的別の入り口」を追加しました。「まず全体像を知りたい」「暮らしへの影響を知りたい」「お金のことを知りたい」「反対意見への答えを見たい」「投票について知りたい」「子どもと一緒に学びたい」の6つの目的から、既存の解説ページ・道具へ進める、関心別の近道です。</li>
@@ -1005,7 +1021,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.5</p>
+        <p class="version">バージョン v32.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2348,8 +2364,8 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3250"></script>
-<script src="enhance.js?v=3250"></script>
+<script src="seasonal.js?v=3260"></script>
+<script src="enhance.js?v=3260"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {
