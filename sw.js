@@ -1,16 +1,66 @@
-/* 大阪副首都構想 応援サイト（非公式）サービスワーカー（v30.10で導入）
+/* 大阪副首都構想 応援サイト（非公式）サービスワーカー
+   v30.10で導入、v32.4で強化（プリキャッシュ／更新通知／オフラインページ）。
    方針：日々更新されるサイトなので、HTMLはネットワーク優先（オンライン時は常に最新、
-   オフライン時のみ最後に見たページを出す）。画像・CSS・JS・音声などの静的ファイルは
+   オフライン時のみキャッシュを出す）。画像・CSS・JSなどの静的ファイルは
    キャッシュ優先＋裏側で更新（stale-while-revalidate）。?v= の版数管理とは衝突しない
-   （URLごとに別キャッシュになるため、新版数は新しいURLとして取得される）。 */
-var CACHE = 'fukushuto-pwa-v1';
+   （URLごとに別キャッシュになるため、新版数は新しいURLとして取得される）。
+   v32.4の追加点：
+   - インストール時に主要ページと基幹アセットをプリキャッシュする（オフライン時の
+     フォールバック専用。オンライン時の表示は従来どおりネットワーク優先で鮮度を保つ）。
+     1件の失敗で install 全体が失敗しないよう、URLごとに失敗を握りつぶす。
+   - 新しいSWは自動で有効化せず待機させる。ページ側の通知バナーで利用者が
+     「更新する」を押したときだけ、メッセージ（SKIP_WAITING）で有効化する。
+   - オフラインで未キャッシュのページを開いたら offline.html を出す。 */
+var CACHE = 'fukushuto-pwa-v32.4';
+
+/* プリキャッシュ対象（すべて実在ファイルのみ。HTMLはオフライン時のフォールバック用） */
+var PRECACHE_URLS = [
+  './',
+  './index.html',
+  './offline.html',
+  './manifest.webmanifest',
+  './assets/site.css?v=3240',
+  './assets/enhance.js?v=3240',
+  './assets/seasonal.js?v=3240',
+  './assets/favicon-192.png',
+  './assets/icon-512.png',
+  './assets/apple-touch-icon.png',
+  './assets/gururin-mini.png',
+  './assets/concept.html',
+  './assets/guide.html',
+  './assets/contents.html',
+  './assets/qa.html',
+  './assets/vote.html',
+  './assets/numbers.html',
+  './assets/vision.html',
+  './assets/jisseki.html',
+  './assets/kawaranai.html',
+  './assets/blog.html',
+  './assets/podcast.html',
+  './assets/news.html',
+  './assets/gururin-chat.html',
+  './assets/search.html',
+  './assets/info.html'
+];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(['./', './index.html']);
-    }).then(function () { return self.skipWaiting(); })
+      /* cache.addAll は1件でも失敗すると全体が失敗するため、個別に add して失敗を握りつぶす */
+      return Promise.all(PRECACHE_URLS.map(function (url) {
+        return cache.add(url).catch(function () { return null; });
+      }));
+    })
+    /* ここでは skipWaiting しない：更新時は待機させ、ページ側の通知から有効化する。
+       初回インストール時は、既存の有効なSWが無いためそのまま有効化される。 */
   );
+});
+
+/* ページ側の「更新する」操作でだけ待機中のSWを有効化する */
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', function (event) {
@@ -34,15 +84,18 @@ self.addEventListener('fetch', function (event) {
 
   var isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (isHTML) {
-    // ネットワーク優先：取れたらキャッシュも更新。ダメならキャッシュ→トップの順で出す。
+    // ネットワーク優先：取れたらキャッシュも更新。ダメならキャッシュ→オフラインページ→トップの順で出す。
     event.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
         return res;
       }).catch(function () {
-        return caches.match(req).then(function (hit) {
-          return hit || caches.match('./index.html');
+        return caches.match(req, { ignoreSearch: false }).then(function (hit) {
+          if (hit) return hit;
+          return caches.match('./offline.html').then(function (off) {
+            return off || caches.match('./index.html');
+          });
         });
       })
     );

@@ -372,11 +372,72 @@
      フッターの「このページを広める」は seasonal.js 側の共通実装（.page-share-sec）に一本化したため、
      ここでは注入しない（二重表示の防止。v27.30で一本化） */
 
-  /* ---------------- 8) Service Worker 登録 ---------------- */
+  /* ---------------- 8) Service Worker 登録＋更新通知 ----------------
+     登録はこのモジュールに一本化する（モジュール27はインストール案内のみ）。
+     v32.4：新しいSWが待機状態になったら、画面の下に控えめな通知バーを出し、
+     利用者が「更新する」を押したときだけ待機中のSWへ SKIP_WAITING を送って
+     有効化し、controllerchange で1回だけ再読み込みする。自動で勝手に
+     再読み込みはしない。閉じるボタンで通知を消すこともできる。 */
+  var swReloading = false;
+  var swUpdateRequested = false;
+  var swWaitingWorker = null;
+  function showSwUpdateBar() {
+    if (document.getElementById('sw-update-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'sw-update-bar';
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;' +
+      'max-width:560px;margin:0 auto;background:#0f5132;color:#fdfcf8;border-radius:12px;' +
+      'padding:12px 16px;box-shadow:0 4px 18px rgba(0,0,0,.28);display:flex;' +
+      'align-items:center;gap:10px;flex-wrap:wrap;font-size:.95rem;line-height:1.5;';
+    var msg = document.createElement('span');
+    msg.textContent = '新しい版が用意できました。';
+    msg.style.cssText = 'flex:1 1 auto;min-width:180px;';
+    var upd = document.createElement('button');
+    upd.type = 'button';
+    upd.textContent = 'タップで更新';
+    upd.style.cssText = 'background:#fdfcf8;color:#0f5132;border:none;border-radius:999px;' +
+      'padding:9px 18px;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px;';
+    upd.addEventListener('click', function () {
+      swUpdateRequested = true;
+      if (swWaitingWorker) swWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    });
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '閉じる';
+    close.setAttribute('aria-label', '更新の通知を閉じる');
+    close.style.cssText = 'background:transparent;color:#fdfcf8;border:1px solid #fdfcf8;' +
+      'border-radius:999px;padding:9px 14px;font-size:.9rem;cursor:pointer;min-height:44px;';
+    close.addEventListener('click', function () { bar.remove(); });
+    bar.appendChild(msg);
+    bar.appendChild(upd);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
   function initSw() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      /* 再読み込みは「更新する」を押したときだけ（初回登録時の claim では再読み込みしない） */
+      if (!swUpdateRequested || swReloading) return;
+      swReloading = true;
+      location.reload();
+    });
     navigator.serviceWorker.register(rootBase + 'sw.js').then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        swWaitingWorker = reg.waiting;
+        showSwUpdateBar();
+      }
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            swWaitingWorker = reg.waiting || nw;
+            showSwUpdateBar();
+          }
+        });
+      });
       reg.update();
       setInterval(function () { reg.update(); }, 30 * 60 * 1000);
     }).catch(function () {});

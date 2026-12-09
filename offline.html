@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>オフラインです｜大阪副首都構想 応援サイト（非公式）</title>
+    <meta name="description" content="通信がつながっていないときに表示されるページです。接続が戻ったら再読み込みしてください。" />
+    <link rel="stylesheet" href="assets/site.css?v=3240" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f5132" />
+    <style>
+      /* オフラインページ専用（v32.4）：site.css が読めない状況でも崩れないよう、
+         基幹の見た目はこのページ内に持つ。色は紙色＋深緑のサイト共通言語に合わせる。 */
+      .off-wrap { max-width: 680px; margin: 0 auto; padding: 24px 18px 40px; }
+      .off-card { background: #ffffff; border: 1px solid #d8ddd2; border-radius: 14px; padding: 26px 22px; margin-top: 18px; }
+      .off-card h1 { font-size: 1.35rem; line-height: 1.5; margin: 0 0 10px; color: #0f5132; }
+      .off-card p { line-height: 1.8; margin: 0 0 12px; }
+      .off-reload { display: inline-block; background: #0f5132; color: #fdfcf8; border: none; border-radius: 999px; padding: 12px 26px; font-size: 1rem; font-weight: 700; cursor: pointer; margin: 6px 0 4px; }
+      .off-links { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+      .off-links a { display: block; border: 1px solid #d8ddd2; border-radius: 10px; padding: 11px 14px; text-decoration: none; color: #0f5132; font-weight: 700; background: #fdfcf8; }
+      .off-links span { display: block; font-weight: 400; color: #4a5548; font-size: .9rem; margin-top: 2px; }
+      .off-note { font-size: .9rem; color: #4a5548; }
+    </style>
+</head>
+<body style="background:#fdfcf8;">
+
+    <!-- 非公式の明記（上部） -->
+    <div class="notice-bar">
+      <div class="wrap">
+        <span>このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</span>
+      </div>
+    </div>
+
+    <main class="off-wrap">
+      <div class="off-card">
+        <h1>いま、通信がつながっていません</h1>
+        <p>大阪副首都構想 応援サイト（非公式）を開こうとしましたが、オフラインのため、このページを表示しています。電波の届く場所へ移動するなどして、接続が戻ったら再読み込みしてください。</p>
+        <button class="off-reload" type="button" onclick="location.reload()">再読み込みする</button>
+        <p class="off-note">下のページは、この端末に保存済みであればオフラインでも読めることがあります（保存されていないページは開けません）。</p>
+        <ul class="off-links">
+          <li><a href="./index.html">トップページ<span>サイトの入口。まず全体像から。</span></a></li>
+          <li><a href="assets/concept.html">副首都構想とは<span>全体像と基本の考え方。</span></a></li>
+          <li><a href="assets/guide.html">サイトの使い方<span>各コーナーと道具の案内。</span></a></li>
+          <li><a href="assets/contents.html">目次<span>全ページの一覧。</span></a></li>
+          <li><a href="assets/qa.html">Q&amp;A<span>よくある疑問への答え。</span></a></li>
+          <li><a href="assets/vote.html">住民投票について<span>2027年4月11日（予定）の住民投票の案内。</span></a></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="off-wrap">
+      <p class="off-note">大阪副首都構想 応援サイト（非公式） ― このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
+      <p class="version">バージョン v32.4</p>
+    </footer>
+
+</body>
+</html>
