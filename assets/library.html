@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3300" />
+    <link rel="stylesheet" href="site.css?v=3310" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -325,6 +325,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v33.1：特集ページ「タイムトラベル通信」を新設し、第1号を発行しました。過去の記事は、2015年・2020年の住民投票の結果など出典のある事実と写真だけで構成し、未来の記事は協定書案など公式に示されている計画の範囲に留め、想像で描く図には「イメージ図」と明記して区別しています。メール配信は行わず、ページのみの発行です。全体目次と年表ページからも読めるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.0：大きな見出しに、深緑からダークティールへの穏やかなグラデーションを付けました。対象はトップページの大きな見出しと、各セクションの大見出しだけです。本文や小さな見出し、リンク、ボタンの色は変えていません。色の変化は小さく抑え、背景とのコントラスト（色の濃さの差）はライト・ダークの両モードで基準（WCAG AA）以上を実測で確認しています。グラデーションに対応していない環境では単色の深緑で表示され、印刷時も単色に戻るため、読めなくなることはありません。帯の上に白文字で載る見出しと、休憩室の暖色見出しは、読みやすさを優先してこれまでどおりの色のままです。</li>
                                                                                                 <li>2026年12月9日 ― v32.9：サイト全体に「軽いモーション」を加えました。セクションやカードが画面に入るときに、ふわりと控えめに現れるようにし（約0.45秒）、リンクカードやボタンに触れたときも、わずかに持ち上がる・色がなめらかに変わる程度の軽い変化に留めています。大きな移動や回転などの派手な動きは入れていません。端末の「動きを減らす」設定（視差効果を減らす等）をオンにしている場合は、この動きはすべて止まり、最初から通常表示になります。JavaScriptが無効な環境でも、内容が隠れたままになることはありません。</li>
                                                                                                 <li>2026年12月9日 ― v32.8：応援ツール（tool.html）に「応援チェックリスト」を追加しました。サイトの中で実際にできる応援の行動8項目（賛成割合診断を受けた／Q&Aを3件読んだ／判定所で気になる主張を確かめた／解説動画を1本見た／ポッドキャストを1回聞いた／住民投票日（2027年4月11日（予定））をカレンダーに登録した／サイトを誰かに共有した／LINE公式アカウントを友だち追加した）にチェックを付けると、3件で「応援はじめの一歩」、5件で「応援サポーター」、全8件で「応援マスター」のバッジがこの画面に表示されます。チェックの記録は端末のブラウザの中だけに保存され、外部への送信や登録は一切しません。あわせて、投票のページ（vote.html）のカレンダー登録にGoogleカレンダーへの追加リンクを併記し、登録用ファイル（.ics）の説明文に「日程は予定であり、正式決定後に変更される場合があります」とサイトのURLを加えました。</li>
@@ -720,7 +721,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v33.0</p>
+        <p class="version">バージョン v33.1</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2058,8 +2059,8 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3300"></script>
-<script src="enhance.js?v=3300"></script>
+<script src="seasonal.js?v=3310"></script>
+<script src="enhance.js?v=3310"></script>
 
 <script>
 /* 保管庫：種類を選んで表示（v3.67） */
