@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3870" />
+    <link rel="stylesheet" href="site.css?v=3880" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -75,6 +75,15 @@
     .k-yotei { color: #33586e; border-color: #4a7186; background: #eef4f7; }
     .k-kenkai { color: #6d4a7a; border-color: #8a639c; background: #f5eff7; }
     .kind-line { margin: 10px 0 4px; font-size: .92em; }
+
+.kaigai-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8;}
+.kaigai-points li { margin-bottom: 4px;}
+.kaigai-label { font-weight: 700; margin: 12px 0 4px;}
+.kaigai-text,.kaigai-src { line-height: 1.8; margin: 0 0 8px;}
+.kaigai-view { line-height: 1.8; margin: 0 0 8px; padding: 10px 12px; border-left: 4px solid #0f5132; background: rgba(15,81,50,.06);}
+.kaigai-index { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.9;}
+.kaigai-note { margin-top: 18px; line-height: 1.8;}
+
 </style>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -215,7 +224,7 @@
           <span class="nav-group-label">楽しむ</span>
           <a class="navlink nav-manga" href="manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>マンガ</a>
           
-          <a class="navlink nav-quiz navlink-quiz" href="quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-quiz navlink-quiz" href="shindan.html#quiz"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
           <a class="navlink nav-break navlink-break" href="breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
         </div>
         <div class="nav-group nav-group-join">
@@ -855,6 +864,122 @@
         </div>
       </section>
 
+<section id="kaigai-intro">
+<div class="sec-head reveal">
+<span class="sec-tag tag-cyan">世界の事例</span>
+<h2>世界の副首都・行政首都 ― 首都機能を分けた4つの都市</h2>
+<p>「副首都」という考え方は、日本だけのものではありません。世界には、首都の機能を別の都市へ分けたり、首都そのものを移したりした国があります。このページでは、出典を確認できた4つの都市（韓国の世宗市、ドイツのボン、マレーシアのプトラジャヤ、オーストラリアのキャンベラ）を、「何を移したか・いつ・結果としてどうなったか」の同じ形で並べます。数字や日付は、各カードの出典で確認できる範囲だけを使っています。</p>
+<p>先に、混同しやすい言葉の整理です。「首都移転」は首都そのものを別の都市へ移すこと、「行政首都・副首都」は首都は元の都市のまま、行政などの機能の一部を別の都市が担うことです。4都市は、次の3つの型に分けられます。</p>
+<ul class="kaigai-points">
+ <li>首都は残して、行政機能を移した型：世宗市（韓国）、プトラジャヤ（マレーシア）</li>
+ <li>首都を移したあと、元の都市に機能を残した型：ボン（ドイツ）</li>
+ <li>首都そのものを新しく作って移した型：キャンベラ（オーストラリア）</li>
+</ul>
+<p>日本の副首都構想は、首都を東京から移す話ではありません。大阪が首都機能の一部を担う都市として、法律に基づいて指定される仕組みで、型としては1つ目に近いものです。ただし世宗やプトラジャヤと違い、新しい都市を作るのではなく、もともと大都市である大阪が担う点が大きく違います。各カードの最後にある「大阪への示唆」は、事実ではなく当サイトの見方として、事実と分けて書いています。</p>
+</div>
+<h3>4つの都市の一覧</h3>
+<ul class="kaigai-index">
+ <li><a href="#case-sejong">世宗市（韓国）― 首都はソウルのまま、行政機能を新都市へ</a></li>
+ <li><a href="#case-bonn">ボン（ドイツ）― 首都を移したあと、元の首都に機能を残置</a></li>
+ <li><a href="#case-putrajaya">プトラジャヤ（マレーシア）― 首都はクアラルンプールのまま、行政都市を新設</a></li>
+ <li><a href="#case-canberra">キャンベラ（オーストラリア）― 首都そのものを新しく作って移転</a></li>
+</ul>
+<div class="news-list">
+<article id="case-sejong" class="news-item reveal">
+    <h3 class="news-headline">世宗市（韓国）― 首都はソウルのまま、行政機能を新都市へ</h3>
+    <p class="kaigai-text">ソウルへの一極集中を和らげるため、新しく作った行政都市に中央行政機関の多くを移した事例です。</p>
+    <p class="kaigai-label">何を移したか</p>
+    <p class="kaigai-text">首相室をはじめとする中央行政機関の多くが移りました。韓国政府の発表では、2012年から2021年までに43機関が世宗へ移転しました。世宗市の公式サイトでは、中央行政機関40機関と国立の研究開発機関15機関が移転したと紹介されています（2019年1月時点）。一方、国会・大統領府・最高裁判所はソウルに残りました（その後も、残る機関の追加移転が進められています）。</p>
+    <p class="kaigai-label">いつ（経緯の節目）</p>
+    <ul class="kaigai-points">
+     <li>2002年：ソウルへの過密を減らすため、首都移転が提案されました</li>
+ <li>2004年：憲法裁判所が、首都そのものの移転は認められないという判断を示し、計画は「行政中心複合都市」へ改められました</li>
+ <li>2007年：世宗市の建設が始まりました</li>
+ <li>2012年7月1日：世宗特別自治市が発足し、同年から政府機関の移転が始まりました</li>
+    </ul>
+    <p class="kaigai-label">結果として、どうなったか</p>
+    <p class="kaigai-text">人口は353,933人になりました（2020年、Britannica）。一方で、職員の多くが約113km離れたソウルから通勤を選んでおり、市内の公共交通の弱さが課題として指摘されています（Britannica）。2026年には、残る機関の追加移転（第2次移転）の計画も確定し、移転はいまも続いています。</p>
+    <p class="kaigai-label">大阪への示唆（サイトの見方）</p>
+    <p class="kaigai-view">「機関を移すだけでは、人の暮らしは移らない」という教訓が見える事例です。通勤・交通・暮らしの基盤をセットで考えないと、機能だけが離れた場所に置かれる形になりかねません。大阪の場合は、ゼロから都市を作るのではなく、もともと大都市として暮らしの基盤がある場所が副首都を担う点が、世宗とは違う強みだと当サイトは見ています。</p>
+    <p class="kaigai-label">出典</p>
+    <p class="kaigai-src"><a href="https://www.sejong.go.kr/eng/sub02_010101.do" target="_blank" rel="noopener">世宗特別自治市 公式サイト「About Sejong」（英語）</a><br><a href="https://www.britannica.com/place/Sejong-City" target="_blank" rel="noopener">Britannica「Sejong City」</a><br><a href="https://en.wikipedia.org/wiki/Sejong_Special_Autonomous_City" target="_blank" rel="noopener">Wikipedia「Sejong City」（憲法裁判所の判断・特別法の経緯）</a><br><a href="https://www.koreaherald.com/article/print/10949120" target="_blank" rel="noopener">The Korea Herald「Korea finalizes plan to move 31 state agencies to Sejong by 2031」（2026年11月25日）</a></p>
+    </article>
+<article id="case-bonn" class="news-item reveal">
+    <h3 class="news-headline">ボン（ドイツ）― 首都を移したあと、元の首都に機能を残した事例</h3>
+    <p class="kaigai-text">西ドイツの首都だったボンは、統一後に首都機能をベルリンへ譲りながら、法律で決めた政府機能を残し続けている事例です。</p>
+    <p class="kaigai-label">何を移したか</p>
+    <p class="kaigai-text">議会と政府の中核はベルリンへ移りました。一方、1994年の「ベルリン・ボン法」で、6つの連邦省は本拠をボンに残すことが決まり、大統領の第2公邸と首相のボン公邸も残されました。さらに、連邦機関20機関がボンへ移されました。</p>
+    <p class="kaigai-label">いつ（経緯の節目）</p>
+    <ul class="kaigai-points">
+     <li>1949年：西ドイツ（ドイツ連邦共和国）の暫定首都になりました</li>
+ <li>1990年：ドイツ統一</li>
+ <li>1991年6月20日：連邦議会が、議会と政府のベルリン移転を337対320の僅差で可決しました</li>
+ <li>1994年：ベルリン・ボン法が成立しました</li>
+ <li>1999年：議会と政府の一部がベルリンで業務を始めました</li>
+    </ul>
+    <p class="kaigai-label">結果として、どうなったか</p>
+    <p class="kaigai-text">ボンは「連邦市（Bundesstadt）」という称号を持ち、ドイツ第2の政治の中心とされています。人口は35万人弱で、国連の機関が約24集まっています。旧政府地区は「連邦地区」と呼ばれ、45,000を超える雇用を生んでいます（政府・議会の移転前の市の推計は約20,600でした）。</p>
+    <p class="kaigai-label">大阪への示唆（サイトの見方）</p>
+    <p class="kaigai-view">「残す機能を、法律で先に具体的に決めた」ことが、首都でなくなった後のまちの持続につながった事例だと当サイトは見ています。大阪の副首都構想でも、「大阪が何を担うのか」を法律と計画で具体的に決めることが大切だという示しになります。</p>
+    <p class="kaigai-label">出典</p>
+    <p class="kaigai-src"><a href="https://www.deutschland.de/en/topic/politics/federal-city-of-bonn-germanys-second-political-centre" target="_blank" rel="noopener">deutschland.de（ドイツ政府系ポータル）「Germany’s second political centre」</a></p>
+    </article>
+<article id="case-putrajaya" class="news-item reveal">
+    <h3 class="news-headline">プトラジャヤ（マレーシア）― 首都はクアラルンプールのまま、行政都市を新設</h3>
+    <p class="kaigai-text">クアラルンプールの過密と渋滞を和らげるため、行政機能のためだけの新しい都市を作った事例です。</p>
+    <p class="kaigai-label">何を移したか</p>
+    <p class="kaigai-text">首相府（首相官邸・首相オフィス）と、連邦裁判所（最高裁判所にあたる裁判所）を含む政府機関の多くが移りました。国会と王宮はクアラルンプールに残り、クアラルンプールが憲法上の首都のままです。</p>
+    <p class="kaigai-label">いつ（経緯の節目）</p>
+    <ul class="kaigai-points">
+     <li>1995年：新しい行政都市の建設が始まりました</li>
+ <li>1999年：首相府が移転し、プトラジャヤが行政首都となりました</li>
+ <li>2001年2月1日：プトラジャヤが連邦直轄領になりました</li>
+ <li>2012年まで：政府省庁の大部分が移転しました</li>
+    </ul>
+    <p class="kaigai-label">結果として、どうなったか</p>
+    <p class="kaigai-text">移転対象とされた25機関のうち20機関が移転し、国防省・国際貿易産業省・公共事業省はクアラルンプールに残りました（国土交通省の資料、2007年時点）。2つの都市は約25kmしか離れておらず、国会のあるクアラルンプールと、閣議の開かれるプトラジャヤのあいだを、大臣や職員が行き来して運営されています（同資料）。</p>
+    <p class="kaigai-label">大阪への示唆（サイトの見方）</p>
+    <p class="kaigai-view">首都と行政都市の役割分担を割り切った形です。ただし「議会は元の首都、行政は新都市」という分かれ方は、行き来の手間という運営コストと引き換えでもあります。大阪の副首都構想は、災害時の備えと、首都機能の分担が主眼で、プトラジャヤ型と重なる部分もあれば、既存の大都市が担う点で違う部分もある、と当サイトは整理しています。</p>
+    <p class="kaigai-label">出典</p>
+    <p class="kaigai-src"><a href="https://www.mlit.go.jp/kokudokeikaku/iten/English/newsletter/pdf/ne-e-61.pdf" target="_blank" rel="noopener">国土交通省「首都機能移転ニュースレター vol.61 ― Separately Located Capital Functions in Malaysia」（2007年3月）</a><br><a href="https://en.wikipedia.org/wiki/Putrajaya" target="_blank" rel="noopener">Wikipedia「Putrajaya」（移転の経緯・残った省庁）</a></p>
+    </article>
+<article id="case-canberra" class="news-item reveal">
+    <h3 class="news-headline">キャンベラ（オーストラリア）― 首都そのものを新しく作って移した事例</h3>
+    <p class="kaigai-text">シドニーとメルボルンの首都争いの妥協として生まれた、計画首都への完全移転の事例です。</p>
+    <p class="kaigai-label">何を移したか</p>
+    <p class="kaigai-text">連邦議会と政府機関のほぼ全部が移りました。もともと暫定首都だったメルボルンから、時間をかけて移転が進められました。</p>
+    <p class="kaigai-label">いつ（経緯の節目）</p>
+    <ul class="kaigai-points">
+     <li>1900年：憲法125条で、首都は「シドニーから100マイル以上離れた、ニューサウスウェールズ州内の連邦直轄地」に置くことが決まりました</li>
+ <li>1908年：首都の場所がキャンベラ地区に決まりました</li>
+ <li>1911年：都市計画の国際コンペで、ウォルター・バーリー・グリフィンの案が選ばれました</li>
+ <li>1913年3月12日：起工式が行われ、「キャンベラ」と命名されました</li>
+ <li>1927年：仮議事堂が開場し、議会がメルボルンから移りました</li>
+ <li>1958年：国家首都開発委員会が置かれ、都市づくりが本格化しました</li>
+ <li>1988年：現在の議事堂が開場しました</li>
+    </ul>
+    <p class="kaigai-label">結果として、どうなったか</p>
+    <p class="kaigai-text">1927年の議会移転の当時、人口は6,000人ほどでした（Britannica）。首都の完成には半世紀以上がかかっており、計画都市づくりが数十年単位の仕事であることを示しています。</p>
+    <p class="kaigai-label">大阪への示唆（サイトの見方）</p>
+    <p class="kaigai-view">キャンベラは「首都そのものを移す」事例で、大阪の副首都構想（首都は東京のままで、大阪が首都機能の一部を担う）とは制度の性格が違います。「大阪が首都になる」という話ではないことを確かめるうえで、対比になる事例だと当サイトは見ています。</p>
+    <p class="kaigai-label">出典</p>
+    <p class="kaigai-src"><a href="https://www.nca.gov.au/building-canberra-1958" target="_blank" rel="noopener">National Capital Authority（オーストラリア政府機関）「Building Canberra up to 1958」</a><br><a href="https://www.britannica.com/place/Australian-Capital-Territory/History" target="_blank" rel="noopener">Britannica「Australian Capital Territory ― History」</a></p>
+    </article>
+</div>
+</section>
+<section id="kaigai-matome">
+<div class="sec-head reveal">
+<h2>4都市の早見と、関連ページ</h2>
+</div>
+<ul class="kaigai-points">
+ <li>世宗市（韓国）：型＝行政機能の移転。首都ソウルはそのまま。移したもの＝中央行政機関の多く。節目＝2012年に市が発足し移転開始。</li>
+ <li>ボン（ドイツ）：型＝移転後の機能残置。首都はベルリンへ。残したもの＝6つの連邦省の本拠など。節目＝1994年のベルリン・ボン法。</li>
+ <li>プトラジャヤ（マレーシア）：型＝行政機能の移転。首都クアラルンプールはそのまま。移したもの＝首相府と政府機関の多く。節目＝1999年に首相府が移転。</li>
+ <li>キャンベラ（オーストラリア）：型＝首都そのものの移転。移したもの＝連邦議会と政府機関のほぼ全部。節目＝1927年に議会が移転。</li>
+</ul>
+<p class="kaigai-text">国内の制度の比べ方は「<a href="hikaku.html">比べてみる ― 特別区と今のまま</a>」にあります。ブログの「他都市比較」ジャンルでは、東京23区と大阪の特別区の違いなどを掘り下げています（<a href="blog-article.html?no=81">「東京の真似？」大阪版特別区と東京23区の違い</a>／<a href="blog-article.html?no=111">「政令指定都市」って、特別区と何が違うの？</a>／<a href="blog-article.html?no=187">東京一極集中は解消する？「ミニ東京」論をほどく</a>）。制度の全体像は「<a href="concept.html">構想の中身・ヒストリー</a>」をご覧ください。</p>
+<p class="kaigai-note">このページの事実関係は、各カードに付けた出典（各国政府・自治体・公的機関の資料と、Britannica等の事典）で確認できる内容だけを載せています。「大阪への示唆」は当サイトの見方であり、出典先の主張ではありません。正確な情報は、各出典リンク先でご確認ください。</p>
+</section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool-gen.html">画像作成機</a> ― 数字の内容を画像にして共有できます。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
@@ -869,6 +994,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
@@ -980,7 +1106,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.7</p>
+        <p class="version">バージョン v38.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2212,8 +2338,8 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3870"></script>
-<script src="enhance.js?v=3870"></script>
+<script src="seasonal.js?v=3880"></script>
+<script src="enhance.js?v=3880"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {

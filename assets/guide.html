@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3870" />
+    <link rel="stylesheet" href="site.css?v=3880" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -167,7 +167,7 @@
           <span class="nav-group-label">楽しむ</span>
           <a class="navlink nav-manga" href="manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>マンガ</a>
           
-          <a class="navlink nav-quiz navlink-quiz" href="quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-quiz navlink-quiz" href="shindan.html#quiz"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
           <a class="navlink nav-break navlink-break" href="breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
         </div>
         <div class="nav-group nav-group-join">
@@ -221,7 +221,7 @@
         <h3 style="margin-top:26px;">知る ― 構想の中身を学ぶ</h3>
         <div class="gd-grid">
           <a class="gd-card reveal" href="concept.html"><strong>構想の中身・ヒストリー</strong><span>構想の仕組みと、これまでの歩みをまとめています。</span></a>
-          <a class="gd-card reveal" href="jisseki.html"><strong>実績と課題</strong><span>府市連携の実績と、残っている課題を整理しています。</span></a>
+          <a class="gd-card reveal" href="michinori.html#jisseki"><strong>実績と課題</strong><span>府市連携の実績と、残っている課題を整理しています。</span></a>
           <a class="gd-card reveal" href="kawaranai.html"><strong>変わらないこと・わたしの区</strong><span>制度が変わっても変わらないことを先に確認できます。</span></a>
           <a class="gd-card reveal" href="mirai.html"><strong>未来の大阪</strong><span>目指す将来像と、世代ごとの見え方です（旧「ビジョン・未来・世代」の内容を統合）。</span></a>
           <a class="gd-card reveal" href="numbers.html"><strong>数字で見る大阪</strong><span>人口・財政などの数字を、出典つきで並べています。</span></a>
@@ -250,7 +250,7 @@
         <div class="gd-grid">
           <a class="gd-card reveal" href="manga.html"><strong>4コマ漫画（全241話）</strong><span>1話ごとに1つのポイントを、家族の会話で描いています。</span></a>
           <a class="gd-card reveal" href="manga.html#longmanga"><strong>長編マンガ「まち日記」</strong><span>あかりとしおりの物語で、まちの変化を追います。</span></a>
-          <a class="gd-card reveal" href="quiz.html"><strong>クイズ</strong><span>知っているつもりを、楽しく確かめられます。</span></a>
+          <a class="gd-card reveal" href="shindan.html#quiz"><strong>クイズ</strong><span>知っているつもりを、楽しく確かめられます。</span></a>
           <a class="gd-card reveal" href="breakroom.html"><strong>休憩室</strong><span>ぐるりんの部屋・おみくじ・さんぽ動画などの遊び場です。</span></a>
         </div>
 
@@ -418,7 +418,7 @@
           <div class="hub-links">
             <a class="hub-link" href="../index.html"><strong>トップ</strong><span>最新情報と、各ページへの入口です。</span></a>
             <a class="hub-link" href="concept.html"><strong>構想の中身・ヒストリー</strong><span>制度・区割り・ロードマップと、これまでの歩みを解説します。</span></a>
-            <a class="hub-link" href="jisseki.html"><strong>実績と課題</strong><span>府市改革で何が変わり、何が残っているかを整理します。</span></a>
+            <a class="hub-link" href="michinori.html#jisseki"><strong>実績と課題</strong><span>府市改革で何が変わり、何が残っているかを整理します。</span></a>
             <a class="hub-link" href="kawaranai.html"><strong>変わらないこと・わたしの区</strong><span>特別区になっても変わらない、窓口・住所・学校などの案内です。</span></a>
            
             <a class="hub-link" href="news.html"><strong>大阪ニュース</strong><span>副首都構想と大阪の動きを、見出しで追えます。</span></a>
@@ -434,7 +434,7 @@
             <a class="hub-link" href="ichinichi.html"><strong>特別区の1日</strong><span>特別区になったら、1日の暮らしがどう変わるかを描きます。</span></a>
             <a class="hub-link" href="shindan.html"><strong>関心別診断</strong><span>気になることから、おすすめの解説ページへ案内します。</span></a>
             <a class="hub-link" href="hikaku.html"><strong>比べてみる</strong><span>特別区と今のままを、税金・窓口・福祉など6テーマで比べます。</span></a>
-            <a class="hub-link" href="kaigai.html"><strong>世界の副首都・行政首都</strong><span>首都機能を分けた海外の4都市（世宗・ボン・プトラジャヤ・キャンベラ）を、出典つきで比べます。</span></a>
+            <a class="hub-link" href="numbers.html#kaigai-intro"><strong>世界の副首都・行政首都</strong><span>首都機能を分けた海外の4都市（世宗・ボン・プトラジャヤ・キャンベラ）を、出典つきで比べます。</span></a>
             <a class="hub-link" href="tracker.html"><strong>まちの変化トラッカー</strong><span>なにわ筋線・大阪IR・うめきた2期など、大阪の大型プロジェクトの進み具合を公式発表で追います。</span></a>
             <a class="hub-link" href="michinori.html"><strong>2031年までの道のり</strong><span>住民投票から特別区設置までの年表です。</span></a>  <a class="hub-link" href="story.html"><strong>あなたが決める大阪（分岐ストーリー）</strong><span>知事・市長の立場で選択肢を選んで進むゲームブック形式の読み物です。各選択の後に論点の解説（出典つき）が読め、エンディングは複数あります。</span></a> <a class="hub-link" href="mirai.html"><strong>未来の大阪</strong><span>都構想と副首都構想が実現した先の大阪を、年表と場面のイラストで見渡す想像の未来像のページです。副首都ビジョンと「2031年の大阪」の内容もこのページに統合しました。制度として決まっていること・計画と、想像の描写はバッジで区別しています。</span></a> <a class="hub-link" href="blog-article.html?no=198"><strong>タイムトラベル通信</strong><span>過去の事実と未来の計画を行き来する特集です。第1号を発行しました。</span></a> <a class="hub-link" href="shiryo.html#pubcomment"><strong>パブリックコメントの歴史</strong><span>副首都・特別区について行政が行った意見公募を、公式資料で確認できた4回分、出典つきで時系列にまとめました。</span></a> <a class="hub-link" href="shiryo.html"><strong>資料室</strong><span>国・大阪府・大阪市が公表した公式資料と議事録を、種別（公式資料／議事録・発言／政党公表物）つきで並べた置き場です。コアファクトと公式文書の抜き書きは全文が読めます。</span></a>
              
@@ -462,7 +462,7 @@
           <div class="hub-links">
             <a class="hub-link" href="manga.html"><strong>マンガ（4コマ・長編）</strong><span>あかりとしおりの4コマ、全235話です。</span></a>
             
-            <a class="hub-link" href="quiz.html"><strong>クイズ</strong><span>都構想・特別区・住民投票の知識チェック40問です。</span></a>
+            <a class="hub-link" href="shindan.html#quiz"><strong>クイズ</strong><span>都構想・特別区・住民投票の知識チェック40問です。</span></a>
             <a class="hub-link" href="breakroom.html"><strong>休憩室</strong><span>大阪観光ガイド・神社お寺めぐりと日常マンガの置き場です。</span></a>
           </div>
         </div>
@@ -516,6 +516,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
@@ -626,7 +627,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.7</p>
+        <p class="version">バージョン v38.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -705,7 +706,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3870"></script>
-<script src="enhance.js?v=3870"></script>
+<script src="seasonal.js?v=3880"></script>
+<script src="enhance.js?v=3880"></script>
 </body>
 </html>

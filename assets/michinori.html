@@ -24,8 +24,8 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3870" />
-    <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css?v=3870" />
+    <link rel="stylesheet" href="site.css?v=3880" />
+    <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css?v=3880" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -208,7 +208,7 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
           <span class="nav-group-label">楽しむ</span>
           <a class="navlink nav-manga" href="manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>マンガ</a>
           
-          <a class="navlink nav-quiz navlink-quiz" href="quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-quiz navlink-quiz" href="shindan.html#quiz"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
           <a class="navlink nav-break navlink-break" href="breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
         </div>
         <div class="nav-group nav-group-join">
@@ -562,6 +562,108 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
         </div>
       </section>
 
+<section id="jisseki">
+        <div class="sec-head reveal">
+          <span class="sec-tag" style="background: #b3402a;">実績と課題</span>
+          <h2>大阪の実績と課題 ― なぜ改革が必要で、何が変わってきたか</h2>
+          <p>「二重行政」の時代に何が起き、改革で何が実現してきたのかを、数字でたどります。</p>
+        </div>
+
+        <div class="jisseki-block reveal">
+          <h3 id="jisseki-nijyu">1. 二重行政の弊害 ― 「府市あわせ（不幸せ）」の時代</h3>
+          <p>大阪府と大阪市が、お互いに張り合って似たような事業を進めた結果、大きなムダと損失が生まれました。その象徴が、タワーの「高さ競争」です。</p>
+          <div class="legacy-story">
+            <h4>WTCとりんくうゲートタワー ― 0.1mを競った高さ競争</h4>
+            <p>大阪市が進めたワールドトレードセンタービル（WTC、現・大阪府咲洲庁舎）は、当初<strong class="num">252m</strong>の計画でした。ところが大阪府側のりんくうゲートタワービルが<strong class="num">256m</strong>と分かると、市は対抗して<strong class="num">256m</strong>に引き上げ、さらに府が<strong class="num">0.1m</strong>上回る<strong class="num">256.1m</strong>にして「西日本一（当時）」を競いました。</p>
+            <p>需要の見通しも府と市が別々に立てるなど、重なり合った計画はやがて重い負債となり、どちらのビルも破綻に至りました。「競い合う行政」が生んだ、典型的な二重行政の弊害です。</p>
+            <p>目に見えるムダだけではありません。淀川左岸線やなにわ筋線のように、必要だと分かっていても府と市が協力できず、なかなか前に進まなかった事業もありました。こうした「見えない不利益」も、二重行政のもう一つの顔です。</p>
+            <p class="note-small">出典：おおさか未来ラボ「二元行政による弊害」（<a href="https://osakamirai.com/osaka-to-koso-columns_c5" target="_blank" rel="noopener">osakamirai.com</a>）</p>
+          </div>
+          <div class="legacy-grid">
+            <div id="legacy-1" class="legacy-card">
+              <h4>閉鎖に追い込まれた施設（大阪市）</h4>
+              <ul class="legacy-list">
+                <li><span class="lname">フェスティバルゲート</span><span class="lamt">事業費 340億円</span></li>
+                <li><span class="lname">なにわの海の時空間</span><span class="lamt">事業費 253億円</span></li>
+                <li><span class="lname">ラスパOSAKA</span><span class="lamt">事業費 120億円</span></li>
+                <li><span class="lname">ふれあい港館</span><span class="lamt">事業費 59億円</span></li>
+                <li><span class="lname">リフレうりわり</span><span class="lamt">事業費 18億円</span></li>
+              </ul>
+            </div>
+            <div id="legacy-2" class="legacy-card">
+              <h4>大きな損失を出した事業（大阪市）</h4>
+              <ul class="legacy-list">
+                <li><span class="lname">阿倍野再開発事業</span><span class="lamt">事業費 4,800億円</span></li>
+                <li><span class="lname">アジア太平洋トレードセンター（ATC）</span><span class="lamt">事業費 3,065億円</span></li>
+                <li><span class="lname">ワールドトレードセンター（WTC）</span><span class="lamt">開発費用 1,193億円</span></li>
+                <li><span class="lname">オーク200</span><span class="lamt">事業費 1,027億円</span></li>
+                <li><span class="lname">クリスタ長堀</span><span class="lamt">事業費 907億円</span></li>
+                <li><span class="lname">大阪シティドーム</span><span class="lamt">事業費 745億円</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="note-small" style="margin-top: 12px;">※ 施設名・金額は、おおさか未来ラボ等の公開資料で紹介されている「大阪市の負の遺産」の整理に基づきます。</p>
+          <div class="legacy-story" style="margin-top: 16px; border-top-color: var(--orange);">
+            <h4>なぜ二重行政がダメなのか ― 「市域からはみ出る話」に対応できない</h4>
+            <p><strong>ひとことで言うと：</strong>大阪全体で「1つに決める」仕組みがないと、市域を越える話のたびに止まってしまいます。</p>
+            <p>たとえば地下鉄（大阪メトロ）の延伸です。路線は、市域の外まで伸びてこそ便利になります。ところが市の境で計画の主体が分かれると、延伸は「別の主体の、別の話」になってしまい、一体では進めにくくなります。大規模な工事も同じで、市域を越えて一体で進めるべき事業が、府と市で分かれてしまいます。</p>
+            <p>なにわ筋線や淀川左岸線のように、必要だと分かっていても府と市が協力できず、長年前に進まなかった事業は、その「見えない不利益」の代表例です。</p>
+            <p>過去には、大阪オリンピック（2008年大会）の招致でも、府と市の対立が招致の足を引っ張り、頓挫した一因になったとされています。「大阪全体で1つ」の大規模な国際事業は、対立する2つの役所があると、まとまりにくいのです。</p>
+            <p><strong>まとめ：</strong>広域のことは広域で1つに決める仕組みがないと、市域を越える事業・大規模事業・国際事業で、毎回同じ問題が起きます。だからこそ、広域行政を府に一元化する「制度としての解決」が必要なのです。</p>
+          </div>
+        </div>
+
+        <div class="jisseki-block reveal">
+          <h3 id="jisseki-kaikaku">2. 維新の改革の実績 ― ムダを削り、暮らしへ回す</h3>
+          <p>こうした時代に区切りをつけ、大阪府と大阪市が連携して進めてきたのが一連の改革です。削ったムダは、子育て・教育をはじめとする住民サービスに回されてきました。</p>
+          <div class="reform-grid">
+            <div id="reform-1" class="reform-card">
+              <h4>子育て・教育 ― 「無償化」の広がり</h4>
+              <p>「削ったムダを暮らしへ回す」という改革の考え方が、最も表れている分野です。</p>
+              <ul class="check-list">
+                <li>大阪市の小中学校給食の無償化</li>
+                <li>公立・私立高校の授業料無償化</li>
+                <li>大阪公立大学の入学金・授業料無償化</li>
+                <li>中学生の塾代を月1万円助成</li>
+                <li>子ども医療費は18歳まで無料</li>
+                <li>妊婦健診14回分が無料</li>
+                <li>保育・幼児教育の無償化</li>
+              </ul>
+            </div>
+            <div id="reform-2" class="reform-card" style="border-top-color: var(--cyan);">
+              <h4>行財政改革 ― 身を切る改革と経営の立て直し</h4>
+              <ul class="check-list">
+                <li>地下鉄・バスの民営化（Osaka Metroの誕生）</li>
+                <li>大阪府・大阪市の財政健全化、減債基金（借金返済のための積立金）の復元</li>
+                <li>議員報酬・議員定数の削減など「身を切る改革」</li>
+                <li>府立・市立の2大学を統合した大阪公立大学の開学（2022年）など、重複していた施設・組織の整理</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note-small" style="margin-top: 12px;">出典：大阪維新の会公式の実績紹介に基づきます。</p>
+        </div>
+
+        <div class="jisseki-block reveal">
+          <h3 id="jisseki-expo">3. 大阪・関西万博2025 ― 世界が集まった大阪</h3>
+          <div class="jisseki-expo">
+            <h4>開催実績</h4>
+            <div class="expo-stats">
+              <div class="expo-stat"><span>会期・会場</span><strong>2025年4月13日〜10月13日・夢洲</strong></div>
+              <div class="expo-stat"><span>一般来場者</span><strong>約2,558万人</strong></div>
+              <div class="expo-stat"><span>総来場者</span><strong>約2,902万人</strong></div>
+              <div class="expo-stat"><span>経済波及効果／運営収支</span><strong>約3.6兆円／黒字の見込み</strong></div>
+            </div>
+            <p>府と市が一体で誘致し、開催を成功させた大阪・関西万博2025。世界中から人が集まった実績は、「府市が力を合わせれば大きなことができる」ことの証明であり、次の成長への確かな土台になります。（数字は公式の開催実績整理に基づきます）</p>
+          </div>
+        </div>
+
+        <figure class="media-figure reveal">
+          <img src="gif-jisseki.gif" alt="図解アニメーション：給食の無償化、高校授業料の無償化、地下鉄・バスの民営化、財政の立て直し、万博2025の成功という実績が一段ずつ積み上がり、その土台の上に大阪副首都構想があることを示す図解" width="800" height="560" loading="lazy" />
+          <figcaption>図解：実績の積み重ね ― この土台の上に、副首都構想があります</figcaption>
+        </figure>
+
+        <div class="slot-grid video-embed" id="video-slot-jisseki"></div>
+      </section>
 <section id="sugoroku-intro">
 <div class="sec-head reveal">
 <span class="sec-tag tag-green">遊んで学ぶ</span>
@@ -629,6 +731,7 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
@@ -739,7 +842,7 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.7</p>
+        <p class="version">バージョン v38.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -870,7 +973,7 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
         }
       })();
     </script>
-<script src="vendor/vis-timeline-graph2d.min.js?v=3870"></script>
+<script src="vendor/vis-timeline-graph2d.min.js?v=3880"></script>
 <script>
 (function () {
   'use strict';
@@ -1141,7 +1244,7 @@ html[data-theme="dark"] .sg-cell .sg-fx.good { color: #9fd3ae; }
   setup(1);
 })();
 </script>
-<script src="seasonal.js?v=3870"></script>
-<script src="enhance.js?v=3870"></script>
+<script src="seasonal.js?v=3880"></script>
+<script src="enhance.js?v=3880"></script>
 </body>
 </html>

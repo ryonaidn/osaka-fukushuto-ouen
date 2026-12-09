@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3870" />
+    <link rel="stylesheet" href="site.css?v=3880" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -162,7 +162,7 @@
           <span class="nav-group-label">楽しむ</span>
           <a class="navlink nav-manga" href="manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>マンガ</a>
           
-          <a class="navlink nav-quiz navlink-quiz" href="quiz.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-quiz navlink-quiz" href="shindan.html#quiz"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
           <a class="navlink nav-break navlink-break" href="breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
         </div>
         <div class="nav-group nav-group-join">
@@ -266,7 +266,7 @@
               <strong>チャット・Q&amp;A</strong>
               <span>よくある質問と答え（全109項目）で、疑問をそのまま確かめられます</span>
             </a>
-            <a class="hub-link" href="quiz.html">
+            <a class="hub-link" href="shindan.html#quiz">
               <strong>副首都クイズ</strong>
               <span>全40問から10問を出題。知識を楽しくチェックできます</span>
             </a>
@@ -277,6 +277,60 @@
             <a class="hub-link" href="vote.html">
               <strong>住民投票のページ</strong>
               <span>投票日・投票できる人・当日の流れをまとめています</span>
+            </a>
+          </div>
+        </div>
+      </section>
+<section id="quiz">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-orange">QUIZ</span>
+          <h2>大阪副首都構想クイズ <span class="new-badge">専用ページ 12/1</span></h2>
+          <p>大阪副首都構想のことを、クイズで楽しく確かめられる専用ページです。全40問の問題プールから、毎回ランダムに10問を出題します。問題はすべて、このサイトに掲載している裏取り済みの事実から作っています。</p>
+        </div>
+        <div class="quiz-stage">
+          <div class="quiz-marquee" aria-hidden="true"><span class="quiz-marquee-star">★</span> OSAKA FUKUSHUTO QUIZ <span class="quiz-marquee-star">★</span></div>
+          <p class="quiz-stage-lead">制限時間はありません。ただし、かかった時間は測っています。全問正解でタイムを競いましょう。答えを選ぶと、その場で正解かどうかが分かります。</p>
+          <div id="quiz-body"></div>
+          <div class="checker-result" id="quiz-result" aria-live="polite"></div>
+          <div class="tool-actions">
+            <a class="share-btn x" id="quiz-x" target="_blank" rel="noopener" hidden><span>結果をXでシェア</span></a>
+            <button type="button" class="share-btn ig" id="quiz-ig" hidden><span>Instagram用にコピー</span></button>
+            <button type="button" class="share-btn tt" id="quiz-tt" hidden><span>TikTok用にコピーして開く</span></button>
+          </div>
+          <p class="share-status" id="quiz-status" aria-live="polite"></p>
+        </div>
+        <div class="sub-block" id="quiz-howto">
+          <div class="sub-head">
+            <h3 class="sub-title">遊び方とルール</h3>
+          </div>
+          <ul class="point-list">
+            <li>「クイズをはじめる」を押すと、全40問の問題プールからランダムに10問が出ます。出題の順番も、選択肢の並びも、プレイするたびにシャッフルされます。</li>
+            <li>答えは3つの選択肢から1つ選びます。選んだ時点で、正解の選択肢が緑色に、不正解のときは選んだ選択肢が赤色になります。</li>
+            <li>クイズ中は経過時間が表示されます。全問正解すると、かかった時間が「ベストタイム」として、この端末の中に記録されます（次回から、スタート画面と結果画面に表示されます）。</li>
+            <li>分からなかった問題は、下の「あわせて読みたい」から、サイト内の解説ページで確かめられます。</li>
+          </ul>
+        </div>
+        <div class="sub-block" id="quiz-links">
+          <div class="sub-head">
+            <h3 class="sub-title">あわせて読みたい</h3>
+            <p>クイズの問題は、このサイトの各ページに載っている内容から出題しています。</p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-link" href="qa.html#qa">
+              <strong>チャット・Q&amp;A</strong>
+              <span>よくある質問と答え（全109項目）で、疑問をそのまま確かめられます</span>
+            </a>
+            <a class="hub-link" href="concept.html">
+              <strong>構想の中身・ヒストリー</strong>
+              <span>協定書案の内容や、これまでの歩みをまとめています</span>
+            </a>
+            <a class="hub-link" href="kawaranai.html">
+              <strong>変わらないこと・わたしの区</strong>
+              <span>窓口や住所など、暮らしで変わらないことを確かめられます</span>
+            </a>
+            <a class="hub-link" href="tool.html">
+              <strong>応援ツール・シェア</strong>
+              <span>画像メーカーや投稿文ジェネレーターなど、応援の道具はこちら</span>
             </a>
           </div>
         </div>
@@ -295,6 +349,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
@@ -405,7 +460,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.7</p>
+        <p class="version">バージョン v38.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -714,7 +769,670 @@
         });
       })();
     </script>
-<script src="seasonal.js?v=3870"></script>
-<script src="enhance.js?v=3870"></script>
+<script>
+      var ICON_X = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.1l-6.8 7.8 7.9 12h-6.3l-4.9-6.4-5.6 6.4H3.3l7.3-8.3L2.8 2.1h6.4l4.4 5.8 5.3-5.8zm-1.1 17.8h1.7L7.5 3.8H5.7l12.1 16.1z"/></svg>';
+      var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
+      var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>';
+      /* アイテムごとのシェアリンクの土台（このサイトの公開URL＋アイテムのアンカー）。
+         末尾に #gif-1 などのアンカーを付け、そのアイテムの位置に直接着地させます。 */
+      var ITEM_SHARE_BASE = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/shindan.html#quiz';
+
+      /* ========= 共有ヘルパー（v3.11で全セクションに統一／v3.17で全経路に徹底） =========
+         投稿文は、サイトの全X投稿経路で、マンガ・動画の紹介投稿と同じ型にそろえます：
+         1行目「（媒体・コンテンツ種別）で分かる大阪副首都構想＋絵文字」
+         2行目「応援サイト（非公式）で〜中！」（公開中／紹介中など内容に合わせる）
+         3行目 紹介1文 ／ 4行目「〜はこちら👇」
+         5行目 その場所へのURL（アンカーつき）／ 6行目 ハッシュタグ3つ
+         画像を作る道具も同じ型で、1行目は「（道具名）で作れる大阪副首都構想📣」、
+         2行目は「応援サイト（非公式）で、（道具名）を公開中！」にします。
+         Instagram・TikTokの文面も、同じテキストをそのまま使います。
+         InstagramにはWebから直接投稿する仕組みがないため、対応環境では
+         共有シートで画像とキャプションをアプリへ渡し、非対応環境では
+         画像保存＋キャプションコピー＋Instagramを開く形にします。
+         文章だけの場所では、キャプションをコピーしてInstagramを開きます。 */
+      var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>';
+      var ICON_TT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.5-2.6 5.8-5.7 5.8A5.4 5.4 0 0 1 5.2 15c0-3.2 2.8-5.6 6.1-5.3v3.1c-1.6-.4-3 .7-3 2.2 0 1.4 1.1 2.4 2.5 2.4 1.5 0 2.6-1.1 2.6-2.7V3h3.2z"/></svg>';
+      var TIKTOK_URL = 'https://www.tiktok.com/';
+      /* 投稿文の先頭に入った改行・空白を取り除く（Xシェアで1行目が空行になる不具合の修正）。
+         投稿文の組み立て・コピー・Web Share の全経路で共通して通します。 */
+      function cleanShareText(s) { return String(s == null ? '' : s).replace(/^\uFEFF/, '').replace(/^\s+/, ''); }
+      var POST_HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
+      /* Xの文字数ルール（上限280字）：URLは実際の長さによらず23字、
+         日本語・漢字・絵文字は2字、半角英数などは1字として数えます（X公式の数え方）。
+         投稿文が上限を超える場合は、リンクとハッシュタグを残したまま、
+         本文（いちばん長い行＝紹介文）を「…」付きで自動的に短くして収めます。 */
+      var X_LIMIT = 280;
+      var X_URL_WEIGHT = 23;
+      function xCharWeight(cp) {
+        return (cp <= 0x10FF || (cp >= 0x2000 && cp <= 0x200D) || (cp >= 0x2010 && cp <= 0x201F) || (cp >= 0x2032 && cp <= 0x2037)) ? 1 : 2;
+      }
+      function xWeightedLength(s) {
+        s = String(s == null ? '' : s);
+        var total = 0, last = 0, m;
+        var re = /https?:\/\/[^\s]+/g;
+        function addPlain(t) {
+          for (var i = 0; i < t.length; i++) {
+            var cp = t.codePointAt(i);
+            if (cp > 0xFFFF) i++;
+            total += xCharWeight(cp);
+          }
+        }
+        while ((m = re.exec(s)) !== null) { addPlain(s.slice(last, m.index)); total += X_URL_WEIGHT; last = m.index + m[0].length; }
+        addPlain(s.slice(last));
+        return total;
+      }
+      function truncateToXWeight(s, maxW) {
+        if (xWeightedLength(s) <= maxW) return s;
+        var out = '', w = 0;
+        for (var i = 0; i < s.length; i++) {
+          var cp = s.codePointAt(i);
+          var cw = xCharWeight(cp);
+          if (w + cw > maxW) break;
+          out += cp > 0xFFFF ? s.slice(i, i + 2) : s.charAt(i);
+          if (cp > 0xFFFF) i++;
+          w += cw;
+        }
+        return out;
+      }
+      function fitForX(text, separateUrl) {
+        text = cleanShareText(text);
+        var budget = X_LIMIT - (separateUrl ? X_URL_WEIGHT + 1 : 0);
+        if (xWeightedLength(text) <= budget) return text;
+        var lines = text.split('\n');
+        var suffix = '', suffixSep = '';
+        var tail = [];
+        while (lines.length > 1) {
+          var lt = lines[lines.length - 1].trim();
+          if (/^https?:\/\/\S+$/.test(lt) || lt.charAt(0) === '#') tail.unshift(lines.pop());
+          else break;
+        }
+        if (tail.length) { suffix = tail.join('\n'); suffixSep = '\n'; }
+        if (!suffix && lines.length) {
+          var li = lines.length - 1;
+          var hm = lines[li].match(/^(.*?)(\s+#[^\s#]+(?:\s+#[^\s#]+)*)$/);
+          if (hm && hm[1]) { lines[li] = hm[1]; suffix = hm[2].replace(/^\s+/, ''); suffixSep = ' '; }
+        }
+        var suffixW = suffix ? xWeightedLength(suffix) + 1 : 0;
+        var bodyBudget = budget - suffixW;
+        var longest = -1, longestW = 0, othersW = 0;
+        lines.forEach(function (ln, i) { var w = xWeightedLength(ln); if (w > longestW) { longestW = w; longest = i; } });
+        lines.forEach(function (ln, i) { if (i !== longest) othersW += xWeightedLength(ln) + 1; });
+        var result = null;
+        if (longest >= 0) {
+          var room = bodyBudget - othersW - 2;
+          if (room > 10) {
+            var copyLines = lines.slice();
+            copyLines[longest] = truncateToXWeight(copyLines[longest], room) + '…';
+            var joined = copyLines.join('\n');
+            if (xWeightedLength(joined) <= bodyBudget) result = joined;
+          }
+        }
+        if (result === null) result = truncateToXWeight(lines.join('\n'), Math.max(0, bodyBudget - 2)) + '…';
+        return cleanShareText(result + (suffix ? suffixSep + suffix : ''));
+      }
+      function resolveText(t) { return typeof t === 'function' ? t() : t; }
+      function copyTextAuto(text) {
+        text = cleanShareText(text);
+        function fb() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {}, fb);
+        } else fb();
+      }
+      function setShareStatusAfter(container, msg) {
+        if (!container || !container.parentElement) return;
+        var st = container.nextElementSibling;
+        if (!st || !st.classList || !st.classList.contains('share-status-auto')) {
+          st = document.createElement('p');
+          st.className = 'share-status-auto';
+          st.setAttribute('aria-live', 'polite');
+          container.insertAdjacentElement('afterend', st);
+        }
+        st.textContent = msg;
+      }
+      function shareBlobOrFallback(blob, filename, text, opts) {
+        text = cleanShareText(text);
+        opts = opts || {};
+        var file = null;
+        try { file = new File([blob], filename, { type: blob.type || 'image/png' }); } catch (e) { file = null; }
+        var supported = false;
+        if (file) {
+          try { supported = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file], text: text })); } catch (e) { supported = false; }
+        }
+        if (!supported) { if (opts.fallback) opts.fallback(); return; }
+        navigator.share({ files: [file], text: text }).then(function () {
+          if (opts.onShared) opts.onShared();
+        }, function (err) {
+          if (err && err.name === 'AbortError') { if (opts.onAbort) opts.onAbort(); }
+          else if (opts.fallback) opts.fallback();
+        });
+      }
+      function downloadBlob(blob, filename) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      }
+      function urlBlob(url, cb) {
+        fetch(url).then(function (r) { return r.blob(); }).then(cb).catch(function () { cb(null); });
+      }
+      function makeCaptionCopyButton(text) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn copy share-copy';
+        b.setAttribute('data-copy', text);
+        b.innerHTML = ICON_LINK + '<span>文面をコピー</span>';
+        b.setAttribute('data-orig', b.innerHTML);
+        return b;
+      }
+      function makeIgFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn ig';
+        b.innerHTML = ICON_IG + '<span>Instagramで共有</span>';
+        b.addEventListener('click', function () {
+          var t = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) {
+              copyTextAuto(t);
+              window.open('https://www.instagram.com/', '_blank', 'noopener');
+              setShareStatusAfter(statusHost, 'キャプションをコピーしてInstagramを開きました。画像を選んで、キャプションを貼り付けて投稿してください。');
+              return;
+            }
+            shareBlobOrFallback(blob, filename, t, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。Instagramでは、画像とキャプションが入った状態で開きます。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(t);
+                window.open('https://www.instagram.com/', '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '画像を保存し、キャプションをコピーしてInstagramを開きました。保存した画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。');
+              }
+            });
+          });
+        });
+        return b;
+      }
+      function makeTtFileButton(getBlob, filename, text, statusHost) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share-btn tt';
+        b.innerHTML = ICON_TT + '<span>TikTok用に共有／保存</span>';
+        b.addEventListener('click', function () {
+          var tx = resolveText(text);
+          getBlob(function (blob) {
+            if (!blob) {
+              copyTextAuto(tx);
+              window.open(TIKTOK_URL, '_blank', 'noopener');
+              setShareStatusAfter(statusHost, 'キャプションをコピーしてTikTokを開きました。動画や画像を選んで、キャプションを貼り付けて投稿してください。');
+              return;
+            }
+            shareBlobOrFallback(blob, filename, tx, {
+              onShared: function () { setShareStatusAfter(statusHost, '共有シートを開きました。TikTokでは、動画／画像とキャプションが入った状態で開きます。'); },
+              onAbort: function () { setShareStatusAfter(statusHost, '共有はキャンセルされました。'); },
+              fallback: function () {
+                downloadBlob(blob, filename);
+                copyTextAuto(tx);
+                window.open(TIKTOK_URL, '_blank', 'noopener');
+                setShareStatusAfter(statusHost, '動画／画像を保存し、キャプションをコピーしてTikTokを開きました。保存した動画／画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。');
+              }
+            });
+          });
+        });
+        return b;
+      }
+
+      /* リンクコピー（完了表示つき） */
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.share-copy') : null;
+        if (!btn) return;
+        var url = btn.getAttribute('data-copy');
+        if (typeof cleanShareText === 'function') url = cleanShareText(url);
+        var orig = btn.getAttribute('data-orig');
+        function done() {
+          btn.innerHTML = '<span>コピーしました</span>';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.innerHTML = orig;
+            btn.classList.remove('copied');
+          }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      function contentPostText(kind, intro, url) {
+        var meta = {
+          manga: ['4コマ漫画', '📚', '応援サイト（非公式）で4コマ漫画を公開中！', '4コマ漫画はこちら'],
+          video: ['動画', '🎬', '応援サイト（非公式）で動画を公開中！', '動画はこちら'],
+          gif: ['図解GIF', '🎞️', '応援サイト（非公式）で図解GIFを公開中！', 'GIFはこちら'],
+          family: ['家族で話すネタ', '💬', '応援サイト（非公式）で、家族で話すネタ集を公開中！', 'ネタ集はこちら'],
+          theme: ['テーマ別シェア', '📣', '応援サイト（非公式）で、テーマ別に紹介中！', 'くわしくはこちら'],
+          breakroom: ['休憩室', '☕', '応援サイト（非公式）で、休憩室を公開中！', '休憩室はこちら'],
+          summary: ['30秒まとめ', '⏱️', '応援サイト（非公式）で、30秒まとめを公開中！', 'まとめはこちら'],
+          countdown: ['カウントダウン', '⏳', '応援サイト（非公式）で、住民投票までの日数を公開中！', 'カウントダウンはこちら'],
+          quiz: ['クイズ', '❓', '応援サイト（非公式）で、クイズを公開中！', 'クイズはこちら'],
+          checker: ['暮らしチェッカー', '🔍', '応援サイト（非公式）で、暮らしチェッカーを公開中！', 'チェッカーはこちら'],
+          qa: ['Q&A', '💡', '応援サイト（非公式）でQ&Aを公開中！', 'Q&Aはこちら'],
+          kawaranai: ['変わらないこと', '✅', '応援サイト（非公式）で「変わらないこと」を公開中！', '「変わらないこと」はこちら'],
+          myward: ['わたしの区', '🏠', '応援サイト（非公式）で「わたしの区はどうなる？」を公開中！', '「わたしの区」はこちら'],
+          vision: ['ビジョン', '🌱', '応援サイト（非公式）で、3つのビジョンを公開中！', 'ビジョンはこちら'],
+          generation: ['世代別の話', '👥', '応援サイト（非公式）で、世代別の良くなることを公開中！', '世代別の話はこちら'],
+          gallery: ['未来の大阪ギャラリー', '📷', '応援サイト（非公式）で、未来の大阪ギャラリーを公開中！', 'ギャラリーはこちら'],
+          project: ['大阪市内のプロジェクト', '🏗️', '応援サイト（非公式）で、市内で進むプロジェクトを公開中！', 'プロジェクトはこちら'],
+          jisseki: ['大阪の実績と課題', '📊', '応援サイト（非公式）で、大阪の実績と課題を公開中！', '実績と課題はこちら'],
+          news: ['ニュース', '📰', '応援サイト（非公式）で、関連ニュースを紹介中！', 'ニュースはこちら'],
+          gen: ['投稿文', '✍️', '応援サイト（非公式）で、テーマ別の投稿文を公開中！', '投稿文はこちら'],
+          flyer: ['チラシ', '📄', '応援サイト（非公式）で、A4チラシを公開中！', 'チラシはこちら'],
+          frame: ['輪っかフレーム', '🌀', '応援サイト（非公式）で、輪っかフレームを公開中！', 'フレームはこちら'],
+          generic: ['このサイト', '📣', '応援サイト（非公式）で公開中！', 'くわしくはこちら']
+        };
+        var m = meta[kind] || meta.generic;
+        /* Xの上限（280字）に必ず収まる形で返す（紹介文が長い項目は自動で短縮） */
+        return fitForX([m[0] + 'で分かる大阪副首都構想' + m[1], m[2], intro, m[3] + '👇', url, POST_HASHTAGS].join('\n'));
+      }
+      function toolPostText(tool, intro, url) {
+        /* 道具の投稿文も、マンガ・動画と同じ6行の型に統一します */
+        return fitForX([tool + 'で作れる大阪副首都構想📣', '応援サイト（非公式）で、' + tool + 'を公開中！', intro, tool + 'はこちら👇', url, POST_HASHTAGS].join('\n'));
+      }
+      /* ========= 文字サイズ切替（極小／小／標準／大／特大） ========= */
+      (function () {
+        var btns = document.querySelectorAll('.font-switch button');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.documentElement.classList.remove('font-xsmall', 'font-small', 'font-large', 'font-xlarge');
+            var f = btn.getAttribute('data-font');
+            if (f) document.documentElement.classList.add(f);
+            btns.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+      })();
+
+
+/* ========= v1.1追加：検索・30秒まとめ・応援ツール拡充・読み上げ ========= */
+function openSectionById(id) {
+var el = document.getElementById(id);
+if (!el) return;
+var sec = el.tagName === 'SECTION' ? el : (el.closest ? el.closest('section') : null);
+if (sec) {
+var panel = sec.querySelector('.acc-panel');
+if (panel && panel.hidden) {
+var btn = sec.querySelector('.acc-toggle');
+if (btn) btn.click();
+}
+}
+/* 作品タブ（マンガ・動画・GIF）や応援ツールの道具が対象なら、その項目も開く */
+if (el.tagName === 'BUTTON' && (el.classList.contains('manga-tab') || el.classList.contains('video-tab') || el.classList.contains('gif-tab'))) el.click();
+var fold = el.classList && el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start'});}, 60);
+}
+
+function loadImgCached(src) {
+return new Promise(function (resolve, reject) {
+var im = new Image();
+im.onload = function () { resolve(im);};
+im.onerror = reject;
+im.src = src;
+});
+}
+function drawCover(ctx, img, x, y, w, h) {
+var s = Math.max(w / img.width, h / img.height);
+var dw = img.width * s, dh = img.height * s;
+ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+function wrapTextLines(ctx, text, maxW) {
+var lines = [], cur = '';
+for (var i = 0; i < text.length; i++) {
+var t = cur + text.charAt(i);
+if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = text.charAt(i);}
+else cur = t;
+}
+if (cur) lines.push(cur);
+return lines;
+}
+function downloadCanvas(canvas, name) {
+canvas.toBlob(function (b) {
+if (!b) return;
+var a = document.createElement('a');
+a.href = URL.createObjectURL(b);
+a.download = name;
+document.body.appendChild(a);
+a.click();
+setTimeout(function () { URL.revokeObjectURL(a.href); a.remove();}, 500);
+}, 'image/png');
+}
+
+/* ---------- 読み上げボタン（各セクション） ---------- */
+(function () {
+if (!('speechSynthesis' in window)) return;
+var currentBtn = null;
+function resetBtn() {
+if (currentBtn) { currentBtn.setAttribute('aria-pressed', 'false'); currentBtn.textContent = '読み上げ'; currentBtn = null;}
+}
+document.querySelectorAll('main section').forEach(function (sec) {
+var head = sec.querySelector('.sec-head');
+if (!head) return;
+var wrap = document.createElement('div');
+wrap.className = 'tts-controls';
+var speakBtn = document.createElement('button');
+speakBtn.type = 'button';
+speakBtn.className = 'tts-btn';
+speakBtn.textContent = '読み上げ';
+speakBtn.setAttribute('aria-pressed', 'false');
+var stopBtn = document.createElement('button');
+stopBtn.type = 'button';
+stopBtn.className = 'tts-btn';
+stopBtn.textContent = '停止';
+speakBtn.addEventListener('click', function () {
+window.speechSynthesis.cancel();
+resetBtn();
+var clone = sec.cloneNode(true);
+clone.querySelectorAll('.tts-controls,.acc-toggle, script, style').forEach(function (n) { n.remove();});
+var text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+if (!text) return;
+var chunks = [];
+var parts = text.split('。');
+var cur = '';
+parts.forEach(function (p) {
+var s = p + '。';
+if ((cur + s).length > 160 && cur) { chunks.push(cur); cur = s;}
+else cur += s;
+});
+if (cur) chunks.push(cur);
+currentBtn = speakBtn;
+speakBtn.setAttribute('aria-pressed', 'true');
+speakBtn.textContent = '読み上げ中…';
+chunks.forEach(function (c, i) {
+var u = new SpeechSynthesisUtterance(c);
+u.lang = 'ja-JP';
+if (i === chunks.length - 1) u.onend = resetBtn;
+window.speechSynthesis.speak(u);
+});
+});
+stopBtn.addEventListener('click', function () {
+window.speechSynthesis.cancel();
+resetBtn();
+});
+wrap.appendChild(speakBtn);
+wrap.appendChild(stopBtn);
+head.appendChild(wrap);
+});
+})();
+
+      var accOpeners = {};
+
+      /* ========= アイテムのアンカーへの着地 =========
+         シェアリンクの #gif-1 / #video-1 / #manga-ep1 / #family-1 などで開かれたとき、
+         閉じているセクションを先に開いて、そのアイテムの位置まで移動します。
+         マンガのアンカーでは、対象の話を表示に切り替えます。 */
+      (function () {
+        var h = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!h) return;
+        var isItem = /^(gif|video|family)-\d+$/.test(h) || /^manga-ep\d+$/.test(h);
+        var isTool = /^tool(-|$)/.test(h);
+        if (!isItem && !isTool) return;
+        var el = document.getElementById(h);
+        if (!el) return;
+        var sec = el.closest ? el.closest('section') : null;
+        if (sec && accOpeners[sec.id]) accOpeners[sec.id]();
+        if (isItem && el.tagName === 'BUTTON') el.click();
+        if (isTool) {
+          var fold = el.classList.contains('tool-fold') ? el : (el.closest ? el.closest('.tool-fold') : null);
+          if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
+        }
+        setTimeout(function () {
+          el.scrollIntoView({ block: 'start' });
+        }, 120);
+      })();</script>
+<script>
+/* ---------- クイズ ---------- */
+(function () {
+var body = document.getElementById('quiz-body');
+var result = document.getElementById('quiz-result');
+var xBtn = document.getElementById('quiz-x');
+var igBtn = document.getElementById('quiz-ig');
+var quizText = '';
+if (igBtn) igBtn.addEventListener('click', function () {
+if (!quizText) return;
+copyTextAuto(quizText);
+window.open('https://www.instagram.com/', '_blank', 'noopener');
+var qst = document.getElementById('quiz-status');
+if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、Instagramを開きました。投稿したい写真や画像を選んで、キャプションを貼り付けて投稿してください（InstagramにはWebから直接投稿する仕組みがありません）。';
+});
+var ttBtn = document.getElementById('quiz-tt');
+if (ttBtn) ttBtn.addEventListener('click', function () {
+if (!quizText) return;
+copyTextAuto(quizText);
+window.open('https://www.tiktok.com/', '_blank', 'noopener');
+var qst = document.getElementById('quiz-status');
+if (qst) qst.textContent = 'キャプション（簡単な文章＋ハッシュタグ）をコピーして、TikTokを開きました。投稿したい動画や画像を選んで、キャプションを貼り付けて投稿してください（TikTokにはWebから直接投稿する仕組みがありません）。';
+});
+if (!body ||!result) return;
+/* 問題プール（全40問）。サイトに掲載している裏取り済みの事実だけから出題します。
+   毎回、プール全体をシャッフルして重なりなく10問を選び、出題順も選択肢の並びもシャッフルします。 */
+var POOL = [
+{ q: '大阪市は、いくつの特別区に作り替わる？', opts: ['2つ', '4つ', '24つ'], ans: 1},
+{ q: '特別区になっても、今の区役所はどうなる？', opts: ['全部なくなる', '今の場所のまま使える', '市役所に集約される'], ans: 1},
+{ q: '大阪副首都構想の是非を決めるのは？', opts: ['知事の判断', '国会の議決', '住民投票'], ans: 2},
+{ q: '特別区の設置（スタート）は、いつ予定？', opts: ['2027年4月11日', '2028年4月ごろ', '2031年1月1日'], ans: 2},
+{ q: '4つの特別区の議員定数は、合計何人？', opts: ['50人', '70人', '100人'], ans: 1},
+{ q: '特別区設置協定書案が、法定協議会で決定したのはいつ？', opts: ['2026年11月26日', '2026年11月27日', '2027年4月11日'], ans: 0},
+{ q: '協定書案を決めた「法定協議会」とは、どんな場？', opts: ['国会の委員会', '総務省の内部会議', '府と市の代表が集まって決める公式の話し合いの場'], ans: 2},
+{ q: '協定書案で示された、4特別区あわせての職員配置は約何人？', opts: ['約5,000人', '約12,800人', '約30,000人'], ans: 1},
+{ q: '特別区の区長は、どうやって決まる？', opts: ['大阪府知事が任命する', '区議会が互選する', '住民の選挙で選ばれる'], ans: 2},
+{ q: '協定書案で、国に整備を提起するとされた機関は？', opts: ['副首都推進局', '「大阪警視庁」「大阪消防庁」（いずれも仮称）', '大阪港湾局'], ans: 1},
+{ q: '人口が最も多い特別区はどれ？', opts: ['淀川区（約53万人）', '中央区（約68万人）', '天王寺区（約89万人）'], ans: 2},
+{ q: '議員定数が最も多い特別区はどれ？', opts: ['北区（17人）', '中央区（18人）', '天王寺区（22人）'], ans: 2},
+{ q: '淀川区は、今のいくつの行政区で構成される？', opts: ['4つ', '6つ', '7つ'], ans: 0},
+{ q: '北区の本庁舎になるのは？', opts: ['今の北区役所', '今の大阪市役所本庁舎（中之島）', '新しく建てる庁舎'], ans: 1},
+{ q: '中央区の本庁舎（今の中央区役所）は、堺筋本町駅からどれくらい？', opts: ['約100m', '約500m', '約2km'], ans: 0},
+{ q: '天王寺区の本庁舎（今の天王寺区役所）の最寄り駅は？', opts: ['天王寺駅', '四天王寺前夕陽ケ丘駅', '阿倍野駅'], ans: 1},
+{ q: '執務スペースの不足分を中之島庁舎で確保する計画なのは、どの特別区？', opts: ['北区と中央区', '淀川区と天王寺区', '4区すべて'], ans: 1},
+{ q: '4つの特別区の本庁舎は、どうやって用意する？', opts: ['全部、新しく建てる', '今ある庁舎を活用する', '民間のビルを借りる'], ans: 1},
+{ q: '職員が最も多い特別区はどれ？', opts: ['北区（約3,100人）', '中央区（約3,300人）', '天王寺区（約4,000人）'], ans: 2},
+{ q: '区議会の最初の選挙区は、どういう単位で設計されている？', opts: ['今の24行政区の単位', '4特別区をさらに細かく割った単位', '大阪府議会と同じ単位'], ans: 0},
+{ q: '今の24行政区は、特別区になっても何として残る？', opts: ['総合区', '地域自治区', '出張所'], ans: 1},
+{ q: '住民投票で投票できるのは？', opts: ['大阪府民全員', '大阪市民（選挙人名簿に登録されている人）', '関西に住む人全員'], ans: 1},
+{ q: '住民投票で、特別区の設置へ進む条件は？', opts: ['賛成が有効投票の過半数を超えること', '投票率が50％以上で、賛成が多数になること', '賛成が3分の2以上になること'], ans: 0},
+{ q: '住民投票には「投票率が何％以上ないと成立しない」という下限の決まりは？', opts: ['ある（50％）', 'ある（30％）', 'ない'], ans: 2},
+{ q: '特別区の設置に住民投票を必須としている法律は？', opts: ['大都市法（大都市地域における特別区の設置に関する法律）', '副首都法', '地方自治法'], ans: 0},
+{ q: '住民投票の日程（予定）は？', opts: ['2026年11月26日', '2027年4月11日', '2031年1月1日'], ans: 1},
+{ q: '住民投票と同日の実施が想定されているのは？', opts: ['衆議院選挙', '統一地方選挙', '参議院選挙'], ans: 1},
+{ q: '住民投票で賛成が多数になったら、その後はどう進む？', opts: ['その日から特別区が始まる', '府と市が共同で総務大臣に設置を申請する', '国会でもう一度議決する'], ans: 1},
+{ q: '大阪都構想をめぐる住民投票は、これまで何回行われた？', opts: ['1回', '2回', '3回'], ans: 1},
+{ q: '2015年の第1回住民投票の結果は？', opts: ['賛成多数で可決', '大差で否決', '僅差で否決'], ans: 2},
+{ q: '2015年の投票で問われたのは、いくつの特別区への再編案？', opts: ['4つ', '5つ', '8つ'], ans: 1},
+{ q: '2020年の第2回住民投票の、賛成と反対の票差はおよそ？', opts: ['約1,000票', '約1万7千票', '約17万票'], ans: 1},
+{ q: '2020年の住民投票で、前回と違って賛成に回った政党は？', opts: ['公明党', '自民党', '共産党'], ans: 0},
+{ q: '「副首都法」が施行されたのはいつ？', opts: ['2026年2月', '2026年10月', '2026年11月'], ans: 1},
+{ q: '副首都の候補に名乗りをあげているのは、大阪のほかにどこ？', opts: ['福岡・名古屋・北海道', '京都・神戸・奈良', '仙台・広島・熊本'], ans: 0},
+{ q: '副首都の指定に、数や先着の定めは？', opts: ['先着で1か所だけ', '最大で2か所まで', '数や先着の定めはない'], ans: 2},
+{ q: '副首都指定の運用が始まる想定時期は？', opts: ['2027年6月以降', '2028年4月ごろ', '2031年1月1日'], ans: 1},
+{ q: '2021年に制定された、特別区を置かずに広域行政を府市一体で進める条例は？', opts: ['広域行政一元化条例', '副首都条例', '大阪都条例'], ans: 0},
+{ q: '協定書案に明記されている、非常時の体制づくりとは？', opts: ['首都機能を代替できる体制づくり', '自衛隊の常駐', '避難所の数を倍にする計画'], ans: 0},
+{ q: '大阪市の人口はおよそ？', opts: ['約88万人', '約140万人', '270万人超'], ans: 2}
+];
+var PER_RUN = 10;
+var BEST_KEY = 'osaka-fukushuto-quiz-best-time';
+var memBest = null;
+var score = 0, answered = 0, total = 0, startAt = 0, timerId = null, playing = false;
+function shuffle(arr) {
+for (var i = arr.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+}
+return arr;
+}
+function fmtTime(ms) {
+var sec = ms / 1000;
+if (sec < 60) return sec.toFixed(1) + '秒';
+var m = Math.floor(sec / 60);
+var s = sec - m * 60;
+return m + '分' + s.toFixed(1) + '秒';
+}
+function loadBest() {
+try {
+var v = window.localStorage.getItem(BEST_KEY);
+if (v !== null && v !== '') { var n = parseInt(v, 10); if (!isNaN(n)) return n; }
+} catch (e) {}
+return memBest;
+}
+function saveBest(ms) {
+memBest = ms;
+try { window.localStorage.setItem(BEST_KEY, String(ms)); } catch (e) {}
+}
+function stopTimer() {
+if (timerId !== null) { clearInterval(timerId); timerId = null; }
+}
+function hideShare() {
+quizText = '';
+if (xBtn) xBtn.hidden = true;
+if (igBtn) igBtn.hidden = true;
+if (ttBtn) ttBtn.hidden = true;
+}
+function showStart() {
+stopTimer();
+playing = false;
+body.innerHTML = '';
+result.textContent = '';
+hideShare();
+var best = loadBest();
+var info = document.createElement('p');
+info.className = 'quiz-best';
+info.textContent = best !== null
+? 'ベストタイム（全問正解の最速記録）：' + fmtTime(best)
+: '全問正解すると、かかった時間がベストタイムとして、この端末に記録されます。';
+body.appendChild(info);
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'btn btn-primary quiz-start-btn';
+btn.textContent = 'クイズをはじめる（' + PER_RUN + '問）';
+btn.addEventListener('click', startQuiz);
+body.appendChild(btn);
+}
+function startQuiz() {
+stopTimer();
+score = 0; answered = 0; playing = true;
+result.textContent = '';
+hideShare();
+body.innerHTML = '';
+/* プール全体をシャッフルして先頭から選ぶ＝重なりなし・均等な抽選 */
+var picked = shuffle(POOL.slice()).slice(0, PER_RUN);
+total = picked.length;
+var meta = document.createElement('div');
+meta.className = 'quiz-meta';
+var timerEl = document.createElement('span');
+timerEl.className = 'quiz-timer';
+timerEl.textContent = '経過時間 0.0秒';
+var progEl = document.createElement('span');
+progEl.className = 'quiz-progress';
+progEl.textContent = '回答 0 / ' + total;
+meta.appendChild(timerEl);
+meta.appendChild(progEl);
+body.appendChild(meta);
+startAt = Date.now();
+timerId = setInterval(function () {
+timerEl.textContent = '経過時間 ' + fmtTime(Date.now() - startAt);
+}, 100);
+picked.forEach(function (item, qi) {
+var wrap = document.createElement('div');
+wrap.className = 'quiz-q';
+var p = document.createElement('p');
+p.textContent = 'Q' + (qi + 1) + '．' + item.q;
+wrap.appendChild(p);
+var opts = document.createElement('div');
+opts.className = 'quiz-opts';
+var order = shuffle(item.opts.map(function (label, oi) { return { label: label, ok: oi === item.ans }; }));
+order.forEach(function (o) {
+var b = document.createElement('button');
+b.type = 'button';
+b.textContent = o.label;
+b.addEventListener('click', function () {
+if (!playing) return;
+var btns = opts.querySelectorAll('button');
+btns.forEach(function (bb, bi) {
+bb.disabled = true;
+if (order[bi].ok) bb.classList.add('correct');
+});
+if (o.ok) { score++; }
+else { b.classList.add('wrong'); }
+answered++;
+progEl.textContent = '回答 ' + answered + ' / ' + total;
+if (answered === total) finishQuiz(timerEl);
+});
+opts.appendChild(b);
+});
+wrap.appendChild(opts);
+body.appendChild(wrap);
+});
+}
+function finishQuiz(timerEl) {
+playing = false;
+stopTimer();
+var elapsed = Date.now() - startAt;
+if (timerEl) timerEl.textContent = '経過時間 ' + fmtTime(elapsed) + '（終了）';
+var msg = '結果：' + total + '問中 ' + score + ' 問正解でした。所要時間は ' + fmtTime(elapsed) + ' でした。';
+if (score === total) {
+var prev = loadBest();
+if (prev === null || elapsed < prev) {
+saveBest(elapsed);
+msg += '全問正解です！' + (prev === null ? 'ベストタイムを記録しました。' : 'ベストタイム更新です！（これまでの記録：' + fmtTime(prev) + '）');
+} else {
+msg += '全問正解です！ベストタイムは ' + fmtTime(prev) + ' です。';
+}
+} else {
+msg += '気になった問題は、このサイトの各セクションで確かめられます。';
+var cur = loadBest();
+if (cur !== null) msg += 'ベストタイム（全問正解）：' + fmtTime(cur);
+}
+result.textContent = msg;
+quizText = contentPostText('quiz', '「大阪副首都構想クイズ」で' + total + '問中' + score + '問正解でした！（所要時間 ' + fmtTime(elapsed) + '）', ITEM_SHARE_BASE + '#quiz');
+if (xBtn) {
+xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(quizText);
+xBtn.hidden = false;
+}
+if (igBtn) igBtn.hidden = false;
+if (ttBtn) ttBtn.hidden = false;
+var retry = document.createElement('div');
+retry.className = 'quiz-retry';
+var rb = document.createElement('button');
+rb.type = 'button';
+rb.className = 'btn btn-ghost';
+rb.textContent = 'もう一度挑戦する（問題はシャッフルされます）';
+rb.addEventListener('click', startQuiz);
+retry.appendChild(rb);
+body.appendChild(retry);
+}
+showStart();
+})();
+</script>
+<script src="seasonal.js?v=3880"></script>
+<script src="enhance.js?v=3880"></script>
 </body>
 </html>
