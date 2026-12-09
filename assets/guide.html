@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3260" />
+    <link rel="stylesheet" href="site.css?v=3270" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -61,6 +61,14 @@
       .gd-card span { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
       .gd-tips { background: var(--card2); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 12px; margin: 12px 0; }
       .gd-tips li { margin: 8px 0; line-height: 1.7; }
+    /* 読みやすさ支援の案内（v32.7）：色は既存のCSS変数のみ使用 */
+    .a11y-block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 14px; margin: 12px 0; }
+    .a11y-block h4 { font-size: 1.08rem; margin: 14px 0 6px; line-height: 1.5; }
+    .a11y-block p { line-height: 1.8; margin: 8px 0; }
+    .a11y-block ol { margin: 8px 0 10px; padding-left: 1.6em; }
+    .a11y-block ol li { margin: 7px 0; line-height: 1.8; }
+    .a11y-note { color: var(--ink-soft); font-size: .92rem; line-height: 1.7; }
+
     
     /* 情報の種類ラベル（試験導入 v24.80） */
     .kind-legend { border: 1px solid #cfd8cf; background: #f6f8f3; border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: .92em; }
@@ -219,6 +227,7 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#guide">サイトの使い方</a>
+        <a href="#accessibility">読みやすく・聞きやすく</a>
         <a href="#info-kinds">情報の種類</a>
         <a href="#subscribe">更新を受け取る</a>
       </div>
@@ -301,7 +310,101 @@
           </ul>
         </div>
 
-        <h3 id="info-kinds" style="margin-top:26px;">情報の種類 ― 4つの区分</h3>
+                <h3 id="accessibility" style="margin-top:30px;">読みやすく・聞きやすく・探しやすく ― 読みやすさ支援の案内</h3>
+        <p>文字が小さい、漢字が読みにくい、画面がまぶしい、読むのが大変で耳で聞きたい。そんなときに使える機能を、このサイトには用意しています。どれも無料で、登録もいりません。設定はお使いの端末の中にだけ保存され、外に送信されることはありません。</p>
+        <p class="a11y-note">※「ふりがな」「文字を大きく」「ダークモード」「季節演出」のボタンは、ページを開いたあとに画面上のヘッダー（上の部分）へ自動で差し込まれます。開いてすぐには見えないことがあるので、少し待ってからヘッダーをご覧ください。印刷用のページ（flyer-print.html）には、これらのボタンは出ません。</p>
+
+        <div class="a11y-block reveal">
+          <h4>1．文字を読みやすくする</h4>
+          <p><strong>文字サイズ（5段階）</strong> ― すべてのページのヘッダー右上にあります。</p>
+          <ol>
+            <li>ページの上の「文字サイズ」を見つけます。</li>
+            <li>「極小」「小」「標準」「大」「特大」の中から、読みやすい大きさを押します。</li>
+            <li>設定は端末に保存され、次に開いたときもその大きさのままです。</li>
+          </ol>
+          <p><strong>文字を大きく（オン／オフ）</strong> ― ヘッダーに差し込まれるボタンです。本文の文字を少し大きくし、行の間も広げます。</p>
+          <ol>
+            <li>ヘッダーの「文字を大きく：オフ」と書かれたボタンを押します。</li>
+            <li>表示が「文字を大きく：オン」に変われば、設定できています。</li>
+            <li>元に戻すときは、もう一度同じボタンを押します。</li>
+          </ol>
+          <p><strong>ふりがな（オン／オフ）</strong> ― ヘッダーに差し込まれるボタンです。本文に出てくる用語に、ふりがな（読み方）を付けます。</p>
+          <ol>
+            <li>ヘッダーの「ふりがな：オフ」と書かれたボタンを押します。</li>
+            <li>表示が「ふりがな：オン」に変われば、設定できています。</li>
+            <li>元に戻すときは、もう一度同じボタンを押します。</li>
+          </ol>
+          <p class="a11y-note">ふりがなが付くのは、用語集に載っている用語だけです。すべての漢字に付くわけではありません。見出しやリンク、ボタンの中の文字には付きません。あとから読み込まれる記事など、一部の内容にも付きません。</p>
+          <p><strong>難しい言葉の意味をその場で見る</strong> ― 対象のページでは、本文中の用語に点線が付いています。その言葉を押す（パソコンでは上にマウスを置く）と、短い説明が出ます。まとめて読みたいときは<a href="qa.html#glossary">用語集</a>をご覧ください。</p>
+        </div>
+
+        <div class="a11y-block reveal">
+          <h4>2．画面の明るさと飾りを変える</h4>
+          <p><strong>ダークモード（オン／オフ）</strong> ― ヘッダーに差し込まれるボタンです。画面を暗い色に切り替えます。夜や、明るい画面がまぶしいときにどうぞ。</p>
+          <ol>
+            <li>ヘッダーの「ダークモード：オフ」と書かれたボタンを押します。</li>
+            <li>表示が「ダークモード：オン」に変わり、画面が暗くなります。</li>
+            <li>元に戻すときは、もう一度同じボタンを押します。設定は端末に保存されます。</li>
+          </ol>
+          <p class="a11y-note">はじめて開いたときは、お使いの端末の明るさ設定（ダークモードかどうか）に合わせて表示されます。</p>
+          <p><strong>季節演出（オン／オフ）</strong> ― 雪や桜など、季節の飾りの表示を切り替えます。ボタンはヘッダーに差し込まれます。</p>
+          <ol>
+            <li>ヘッダーの「季節演出：オン」と書かれたボタンを押します。</li>
+            <li>ページが読み込み直され、飾りが消えます。</li>
+            <li>戻すときは「季節演出：オフ」のボタンを押します。</li>
+          </ol>
+          <p class="a11y-note">このボタンが出るのは、季節の飾りがある期間だけです。期間の外では、飾りもボタンも出ません。また、お使いの端末で「動きを減らす」設定にしていると、一部の動きのある演出は自動で抑えられます。</p>
+        </div>
+
+        <div class="a11y-block reveal">
+          <h4>3．耳で聞く</h4>
+          <p>読むのが大変なときは、音声で聞くこともできます。このサイトには、次の3つの聞き方があります。</p>
+          <p><strong>聴くブログ</strong> ― ブログ記事の文章を、合成音声で読み上げたものです。</p>
+          <ol>
+            <li><a href="blog.html">ブログ</a>から、読みたい記事を開きます（記事ごとの専用ページで開いてください）。</li>
+            <li>記事の上の方にある「この記事を聞く（音声・約○分）」の再生ボタンを押します。</li>
+          </ol>
+          <p class="a11y-note">音声がある記事だけに、このボタンが出ます。すべての記事に音声があるわけではありません。</p>
+          <p><strong>副首都ラジオ</strong> ― 解説動画の音声だけを集めたラジオです。</p>
+          <ol>
+            <li><a href="radio.html">副首都ラジオ</a>を開きます。</li>
+            <li>聞きたい回を押すと、その回から再生が始まり、終わると自動で次の回へ進みます。</li>
+            <li>止め忘れが心配なときは、スリープタイマー（15分／30分／60分／この回が終わったら）を選んでください。速さは0.75倍から2倍まで変えられます。</li>
+          </ol>
+          <p class="a11y-note">画面を消しても音声は続きます（お使いのブラウザによります）。前回聞いた回と場所は端末に残るので、次は続きから聞けます。</p>
+          <p><strong>ポッドキャスト</strong> ― 毎日3回（朝6時・昼11時・夕方17時）に新しい回が出る音声番組です。</p>
+          <ol>
+            <li><a href="podcast.html">ポッドキャスト</a>を開きます。</li>
+            <li>聞きたい回を選んで、再生ボタンを押します。その場で聞けます。</li>
+            <li>ポッドキャストアプリで聞きたいときは、ページにあるRSSフィード（podcast.xml）をアプリに登録してください。</li>
+          </ol>
+          <p><strong>動画の字幕</strong> ― <a href="video.html">動画のページ</a>の自作の解説動画には、日本語の字幕があります。</p>
+          <ol>
+            <li>見たい動画を開いて再生します。</li>
+            <li>動画のそばにある「字幕をオンにする」ボタンを押します。</li>
+            <li>消すときは「字幕をオフにする」ボタンを押します。</li>
+          </ol>
+        </div>
+
+        <div class="a11y-block reveal">
+          <h4>4．探したいものを見つける</h4>
+          <p><strong>サイト内検索</strong> ― すべてのページの上に、検索の欄があります。</p>
+          <ol>
+            <li>ページの上の「サイト内検索」の欄に、知りたい言葉を入れます（例：区役所、給食、住民投票）。</li>
+            <li>関係する場所の一覧が出るので、行きたい場所を押します。</li>
+          </ol>
+          <p><strong>横断検索</strong> ― Q&amp;A・判定所・ブログ・用語集・あなたの区を、まとめて探せる検索です。</p>
+          <ol>
+            <li><a href="search.html">横断検索</a>を開きます。</li>
+            <li>「探したい言葉」に言葉を入れます。短い言葉（例：水道、教員）がコツです。</li>
+            <li>種類のボタンを押すと、Q&amp;Aだけ、判定所だけ、というように絞り込めます。</li>
+          </ol>
+          <p><strong>通信が切れたとき</strong> ― 主なページは、一度開いたあとは端末に保存され、通信が切れても読めることがあります。通信が切れた状態で開くと、案内のページ（オフライン用）が出ることもあります。新しい版の準備ができたときは、画面下に出る通知の「更新する」を押したときだけ、読み込み直されます。</p>
+        </div>
+
+        <p>このページで案内した機能で分からないことがあれば、まずこのページの上の「サイト内検索」で言葉を探してみてください。それでも見つからないときは、<a href="search.html">横断検索</a>や<a href="qa.html">Q&amp;A</a>もご覧ください。</p>
+
+<h3 id="info-kinds" style="margin-top:26px;">情報の種類 ― 4つの区分</h3>
         <div class="gd-tips reveal">
           <p style="margin-top:0;">このサイトの情報は、性質によって次の4つに分けて考えています。一部のページ（<a href="numbers.html#numbers-shisan">数字で見る大阪「財政試算の比較」</a>と、特集記事「大阪市を残す場合と、特別区にする場合」）では、試験的にラベルで表示しています。</p>
           <ul>
@@ -334,6 +437,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.7：使い方ガイド（guide.html）に「読みやすく・聞きやすく・探しやすく ― 読みやすさ支援の案内」を追加しました。ふりがな・文字を大きく・文字サイズ5段階・ダークモード・季節演出の切り替え、聴くブログ・副首都ラジオ・ポッドキャスト、動画の字幕、サイト内検索と横断検索など、実際に使える機能だけを、場所と手順つきで案内しています。新しい機能は追加していません。</li>
                                                                                                 <li>2026年12月9日 ― v32.6：「数字で見る大阪」に、公式データだけのグラフを3点追加しました。財政試算（公式試算）の年度推移、設置の初期コスト624億円の内訳、4つの特別区の人口の比較で、いずれもこのページに載せている出典つきの数字だけをグラフにしたもので、新しい数字は足していません。棒グラフはゼロ起点にし、もとの表や数字のテキストも併記しています。</li>
                                                                                                 <li>2026年12月9日 ― v32.5：判定所に特集「逆張りベスト10」を追加しました。全58件の中から、通説や思い込みに対して数字や制度を確かめると逆だった10件を、10位から1位の順に並べ、各判定の専用ページへリンクしました。判定の文言そのものは変えていません。</li>
                                                                                                 <li>2026年12月9日 ― v32.4：アプリとして使う仕組み（PWA）を強化しました。主なページと共通のファイルを端末へ先に保存しておき、通信が切れても読めるようにしたほか、オフラインのときに案内ページを表示するようにしました。新しい版の準備ができたときは、画面下の通知から、自分のタイミングで更新できます。</li>
@@ -724,7 +828,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.6</p>
+        <p class="version">バージョン v32.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -803,7 +907,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3260"></script>
-<script src="enhance.js?v=3260"></script>
+<script src="seasonal.js?v=3270"></script>
+<script src="enhance.js?v=3270"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3260" />
+    <link rel="stylesheet" href="assets/site.css?v=3270" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3260';
+          s.src = 'assets/search-index-full.js?v=3270';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1133,6 +1133,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.7：使い方ガイド（guide.html）に「読みやすく・聞きやすく・探しやすく ― 読みやすさ支援の案内」を追加しました。ふりがな・文字を大きく・文字サイズ5段階・ダークモード・季節演出の切り替え、聴くブログ・副首都ラジオ・ポッドキャスト、動画の字幕、サイト内検索と横断検索など、実際に使える機能だけを、場所と手順つきで案内しています。新しい機能は追加していません。</li>
                                                                                                 <li>2026年12月9日 ― v32.6：「数字で見る大阪」に、公式データだけのグラフを3点追加しました。財政試算（公式試算）の年度推移、設置の初期コスト624億円の内訳、4つの特別区の人口の比較で、いずれもこのページに載せている出典つきの数字だけをグラフにしたもので、新しい数字は足していません。棒グラフはゼロ起点にし、もとの表や数字のテキストも併記しています。</li>
                                                                                                 <li>2026年12月9日 ― v32.5：判定所に特集「逆張りベスト10」を追加しました。全58件の中から、通説や思い込みに対して数字や制度を確かめると逆だった10件を、10位から1位の順に並べ、各判定の専用ページへリンクしました。判定の文言そのものは変えていません。</li>
                                                                                                 <li>2026年12月9日 ― v32.4：アプリとして使う仕組み（PWA）を強化しました。主なページと共通のファイルを端末へ先に保存しておき、通信が切れても読めるようにしたほか、オフラインのときに案内ページを表示するようにしました。新しい版の準備ができたときは、画面下の通知から、自分のタイミングで更新できます。</li>
@@ -1614,7 +1615,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.6</p>
+        <p class="version">バージョン v32.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3014,7 +3015,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3260"></script>
-<script src="assets/enhance.js?v=3260"></script>
+<script src="assets/seasonal.js?v=3270"></script>
+<script src="assets/enhance.js?v=3270"></script>
 </body>
 </html>
