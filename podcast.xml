@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -152,6 +152,17 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261208-11-3.mp3" length="9953357" type="audio/mpeg"/>
       <itunes:duration>10:22</itunes:duration>
       <itunes:episode>12</itunes:episode>
+    </item>
+    <item>
+      <title>誰が投票できるの？ — 投票権をめぐる声に、丁寧に答える</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=13</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=13</guid>
+      <pubDate>Wed, 09 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分43秒。夜に聴くのがおすすめです。
+ミューとハルが、住民投票の投票権の範囲、11月30日の特別永住者13人の提訴、12月1日の知事・市長の受け止めについて、制度と声の両面から丁寧に解説します。「違法かどうかは裁判所が判断する。応援サイトとして結論を先取りしない」という姿勢でお届けします。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-17.mp3" length="9331277" type="audio/mpeg"/>
+      <itunes:duration>9:43</itunes:duration>
+      <itunes:episode>13</itunes:episode>
     </item>
   </channel>
 </rss>
