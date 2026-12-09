@@ -1005,6 +1005,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-fumin-tohyo-poster.jpg",
    "vtt": "sub-fumin-tohyo.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-koryoku-2031.mp4",
+   "title": "効力発生は2031年、遅すぎるのですか？（117秒）",
+   "caption": "「効力発生は2031年、遅すぎるのですか？」への答えです。効力発生日は特別区の設置の日（2031年1月1日）で、集中推進期間は2031年3月31日までですが、期間が終わっても指定は失効しません。解除は要件を満たさなくなった場合だけで、指定に数や先着の定めもありません（qa-91の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-koryoku-2031-poster.jpg",
+   "vtt": "sub-koryoku-2031.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
