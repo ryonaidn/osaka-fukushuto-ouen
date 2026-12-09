@@ -3779,3 +3779,78 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
 @media print {
   html.motion-ready .motion-item { opacity: 1 !important; transform: none !important; }
 }
+
+/* ==== v33.0 大きな見出しの細いグラデーション（深緑→ダークティール） ====
+   対象は「大きな見出し」だけ：トップのヒーロー見出し（.hero h1）と
+   セクションの大見出し（.sec-head h2）。本文・小見出し（.sub-head .sub-title を含む）・
+   リンク・ボタンには適用しない。
+   帯の上の白文字見出し（.page-band-title）は帯色の上で読めなくなるため対象外。
+   休憩室（body.page-break）の暖色テーマ見出しも対象外（従来の専用色を維持）。
+   色は変化幅を小さく抑えた穏やかな線形グラデーションのみ（メッシュ／ブロブ／
+   アウトライン文字は使わない）。静的な装飾のためモーション設定の影響は受けない。
+   フォールバック：background-clip:text 非対応環境では color の単色（深緑／ダーク時は
+   明るい緑）で表示される。印刷時と強制カラーモードでは必ず単色に戻す。
+   コントラスト（実測・計算値）：ライト #0a4d2e=8.82 / #065f46=6.82 / #0d6e63=5.44
+   （最弱背景 #f1f2ec に対して。いずれも WCAG AA 4.5:1 以上）
+   ダーク #8fd45e=7.92 / #6ad598=7.81 / #4fd1b5=7.50
+   （最弱背景 #272d20 に対して。いずれも WCAG AA 4.5:1 以上） */
+.hero h1, .sec-head h2 { color: #0a4d2e; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 {
+    background-image: linear-gradient(100deg, #0a4d2e 0%, #065f46 55%, #0d6e63 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h1 .hl-blue { color: inherit; }
+  body:not(.page-break) .sec-head h2 {
+    position: relative;
+    background-image: linear-gradient(100deg, #0a4d2e 0%, #065f46 55%, #0d6e63 100%);
+    background-repeat: no-repeat; background-position: 0 0; background-size: 100% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* 波線アンダーラインは要素の background から ::after へ移し、グラデーションと両立させる
+     （従来の波線SVG・色・サイズをそのまま流用） */
+  body:not(.page-break) .sec-head h2::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: min(180px, 62%); height: 7px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%2300582f' stroke-width='2.6' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E") left bottom / 100% 7px no-repeat;
+  }
+}
+/* ダークモード用グラデーション（2系統：OS設定追従／手動ダーク指定。従来ルールを壊さない） */
+@media (prefers-color-scheme: dark) {
+  :where(html:not([data-theme="light"])) .hero h1, :where(html:not([data-theme="light"])) .sec-head h2 { color: #8fd45e; }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    :where(html:not([data-theme="light"])) .hero h1,
+    :where(html:not([data-theme="light"])) body:not(.page-break) .sec-head h2 {
+      background-image: linear-gradient(100deg, #8fd45e 0%, #6ad598 55%, #4fd1b5 100%);
+    }
+    :where(html:not([data-theme="light"])) body:not(.page-break) .sec-head h2::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%237fce4f' stroke-width='2.6' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
+    }
+  }
+}
+:where(html[data-theme="dark"]) .hero h1, :where(html[data-theme="dark"]) .sec-head h2 { color: #8fd45e; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  :where(html[data-theme="dark"]) .hero h1,
+  :where(html[data-theme="dark"]) body:not(.page-break) .sec-head h2 {
+    background-image: linear-gradient(100deg, #8fd45e 0%, #6ad598 55%, #4fd1b5 100%);
+  }
+  :where(html[data-theme="dark"]) body:not(.page-break) .sec-head h2::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7'%3E%3Cpath d='M2 4.5 Q 16 1, 32 4.5 T 62 4.5 T 92 4.5 T 122 4.5 T 152 4.5 T 178 4.5' fill='none' stroke='%237fce4f' stroke-width='2.6' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
+  }
+}
+/* 印刷時は背景グラデーションが印刷されない環境でも読めるよう単色に戻す */
+@media print {
+  .hero h1, .sec-head h2 {
+    background: none !important; -webkit-text-fill-color: #0a4d2e !important; color: #0a4d2e !important;
+  }
+  body:not(.page-break) .sec-head h2::after { display: none; }
+}
+/* 強制カラーモード（Windows ハイコントラスト等）ではシステム色で表示する */
+@media (forced-colors: active) {
+  .hero h1, .sec-head h2 {
+    background: none !important; -webkit-text-fill-color: currentColor !important;
+  }
+  body:not(.page-break) .sec-head h2::after { display: none; }
+}
