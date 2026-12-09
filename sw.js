@@ -11,7 +11,7 @@
    - 新しいSWは自動で有効化せず待機させる。ページ側の通知バナーで利用者が
      「更新する」を押したときだけ、メッセージ（SKIP_WAITING）で有効化する。
    - オフラインで未キャッシュのページを開いたら offline.html を出す。 */
-var CACHE = 'fukushuto-pwa-v32.4';
+var CACHE = 'fukushuto-pwa-v36.4';
 
 /* プリキャッシュ対象（すべて実在ファイルのみ。HTMLはオフライン時のフォールバック用） */
 var PRECACHE_URLS = [
@@ -19,28 +19,29 @@ var PRECACHE_URLS = [
   './index.html',
   './offline.html',
   './manifest.webmanifest',
-  './assets/site.css?v=3240',
-  './assets/enhance.js?v=3240',
-  './assets/seasonal.js?v=3240',
+  './assets/site.css?v=3640',
+  './assets/enhance.js?v=3640',
+  './assets/seasonal.js?v=3640',
   './assets/favicon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
   './assets/gururin-mini.png',
   './assets/concept.html',
-  './assets/guide.html',
-  './assets/contents.html',
-  './assets/qa.html',
-  './assets/vote.html',
   './assets/numbers.html',
-  './assets/vision.html',
-  './assets/jisseki.html',
-  './assets/kawaranai.html',
+  './assets/qa.html',
+  './assets/taian.html',
   './assets/blog.html',
+  './assets/myward.html',
+  './assets/manga.html',
+  './assets/video.html',
   './assets/podcast.html',
-  './assets/news.html',
-  './assets/gururin-chat.html',
+  './assets/vote.html',
+  './assets/michinori.html',
   './assets/search.html',
-  './assets/info.html'
+  './assets/tool.html',
+  './assets/contents.html',
+  './assets/guide.html',
+  './assets/news.html'
 ];
 
 self.addEventListener('install', function (event) {

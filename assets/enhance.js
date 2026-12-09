@@ -1418,26 +1418,21 @@
    文字サイズ切替）とは重ならない。開いたときはオーバーレイ表示で本文を
    圧迫しない。リンク構成は再編後のトップナビ＋右上の補助リンクと一致。
    flyer-print.html は enhance.js を読まないため自動で対象外。
-   v21.60 でリンク構成を「サイトの全部」へ拡充（全ページ＋応援ツールの
-   全項目をグループ別に記載）。 */
+   v21.60 でリンク構成を「サイトの全部」へ拡充したが、v36.4 の再設計
+   （Ryo承認）で柱ページ＋全体目次への入口に絞り直した。 */
 (function () {
   'use strict';
   var scriptEl = document.currentScript;
   var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var GROUPS = [
-    ["📚 知る", [["index.html", "🏠 トップ"], ["concept.html", "📘 構想の中身・ヒストリー"], ["jisseki.html", "📊 実績と課題"], ["kawaranai.html", "🏡 変わらないこと・わたしの区"], ["vision.html", "🔭 ビジョン・未来・世代"], ["news.html", "📰 ニュース"], ["numbers.html", "🔢 数字で見る大阪"], ["kyotei.html", "📜 協定書案の読み解き"], ["blog.html", "✏️ ブログ"], ["myward.html", "📍 あなたの区"], ["video.html", "🎬 動画"], ["radio.html", "📻 副首都ラジオ"], ["moshimoshi.html", "📞 もしもし、ぐるりん"], ["podcast.html", "🎙️ ポッドキャスト"], ["shindan.html", "🧭 関心別診断"], ["hikaku.html", "↔️ 比べてみる"], ["kaigai.html", "🌏 世界の副首都・行政首都"], ["tracker.html", "🏗️ まちの変化トラッカー"], ["sugoroku.html", "🎲 手続きすごろく"], ["story.html", "📖 あなたが決める大阪"], ["osaka-2031.html", "🌇 2031年の大阪"], ["michinori.html", "🗓️ 2031年までの道のり"], ["ichinichi.html", "🌅 特別区の1日"], ["search.html", "🔍 横断検索"], ["contents.html", "🗂️ 全体目次"], ["reason.html", "💡 このサイトを作った理由"], ["moshi.html", "🕰️ もし、維新がいなかったら"], ["moshi2.html", "🕰️ もし、維新がいなかったら 第2弾"], ["tohyo-no-ato.html", "🔀 投票のあと"], ["mayoi.html", "📖 12の論点"]]],
-    ["❓ 疑問に答える", [["qa.html", "💬 チャット・Q&A"], ["taian.html", "⚖️ うそ？ほんと？判定所"], ["ronten.html", "🗺️ 論点マップ"]]],
-    ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
-    ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"]]],
-    ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["kaigi.html", "🗂️ 会議を3分で"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
-    ["🧰 応援ツール", [["tool-gen.html", "✍️ SNS投稿文ジェネレーター"], ["tool-frame.html", "⭕ 輪っかフレームメーカー"], ["tool-videokit.html", "🎥 動画作成キット"], ["tool-checker.html", "✅ 暮らしチェッカー"], ["tool-checker.html", "☑️ 投票できる？チェック"], ["tool-shindan.html", "📊 あなたの考えチェック"], ["tool-copy.html", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool-reason.html", "❤️ 「私が賛成な理由」カード"], ["tool-vote.html", "🗳️ 「投票に行く」宣言カード"], ["tool-qacard.html", "🎴 Q&A画像カード"], ["tool-wallpaper.html", "📱 スマホ壁紙メーカー"], ["tool-flyer.html", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
-    ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool-videoring.html", "🔄 動画輪っかメーカー"], ["tool-gifkit.html", "✨ GIF作成キット"], ["tool-gifmaker.html", "🧩 図解GIFメーカー"], ["tool-countdown.html", "⏳ 住民投票カウントダウン"], ["tool-cdimg.html", "📅 「あと○日」カウントダウン画像メーカー"], ["tool-poster.html", "🎫 応援カード作成機"], ["tool-header.html", "🌐 SNSヘッダー画像メーカー"], ["tool-pcwallpaper.html", "💻 PC壁紙メーカー"]]]
+    ["\u{1F4DA} 主なページ", [["index.html", "\u{1F3E0} トップ"], ["concept.html", "\u{1F4D8} 構想の中身・ヒストリー"], ["numbers.html", "\u{1F522} 数字で見る大阪"], ["myward.html", "\u{1F4CD} あなたの区"], ["michinori.html", "\u{1F5D3}\u{FE0F} 2031年までの道のり"], ["vote.html", "\u{1F5F3}\u{FE0F} 住民投票"]]],
+    ["\u{1F4D6} 読む・聞く・見る", [["blog.html", "\u{270F}\u{FE0F} ブログ"], ["qa.html", "\u{1F4AC} チャット・Q&A"], ["taian.html", "\u{2696}\u{FE0F} うそ？ほんと？判定所"], ["video.html", "\u{1F3AC} 動画"], ["podcast.html", "\u{1F399}\u{FE0F} ポッドキャスト"], ["manga.html", "\u{1F5BC}\u{FE0F} 4コマ漫画"]]],
+    ["\u{1F50D} 探す・使う", [["search.html", "\u{1F50D} 横断検索"], ["tool.html", "\u{1F4E4} 応援ツール集"], ["contents.html", "\u{1F5C2}\u{FE0F} 全体目次（すべてのページ）"]]]
   ];
-  /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した。
-     全ページ（ライブラリ収蔵の図解GIF置き場・記者会見まとめ、印刷用チラシ、
-     論点マップ＝ronten.html を含む）に加え、応援ツールは本体の道具と、
-     v21.50 で #tools-more へ移した9件まで、個別アンカーで記載する（全59リンク）。
+  /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した（全59リンク）。
+     v36.4（再設計・Ryo承認）：「全部載せ」を改め、柱ページ15件＋全体目次への入口に
+     絞った。残りのページは全体目次・各ページの文脈リンク・横断検索から辿れる。
      補助リンク（使い方／ライブラリ／ぐるりんに聞く）は従来どおり上部のピル。 */
   var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['gururin-chat.html', '💬 ぐるりんに聞く']];
 
@@ -1931,6 +1926,53 @@ prefers-reduced-motion に連動させる（サイト独自トグルは作らな
       seen.forEach(function (el) { el.classList.add('is-inview'); });
       io.disconnect();
     }, 3000);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+/* ---------------- 32) 更新履歴の過去分の遅延読み込み（v36.4・再設計） ----------------
+   各ページの更新履歴は新しい12件だけをHTMLに残し、過去分（全件の正本）は
+   共通ファイル history-data.js に分離した。ボタンが押されたときだけ読み込み、
+   その場で全件表示に切り替える。履歴そのものは各ページ最下部に置く（Ryo決定）。
+   折りたたみ（モジュール25）が ul を .acc-panel に包んだ後に動く前提で、
+   ボタンはパネル内（ul の直後）に置く。 */
+(function () {
+  'use strict';
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  function init() {
+    var box = document.querySelector('.update-history[data-archive="full"]');
+    if (!box) return;
+    var ul = box.querySelector('ul');
+    if (!ul || box.querySelector('.history-more-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'history-more-btn';
+    btn.textContent = '過去の更新履歴をすべて見る';
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = '読み込み中…';
+      var s = document.createElement('script');
+      s.src = base + 'history-data.js?v=3640';
+      s.onload = function () {
+        var items = window.__SITE_HISTORY__;
+        if (items && items.length) {
+          ul.innerHTML = items.map(function (h) { return '<li>' + h + '</li>'; }).join('');
+        }
+        btn.remove();
+      };
+      s.onerror = function () {
+        btn.disabled = false;
+        btn.textContent = '読み込めませんでした。もう一度押してください';
+      };
+      document.head.appendChild(s);
+    });
+    ul.insertAdjacentElement('afterend', btn);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

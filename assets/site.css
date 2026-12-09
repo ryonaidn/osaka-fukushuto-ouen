@@ -3868,3 +3868,19 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
 .tag-pill{display:inline-block;padding:0 8px;border-radius:999px;font-size:.72rem;font-weight:700;vertical-align:2px;background:var(--surface-2);color:var(--green-d);border:1px solid var(--line);}
 /* 2) 見出しの英字小ラベル：未来ごよみの sec-en 相当 */
 .sec-en{display:inline-block;margin-left:.55em;font-size:.58em;font-weight:700;letter-spacing:.22em;color:var(--green-d);vertical-align:baseline;white-space:nowrap;}
+
+/* ===== 再設計 v36.4：共通部品の軽量化に伴う追加スタイル =====
+   .next-links は旧「関連するページへ」ハブ節の置き換え。本文の文脈ツール
+   への案内と、次に辿る柱ページだけを小さく出す。 */
+.next-links{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 18px;margin:24px 0;}
+.next-links h2{font-size:1.05rem;margin:0 0 8px;}
+.next-links p{margin:0 0 8px;line-height:1.8;}
+.next-links-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:6px 0 0;padding:0;}
+.next-links-list a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;}
+.next-links-list a:hover{text-decoration:underline;}
+/* 更新履歴の「すべて見る」ボタン（過去分は history-data.js から遅延読み込み） */
+.history-more-btn{display:block;margin:12px 0 4px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:var(--surface-2);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;}
+.history-more-btn:hover{text-decoration:underline;}
+.history-more-btn:disabled{opacity:.6;cursor:wait;}
+/* フッターの「このサイトについて」行 */
+.footer-about{font-size:.9rem;}
