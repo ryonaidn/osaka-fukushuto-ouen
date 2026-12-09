@@ -1440,7 +1440,7 @@
       var file = FILES[e.target] || null;
       var fileBase = file ? file.split('/').pop() : null;
       /* トップページ（index.html）だけは assets フォルダの外にあるため、サブページからは ../ で戻ります */
-      var filePath = !fileBase ? null : (fileBase === 'index.html' ? (base ? '' : '../') + 'index.html' : base + fileBase);
+      var filePath = !fileBase ? null : (fileBase === 'index.html' ? (base ? base.replace(/[^/]+\/$/, '') + 'index.html' : '../index.html') : base + fileBase);
       a.href = filePath ? (filePath + '#' + e.target) : ('#' + e.target);
       a.textContent = e.label;
       a.addEventListener('click', function (ev) {
