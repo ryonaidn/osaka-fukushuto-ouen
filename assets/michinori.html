@@ -24,8 +24,8 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3760" />
-    <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css" />
+    <link rel="stylesheet" href="site.css?v=3770" />
+    <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css?v=3770" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -428,7 +428,7 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
           </div>
 <h3 class="sub-title vis-block-title">インタラクティブ年表 ― 動かして見る歩み</h3>
           <p>上の年表のうち、2026年以降の節目を、動かせる年表でも見られます（2010年からの過去の歩みは、上の年表でたどってください）。横にドラッグすると期間を移動でき、スクロールやピンチで拡大・縮小できます。緑が実施済み、黄色が予定・想定です。</p>
-          <div class="vis-timeline-wrap"><div id="roadmap-vis" role="img" aria-label="副首都・大阪 実現への歩みのインタラクティブ年表"></div></div>
+          <div class="vis-timeline-wrap"><div id="roadmap-vis-static"><ul class="roadmap-fallback" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;"><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年2月</strong> ― 「大阪の副首都構想」を策定（実施済み）</li><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年6月</strong> ― 大都市制度協議会を設置（実施済み）</li><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年10月</strong> ― 「副首都法」が施行（実施済み）</li><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年11月26日</strong> ― 協定書案を法定協議会で決定（実施済み）</li><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年11月27日</strong> ― 大阪維新の会が「大阪副首都構想」を発表（実施済み）</li><li style="background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;"><strong>2026年11月27日</strong> ― 政府が副首都整備の「基本的考え方」を決定（実施済み）</li><li style="background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;"><strong>2026年12月〜2027年1月</strong> ― 総務大臣と協議・確認（予定・想定）</li><li style="background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;"><strong>2027年2月</strong> ― 協定書を決定・両議会で承認（予定・想定）</li><li style="background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;"><strong>2027年4月11日（予定）</strong> ― 住民投票（2027年4月11日（予定））（予定・想定）</li><li style="background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;"><strong>2031年1月1日</strong> ― 特別区を設置（可決の場合）（予定・想定）</li></ul></div><div id="roadmap-vis"></div></div>
           <figure class="media-figure reveal">
           <img src="gif-roadmap.gif" alt="2026年11月の協定書案決定から、2027年2月の両議会承認、2027年4月11日（予定）の住民投票、2031年1月の特別区スタートまでを示すタイムラインの図解アニメーション" width="800" height="330" loading="lazy" />
           <figcaption>図解：住民投票までの歩み</figcaption>
@@ -603,6 +603,7 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.7：インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
                                                                                                 <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
@@ -705,7 +706,7 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.6</p>
+        <p class="version">バージョン v37.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -836,13 +837,14 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
         }
       })();
     </script>
-<script src="vendor/vis-timeline-graph2d.min.js"></script>
+<script src="vendor/vis-timeline-graph2d.min.js?v=3770"></script>
 <script>
 (function () {
   'use strict';
-  var el = document.getElementById('roadmap-vis');
-  if (!el) return;
-  /* 年表の10項目（動かせる年表と静的フォールバックで共用する正本データ） */
+  var live = document.getElementById('roadmap-vis');
+  var stat = document.getElementById('roadmap-vis-static');
+  if (!live || !stat) return;
+  /* 年表の10項目（静的リストと動かせる年表で共用する正本データ） */
   var ITEMS = [
     { content: '「大阪の副首都構想」を策定', start: '2026-02-01', label: '2026年2月', className: 'done-item' },
     { content: '大都市制度協議会を設置', start: '2026-06-01', label: '2026年6月', className: 'done-item' },
@@ -855,47 +857,50 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
     { content: '住民投票（2027年4月11日（予定））', start: '2027-04-11', label: '2027年4月11日（予定）', className: 'plan-item' },
     { content: '特別区を設置（可決の場合）', start: '2031-01-01', label: '2031年1月1日', className: 'plan-item' }
   ];
-  /* フォールバック：vis-timeline が読み込めない・描画できない端末でも、同じ10項目を静的リストで必ず読めるようにする（v35.4追加修正） */
-  function renderFallback() {
-    el.removeAttribute('role');
-    el.removeAttribute('aria-label');
-    el.innerHTML = '';
-    var note = document.createElement('p');
-    note.textContent = '動かせる年表を表示できなかったため、同じ内容を一覧で表示しています。緑が実施済み、黄色が予定・想定です。';
-    el.appendChild(note);
-    var ul = document.createElement('ul');
-    ul.className = 'roadmap-fallback';
-    ul.style.cssText = 'list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;';
-    ITEMS.forEach(function (it) {
-      var li = document.createElement('li');
-      var done = it.className === 'done-item';
-      li.style.cssText = done
-        ? 'background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;'
-        : 'background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;';
-      var when = document.createElement('strong');
-      when.textContent = it.label;
-      li.appendChild(when);
-      li.appendChild(document.createTextNode(' ― ' + it.content + '（' + (done ? '実施済み' : '予定・想定') + '）'));
-      ul.appendChild(li);
-    });
-    el.appendChild(ul);
+  /* プログレッシブ・エンハンスメント（v37.7）：既定の表示は、HTMLに直接書かれた
+     静的リスト（#roadmap-vis-static）。vis-timeline は画面外の仮置き場で描画を試し、
+     「実際に描画できた」ことを大きさで確認できた場合にだけ、静的リストと置き換える。
+     ライブラリの読込失敗・描画が空（高さ0）・JS無効のいずれでも、静的リストが残る。 */
+  function dropHolder(holder) {
+    if (holder && holder.parentNode) holder.parentNode.removeChild(holder);
   }
   try {
-    if (!window.vis || !vis.DataSet || !vis.Timeline) throw new Error('vis-timeline unavailable');
+    if (!window.vis || !vis.DataSet || !vis.Timeline) return; /* 静的リストのまま */
+    var wrap = live.parentNode;
+    var holder = document.createElement('div');
+    holder.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;width:' + Math.max((wrap.clientWidth || 348) - 20, 280) + 'px;';
+    document.body.appendChild(holder);
     var items = new vis.DataSet(ITEMS.map(function (it) {
       var o = { content: it.content, start: it.start, className: it.className };
       if (it.end) o.end = it.end;
       return o;
     }));
-    new vis.Timeline(el, items, {
+    var tl = new vis.Timeline(holder, items, {
       start: '2026-01-01', end: '2027-12-31',
       min: '2025-06-01', max: '2032-06-01',
       zoomable: true, stack: true, locale: 'ja',
       margin: { item: 8 }
     });
-    if (!el.childNodes.length) renderFallback();
+    var finished = false;
+    function verify() {
+      if (finished) return true;
+      var root = holder.querySelector('.vis-timeline');
+      var item = holder.querySelector('.vis-item');
+      if (!root || holder.offsetHeight <= 50 || !item || item.offsetWidth <= 0 || item.offsetHeight <= 0) return false;
+      finished = true;
+      live.appendChild(root);
+      dropHolder(holder);
+      stat.style.display = 'none';
+      live.setAttribute('role', 'img');
+      live.setAttribute('aria-label', '副首都・大阪 実現への歩みのインタラクティブ年表');
+      try { tl.redraw(); } catch (e) {}
+      return true;
+    }
+    setTimeout(verify, 700);
+    setTimeout(verify, 1800);
+    setTimeout(function () { if (!finished) { finished = true; dropHolder(holder); } }, 3000);
   } catch (e) {
-    renderFallback();
+    /* 静的リストのままにする */
   }
 })();
 </script>
@@ -967,7 +972,7 @@ html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
   render();
 })();
 </script>
-<script src="seasonal.js?v=3760"></script>
-<script src="enhance.js?v=3760"></script>
+<script src="seasonal.js?v=3770"></script>
+<script src="enhance.js?v=3770"></script>
 </body>
 </html>

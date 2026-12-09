@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3760" />
+    <link rel="stylesheet" href="site.css?v=3770" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -51,6 +51,14 @@ html[data-theme="dark"] .mr-fig figcaption { color: #b9cdb4; }
 .mr-date { display: inline-block; font-weight: 800; font-size: 1.05em; color: #0f5132; border: 2px solid #0f5132; border-radius: 999px; padding: 2px 14px; margin-bottom: 8px; background: var(--card, #fff); }
 html[data-theme="dark"] .mr-date { color: #9fd3ae; border-color: #9fd3ae; }
 .mr-step h3 { margin: 2px 0 8px; font-size: 1.12em; }
+.mr-phase { margin: 0; }
+.mr-phase > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12em; color: #0f5132; background: var(--card, #fff); border: 2px solid #0f5132; border-radius: 12px; padding: 10px 16px; margin: 16px 0 18px; }
+.mr-phase:first-child > summary { margin-top: 4px; }
+.mr-phase > summary::-webkit-details-marker { display: none; }
+.mr-phase > summary::after { content: "閉じる ▴"; margin-left: auto; font-size: .78em; font-weight: 700; white-space: nowrap; }
+.mr-phase:not([open]) > summary::after { content: "開く ▾"; }
+html[data-theme="dark"] .mr-phase > summary { color: #9fd3ae; border-color: #9fd3ae; }
+.mr-phase .mr-step:last-child { margin-bottom: 14px; }
 .mr-step p, .mr-scene p { line-height: 1.9; }
 .mr-wards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
 .mr-ward { background: var(--card, #fff); border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 16px; line-height: 1.8; }
@@ -294,10 +302,12 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <section id="mirai-timeline">
 <div class="sec-head reveal">
 <h2>年表で見る未来 ― 2027年から、その先へ</h2>
-<p>実現までの段階を、時間の流れに沿って5つのステップで見ていきます。各ステップに、制度の裏付けと想像の部分をバッジで示しています。</p>
+<p>実現までの段階を、時間の流れに沿って4つのフェーズ（時期のまとまり）と5つのステップで見ていきます。フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。各ステップに、制度の裏付けと想像の部分をバッジで示しています。</p>
 </div>
 <div class="mr-tl">
 
+<details class="mr-phase" open>
+<summary>フェーズ1：2027年 ― 住民投票で未来が決まる</summary>
 <div class="mr-step">
 <span class="mr-date">2027年4月11日（予定）</span>
 <h3>ステップ1：住民投票で、未来の行き先が決まる</h3>
@@ -311,6 +321,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
+</details>
+
+<details class="mr-phase" open>
+<summary>フェーズ2：2027〜2028年 ― 指定申請から、本格始動へ</summary>
 <div class="mr-step">
 <span class="mr-date">2027年 6〜9月</span>
 <h3>ステップ2：副首都の指定を申し出る</h3>
@@ -337,6 +351,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
+</details>
+
+<details class="mr-phase" open>
+<summary>フェーズ3：2031年 ― 4つの特別区が始まる</summary>
 <div class="mr-step">
 <span class="mr-date">2031年1月1日</span>
 <h3>ステップ4：4つの特別区が始まる</h3>
@@ -350,6 +368,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </div>
 
+</details>
+
+<details class="mr-phase" open>
+<summary>フェーズ4：2030年代 ― その先の大阪</summary>
 <div class="mr-step">
 <span class="mr-date">2030年代〜</span>
 <h3>ステップ5：その先の大阪</h3>
@@ -358,6 +380,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <p>特別区が始まってからも、まちは1日で変わるわけではありません。区ごとに選ばれた区長と区議会が、それぞれの地域の課題に向き合い、大阪府は広域の成長戦略や防災の連携を担う。その積み重ねの先に、どんな大阪があるかは、これからの選択次第です。</p>
 <p>お金の面では、大阪府・大阪市自身の財政試算で、特別区案は10年間すべて黒字が続き、累積で8,833億円の黒字になるという結果が出ています（前提によって変わる試算であり、確定した未来ではありません）。数字の出典と前提は「<a href="numbers.html">数字で見る大阪</a>」で確かめられます。</p>
 </div>
+</details>
 
 </div>
 </section>
@@ -1025,6 +1048,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.7：インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</li>
                                                                                                 <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
                                                                                                 <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
@@ -1127,7 +1151,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.6</p>
+        <p class="version">バージョン v37.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2405,7 +2429,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=3760"></script>
-<script src="enhance.js?v=3760"></script>
+<script src="seasonal.js?v=3770"></script>
+<script src="enhance.js?v=3770"></script>
 </body>
 </html>
