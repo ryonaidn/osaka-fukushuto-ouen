@@ -4,27 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>ぐるりんスタンプ風メーカー ― LINE風の正方形画像を作る｜大阪副首都構想 応援サイト</title>
-    <meta name="description" content="ぐるりんの絵柄と一言と背景色を選ぶだけで、LINEスタンプ風の正方形画像が作れるメーカーです。作った画像はPNGで保存できます。入力は端末の中だけで処理されます。" />
+        <title>ぐるりんスタンプメーカー ― LINEスタンプ風の透過PNGを作る｜大阪副首都構想 応援サイト</title>
+    <meta name="description" content="ぐるりんのポーズと一言を選ぶだけで、LINEスタンプ風の透過PNG（720×720・正方形）が作れるメーカーです。作った画像はそのまま保存できます。入力は端末の中だけで処理されます。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/stamp-maker.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/stamp-maker.html" />
-    <meta property="og:title" content="ぐるりんスタンプ風メーカー ― LINE風の正方形画像を作る｜大阪副首都構想 応援サイト" />
-    <meta property="og:description" content="ぐるりんの絵柄と一言と背景色を選ぶだけで、LINEスタンプ風の正方形画像が作れるメーカーです。作った画像はPNGで保存できます。入力は端末の中だけで処理されます。" />
+    <meta property="og:title" content="ぐるりんスタンプメーカー ― LINEスタンプ風の透過PNGを作る｜大阪副首都構想 応援サイト" />
+    <meta property="og:description" content="ぐるりんのポーズと一言を選ぶだけで、LINEスタンプ風の透過PNG（720×720・正方形）が作れるメーカーです。作った画像はそのまま保存できます。入力は端末の中だけで処理されます。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-stamp-maker.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ぐるりんスタンプ風メーカー ― LINE風の正方形画像を作る｜大阪副首都構想 応援サイト" />
+    <meta property="og:image:alt" content="ぐるりんスタンプメーカー ― LINEスタンプ風の透過PNGを作る｜大阪副首都構想 応援サイト" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ぐるりんスタンプ風メーカー ― LINE風の正方形画像を作る｜大阪副首都構想 応援サイト" />
-    <meta name="twitter:description" content="ぐるりんの絵柄と一言と背景色を選ぶだけで、LINEスタンプ風の正方形画像が作れるメーカーです。作った画像はPNGで保存できます。入力は端末の中だけで処理されます。" />
+    <meta name="twitter:title" content="ぐるりんスタンプメーカー ― LINEスタンプ風の透過PNGを作る｜大阪副首都構想 応援サイト" />
+    <meta name="twitter:description" content="ぐるりんのポーズと一言を選ぶだけで、LINEスタンプ風の透過PNG（720×720・正方形）が作れるメーカーです。作った画像はそのまま保存できます。入力は端末の中だけで処理されます。" />
     <meta name="twitter:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-stamp-maker.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3410" />
+    <link rel="stylesheet" href="site.css?v=3420" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -46,7 +46,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "ぐるりんスタンプ風メーカー",
+          "name": "ぐるりんスタンプメーカー",
           "item": "https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/stamp-maker.html"
         }
       ]
@@ -65,6 +65,8 @@
       .sm-swatch .sm-dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); display: inline-block; }
       .sm-swatch input:checked ~ .sm-dot { border-color: var(--green); }
       .sm-swatch input:focus-visible ~ .sm-dot { outline: 3px solid var(--green); outline-offset: 2px; }
+      .sm-canvas { width: 100%; max-width: 360px; height: auto; border: 1px solid var(--line); border-radius: 8px; background-color: #fff; background-image: linear-gradient(45deg, #d9d9d9 25%, transparent 25%), linear-gradient(-45deg, #d9d9d9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d9d9d9 75%), linear-gradient(-45deg, transparent 75%, #d9d9d9 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }
+      .sm-count { font-size: .85rem; color: var(--ink-soft); margin: 2px 0 0; }
     </style>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
 </head>
@@ -203,8 +205,8 @@
     <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
     <div class="page-band" aria-label="現在のページ">
       <div class="wrap">
-        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">ぐるりんスタンプ風メーカー</span></nav>
-        <h1 class="page-band-title">いまここ：<strong>ぐるりんスタンプ風メーカー</strong></h1>
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">ぐるりんスタンプメーカー</span></nav>
+        <h1 class="page-band-title">いまここ：<strong>ぐるりんスタンプメーカー</strong></h1>
       </div>
     </div>
 
@@ -222,61 +224,51 @@
 <section id="stamp-maker">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">TOOL</span>
-          <h2>ぐるりんスタンプ風メーカー ― スタンプ風の正方形画像が作れます</h2>
-          <p>当サイトのマスコット「ぐるりん」の絵柄と一言、背景色を選ぶだけで、LINEスタンプ風の正方形画像ができます。入力した内容は端末の中だけで処理され、外部に送られません。</p>
-          <p class="tool-howto">使い方：①絵柄を選ぶ　②一言を選ぶ・書く　③背景色を選ぶ　④PNGで保存する</p>
+          <h2>ぐるりんスタンプメーカー ― LINEスタンプ風の透過PNGが作れます <span class="new-badge">新 12/9</span></h2>
+          <p>当サイトのマスコット「ぐるりん」のポーズと一言を選ぶだけで、LINEスタンプ風の透過PNG（720×720・正方形）ができます。背景は透明なので、写真や色の上に重ねてもなじみます。入力した内容は端末の中だけで処理され、外部に送られません。</p>
+          <p class="tool-howto">使い方：①ポーズを選ぶ　②一言を選ぶ・書く　③プレビューで確かめる　④透過PNGで保存する</p>
         </div>
         <div class="tool-block reveal">
           <div class="form-row">
             <fieldset style="border:0;padding:0;margin:0;">
-              <legend style="font-weight:700;margin-bottom:4px;">絵柄</legend>
+              <legend style="font-weight:700;margin-bottom:4px;">ポーズ</legend>
               <div class="sm-picks" id="sm-arts">
-                <label class="sm-pick"><input type="radio" name="sm-art" value="base" checked /><img src="gururin-base.webp" alt="基本のぐるりん" width="64" height="64" /><span>ふつう</span></label>
-                <label class="sm-pick"><input type="radio" name="sm-art" value="walk" /><img src="gururin-walk.webp" alt="大阪の空をおさんぽするぐるりん" width="64" height="64" /><span>おさんぽ</span></label>
-                <label class="sm-pick"><input type="radio" name="sm-art" value="takoyaki" /><img src="gururin-takoyaki.webp" alt="たこ焼きを食べるぐるりん" width="64" height="64" /><span>たこ焼き</span></label>
-                <label class="sm-pick"><input type="radio" name="sm-art" value="baseball" /><img src="gururin-baseball.webp" alt="野球をするぐるりん" width="64" height="64" /><span>やきゅう</span></label>
-                <label class="sm-pick"><input type="radio" name="sm-art" value="sleep" /><img src="gururin-sleep.webp" alt="お昼寝するぐるりん" width="64" height="64" /><span>おやすみ</span></label>
-                <label class="sm-pick"><input type="radio" name="sm-art" value="trophy" /><img src="gururin-trophy.webp" alt="トロフィーを持つぐるりん" width="64" height="64" /><span>トロフィー</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="base" checked /><img src="gururin-stamp-base.webp" alt="基本のぐるりん" width="64" height="64" /><span>ふつう</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="walk" /><img src="gururin-stamp-walk.webp" alt="おさんぽするぐるりん" width="64" height="64" /><span>おさんぽ</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="takoyaki" /><img src="gururin-stamp-takoyaki.webp" alt="たこ焼きを食べるぐるりん" width="64" height="64" /><span>たこ焼き</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="baseball" /><img src="gururin-stamp-baseball.webp" alt="野球をするぐるりん" width="64" height="64" /><span>やきゅう</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="sleep" /><img src="gururin-stamp-sleep.webp" alt="お昼寝するぐるりん" width="64" height="64" /><span>おやすみ</span></label>
+                <label class="sm-pick"><input type="radio" name="sm-art" value="trophy" /><img src="gururin-stamp-trophy.webp" alt="トロフィーを持つぐるりん" width="64" height="64" /><span>トロフィー</span></label>
               </div>
             </fieldset>
           </div>
           <div class="form-row">
             <label>一言プリセット
               <select id="sm-preset">
+                <option value="応援してるで！">応援してるで！</option>
+                <option value="一緒に考えよう">一緒に考えよう</option>
+                <option value="投票に行こう">投票に行こう</option>
                 <option value="知ってから、決めよう">知ってから、決めよう</option>
-                <option value="見てみて！">見てみて！</option>
                 <option value="なるほど！">なるほど！</option>
-                <option value="応援してるよ">応援してるよ</option>
                 <option value="ありがとう！">ありがとう！</option>
                 <option value="おはよう！">おはよう！</option>
                 <option value="おつかれさま！">おつかれさま！</option>
                 <option value="いいね！">いいね！</option>
+                <option value="大阪の未来へ！">大阪の未来へ！</option>
                 <option value="">（自由入力）</option>
               </select>
             </label>
-            <label>一言（自由入力・16文字まで）
-              <input type="text" id="sm-text" maxlength="16" value="知ってから、決めよう" />
+            <label>一言（自由入力・12文字まで）
+              <input type="text" id="sm-text" maxlength="12" value="応援してるで！" />
             </label>
           </div>
-          <div class="form-row">
-            <fieldset style="border:0;padding:0;margin:0;">
-              <legend style="font-weight:700;margin-bottom:4px;">背景色</legend>
-              <div class="sm-picks" id="sm-bgs">
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#e8f5e9" checked /><span class="sm-dot" style="background:#e8f5e9"></span>うす緑</label>
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#fff7e0" /><span class="sm-dot" style="background:#fff7e0"></span>うす黄</label>
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#e3f2fd" /><span class="sm-dot" style="background:#e3f2fd"></span>うす青</label>
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#fce4ec" /><span class="sm-dot" style="background:#fce4ec"></span>うすピンク</label>
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#f3e5f5" /><span class="sm-dot" style="background:#f3e5f5"></span>うす紫</label>
-                <label class="sm-swatch"><input type="radio" name="sm-bg" value="#ffffff" /><span class="sm-dot" style="background:#ffffff"></span>白</label>
-              </div>
-            </fieldset>
-          </div>
-          <canvas id="sm-canvas" width="720" height="720" style="width:100%;max-width:360px;height:auto;border:1px solid var(--line);border-radius:8px;" aria-label="スタンプ風画像のプレビュー"></canvas>
+          <p class="sm-count" id="sm-count" aria-live="polite">12文字まで入力できます（いま 7文字）</p>
+          <canvas id="sm-canvas" class="sm-canvas" width="720" height="720" aria-label="スタンプ画像のプレビュー（背景の市松模様は透明部分の目安で、保存される画像には入りません）"></canvas>
           <div class="tool-actions">
-            <button type="button" class="btn btn-primary" id="sm-download">PNGで保存</button>
+            <button type="button" class="btn btn-primary" id="sm-download">透過PNGで保存</button>
           </div>
           <p class="share-status" id="sm-status" aria-live="polite"></p>
-          <p class="note-small">できあがった画像は、SNSの投稿に添えたり、アイコンにしたりと、ご自由にお使いください。このサイトは非公式の応援サイトです。公式キャラクターの画像ではありません。</p>
+          <p class="note-small">保存される画像は720×720ピクセルの透過PNGです。プレビューの市松模様は透明部分の目安で、画像には入りません。できあがった画像は、SNSの投稿に添えたり、アイコンにしたりと、ご自由にお使いください。このサイトは非公式の応援サイトです。公式キャラクターの画像ではありません。</p>
         </div>
       </section>
       <section id="stamp-links">
@@ -284,7 +276,7 @@
           <span class="sec-tag tag-blue">LINKS</span>
           <h2>あわせて読みたい</h2>
         </div>
-        <p>チラシを作りたいときは<a href="flyer-maker.html">チラシ作成機</a>、その他の応援ツールは<a href="../index.html">トップ</a>の「参加する・広める」タブからどうぞ。</p>
+        <p>チラシを作りたいときは<a href="flyer-maker.html">チラシ作成機</a>、その他の道具は<a href="tool.html">応援ツール</a>のページからどうぞ。</p>
       </section>
     <script>
     (function () {
@@ -294,8 +286,9 @@
       var ctx = canvas.getContext('2d');
       var presetEl = document.getElementById('sm-preset');
       var textEl = document.getElementById('sm-text');
+      var countEl = document.getElementById('sm-count');
       var status = document.getElementById('sm-status');
-      var ARTS = { base: 'gururin-base.webp', walk: 'gururin-walk.webp', takoyaki: 'gururin-takoyaki.webp', baseball: 'gururin-baseball.webp', sleep: 'gururin-sleep.webp', trophy: 'gururin-trophy.webp' };
+      var ARTS = { base: 'gururin-stamp-base.webp', walk: 'gururin-stamp-walk.webp', takoyaki: 'gururin-stamp-takoyaki.webp', baseball: 'gururin-stamp-baseball.webp', sleep: 'gururin-stamp-sleep.webp', trophy: 'gururin-stamp-trophy.webp' };
       var imgs = {};
       Object.keys(ARTS).forEach(function (k) {
         var im = new Image();
@@ -321,44 +314,36 @@
         var lines = [], cur = '';
         for (var i = 0; i < text.length; i++) {
           var ch = text.charAt(i);
-          var t = cur + ch;
-          if (cur && ctx.measureText(t).width > maxWidth) { lines.push(cur); cur = ch; }
-          else cur = t;
+          var tt = cur + ch;
+          if (cur && ctx.measureText(tt).width > maxWidth) { lines.push(cur); cur = ch; }
+          else cur = tt;
         }
         if (cur) lines.push(cur);
         return lines;
       }
       function draw() {
-        var bg = selected('sm-bg', '#e8f5e9');
-        var art = imgs[selected('sm-art', 'base')];
+        var artKey = selected('sm-art', 'base');
+        var art = imgs[artKey];
         var text = (textEl.value || '').trim();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, SIZE, SIZE);
-        rr(10, 10, SIZE - 20, SIZE - 20, 54);
-        ctx.fillStyle = bg;
-        ctx.fill();
-        ctx.save();
-        rr(10, 10, SIZE - 20, SIZE - 20, 54);
-        ctx.clip();
+        ctx.clearRect(0, 0, SIZE, SIZE);
         if (art && art.complete && art.naturalWidth) {
           var iw = art.naturalWidth, ih = art.naturalHeight;
-          var tw = SIZE - 20, th = 500;
-          var s = Math.max(tw / iw, th / ih);
+          var bw = 620, bh = 452;
+          var s = Math.min(bw / iw, bh / ih);
           var dw = iw * s, dh = ih * s;
-          ctx.drawImage(art, 10 + (tw - dw) / 2, 10 + (th - dh) / 2, dw, dh);
+          ctx.drawImage(art, (SIZE - dw) / 2, 12 + (bh - dh) / 2, dw, dh);
         }
-        ctx.restore();
-        /* 一言の吹き出し帯 */
-        rr(36, 492, SIZE - 72, 168, 36);
+        /* 一言の吹き出し（白い帯＋緑の枠。帯の外は透明のまま） */
+        rr(36, 486, SIZE - 72, 158, 36);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
         ctx.lineWidth = 5;
         ctx.strokeStyle = GREEN;
         ctx.stroke();
         if (text) {
-          var size = 56, lines;
-          while (size > 26) {
-            lines = wrapText(text, '800 ' + size + 'px "M PLUS Rounded 1c", "Noto Sans JP", sans-serif', SIZE - 140);
+          var size = 54, lines;
+          while (size > 24) {
+            lines = wrapText(text, '800 ' + size + 'px "M PLUS Rounded 1c", "Noto Sans JP", sans-serif', SIZE - 150);
             if (lines.length <= 2) break;
             size -= 4;
           }
@@ -367,14 +352,19 @@
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           var lh = size * 1.25;
-          var y0 = 576 - ((lines.length - 1) * lh) / 2;
+          var y0 = 565 - ((lines.length - 1) * lh) / 2;
           for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], SIZE / 2, y0 + i * lh);
         }
+        /* 小さなクレジット（白い縁取りで、重ねた先でも読めるように） */
         ctx.font = '500 19px "Noto Sans JP", sans-serif';
-        ctx.fillStyle = 'rgba(29,36,23,0.55)';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('大阪副首都構想 応援サイト（非公式）', SIZE / 2, 690);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.strokeText('大阪副首都構想 応援サイト（非公式）', SIZE / 2, 684);
+        ctx.fillStyle = GREEN;
+        ctx.fillText('大阪副首都構想 応援サイト（非公式）', SIZE / 2, 684);
+        if (countEl) countEl.textContent = '12文字まで入力できます（いま ' + textEl.value.length + '文字）';
       }
       presetEl.addEventListener('change', function () {
         if (presetEl.value) textEl.value = presetEl.value;
@@ -382,32 +372,37 @@
       });
       textEl.addEventListener('input', draw);
       document.getElementById('sm-arts').addEventListener('change', draw);
-      document.getElementById('sm-bgs').addEventListener('change', draw);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
       document.getElementById('sm-download').addEventListener('click', function () {
         draw();
+        var artKey = selected('sm-art', 'base');
+        var fname = 'gururin-stamp-' + artKey + '.png';
+        function save(href) {
+          var a = document.createElement('a');
+          a.href = href;
+          a.download = fname;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          status.textContent = '透過PNGを保存しました。';
+        }
         if (canvas.toBlob) {
           canvas.toBlob(function (blob) {
             if (!blob) return;
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'gururin-stamp.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-            status.textContent = 'PNGを保存しました。';
+            var url = URL.createObjectURL(blob);
+            save(url);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
           }, 'image/png');
         } else {
-          var a2 = document.createElement('a');
-          a2.href = canvas.toDataURL('image/png');
-          a2.download = 'gururin-stamp.png';
-          document.body.appendChild(a2);
-          a2.click();
-          a2.remove();
-          status.textContent = 'PNGを保存しました。';
+          save(canvas.toDataURL('image/png'));
         }
       });
+      window.__stampMaker = {
+        draw: draw,
+        state: function () {
+          return { art: selected('sm-art', 'base'), text: textEl.value, preset: presetEl.value, size: SIZE };
+        }
+      };
       draw();
     })();
     </script>
@@ -423,6 +418,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.2：応援ツールに「ぐるりんスタンプメーカー」を追加しました（項目19）。これまでのスタンプ風メーカーを作り替え、当サイトのマスコット「ぐるりん」のポーズ6種（ふつう／おさんぽ／たこ焼き／やきゅう／おやすみ／トロフィー）と一言を選ぶと、LINEスタンプ風の透過PNG（720×720・正方形）が作れます。一言はサイトらしい前向きなプリセット10件（「応援してるで！」「一緒に考えよう」「投票に行こう」など）から選べるほか、12文字までの自由入力もできます。ポーズの絵は既存のぐるりん素材から背景を抜いた透過素材を新しく用意し、生成は端末の中（canvas）だけで完結して外部へ送信されません。応援ツールの一覧と全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v34.0：暮らしチェッカー（tool-checker）に「住所変換ツール」を追加しました。今の行政区を選んで町名を入れると、特別区設置後の住所の書き方にその場で変換して表示します。原則は「特別区名＋今の行政区名（「区」を除いた部分）＋町名」で、変換ルールと例外（特別区名と行政区名が同じ区、「淀川」の漢字が続く西淀川区・東淀川区、方位と混同されやすい西区では行政区名を入れない）は、Q&amp;A「住所が変わってしまうのでは？」（qa-8）と区データ（ward-data.js）の表記にそろえ、全24区で既存の表記例と一致することを確認しました。表示には「現在の協定書案に基づく表記です。正式な住所表記は今後の手続きで決まります」と明記し、町名は自由入力（実在チェックはしません）であることも添えています。Q&amp;A qa-8 の本文と応援ツール一覧からも、この道具へ進めるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.9：印刷物にポスター4点（F〜I）を追加し、全9点にしました。F「住民投票は、2027年4月11日（予定）」（両議会→住民投票→可決なら2031年1月1日設置の道のり付き）／G「4つの特別区 ― 淀川・北・中央・天王寺」（人口・議員定数は協定書案の検証済みの数字）／H「ぐるりんと一緒に、考えよう」（当サイトのマスコット主役の親しみ版）／I「数字で見る、大阪副首都構想」（財政調整75.1％・初期費用624億円など、サイト掲載済みの出典つき数字）。いずれもA4判PDF・画像で、ポスター内にも「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています（保管庫の印刷物の置き場と、印刷用チラシのページで見られます）。</li>
                                                                                                 <li>2026年12月9日 ― v33.8：印刷物に「副首都新聞 第1号」（A4判PDF・全2ページ）を追加しました。サイトの要点を新聞風にまとめた、紙で渡せるミニ新聞です。トップ記事（ロードマップ：2027年2月 両議会 → 住民投票 2027年4月11日（予定） → 可決なら2031年1月1日 設置）／4特別区ひと目表（人口・議員定数）／数字コーナー（財政調整75.1％・初期費用624億円など、サイト掲載済みの検証済みの数字を出典つきで）／Q&amp;A 3問／ぐるりんのコーナー／サイトのQRコードを収録し、「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています。スマホが苦手なご家族などへ印刷して渡せます（保管庫の印刷物の置き場からダウンロードできます）。</li>
@@ -827,7 +823,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v34.1</p>
+        <p class="version">バージョン v34.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -906,7 +902,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3410"></script>
-<script src="enhance.js?v=3410"></script>
+<script src="seasonal.js?v=3420"></script>
+<script src="enhance.js?v=3420"></script>
 </body>
 </html>

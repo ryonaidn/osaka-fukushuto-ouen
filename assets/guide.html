@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3410" />
+    <link rel="stylesheet" href="site.css?v=3420" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -437,6 +437,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.2：応援ツールに「ぐるりんスタンプメーカー」を追加しました（項目19）。これまでのスタンプ風メーカーを作り替え、当サイトのマスコット「ぐるりん」のポーズ6種（ふつう／おさんぽ／たこ焼き／やきゅう／おやすみ／トロフィー）と一言を選ぶと、LINEスタンプ風の透過PNG（720×720・正方形）が作れます。一言はサイトらしい前向きなプリセット10件（「応援してるで！」「一緒に考えよう」「投票に行こう」など）から選べるほか、12文字までの自由入力もできます。ポーズの絵は既存のぐるりん素材から背景を抜いた透過素材を新しく用意し、生成は端末の中（canvas）だけで完結して外部へ送信されません。応援ツールの一覧と全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v34.0：暮らしチェッカー（tool-checker）に「住所変換ツール」を追加しました。今の行政区を選んで町名を入れると、特別区設置後の住所の書き方にその場で変換して表示します。原則は「特別区名＋今の行政区名（「区」を除いた部分）＋町名」で、変換ルールと例外（特別区名と行政区名が同じ区、「淀川」の漢字が続く西淀川区・東淀川区、方位と混同されやすい西区では行政区名を入れない）は、Q&amp;A「住所が変わってしまうのでは？」（qa-8）と区データ（ward-data.js）の表記にそろえ、全24区で既存の表記例と一致することを確認しました。表示には「現在の協定書案に基づく表記です。正式な住所表記は今後の手続きで決まります」と明記し、町名は自由入力（実在チェックはしません）であることも添えています。Q&amp;A qa-8 の本文と応援ツール一覧からも、この道具へ進めるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.9：印刷物にポスター4点（F〜I）を追加し、全9点にしました。F「住民投票は、2027年4月11日（予定）」（両議会→住民投票→可決なら2031年1月1日設置の道のり付き）／G「4つの特別区 ― 淀川・北・中央・天王寺」（人口・議員定数は協定書案の検証済みの数字）／H「ぐるりんと一緒に、考えよう」（当サイトのマスコット主役の親しみ版）／I「数字で見る、大阪副首都構想」（財政調整75.1％・初期費用624億円など、サイト掲載済みの出典つき数字）。いずれもA4判PDF・画像で、ポスター内にも「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています（保管庫の印刷物の置き場と、印刷用チラシのページで見られます）。</li>
                                                                                                 <li>2026年12月9日 ― v33.8：印刷物に「副首都新聞 第1号」（A4判PDF・全2ページ）を追加しました。サイトの要点を新聞風にまとめた、紙で渡せるミニ新聞です。トップ記事（ロードマップ：2027年2月 両議会 → 住民投票 2027年4月11日（予定） → 可決なら2031年1月1日 設置）／4特別区ひと目表（人口・議員定数）／数字コーナー（財政調整75.1％・初期費用624億円など、サイト掲載済みの検証済みの数字を出典つきで）／Q&amp;A 3問／ぐるりんのコーナー／サイトのQRコードを収録し、「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています。スマホが苦手なご家族などへ印刷して渡せます（保管庫の印刷物の置き場からダウンロードできます）。</li>
@@ -841,7 +842,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v34.1</p>
+        <p class="version">バージョン v34.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -920,7 +921,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3410"></script>
-<script src="enhance.js?v=3410"></script>
+<script src="seasonal.js?v=3420"></script>
+<script src="enhance.js?v=3420"></script>
 </body>
 </html>
