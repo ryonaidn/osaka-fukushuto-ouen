@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-copy.html', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifkit.html', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-countdown': 'tool-countdown.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-pcwallpaper.html', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3270" />
+    <link rel="stylesheet" href="site.css?v=3280" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -316,6 +316,90 @@
           <p><a class="btn btn-primary" href="concept.html#tool-hallintro">構想の中身・ヒストリーで見る</a></p>
         </div>
       </section>
+<section id="ouen-checklist">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-blue">CHECKLIST</span>
+          <h2>応援チェックリスト <span class="new-badge">新着 12/9</span></h2>
+          <p>サイトの中で実際にできる応援の行動を、8つの項目にまとめました。できたものからチェックを付けていくと、進み具合に応じてバッジが表示されます。チェックの記録は、この端末のブラウザの中だけに保存されます。外部への送信や登録は一切しません。</p>
+        </div>
+        <style>
+          .ouen-list { list-style: none; margin: 0 0 14px; padding: 0; }
+          .ouen-list li { border-top: 1px solid var(--line); padding: 10px 2px; }
+          .ouen-list li:first-child { border-top: 0; }
+          .ouen-list label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 700; color: var(--ink); }
+          .ouen-list input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; flex: 0 0 auto; accent-color: #357a0d; }
+          .ouen-list .ouen-link { display: inline-block; margin: 2px 0 0 32px; font-size: 0.92rem; }
+          .ouen-progress-track { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; height: 14px; overflow: hidden; margin: 6px 0 12px; }
+          .ouen-progress-bar { background: #357a0d; height: 100%; width: 0%; transition: width 0.3s ease; }
+          .ouen-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; padding: 0; }
+          .ouen-badges li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; color: var(--ink-soft); background: var(--surface-2); }
+          .ouen-badges li.is-earned { border-color: #357a0d; color: var(--ink); background: var(--surface); font-weight: 700; }
+          .ouen-badge-now { font-size: 1.05rem; }
+        </style>
+        <div class="tool-block reveal">
+          <p class="ouen-badge-now">いまのバッジ：<strong id="ouen-badge-name">まだありません</strong></p>
+          <p id="ouen-progress-text" aria-live="polite">0／8件 できました</p>
+          <div class="ouen-progress-track" aria-hidden="true"><div class="ouen-progress-bar" id="ouen-progress-bar"></div></div>
+          <ul class="ouen-badges" aria-label="バッジの一覧">
+            <li data-ouen-badge="3">3件 ― 応援はじめの一歩</li>
+            <li data-ouen-badge="5">5件 ― 応援サポーター</li>
+            <li data-ouen-badge="8">全8件 ― 応援マスター</li>
+          </ul>
+          <ul class="ouen-list">
+            <li><label><input type="checkbox" data-ouen-check="shindan" />賛成割合診断（あなたの考えチェック）を受けた</label><br /><a class="ouen-link" href="tool-shindan.html">診断を受ける（あなたの考えチェックへ）</a></li>
+            <li><label><input type="checkbox" data-ouen-check="qa" />Q&amp;Aを3件読んだ</label><br /><a class="ouen-link" href="qa.html">Q&amp;Aを開く</a></li>
+            <li><label><input type="checkbox" data-ouen-check="hantei" />判定所で、気になる主張を確かめた</label><br /><a class="ouen-link" href="taian.html">判定所を開く</a></li>
+            <li><label><input type="checkbox" data-ouen-check="video" />解説動画を1本見た</label><br /><a class="ouen-link" href="video.html">動画の一覧を開く</a></li>
+            <li><label><input type="checkbox" data-ouen-check="podcast" />ポッドキャストを1回聞いた</label><br /><a class="ouen-link" href="podcast.html">ポッドキャストを開く</a></li>
+            <li><label><input type="checkbox" data-ouen-check="calendar" />住民投票日（2027年4月11日（予定））をカレンダーに登録した</label><br /><a class="ouen-link" href="vote.html">投票のページで登録する</a></li>
+            <li><label><input type="checkbox" data-ouen-check="share" />このサイトを誰かに共有した</label><br /><a class="ouen-link" href="#share">このページの「テーマ別に、SNSで広める」へ</a></li>
+            <li><label><input type="checkbox" data-ouen-check="line" />LINE公式アカウントを友だち追加した</label><br /><a class="ouen-link" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener">LINE公式アカウントを開く</a></li>
+          </ul>
+          <p><button type="button" class="btn btn-ghost" id="ouen-reset">チェックをすべて外す</button></p>
+          <p class="note-small">バッジはこの画面に表示されるだけのものです。チェックの記録は、この端末のブラウザ内（localStorage）だけに保存され、外部への送信や登録は一切しません。ブラウザのデータを消すと、記録も消えます。</p>
+        </div>
+        <script>
+        (function () {
+          var KEY = 'fukushuto.ouen-checklist.v1';
+          var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-ouen-check]'));
+          if (!boxes.length) return;
+          function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+          function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+          function badgeName(n) {
+            if (n >= 8) return '応援マスター';
+            if (n >= 5) return '応援サポーター';
+            if (n >= 3) return '応援はじめの一歩';
+            return 'まだありません';
+          }
+          function render() {
+            var done = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-ouen-check'); });
+            var n = done.length;
+            var txt = document.getElementById('ouen-progress-text');
+            if (txt) txt.textContent = n + '／' + boxes.length + '件 できました';
+            var bar = document.getElementById('ouen-progress-bar');
+            if (bar) bar.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + '%';
+            var name = document.getElementById('ouen-badge-name');
+            if (name) name.textContent = badgeName(n);
+            document.querySelectorAll('[data-ouen-badge]').forEach(function (li) {
+              var need = parseInt(li.getAttribute('data-ouen-badge'), 10);
+              if (n >= need) li.classList.add('is-earned'); else li.classList.remove('is-earned');
+            });
+            return done;
+          }
+          var saved = load();
+          boxes.forEach(function (b) {
+            b.checked = saved.indexOf(b.getAttribute('data-ouen-check')) !== -1;
+            b.addEventListener('change', function () { save(render()); });
+          });
+          var reset = document.getElementById('ouen-reset');
+          if (reset) reset.addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = false; });
+            save(render());
+          });
+          render();
+        })();
+        </script>
+      </section>
 <section id="share">
         <div class="sec-head reveal">
           <span class="sec-tag tag-cyan">SHARE</span>
@@ -390,6 +474,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.8：応援ツール（tool.html）に「応援チェックリスト」を追加しました。サイトの中で実際にできる応援の行動8項目（賛成割合診断を受けた／Q&Aを3件読んだ／判定所で気になる主張を確かめた／解説動画を1本見た／ポッドキャストを1回聞いた／住民投票日（2027年4月11日（予定））をカレンダーに登録した／サイトを誰かに共有した／LINE公式アカウントを友だち追加した）にチェックを付けると、3件で「応援はじめの一歩」、5件で「応援サポーター」、全8件で「応援マスター」のバッジがこの画面に表示されます。チェックの記録は端末のブラウザの中だけに保存され、外部への送信や登録は一切しません。あわせて、投票のページ（vote.html）のカレンダー登録にGoogleカレンダーへの追加リンクを併記し、登録用ファイル（.ics）の説明文に「日程は予定であり、正式決定後に変更される場合があります」とサイトのURLを加えました。</li>
                                                                                                 <li>2026年12月9日 ― v32.7：使い方ガイド（guide.html）に「読みやすく・聞きやすく・探しやすく ― 読みやすさ支援の案内」を追加しました。ふりがな・文字を大きく・文字サイズ5段階・ダークモード・季節演出の切り替え、聴くブログ・副首都ラジオ・ポッドキャスト、動画の字幕、サイト内検索と横断検索など、実際に使える機能だけを、場所と手順つきで案内しています。新しい機能は追加していません。</li>
                                                                                                 <li>2026年12月9日 ― v32.6：「数字で見る大阪」に、公式データだけのグラフを3点追加しました。財政試算（公式試算）の年度推移、設置の初期コスト624億円の内訳、4つの特別区の人口の比較で、いずれもこのページに載せている出典つきの数字だけをグラフにしたもので、新しい数字は足していません。棒グラフはゼロ起点にし、もとの表や数字のテキストも併記しています。</li>
                                                                                                 <li>2026年12月9日 ― v32.5：判定所に特集「逆張りベスト10」を追加しました。全58件の中から、通説や思い込みに対して数字や制度を確かめると逆だった10件を、10位から1位の順に並べ、各判定の専用ページへリンクしました。判定の文言そのものは変えていません。</li>
@@ -781,7 +866,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.7</p>
+        <p class="version">バージョン v32.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2551,7 +2636,7 @@ head.appendChild(wrap);
             'DTSTAMP:20261130T000000Z',
             'DTSTART;VALUE=DATE:20270411', 'DTEND;VALUE=DATE:20270412',
             'SUMMARY:大阪副首都構想 住民投票（2027年4月11日（予定））',
-            'DESCRIPTION:住民投票は2027年4月11日（予定）です。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。（非公式の応援サイトからの登録です）',
+            'DESCRIPTION:住民投票は2027年4月11日（予定）です。日程は予定であり、正式決定後に変更される場合があります。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。大阪副首都構想 応援サイト（非公式）：https://ryonaidn.github.io/osaka-fukushuto-ouen/',
             'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:明日は住民投票の日です（2027年4月11日（予定））', 'END:VALARM',
             'END:VEVENT', 'END:VCALENDAR'
           ].join('\r\n');
@@ -3138,8 +3223,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3270"></script>
-<script src="enhance.js?v=3270"></script>
+    <script src="seasonal.js?v=3280"></script>
+<script src="enhance.js?v=3280"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>

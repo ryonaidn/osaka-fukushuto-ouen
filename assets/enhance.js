@@ -302,7 +302,7 @@
             productId: '-//osaka-fukushuto-ouen//vote-reminder//JP',
             uid: 'osaka-fukushuto-vote-20270411@ryonaidn.github.io',
             title: '大阪副首都構想 住民投票（2027年4月11日（予定））',
-            description: '住民投票は2027年4月11日（予定）です。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。（非公式の応援サイトからの登録です）',
+            description: '住民投票は2027年4月11日（予定）です。日程は予定であり、正式決定後に変更される場合があります。正式な投票日は今後決まります。最新情報は大阪市の公式情報でご確認ください。大阪副首都構想 応援サイト（非公式）：https://ryonaidn.github.io/osaka-fukushuto-ouen/',
             start: [2027, 4, 11],
             end: [2027, 4, 12],
             alarms: [{
