@@ -3731,3 +3731,51 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
 .breadcrumb a { color: var(--blue); }
 .breadcrumb .bc-sep { color: var(--muted); }
 .breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 700; }
+
+/* 軽いモーション（v32.9）：画面に入るときの控えめなフェードイン＋ホバーの軽い変化。
+   - 隠し状態（opacity:0）は html.motion-ready のときだけ効く。このクラスは enhance.js の
+     モジュール27が「IntersectionObserver 対応 かつ 動きを減らす設定でない」ときだけ付けるため、
+     JS無効・未対応環境では最初から通常表示され、コンテンツが透明のまま残ることはない。
+   - アニメーション対象は transform と opacity のみ、時間は 0.25〜0.45秒に抑える。
+   - 既存の .reveal { opacity: 1; }（常時表示の既定）はそのまま残し、本規則は
+     html.motion-ready 配下でのみ上書きする（詳細度で本規則が優先）。
+   - 季節演出のオン／オフ（seasonal.js・.season-fx-toggle）とは対象範囲が別で、混同しない。 */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .motion-item {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  html.motion-ready .motion-item.is-inview { opacity: 1; transform: none; }
+  /* カード類のホバー：わずかな持ち上がりと影（既存の色変化ホバーとは重ならない範囲） */
+  .pe-card, .fv-card, .top-entry-card, .hub-link, .claim-index-card,
+  .gd-card, .rm-card, .ncard, .ncard-big, .site-tiktok-card, .tb-card, .gallery-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .pe-card:hover, .fv-card:hover, .top-entry-card:hover, .hub-link:hover,
+  .claim-index-card:hover, .gd-card:hover, .rm-card:hover, .ncard:hover,
+  .ncard-big:hover, .site-tiktok-card:hover, .tb-card:hover, .gallery-card:hover {
+    transform: translateY(-2px);
+  }
+  /* ボタン類のホバー：色の切り替えをなめらかにするだけ（形・位置は変えない） */
+  .btn-primary, .btn-ghost, .sns-btn {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+}
+/* 動きを減らす設定では本バッチのモーションをすべて無効化する
+   （v26.40 の季節演出・カルーセル停止ブロックとは別に、本バッチ分だけを明示して止める）。 */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .motion-item {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .pe-card, .fv-card, .top-entry-card, .hub-link, .claim-index-card,
+  .gd-card, .rm-card, .ncard, .ncard-big, .site-tiktok-card, .tb-card, .gallery-card,
+  .btn-primary, .btn-ghost, .sns-btn { transition: none !important; }
+  .pe-card:hover, .fv-card:hover, .top-entry-card:hover, .hub-link:hover,
+  .claim-index-card:hover, .gd-card:hover, .rm-card:hover, .ncard:hover,
+  .ncard-big:hover, .site-tiktok-card:hover, .tb-card:hover, .gallery-card:hover {
+    transform: none !important;
+  }
+}
+@media print {
+  html.motion-ready .motion-item { opacity: 1 !important; transform: none !important; }
+}

@@ -1895,3 +1895,46 @@ document.addEventListener('DOMContentLoaded', init);
 init();
 }
 })();
+
+/* ---------------- 27) 軽いモーション（v32.9） ----------------
+セクションやカードが画面に入るときの控えめなフェードイン（site.css の .motion-item と対）。
+安全設計：IntersectionObserver が無い環境・動きを減らす設定の端末では何もしない
+（html に motion-ready を付けない＝CSS の隠し状態が一切効かず、最初から通常表示）。
+監視対象は .reveal と main 内の section／主要カードだけに絞り、カルーセルや季節演出など
+独自に表示を制御する要素は除外する。万一 observer が発火しなくても、3秒後には全件表示する。
+季節演出のオン／オフ（seasonal.js）とは独立で、モーション全般の設定は OS の
+prefers-reduced-motion に連動させる（サイト独自トグルは作らない）。 */
+(function () {
+  'use strict';
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sel = '.reveal, main section, main .pe-card, main .fv-card, main .top-entry-card, main .hub-link, main .claim-index-card, main .gd-card, main .rm-card, main .ncard, main .ncard-big';
+    var seen = [];
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (seen.indexOf(el) !== -1) return;
+      if (el.closest('header, footer, nav, .carousel, .record-wrap, .season-layer')) return;
+      if (el.hidden || el.classList.contains('carousel-slide') || el.classList.contains('record-slide')) return;
+      seen.push(el);
+    });
+    if (!seen.length) return;
+    document.documentElement.classList.add('motion-ready');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-inview');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    seen.forEach(function (el) { el.classList.add('motion-item'); io.observe(el); });
+    setTimeout(function () {
+      seen.forEach(function (el) { el.classList.add('is-inview'); });
+      io.disconnect();
+    }, 3000);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

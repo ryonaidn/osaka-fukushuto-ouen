@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3280" />
+    <link rel="stylesheet" href="site.css?v=3290" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -334,6 +334,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.9：サイト全体に「軽いモーション」を加えました。セクションやカードが画面に入るときに、ふわりと控えめに現れるようにし（約0.45秒）、リンクカードやボタンに触れたときも、わずかに持ち上がる・色がなめらかに変わる程度の軽い変化に留めています。大きな移動や回転などの派手な動きは入れていません。端末の「動きを減らす」設定（視差効果を減らす等）をオンにしている場合は、この動きはすべて止まり、最初から通常表示になります。JavaScriptが無効な環境でも、内容が隠れたままになることはありません。</li>
                                                                                                 <li>2026年12月9日 ― v32.8：応援ツール（tool.html）に「応援チェックリスト」を追加しました。サイトの中で実際にできる応援の行動8項目（賛成割合診断を受けた／Q&Aを3件読んだ／判定所で気になる主張を確かめた／解説動画を1本見た／ポッドキャストを1回聞いた／住民投票日（2027年4月11日（予定））をカレンダーに登録した／サイトを誰かに共有した／LINE公式アカウントを友だち追加した）にチェックを付けると、3件で「応援はじめの一歩」、5件で「応援サポーター」、全8件で「応援マスター」のバッジがこの画面に表示されます。チェックの記録は端末のブラウザの中だけに保存され、外部への送信や登録は一切しません。あわせて、投票のページ（vote.html）のカレンダー登録にGoogleカレンダーへの追加リンクを併記し、登録用ファイル（.ics）の説明文に「日程は予定であり、正式決定後に変更される場合があります」とサイトのURLを加えました。</li>
                                                                                                 <li>2026年12月9日 ― v32.7：使い方ガイド（guide.html）に「読みやすく・聞きやすく・探しやすく ― 読みやすさ支援の案内」を追加しました。ふりがな・文字を大きく・文字サイズ5段階・ダークモード・季節演出の切り替え、聴くブログ・副首都ラジオ・ポッドキャスト、動画の字幕、サイト内検索と横断検索など、実際に使える機能だけを、場所と手順つきで案内しています。新しい機能は追加していません。</li>
                                                                                                 <li>2026年12月9日 ― v32.6：「数字で見る大阪」に、公式データだけのグラフを3点追加しました。財政試算（公式試算）の年度推移、設置の初期コスト624億円の内訳、4つの特別区の人口の比較で、いずれもこのページに載せている出典つきの数字だけをグラフにしたもので、新しい数字は足していません。棒グラフはゼロ起点にし、もとの表や数字のテキストも併記しています。</li>
@@ -727,7 +728,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.8</p>
+        <p class="version">バージョン v32.9</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2069,7 +2070,7 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3280"></script>
-<script src="enhance.js?v=3280"></script>
+<script src="seasonal.js?v=3290"></script>
+<script src="enhance.js?v=3290"></script>
 </body>
 </html>
