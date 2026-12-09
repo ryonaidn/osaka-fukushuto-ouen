@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3850" />
+    <link rel="stylesheet" href="site.css?v=3860" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -441,6 +441,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
                                                                                                 <li>2026年12月10日 ― v38.1：4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</li>
                                                                                                 <li>2026年12月10日 ― v38.0：「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。4つのフェーズ（2027年 住民投票／2027〜2028年 指定申請〜本格始動／2031年 特別区設置／2030年代 その先）のタブを選ぶと、その時期の内容だけが表示されます。最初に表示されるのは「2027年 住民投票」のタブです。年表以外の節は変更ありません。</li>
@@ -875,7 +876,7 @@
             <li>大阪さんぽ動画（第8回）で使った写真「でんでんタウン」― 撮影：Clemens Vasters／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.5</p>
+        <p class="version">バージョン v38.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2217,9 +2218,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3850"></script>
-<script src="enhance.js?v=3850"></script>
-<script src="gururin-room.js?v=3850"></script>
+<script src="seasonal.js?v=3860"></script>
+<script src="enhance.js?v=3860"></script>
+<script src="gururin-room.js?v=3860"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>
