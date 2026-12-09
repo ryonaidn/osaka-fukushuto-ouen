@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3220" />
+    <link rel="stylesheet" href="assets/site.css?v=3230" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3220';
+          s.src = 'assets/search-index-full.js?v=3230';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -263,6 +263,79 @@
         input.addEventListener('focus', function () { if (!data) load(function () {}); });
       })();
     </script>
+
+    <!-- 目的別の入り口（v32.3新設）：ファーストビューの3入口が「まず何から始めるか」の最初の導線なのに対し、こちらは関心ごとの深掘り導線。リンク先はすべて既存ページ・既存アンカー -->
+    <style>
+      #purpose-entries { background: var(--surface); border-bottom: 1px solid var(--line); }
+      #purpose-entries .pe-head { padding: 20px 0 0; }
+      #purpose-entries .pe-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+      #purpose-entries .pe-lead { margin: 8px 0 0; line-height: 1.75; color: var(--ink-soft); max-width: 46em; }
+      #purpose-entries .pe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px 0 22px; }
+      #purpose-entries .pe-card { background: var(--card); border: 1.5px solid var(--line); border-top: 4px solid var(--green-d); border-radius: 14px 17px 13px 16px; padding: 14px 16px 12px; box-shadow: var(--shadow); }
+      #purpose-entries .pe-card.p2 { border-top-color: #b35f06; }
+      #purpose-entries .pe-card.p3 { border-top-color: var(--cyan); }
+      #purpose-entries .pe-card.p5 { border-top-color: #b35f06; }
+      #purpose-entries .pe-card.p6 { border-top-color: var(--cyan); }
+      #purpose-entries .pe-card-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+      #purpose-entries .pe-card-title a { color: var(--ink); text-decoration: none; }
+      #purpose-entries .pe-card-title a:hover { text-decoration: underline; }
+      #purpose-entries .pe-card-text { margin: 6px 0 0; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
+      #purpose-entries .pe-card-go { margin: 9px 0 0; font-weight: 700; font-size: .95rem; }
+      #purpose-entries .pe-card-sub { margin: 5px 0 0; font-size: .86rem; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 900px) {
+        #purpose-entries .pe-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 560px) {
+        #purpose-entries .pe-grid { grid-template-columns: 1fr; }
+        #purpose-entries .pe-title { font-size: 1.18rem; }
+      }
+    </style>
+    <section id="purpose-entries" aria-label="目的別の入り口">
+      <div class="wrap">
+        <div class="pe-head">
+          <h2 class="pe-title">目的別の入り口 ― 関心から、深くたどれます</h2>
+          <p class="pe-lead">上の3つの入口は「まず何から始めるか」の案内です。こちらは、知りたいことがはっきりしている方のための、関心別の近道です。あてはまる目的を選んでください。</p>
+        </div>
+        <div class="pe-grid">
+          <div class="pe-card p1">
+            <p class="pe-card-title"><a href="assets/concept.html">🧭 まず全体像を知りたい</a></p>
+            <p class="pe-card-text">副首都構想とは何か、制度の仕組み・区割り・これまでの歩みを、まとめて解説しています。</p>
+            <p class="pe-card-go"><a href="assets/concept.html">構想の中身を見る →</a></p>
+            <p class="pe-card-sub">目指す姿は<a href="assets/vision.html">副首都ビジョン</a>へ</p>
+          </div>
+          <div class="pe-card p2">
+            <p class="pe-card-title"><a href="assets/tool-checker.html">🏠 暮らしへの影響を知りたい</a></p>
+            <p class="pe-card-text">今の区・年齢層・関心テーマを選ぶと、特別区になった場合の暮らしへの影響を、制度の範囲で表示します。</p>
+            <p class="pe-card-go"><a href="assets/tool-checker.html">生活影響シミュレーターで確かめる →</a></p>
+            <p class="pe-card-sub">1日の流れで見る<a href="assets/ichinichi.html">特別区の1日</a>／<a href="assets/kawaranai.html">変わらないこと</a>もどうぞ</p>
+          </div>
+          <div class="pe-card p3">
+            <p class="pe-card-title"><a href="assets/numbers.html">💰 お金のことを知りたい</a></p>
+            <p class="pe-card-text">財政試算・財産・コストなど、お金まわりの数字を出典つきでまとめています。試算と実績の区別も明記しています。</p>
+            <p class="pe-card-go"><a href="assets/numbers.html">数字で見る大阪へ →</a></p>
+            <p class="pe-card-sub">財政試算の比較は<a href="assets/numbers.html#numbers-shisan">こちら</a>／今と制度案は<a href="assets/hikaku.html">比べてみる</a>へ</p>
+          </div>
+          <div class="pe-card p4">
+            <p class="pe-card-title"><a href="assets/taian.html">⚖️ 反対意見への答えを見たい</a></p>
+            <p class="pe-card-text">広まっている主張58件を、資料をもとに1件ずつ確かめる「うそ？ほんと？判定所」です。</p>
+            <p class="pe-card-go"><a href="assets/taian.html">判定所で確かめる →</a></p>
+            <p class="pe-card-sub">迷っている方は<a href="assets/mayoi.html">迷っているあなたに</a>へ</p>
+          </div>
+          <div class="pe-card p5">
+            <p class="pe-card-title"><a href="assets/vote.html">🗳️ 投票について知りたい</a></p>
+            <p class="pe-card-text">住民投票の仕組みと、2027年4月11日（予定）の投票日に向けた情報をまとめています。</p>
+            <p class="pe-card-go"><a href="assets/vote.html">住民投票のページへ →</a></p>
+            <p class="pe-card-sub">設置までの流れは<a href="assets/michinori.html">2031年までの道のり</a>へ</p>
+          </div>
+          <div class="pe-card p6">
+            <p class="pe-card-title"><a href="assets/manga.html">🎈 子どもと一緒に学びたい</a></p>
+            <p class="pe-card-text">4コマ漫画（全239話）で、仕組みをやさしくたどれます。親子で読むのにも向いています。</p>
+            <p class="pe-card-go"><a href="assets/manga.html">4コマ漫画を読む →</a></p>
+            <p class="pe-card-sub"><a href="assets/quiz.html">クイズ（40問）</a>／<a href="assets/breakroom.html#gururin-room">ぐるりんの部屋（おみくじ・ミニゲーム）</a>もどうぞ</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 大阪ニュース帯（v21.90新設・v22.30でティッカー形式に）：ヘッダー直下・バナー2枚の上。news.html の最新3件（日付＋見出し＋出典）と同期すること -->
     <style>
@@ -1060,6 +1133,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v32.3：トップページに「目的別の入り口」を追加しました。「まず全体像を知りたい」「暮らしへの影響を知りたい」「お金のことを知りたい」「反対意見への答えを見たい」「投票について知りたい」「子どもと一緒に学びたい」の6つの目的から、既存の解説ページ・道具へ進める、関心別の近道です。</li>
                                                                                                 <li>2026年12月9日 ― v32.2：ブログに新記事「大阪五輪招致は、なぜ実らなかったのか ― 2008年招致と夢洲のその後」を追加しました（全179記事）。2008年大会の招致の経緯とIOC総会の投票、選手村の予定地だった夢洲が2025年万博の会場になるまでの流れを、資料で確かめた記事です。音声（聴くブログ）も付けました。</li>
                                                                                                 <li>2026年12月9日 ― v32.1：「ぐるりんに聞く」のページを再構成しました。AIチャットを主役に据え、サイト内の資料から探す検索は「キーワードで探す（サイト内検索）」として、下部に小さくまとめました。</li>
                                                                                                 <li>2026年12月9日 ― v32.0：「ぐるりんに聞く」のページに、AIチャットで質問できるコーナーを追加しました。当サイトの知識ベース（Q&A・判定所・数字・公式資料の抜粋など）をもとに、AIが文章で答えます。回答はAIが自動で生成したもので、誤りが含まれることがあるため、大事な数字や日程は出典のページでも確認してください。入力した質問文は外部サービス（Dify）に送信されます。</li>
@@ -1537,7 +1611,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v32.2</p>
+        <p class="version">バージョン v32.3</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2937,7 +3011,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3220"></script>
-<script src="assets/enhance.js?v=3220"></script>
+<script src="assets/seasonal.js?v=3230"></script>
+<script src="assets/enhance.js?v=3230"></script>
 </body>
 </html>
