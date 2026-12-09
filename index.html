@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3440" />
+    <link rel="stylesheet" href="assets/site.css?v=3450" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3440';
+          s.src = 'assets/search-index-full.js?v=3450';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -1180,6 +1180,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.5：ポッドキャスト第15回「職員の人はどうなるの？ — 行き先と給与の話」（夕方17時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v34.4：「会議を3分で ― 公式会議ダイジェスト」（kaigi.html）を新しく作りました（項目20）。副首都推進本部会議・法定協議会・国の推進本部など、副首都構想の公式会議の直近6件（2026年11月27日の国の推進本部、11月26日の第16回法定協議会、11月18日の第15回協議会、11月17日の第14回協議会、11月10日の第13回協議会、11月4日の第27回副首都推進本部（大阪府市）会議）を、各回「決まったこと（1行）・要点・次の一手・出典リンク」の形でまとめました。要点は公式の会議資料・議事録で確認できる内容だけを使い、数字・日付は資料の表記のまま載せています。知事・市長の発言を追う「記者会見まとめ」とは役割を分け、こちらは会議の決定と資料を追うページとし、両ページと資料室のあいだに相互リンクを付けました。</li>
                                                                                                 <li>2026年12月9日 ― v34.3：ポッドキャスト第14回「区によって税収に差があるのに、サービスに格差が出ない？ — 財政調整の仕組み」（夕方17時の回、約10分）を追加しました。</li>
                                                                                                 <li>2026年12月9日 ― v34.2：応援ツールに「ぐるりんスタンプメーカー」を追加しました（項目19）。これまでのスタンプ風メーカーを作り替え、当サイトのマスコット「ぐるりん」のポーズ6種（ふつう／おさんぽ／たこ焼き／やきゅう／おやすみ／トロフィー）と一言を選ぶと、LINEスタンプ風の透過PNG（720×720・正方形）が作れます。一言はサイトらしい前向きなプリセット10件（「応援してるで！」「一緒に考えよう」「投票に行こう」など）から選べるほか、12文字までの自由入力もできます。ポーズの絵は既存のぐるりん素材から背景を抜いた透過素材を新しく用意し、生成は端末の中（canvas）だけで完結して外部へ送信されません。応援ツールの一覧と全体目次からも開けるようにしました。</li>
@@ -1679,7 +1680,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v34.4</p>
+        <p class="version">バージョン v34.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3079,7 +3080,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3440"></script>
-<script src="assets/enhance.js?v=3440"></script>
+<script src="assets/seasonal.js?v=3450"></script>
+<script src="assets/enhance.js?v=3450"></script>
 </body>
 </html>

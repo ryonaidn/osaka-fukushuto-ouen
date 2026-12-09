@@ -175,5 +175,16 @@
       <itunes:duration>9:39</itunes:duration>
       <itunes:episode>14</itunes:episode>
     </item>
+    <item>
+      <title>職員の人はどうなるの？ — 行き先と給与の話</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=15</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=15</guid>
+      <pubDate>Wed, 09 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：約10分1秒。夜に聴くのがおすすめです。
+ミューとハルが、特別区になった後の職員の行き先と約12,800人の配置、給与の決まり方、増員試算の開きやシステム改修の課題まで、正直に解説します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-17-3.mp3" length="9631565" type="audio/mpeg"/>
+      <itunes:duration>10:02</itunes:duration>
+      <itunes:episode>15</itunes:episode>
+    </item>
   </channel>
 </rss>
