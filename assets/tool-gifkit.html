@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3620" />
+    <link rel="stylesheet" href="site.css?v=3630" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -294,6 +294,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
                                                                                                 <li>2026年12月9日 ― v36.2：副首都法の国会採決と政党・会派別の賛否を掲載しました（項目36）。「2031年までの道のり」のページに、成立までの経過（2026年6月24日提出→7月15日衆議院で可決→7月24日参議院本会議で賛成123・反対121で可決・成立→7月31日公布→10月30日施行）と、衆議院・参議院それぞれの会派別賛否の一覧、採決の場で述べられた各党の見解を、参議院調査室の論文・参議院公報・衆議院委員会ニュースなどの公式記録に基づいて追加しました。衆議院は起立採決のため票数の公式記録がないこと、参議院委員会の会派別内訳は未確認であること、れいわ新選組の衆議院での態度は記録がないことも、そのまま明記しています。判定所の関連する主張（claim-11・12・13・40）からも、この賛否一覧へ辿れるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v36.1：連携協約の手続きをまとめました（項目35）。ブログ第197回「連携協約は『簡単にできる』のか」（聞き取り音声つき）、Q&A第110問「連携協約って、簡単に結べるんですか？」、解説動画128本目を追加しました。締結には府・市双方の議会の議決が必須で、8分野の役割分担の具体化、共同組織の設置、指定の申出と議決は最低3回通り、指定後も年2回以上の調整会議と議会報告・公表の義務が続きます。各段階の重さを、議決の回数・分野の広さ・継続義務の有無という基準で星（★）で示し、特別区ルートとも比べられるようにしました。効力発生の早さ（2028年4月頃の想定）は連携協約が上という事実も、あわせて記しています。ブログは全180記事、Q&Aは全110項目、動画は全128本になりました。</li>
                                                                                                 <li>2026年12月9日 ― v36.0：検索流入を強化しました（項目34）。想定クエリ（「大阪 副首都」「都構想 わかりやすく」「副首都構想 メリット」「住民投票 大阪 2027」）に合わせて、構想解説ページとビジョンのページのタイトル・メタ説明を見直し、Q&A・ブログ・ラジオのタイトル件数を実数（109項目・179記事・127本）に直しました。あわせて、Q&A全109項目・判定所全59件・ブログ全179記事・用語集40語・24区・ポッドキャスト15回ぶんの個別ページ（記事ページのURL）を sitemap.xml に収載し（全513件）、不足していたQ&A第109項目の個別ページも新設して、検索から個別ページへ直接入れるようにしました。</li>
@@ -717,7 +718,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.2</p>
+        <p class="version">バージョン v36.3</p>
       </div>
     </footer>
 <script>
@@ -2283,7 +2284,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3620"></script>
-<script src="enhance.js?v=3620"></script>
+<script src="seasonal.js?v=3630"></script>
+<script src="enhance.js?v=3630"></script>
 </body>
 </html>
