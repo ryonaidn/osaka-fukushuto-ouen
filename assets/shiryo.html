@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3650" />
+    <link rel="stylesheet" href="site.css?v=3660" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -74,6 +74,28 @@
 .sr-links span { color: var(--ink-soft); font-size:.92rem; line-height: 1.6;}
 </style>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<!-- 再設計 v36.6：pubcomment.html の節のスタイル -->
+<style>
+/* パブリックコメントの歴史（v33.3）：ページ内スタイル。色は既存のCSS変数のみ使用 */
+.pc-alert { background: var(--card2); border: 2px solid var(--green); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; line-height: 1.8;}
+.pc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; line-height: 1.85;}
+.pc-card h3 { margin: 4px 0 10px; line-height: 1.5;}
+.pc-year { display: inline-block; font-weight: 700; font-size:.88rem; border-radius: 999px; padding: 2px 12px; margin-bottom: 6px; background: var(--green); color: #fff;}
+.pc-facts { margin: 8px 0;}
+.pc-facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 10px; padding: 5px 0; border-bottom: 1px dashed var(--line);}
+.pc-facts dt { font-weight: 700;}
+.pc-facts dd { margin: 0;}
+.pc-src { color: var(--ink-soft); font-size:.92rem; line-height: 1.8; border-left: 4px solid var(--line); padding: 2px 0 2px 14px; margin: 10px 0 4px; overflow-wrap: anywhere;}
+.pc-src strong { color: var(--ink);}
+.pc-note { background: var(--card2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; line-height: 1.85;}
+.pc-sources { font-size:.92rem; line-height: 1.9;}
+.pc-sources li { margin: 6px 0; overflow-wrap: anywhere;}
+.pc-links { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 12px 0 6px;}
+@media (min-width: 720px) {.pc-links { grid-template-columns: 1fr 1fr;}}
+.pc-links a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; text-decoration: none; color: var(--ink);}
+.pc-links strong { display: block; font-size: 1.02rem; margin-bottom: 3px;}
+.pc-links span { color: var(--ink-soft); font-size:.92rem; line-height: 1.6;}
+</style>
 </head>
 <body>
 
@@ -968,6 +990,104 @@
 <a href="contents.html"><strong>全体目次</strong><span>このサイトの全ページを、目的別に1行説明つきで並べています。</span></a>
 </div>
 </section>
+
+<!-- 再設計 v36.6：pubcomment.html から移設（パブリックコメントの歴史を資料室の1節として統合） -->
+<section id="pubcomment">
+<div class="sec-head reveal">
+<span class="sec-tag tag-green">KNOW</span>
+<h2>パブリックコメントの歴史 ― 意見公募で見る副首都・特別区の歩み</h2>
+<p>副首都構想や特別区について、行政はこれまで何度か、案を示して広く意見を募ってきました。このページは、その「意見公募」の足あとだけを、公式資料で確認できた範囲で時系列に並べたものです。「意見を聞く場が、いつ・どんな形であったのか」を確かめるための資料ページです。</p>
+</div>
+
+<div class="pc-alert reveal" id="pc-about">
+<p><strong>このページの約束。</strong>載せているのは、大阪府・大阪市・総務省などの公式ページや公式資料で、実施した主体・対象・募集期間・提出件数・結果の公表が確認できたものだけです。数字は公式発表の表記どおりに写しています。確認できなかった回は、推測で補わず、載せていません。そのため、回数は多くありませんが、載っているものは全部、出典リンクから元の資料をたどれます。なお、ここでいう意見公募には、正式なパブリックコメント手続のほか、説明会とセットで行われた「意見募集」も含みます。どちらの形かは各項目に明記しています。</p>
+</div>
+
+<h3 id="pc-list" style="margin-top:30px;">意見公募の年表 ― 確認できた4回</h3>
+<p>古い順に並べています。共通しているのは、どの回も「案の段階で意見を募り、結果と行政側の考え方（または協議会への報告）を公表した」という形です。一方で、住民投票にかけられた協定書そのものへの意見公募は、この調査では公式資料で確認できませんでした。2020年の回も、対象は協定書ではなく、その前の「特別区制度（案）」です。</p>
+
+ <article class="pc-card reveal">
+<span class="pc-year">2016〜2017年</span>
+<h3>総合区・特別区（新たな大都市制度）に関する意見募集・説明会</h3>
+<dl class="pc-facts">
+<div><dt>実施したのは</dt><dd>大阪府・大阪市（結果概要は副首都推進本部会議の資料として報告されました）</dd></div>
+<div><dt>対象</dt><dd>総合区制度と特別区制度の両制度について、大阪市民を対象に意見を聞いたものです。正式なパブリックコメント手続ではなく、「意見募集・説明会」という形で行われました。</dd></div>
+<div><dt>期間</dt><dd>2016（平成28）年8月31日から2017（平成29）年1月28日まで。各区1回、計24回開催</dd></div>
+<div><dt>集まった意見</dt><dd>参加者は2,657人。寄せられた意見は延べ2,328件（内訳：会場での発言488件／意見用紙の回収1,677件／区役所窓口51件／インターネット112件）</dd></div>
+<div><dt>結果の公表</dt><dd>副首都推進本部会議の資料として「開催結果概要（暫定版）」が公表され、項目別の意見件数と、比較的多く寄せられた意見の要旨が示されました。資料には「本説明会は、総合区制度・特別区制度について賛否を問うものではありませんでした」と明記されています。</dd></div>
+</dl>
+<p>2015年の住民投票のあと、大都市制度の議論が再開された時期の取り組みです。制度の細部（事務分担、区の数・区割り、財政・コストなど）ごとに意見が整理されています。</p>
+<p class="pc-src"><strong>出典：</strong>大阪府「副首都推進本部会議 資料5『総合区・特別区（新たな大都市制度）に関する意見募集・説明会』の開催結果概要（暫定版）」 https://www.pref.osaka.lg.jp/documents/27486/shiryo5.pdf</p>
+</article>
+ <article class="pc-card reveal">
+<span class="pc-year">2017年</span>
+<h3>「副首都ビジョン（案）」に対する府民・市民意見等の募集</h3>
+<dl class="pc-facts">
+<div><dt>実施したのは</dt><dd>大阪府・大阪市（大阪府パブリックコメント手続実施要綱に基づく募集）</dd></div>
+<div><dt>対象</dt><dd>「副首都ビジョン―副首都化に向けた中長期的な取組み方向―」（案）</dd></div>
+<div><dt>期間</dt><dd>2017（平成29）年2月9日（木曜日）14時から3月10日（金曜日）24時まで（郵送は3月10日消印有効）。提出方法はインターネット、郵送、ファクシミリ</dd></div>
+<div><dt>集まった意見</dt><dd>25名から延べ65件（うち公表を望まないもの9件）</dd></div>
+<div><dt>結果の公表</dt><dd>寄せられた意見と、それに対する大阪府・大阪市の考え方を、府・市のホームページ等で公表。その後、2017（平成29）年3月版の副首都ビジョンが策定されました。</dd></div>
+</dl>
+<p>副首都ビジョンという「方向性」を示す文書への、初めての本格的な意見公募です。ビジョンのページ（vision.html）もあわせてご覧ください。</p>
+<p class="pc-src"><strong>出典：</strong>大阪府「『副首都ビジョン―副首都化に向けた中長期的な取組み方向―』（案）に対する府民・市民意見等の募集結果について」 https://www.pref.osaka.lg.jp/o010010/renkeichosei/fukusyutosuishin/fukushutovision-two.html ／募集時のページ https://www.pref.osaka.lg.jp/o010010/renkeichosei/fukusyutosuishin/fukushutovision.html</p>
+</article>
+ <article class="pc-card reveal">
+<span class="pc-year">2020年</span>
+<h3>「特別区制度（いわゆる「大阪都構想」）（案）」に対する意見募集</h3>
+<dl class="pc-facts">
+<div><dt>実施したのは</dt><dd>大阪府・大阪市 副首都推進局（大都市制度（特別区設置）協議会の事務局）。応募できるのは大阪市内在住の方でした</dd></div>
+<div><dt>対象</dt><dd>「特別区制度（案）」（2020年4月に作成）。今後の協定書作成の参考とするため、と募集の趣旨に書かれています。協定書そのものへの意見募集ではありません。</dd></div>
+<div><dt>期間</dt><dd>2020（令和2）年4月10日（金曜日）から5月31日（日曜日）まで。提出方法は電子メール、ファクシミリ、送付（郵送等）</dd></div>
+<div><dt>集まった意見</dt><dd>受付888件、意見総数は2,376件（内訳：特別区制度（案）への意見1,347件／その他の意見1,029件。受付方法別では電子メール682件、ファクシミリ165件、送付37件、その他4件）</dd></div>
+<div><dt>結果の公表</dt><dd>第34回大都市制度（特別区設置）協議会に資料として報告され、ホームページ等で公表されました。募集の時点で「いただいたご意見に対する個別の回答はいたしかねます」と明記されていました。</dd></div>
+</dl>
+<p>公表資料によると、「その他の意見」の中で一番多かった区分は「新型コロナウイルス感染症を踏まえた協議の進め方に関して」の596件でした。緊急事態宣言下での募集だったことが、数字にも表れています。その後、協定書は両議会で承認され、2020年11月1日に住民投票が行われました（年表は michinori.html へ）。</p>
+<p class="pc-src"><strong>出典：</strong>大阪府「資料5『特別区制度（案）』に対する意見募集結果について」 https://www.pref.osaka.lg.jp/documents/12595/5-120ikenboshuu.pdf ／募集時のページ https://www.pref.osaka.lg.jp/o010010/fukushutosuishin/tokubetuku_demaeiken/index.html</p>
+</article>
+ <article class="pc-card reveal">
+<span class="pc-year">2023年</span>
+<h3>「副首都ビジョン改定版（案）」に対する府民意見等の募集</h3>
+<dl class="pc-facts">
+<div><dt>実施したのは</dt><dd>大阪府・大阪市・堺市（大阪府パブリックコメント手続実施要綱に基づく募集）</dd></div>
+<div><dt>対象</dt><dd>「副首都ビジョン改定版～若者・女性のチャレンジにあふれ、ワクワクする副首都・大阪～」（案）</dd></div>
+<div><dt>期間</dt><dd>2023（令和5）年2月15日（水曜日）から3月16日（木曜日）まで。提出方法は電子申請、郵送、ファクシミリ</dd></div>
+<div><dt>集まった意見</dt><dd>14者から34件（うち意見等の公表を望まないもの6件）</dd></div>
+<div><dt>結果の公表</dt><dd>結果の公表日は2023（令和5）年4月10日。寄せられた意見等と、大阪府・大阪市・堺市の考え方を公表し、あわせて「副首都ビジョン」が取りまとめられました。</dd></div>
+</dl>
+<p>2017年の初版に続く、ビジョン改定への意見公募です。実施主体に堺市が加わっているのが、初版との違いの一つです。</p>
+<p class="pc-src"><strong>出典：</strong>大阪府「『副首都ビジョン改定版』（案）に対する府民意見等の募集結果について」 https://www.pref.osaka.lg.jp/o010010/fukushutosuishin/fukusyutobijon/fuminikenbosyukekka.html ／結果資料（PDF） https://www.pref.osaka.lg.jp/documents/13084/boshukekka.pdf</p>
+</article>
+
+<div class="pc-note reveal">
+<p><strong>参考：国の手続（2013年）。</strong>特別区の仕組みそのものを作った「大都市地域における特別区の設置に関する法律」の施行令案と施行規則案については、総務省が2013（平成25）年1月12日から2月10日まで意見を募集し、その後「意見募集の結果」の報道資料も公表しています。ただし、提出件数は総務省の公式ページの本文では確認できなかったため、このページでは件数を書いていません。出典：総務省「大都市地域における特別区の設置に関する法律施行令案に対する意見募集」 https://www.soumu.go.jp/menu_news/s-news/01gyosei01_02000044.html ／「意見募集の結果」 https://www.soumu.go.jp/menu_news/s-news/01gyosei01_02000048.html</p>
+</div>
+
+<h3 id="pc-now" style="margin-top:30px;">いまの協定書案と意見募集</h3>
+<div class="pc-card reveal">
+<p>2026年の協定書案については、このページを作る時点（2026年12月9日）で、協定書案そのものに対するパブリックコメントを実施したという公式発表は確認できませんでした。</p>
+<p>公式に確認できるものとして、大阪市の「市民の声」の公表ページ（2026年11月30日公表分）があります。協定書（案）の取りまとめ前に、市民への意見聴取やパブリックコメントの実施を強く要望する声に対し、大阪市は、協議会に寄せられた市民の意見等は事務局である当局が会長に適宜報告することとしている、委員も日常の活動で聴き取った意見を踏まえて協議が進められているものと認識している、と回答しています。</p>
+<p>今後の節目は、2027年2月の府市両議会での審議と、2027年4月11日（予定）の住民投票です。意見公募の新しい実施が公式に発表されたら、このページにも出典つきで追加します。</p>
+<p class="pc-src"><strong>出典：</strong>大阪市「特別区設置にかかる市民への情報提供及び意見聴取方法について（お寄せいただいた『市民の声』）」 https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000690899.html</p>
+</div>
+
+<h3 id="pc-sources" style="margin-top:30px;">出典一覧</h3>
+<ul class="pc-sources">
+<li>大阪府「副首都推進本部会議 資料5『総合区・特別区（新たな大都市制度）に関する意見募集・説明会』の開催結果概要（暫定版）」 https://www.pref.osaka.lg.jp/documents/27486/shiryo5.pdf</li>
+<li>大阪府「『副首都ビジョン―副首都化に向けた中長期的な取組み方向―』（案）に対する府民・市民意見等の募集結果について」 https://www.pref.osaka.lg.jp/o010010/renkeichosei/fukusyutosuishin/fukushutovision-two.html</li>
+<li>大阪府「資料5『特別区制度（案）』に対する意見募集結果について」 https://www.pref.osaka.lg.jp/documents/12595/5-120ikenboshuu.pdf</li>
+<li>大阪府「『副首都ビジョン改定版』（案）に対する府民意見等の募集結果について」 https://www.pref.osaka.lg.jp/o010010/fukushutosuishin/fukusyutobijon/fuminikenbosyukekka.html</li>
+<li>総務省「大都市地域における特別区の設置に関する法律施行令案に対する意見募集」および「意見募集の結果」（各URLは本文の「参考」欄に記載）</li>
+<li>大阪市「特別区設置にかかる市民への情報提供及び意見聴取方法について」（市民の声） https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000690899.html</li>
+<li>個別の意見の内容は載せていません。意見の概要と行政側の考え方を見たい方は、各出典の公表資料をご覧ください。個人が特定される情報は、公表資料にも、このページにもありません。</li>
+</ul>
+<div class="pc-links">
+<a href="michinori.html"><strong>2031年までの道のり</strong><span>住民投票から特別区設置までの年表です。意見公募の前後関係も、ここで確かめられます。</span></a>
+<a href="kyotei.html"><strong>協定書案の読み解き</strong><span>特別区設置協定書案の区割り・定数・財政調整を読み解きます。</span></a>
+<a href="vision.html"><strong>ビジョン・未来・世代</strong><span>2017年初版と2023年改定版の、副首都ビジョンのページです。</span></a>
+<a href="contents.html"><strong>全体目次</strong><span>このサイトの全ページを、目的別に1行説明つきで並べています。</span></a>
+</div>
+</section>
 </main>
 <script>
 (function(){var btns=document.querySelectorAll("[data-pt-filter]");var items=document.querySelectorAll("#sr-pt-list .sr-pt-item");var cnt=document.getElementById("sr-pt-count");function apply(f){var n=0;items.forEach(function(it){var show=(f==="all"||it.getAttribute("data-tag")===f);it.style.display=show?"":"none";if(show)n++;});btns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-pt-filter")===f?"true":"false");});if(cnt)cnt.textContent="表示中："+n+"件";}btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-pt-filter"));});});apply("all");})();
@@ -986,6 +1106,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.6：再設計の第3段階として、役割の重なるページを統合しました。「もし、維新がいなかったら」第2弾は第1弾のページの第2章に、「特別区の1日」は「2031年の大阪」に、パブリックコメントの歴史は資料室に、公式会議ダイジェスト「会議を3分で」は記者会見まとめに、「比べてみる」は数字ページの節に、それぞれ移しています。チラシ作成機は応援ツールの方に一本化し、特集「タイムトラベル通信」はブログ第198回として移しました。旧ページのURLからは転送で新しい場所へ案内します。あわせて「大阪サウンドマップ」と「住民投票カウントダウン（個別ページ）」は終了しました。</li>
                                                                                                 <li>2026年12月9日 ― v36.5：再設計の第2段階として、トップページの並びを組み替えました。入口は「目的別の入り口」に一本化し、検索窓はトップの1つだけにしました。見出しと実績の紹介を上の方へ寄せ、入門動画→30秒まとめ→今日の大阪→数字ハイライト（まず3つだけ）の順に整理しています。記者会見・生配信と公式動画は動画ページへ移し、ポッドキャストやYouTubeチャンネルなどの案内はページ下部のフォロー欄の手前にまとめました。</li>
                                                                                                 <li>2026年12月9日 ― v36.4：サイトの抜本的な見直し（再設計）の第1段階として、全ページの共通部分を軽くしました。上部のタブメニューは4つのグループ・20リンクに絞り、左のサイドメニューも柱となる15ページと全体目次への入口だけにしました（残りのページは全体目次・各ページのリンク・検索から辿れます）。各ページ下部の「関連するページへ」は小さな案内に置き換え、更新履歴は新しい12件だけをページに残し、過去分は開いたときに読み込む形にしました（履歴そのものは消していません）。</li>
                                                                                                 <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
@@ -1078,7 +1199,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.5</p>
+        <p class="version">バージョン v36.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1157,8 +1278,8 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="docs-points.js?v=3650"></script>
-<script src="seasonal.js?v=3650"></script>
-<script src="enhance.js?v=3650"></script>
+<script src="docs-points.js?v=3660"></script>
+<script src="seasonal.js?v=3660"></script>
+<script src="enhance.js?v=3660"></script>
 </body>
 </html>

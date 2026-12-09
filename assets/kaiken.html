@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3650" />
+    <link rel="stylesheet" href="site.css?v=3660" />
       <style>
       .kaiken-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
       .kaiken-points li { margin-bottom: 4px; }
@@ -69,6 +69,16 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<!-- 再設計 v36.6：kaigi.html の節のスタイル -->
+<style>
+.kaigi-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8;}
+.kaigi-points li { margin-bottom: 4px;}
+.kaigi-decided { font-weight: 700; line-height: 1.8; margin: 0 0 8px;}
+.kaigi-label { font-weight: 700; margin: 12px 0 4px;}
+.kaigi-next,.kaigi-src { line-height: 1.8; margin: 0 0 8px;}
+.kaigi-index { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.9;}
+.kaigi-note { margin-top: 18px; line-height: 1.8;}
+</style>
 </head>
 <body>
 
@@ -187,7 +197,8 @@
         <a href="#kaiken-day-20261127">11月27日</a>
         <a href="#kaiken-day-20261126">11月26日</a>
         <a href="#kaiken-day-20261120">11月20日</a>
-      </div>
+      
+        <a href="#kaigi-list">会議を3分で（公式会議）</a></div>
     </nav>
 
     
@@ -699,6 +710,114 @@
         </div>
         <p class="kaiken-note">このページの要約は、各動画の字幕（自動字幕）で確認できた発言をもとに作成しています。発言の正確な内容は、リンク先の元の動画でご確認ください。各会見の動画は、関連する発言の部分だけを再生できるようにしています（範囲は字幕で確認した時刻です）。新しい会見が公開され次第、関連する発言を追加していきます。</p>
       </section>
+
+<!-- 再設計 v36.6：kaigi.html から移設（公式会議ダイジェストを「公式会議」節として統合） -->
+<section id="kaigi-list">
+<div class="sec-head reveal">
+<span class="sec-tag tag-cyan">公式会議</span>
+<h2>会議を3分で ― 公式会議ダイジェスト</h2>
+<p>副首都推進本部会議や法定協議会など、副首都構想の公式会議で何が決まり、何が示されたのかを、1回分を3分で読める形にまとめたダイジェストです。各回は「決まったこと（1行）」「要点」「次の一手」「出典リンク」の4点セットで、要点は公式の会議資料・議事録で確認できる内容だけを、数字・日付は資料の表記のまま載せています。資料で確認できない会議は扱いません。</p>
+<p>知事・市長が記者からの問いにどう答えたかは、このページの上の「記者会見まとめ」にあります（会見は2人の発言を追う節、こちらは会議の決定と資料を追う節です）。会議資料そのものを出典つきで読みたいときは「<a href="shiryo.html">資料室</a>」をご覧ください。</p>
+</div>
+<h3>会議の一覧（新しい順・全6件）</h3>
+<ul class="kaigi-index">
+ <li><a href="#kaigi-6">2026年11月27日（金） ― 国家社会機能継続性確保施策・副首都整備推進本部（国の推進本部）</a></li>
+ <li><a href="#kaigi-5">2026年11月26日（木） ― 第16回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</a></li>
+ <li><a href="#kaigi-4">2026年11月18日（水） ― 第15回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</a></li>
+ <li><a href="#kaigi-3">2026年11月17日（火） ― 第14回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</a></li>
+ <li><a href="#kaigi-2">2026年11月10日（火） ― 第13回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</a></li>
+ <li><a href="#kaigi-1">2026年11月4日（水） ― 第27回 副首都推進本部（大阪府市）会議</a></li>
+</ul>
+<div class="news-list">
+<article id="kaigi-6" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-27">2026年11月27日（金）</time>｜国家社会機能継続性確保施策・副首都整備推進本部（国の推進本部）</p>
+    <h3 class="news-headline">政府の「副首都の指定に係る基本方針の策定等に関する基本的考え方について」を本部決定しました（案の段階ではありません）。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>2026年11月27日に、国家社会機能継続性確保施策・副首都整備推進本部で正式に決定されました</li>
+ <li>副首都が担うべき機能、指定される道府県の役割、指定のスケジュールを定めています</li>
+ <li>指定の申出は2027年6月以降、指定の効力発生は2028年4月頃を想定しています</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">資料の想定では、副首都の指定の申出は2027年6月以降に行われ、指定の効力発生は2028年4月頃とされています。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.cas.go.jp/jp/seisaku/hukushuto/pdf/261127_fukushuto-kangaekata.pdf" target="_blank" rel="noopener">「副首都の指定に係る基本方針の策定等に関する基本的考え方について」（2026年11月27日・本部決定、事務局：内閣官房）</a></p>
+    </article>
+<article id="kaigi-5" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-26">2026年11月26日（木）</time>｜第16回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</p>
+    <h3 class="news-headline">特別区設置協定書案を決定しました。住民投票で賛否を問う対象となる文書です。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>2026年11月26日に第16回協議会で決定されました（第16回協議会資料1-1）</li>
+ <li>本文は35ページで、別表は別ファイルになっています</li>
+ <li>設置の日、区割り・区の名称、本庁舎の位置、区議会議員の定数などが定められています</li>
+ <li>4つの特別区は、淀川区（人口526,548人・議員定数13人）、北区（人口710,023人・17人）、中央区（人口678,219人・18人）、天王寺区（人口892,745人・22人）で、議員定数は4区合計で70人です</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">公式資料に示された今後のロードマップでは、2027年2月に大阪府議会・大阪市会で審議され、住民投票は2027年4月11日（予定）です。可決されれば、2031年1月1日に特別区が設置されます。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000692/692055/01_siryo1.pdf" target="_blank" rel="noopener">特別区設置協定書（案）本文（2026年11月26日・第16回協議会で決定、大阪府・大阪市 副首都推進局）</a></p>
+    </article>
+<article id="kaigi-4" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-18">2026年11月18日（水）</time>｜第15回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</p>
+    <h3 class="news-headline">特別区の名称について、東京都北区からの回答文書が資料2として配布されました（この回で名称が決まったわけではありません）。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>回答文書は2026年11月17日付で、東京都北区長から協議会会長宛てに出されました</li>
+ <li>第15回協議会（2026年11月18日）の資料2として配布されました</li>
+ <li>内容は「北区」名称の再検討を求めるものです</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">区の名称は、その後の第16回協議会（2026年11月26日）で決定された特別区設置協定書案に定められています。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000691/691857/02_siryo2.pdf" target="_blank" rel="noopener">特別区の名称についての東京都北区からの回答（第15回協議会 資料2、大阪市公式サイトに掲載）</a></p>
+    </article>
+<article id="kaigi-3" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-17">2026年11月17日（火）</time>｜第14回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</p>
+    <h3 class="news-headline">財政シミュレーション（一般財源ベース）が資料1として示されました。特別区を設置した場合と大阪市を存続させた場合の財政を比べた試算です。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>特別区を設置した場合、特別区全体の収支差は令和13〜22年度の10年間すべて黒字です（681／579／554／517／531／508／509／618／726／837億円）</li>
+ <li>大阪市を存続させた場合の収支は469／317／225／123／38／▲42／▲134／▲156／▲162／▲193億円で、令和18年度以降は財源対策が必要とされています</li>
+ <li>前提の違い：特別区ケースは内閣府「成長戦略実現ケース②」（名目成長率3%程度）、市存続ケースは「現状投影ケース」（同2%台程度）。IR納付金等は両ケースとも年500億円で共通です</li>
+ <li>留意点：これは大阪府・大阪市自身による試算であり、独立した第三者の試算ではありません</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">公式資料に示された今後のロードマップでは、この後の節目は2027年2月の大阪府議会・大阪市会での審議と、2027年4月11日（予定）の住民投票です。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000691/691827/01_siryo1.pdf" target="_blank" rel="noopener">第14回協議会 資料1「財政シミュレーション（一般財源ベース）」（2026年11月17日、副首都推進局）</a></p>
+    </article>
+<article id="kaigi-2" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-10">2026年11月10日（火）</time>｜第13回 副首都・大阪にふさわしい大都市制度協議会（法定協議会）</p>
+    <h3 class="news-headline">「副首都にふさわしい大都市制度と大阪がめざす副首都像」が、協定書試案（未定稿）の一部として議論されました。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>2026年11月10日11:30〜12:34、大阪市役所屋上階（P1）会議室で開かれました</li>
+ <li>議題は資料1「副首都にふさわしい大都市制度と大阪がめざす副首都像」と、資料2「特別区の職員数について（変更）」等です</li>
+ <li>資料1は、2026年11月4日公表の「副首都・大阪成長ビジョン（中間報告）」の内容を踏まえたものです</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">資料1は、第13回協議会での意見を踏まえて修正のうえ、協定書案に記載されることとなりました。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000690/690852/13giziroku.pdf" target="_blank" rel="noopener">第13回協議会 議事録および資料1（2026年11月10日、事務局：副首都推進局、大阪市公式サイトに掲載）</a></p>
+    </article>
+<article id="kaigi-1" class="news-item reveal">
+    <p class="news-date"><time datetime="2026-11-04">2026年11月4日（水）</time>｜第27回 副首都推進本部（大阪府市）会議</p>
+    <h3 class="news-headline">「副首都・大阪成長ビジョン（中間報告）」の第1部が資料2として示されました。</h3>
+    <p class="kaigi-label">要点</p>
+    <ul class="kaigi-points">
+     <li>2026年11月4日の第27回副首都推進本部（大阪府市）会議の資料2です</li>
+ <li>副首都法第20条第3項に基づき国が策定する「副首都整備方針」に対し意見を述べるための土台として作られました</li>
+ <li>中間報告であり最終版ではありません</li>
+    </ul>
+    <p class="kaigi-label">次の一手</p>
+    <p class="kaigi-next">資料では、第2部は今後取りまとめ予定とされています。</p>
+    <p class="kaigi-label">出典</p>
+    <p class="kaigi-src"><a href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000690/690566/03_siryo2.pdf" target="_blank" rel="noopener">「副首都・大阪成長ビジョン（中間報告）第1部」（第27回副首都推進本部（大阪府市）会議 資料2、作成：副首都推進局 大阪副首都整備方針検討チーム）</a></p>
+    </article>
+</div>
+<p class="kaigi-note">このページの要点は、資料室に収めた公式資料・議事録の内容から作っています。資料に無い決定・発言・見通しは足していません。正確な内容は、各カードの出典リンク先の公式資料でご確認ください。</p>
+</section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
@@ -713,6 +832,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.6：再設計の第3段階として、役割の重なるページを統合しました。「もし、維新がいなかったら」第2弾は第1弾のページの第2章に、「特別区の1日」は「2031年の大阪」に、パブリックコメントの歴史は資料室に、公式会議ダイジェスト「会議を3分で」は記者会見まとめに、「比べてみる」は数字ページの節に、それぞれ移しています。チラシ作成機は応援ツールの方に一本化し、特集「タイムトラベル通信」はブログ第198回として移しました。旧ページのURLからは転送で新しい場所へ案内します。あわせて「大阪サウンドマップ」と「住民投票カウントダウン（個別ページ）」は終了しました。</li>
                                                                                                 <li>2026年12月9日 ― v36.5：再設計の第2段階として、トップページの並びを組み替えました。入口は「目的別の入り口」に一本化し、検索窓はトップの1つだけにしました。見出しと実績の紹介を上の方へ寄せ、入門動画→30秒まとめ→今日の大阪→数字ハイライト（まず3つだけ）の順に整理しています。記者会見・生配信と公式動画は動画ページへ移し、ポッドキャストやYouTubeチャンネルなどの案内はページ下部のフォロー欄の手前にまとめました。</li>
                                                                                                 <li>2026年12月9日 ― v36.4：サイトの抜本的な見直し（再設計）の第1段階として、全ページの共通部分を軽くしました。上部のタブメニューは4つのグループ・20リンクに絞り、左のサイドメニューも柱となる15ページと全体目次への入口だけにしました（残りのページは全体目次・各ページのリンク・検索から辿れます）。各ページ下部の「関連するページへ」は小さな案内に置き換え、更新履歴は新しい12件だけをページに残し、過去分は開いたときに読み込む形にしました（履歴そのものは消していません）。</li>
                                                                                                 <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
@@ -804,7 +924,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.5</p>
+        <p class="version">バージョン v36.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2162,7 +2282,7 @@ document.querySelectorAll('.kaiken-play').forEach(function (btn) {
   });
 });
 </script>
-<script src="seasonal.js?v=3650"></script>
-<script src="enhance.js?v=3650"></script>
+<script src="seasonal.js?v=3660"></script>
+<script src="enhance.js?v=3660"></script>
 </body>
 </html>
