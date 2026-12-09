@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3470" />
+    <link rel="stylesheet" href="site.css?v=3480" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -234,6 +234,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.8：新ページ「まちの変化トラッカー ― 大阪の大型プロジェクトの進み具合」（tracker.html）を「知る」に作りました（項目22）。なにわ筋線（建設中）・大阪IR（建設中）・うめきた2期グラングリーン大阪（一部開業済み）・森之宮地区のアリーナ（計画・事業者選定）・大阪マルビルの建て替え（着工）の5件を、各プロジェクト「事業の概要・いまの段階・直近の公式発表・次の節目・出典」の形で並べ、公式発表で確認できる進み具合だけを載せました（なにわ筋線は大阪市の大規模事業リスク管理会議の公表内容、大阪IRは大阪府の報道提供、うめきた2期は開発事業者JVの発表、森之宮は大阪メトロ発表の報道、大阪マルビルは大和ハウス工業の発表に基づきます）。将来の時期は発表の表記のまま「予定」「見込み」と書き、ビジョンの森之宮項目・大阪ニュースとは相互リンクでつないで役割を分けました。</li>
                                                                                                 <li>2026年12月9日 ― v34.7：4コマ漫画第240話「4つの特別区の名前、どうやって決まったん？」・長編マンガ第34話「協定書案って、なんやの？」・解説動画127本目「効力発生は2031年、遅すぎるのですか？」（qa-91）を追加しました。4コマ・長編・動画の新しい3件は、コレクションの個別リンク（共有スタブ＋カード画像）も合わせて用意しています。4コマ漫画は全240話、長編マンガは全34話、動画は全127本になりました。</li>
 <li>2026年12月9日 ― v34.6：新ページ「世界の副首都・行政首都 ― 首都機能を分けた4つの都市」（kaigai.html）を「知る」に作りました（項目21）。首都機能を分けたり移したりした海外の4都市（韓国の世宗市、ドイツのボン、マレーシアのプトラジャヤ、オーストラリアのキャンベラ）を、各都市「何を移したか・いつ（経緯の節目）・結果としてどうなったか・出典」の形で並べ、冒頭で「首都移転」と「副首都・行政首都」の制度の違いを3つの型に整理しました。数字・日付は各国政府・自治体・公的機関の資料と事典（世宗市公式サイト、ドイツ政府系ポータル deutschland.de、国土交通省の首都機能移転ニュースレター、オーストラリア国家首都局、Britannica等）で確認できるものだけを使い、「大阪への示唆」は事実と分けて「サイトの見方」と分かる形で書きました。全体目次と共通ナビからも開けるようにし、既存の「比べてみる」やブログ「他都市比較」の記事とはリンクでつないで、内容の重複を避けました。</li>
                                                                                                 <li>2026年12月9日 ― v34.4：「会議を3分で ― 公式会議ダイジェスト」（kaigi.html）を新しく作りました（項目20）。副首都推進本部会議・法定協議会・国の推進本部など、副首都構想の公式会議の直近6件（2026年11月27日の国の推進本部、11月26日の第16回法定協議会、11月18日の第15回協議会、11月17日の第14回協議会、11月10日の第13回協議会、11月4日の第27回副首都推進本部（大阪府市）会議）を、各回「決まったこと（1行）・要点・次の一手・出典リンク」の形でまとめました。要点は公式の会議資料・議事録で確認できる内容だけを使い、数字・日付は資料の表記のまま載せています。知事・市長の発言を追う「記者会見まとめ」とは役割を分け、こちらは会議の決定と資料を追うページとし、両ページと資料室のあいだに相互リンクを付けました。</li>
@@ -642,7 +643,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v34.7</p>
+        <p class="version">バージョン v34.8</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -721,8 +722,8 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3470"></script>
-<script src="enhance.js?v=3470"></script>
+<script src="seasonal.js?v=3480"></script>
+<script src="enhance.js?v=3480"></script>
 
 <script src="glossary-terms.js"></script>
 <script>
