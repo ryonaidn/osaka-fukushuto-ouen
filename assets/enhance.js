@@ -57,7 +57,7 @@
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
   var GLOSS_PAGES = [
-    'index.html', 'concept.html', 'qa.html', 'numbers.html', 'vision.html',
+    'index.html', 'concept.html', 'qa.html', 'numbers.html', 'mirai.html',
     'kyotei.html', 'taian.html', 'kawaranai.html', 'jisseki.html',
     'family.html', 'myward.html', 'news.html', 'info.html', 'library.html'
   ];
@@ -705,7 +705,7 @@
   /* ---------------- 見出しへの id 付与（目次・アンカー共用） ----------------
      対象ページの main 内 h2/h3 に、文書順で sec-1, sec-2… の id を付ける。
      既に id がある見出しはそのまま使う。 */
-  var ANCHOR_PAGES = ['concept.html', 'taian.html', 'kawaranai.html', 'vision.html', 'kyotei.html', 'numbers.html'];
+  var ANCHOR_PAGES = ['concept.html', 'taian.html', 'kawaranai.html', 'mirai.html', 'kyotei.html', 'numbers.html'];
   var TOC_PAGES = ['concept.html', 'kawaranai.html'];
   function assignHeadingIds() {
     if (ANCHOR_PAGES.indexOf(page) === -1) return;
