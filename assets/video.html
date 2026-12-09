@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>解説動画 ― 60秒入門からQ&A動画128本・オンライン演説まで｜大阪副首都構想 応援サイト</title>
+        <title>動画・音声 ― 解説動画128本・ポッドキャスト・ラジオ・音声Q&A｜大阪副首都構想 応援サイト</title>
     <meta name="description" content="大阪副首都構想を短い動画で解説します。自作動画（全128本と60秒入門動画・オンライン演説）と、公式チャンネル「とこカイ」の最新動画をまとめました。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/video.html" />
@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3730" />
+    <link rel="stylesheet" href="site.css?v=3740" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -88,6 +88,80 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<style>
+.media-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.media-tab{flex:1 1 150px;padding:12px 10px;border:2px solid var(--line,#d8dcd0);border-radius:12px;background:var(--surface-2,#eff1ea);color:var(--ink,#1d2417);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.media-tab.is-active{background:var(--blue,#00693a);border-color:var(--blue,#00693a);color:#fff}
+.media-tab:focus-visible{outline:3px solid var(--blue,#00693a);outline-offset:2px}
+</style>
+<style>
+      .blog-article-no { font-weight: 700; color: var(--ink-soft); margin: 0 0 4px; }
+      .blog-article-title { font-size: 1.5rem; font-weight: 800; line-height: 1.5; margin: 0 0 6px; }
+      .blog-back { margin: 10px 0; }
+      .blog-prevnext { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+      .blog-prevnext a { flex: 1 1 240px; display: block; padding: 10px 14px; border: 1px solid var(--line, #ddd); border-radius: 10px; background: var(--card, #f6f8f3); line-height: 1.6; }
+      .blog-prevnext .pn-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+      .blog-prevnext .pn-spacer { flex: 1 1 240px; }
+    </style>
+<style>
+      /* 副首都ラジオ（v19.40）：ページ内スタイル。色は既存のCSS変数のみ使用 */
+      .rd-guide { display: flex; gap: 12px; align-items: center; background: var(--card2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 18px 0 4px; }
+      .rd-guide img { flex: none; }
+      .rd-guide p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .rd-player { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 22px; }
+      .rd-now { display: flex; gap: 14px; align-items: center; }
+      .rd-now img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; flex: none; background: var(--card2); }
+      .rd-now-label { margin: 0; font-size: 0.78rem; font-weight: 800; color: var(--blue); letter-spacing: 0.04em; }
+      .rd-now-title { margin: 2px 0; font-weight: 800; font-size: 1.02rem; }
+      .rd-now-count { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+      .rd-seekrow { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .rd-seekrow input[type="range"] { flex: 1; accent-color: var(--blue); }
+      .rd-controls { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+      .rd-btn { border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 9px 18px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+      .rd-btn:hover { border-color: var(--cyan); }
+      .rd-btn-main { background: var(--blue); border-color: var(--blue); color: #fff; min-width: 132px; }
+      .rd-sub { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; align-items: center; }
+      .rd-sub .rd-label { font-size: 0.82rem; font-weight: 800; color: var(--ink-soft); }
+      .rd-chip { border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 13px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: inherit; margin-right: 6px; }
+      .rd-chip:hover { border-color: var(--cyan); }
+      .rd-chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .rd-sleep-status { font-size: 0.85rem; color: var(--blue); font-weight: 700; }
+      .rd-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+      .rd-track { width: 100%; display: flex; gap: 10px; align-items: baseline; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 13px; cursor: pointer; font-family: inherit; color: var(--ink); font-size: 0.93rem; }
+      .rd-track:hover { border-color: var(--cyan); }
+      .rd-track .rd-no { flex: none; font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); min-width: 2.2em; }
+      .rd-track .rd-tt { flex: 1; font-weight: 600; }
+      .rd-track .rd-dur { flex: none; font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .rd-track.is-playing { border-color: var(--blue); background: var(--card2); }
+      .rd-track.is-playing .rd-no { color: var(--blue); }
+      .rd-track.is-playing .rd-tt::after { content: ' ― 再生中'; color: var(--blue); font-size: 0.8rem; font-weight: 800; }
+    </style>
+<style>
+          .drama-list { display: grid; gap: 14px; }
+          .drama-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+          .drama-item h3 { margin: 0 0 6px; font-size: 1.02rem; }
+          .drama-item p { margin: 0 0 8px; }
+          .drama-item audio { width: 100%; }
+        </style>
+<style>
+.mm-phone { max-width: 560px; margin: 18px auto; background: var(--card, #fff); border: 2px solid #0f5132; border-radius: 28px; padding: 20px 18px 22px; box-shadow: 0 4px 18px rgba(15,81,50,.12); }
+.mm-head { text-align: center; margin-bottom: 6px; }
+.mm-head .mm-call { display: inline-block; font-weight: 800; color: #0f5132; border: 2px solid #0f5132; border-radius: 999px; padding: 3px 16px; background: #eef6ee; }
+html[data-theme="dark"] .mm-head .mm-call { color: #9fd3ae; border-color: #9fd3ae; background: transparent; }
+.mm-head p { line-height: 1.85; margin: 10px 0 0; }
+.mm-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.mm-q { width: 100%; text-align: left; font: inherit; font-weight: 700; line-height: 1.6; color: inherit; background: #eef6ee; border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 12px 14px; cursor: pointer; min-height: 48px; }
+html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
+.mm-q[aria-pressed="true"] { background: #0f5132; color: #fff; border-color: #0f5132; }
+.mm-q .mm-no { font-size: .82em; font-weight: 800; opacity: .75; display: block; }
+.mm-player { margin-top: 18px; border-top: 1.5px dashed #c9d4c5; padding-top: 16px; }
+.mm-player h2 { font-size: 1.08em; margin: 0 0 8px; line-height: 1.6; }
+.mm-player audio { width: 100%; }
+.mm-answer { line-height: 1.9; margin-top: 12px; }
+.mm-answer:empty { display: none; }
+.mm-src { font-size: .9em; margin-top: 10px; }
+.mm-note { line-height: 1.85; }
+</style>
 </head>
 <body>
 
@@ -156,8 +230,8 @@
           <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
           <a class="navlink nav-myward" href="myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
           <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-video" href="video.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>60秒でわかる動画</a>
-          <a class="navlink nav-podcast" href="podcast.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>ポッドキャスト</a>
+          <a class="navlink nav-video" href="video.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画・音声</a>
+          
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
         </div>
         <div class="nav-group nav-group-qa">
@@ -204,6 +278,14 @@
 
     
 <main class="wrap">
+<div class="media-tabs" role="tablist" aria-label="動画と音声の種類">
+  <button type="button" class="media-tab is-active" id="media-tab-video" role="tab" aria-selected="true">🎬 解説動画</button>
+  <button type="button" class="media-tab" id="media-tab-podcast" role="tab" aria-selected="false">🎙️ ポッドキャスト</button>
+  <button type="button" class="media-tab" id="media-tab-radio" role="tab" aria-selected="false">📻 ラジオ・ボイスドラマ</button>
+  <button type="button" class="media-tab" id="media-tab-moshimoshi" role="tab" aria-selected="false">📞 もしもし、ぐるりん</button>
+</div>
+<div class="media-panel" id="panel-video">
+
 <!-- トップページから移設（再設計 v36.5）：ぐるりん案内と公式動画、記者会見・生配信の記録 -->
 <style>
       #top-banners { border-bottom: 1px solid var(--line); }
@@ -328,7 +410,7 @@
               </button>
             </div>
           </div>
-          <p class="note-small">音声だけでも聞けます。「<a href="radio.html">副首都ラジオ</a>」のリストの最後に、演説の音声版を特集として追加しました。YouTubeでも公開しています（チャンネルは「<a href="info.html#links">リンク集</a>」のページからどうぞ）。</p>
+          <p class="note-small">音声だけでも聞けます。「<a href="video.html#radio">副首都ラジオ</a>」のリストの最後に、演説の音声版を特集として追加しました。YouTubeでも公開しています（チャンネルは「<a href="info.html#links">リンク集</a>」のページからどうぞ）。</p>
           <script>
           (function () {
             var btn = document.getElementById('speech-play');
@@ -423,6 +505,157 @@
           <p class="note-small">チャンネルの「アップロード済み動画」を新しい順に再生する仕組みで、サイトを編集しなくても常に最新から並びます。動画の読み込みはタップしたときだけ行い、埋め込みはYouTubeのプライバシー強化モード（youtube-nocookie）を使っています。チャンネルはこちら：<a href="https://youtube.com/@tokousou2027" target="_blank" rel="noopener">とこカイ（YouTube）</a></p>
         </div>
         </section>
+</div>
+<section id="podcast" hidden>
+        <div class="sec-head reveal">
+          <span class="sec-tag" style="background: #00693a;">PODCAST</span>
+          <h2>ポッドキャスト ― 耳で聞く大阪副首都構想</h2>
+          <p>毎日3回（朝6時・昼11時・夕方17時）、新しい回を配信しています。通勤・通学の途中や家事の合間に、耳だけで構想のポイントが分かります。</p>
+          <p>届いた回は、日付の新しい順に並べています（同じ日は、夕方・昼・朝の順です）。各回の再生ボタンから、その場で聞けるほか、回だけの専用ページでも開けます。音声だけのラジオ形式で聞きたいときは<a href="video.html#radio">副首都ラジオ</a>もどうぞ。枠（朝・昼・夜）やジャンル、キーワードで絞り込むこともできます。</p>
+          <p>ポッドキャストアプリで購読する場合は、このフィードを登録してください：<a href="../podcast.xml"><strong>ポッドキャスト用RSSフィード（podcast.xml）</strong></a>。新しい回がサイトに載ると、フィードにも追加されます。</p>
+        </div>
+        <div class="podcast-filter">
+          <div class="form-row">
+            <label>キーワードで探す
+              <input type="search" id="podcast-search" placeholder="例：税金、住民投票、連携協約…" autocomplete="off" />
+            </label>
+          </div>
+          <p class="genre-cap">枠で絞り込む</p>
+          <div class="checker-chips" id="podcast-slot-chips" role="group" aria-label="枠で絞り込む"></div>
+          <p class="genre-cap">ジャンルで絞り込む</p>
+          <div class="checker-chips" id="podcast-genre-chips" role="group" aria-label="ジャンルで絞り込む"></div>
+          <p class="note-small" id="podcast-count" aria-live="polite"></p>
+        </div>
+        <div id="podcast-list"><p>読み込んでいます…</p></div>
+      </section>
+<section id="radio" hidden>
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">RADIO</span>
+          <h2>副首都ラジオ ― 聞くQ&amp;A</h2>
+          <p>解説動画（全128本）の音声だけを集めた、「聞く」ためのラジオです。リストの最後には、オンライン演説「大阪のみなさんへ」（3分13秒）の音声も、特集として入れました。画面を消しても、スマホをポケットに入れても、そのまま聞き続けられます。寝ながら、家事をしながら、移動しながら――大阪副首都構想の疑問と答えを、耳からどうぞ。</p>
+        </div>
+        <div class="rd-guide reveal">
+          <img src="gururin-mini.png" alt="" width="54" height="56" loading="lazy" />
+          <p>案内役は、このサイトのマスコット「ぐるりん」です。聞きたい回をタップすると、その回から再生が始まり、終わると自動で次の回へ進みます。前回聞いた場所は端末に残るので、次に開いたときは続きから聞けます。</p>
+        </div>
+        <div class="rd-player reveal" id="rd-player">
+          <div class="rd-now">
+            <img id="rd-poster" src="video-poster.jpg" alt="再生中のトラックのポスター画像" width="96" height="96" />
+            <div>
+              <p class="rd-now-label">副首都ラジオ</p>
+              <p class="rd-now-title" id="rd-title">読み込み中…</p>
+              <p class="rd-now-count" id="rd-count"></p>
+            </div>
+          </div>
+          <audio id="rd-audio" preload="metadata"></audio>
+          <div class="rd-seekrow">
+            <span id="rd-cur">0:00</span>
+            <input type="range" id="rd-seek" min="0" max="1000" step="1" value="0" aria-label="再生位置" />
+            <span id="rd-dur">0:00</span>
+          </div>
+          <div class="rd-controls">
+            <button type="button" class="rd-btn" id="rd-prev">◀ 前の回</button>
+            <button type="button" class="rd-btn rd-btn-main" id="rd-play">▶ 再生</button>
+            <button type="button" class="rd-btn" id="rd-next">次の回 ▶</button>
+          </div>
+          <div class="rd-sub">
+            <span class="rd-label">再生速度</span>
+            <span role="group" aria-label="再生速度">
+              <button type="button" class="rd-chip rd-rate" data-rate="0.75" aria-pressed="false">0.75倍</button><button type="button" class="rd-chip rd-rate" data-rate="1" aria-pressed="true">1倍</button><button type="button" class="rd-chip rd-rate" data-rate="1.25" aria-pressed="false">1.25倍</button><button type="button" class="rd-chip rd-rate" data-rate="1.5" aria-pressed="false">1.5倍</button><button type="button" class="rd-chip rd-rate" data-rate="2" aria-pressed="false">2倍</button>
+            </span>
+          </div>
+          <div class="rd-sub">
+            <span class="rd-label">スリープタイマー</span>
+            <span role="group" aria-label="スリープタイマー">
+              <button type="button" class="rd-chip rd-sleep-chip" data-sleep="off" aria-pressed="true">オフ</button><button type="button" class="rd-chip rd-sleep-chip" data-sleep="15" aria-pressed="false">15分</button><button type="button" class="rd-chip rd-sleep-chip" data-sleep="30" aria-pressed="false">30分</button><button type="button" class="rd-chip rd-sleep-chip" data-sleep="60" aria-pressed="false">60分</button><button type="button" class="rd-chip rd-sleep-chip" data-sleep="end" aria-pressed="false">この回が終わったら</button>
+            </span>
+            <span class="rd-sleep-status" id="rd-sleep-status" aria-live="polite"></span>
+          </div>
+          <p class="share-status" id="rd-status" aria-live="polite"></p>
+          <div class="tool-actions">
+            <a class="share-btn x" id="rd-x" target="_blank" rel="noopener"><span>ラジオをXでシェア</span></a>
+            <button type="button" class="share-btn ig" id="rd-copy"><span>シェア文をコピー</span></button>
+          </div>
+        </div>
+        <div class="sub-block" id="radio-howto">
+          <div class="sub-head">
+            <h3 class="sub-title">使い方</h3>
+          </div>
+          <ul class="point-list">
+            <li>下のリストから聞きたい回をタップすると、その回から再生します。1回が終わると、自動で次の回が流れます。</li>
+            <li>バックグラウンド再生に対応しています。再生中に画面を消したり別のアプリを開いたりしても音声は続き、スマホのロック画面・通知欄から、再生／停止／前後の回への移動ができます（対応はお使いのブラウザによります）。</li>
+            <li>スリープタイマーは、15分／30分／60分／「この回が終わったら」から選べます。寝る前にセットしておくと、止め忘れても自動で止まります。</li>
+            <li>再生速度は0.75倍から2倍まで切り替えられます。聞いていた回と位置、再生速度はこの端末にだけ保存され、外に送信されることはありません。</li>
+            <li>音声は、解説動画のナレーションとBGMをそのまま収録したものです。映像で見たい回は「動画」ページからどうぞ。</li>
+          </ul>
+        </div>
+        <div class="sub-block" id="radio-list-block">
+          <div class="sub-head">
+            <h3 class="sub-title">全128本＋特集のリスト</h3>
+            <p>タップした回から再生します。再生中の回には「再生中」と表示されます。</p>
+          </div>
+          <ol class="rd-list" id="rd-list"></ol>
+        </div>
+      </section>
+<section id="voice-drama" hidden>
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">VOICE DRAMA</span>
+          <h2>ボイスドラマ まち日記</h2>
+          <p>長編マンガ「まち日記」の第1〜3話を、音声ドラマにしました。台詞はマンガの台詞そのままに、登場人物ごとに声を割り当てています（あかり＝Nanami、しおり＝Nanami（ピッチを上げて作り分け）、健太＝Keita、ナレーション＝Keita（低め）／いずれも合成音声）。BGMは甘茶の音楽工房の楽曲で、音量は実測で −14 LUFS にそろえています。上の「副首都ラジオ」（聞くQ&amp;A）やポッドキャストとは別のコーナーです。</p>
+        </div>
+        <div class="drama-list reveal">
+          <article class="drama-item">
+            <h3>第1話「幕1枚のモヤモヤ」（約1分15秒）</h3>
+            <p>区役所で「この用紙は市役所で」と言われた、あかりのモヤモヤから始まります。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep1.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「夏休みの探検」</p>
+          </article>
+          <article class="drama-item">
+            <h3>第2話「調べてみたら、もっとモヤモヤ」（約1分5秒）</h3>
+            <p>「二重行政って何？」を調べ始めた、あかりとしおりの会話です。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep2.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「夏休みの探検」</p>
+          </article>
+          <article class="drama-item">
+            <h3>第3話「図書館で調べてみた」（約1分7秒）</h3>
+            <p>図書館で都構想の本を開いた、休みの日のお話です。</p>
+            <audio controls preload="metadata" src="audio/drama/machinikki-ep3.mp3"></audio>
+            <p class="note-small">BGM：甘茶の音楽工房「静寂の星空」</p>
+          </article>
+        </div>
+        <p class="reveal">原作マンガは「<a href="manga.html#longmanga">長編マンガ まち日記</a>」で読めます。第4話以降のドラマ化は、今後の更新で少しずつ追加していきます。</p>
+      </section>
+<section id="mm-intro" hidden>
+<h1>音声Q&amp;A「もしもし、ぐるりん」</h1>
+<p class="mm-note">質問を選ぶと、当サイトのマスコット「ぐるりん」の声で答えが流れる、電話みたいな「聞く」専用の入口です。答えは、サイトのQ&amp;A（全109項目）の中から代表的な10問を選んで音声にしたもので、新しい主張は作っていません。答えのテキストも下に併記するので、音が聞き取りにくいときや、文字で確かめたいときもそのまま読めます。</p>
+<p class="mm-note">役割の違い：ブログ記事を読み上げる「聴くブログ」音声、毎日配信のポッドキャスト、解説動画の音声を集めた副首都ラジオとは別に、このページは<strong>短いQ&amp;A音声だけ</strong>に特化しています。音声はブログ音声と同じ方式（Edge TTS・Nanami）で作り、音量は pyloudnorm の実測で −14 LUFS にそろえました。</p>
+</section>
+<div class="mm-phone" id="mm-phone" hidden>
+  <div class="mm-head"><span class="mm-call">📞 もしもし、ぐるりん</span>
+  <p>聞きたい質問を押してください。ぐるりんが声でお答えします。</p></div>
+  <ul class="mm-list">
+<li><button type="button" class="mm-q" data-mm="34" aria-pressed="false"><span class="mm-no">Q&amp;A 34 ・ 約42秒</span>そもそも大阪都構想とは何ですか？</button></li>
+<li><button type="button" class="mm-q" data-mm="49" aria-pressed="false"><span class="mm-no">Q&amp;A 49 ・ 約40秒</span>そもそも『副首都』って何？</button></li>
+<li><button type="button" class="mm-q" data-mm="44" aria-pressed="false"><span class="mm-no">Q&amp;A 44 ・ 約47秒</span>住民投票はいつ行われるの？ 統一地方選と同日なの？</button></li>
+<li><button type="button" class="mm-q" data-mm="8" aria-pressed="false"><span class="mm-no">Q&amp;A 8 ・ 約44秒</span>住所が変わってしまうのでは？ 引っ越しが必要になるの？</button></li>
+<li><button type="button" class="mm-q" data-mm="2" aria-pressed="false"><span class="mm-no">Q&amp;A 2 ・ 約46秒</span>住民サービスが低下するのでは？</button></li>
+<li><button type="button" class="mm-q" data-mm="7" aria-pressed="false"><span class="mm-no">Q&amp;A 7 ・ 約38秒</span>大阪市がなくなってしまうのでは？</button></li>
+<li><button type="button" class="mm-q" data-mm="41" aria-pressed="false"><span class="mm-no">Q&amp;A 41 ・ 約41秒</span>区によって税収に差があるのに、サービスに格差が出ない？ 財政調整って何？</button></li>
+<li><button type="button" class="mm-q" data-mm="100" aria-pressed="false"><span class="mm-no">Q&amp;A 100 ・ 約48秒</span>設置コスト（初期費用・毎年の経費）はいくらかかるの？</button></li>
+<li><button type="button" class="mm-q" data-mm="62" aria-pressed="false"><span class="mm-no">Q&amp;A 62 ・ 約43秒</span>子ども医療費助成や敬老パスなど、政令市独自のサービスが見直されるのでは？</button></li>
+<li><button type="button" class="mm-q" data-mm="82" aria-pressed="false"><span class="mm-no">Q&amp;A 82 ・ 約43秒</span>都構想が実現すると、水道料金は値上げされるって本当？</button></li>
+  </ul>
+  <div class="mm-player" id="mm-player">
+    <h2 id="mm-now">まだ質問が選ばれていません</h2>
+    <audio id="mm-audio" controls preload="none" aria-label="ぐるりんの答えの音声"></audio>
+    <p class="mm-answer" id="mm-answer"></p>
+    <p class="mm-src" id="mm-src"></p>
+  </div>
+</div>
+<section id="mm-about" hidden>
+<h2>この音声について</h2>
+<p class="mm-note">答えの内容は、各質問のQ&amp;Aページ（出典つきの全文）をもとに短くまとめたものです。詳しくは各答えの下のリンクからQ&amp;Aの全文ページで確認できます。住民投票の日程に触れる答えでは「2027年4月11日（予定）」と、予定であることを含めて読み上げています。</p>
+</section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool-videokit.html">動画作成キット</a> ― 動画素材を作って広められます。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
@@ -437,6 +670,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
                                                                                                 <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
@@ -536,7 +770,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.3</p>
+        <p class="version">バージョン v37.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2317,113 +2551,7 @@ head.appendChild(wrap);
 });
 })();
 
-      /* ========= セクションのアコーディオン開閉 =========
-         主要なセクション（構想の中身・実績と課題・ビジョン・世代別・
-         応援ツール・テーマ別シェア）は最初から開き、長いセクション
-         （Q&A・用語解説・公式情報とリンク・プロジェクト・マンガ・動画・図解など）は閉じた状態で始めます。
-         見出し下の大きなボタン、または見出し自体のタップで開閉します。
-         「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
-      (function () {
-        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true, qachat: true };
-        var accSetters = [];
-        var sections = document.querySelectorAll('main section');
-        sections.forEach(function (sec) {
-          var head = sec.querySelector('.sec-head');
-          if (!head) return;
-          var panel = document.createElement('div');
-          panel.className = 'acc-panel';
-          var nodes = [];
-          var node = head.nextSibling;
-          while (node) { nodes.push(node); node = node.nextSibling; }
-          nodes.forEach(function (n) { panel.appendChild(n); });
-          sec.appendChild(panel);
-          head.classList.add('acc-head');
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'acc-toggle';
-          btn.innerHTML = '<span class="acc-toggle-label">内容を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-          head.appendChild(btn);
-
-          var label = btn.querySelector('.acc-toggle-label');
-          function setOpen(o) {
-            panel.hidden = !o;
-            btn.setAttribute('aria-expanded', o ? 'true' : 'false');
-            label.textContent = o ? '内容を閉じる' : '内容を開く';
-            sec.classList.toggle('acc-open', o);
-          }
-          function toggle() { setOpen(panel.hidden); }
-          btn.addEventListener('click', toggle);
-          var h2 = head.querySelector('h2');
-          if (h2) h2.addEventListener('click', toggle);
-          setOpen(!!OPEN_IDS[sec.id]);
-          accSetters.push(setOpen);
-          if (sec.id) accOpeners[sec.id] = function () { setOpen(true); };
-        });
-
-        /* フッターの更新履歴も折りたたみにする（初期状態は閉じる） */
-        var historyBox = document.querySelector('.update-history');
-        if (historyBox) {
-          var hList = historyBox.querySelector('ul');
-          var hHead = historyBox.querySelector('h3');
-          if (hList && hHead) {
-            var hPanel = document.createElement('div');
-            hPanel.className = 'acc-panel';
-            hList.parentNode.insertBefore(hPanel, hList);
-            hPanel.appendChild(hList);
-            var hBtn = document.createElement('button');
-            hBtn.type = 'button';
-            hBtn.className = 'history-toggle';
-            hBtn.innerHTML = '<span class="history-toggle-label">更新履歴を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-            hHead.insertAdjacentElement('afterend', hBtn);
-            var hLabel = hBtn.querySelector('.history-toggle-label');
-            var setHistoryOpen = function (o) {
-              hPanel.hidden = !o;
-              hBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
-              hLabel.textContent = o ? '更新履歴を閉じる' : '更新履歴を開く';
-              historyBox.classList.toggle('is-open', o);
-            };
-            hBtn.addEventListener('click', function () { setHistoryOpen(hPanel.hidden); });
-            setHistoryOpen(false);
-            accSetters.push(setHistoryOpen);
-          }
-        }
-
-        /* 全部開く／全部閉じる */
-        var openAllBtn = document.getElementById('acc-open-all');
-        var closeAllBtn = document.getElementById('acc-close-all');
-        if (openAllBtn) openAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(true); });
-        });
-        if (closeAllBtn) closeAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(false); });
-        });
-
-        /* ページ内リンクで閉じたセクションへ移動するときは、先に開く。
-           統合セクション内の小見出し（#roadmap・#gov など）へのリンクは、
-           それを含むセクションを開いてから移動します。 */
-        function openForId(id) {
-          if (!id) return;
-          if (accOpeners[id]) { accOpeners[id](); return; }
-          var t = document.getElementById(id);
-          if (t && t.closest) {
-            var s = t.closest('section');
-            if (s && accOpeners[s.id]) accOpeners[s.id]();
-            var fold = t.classList && t.classList.contains('tool-fold') ? t : t.closest('.tool-fold');
-            if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
-            if (t.tagName === 'BUTTON') t.click();
-          }
-        }
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            openForId(a.getAttribute('href').slice(1));
-          });
-        });
-        if (window.location.hash) {
-          openForId(window.location.hash.slice(1));
-        }
-      })();
 
       /* ========= アイテムのアンカーへの着地 =========
          シェアリンクの #gif-1 / #video-1 / #manga-ep1 / #family-1 などで開かれたとき、
@@ -2900,8 +3028,586 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3730"></script>
-<script src="enhance.js?v=3730"></script>
+<script>
+/* ポッドキャストの回一覧：データは podcast-data.js（window.PODCAST_EPISODES）。
+   新しい回はデータの末尾に1件足すだけで、日付の新しい順（同じ日は夕方・昼・朝の順）に表示されます。
+   各回には、その回だけの専用ページ（podcast-article.html?no=N）へのリンクも付けます。
+   枠（朝・昼・夜）とジャンル（genre）とキーワードで絞り込むこともできます（v27.40）。 */
+(function () {
+  var list = document.getElementById('podcast-list');
+  if (!list) return;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function dateLabel(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(iso || '');
+    var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    var w = ['日', '月', '火', '水', '木', '金', '土'][dt.getDay()];
+    return (+m[2]) + '月' + (+m[3]) + '日（' + w + '）';
+  }
+  var SLOT_RANK = { '夕方17時': 0, '昼11時': 1, '朝6時': 2 };
+  function slotRank(slot) {
+    return Object.prototype.hasOwnProperty.call(SLOT_RANK, slot) ? SLOT_RANK[slot] : 3;
+  }
+  function slotLabel(slot) {
+    if (slot === '朝6時') return '朝の回（6時）';
+    if (slot === '昼11時') return '昼の回（11時）';
+    if (slot === '夕方17時') return '夜の回（17時）';
+    return slot ? slot + 'の回' : '';
+  }
+  /* ===== 絞り込み（枠・ジャンル・キーワード） ===== */
+  var SLOT_FILTERS = [
+    { slot: '', label: 'すべて' },
+    { slot: '朝6時', label: '朝の回（6時）' },
+    { slot: '昼11時', label: '昼の回（11時）' },
+    { slot: '夕方17時', label: '夜の回（17時）' }
+  ];
+  var GENRE_ORDER = ['制度の仕組み', 'お金と財政', '暮らしとサービス', '人と組織', '投票と決め方', 'まち・防災・将来'];
+  var pFilter = { slot: '', genre: '', q: '' };
+  var rendered = [];
+  var sections = [];
+  var filterBuilt = false;
+  function applyFilter() {
+    var shown = 0;
+    var secShown = {};
+    rendered.forEach(function (r) {
+      var hit = (!pFilter.slot || r.ep.slot === pFilter.slot) &&
+        (!pFilter.genre || r.ep.genre === pFilter.genre) &&
+        (!pFilter.q || r.el.textContent.toLowerCase().indexOf(pFilter.q) !== -1);
+      r.el.style.display = hit ? '' : 'none';
+      if (hit) { shown++; secShown[r.secIdx] = true; }
+    });
+    sections.forEach(function (sec, i) {
+      sec.style.display = secShown[i] ? '' : 'none';
+    });
+    var count = document.getElementById('podcast-count');
+    if (count) {
+      var active = !!(pFilter.slot || pFilter.genre || pFilter.q);
+      count.textContent = active
+        ? '全' + rendered.length + '回中 ' + shown + '回を表示しています。' + (shown === 0 ? ' 別の言葉で探してみてください。' : '')
+        : '';
+    }
+  }
+  function chipRow(boxId, options, key) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    options.forEach(function (opt) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'checker-chip' + (pFilter[key] === opt.value ? ' is-active' : '');
+      b.textContent = opt.label + '（' + opt.n + '）';
+      b.setAttribute('aria-pressed', pFilter[key] === opt.value ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        pFilter[key] = opt.value;
+        Array.prototype.forEach.call(box.children, function (c) {
+          var on = c === b;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildFilter(eps) {
+    if (filterBuilt) return;
+    filterBuilt = true;
+    var slotOpts = SLOT_FILTERS.map(function (s) {
+      var n = s.slot ? eps.filter(function (ep) { return ep.slot === s.slot; }).length : eps.length;
+      return { value: s.slot, label: s.label, n: n };
+    });
+    chipRow('podcast-slot-chips', slotOpts, 'slot');
+    var genreCount = {};
+    eps.forEach(function (ep) { if (ep.genre) genreCount[ep.genre] = (genreCount[ep.genre] || 0) + 1; });
+    var genreOpts = [{ value: '', label: 'すべて', n: eps.length }];
+    Object.keys(genreCount).forEach(function (g) {
+      genreOpts.push({ value: g, label: g, n: genreCount[g] });
+    });
+    genreOpts.sort(function (a, b) {
+      if (!a.value) return -1;
+      if (!b.value) return 1;
+      var ia = GENRE_ORDER.indexOf(a.value);
+      var ib = GENRE_ORDER.indexOf(b.value);
+      if (ia === -1) ia = 99;
+      if (ib === -1) ib = 99;
+      return ia - ib;
+    });
+    chipRow('podcast-genre-chips', genreOpts, 'genre');
+    var input = document.getElementById('podcast-search');
+    if (input) {
+      input.addEventListener('input', function () {
+        pFilter.q = input.value.trim().toLowerCase();
+        applyFilter();
+      });
+    }
+  }
+  function render() {
+    var eps = window.PODCAST_EPISODES || [];
+    list.innerHTML = '';
+    rendered = [];
+    sections = [];
+    if (!eps.length) {
+      var empty = document.createElement('div');
+      empty.className = 'podcast-empty';
+      empty.innerHTML = '<p><strong>今日から、毎日3回（朝6時・昼11時・夕方17時）に新しい回を配信します。</strong></p>' +
+        '<p>第1回が届き次第、ここに載ります。もう少しだけお待ちください。配信が始まったら、このページでそのまま聞けるようになります。</p>';
+      list.appendChild(empty);
+      return;
+    }
+    /* 日付の新しい順に並べる。同じ日の中では、夕方・昼・朝の順（新しい枠から）。
+       同じ日・同じ枠の中では、データの後ろにある回（新しい回）から並べる。 */
+    var items = eps.map(function (ep, idx) { return { ep: ep, no: idx + 1 }; });
+    items.sort(function (a, b) {
+      if (a.ep.date !== b.ep.date) return String(a.ep.date) < String(b.ep.date) ? 1 : -1;
+      var r = slotRank(a.ep.slot) - slotRank(b.ep.slot);
+      if (r !== 0) return r;
+      return b.no - a.no;
+    });
+    var currentDate = null;
+    var sec = null;
+    var secIdx = -1;
+    items.forEach(function (it) {
+      var ep = it.ep;
+      if (ep.date !== currentDate) {
+        currentDate = ep.date;
+        sec = document.createElement('section');
+        sec.className = 'podcast-group';
+        var h = document.createElement('h3');
+        h.className = 'podcast-group-title';
+        h.textContent = '📅 ' + dateLabel(ep.date);
+        sec.appendChild(h);
+        list.appendChild(sec);
+        sections.push(sec);
+        secIdx = sections.length - 1;
+      }
+      var item = document.createElement('article');
+      item.className = 'podcast-item';
+      item.id = 'ep-' + it.no;
+      var head = document.createElement('p');
+      head.className = 'podcast-meta';
+      head.innerHTML = '<span class="podcast-date">' + esc(dateLabel(ep.date)) + '</span>' +
+        (ep.slot ? '<span class="podcast-slot">' + esc(slotLabel(ep.slot)) + '</span>' : '') +
+        (ep.genre ? '<span class="podcast-genre">' + esc(ep.genre) + '</span>' : '') +
+        '<span class="podcast-no">第' + it.no + '回</span>';
+      item.appendChild(head);
+      var title = document.createElement('h3');
+      title.className = 'podcast-title';
+      title.textContent = ep.title || '（タイトル未定）';
+      item.appendChild(title);
+      if (ep.audio) {
+        var audio = document.createElement('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = ep.audio;
+        audio.className = 'podcast-audio';
+        item.appendChild(audio);
+      } else if (ep.link) {
+        var p = document.createElement('p');
+        var a = document.createElement('a');
+        a.className = 'btn btn-primary';
+        a.href = ep.link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'この回を聞く';
+        p.appendChild(a);
+        item.appendChild(p);
+      }
+      (ep.body || []).forEach(function (para) {
+        var bp = document.createElement('p');
+        bp.textContent = para;
+        item.appendChild(bp);
+      });
+      var pl = document.createElement('p');
+      pl.className = 'podcast-ep-link';
+      var pa = document.createElement('a');
+      pa.href = 'podcast-article.html?no=' + it.no;
+      pa.textContent = 'この回だけのページで開く →';
+      pl.appendChild(pa);
+      item.appendChild(pl);
+      sec.appendChild(item);
+      rendered.push({ el: item, secIdx: secIdx, ep: ep });
+    });
+    buildFilter(eps);
+    applyFilter();
+  }
+  if (window.PODCAST_EPISODES) { render(); return; }
+  var s = document.createElement('script');
+  s.src = 'podcast-data.js?v=3740';
+  s.onload = render;
+  s.onerror = function () {
+    list.innerHTML = '<p>回のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>';
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+      /* 副首都ラジオ（v19.40）：解説動画の音声プレイリスト。連続再生・Media Session・スリープタイマー・位置保存 */
+      (function () {
+        'use strict';
+        var PAGE_URL = 'https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/radio.html';
+        var HASHTAGS = '#大阪副首都構想 #都構想 #大阪';
+        var LS_KEY = 'fukushuto-radio.v1';
+        var TRACKS = [{"n": 1, "t": "動画でわかる大阪副首都構想", "a": "audio/video-fukushuto.mp3", "p": "video-poster.jpg", "d": 48}, {"n": 2, "t": "4つの特別区を知ろう（25秒）", "a": "audio/video-kuwari.mp3", "p": "video-bousai-poster.jpg", "d": 31}, {"n": 3, "t": "世代で見る、大阪副首都構想（30秒）", "a": "audio/video-sedai.mp3", "p": "video-poster-shared-c.jpg", "d": 43}, {"n": 4, "t": "未来の大阪、まち歩き（29秒）", "a": "audio/video-mirai.mp3", "p": "video-bousai-poster.jpg", "d": 32}, {"n": 5, "t": "大阪の実績と、これから（25秒）", "a": "audio/video-jisseki.mp3", "p": "video-bousai-poster.jpg", "d": 44}, {"n": 6, "t": "二重行政の実例（42秒）", "a": "audio/video-nijyu.mp3", "p": "video-poster-shared-c.jpg", "d": 44}, {"n": 7, "t": "財政の話（39秒）", "a": "audio/video-zaisei.mp3", "p": "video-bousai-poster.jpg", "d": 39}, {"n": 8, "t": "防災と副首都（39秒）", "a": "audio/video-bousai.mp3", "p": "video-bousai-poster.jpg", "d": 39}, {"n": 9, "t": "子育て支援の中身（39秒）", "a": "audio/video-kosodate.mp3", "p": "video-bousai-poster.jpg", "d": 39}, {"n": 10, "t": "なにわ筋線とインフラ（41秒）", "a": "audio/video-naniwa.mp3", "p": "video-poster-shared-c.jpg", "d": 41}, {"n": 11, "t": "成長の果実の還元先（41秒）", "a": "audio/video-kangen.mp3", "p": "video-bousai-poster.jpg", "d": 41}, {"n": 12, "t": "区長選挙の話（42秒）", "a": "audio/video-kucho.mp3", "p": "video-poster-shared-c.jpg", "d": 42}, {"n": 13, "t": "よくある誤解を正す（50秒）", "a": "audio/video-gokai.mp3", "p": "video-poster-shared-c.jpg", "d": 50}, {"n": 14, "t": "税金の話（48秒）", "a": "audio/video-zeikin.mp3", "p": "video-poster-shared-c.jpg", "d": 48}, {"n": 15, "t": "税金が上がる？への答え（74秒）", "a": "audio/video-agaru.mp3", "p": "video-poster-shared-c.jpg", "d": 74}, {"n": 16, "t": "区役所はどうなる？（69秒）", "a": "audio/video-kuyakusho.mp3", "p": "video-poster-shared-c.jpg", "d": 69}, {"n": 17, "t": "副首都で、一番変わること（71秒）", "a": "audio/video-ichiban.mp3", "p": "video-poster-shared-c.jpg", "d": 71}, {"n": 18, "t": "協定書案って何？（66秒）", "a": "audio/video-kyotei.mp3", "p": "video-poster-shared-c.jpg", "d": 66}, {"n": 19, "t": "副首都に指定されるまで（80秒）", "a": "audio/video-shitei.mp3", "p": "video-poster-shared-a.jpg", "d": 80}, {"n": 20, "t": "都構想に、1,340億円？（66秒）", "a": "audio/video-1340.mp3", "p": "video-poster-shared-b.jpg", "d": 66}, {"n": 21, "t": "住所って、どう変わるん？（57秒）", "a": "audio/video-jusho.mp3", "p": "video-poster-shared-a.jpg", "d": 57}, {"n": 22, "t": "副首都への、2つの道（82秒）", "a": "audio/video-michi.mp3", "p": "video-poster-shared-a.jpg", "d": 82}, {"n": 23, "t": "職員はどうなるん？（75秒）", "a": "audio/video-shokuin.mp3", "p": "video-poster-shared-a.jpg", "d": 75}, {"n": 24, "t": "選挙と住民投票、同じ日でええの？（45秒）", "a": "audio/video-dojitsu.mp3", "p": "video-poster-shared-b.jpg", "d": 45}, {"n": 25, "t": "一度可決したら、元に戻せない？（67秒）", "a": "audio/video-modosenai.mp3", "p": "video-poster-shared-b.jpg", "d": 67}, {"n": 26, "t": "財政調整で、区の差はここまで縮まる（86秒）", "a": "audio/video-zaisei2.mp3", "p": "video-poster-shared-a.jpg", "d": 86}, {"n": 27, "t": "施設は、なくなるの？（74秒）", "a": "audio/video-shisetsu.mp3", "p": "video-poster-shared-a.jpg", "d": 74}, {"n": 28, "t": "水道料金は、上がるの？（75秒）", "a": "audio/video-suido.mp3", "p": "video-poster-shared-a.jpg", "d": 75}, {"n": 29, "t": "プールは、減るの？（71秒）", "a": "audio/video-pool.mp3", "p": "video-poster-shared-a.jpg", "d": 71}, {"n": 30, "t": "「3度目はない」は約束違反？（81秒）", "a": "audio/video-yakusoku.mp3", "p": "video-poster-shared-a.jpg", "d": 81}, {"n": 31, "t": "副首都になると、どんないいことがあるの？", "a": "audio/video-merit.mp3", "p": "video-merit-poster.jpg", "d": 138}, {"n": 32, "t": "巨額の国費、ほんまにかかるん？（63秒）", "a": "audio/video-kokuhi.mp3", "p": "video-poster-shared-b.jpg", "d": 63}, {"n": 33, "t": "「大阪会議」って、どうなったん？（66秒）", "a": "audio/video-osakakaigi.mp3", "p": "video-poster-shared-b.jpg", "d": 66}, {"n": 34, "t": "「総合区」って、どうなったん？（66秒）", "a": "audio/video-sogoku.mp3", "p": "video-poster-shared-b.jpg", "d": 66}, {"n": 35, "t": "特別区の本庁舎って、どこに置くん？（65秒）", "a": "audio/video-honchosha.mp3", "p": "video-poster-shared-b.jpg", "d": 65}, {"n": 36, "t": "市営住宅って、これからどうなるの？（64秒）", "a": "audio/video-shieijuutaku.mp3", "p": "video-poster-shared-b.jpg", "d": 64}, {"n": 37, "t": "児童相談所って、これからどこが持つの？（59秒）", "a": "audio/video-jidousoudansho.mp3", "p": "video-poster-shared-b.jpg", "d": 59}, {"n": 38, "t": "財産と借金、どう分けるん？（63秒）", "a": "audio/video-zaisan.mp3", "p": "video-poster-shared-b.jpg", "d": 63}, {"n": 39, "t": "設置コストって、いくらかかるん？（64秒）", "a": "audio/video-secchi.mp3", "p": "video-poster-shared-b.jpg", "d": 64}, {"n": 40, "t": "投票率の条件って、あるの？（62秒）", "a": "audio/video-touhyouritsu.mp3", "p": "video-poster-shared-b.jpg", "d": 62}, {"n": 41, "t": "大阪市の外の市って、どないなるん？（60秒）", "a": "audio/video-shuhen.mp3", "p": "video-poster-shared-b.jpg", "d": 60}, {"n": 42, "t": "国民健康保険や介護保険の保険料は、特別区ごとにバラバラになるの？（115秒）", "a": "audio/video-hokenryou42.mp3", "p": "video-merit-poster.jpg", "d": 115}, {"n": 43, "t": "改革効果額って、ブラックボックスなん？（102秒）", "a": "audio/video-kaikaku.mp3", "p": "video-kaikaku-poster.jpg", "d": 102}, {"n": 44, "t": "対案って、あったん？（91秒）", "a": "audio/video-taian2020.mp3", "p": "video-taian2020-poster.jpg", "d": 91}, {"n": 45, "t": "議員の数って、どう決まるん？（75秒）", "a": "audio/video-giin-teisu.mp3", "p": "video-giin-teisu-poster.jpg", "d": 75}, {"n": 46, "t": "東京にも、同じ名前の区？（90秒）", "a": "audio/video-onaji-namae.mp3", "p": "video-onaji-namae-poster.jpg", "d": 90}, {"n": 47, "t": "住民投票って、何回までできるの？（80秒）", "a": "audio/video-tohyo-kaisuu.mp3", "p": "video-tohyo-kaisuu-poster.jpg", "d": 80}, {"n": 48, "t": "バーチャル大阪都で、十分なの？（79秒）", "a": "audio/video-virtual-to.mp3", "p": "video-virtual-to-poster.jpg", "d": 79}, {"n": 49, "t": "敬老パスは、続くの？（82秒）", "a": "audio/video-keiro-pass.mp3", "p": "video-keiro-pass-poster.jpg", "d": 82}, {"n": 50, "t": "警察は、どうなるの？（80秒）", "a": "audio/video-keisatsu.mp3", "p": "video-keisatsu-poster.jpg", "d": 79}, {"n": 51, "t": "保健所って、どうなるの？（63秒）", "a": "audio/video-hokensho.mp3", "p": "video-hokensho-poster.jpg", "d": 63}, {"n": 52, "t": "高校は、もう府立なの？（78秒）", "a": "audio/video-kokko.mp3", "p": "video-kokko-poster.jpg", "d": 78}, {"n": 53, "t": "住民投票で問われるのは、何？（78秒）", "a": "audio/video-tohyo-toumon.mp3", "p": "video-tohyo-toumon-poster.jpg", "d": 78}, {"n": 54, "t": "大阪が『首都』になるわけじゃないの？（67秒）", "a": "audio/video-shuto-chigai.mp3", "p": "video-shuto-chigai-poster.jpg", "d": 67}, {"n": 55, "t": "なぜ、大阪なの？（80秒）", "a": "audio/video-naze-osaka.mp3", "p": "video-naze-osaka-poster.jpg", "d": 80}, {"n": 56, "t": "災害対策本部は、4か所だけになるの？（85秒）", "a": "audio/video-saigai-honbu.mp3", "p": "video-saigai-honbu-poster.jpg", "d": 85}, {"n": 57, "t": "住民投票の日は、どう決まるの？（82秒）", "a": "audio/video-tohyobi.mp3", "p": "video-tohyobi-poster.jpg", "d": 82}, {"n": 58, "t": "大阪メトロは、どうなるの？（93秒）", "a": "audio/video-metro.mp3", "p": "video-metro-poster.jpg", "d": 93}, {"n": 59, "t": "府市一体条例で、対策できているの？（84秒）", "a": "audio/video-jorei.mp3", "p": "video-jorei-poster.jpg", "d": 84}, {"n": 60, "t": "特別区って、「村以下」になるの？（90秒）", "a": "audio/video-muraika.mp3", "p": "video-muraika-poster.jpg", "d": 90}, {"n": 61, "t": "今、本当に必要なの？（78秒）", "a": "audio/video-ima.mp3", "p": "video-ima-poster.jpg", "d": 78}, {"n": 62, "t": "副首都法は「維新のための法案」なの？（66秒）", "a": "audio/video-ishin.mp3", "p": "video-ishin-poster.jpg", "d": 66}, {"n": 63, "t": "決まるまでの手続きは？（100秒）", "a": "audio/video-tetsuzuki.mp3", "p": "video-tetsuzuki-poster.jpg", "d": 99}, {"n": 64, "t": "特別区と副首都は、分けて問うべきでは？（85秒）", "a": "audio/video-wakeru.mp3", "p": "video-wakeru-poster.jpg", "d": 84}, {"n": 65, "t": "そもそも、大阪都構想とは？（78秒）", "a": "audio/video-tokoso.mp3", "p": "video-tokoso-poster.jpg", "d": 78}, {"n": 66, "t": "そもそも『副首都』って何？（72秒）", "a": "audio/video-fukushuto-toha.mp3", "p": "video-fukushuto-toha-poster.jpg", "d": 72}, {"n": 67, "t": "道州制ではダメなの？（103秒）", "a": "audio/video-doshusei.mp3", "p": "video-doshusei-poster.jpg", "d": 103}, {"n": 68, "t": "広域連合ではダメなの？（97秒）", "a": "audio/video-koiki-rengo.mp3", "p": "video-koiki-rengo-poster.jpg", "d": 97}, {"n": 69, "t": "国家戦略特区があれば、都構想はいらないの？（95秒）", "a": "audio/video-tokku.mp3", "p": "video-tokku-poster.jpg", "d": 94}, {"n": 70, "t": "「副首都」という名前は、印象操作なの？（96秒）", "a": "audio/video-namae.mp3", "p": "video-namae-poster.jpg", "d": 96}, {"n": 71, "t": "市の内部試算で「職員が足りない」のでは？（126秒）", "a": "audio/video-naibu-shisan.mp3", "p": "video-naibu-shisan-poster.jpg", "d": 126}, {"n": 72, "t": "大阪メトロ株は、財産目録にどう載るの？（138秒）", "a": "audio/video-metro-kabu.mp3", "p": "video-metro-kabu-poster.jpg", "d": 137}, {"n": 73, "t": "市を4つに分ければ、コストが増えるのでは？（130秒）", "a": "audio/video-wakeru-cost.mp3", "p": "video-wakeru-cost-poster.jpg", "d": 130}, {"n": 74, "t": "選挙と住民投票が同日だと、運動は制限されるの？（131秒）", "a": "audio/video-undo-seigen.mp3", "p": "video-undo-seigen-poster.jpg", "d": 131}, {"n": 75, "t": "外国籍の住民に、投票権はないの？（109秒）", "a": "audio/video-tohyoken.mp3", "p": "video-tohyoken-poster.jpg", "d": 108}, {"n": 76, "t": "自民党は、みんな反対なの？（110秒）", "a": "audio/video-jimin.mp3", "p": "video-jimin-poster.jpg", "d": 109}, {"n": 77, "t": "「特別市」という対案は、どうなったの？（115秒）", "a": "audio/video-tokubetsushi.mp3", "p": "video-tokubetsushi-poster.jpg", "d": 114}, {"n": 78, "t": "AIやイノベーションで、解決できるのでは？（124秒）", "a": "audio/video-innovation.mp3", "p": "video-innovation-poster.jpg", "d": 123}, {"n": 79, "t": "「政令市プラン」という対案は、どうなったの？（129秒）", "a": "audio/video-seireishi-plan.mp3", "p": "video-seireishi-plan-poster.jpg", "d": 128}, {"n": 80, "t": "地域未来戦略があれば、副首都はいらないの？（196秒）", "a": "audio/video-chiiki-mirai.mp3", "p": "video-chiiki-mirai-poster.jpg", "d": 196}, {"n": 81, "t": "IRができると、治安が悪くなったり、ギャンブル依存が増えたりするの？（120秒）", "a": "audio/video-ir-chian.mp3", "p": "video-ir-chian-poster.jpg", "d": 120}, {"n": 82, "t": "万博は、大赤字だったの？（118秒）", "a": "audio/video-expo-shushi.mp3", "p": "video-expo-shushi-poster.jpg", "d": 117}, {"n": 83, "t": "100億円は、カジノ業者への支払いなの？（119秒）", "a": "audio/video-ir-100oku.mp3", "p": "video-ir-100oku-poster.jpg", "d": 118}, {"n": 84, "t": "特別区の財政は、大阪メトロ頼みなの？（104秒）", "a": "audio/video-metro-zaisei.mp3", "p": "video-metro-zaisei-poster.jpg", "d": 103}, {"n": 85, "t": "二重行政に、置き換わるだけなの？（98秒）", "a": "audio/video-nijyu-okikae.mp3", "p": "video-nijyu-okikae-poster.jpg", "d": 97}, {"n": 86, "t": "夢洲のインフラ整備費は、全部税金なの？（108秒）", "a": "audio/video-yumeshima-seibi.mp3", "p": "video-yumeshima-seibi-poster.jpg", "d": 107}, {"n": 87, "t": "児童相談所は、どこが持つの？（99秒）", "a": "audio/video-jidou-soudan.mp3", "p": "video-jidou-soudan-poster.jpg", "d": 98}, {"n": 88, "t": "政令市（今の大阪市）と特別区では、権限はどう違うの？（119秒）", "a": "audio/video-kenhikaku.mp3", "p": "video-kenhikaku-poster.jpg", "d": 118}, {"n": 89, "t": "図書館は、他の特別区の本も借りられる？（105秒）", "a": "audio/video-toshokan.mp3", "p": "video-toshokan-poster.jpg", "d": 104}, {"n": 90, "t": "大きな施設は、誰のものになるの？（119秒）", "a": "audio/video-shisetsu-shoyu.mp3", "p": "video-shisetsu-shoyu-poster.jpg", "d": 118}, {"n": 91, "t": "投票用紙には、何と書かれるの？（109秒）", "a": "audio/video-tohyo-yoshi.mp3", "p": "video-tohyo-yoshi-poster.jpg", "d": 108}, {"n": 92, "t": "特別区議会の選挙区・定数は、どう決まるの？（96秒）", "a": "audio/video-senkyo.mp3", "p": "video-senkyo-poster.jpg", "d": 95}, {"n": 93, "t": "南海トラフのリスクがあるのに、副首都の備えとして大丈夫？（102秒）", "a": "audio/video-nankai.mp3", "p": "video-nankai-poster.jpg", "d": 101}, {"n": 94, "t": "免許証や銀行の住所変更は、自分でやるの？（88秒）", "a": "audio/video-menkyo.mp3", "p": "video-menkyo-poster.jpg", "d": 88}, {"n": 95, "t": "法定協議会は『結論ありき』だったの？（100秒）", "a": "audio/video-hoteikyo.mp3", "p": "video-hoteikyo-poster.jpg", "d": 100}, {"n": 96, "t": "災害のとき、指揮は誰が取るの？（88秒）", "a": "audio/video-saigai-shiki.mp3", "p": "video-saigai-shiki-poster.jpg", "d": 88}, {"n": 97, "t": "『大阪消防庁』『大阪警視庁』（仮称）は、何をする組織なの？（85秒）", "a": "audio/video-shobocho.mp3", "p": "video-shobocho-poster.jpg", "d": 85}, {"n": 98, "t": "市を4つに分けると、コストが増えるの？（63秒）", "a": "audio/video-yottsu-wakeru.mp3", "p": "video-yottsu-wakeru-poster.jpg", "d": 63}, {"n": 99, "t": "町名は、誰がどうやって決めるの？（71秒）", "a": "audio/video-chomei.mp3", "p": "video-chomei-poster.jpg", "d": 71}, {"n": 100, "t": "『第1副首都』って、どういう意味ですか？（89秒）", "a": "audio/video-daiichi.mp3", "p": "video-daiichi-poster.jpg", "d": 89}, {"n": 101, "t": "可決されても、すぐには変わらないのですか？（93秒）", "a": "audio/video-junbikikan.mp3", "p": "video-junbikikan-poster.jpg", "d": 93}, {"n": 102, "t": "もし、維新がいなかったら ― もう一つの予想図（89秒）", "a": "audio/video-moshi.mp3", "p": "video-moshi-poster.jpg", "d": 89}, {"n": 103, "t": "特別区の名前『北区』『中央区』は、東京と紛らわしくないですか？（99秒）", "a": "audio/video-ku-namae.mp3", "p": "video-ku-namae-poster.jpg", "d": 99}, {"n": 104, "t": "特別区の税金が大阪府に吸い上げられて、他の市町村に使われるのでは？（95秒）", "a": "audio/video-suiage.mp3", "p": "video-suiage-poster.jpg", "d": 95}, {"n": 105, "t": "特別区の1日 ― 2031年の家族の1日（110秒）", "a": "audio/video-ichinichi.mp3", "p": "video-ichinichi-poster.jpg", "d": 110}, {"n": 106, "t": "最初の特別区議会の選挙区は、どうやって決まったのですか？（94秒）", "a": "audio/video-senkyoku-kettei.mp3", "p": "video-senkyoku-kettei-poster.jpg", "d": 94}, {"n": 107, "t": "住民投票で問う範囲は、誰が決めるのですか？（90秒）", "a": "audio/video-tohyo-hani.mp3", "p": "video-tohyo-hani-poster.jpg", "d": 90}, {"n": 108, "t": "住民投票と選挙は、どう違うのですか？（87秒）", "a": "audio/video-tohyo-senkyo.mp3", "p": "video-tohyo-senkyo-poster.jpg", "d": 87}, {"n": 109, "t": "特別区ごとに、独自の施策はできるのですか？（81秒）", "a": "audio/video-dokuji-shisaku.mp3", "p": "video-dokuji-shisaku-poster.jpg", "d": 81}, {"n": 110, "t": "住民投票では、誰が投票できるのですか？（90秒）", "a": "audio/video-tohyosha.mp3", "p": "video-tohyosha-poster.jpg", "d": 90}, {"n": 111, "t": "給食費の無償化はどうなるのですか？（82秒）", "a": "audio/video-kyushoku.mp3", "p": "video-kyushoku-poster.jpg", "d": 82}, {"n": 112, "t": "住民投票が否決されたら、どうなるのですか？（107秒）", "a": "audio/video-hiketsu.mp3", "p": "video-hiketsu-poster.jpg", "d": 107}, {"n": 113, "t": "『大阪特別市構想』は、対案になるのですか？（119秒）", "a": "audio/video-tokubetsushi-koso.mp3", "p": "video-tokubetsushi-koso-poster.jpg", "d": 119}, {"n": 114, "t": "演説妨害とシール貼りは、民主主義のやり方ですか？（116秒）", "a": "audio/video-end-ishin.mp3", "p": "video-end-ishin-poster.jpg", "d": 116}, {"n": 115, "t": "議員や職員は、増えて無駄になるのですか？（108秒）", "a": "audio/video-giin-shokuin.mp3", "p": "video-giin-shokuin-poster.jpg", "d": 108}, {"n": 116, "t": "同じ政党の知事・市長なら、問題ないのですか？（110秒）", "a": "audio/video-onaji-seitou.mp3", "p": "video-onaji-seitou-poster.jpg", "d": 110}, {"n": 117, "t": "税金は、どこに納めて何に使われるのですか？（88秒）", "a": "audio/video-zeikin-doko.mp3", "p": "video-zeikin-doko-poster.jpg", "d": 88}, {"n": 118, "t": "学校って、どうなるのですか？（75秒）", "a": "audio/video-gakkou.mp3", "p": "video-gakkou-poster.jpg", "d": 75}, {"n": 119, "t": "東京の特別区と、大阪の特別区は、何が違うのですか？（126秒）", "a": "audio/video-tokyo-hikaku.mp3", "p": "video-tokyo-hikaku-poster.jpg", "d": 126}, {"n": 120, "t": "財政試算は、都合よく作られたのですか？（101秒）", "a": "audio/video-zaisei-shisan.mp3", "p": "video-zaisei-shisan-poster.jpg", "d": 101}, {"n": 121, "t": "府議会で、市のことは後回しにされるのですか？（87秒）", "a": "audio/video-fugikai-giseki.mp3", "p": "video-fugikai-giseki-poster.jpg", "d": 87}, {"n": 122, "t": "水道は、民営化されてしまうのですか？（83秒）", "a": "audio/video-suido-unei.mp3", "p": "video-suido-unei-poster.jpg", "d": 83}, {"n": 123, "t": "ごみ収集は、民営化されてしまうのですか？（64秒）", "a": "audio/video-gomi-shushu.mp3", "p": "video-gomi-shushu-poster.jpg", "d": 64}, {"n": 124, "t": "教員の給与や任命は、どうなるのですか？（87秒）", "a": "audio/video-kyoin-ninmen.mp3", "p": "video-kyoin-ninmen-poster.jpg", "d": 87}, {"n": 125, "t": "過去2回、住民投票で否決されたのに？（88秒）", "a": "audio/video-nikai-hiketsu.mp3", "p": "video-nikai-hiketsu-poster.jpg", "d": 88}, {"n": 126, "t": "なぜ、大阪市民だけが投票できるのですか？（82秒）", "a": "audio/video-fumin-tohyo.mp3", "p": "video-fumin-tohyo-poster.jpg", "d": 82}, {"n": 127, "t": "効力発生は2031年、遅すぎるのですか？（117秒）", "a": "audio/video-koryoku-2031.mp3", "p": "video-koryoku-2031-poster.jpg", "d": 117}, {"n": 128, "t": "連携協約は「簡単」に結べますか？ 手続きの段取り（118秒）", "a": "audio/video-renkei-tetsuzuki.mp3", "p": "video-renkei-tetsuzuki-poster.jpg", "d": 118}, {"n": "特集", "t": "オンライン演説 ― 大阪のみなさんへ（3分13秒）", "a": "audio/speech-online-01.mp3", "p": "speech-online-01-poster.jpg", "d": 192}];
+        var audio = document.getElementById('rd-audio');
+        var posterEl = document.getElementById('rd-poster');
+        var titleEl = document.getElementById('rd-title');
+        var countEl = document.getElementById('rd-count');
+        var curEl = document.getElementById('rd-cur');
+        var durEl = document.getElementById('rd-dur');
+        var seekEl = document.getElementById('rd-seek');
+        var playBtn = document.getElementById('rd-play');
+        var statusEl = document.getElementById('rd-status');
+        var sleepStatusEl = document.getElementById('rd-sleep-status');
+        var listEl = document.getElementById('rd-list');
+        var idx = 0;
+        var rate = 1;
+        var restoring = 0;
+        var lastSave = 0;
+        var sleepMode = 'off';
+        var sleepDeadline = 0;
+        var sleepTimer = null;
+
+        function fmt(sec) {
+          sec = Math.max(0, Math.floor(sec || 0));
+          var m = Math.floor(sec / 60);
+          var s = sec % 60;
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+        function save() {
+          try {
+            localStorage.setItem(LS_KEY, JSON.stringify({ i: idx, t: audio.currentTime || 0, rate: rate }));
+          } catch (e) {}
+        }
+        function markPlaying() {
+          var btns = listEl.querySelectorAll('.rd-track');
+          for (var i = 0; i < btns.length; i++) {
+            if (i === idx) {
+              btns[i].classList.add('is-playing');
+              btns[i].setAttribute('aria-current', 'true');
+            } else {
+              btns[i].classList.remove('is-playing');
+              btns[i].removeAttribute('aria-current');
+            }
+          }
+        }
+        function setMediaMetadata(tr) {
+          if (!('mediaSession' in navigator)) return;
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: tr.t,
+              artist: '副首都ラジオ ― 聞くQ&A',
+              album: '大阪副首都構想 応援サイト（非公式）',
+              artwork: [{ src: new URL(tr.p, location.href).href, type: 'image/jpeg' }]
+            });
+          } catch (e) {}
+        }
+        function load(i, autoplay) {
+          if (i < 0 || i >= TRACKS.length) return;
+          idx = i;
+          var tr = TRACKS[i];
+          audio.src = tr.a;
+          audio.playbackRate = rate;
+          posterEl.src = tr.p;
+          titleEl.textContent = tr.t;
+          countEl.textContent = (tr.n === '特集' ? '特集' : '第' + tr.n + '回') + ' ／ 全' + TRACKS.length + '本（' + fmt(tr.d) + '）';
+          seekEl.value = 0;
+          curEl.textContent = '0:00';
+          durEl.textContent = fmt(tr.d);
+          markPlaying();
+          setMediaMetadata(tr);
+          save();
+          if (autoplay) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        }
+        function step(dir, autoplay) {
+          var n = idx + dir;
+          if (n < 0) n = 0;
+          if (n >= TRACKS.length) n = TRACKS.length - 1;
+          if (n !== idx) load(n, autoplay);
+          else if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+        function clearSleep() {
+          sleepMode = 'off';
+          sleepDeadline = 0;
+          if (sleepTimer) { clearInterval(sleepTimer); sleepTimer = null; }
+          var chips = document.querySelectorAll('.rd-sleep-chip');
+          chips.forEach(function (chip) {
+            chip.setAttribute('aria-pressed', chip.getAttribute('data-sleep') === 'off' ? 'true' : 'false');
+          });
+        }
+        function tickSleep() {
+          if (!sleepDeadline) return;
+          var rest = sleepDeadline - Date.now();
+          if (rest <= 0) {
+            audio.pause();
+            clearSleep();
+            sleepStatusEl.textContent = '';
+            statusEl.textContent = 'スリープタイマーで停止しました。おやすみなさい。';
+            save();
+            return;
+          }
+          var sec = Math.ceil(rest / 1000);
+          sleepStatusEl.textContent = 'スリープ：あと' + Math.floor(sec / 60) + '分' + (sec % 60) + '秒で停止します';
+        }
+        function setSleep(mode) {
+          if (mode === 'off') {
+            clearSleep();
+            sleepStatusEl.textContent = '';
+            return;
+          }
+          sleepMode = mode;
+          if (sleepTimer) { clearInterval(sleepTimer); sleepTimer = null; }
+          sleepDeadline = 0;
+          var chips = document.querySelectorAll('.rd-sleep-chip');
+          chips.forEach(function (chip) {
+            chip.setAttribute('aria-pressed', chip.getAttribute('data-sleep') === mode ? 'true' : 'false');
+          });
+          if (mode === 'end') {
+            sleepStatusEl.textContent = 'スリープ：この回が終わったら停止します';
+            return;
+          }
+          sleepDeadline = Date.now() + parseInt(mode, 10) * 60000;
+          tickSleep();
+          sleepTimer = setInterval(tickSleep, 500);
+        }
+
+        /* トラック一覧を作る */
+        TRACKS.forEach(function (tr, i) {
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rd-track';
+          btn.id = 'rd-track-' + tr.n;
+          var no = document.createElement('span');
+          no.className = 'rd-no';
+          no.textContent = tr.n;
+          var tt = document.createElement('span');
+          tt.className = 'rd-tt';
+          tt.textContent = tr.t;
+          var du = document.createElement('span');
+          du.className = 'rd-dur';
+          du.textContent = fmt(tr.d);
+          btn.appendChild(no);
+          btn.appendChild(tt);
+          btn.appendChild(du);
+          btn.addEventListener('click', function () {
+            statusEl.textContent = '';
+            if (i === idx && audio.getAttribute('src')) {
+              var p = audio.play();
+              if (p && p.catch) p.catch(function () {});
+            } else {
+              load(i, true);
+            }
+          });
+          li.appendChild(btn);
+          listEl.appendChild(li);
+        });
+
+        /* 前回の続きを復元する */
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) {}
+        var startIdx = 0;
+        if (saved && typeof saved.i === 'number' && saved.i >= 0 && saved.i < TRACKS.length) {
+          startIdx = saved.i;
+          if (typeof saved.t === 'number' && saved.t > 0) restoring = saved.t;
+          if (typeof saved.rate === 'number' && saved.rate >= 0.5 && saved.rate <= 3) rate = saved.rate;
+        }
+        var rateChips = document.querySelectorAll('.rd-rate');
+        rateChips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', parseFloat(chip.getAttribute('data-rate')) === rate ? 'true' : 'false');
+          chip.addEventListener('click', function () {
+            rate = parseFloat(chip.getAttribute('data-rate'));
+            audio.playbackRate = rate;
+            rateChips.forEach(function (c) {
+              c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+            });
+            save();
+          });
+        });
+        load(startIdx, false);
+
+        playBtn.addEventListener('click', function () {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+        });
+        document.getElementById('rd-prev').addEventListener('click', function () { step(-1, !audio.paused); });
+        document.getElementById('rd-next').addEventListener('click', function () { step(1, !audio.paused); });
+        var sleepChips = document.querySelectorAll('.rd-sleep-chip');
+        sleepChips.forEach(function (chip) {
+          chip.addEventListener('click', function () { setSleep(chip.getAttribute('data-sleep')); });
+        });
+        seekEl.addEventListener('input', function () {
+          if (audio.duration) {
+            audio.currentTime = audio.duration * (seekEl.value / 1000);
+            curEl.textContent = fmt(audio.currentTime);
+          }
+        });
+        audio.addEventListener('loadedmetadata', function () {
+          durEl.textContent = fmt(audio.duration);
+          audio.playbackRate = rate;
+          if (restoring) {
+            try { audio.currentTime = restoring; } catch (e) {}
+            restoring = 0;
+          }
+        });
+        audio.addEventListener('play', function () {
+          playBtn.textContent = '⏸ 一時停止';
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+          }
+        });
+        audio.addEventListener('pause', function () {
+          playBtn.textContent = '▶ 再生';
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+          }
+          save();
+        });
+        audio.addEventListener('timeupdate', function () {
+          if (audio.duration) seekEl.value = Math.round(audio.currentTime / audio.duration * 1000);
+          curEl.textContent = fmt(audio.currentTime);
+          var now = Date.now();
+          if (now - lastSave > 5000) { lastSave = now; save(); }
+          if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && audio.duration) {
+            try {
+              navigator.mediaSession.setPositionState({
+                duration: audio.duration,
+                playbackRate: audio.playbackRate,
+                position: Math.min(audio.currentTime, audio.duration)
+              });
+            } catch (e) {}
+          }
+        });
+        audio.addEventListener('ended', function () {
+          if (sleepMode === 'end') {
+            clearSleep();
+            sleepStatusEl.textContent = '';
+            statusEl.textContent = 'スリープタイマーで、この回の終わりで停止しました。おやすみなさい。';
+            save();
+            return;
+          }
+          if (idx < TRACKS.length - 1) load(idx + 1, true);
+          else save();
+        });
+
+        /* バックグラウンド再生：ロック画面・通知欄からの操作 */
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
+            navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
+            navigator.mediaSession.setActionHandler('previoustrack', function () { step(-1, true); });
+            navigator.mediaSession.setActionHandler('nexttrack', function () { step(1, true); });
+            navigator.mediaSession.setActionHandler('seekto', function (d) {
+              if (d && typeof d.seekTime === 'number') audio.currentTime = d.seekTime;
+            });
+          } catch (e) {}
+        }
+
+        /* シェア */
+        var shareText = '📻「副首都ラジオ ― 聞くQ&A」で、大阪副首都構想の解説（全128本＋特集）を耳から聞いています｜大阪副首都構想 応援サイト（非公式）\n' + PAGE_URL + '\n' + HASHTAGS;
+        document.getElementById('rd-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText);
+        document.getElementById('rd-copy').addEventListener('click', function () {
+          function done() { statusEl.textContent = 'シェア文をコピーしました。SNSに貼り付けて投稿してください。'; }
+          function fb() {
+            var ta = document.createElement('textarea');
+            ta.value = shareText;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(shareText).then(done, fb);
+          } else { fb(); }
+        });
+      })();
+
+</script>
+<script>
+/* 音声Q&A「もしもし、ぐるりん」（項目27）：質問ボタンを選ぶと対応する音声を再生し、
+   答えのテキストと出典Q&Aへのリンクを表示する。データは既存Q&Aの要約のみ。 */
+(function () {
+  'use strict';
+  var ITEMS = [{"no": 34, "title": "そもそも大阪都構想とは何ですか？", "text": "ひと言でいうと、大阪府と大阪市の役割分担を作り直す制度改革です。今は府と市が似た仕事を二重に担い、対立すると事業が止まる「二重行政」が起きてきました。構想では、大阪市をなくして4つの特別区に再編し、広域の仕事（成長戦略・インフラ・都市計画）は府に一本化、住民に近い仕事（福祉・子育て・窓口）は特別区が担います。あわせて国の副首都指定をめざすのが「大阪副首都構想」です。なお、名前は「都構想」ですが、大阪府の名前自体は変わりません。", "src": "audio/moshimoshi/qa-34.mp3", "dur": 42.2}, {"no": 49, "title": "そもそも『副首都』って何？", "text": "首都機能のバックアップと、日本の成長エンジンの二つを担う都市のことです。2026年に成立した副首都関連法では、副首都を「首都の有する機能の代替及び我が国の経済の発展に資する機能を有する地域」と定めています。東京に何かあったとき、国会や政府機能を一時的に引き受けられる体制と、東京に次ぐ経済の柱を育てること。この二つを法律の枠組みで進めるのが副首都構想です。", "src": "audio/moshimoshi/qa-49.mp3", "dur": 39.5}, {"no": 44, "title": "住民投票はいつ行われるの？ 統一地方選と同日なの？", "text": "住民投票は2027年4月11日（予定）で、統一地方選挙との同日実施が想定されています。流れは、2027年2月に府議会と市議会で協定書が承認されれば、その日が基準になって60日以内に住民投票が行われます。ただし日程はまだ正式には決まっておらず、正式な日程は両議会の承認と総務大臣への申請手続きを経て決まります。決まっていない段階で確定日として扱わないよう、このサイトでも「2027年4月11日（予定）」と表記しています。", "src": "audio/moshimoshi/qa-44.mp3", "dur": 47.0}, {"no": 8, "title": "住所が変わってしまうのでは？ 引っ越しが必要になるの？", "text": "引っ越しは不要です。家も今の場所のまま。変わるのは住所の「表記」だけです。住所の表記は、特別区の名前の後に、今の行政区の名前を続けるのが原則です（法定協議会で示された方針）。たとえば「大阪市浪速区日本橋」は「中央区浪速日本橋」となり、今の区名が住所の中に残ります。窓口は、今の区役所（地域自治区の事務所）のまま使えます。免許証や銀行など、個別の住所変更手続きが要るかどうかは、今後の協定書や移行準備の中で案内される見込みです。", "src": "audio/moshimoshi/qa-8.mp3", "dur": 44.0}, {"no": 2, "title": "住民サービスが低下するのでは？", "text": "窓口は今の区役所のまま残ります。サービスが遠くなる設計ではありません。協定書案では、今の24行政区は「地域自治区」として残り、事務所は今の区役所のままです。住民票・戸籍・保育所の入所など、窓口の手続きはこれまで通り続けられます。子育てや福祉など生活に身近なサービスは特別区が担い、選挙で選ばれる区長が、地域に近い場所で行政を行います。財源の面でも、固定資産税など広域で集める税は府税とし、その75.1％（2023〜2025年度平均の試算）を交付金として各区に配る財政調整の仕組みがあり、区によってサービスの差が出ないよう設計されています。", "src": "audio/moshimoshi/qa-2.mp3", "dur": 45.9}, {"no": 7, "title": "大阪市がなくなってしまうのでは？", "text": "変わるのは行政の仕組みです。まちや、暮らしの場所が消えるわけではありません。「大阪市」という自治体の形は特別区へ移行しますが、今の24区は地域自治区として残り、地域協議会（地域のことを話し合う集まり）など地域のまとまりも続きます。住み慣れた地域の単位は、そのまま残る設計です。住所の表記でも今の区名は残ります（例：「大阪市浪速区日本橋」→「中央区浪速日本橋」）。", "src": "audio/moshimoshi/qa-7.mp3", "dur": 38.3}, {"no": 41, "title": "区によって税収に差があるのに、サービスに格差が出ない？ 財政調整って何？", "text": "そのための仕組みが「財政調整」です。特別区同士では、人口1人当たりの税収に調整前で最大約2.3倍の差があると試算されています。偏りの大きい税収の一部を府に集め、人口などに応じて配り直すことで、差を最大約1.1倍まで縮める制度案が、法定協議会で了承されました。区同士が直接お金を渡し合うのではなく、府が間に入って調整します。豊かな区だけが得をする制度にはなっていません。", "src": "audio/moshimoshi/qa-41.mp3", "dur": 41.1}, {"no": 100, "title": "設置コスト（初期費用・毎年の経費）はいくらかかるの？", "text": "2026年の案では、初期コスト624億円、毎年のランニングコスト80億円と試算されています。第11回法定協議会で示された試算では、初期コスト624億円の内訳は、システム改修経費が561億円と約9割を占め、庁舎改修費が48億円、移転経費が5億円などとなっています。ランニングコストは年80億円の見込みです。2020年の住民投票時の試算（初期241億円・ランニング年30億円）から増えた理由として、府市は、システムの規模の拡大やエンジニアの人件費の高騰、物価高などを挙げています。", "src": "audio/moshimoshi/qa-100.mp3", "dur": 47.6}, {"no": 62, "title": "子ども医療費助成や敬老パスなど、政令市独自のサービスが見直されるのでは？", "text": "子ども医療費の助成や高齢者向けの支援は、「住民に身近なサービス」そのもので、特別区が担う仕事の中心です。制度が変わることで自動的に廃止や見直しが決まるものではありません。財源についても、財政調整の仕組みで、特別区に必要なお金が配られる設計になっています。将来にわたって全ての制度を今のまま続けられるかどうかは、設置後の各特別区の財政状況と政策判断にもよります。決めるのは選挙で選ばれた区長と区議会です。", "src": "audio/moshimoshi/qa-62.mp3", "dur": 43.1}, {"no": 82, "title": "都構想が実現すると、水道料金は値上げされるって本当？", "text": "2020年の住民投票の際、読売新聞のファクトチェックは「水道料金は値上げ」という主張を「誤り」と判定しました。都構想が実現しても、水道の供給体制（大阪府の水道と企業団が併存する構図）は変わらず、大阪市水道局も「都構想が実現しても水道料金が値上げされることはなく、特別区で料金のばらつきも生じない」と説明してきたからです。水道料金は、事業の経営状況によって決まるものです。大阪市のままであっても、将来、料金が上がる可能性はあります。制度変更と料金の値上げを直接結びつけるのは、正確ではありません。", "src": "audio/moshimoshi/qa-82.mp3", "dur": 43.1}];
+  var audio = document.getElementById('mm-audio');
+  var now = document.getElementById('mm-now');
+  var ans = document.getElementById('mm-answer');
+  var src = document.getElementById('mm-src');
+  if (!audio || !now || !ans) return;
+  var btns = document.querySelectorAll('.mm-q');
+  function select(no, play) {
+    var it = null;
+    ITEMS.forEach(function (x) { if (x.no === no) it = x; });
+    if (!it) return;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-mm')) === no)); });
+    now.textContent = 'Q. ' + it.title;
+    ans.textContent = it.text;
+    src.innerHTML = '';
+    var a = document.createElement('a');
+    a.href = 'qa-article.html?no=' + it.no;
+    a.textContent = '出典：Q&A ' + it.no + ' の全文ページで確認する';
+    src.appendChild(a);
+    if (audio.getAttribute('src') !== it.src) audio.setAttribute('src', it.src);
+    if (play) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { select(Number(b.getAttribute('data-mm')), true); });
+  });
+  window.__mmSelect = select;
+})();
+</script>
+<script>
+      /* ========= 動画・音声ハブのタブ切替（第2次合併 v37.4） ========= */
+      (function () {
+        var tabs = {
+          video: document.getElementById('media-tab-video'),
+          podcast: document.getElementById('media-tab-podcast'),
+          radio: document.getElementById('media-tab-radio'),
+          moshimoshi: document.getElementById('media-tab-moshimoshi')
+        };
+        var panels = {
+          video: [document.getElementById('panel-video')],
+          podcast: [document.getElementById('podcast')],
+          radio: [document.getElementById('radio'), document.getElementById('voice-drama')],
+          moshimoshi: [document.getElementById('mm-intro'), document.getElementById('mm-phone'), document.getElementById('mm-about')]
+        };
+        if (!tabs.video || !panels.podcast[0]) return;
+        function show(name) {
+          Object.keys(panels).forEach(function (k) {
+            panels[k].forEach(function (el) { if (el) el.hidden = (k !== name); });
+            if (tabs[k]) {
+              tabs[k].classList.toggle('is-active', k === name);
+              tabs[k].setAttribute('aria-selected', k === name ? 'true' : 'false');
+            }
+          });
+        }
+        Object.keys(tabs).forEach(function (k) {
+          if (tabs[k]) tabs[k].addEventListener('click', function () { show(k); });
+        });
+        function fromHash() {
+          var h = window.location.hash || '';
+          if (h.indexOf('#podcast') === 0) show('podcast');
+          else if (h.indexOf('#radio') === 0 || h.indexOf('#voice-drama') === 0) show('radio');
+          else if (h.indexOf('#mm-') === 0) show('moshimoshi');
+        }
+        fromHash();
+        window.addEventListener('hashchange', fromHash);
+      })();
+    </script>
+<script src="seasonal.js?v=3740"></script>
+<script src="enhance.js?v=3740"></script>
 
   <script>
     /* ld-auto: VideoObject一覧を MEDIA.video から自動生成 */

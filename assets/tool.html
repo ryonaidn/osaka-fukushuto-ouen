@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-gen.html#tool-copy', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifmaker.html#tool-gifkit', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-wallpaper.html#tool-pcwallpaper', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3730" />
+    <link rel="stylesheet" href="site.css?v=3740" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -125,8 +125,8 @@
           <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
           <a class="navlink nav-myward" href="myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
           <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
-          <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>60秒でわかる動画</a>
-          <a class="navlink nav-podcast" href="podcast.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>ポッドキャスト</a>
+          <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画・音声</a>
+          
           <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
         </div>
         <div class="nav-group nav-group-qa">
@@ -317,7 +317,7 @@
             <li><label><input type="checkbox" data-ouen-check="qa" />Q&amp;Aを3件読んだ</label><br /><a class="ouen-link" href="qa.html">Q&amp;Aを開く</a></li>
             <li><label><input type="checkbox" data-ouen-check="hantei" />判定所で、気になる主張を確かめた</label><br /><a class="ouen-link" href="taian.html">判定所を開く</a></li>
             <li><label><input type="checkbox" data-ouen-check="video" />解説動画を1本見た</label><br /><a class="ouen-link" href="video.html">動画の一覧を開く</a></li>
-            <li><label><input type="checkbox" data-ouen-check="podcast" />ポッドキャストを1回聞いた</label><br /><a class="ouen-link" href="podcast.html">ポッドキャストを開く</a></li>
+            <li><label><input type="checkbox" data-ouen-check="podcast" />ポッドキャストを1回聞いた</label><br /><a class="ouen-link" href="video.html#podcast">ポッドキャストを開く</a></li>
             <li><label><input type="checkbox" data-ouen-check="calendar" />住民投票日（2027年4月11日（予定））をカレンダーに登録した</label><br /><a class="ouen-link" href="vote.html">投票のページで登録する</a></li>
             <li><label><input type="checkbox" data-ouen-check="share" />このサイトを誰かに共有した</label><br /><a class="ouen-link" href="#share">このページの「テーマ別に、SNSで広める」へ</a></li>
             <li><label><input type="checkbox" data-ouen-check="line" />LINE公式アカウントを友だち追加した</label><br /><a class="ouen-link" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener">LINE公式アカウントを開く</a></li>
@@ -421,7 +421,7 @@
         </div>
 </section>
 </main>
-<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">文案ツール</a>：投稿文ジェネレーターでSNS投稿の文案が作れ、文面コピペ集も使えます。</li><li><a href="tool-sokuto.html">言い分への即答集</a>：定番の言い分への一言と、判定へのリンクをコピーしてその場で使えます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">メッセージカードメーカー</a>：自分の賛成理由のカードと、「投票に行く」宣言カード（2027年4月11日（予定）入り）が作れます。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙メーカー</a>：スマホ用とPC用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます（GIFは図解と写真の2種類が作れます）。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
+<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">文案ツール</a>：投稿文ジェネレーターでSNS投稿の文案が作れ、文面コピペ集も使えます。</li><li><a href="tool-sokuto.html">言い分への即答集</a>：定番の言い分への一言と、判定へのリンクをコピーしてその場で使えます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">メッセージカードメーカー</a>：自分の賛成理由のカードと、「投票に行く」宣言カード（2027年4月11日（予定）入り）が作れます。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙メーカー</a>：スマホ用とPC用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます（GIFは図解と写真の2種類が作れます）。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="video.html#podcast">ポッドキャスト</a> と <a href="video.html#mm-intro">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
@@ -435,6 +435,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
                                                                                                 <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
                                                                                                 <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
@@ -534,7 +535,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.3</p>
+        <p class="version">バージョン v37.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2892,8 +2893,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3730"></script>
-<script src="enhance.js?v=3730"></script>
+    <script src="seasonal.js?v=3740"></script>
+<script src="enhance.js?v=3740"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>

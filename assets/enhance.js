@@ -1427,7 +1427,7 @@
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var GROUPS = [
     ["\u{1F4DA} 主なページ", [["index.html", "\u{1F3E0} トップ"], ["concept.html", "\u{1F4D8} 構想の中身・ヒストリー"], ["numbers.html", "\u{1F522} 数字で見る大阪"], ["myward.html", "\u{1F4CD} あなたの区"], ["michinori.html", "\u{1F5D3}\u{FE0F} 2031年までの道のり"], ["vote.html", "\u{1F5F3}\u{FE0F} 住民投票"]]],
-    ["\u{1F4D6} 読む・聞く・見る", [["blog.html", "\u{270F}\u{FE0F} ブログ"], ["qa.html", "\u{1F4AC} チャット・Q&A"], ["taian.html", "\u{2696}\u{FE0F} うそ？ほんと？判定所"], ["video.html", "\u{1F3AC} 動画"], ["podcast.html", "\u{1F399}\u{FE0F} ポッドキャスト"], ["manga.html", "\u{1F5BC}\u{FE0F} マンガ"]]],
+    ["\u{1F4D6} 読む・聞く・見る", [["blog.html", "\u{270F}\u{FE0F} ブログ"], ["qa.html", "\u{1F4AC} チャット・Q&A"], ["taian.html", "\u{2696}\u{FE0F} うそ？ほんと？判定所"], ["video.html", "\u{1F3AC} 動画・音声"], ["manga.html", "\u{1F5BC}\u{FE0F} マンガ"]]],
     ["\u{1F50D} 探す・使う", [["search.html", "\u{1F50D} 横断検索"], ["tool.html", "\u{1F4E4} 応援ツール集"], ["contents.html", "\u{1F5C2}\u{FE0F} 全体目次（すべてのページ）"]]]
   ];
   /* v21.60：Ryo指示で、サイドタブ欄にサイトの全部を載せる形へ拡充した（全59リンク）。
@@ -1745,7 +1745,10 @@
     }
   }
   function init() {
-    fold(document.querySelector('.update-history'), '更新履歴を開く', '更新履歴を閉じる');
+    /* 第2次合併（v37.4）：更新履歴は畳まない（Ryo指示「開く・閉じるが多すぎる」）。
+       履歴は新しい12件を表示したままにし、過去分はモジュール32の
+       「過去の更新履歴をすべて見る」ボタン（1アクション）で読み込む形に一本化。
+       出典・ライセンスだけは、長文のライセンス列挙のため従来どおり畳む。 */
     fold(document.querySelector('.image-credits'), '出典を開く', '出典を閉じる');
   }
   if (document.readyState === 'loading') {
@@ -1939,8 +1942,7 @@ prefers-reduced-motion に連動させる（サイト独自トグルは作らな
    各ページの更新履歴は新しい12件だけをHTMLに残し、過去分（全件の正本）は
    共通ファイル history-data.js に分離した。ボタンが押されたときだけ読み込み、
    その場で全件表示に切り替える。履歴そのものは各ページ最下部に置く（Ryo決定）。
-   折りたたみ（モジュール25）が ul を .acc-panel に包んだ後に動く前提で、
-   ボタンはパネル内（ul の直後）に置く。 */
+   ボタンは ul の直後に置く（v37.4以降、更新履歴は畳まないため常時見える）。 */
 (function () {
   'use strict';
   var scriptEl = document.currentScript;
