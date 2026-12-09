@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3750" />
+    <link rel="stylesheet" href="site.css?v=3760" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -190,7 +190,7 @@
           <span class="nav-group-label">参加する・広める</span>
           <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
+          
           <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
         </div>
       </div>
@@ -340,12 +340,12 @@
           <button type="button" class="my-tool-btn" id="my-close-all">全部閉じる</button>
         </div>
 
-        <details class="my-card" id="mayoi-1">
-          <summary>
+        <article class="my-card" id="mayoi-1">
+          <div class="my-summary">
             <span class="my-num">01</span>
             <span class="my-head"><span class="my-title">特別区の間で、財政に格差は出るの？</span><span class="my-sub">差があるのは事実です。その差を縮める仕組みが用意されています</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -357,13 +357,13 @@
           <p>もちろん、調整で差がゼロになるわけではありません。ただ、今の大阪市の中でも、地域によって税収や人口構成には差があります。1つの市の内部で吸収してきた差を、制度の仕組みとして表に出して調整するのが、特別区の財政調整だと考えます。</p>
           <p class="my-links">関連：<a href="qa.html#qa-41">Q&A「区によって税収に差があるのに、サービスに格差が出ない？」</a>／<a href="taian.html#claim-20">判定所「区によって税収に差があり、サービスに格差が出るのでは」</a>／<a href="hikaku.html">比べてみる</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-2">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-2">
+          <div class="my-summary">
             <span class="my-num">02</span>
             <span class="my-head"><span class="my-title">初期コスト624億円は、なぜかかるの？</span><span class="my-sub">増えたのは事実です。内訳と、比べるべき相手を整理します</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -374,13 +374,13 @@
           <p>コストが膨らんだという指摘は、数字の上ではそのとおりです。その上で判断すべきは、この一度きりの費用と、府と市が並び立つ今の仕組みの無駄をこれからも払い続けることの、どちらが大きいかだと考えます。</p>
           <p class="my-links">関連：<a href="qa.html#qa-100">Q&A「設置コストはいくらかかるの？」</a>／<a href="qa.html#qa-56">Q&A「都構想には1,340億円もかかるのでは？」</a>／<a href="taian.html#claim-7">判定所「設置コストに624億円もかかるのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-3">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-3">
+          <div class="my-summary">
             <span class="my-num">03</span>
             <span class="my-head"><span class="my-title">主要な税が府に移るのは、なぜ？</span><span class="my-sub">役割分担に合わせて、財源も分け直します</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -391,13 +391,13 @@
           <p>「主要な税が府に移れば、身近なサービスのお金が足りなくなるのでは」という心配があります。ただ、「どこに納めるか」は変わっても、税金が住民の暮らしのために使われる仕組みは続きます。市民税そのものがなくなるわけでもありません。</p>
           <p class="my-links">関連：<a href="qa.html#qa-20">Q&A「税金はどこに納めて、何に使われるの？」</a>／<a href="qa.html#qa-25">Q&A「特別区の税金が大阪府に吸い上げられるのでは？」</a>／<a href="taian.html#claim-19">判定所「税金が府に吸い上げられて、他の市町村に使われるのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-4">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-4">
+          <div class="my-summary">
             <span class="my-num">04</span>
             <span class="my-head"><span class="my-title">交付金の配分は、誰がどう決めるの？</span><span class="my-sub">ルールに基づく調整です。府議会の割合の指摘には、こう答えます</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -408,13 +408,13 @@
           <p>府議会で決まるのは「調整のルール」の部分で、日々のサービスの使い方まで府が決めるわけではありません。今の行政区には、選挙で選ぶ区長も議会も存在しません。その点では、特別区の方が「自分たちの代表に決めてもらう」形に近づきます。</p>
           <p class="my-links">関連：<a href="qa.html#qa-41">Q&A「財政調整って何？」</a>／<a href="qa.html#qa-37">Q&A「特別区議会の選挙区・定数はどう決まる？」</a>／<a href="taian.html#claim-48">判定所「府議会では大阪市域の議員は3割しかいないのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-5">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-5">
+          <div class="my-summary">
             <span class="my-num">05</span>
             <span class="my-head"><span class="my-title">給食の無償化や敬老パスは、どうなるの？</span><span class="my-sub">引き継ぐ仕組みはあります。続けるかどうかを決めるのは、選ばれた区長と区議会です</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -425,13 +425,13 @@
           <p>「可能性」を語るのであれば、続けることも見直すこともあり得ます。その判断を、選挙で選ばれた区長と区議会に委ねられること自体が、今の行政区にはない特別区の特徴です。</p>
           <p class="my-links">関連：<a href="qa.html#qa-32">Q&A「給食費の無償化はどうなる？」</a>／<a href="qa.html#qa-62">Q&A「子ども医療費助成や敬老パスなど、政令市独自のサービスが見直されるのでは？」</a>／<a href="taian.html#claim-23">判定所「子ども医療費助成や敬老パスは見直されるのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-6">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-6">
+          <div class="my-summary">
             <span class="my-num">06</span>
             <span class="my-head"><span class="my-title">介護保険料は、区ごとにバラバラになるの？</span><span class="my-sub">4区共同の広域連合で実施し、ばらつきを生じさせない設計です</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -442,13 +442,13 @@
           <p>なお、保険料の具体的な金額は、今後の制度運営の中で決まっていくため、現時点でいくらになるかは断定できません。区ごとに大きく分かれる仕組みではない、という点が設計の答えです。</p>
           <p class="my-links">関連：<a href="qa.html#qa-107">Q&A「国民健康保険や介護保険の保険料は、特別区ごとにバラバラになるの？」</a>／<a href="taian.html#claim-43">判定所「広域の仕事は、広域連合や一部事務組合で共同処理すれば十分では」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-7">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-7">
+          <div class="my-summary">
             <span class="my-num">07</span>
             <span class="my-head"><span class="my-title">まちづくりが府に移ると、住民の声は届かなくなるの？</span><span class="my-sub">移るのは「広域のまちづくり」。身近なまちのことは特別区が決めます</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -459,13 +459,13 @@
           <p>権限の「格下げ」ではなく、広域の仕事と身近な仕事の分け直しです。都心の拠点開発の権限が府に移るのは事実ですが、それは大阪全体の成長戦略として一体で進めるための分担です。</p>
           <p class="my-links">関連：<a href="qa.html#qa-106">Q&A「政令市（今の大阪市）と特別区では、権限はどう違うの？」</a>／<a href="qa.html#qa-10">Q&A「消防や広域のインフラはどうなるの？」</a>／<a href="taian.html#koiki-mondai">判定所「広域の仕事の分け方」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-8">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-8">
+          <div class="my-summary">
             <span class="my-num">08</span>
             <span class="my-head"><span class="my-title">水道が府に移ると、料金は上がるの？</span><span class="my-sub">「値上げされる」は、ファクトチェックで「誤り」と判定されています</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -477,13 +477,13 @@
           <p>老朽化した水道管の更新には大きな費用がかかるため、「その負担が料金に跳ね返るのでは」と心配する声があります。その心配自体はもっともですが、制度が変わることと料金が上がることは、分けて見る必要があります。</p>
           <p class="my-links">関連：<a href="qa.html#qa-82">Q&A「水道料金は値上げされるって本当？」</a>／<a href="taian.html#claim-24">判定所「水道料金が値上げされるのでは」</a>／<a href="taian.html#claim-49">判定所「水道は民営化されて、民間の会社に売られるのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-9">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-9">
+          <div class="my-summary">
             <span class="my-num">09</span>
             <span class="my-head"><span class="my-title">道路の管理が分かれると、困らない？</span><span class="my-sub">今の「一体管理」は、政令市の特例の上にあります</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -494,13 +494,13 @@
           <p>広域のインフラを府が一元的に担う考え方は、止まっていた事業を動かすためのものです。災害時の対応については、移行後も24の区役所単位で災害対策本部を置く方針が確認されています（論点12もあわせてご覧ください）。</p>
           <p class="my-links">関連：<a href="qa.html#qa-106">Q&A「政令市（今の大阪市）と特別区では、権限はどう違うの？」</a>／<a href="qa.html#qa-10">Q&A「消防や広域のインフラはどうなるの？」</a>／<a href="qa.html#qa-81">Q&A「災害対策本部は4箇所にしか置かれなくなるのでは？」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-10">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-10">
+          <div class="my-summary">
             <span class="my-num">10</span>
             <span class="my-head"><span class="my-title">こども相談（児童相談所）は、どうなるの？</span><span class="my-sub">身近な事務として、特別区が担う設計です</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -511,13 +511,13 @@
           <p>「区ごとに分かれると、専門職の確保や広域の連携が弱くなるのでは」という心配もあります。その上で、子育てや虐待への対応など、家庭に近い相談機関だからこそ、住民に近い単位で担う設計になっています。</p>
           <p class="my-links">関連：<a href="qa.html#qa-97">Q&A「児童相談所はどこが持つの？」</a>／<a href="qa.html#qa-33">Q&A「保健所はどうなるの？」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-11">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-11">
+          <div class="my-summary">
             <span class="my-num">11</span>
             <span class="my-head"><span class="my-title">教員の確保は、どうなるの？</span><span class="my-sub">給与と任命の建て付けは変わります。学校そのものは変わりません</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -528,13 +528,13 @@
           <p>教員の確保が全国的に厳しいのは、制度が変わらなくても続く課題です。特別区で変わるのは給与負担と任命の「建て付け」で、学校教育そのものの運営は特別区が担います。</p>
           <p class="my-links">関連：<a href="qa.html#qa-31">Q&A「市立小中学校はどうなるの？」</a>／<a href="qa.html#qa-95">Q&A「高校はどうなる？」</a>／<a href="taian.html#claim-51">判定所「教員の任命や給与は府が担うので、教育の工夫は続けられないのでは」</a></p>
           </div>
-        </details>
-        <details class="my-card" id="mayoi-12">
-          <summary>
+        </article>
+        <article class="my-card" id="mayoi-12">
+          <div class="my-summary">
             <span class="my-num">12</span>
             <span class="my-head"><span class="my-title">災害対応は、どう分かれるの？</span><span class="my-sub">消防は府に一元化、現場の本部は24区役所単位で残ります</span></span>
             <span class="my-open" aria-hidden="true">＋</span>
-          </summary>
+          </div>
           <div class="my-body">
           <h4>押さえたいポイント</h4>
           <ol class="my-points">
@@ -545,7 +545,7 @@
           <p>南海トラフ地震への備えとして、首都機能のバックアップを担う副首都の意味も、ここにつながります。広域の調整は府、身近な現場は区役所単位、という分担です。</p>
           <p class="my-links">関連：<a href="qa.html#qa-81">Q&A「災害対策本部は4箇所にしか置かれなくなるのでは？」</a>／<a href="qa.html#qa-10">Q&A「消防や広域のインフラはどうなるの？」</a>／<a href="taian.html#claim-26">判定所「災害対策本部は4箇所にしか置かれなくなるのでは」</a></p>
           </div>
-        </details>
+        </article>
         </section>
 
         <section id="mayoi-road">
@@ -593,6 +593,107 @@
       openByHash();
     })();
     </script>
+
+<section id="family">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">FAMILY</span>
+          <h2>家族で話すネタ集 <span class="new-badge">新着 11/29</span></h2>
+          <p>世代ごとに、家族で話すきっかけになる「最初の一言」と話題のポイントをまとめました。世代ごとの「最初の一言」を置いています。</p>
+        </div>
+        <div class="family-grid">
+          <div class="family-card reveal" id="family-1">
+            <div class="family-head">
+              <img class="char-icon" src="char-fumi.jpg" alt="道頓堀フミの顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-sei.jpg" alt="道頓堀清の顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>祖父母世代へ ― 見守り・医療の話</h3>
+            </div>
+            <p class="family-open">最初の一言：「区役所や病院の場所は、今のままらしいよ」</p>
+            <ul>
+              <li>今の24区は「地域自治区」として残り、窓口は今の区役所のままで使えます（協定書案）</li>
+              <li>保健所の運営など、生活に密着したサービスは特別区が担う設計です</li>
+              <li>見守りなど、地域に根ざした支え合いは身近な行政が担います</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-2">
+            <div class="family-head">
+              <img class="char-icon" src="char-yumi.jpg" alt="道頓堀由美の顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-kenta.jpg" alt="道頓堀健太の顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>親世代へ ― 子育て・通勤の話</h3>
+            </div>
+            <p class="family-open">最初の一言：「子育ての窓口は、身近な特別区が担う設計だそう」</p>
+            <ul>
+              <li>保育所の入所などの窓口は、今の区役所のまま利用できます（協定書案）</li>
+              <li>成長の果実は、子育て・教育・福祉などへ還元する方針が示されています</li>
+              <li>なにわ筋線（2031年春の開業目標）など、通勤に関わる事業も進んでいます</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-3">
+            <div class="family-head">
+              <img class="char-icon" src="char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-shiori.jpg" alt="中之島しおりの顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>若い世代へ ― まちの将来の話</h3>
+            </div>
+            <p class="family-open">最初の一言：「決めるのは住民投票。自分たちの一票だね」</p>
+            <ul>
+              <li>住民投票（2027年4月11日（予定））では、投票日時点で18歳以上が投票できる見込みです</li>
+              <li>特別区の区長は、住民の選挙で選ばれます</li>
+              <li>森之宮新駅（2028年春の開業目標）など、まちの姿も変わっていきます</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-4">
+            <div class="family-head">
+              <img class="char-icon" src="char-fumi.jpg" alt="道頓堀フミの顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>みんなで ― 住所と引っ越しの話</h3>
+            </div>
+            <p class="family-open">最初の一言：「引っ越しはせんでええらしいよ。住所の書き方が変わるだけ」</p>
+            <ul>
+              <li>引っ越しは不要で、変わるのは住所の表記だけです</li>
+              <li>住所の表記は、原則として特別区名の後に今の行政区名が入ります（例：大阪市浪速区日本橋 → 中央区浪速日本橋）</li>
+              <li>手続きが必要かどうかは、今後の案内を待つ段階です</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-5">
+            <div class="family-head">
+              <img class="char-icon" src="char-kenta.jpg" alt="道頓堀健太の顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-yumi.jpg" alt="道頓堀由美の顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>みんなで ― 税金と料金の話</h3>
+            </div>
+            <p class="family-open">最初の一言：「税金が急に上がる話ではないらしいよ」</p>
+            <ul>
+              <li>市民税は廃止されません。法人市民税・固定資産税などは府税になります</li>
+              <li>府は、調整税等の75.1％（2023〜2025年度平均の試算）を、特別区財政調整交付金として特別区へ配分する設計です</li>
+              <li>水道は事業ごとの独立採算で、更新費はその事業の料金収入で賄います。担い手が市か府に変わっても、この仕組みは同じです</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-6">
+            <div class="family-head">
+              <img class="char-icon" src="char-sei.jpg" alt="道頓堀清の顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-shiori.jpg" alt="中之島しおりの顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>みんなで ― もしものときの話（防災）</h3>
+            </div>
+            <p class="family-open">最初の一言：「大きな災害のとき、府と区で役割が分かれるらしいよ」</p>
+            <ul>
+              <li>広域の防災は府、身近な避難所や地域の備えは特別区、という役割分担の設計です</li>
+              <li>副首都には、大規模災害のときに首都中枢機能の代替を担う役割もあります（国の「基本的考え方」）</li>
+              <li>避難所の運営など身近な防災は、身近な行政が担い続けます</li>
+            </ul>
+          </div>
+          <div class="family-card reveal" id="family-7">
+            <div class="family-head">
+              <img class="char-icon" src="char-yumi.jpg" alt="道頓堀由美の顔イラスト" width="240" height="240" loading="lazy" />
+              <img class="char-icon" src="char-akari.jpg" alt="道頓堀あかりの顔イラスト" width="240" height="240" loading="lazy" />
+              <h3>孫世代へ ― 学校の話</h3>
+            </div>
+            <p class="family-open">最初の一言：「学校はどうなるんやろ、って聞かれたら」</p>
+            <ul>
+              <li>市立高校は2022年に大阪府へ移管済みで、特別区の話とは別に進んでいます</li>
+              <li>小中学校など身近な教育は特別区が担う設計で、通う学校が変わる話ではありません</li>
+              <li>成長の果実は、教育へも還元する方針が示されています</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool-reason.html">賛成理由カード</a> ― 自分の賛成理由をカードにして共有できます。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
@@ -607,6 +708,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
                                                                                                 <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
@@ -708,7 +810,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.5</p>
+        <p class="version">バージョン v37.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -787,7 +889,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3750"></script>
-<script src="enhance.js?v=3750"></script>
+<script src="seasonal.js?v=3760"></script>
+<script src="enhance.js?v=3760"></script>
 </body>
 </html>

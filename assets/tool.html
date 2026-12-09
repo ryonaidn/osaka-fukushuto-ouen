@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-gen.html#tool-copy', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifmaker.html#tool-gifkit', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-wallpaper.html#tool-pcwallpaper', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3750" />
+    <link rel="stylesheet" href="site.css?v=3760" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -147,7 +147,7 @@
           <span class="nav-group-label">参加する・広める</span>
           <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
+          
           <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
         </div>
       </div>
@@ -435,6 +435,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
                                                                                                 <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
@@ -536,7 +537,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.5</p>
+        <p class="version">バージョン v37.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2030,113 +2031,7 @@ head.appendChild(wrap);
         });
       })();
 
-      /* ========= セクションのアコーディオン開閉 =========
-         主要なセクション（構想の中身・実績と課題・ビジョン・世代別・
-         応援ツール・テーマ別シェア）は最初から開き、長いセクション
-         （Q&A・用語解説・公式情報とリンク・プロジェクト・マンガ・動画・図解など）は閉じた状態で始めます。
-         見出し下の大きなボタン、または見出し自体のタップで開閉します。
-         「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
-      (function () {
-        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true, qachat: true };
-        var accSetters = [];
-        var sections = document.querySelectorAll('main section');
-        sections.forEach(function (sec) {
-          var head = sec.querySelector('.sec-head');
-          if (!head) return;
-          var panel = document.createElement('div');
-          panel.className = 'acc-panel';
-          var nodes = [];
-          var node = head.nextSibling;
-          while (node) { nodes.push(node); node = node.nextSibling; }
-          nodes.forEach(function (n) { panel.appendChild(n); });
-          sec.appendChild(panel);
-          head.classList.add('acc-head');
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'acc-toggle';
-          btn.innerHTML = '<span class="acc-toggle-label">内容を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-          head.appendChild(btn);
-
-          var label = btn.querySelector('.acc-toggle-label');
-          function setOpen(o) {
-            panel.hidden = !o;
-            btn.setAttribute('aria-expanded', o ? 'true' : 'false');
-            label.textContent = o ? '内容を閉じる' : '内容を開く';
-            sec.classList.toggle('acc-open', o);
-          }
-          function toggle() { setOpen(panel.hidden); }
-          btn.addEventListener('click', toggle);
-          var h2 = head.querySelector('h2');
-          if (h2) h2.addEventListener('click', toggle);
-          setOpen(!!OPEN_IDS[sec.id]);
-          accSetters.push(setOpen);
-          if (sec.id) accOpeners[sec.id] = function () { setOpen(true); };
-        });
-
-        /* フッターの更新履歴も折りたたみにする（初期状態は閉じる） */
-        var historyBox = document.querySelector('.update-history');
-        if (historyBox) {
-          var hList = historyBox.querySelector('ul');
-          var hHead = historyBox.querySelector('h3');
-          if (hList && hHead) {
-            var hPanel = document.createElement('div');
-            hPanel.className = 'acc-panel';
-            hList.parentNode.insertBefore(hPanel, hList);
-            hPanel.appendChild(hList);
-            var hBtn = document.createElement('button');
-            hBtn.type = 'button';
-            hBtn.className = 'history-toggle';
-            hBtn.innerHTML = '<span class="history-toggle-label">更新履歴を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-            hHead.insertAdjacentElement('afterend', hBtn);
-            var hLabel = hBtn.querySelector('.history-toggle-label');
-            var setHistoryOpen = function (o) {
-              hPanel.hidden = !o;
-              hBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
-              hLabel.textContent = o ? '更新履歴を閉じる' : '更新履歴を開く';
-              historyBox.classList.toggle('is-open', o);
-            };
-            hBtn.addEventListener('click', function () { setHistoryOpen(hPanel.hidden); });
-            setHistoryOpen(false);
-            accSetters.push(setHistoryOpen);
-          }
-        }
-
-        /* 全部開く／全部閉じる */
-        var openAllBtn = document.getElementById('acc-open-all');
-        var closeAllBtn = document.getElementById('acc-close-all');
-        if (openAllBtn) openAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(true); });
-        });
-        if (closeAllBtn) closeAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(false); });
-        });
-
-        /* ページ内リンクで閉じたセクションへ移動するときは、先に開く。
-           統合セクション内の小見出し（#roadmap・#gov など）へのリンクは、
-           それを含むセクションを開いてから移動します。 */
-        function openForId(id) {
-          if (!id) return;
-          if (accOpeners[id]) { accOpeners[id](); return; }
-          var t = document.getElementById(id);
-          if (t && t.closest) {
-            var s = t.closest('section');
-            if (s && accOpeners[s.id]) accOpeners[s.id]();
-            var fold = t.classList && t.classList.contains('tool-fold') ? t : t.closest('.tool-fold');
-            if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
-            if (t.tagName === 'BUTTON') t.click();
-          }
-        }
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            openForId(a.getAttribute('href').slice(1));
-          });
-        });
-        if (window.location.hash) {
-          openForId(window.location.hash.slice(1));
-        }
-      })();
 
       /* ========= アイテムのアンカーへの着地 =========
          シェアリンクの #gif-1 / #video-1 / #manga-ep1 / #family-1 などで開かれたとき、
@@ -2894,8 +2789,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3750"></script>
-<script src="enhance.js?v=3750"></script>
+    <script src="seasonal.js?v=3760"></script>
+<script src="enhance.js?v=3760"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>

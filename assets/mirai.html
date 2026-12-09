@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3750" />
+    <link rel="stylesheet" href="site.css?v=3760" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -237,7 +237,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
           <span class="nav-group-label">参加する・広める</span>
           <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
           <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
-          <a class="navlink nav-family" href="family.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.7c2.2.2 4 1.6 4.6 3.8"/></svg></span>家族で話すネタ集</a>
+          
           <a class="navlink nav-library" href="library.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
         </div>
       </div>
@@ -403,17 +403,15 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
               <p class="merit-oneline">日本全体で見ると、副首都は「もう一つの中心」をつくる話です。</p>
             </div>
           </div>
-          <details class="merit-detail">
-            <summary>仕組み ― なぜそうなるか</summary>
+          <div class="merit-detail"><h4>仕組み ― なぜそうなるか</h4>
             <p>副首都は、法律で「首都の機能の代替と、経済の発展を担う地域」と位置づけられています。首都・東京に大きな災害が起きたときでも、国の中枢が止まらないようにするための備えです。</p>
             <p>大事なのは場所の条件です。首都直下地震と南海トラフ地震は別の災害で、大阪は首都と同時に止まらない場所にあります。「首都と同時に止まらない場所」であることが、備えとしての条件になります。</p>
             <p>また、指定は大阪だけに限られた話ではありません。複数の地域が指定され得る、多極分散の枠組みとして設計されています。</p>
-          </details>
-          <details class="merit-detail">
-            <summary>具体例・裏づけ</summary>
+          </div>
+          <div class="merit-detail"><h4>具体例・裏づけ</h4>
             <p>協定書案には、非常時に首都機能を代替できる体制づくりが明記され、大手前には国と大阪府の合同庁舎（副首都庁合同庁舎・仮称）の整備も掲げられています。</p>
             <p>留保として、東京一極集中がどこまで解消するかは、現時点では見通しの段階です。制度ができたからといって、すぐに集中が解けるわけではありません。</p>
-          </details>
+          </div>
           <figure class="media-figure merit-figure">
             <img src="gif-merit-kuni.gif" alt="図解アニメーション：副首都が、首都の機能の代替と経済の発展を担う地域として法律で位置づけられ、首都と同時に止まらない場所が国の備えになることを示す図解" width="800" height="560" loading="lazy" />
             <figcaption>図解：国全体で見たメリット ― 首都の備えと、多極分散</figcaption>
@@ -430,16 +428,14 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
               <p class="merit-oneline">大阪と関西で見ると、まちの成長を進める司令塔が一つになる話です。</p>
             </div>
           </div>
-          <details class="merit-detail">
-            <summary>仕組み ― なぜそうなるか</summary>
+          <div class="merit-detail"><h4>仕組み ― なぜそうなるか</h4>
             <p>成長戦略・都市計画・インフラ整備といった広域の仕事は、大阪府が一手に担います。府と市で方針が分かれることがなくなり、一つの責任で、スピード感を持って進められるようになります。</p>
             <p>逆に、身近な住民サービスは特別区が担います。「広域は府、暮らしは区」という役割分担がはっきりすることで、責任の所在も分かりやすくなります。</p>
-          </details>
-          <details class="merit-detail">
-            <summary>具体例・裏づけ</summary>
+          </div>
+          <div class="merit-detail"><h4>具体例・裏づけ</h4>
             <p>具体例として、なにわ筋線や淀川左岸線など、市域を越えるインフラ整備が府と市が足並みをそろえて進められています。森之宮地区では新しいアリーナ開発も動き出しています（詳しくは下の<a href="#vision-1">ビジョン「経済成長する大阪へ」</a>）。</p>
             <p>一方、過去には府と市が競い合って建てた大型施設が、両方とも行き詰まった二重行政の実例があります。同じ失敗を繰り返さないための仕組みでもあります（実例は<a href="jisseki.html#jisseki-nijyu">実績と課題ページの「二重行政の実例」</a>）。</p>
-          </details>
+          </div>
           <figure class="media-figure merit-figure">
             <img src="gif-merit-osaka.gif" alt="図解アニメーション：成長戦略・都市計画・インフラといった広域の仕事を大阪府が一手に担い、一つの責任で進められるようになることを示す図解" width="800" height="620" loading="lazy" />
             <figcaption>図解：大阪・関西で見たメリット ― 広域の仕事を、一つの責任で</figcaption>
@@ -456,17 +452,15 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
               <p class="merit-oneline">毎日の暮らしで見ると、「変わらない安心」と「地域で決められる」がセットの話です。</p>
             </div>
           </div>
-          <details class="merit-detail">
-            <summary>仕組み ― なぜそうなるか</summary>
+          <div class="merit-detail"><h4>仕組み ― なぜそうなるか</h4>
             <p>窓口は、今の区役所の場所のまま変わりません。今の24区は「地域自治区」として残り、住民票・戸籍・保育所の入所などの手続きは今まで通り使えます（協定書案）。</p>
             <p>保健所は、4つの特別区それぞれに置かれます。身近な行政の担い手が地域ごとにそろう形です。</p>
             <p>お金の使い道は、選挙で選ばれた区長と区議会が、地域の実情に合わせて決めます。今の行政区にはない「自分たちの代表が、自分たちの予算を決める」仕組みが生まれます。</p>
-          </details>
-          <details class="merit-detail">
-            <summary>具体例・裏づけ</summary>
+          </div>
+          <div class="merit-detail"><h4>具体例・裏づけ</h4>
             <p>区ごとの税収の差は、「財政調整」の仕組みでならします。偏りの大きい税収の一部を府に集めて配り直すことで、人口1人あたりの税収の差は最大約2.3倍から約1.1倍まで縮まる試算です（法定協議会で了承された制度案）。</p>
             <p>広域行政の一元化で生まれる成長の果実は、特別区を通じて子育て・福祉・防災などの住民サービスへ還元する設計です（詳しくは下の<a href="#vision-3">ビジョン「安心で行き届いた暮らしへ」</a>）。</p>
-          </details>
+          </div>
           <figure class="media-figure merit-figure">
             <img src="gif-merit-kurashi.gif" alt="図解アニメーション：窓口は今の区役所の場所のまま変わらず、保健所は4つの特別区それぞれに置かれ、お金の使い道は選挙で選ばれた区長と区議会が地域に合わせて決めることを示す図解" width="800" height="620" loading="lazy" />
             <figcaption>図解：暮らしで見たメリット ― 窓口は今のまま、決めるのは地域</figcaption>
@@ -483,16 +477,14 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
               <p class="merit-oneline">これからの世代で見ると、「今の良い状態を、仕組みとして残す」話です。</p>
             </div>
           </div>
-          <details class="merit-detail">
-            <summary>仕組み ― なぜそうなるか</summary>
+          <div class="merit-detail"><h4>仕組み ― なぜそうなるか</h4>
             <p>今の府市連携には、首長同士の相性や運用に頼る面があります。今うまくいっていても、人が代われば方針が戻り得る――それが運用頼みの弱さです。</p>
             <p>役割分担を制度として決めておけば、人が代わっても同じ前提で行政を続けられます。人口が減っていく時代でも、身近な行政を維持できる体制づくりにつながります。特別区の規模は約53万〜89万人（協定書案）で、身近なサービスを担う単位として設計されています。</p>
-          </details>
-          <details class="merit-detail">
-            <summary>具体例・裏づけ</summary>
+          </div>
+          <div class="merit-detail"><h4>具体例・裏づけ</h4>
             <p>正直にお伝えすると、移行には初期費用624億円などのコストと、準備期間がかかります。メリットだけでなく、この負担もあわせて見て判断していただくための数字です（詳しくは<a href="qa.html#qa-100">Q&amp;A「設置コストはいくらかかるの？」</a>）。</p>
             <p>比べるべきは、一度きりの移行費用と、役割の重なりをこの先も払い続けることです。そのうえで、制度として残る形を選ぶかどうかが論点になります。</p>
-          </details>
+          </div>
           <figure class="media-figure merit-figure">
             <img src="gif-merit-mirai.gif" alt="図解アニメーション：役割分担を制度として決めておくことで、人が代わっても同じ前提で行政を続けられ、人口が減っていく時代でも身近な行政を維持できる体制になることを示す図解" width="800" height="600" loading="lazy" />
             <figcaption>図解：将来の世代で見たメリット ― 人が代わっても続く仕組み</figcaption>
@@ -811,7 +803,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         </div>
 
         <div class="ms-alert reveal">
-          <p><strong>このページは「想像」です。</strong>2031年の1日を描いた読み物であり、実際に起きたことではありません。制度の土台（どの仕事を特別区が担い、どの仕事が広域に残るか）は、特別区設置協定書案などの公表資料に基づいていますが、料金や細かいルールなど<strong>まだ決まっていないものは、各場面で「まだ決まっていません」と明記</strong>しています。断定ではなく、「こんな1日かもしれない」という目で読んでください。</p>
+          <p class="note"><strong>この物語は「想像」です。</strong>制度の土台は協定書案などの公表資料に基づきますが、まだ決まっていない料金・ルールは各場面で「まだ決まっていません」と明記しています（凡例はページ冒頭のとおり）。</p>
         </div>
 
         <h3 id="ichinichi-chars" style="margin-top:26px;">登場人物 ― あかりの家族</h3>
@@ -1033,6 +1025,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
                                                                                                 <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
@@ -1134,7 +1127,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.5</p>
+        <p class="version">バージョン v37.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1913,113 +1906,7 @@ head.appendChild(wrap);
 });
 })();
 
-      /* ========= セクションのアコーディオン開閉 =========
-         主要なセクション（構想の中身・実績と課題・ビジョン・世代別・
-         応援ツール・テーマ別シェア）は最初から開き、長いセクション
-         （Q&A・用語解説・公式情報とリンク・プロジェクト・マンガ・動画・図解など）は閉じた状態で始めます。
-         見出し下の大きなボタン、または見出し自体のタップで開閉します。
-         「全部開く／全部閉じる」ボタンと、フッターの更新履歴の開閉もここで扱います。 */
       var accOpeners = {};
-      (function () {
-        var OPEN_IDS = { concept: true, jisseki: true, vision: true, generations: true, tool: true, share: true, media: true, family: true, qachat: true };
-        var accSetters = [];
-        var sections = document.querySelectorAll('main section');
-        sections.forEach(function (sec) {
-          var head = sec.querySelector('.sec-head');
-          if (!head) return;
-          var panel = document.createElement('div');
-          panel.className = 'acc-panel';
-          var nodes = [];
-          var node = head.nextSibling;
-          while (node) { nodes.push(node); node = node.nextSibling; }
-          nodes.forEach(function (n) { panel.appendChild(n); });
-          sec.appendChild(panel);
-          head.classList.add('acc-head');
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'acc-toggle';
-          btn.innerHTML = '<span class="acc-toggle-label">内容を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-          head.appendChild(btn);
-
-          var label = btn.querySelector('.acc-toggle-label');
-          function setOpen(o) {
-            panel.hidden = !o;
-            btn.setAttribute('aria-expanded', o ? 'true' : 'false');
-            label.textContent = o ? '内容を閉じる' : '内容を開く';
-            sec.classList.toggle('acc-open', o);
-          }
-          function toggle() { setOpen(panel.hidden); }
-          btn.addEventListener('click', toggle);
-          var h2 = head.querySelector('h2');
-          if (h2) h2.addEventListener('click', toggle);
-          setOpen(!!OPEN_IDS[sec.id]);
-          accSetters.push(setOpen);
-          if (sec.id) accOpeners[sec.id] = function () { setOpen(true); };
-        });
-
-        /* フッターの更新履歴も折りたたみにする（初期状態は閉じる） */
-        var historyBox = document.querySelector('.update-history');
-        if (historyBox) {
-          var hList = historyBox.querySelector('ul');
-          var hHead = historyBox.querySelector('h3');
-          if (hList && hHead) {
-            var hPanel = document.createElement('div');
-            hPanel.className = 'acc-panel';
-            hList.parentNode.insertBefore(hPanel, hList);
-            hPanel.appendChild(hList);
-            var hBtn = document.createElement('button');
-            hBtn.type = 'button';
-            hBtn.className = 'history-toggle';
-            hBtn.innerHTML = '<span class="history-toggle-label">更新履歴を開く</span><span class="acc-chevron" aria-hidden="true">▼</span>';
-            hHead.insertAdjacentElement('afterend', hBtn);
-            var hLabel = hBtn.querySelector('.history-toggle-label');
-            var setHistoryOpen = function (o) {
-              hPanel.hidden = !o;
-              hBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
-              hLabel.textContent = o ? '更新履歴を閉じる' : '更新履歴を開く';
-              historyBox.classList.toggle('is-open', o);
-            };
-            hBtn.addEventListener('click', function () { setHistoryOpen(hPanel.hidden); });
-            setHistoryOpen(false);
-            accSetters.push(setHistoryOpen);
-          }
-        }
-
-        /* 全部開く／全部閉じる */
-        var openAllBtn = document.getElementById('acc-open-all');
-        var closeAllBtn = document.getElementById('acc-close-all');
-        if (openAllBtn) openAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(true); });
-        });
-        if (closeAllBtn) closeAllBtn.addEventListener('click', function () {
-          accSetters.forEach(function (fn) { fn(false); });
-        });
-
-        /* ページ内リンクで閉じたセクションへ移動するときは、先に開く。
-           統合セクション内の小見出し（#roadmap・#gov など）へのリンクは、
-           それを含むセクションを開いてから移動します。 */
-        function openForId(id) {
-          if (!id) return;
-          if (accOpeners[id]) { accOpeners[id](); return; }
-          var t = document.getElementById(id);
-          if (t && t.closest) {
-            var s = t.closest('section');
-            if (s && accOpeners[s.id]) accOpeners[s.id]();
-            var fold = t.classList && t.classList.contains('tool-fold') ? t : t.closest('.tool-fold');
-            if (fold && fold.__setToolOpen) fold.__setToolOpen(true);
-            if (t.tagName === 'BUTTON') t.click();
-          }
-        }
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            openForId(a.getAttribute('href').slice(1));
-          });
-        });
-        if (window.location.hash) {
-          openForId(window.location.hash.slice(1));
-        }
-      })();
 
       /* ========= アイテムのアンカーへの着地 =========
          シェアリンクの #gif-1 / #video-1 / #manga-ep1 / #family-1 などで開かれたとき、
@@ -2518,7 +2405,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=3750"></script>
-<script src="enhance.js?v=3750"></script>
+<script src="seasonal.js?v=3760"></script>
+<script src="enhance.js?v=3760"></script>
 </body>
 </html>
