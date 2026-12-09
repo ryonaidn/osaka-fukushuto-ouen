@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3550" />
+    <link rel="stylesheet" href="site.css?v=3560" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -279,10 +279,10 @@
           </div>
           <h3 class="sub-title">分類インデックス ― 詳しくは各節へ</h3>
           <ul class="point-list reveal">
-            <li><strong>財政</strong>：<a href="#numbers-okane">お金の数字 ― 税・財産・コスト</a>（財産・市債・初期コスト・財政調整）／<a href="#numbers-shisan">財政試算の比較 ― 市を残す場合と、特別区にする場合</a></li>
-            <li><strong>人口</strong>：<a href="#numbers-pop">大阪市の人口の推移</a>／<a href="#numbers-map">大阪のデータマップ</a>／<a href="#numbers-yonku">4つの特別区の数字</a></li>
-            <li><strong>成長</strong>：<a href="#numbers-expo">大阪・関西万博2025の数字</a></li>
-            <li><strong>暮らし</strong>：<a href="#numbers-suido">水道管の数字</a>／<a href="#numbers-jumin">過去2回の住民投票の数字</a></li>
+            <li><strong>財政</strong>：<a href="#numbers-okane">お金の数字 ― 税・財産・コスト</a>（財産・市債・初期コスト・財政調整）／<a href="#numbers-cityfiscal">大阪市の決算</a>／<a href="#numbers-shisan">財政試算の比較 ― 市を残す場合と、特別区にする場合</a></li>
+            <li><strong>人口</strong>：<a href="#numbers-pop">大阪市の人口の推移</a>／<a href="#numbers-fupop">大阪府の人口と世帯</a>／<a href="#numbers-map">大阪のデータマップ</a>／<a href="#numbers-yonku">4つの特別区の数字</a>／<a href="#numbers-hikaku-toshi">他都市と比べる（人口）</a></li>
+            <li><strong>成長</strong>：<a href="#numbers-economy">大阪の経済 ― 生産・所得・事業所</a>／<a href="#numbers-tourism">観光の数字</a>／<a href="#numbers-expo">大阪・関西万博2025の数字</a>／<a href="#numbers-naniwa">交通の数字 ― なにわ筋線</a></li>
+            <li><strong>暮らし</strong>：<a href="#numbers-suido">水道管の数字</a>／<a href="#numbers-kurashi">保育の受け皿（大阪府内）</a>／<a href="#numbers-jumin">過去2回の住民投票の数字</a></li>
           </ul>
         </div>
 </section>
@@ -580,6 +580,13 @@
           <div class="expo-stat"><span>経済波及効果</span><strong data-countup="3.6" data-decimals="1" data-prefix="約" data-suffix="兆円">約3.6兆円</strong></div>
           <div class="expo-stat"><span>運営収支</span><strong>最大約370億円の黒字見込み</strong></div>
         </div>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="大阪・関西万博2025の来場者数（確定値）">
+          <tr><th>総来場者</th><td>29,017,924人</td></tr>
+          <tr><th>一般来場者</th><td>25,578,986人</td></tr>
+          <tr><th>AD証（関係者）入場者</th><td>3,438,938人</td></tr>
+          <tr><th>参加</th><td>158か国・地域、7国際機関</td></tr>
+        </table></div>
+        <p class="map-source">出典：2025年日本国際博覧会協会「<a href="https://www.city.osaka.lg.jp/kankyo/cmsfiles/contents/0000486/486097/R8-jigotyousa.pdf" target="_blank" rel="noopener">2025年日本国際博覧会 事後調査報告書</a>」（令和8年2月）。上のカードの概数は、この確定値を丸めたものです。</p>
         <ul class="point-list reveal">
           <li>運営収支の「最大約370億円の黒字」は、万博協会が公表した見込みの数字です。最終的な確定は、精算が終わったあとになります。</li>
         </ul>
@@ -604,11 +611,148 @@
         </ul>
         <p class="num-src reveal">出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。協定書案の中身は「<a href="kyotei.html">協定書案の読み解き</a>」のページで解説しています。</p>
 </section>
+<section id="numbers-fupop">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">人口・世帯（大阪府）</span>
+          <h2>大阪府の人口と世帯 ― 人口は横ばい、世帯は増加</h2>
+          <p>市の人口の推移（上の節）は市域の話です。こちらは大阪府全体の人口と世帯です。国勢調査では、府の人口は2010年をピークにほぼ横ばいで、世帯数は増え続け、1世帯当たりの人数は減っています。</p>
+        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 352" role="img" aria-label="大阪府の人口の推移グラフ（国勢調査、1990年から2020年、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="328"/><text class="cm" x="150" y="348" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="328"/><text class="cm" x="425" y="348" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="328"/><text class="cm" x="700" y="348" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">1990年</text><rect x="150" y="14" width="480" height="26" fill="#2e7d4f"/><text class="cv" x="638" y="33">873万5千人</text><text class="cv" x="142" y="79" text-anchor="end">1995年</text><rect x="150" y="60" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="79">879万7千人</text><text class="cv" x="142" y="125" text-anchor="end">2000年</text><rect x="150" y="106" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="125">880万5千人</text><text class="cv" x="142" y="171" text-anchor="end">2005年</text><rect x="150" y="152" width="485" height="26" fill="#2e7d4f"/><text class="cv" x="643" y="171">881万7千人</text><text class="cv" x="142" y="217" text-anchor="end">2010年</text><rect x="150" y="198" width="488" height="26" fill="#2e7d4f"/><text class="cv" x="646" y="217">886万5千人</text><text class="cv" x="142" y="263" text-anchor="end">2015年</text><rect x="150" y="244" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="263">883万9千人</text><text class="cv" x="142" y="309" text-anchor="end">2020年</text><rect x="150" y="290" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="309">883万8千人</text></svg><figcaption>グラフ：大阪府の人口の推移（国勢調査、単位：万人、ゼロ起点）。人口はほぼ横ばいで、世帯数は増え続けています。出典：大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="国勢調査による大阪府の人口・世帯">
+          <tr><th>年</th><th>大阪府の人口</th></tr>
+          <tr><th>1990年</th><td>8,734,516人</td></tr>
+          <tr><th>1995年</th><td>8,797,268人</td></tr>
+          <tr><th>2000年</th><td>8,805,081人</td></tr>
+          <tr><th>2005年</th><td>8,817,166人</td></tr>
+          <tr><th>2010年</th><td>8,865,245人</td></tr>
+          <tr><th>2015年</th><td>8,839,469人</td></tr>
+          <tr><th>2020年</th><td>8,837,685人</td></tr>
+        </table></div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>一般世帯数（2020年）</h3><p class="ncard-big">4,126,995世帯</p><p>2015年から208,554世帯（5.32％）増えました</p></div>
+          <div class="ncard"><h3>1世帯当たり人員</h3><p class="ncard-big">2.10人</p><p>一般世帯。2015年の2.22人から減っています</p></div>
+          <div class="ncard"><h3>65歳以上の割合（2020年）</h3><p class="ncard-big">27.6％</p><p>65歳以上は2,441,984人。0〜14歳は11.7％（1,032,375人）、15〜64歳は60.7％（5,363,326人）です</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="myward.html">自分の区はどうなる？</a>／<a href="qa.html">Q&amp;A・用語集</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪府総務部統計課「<a href="https://www.pref.osaka.lg.jp/documents/12026/r2kokutyo_osakahu_kakuhou_toukeihyo.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果【大阪府 概要版】</a>」（令和3年11月30日）。いずれも各年10月1日現在の国勢調査の数字です。</p>
+</section>
+<section id="numbers-cityfiscal">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">大阪市の財政（決算）</span>
+          <h2>大阪市の決算 ― いまの市の台所事情</h2>
+          <p>特別区に分ける前の、いまの大阪市の財政そのものの数字です。令和6年度決算では、市税収入が3年連続で過去最高を更新し、実質収支は36年連続の黒字でした。一方で、市債（借金）の残高は今も1.9兆円規模あります。</p>
+        </div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>市税収入（令和6年度決算）</h3><p class="ncard-big">8,305億円</p><p>前年度から261億円増え、4年連続の増・3年連続で過去最高を更新しました（令和5年度は8,044億円）</p></div>
+          <div class="ncard"><h3>一般会計の規模（令和6年度決算）</h3><p class="ncard-big">歳入2兆901億円</p><p>歳出は2兆656億円、実質収支は205億6,800万円の黒字です</p></div>
+          <div class="ncard"><h3>市債現在高</h3><p class="ncard-big">1兆9,623億円</p><p>令和7年9月30日現在（一般会計等、公営企業会計分を除く）。全会計ベースでは平成16年度のピークから20年連続で減っています</p></div>
+          <div class="ncard"><h3>基金残高</h3><p class="ncard-big">9,405億円</p><p>令和7年9月30日現在（財産の状況、公営企業会計等を除く）</p></div>
+          <div class="ncard"><h3>資産と負債（一般会計財務諸表）</h3><p class="ncard-big">資産15兆1,489億円</p><p>負債は1兆8,380億円（令和7年3月31日現在、新公会計制度の貸借対照表）</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="#numbers-okane">お金の数字 ― 税・財産・コスト</a>／<a href="#numbers-shisan">財政試算の比較</a>／<a href="hikaku.html">比べてみる</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪市「<a href="https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000679/679673/R7.12.aramashi.pdf" target="_blank" rel="noopener">財政のあらまし</a>」（令和7年12月1日公表、主に令和6年度決算の概要）。</p>
+</section>
+<section id="numbers-economy">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">経済（大阪府）</span>
+          <h2>大阪の経済 ― 生産・所得・事業所</h2>
+          <p>大阪府全体の経済の大きさです。府内総生産（名目）は令和5年度に44兆9,924億円で、国内総生産の7.6％を占めます。事業所と従業者は、どちらも東京都に次ぐ全国2位です。</p>
+        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 168" role="img" aria-label="府内総生産（名目）の推移グラフ（令和3年度から令和5年度、単位：兆円）"><line class="grid" x1="150" y1="6" x2="150" y2="144"/><text class="cm" x="150" y="164" text-anchor="middle">0兆円</text><line class="grid" x1="425" y1="6" x2="425" y2="144"/><text class="cm" x="425" y="164" text-anchor="middle">25兆円</text><line class="grid" x1="700" y1="6" x2="700" y2="144"/><text class="cm" x="700" y="164" text-anchor="middle">50兆円</text><text class="cv" x="142" y="33" text-anchor="end">令和3年度</text><rect x="150" y="14" width="455" height="26" fill="#357a0d"/><text class="cv" x="613" y="33">41兆4,372億円</text><text class="cv" x="142" y="79" text-anchor="end">令和4年度</text><rect x="150" y="60" width="474" height="26" fill="#357a0d"/><text class="cv" x="632" y="79">43兆1,477億円</text><text class="cv" x="142" y="125" text-anchor="end">令和5年度</text><rect x="150" y="106" width="495" height="26" fill="#357a0d"/><text class="cv" x="653" y="125">44兆9,924億円</text></svg><figcaption>グラフ：府内総生産（名目）の推移（単位：兆円、ゼロ起点）。3年連続で増えています。出典：大阪府総務部統計課「令和5年度 大阪府民経済計算」（遡及改定後の値）。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="府内総生産と府民所得の推移">
+          <tr><th>年度</th><th>府内総生産（名目）</th><th>府民所得（名目）</th></tr>
+          <tr><th>令和3年度</th><td>41兆4,372億円（3.8％増）</td><td>26兆8,893億円</td></tr>
+          <tr><th>令和4年度</th><td>43兆1,477億円（4.1％増）</td><td>28兆4,242億円</td></tr>
+          <tr><th>令和5年度</th><td>44兆9,924億円（4.3％増）</td><td>30兆2,278億円</td></tr>
+        </table></div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>民営事業所数（大阪府）</h3><p class="ncard-big">469,446事業所</p><p>令和3年経済センサス‐活動調査（2021年6月1日）。全国2位・全国の8.0％です</p></div>
+          <div class="ncard"><h3>従業者数（大阪府）</h3><p class="ncard-big">4,528,208人</p><p>全国2位・全国の7.8％です</p></div>
+          <div class="ncard"><h3>大阪市への集中</h3><p class="ncard-big">事業所の48.47％</p><p>大阪市の民営事業所は227,520事業所、従業者は2,308,581人（府全体の50.98％）です</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="blog.html">ブログ</a>／<a href="ronten.html">論点マップ</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪府総務部統計課「<a href="https://www.pref.osaka.lg.jp/o040090/toukei/gdp/index.html" target="_blank" rel="noopener">令和5年度 大阪府民経済計算</a>」（令和8年1月16日公表、府内総生産・府民所得は遡及改定後の値）／大阪府総務部統計課「<a href="https://www.pref.osaka.lg.jp/o040090/toukei/e-census/r3_census_jigaikyou_.html" target="_blank" rel="noopener">大阪の事業所・企業 ― 令和3年経済センサス‐活動調査結果【確報】</a>」（令和5年8月）。</p>
+</section>
+<section id="numbers-tourism">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">観光</span>
+          <h2>観光の数字 ― 大阪を訪れる人</h2>
+          <p>万博の節の前に、大阪への観光そのものの数字です。2024年に大阪を訪れた外国人旅行者は、推計で1,409万4千人でした（大阪府の観光統計調査による推計で、確定した実数ではありません）。</p>
+        </div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>来阪外国人旅行者数（2024年）</h3><p class="ncard-big">1,409万4千人</p><p>推計値（全目的・クルーズ客を除く）。観光庁「インバウンド消費動向調査」をもとに大阪府が算出しています</p></div>
+          <div class="ncard"><h3>日本人訪問者数（大阪・2023年）</h3><p class="ncard-big">5,438万人</p><p>観光庁「旅行・観光消費動向調査」による訪問者数です</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="#numbers-expo">大阪・関西万博2025の数字</a>／<a href="blog.html">ブログ</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪府「観光統計調査」（大阪府公表資料「<a href="https://www.pref.osaka.lg.jp/documents/12078/202607_topics_syoutenngai.pdf" target="_blank" rel="noopener">『商店街』考</a>」図表1）／観光庁「旅行・観光消費動向調査」（大阪市経済戦略局「<a href="https://www.city.osaka.lg.jp/keizaisenryaku/cmsfiles/contents/0000542/542891/03_siryou3(240930).pdf" target="_blank" rel="noopener">内外からの誘客に関する数値目標及び参考指標の状況</a>」）。</p>
+</section>
+<section id="numbers-naniwa">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">交通</span>
+          <h2>交通の数字 ― なにわ筋線</h2>
+          <p>大阪駅（うめきた）とJR難波駅・南海新今宮駅を南北に結ぶ新しい鉄道路線「なにわ筋線」の、整備の数字です。2026年度に大阪市が公表した精査では、総事業費は当初の約3,300億円から6,425億円に見直されました。増えた理由も含めて、そのまま載せます。</p>
+        </div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>建設延長</h3><p class="ncard-big">約7.2km</p><p>複線、うち地下は約6.5kmです</p></div>
+          <div class="ncard"><h3>総事業費</h3><p class="ncard-big">6,425億円</p><p>2026年度の精査結果です。当初計画は約3,300億円（うち市費負担約550億円）でした</p></div>
+          <div class="ncard"><h3>想定利用者数</h3><p class="ncard-big">24.3万人／日</p><p>2026年度の事業評価による想定です（2023年度基準では26.4万人／日でした）</p></div>
+          <div class="ncard"><h3>費用便益比（B/C）</h3><p class="ncard-big">1.05</p><p>全事業・30年評価の2026年度基準です（2023年度基準では1.49）。1を上回るため、事業評価監視委員会は「事業継続は妥当」としました</p></div>
+          <div class="ncard"><h3>開業目標</h3><p class="ncard-big">2031年春</p><p>2030年度末の開業が目標です</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="tracker.html">まちの変化トラッカー</a>／<a href="blog.html">ブログ</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪市「<a href="https://www.city.osaka.lg.jp/shiseikaikakushitsu/cmsfiles/contents/0000426/426201/1901_naniwa.pdf" target="_blank" rel="noopener">令和8年度第2回（第19回）大阪市大規模事業リスク管理会議 資料1 ― なにわ筋線整備事業</a>」。事業費・利用者数・B/Cはいずれも見直し後の公表値で、今後の物価の動きなどにより変わる可能性があります。</p>
+</section>
+<section id="numbers-hikaku-toshi">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">他都市比較</span>
+          <h2>他都市と比べる ― 人口（2020年国勢調査）</h2>
+          <p>比べるときは、同じ調査・同じ時点の数字で並べます。ここでは全て2020年国勢調査（2020年10月1日現在）の人口です。東京都の特別区部（23区の合計）は、大阪市と比べて約3.5倍の人口規模です。</p>
+        </div>
+        <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 260" role="img" aria-label="人口の他都市比較グラフ（2020年国勢調査、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="236"/><text class="cm" x="150" y="256" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="236"/><text class="cm" x="425" y="256" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="236"/><text class="cm" x="700" y="256" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">東京都特別区部</text><rect x="150" y="14" width="535" height="26" fill="#c65a12"/><text class="cv" x="693" y="33">9,733,276人</text><text class="cv" x="142" y="79" text-anchor="end">横浜市</text><rect x="150" y="60" width="208" height="26" fill="#c65a12"/><text class="cv" x="366" y="79">3,777,491人</text><text class="cv" x="142" y="125" text-anchor="end">大阪市</text><rect x="150" y="106" width="151" height="26" fill="#c65a12"/><text class="cv" x="309" y="125">2,752,412人</text><text class="cv" x="142" y="171" text-anchor="end">名古屋市</text><rect x="150" y="152" width="128" height="26" fill="#c65a12"/><text class="cv" x="286" y="171">2,332,176人</text><text class="cv" x="142" y="217" text-anchor="end">堺市</text><rect x="150" y="198" width="45" height="26" fill="#c65a12"/><text class="cv" x="203" y="217">826,161人</text></svg><figcaption>グラフ：人口の他都市比較（2020年国勢調査、単位：万人、ゼロ起点）。すべて同じ調査・同じ時点（2020年10月1日）の数字です。東京都特別区部は23区の合計で、総務省統計局の概要では「1市として計算」されています。出典：総務省統計局「令和2年国勢調査 人口等基本集計結果 結果の概要」、大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="人口の他都市比較（2020年国勢調査）">
+          <tr><th>都市</th><th>人口（2020年国勢調査）</th></tr>
+          <tr><th>東京都特別区部</th><td>9,733,276人</td></tr>
+          <tr><th>横浜市</th><td>3,777,491人</td></tr>
+          <tr><th>大阪市</th><td>2,752,412人</td></tr>
+          <tr><th>名古屋市</th><td>2,332,176人</td></tr>
+          <tr><th>堺市</th><td>826,161人</td></tr>
+        </table></div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="hikaku.html">比べてみる</a>／<a href="taian.html">判定所</a></li>
+        </ul>
+        <p class="num-src reveal">出典：総務省統計局「<a href="https://warp.ndl.go.jp/info:ndljp/pid/12140602/www.stat.go.jp/data/kokusei/2020/kekka/pdf/outline_01.pdf" target="_blank" rel="noopener">令和2年国勢調査 人口等基本集計結果 結果の概要</a>」／大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」（堺市）。</p>
+</section>
+<section id="numbers-kurashi">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">暮らし</span>
+          <h2>暮らしの数字 ― 保育の受け皿（大阪府内）</h2>
+          <p>子育てまわりの整備の数字です。大阪府内の保育所等は、2025年4月1日時点で2,979か所・定員207,700人まで増えています。一方で、待機児童は194人と前年より増えており、良い数字だけではありません。</p>
+        </div>
+        <div class="num-cards reveal">
+          <div class="ncard"><h3>保育所等の施設・事業所数</h3><p class="ncard-big">2,979か所</p><p>大阪府内、前年同期比71か所増（大阪府の訂正後の公表値）</p></div>
+          <div class="ncard"><h3>定員</h3><p class="ncard-big">207,700人</p><p>前年同期比2,056人増。利用児童数は188,971人です</p></div>
+          <div class="ncard"><h3>待機児童数</h3><p class="ncard-big">194人</p><p>前年同期比83人増。受け皿は増えても、待機児童は減っていません</p></div>
+        </div>
+        <ul class="point-list reveal">
+          <li>関連ページ：<a href="qa.html">Q&amp;A・用語集</a>／<a href="family.html">家族で考える</a></li>
+        </ul>
+        <p class="num-src reveal">出典：大阪府「<a href="https://www.pref.osaka.lg.jp/hodo/fumin/o090120/prs_50731.html" target="_blank" rel="noopener">府内の保育所等利用待機児童数等の状況（令和7年4月1日時点）について（訂正）</a>」（令和7年8月29日報道提供）。当初の公表値に誤りがあり訂正されたため、このページでは訂正後の数字を使っています。</p>
+</section>
 <section id="numbers-download">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">データで持ち帰る</span>
           <h2>このページの数字をダウンロード</h2>
-          <p>このページに載せている数字（財政試算・人口・財産・水道管・住民投票・万博など全122行）を、表計算ファイルとCSVでダウンロードできます。ファイルの中では、各数字に出典・基準日と、「試算か実績か」の区別を付けています。新しい数字は足していません。</p>
+          <p>このページに載せている数字（財政試算・人口・財産・水道管・住民投票・万博など全174行）を、表計算ファイルとCSVでダウンロードできます。ファイルの中では、各数字に出典・基準日と、「試算か実績か」の区別を付けています。2026年12月9日（v35.6）に、大阪府の人口・世帯、大阪市の決算、大阪の経済、観光、なにわ筋線、他都市比較、保育の数字を追加し、ファイルにも同じ52行を追加しました。</p>
         </div>
         <p class="reveal">
           <a class="btn btn-primary" href="numbers-data.xlsx" download>Excelファイル（.xlsx）をダウンロード</a>
@@ -630,6 +774,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v35.6：「数字で見る大阪」を大きく拡張しました（項目30）。公式統計・公式発表で確認できた数字だけを52件追加し、テーマは7つ増えました。大阪府の人口と世帯（国勢調査：人口は2010年の8,865,245人をピークにほぼ横ばい、一般世帯は4,126,995世帯まで増加）／大阪市の決算（市税収入8,305億円は3年連続で過去最高、市債現在高は1兆9,623億円）／大阪の経済（府内総生産は令和5年度44兆9,924億円で全国の7.6％、事業所・従業者は全国2位）／観光（来阪外国人旅行者は2024年に推計1,409万4千人）／交通（なにわ筋線は2026年度の精査で総事業費6,425億円・想定利用者24.3万人／日・B/C 1.05）／他都市比較（2020年国勢調査で東京都特別区部9,733,276人・横浜市3,777,491人・大阪市2,752,412人など、同じ調査・同じ時点の数字だけを並べました）／保育（府内の保育所等は2,979か所・定員207,700人、待機児童は194人）。万博の節には、協会の事後調査報告書による来場者の確定値（総来場者29,017,924人・一般来場者25,578,986人）も追加しました。新しいグラフは3点（大阪府の人口の推移、府内総生産の推移、他都市比較）で、いずれもゼロ起点です。各数字には出典（機関名・資料名・URL）と基準時点を付け、推計・試算はその旨を明記しています。ダウンロード用のExcel・CSVも同じ52行を追加し、全174行になりました。経済産業省の経済波及効果の推計は、公式資料を実地で確認できなかったため今回は載せていません。</li>
                                                                                                 <li>2026年12月9日 ― v35.5：判定所に新しい主張を1件追加しました（項目29、全59件）。行政学者の佐々木信夫氏がXで述べた「副首都の申請は2027年6〜9月で、特別区の設置は間に合わない。大阪も連携協約しか選べず、住民投票は副首都指定に関係ない」という主張を検証したものです。申請受付が2027年6〜9月であること、申請時点では特別区はまだ存在しないこと（設置は2031年1月1日）、効力発生の早さは連携協約ルートが上であることは事実として認めた上で、指定の要件は「特別区が設置済み」であることではなく、どちらのルートで体制を整えるかであること、特別区ルートは住民投票で可決された協定書という設置の道筋をもって申請する形で、法律と国の基本的考え方は大阪の日程（2027年4月11日（予定）の住民投票→同年6〜9月の申請）を前提に設計されていること、否決されれば連携協約ルートしか残らず投票結果が申請ルートを決めること、「特別区への移行は2030年」という年次は協定書案の設置日（2031年1月1日）と1年ずれていることを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加しています。解説動画は準備中です。</li>
                                                                                                 <li>2026年12月9日 ― v35.4：既存機能すべての拡充と相互リンクの強化を行いました（項目28）。全ページ（印刷用・オフライン用を除く78ページ）のフッター手前に「関連するページへ」ハブを追加し、同じ論点のブログ・Q&A・判定所・動画・ポッドキャスト・用語集へ論点マップ経由で2〜3クリックで行き来できるようにしました。各ページには文脈に合う応援ツールへの直接リンクも付けました（住民投票のページ→カウントダウン、Q&A→Q&A画像カード、ブログ→文案生成など全28種の文脈リンク）。応援ツール集には「何ができるか」が一目で分かる早見ガイドを追加し、全ツール共通で、出力物を広めるときはサイト名とURLを一緒に添える統一ルールを明記しました。サイト内検索の索引に新ページ7件（会議を3分で／海外比較／まちの変化トラッカー／手続きすごろく／分岐ストーリー／2031年の大阪／もしもし、ぐるりん）を追加しました。「基本的考え方（案）」という古い表記が残っていないことも確認済みです（2026年11月27日に正式決定された表記で統一されています）。</li>
                                                                                                 <li>2026年12月9日 ― v35.3：新ページ「音声Q&A『もしもし、ぐるりん』」（moshimoshi.html）を「知る」に作りました（項目27）。質問を選ぶと、当サイトのマスコット「ぐるりん」の声で答えが流れる、電話みたいな「聞く」専用の入口です。答えは既存のQ&A（全108項目）から代表的な10問（都構想とは何か／副首都とは何か／住民投票の日程／住所／住民サービス／大阪市がなくなるのか／財政調整／設置コスト／子ども医療費助成と敬老パス／水道料金）を選んで短い音声にしたもので、新しい主張は作っていません。答えのテキストも併記し、出典のQ&A全文ページへのリンクも付けました。住民投票の日程は「2027年4月11日（予定）」と予定であることを含めて読み上げています。音声はブログの「聴くブログ」と同じ方式（Edge TTS・Nanami）で作り、音量はpyloudnormの実測で−14 LUFSにそろえました。ブログ音声・ポッドキャスト・副首都ラジオとは役割を分け、短いQ&A音声に特化したコーナーです。全体目次と共通ナビからも開けるようにしました。</li>
@@ -1048,7 +1193,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v35.5</p>
+        <p class="version">バージョン v35.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2391,8 +2536,8 @@ document.addEventListener('play', function (e) {
 }, true);
 </script>
 
-<script src="seasonal.js?v=3550"></script>
-<script src="enhance.js?v=3550"></script>
+<script src="seasonal.js?v=3560"></script>
+<script src="enhance.js?v=3560"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {
