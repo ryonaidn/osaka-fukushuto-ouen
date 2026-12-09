@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-videokit': 'tool-videokit.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-copy.html', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-qacard.html', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-videoring': 'tool-videoring.html', 'tool-gifkit': 'tool-gifkit.html', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-poster.html', 'tool-cdimg': 'tool-cdimg.html', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-pcwallpaper.html', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=3690" />
+    <link rel="stylesheet" href="site.css?v=3700" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -173,6 +173,7 @@
         <a href="tool-shindan.html">あなたの考えチェック</a>
         <a href="quiz.html">クイズ（専用ページへ）</a>
         <a href="tool-copy.html">ハッシュタグ・文面コピペ集</a>
+        <a href="tool-sokuto.html">言い分への即答集</a>
         <a href="tool-reason.html">賛成理由カード</a>
         <a href="tool-vote.html">投票に行く宣言カード</a>
         <a href="tool-qacard.html">Q&amp;A画像カード</a>
@@ -233,6 +234,10 @@
 
         <div class="tool-index-item" id="tool-copy">
           <a class="hub-link" href="tool-copy.html"><strong>#️⃣ ハッシュタグ・文面コピペ集</strong><span>投稿に使える文面とハッシュタグのコピペ集です。（個別ページで開きます）</span></a>
+        </div>
+
+        <div class="tool-index-item" id="tool-sokuto">
+          <a class="hub-link" href="tool-sokuto.html"><strong>⚡ 言い分への即答集</strong><span>定番の言い分に、その場で返せる一言と、くわしい判定へのリンク集です。（個別ページで開きます）</span></a>
         </div>
 
 
@@ -430,7 +435,7 @@
         </div>
 </section>
 </main>
-<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">画像作成機</a>：伝えたい一文を画像にできます。</li><li><a href="tool-copy.html">文案自動生成</a>：SNS投稿の文案のたたき台を作れます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">賛成理由カード</a>：自分の賛成理由をカード画像にできます。</li><li><a href="tool-vote.html">「投票に行く」宣言カード</a>：投票に行く／期日前投票に行く宣言をカード画像にできます（2027年4月11日（予定）入り）。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙</a>／<a href="tool-pcwallpaper.html">PC壁紙</a>：端末用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifkit.html">GIF作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
+<section id="v3540-tool-guide" aria-label="ツールの使い方ガイド" style="border:1px solid #c9d4c2;border-radius:12px;padding:16px 18px;margin:24px 0;"><h2>何ができる？ ― ツール早見ガイド（v35.4で追加）</h2><p>迷ったら目的で選んでください。どのツールも無料で、作った画像や文案はそのままSNSや印刷に使えます。出力物を広めるときは、サイト名「大阪副首都構想 応援サイト（非公式）」とURLも一緒に添えてください。</p><ul><li><a href="tool-gen.html">画像作成機</a>：伝えたい一文を画像にできます。</li><li><a href="tool-copy.html">文案自動生成</a>：SNS投稿の文案のたたき台を作れます。</li><li><a href="tool-sokuto.html">言い分への即答集</a>：定番の言い分への一言と、判定へのリンクをコピーしてその場で使えます。</li><li><a href="tool-cdimg.html">カウントダウン画像</a>：残り日数を画像にして配れます。</li><li><a href="tool-reason.html">賛成理由カード</a>：自分の賛成理由をカード画像にできます。</li><li><a href="tool-vote.html">「投票に行く」宣言カード</a>：投票に行く／期日前投票に行く宣言をカード画像にできます（2027年4月11日（予定）入り）。</li><li><a href="tool-qacard.html">Q&A画像カード</a>：Q&Aを画像カードにして共有できます。</li><li><a href="tool-header.html">Xヘッダー作成</a>：プロフィール用ヘッダー画像を作れます。</li><li><a href="tool-frame.html">輪っかフレームメーカー</a>：アイコンにぐるりんの輪っかフレームを付けられます。</li><li><a href="tool-wallpaper.html">壁紙</a>／<a href="tool-pcwallpaper.html">PC壁紙</a>：端末用の壁紙を作れます（横タブ側の低利用ツールもここから届きます）。</li><li><a href="tool-videokit.html">動画作成キット</a>／<a href="tool-gifkit.html">GIF作成キット</a>／<a href="tool-gifmaker.html">GIFメーカー</a>／<a href="tool-videoring.html">動画輪っか</a>：動画・GIF素材を作れます。</li><li><a href="tool-poster.html">ポスター作成</a>／<a href="tool-flyer.html">チラシ作成</a>：印刷して配れる形にできます。</li><li><a href="tool-checker.html">暮らしチェッカー</a>／<a href="tool-shindan.html">賛成理由診断</a>：読むだけでなく、自分の条件で確かめられます。</li></ul><p>読んでから広めたいときは <a href="ronten.html">論点マップ</a>、聞いて広めたいときは <a href="podcast.html">ポッドキャスト</a> と <a href="moshimoshi.html">もしもし、ぐるりん</a> もあわせてどうぞ。</p></section>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
@@ -444,6 +449,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.8：判定所に新しい主張を1件追加しました（全60件）。大阪市会議員の西のりひと氏がXで述べた「本当の目的は大阪市廃止で、副首都実現は手段にすぎない」という主張を、単発の投稿としてではなく、同じ型の主張が繰り返される「動機の決めつけ」として検証したものです。特別区が設置されれば大阪市という自治体がなくなることは事実として認めた上で、それは隠された目的ではなく公表された提案そのものであり、住民投票はその是非を有権者が直接判断する場であること、副首都の目的と指定の要件は副首都法の条文に定められていること、「本当の目的は別にある」という物差しはどちらの立場の主張にも使えてしまうため、動機の決めつけは制度の判定にはならないことを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加し、Q&A第11問とも相互にリンクしています。解説動画は準備中です。</li>
                                                                                                 <li>2026年12月9日 ― v36.7：再設計の仕上げとして、全体目次を全ページ収載に改め、サイト内のリンクを全点検しました（リンク切れ0件）。検索まわりも整え、全文検索の索引を作り直し、sitemapには住民投票のページを再び収載しました（sitemapは検索エンジン向けの目次で、画面に表示されるものではありません）。ブログ・Q&Aなどの件数表記も実数に合わせています。これで今回の抜本的な見直し（全4段階）は完了です。</li>
@@ -539,7 +545,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.9</p>
+        <p class="version">バージョン v37.0</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2897,8 +2903,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=3690"></script>
-<script src="enhance.js?v=3690"></script>
+    <script src="seasonal.js?v=3700"></script>
+<script src="enhance.js?v=3700"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>

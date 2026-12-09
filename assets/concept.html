@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3690" />
+    <link rel="stylesheet" href="site.css?v=3700" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -773,6 +773,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
                                                                                                 <li>2026年12月10日 ― v36.8：判定所に新しい主張を1件追加しました（全60件）。大阪市会議員の西のりひと氏がXで述べた「本当の目的は大阪市廃止で、副首都実現は手段にすぎない」という主張を、単発の投稿としてではなく、同じ型の主張が繰り返される「動機の決めつけ」として検証したものです。特別区が設置されれば大阪市という自治体がなくなることは事実として認めた上で、それは隠された目的ではなく公表された提案そのものであり、住民投票はその是非を有権者が直接判断する場であること、副首都の目的と指定の要件は副首都法の条文に定められていること、「本当の目的は別にある」という物差しはどちらの立場の主張にも使えてしまうため、動機の決めつけは制度の判定にはならないことを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加し、Q&A第11問とも相互にリンクしています。解説動画は準備中です。</li>
                                                                                                 <li>2026年12月9日 ― v36.7：再設計の仕上げとして、全体目次を全ページ収載に改め、サイト内のリンクを全点検しました（リンク切れ0件）。検索まわりも整え、全文検索の索引を作り直し、sitemapには住民投票のページを再び収載しました（sitemapは検索エンジン向けの目次で、画面に表示されるものではありません）。ブログ・Q&Aなどの件数表記も実数に合わせています。これで今回の抜本的な見直し（全4段階）は完了です。</li>
@@ -868,7 +869,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.9</p>
+        <p class="version">バージョン v37.0</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2220,8 +2221,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3690"></script>
-<script src="enhance.js?v=3690"></script>
+<script src="seasonal.js?v=3700"></script>
+<script src="enhance.js?v=3700"></script>
 
 <script>
 /* 特別区ごとの詳細（v10.79で応援ツールから移設）：カード描画に必要な共通部品 */
