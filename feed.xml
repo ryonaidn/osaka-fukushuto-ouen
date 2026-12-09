@@ -5,12 +5,12 @@
     <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
     <description>大阪副首都構想（大阪都構想）を応援する非公式サイトの更新情報です。新しい記事・解説動画・マンガの追加などをお知らせします。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 09 Dec 2026 20:56:50 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 21:09:06 +0900</lastBuildDate>
     <atom:link href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>検索流入を強化しました（項目34）。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>検索流入を強化しました（項目34）。想定クエリ（「大阪 副首都」「都構想 わかりやすく」「副首都構想 メリット」「住民投票 大阪 2027」）に合わせて、構想解説ページとビジョンのページのタイトル・メタ説明を見直し、Q&amp;A・ブログ・ラジオのタイトル件数を実数（109項目・179記事・127本）に直しました。あわせて、Q&amp;A全109項目・判定所全59件・ブログ全179記事など個別ページ925件を sitemap.xml に収載し、各個別ページの canonical をそのページ自身のURLにそろえて、検索から個別ページへ直接入れるようにしました（sitemap は全1,012件）。</description>
+      <description>検索流入を強化しました（項目34）。想定クエリ（「大阪 副首都」「都構想 わかりやすく」「副首都構想 メリット」「住民投票 大阪 2027」）に合わせて、構想解説ページとビジョンのページのタイトル・メタ説明を見直し、Q&amp;A・ブログ・ラジオのタイトル件数を実数（109項目・179記事・127本）に直しました。あわせて、Q&amp;A全109項目・判定所全59件・ブログ全179記事・用語集40語・24区・ポッドキャスト15回ぶんの個別ページ（記事ページのURL）を sitemap.xml に収載し（全513件）、不足していたQ&amp;A第109項目の個別ページも新設して、検索から個別ページへ直接入れるようにしました。</description>
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
       <guid isPermaLink="false">fukushuto-update-20261209-v36.0-0</guid>
     </item>
