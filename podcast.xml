@@ -5,10 +5,12 @@
     <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast.html</link>
     <atom:link href="https://ryonaidn.github.io/osaka-fukushuto-ouen/podcast.xml" rel="self" type="application/rss+xml"/>
     <language>ja</language>
+    <managingEditor>ryo-muse-4930@muse.ai</managingEditor>
     <description>大阪副首都構想を応援する非公式サイトのポッドキャストです。制度の仕組み・お金と財政・暮らしとサービス・人と組織・投票と決め方・まちの将来について、ミューとハルの2人の掛け合いでやさしく解説します。大阪維新の会の公式サイトではありません。</description>
     <itunes:author>大阪副首都構想 応援サイト（非公式）</itunes:author>
     <itunes:owner>
       <itunes:name>大阪副首都構想 応援サイト（非公式）</itunes:name>
+      <itunes:email>ryo-muse-4930@muse.ai</itunes:email>
     </itunes:owner>
     <itunes:image href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-cover.jpg"/>
     <image>
