@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3330" />
+    <link rel="stylesheet" href="site.css?v=3340" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -476,6 +476,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v33.4：姉妹サイト「おおさか未来ごよみ」の雰囲気を、兄サイトの紙色＋深緑のまま、控えめに取り入れました。①トップページ「今日の大阪」の冒頭に、日めくりの「きょうのごよみ」カードを追加しました（日付と二十四節気は端末の時計で計算し、節気には「目安」、住民投票の日付には「予定」のタグを付けています。毎日のごよみは姉妹サイトへのリンクから開けます）。②トップページの主要な見出し6件に、英字の小ラベル（TODAY／SUMMARYなど）を添えました。③状態タグ（予定／目安）を丸いピル型の表示にそろえました。パステル配色や丸ゴシックなど、世界観が混ざる要素は入れていません。</li>
                                                                                                 <li>2026年12月9日 ― v33.3：新ページ「パブリックコメントの歴史」を追加しました。副首都構想と特別区について行政が行ってきた意見公募を、大阪府・大阪市・総務省の公式資料で確認できた範囲で時系列にまとめました。2016〜2017年の意見募集・説明会（延べ2,328件）、2017年の副首都ビジョンへの意見募集（延べ65件）、2020年の特別区制度（案）への意見募集（受付888件・意見総数2,376件）、2023年の副首都ビジョン改定版への意見募集（34件）の4回を、実施主体・期間・件数・結果の公表つきで載せています。全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.2：新ページ「大阪サウンドマップ」を追加しました。大阪城公園、大阪メトロの車内、JR大阪環状線103系など、実在の場所で録音されCC0で公開されている実録音5件を、場所・音の説明・出典とライセンスを明記して聞けるようにしました。音は自動再生せず、同時に鳴るのは1つだけです。全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.1：特集ページ「タイムトラベル通信」を新設し、第1号を発行しました。過去の記事は、2015年・2020年の住民投票の結果など出典のある事実と写真だけで構成し、未来の記事は協定書案など公式に示されている計画の範囲に留め、想像で描く図には「イメージ図」と明記して区別しています。メール配信は行わず、ページのみの発行です。全体目次と年表ページからも読めるようにしました。</li>
@@ -1199,7 +1200,7 @@
             <li>大阪さんぽ動画（第8回）で使った写真「でんでんタウン」― 撮影：Clemens Vasters／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v33.3</p>
+        <p class="version">バージョン v33.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2640,9 +2641,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=3330"></script>
-<script src="enhance.js?v=3330"></script>
-<script src="gururin-room.js?v=3330"></script>
+<script src="seasonal.js?v=3340"></script>
+<script src="enhance.js?v=3340"></script>
+<script src="gururin-room.js?v=3340"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>

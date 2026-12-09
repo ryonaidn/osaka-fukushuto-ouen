@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3330" />
+    <link rel="stylesheet" href="assets/site.css?v=3340" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -222,7 +222,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3330';
+          s.src = 'assets/search-index-full.js?v=3340';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -791,7 +791,7 @@
 
 
 <section class="top-find reveal" id="top-find" aria-label="探す・入口">
-        <h2>探す・入口 ― 知りたいことへ、すぐ行けます</h2>
+        <h2>探す・入口 ― 知りたいことへ、すぐ行けます<span class="sec-en" aria-hidden="true">FIND</span></h2>
         <p class="top-find-lead">4つの入口から選んでください。言葉で探すときは、ページ先頭の検索窓からどうぞ。全ページの一覧は<a href="assets/contents.html">全体目次</a>にあります。</p>
         <a class="doubt-band" href="assets/taian.html">
           <span class="doubt-band-main">❓ 疑問がある方はこちら</span>
@@ -838,8 +838,55 @@
       </section>
 
 <section class="today-osaka reveal" id="today-osaka">
+        <!-- きょうのごよみ（v33.4・姉妹サイト「おおさか未来ごよみ」の日めくり要素を取り込み）：日付と二十四節気は端末の時計で計算します -->
+        <div class="goyomi-card" id="goyomi-card">
+          <div class="goyomi-date-row">
+            <span class="goyomi-dnum" data-goyomi-day>―</span>
+            <span class="goyomi-date" data-goyomi-date>きょうのごよみ</span>
+            <span class="goyomi-chip" data-goyomi-sekki>節気</span>
+            <span class="tag-pill tag-yotei">目安</span>
+          </div>
+          <p class="goyomi-line" data-goyomi-note>暦の上では、季節が移ろうころです。</p>
+          <p class="goyomi-sub">住民投票（2027年4月11日（予定））まで、あと<span data-goyomi-count>―</span>日。<span class="tag-pill tag-yotei">予定</span> 毎日のごよみは、姉妹サイト「<a href="https://ryonaidn.github.io/osaka-mirai-goyomi/koyomi/" target="_blank" rel="noopener">おおさか未来ごよみ</a>」で開けます。</p>
+        </div>
+        <script>
+        (function () {
+          var SEKKI = [
+            [1, 5, '小寒', '寒さがもっとも厳しくなるころ。'], [1, 20, '大寒', '一年でいちばん冷える時期。'],
+            [2, 4, '立春', '暦の上では、春のはじまり。'], [2, 19, '雨水', '雪が雨にかわり、氷がとけはじめるころ。'],
+            [3, 5, '啓蟄', '冬ごもりの虫が、土から出てくるころ。'], [3, 20, '春分', '昼と夜の長さが、ほぼ同じになるころ。'],
+            [4, 4, '清明', '空気が澄んで、草木が芽吹くころ。'], [4, 20, '穀雨', '穀物を育てる雨が降るころ。'],
+            [5, 5, '立夏', '夏のはじまり。風が青くなるころ。'], [5, 21, '小満', '草木がぐんぐん育つころ。'],
+            [6, 5, '芒種', '稲や麦を植える、忙しいころ。'], [6, 21, '夏至', '一年で昼がもっとも長い日。'],
+            [7, 7, '小暑', '梅雨が明けて、暑さが増すころ。'], [7, 23, '大暑', '一年でいちばん暑いころ。'],
+            [8, 7, '立秋', '暦の上では、秋のはじまり。'], [8, 23, '処暑', '暑さがやわらぐころ。'],
+            [9, 7, '白露', '草の葉に、朝露が宿るころ。'], [9, 23, '秋分', '昼と夜の長さが、ほぼ同じになるころ。'],
+            [10, 8, '寒露', '露が冷たくなり、秋が深まるころ。'], [10, 23, '霜降', '霜が降りはじめるころ。'],
+            [11, 7, '立冬', '冬のはじまり。木枯らしのころ。'], [11, 22, '小雪', '小さな雪がちらつくころ。'],
+            [12, 7, '大雪', '雪が本格的に降りはじめるころ。'], [12, 22, '冬至', '一年で昼がもっとも短い日。かぼちゃとゆず湯。']
+          ];
+          var WEEK = ['日', '月', '火', '水', '木', '金', '土'];
+          var now = new Date();
+          var y = now.getFullYear(), mo = now.getMonth() + 1, d = now.getDate();
+          var cur = SEKKI[SEKKI.length - 1];
+          for (var i = 0; i < SEKKI.length; i++) {
+            if (mo > SEKKI[i][0] || (mo === SEKKI[i][0] && d >= SEKKI[i][1])) cur = SEKKI[i];
+          }
+          var q = function (s) { return document.querySelector(s); };
+          var el;
+          if ((el = q('[data-goyomi-day]'))) el.textContent = String(d);
+          if ((el = q('[data-goyomi-date]'))) el.textContent = y + '年' + mo + '月' + d + '日（' + WEEK[now.getDay()] + '）';
+          if ((el = q('[data-goyomi-sekki]'))) el.textContent = cur[2];
+          if ((el = q('[data-goyomi-note]'))) el.textContent = cur[3];
+          if ((el = q('[data-goyomi-count]'))) {
+            var vote = new Date(2027, 3, 11);
+            var today0 = new Date(y, now.getMonth(), d);
+            el.textContent = String(Math.round((vote - today0) / 86400000));
+          }
+        })();
+        </script>
         <div class="today-head">
-          <h2>今日の大阪</h2>
+          <h2>今日の大阪<span class="sec-en" aria-hidden="true">TODAY</span></h2>
           <p class="today-date">2026年12月9日時点の最新情報と今後の予定を、1面風にまとめました</p>
         </div>
         <div class="today-grid">
@@ -866,7 +913,7 @@
         </div>
       </section>
 <div class="spotlight taian-callout reveal">
-        <h2>うそ？ほんと？判定所</h2>
+        <h2>うそ？ほんと？判定所<span class="sec-en" aria-hidden="true">CHECK</span></h2>
         <p>SNSなどで広まる主張を事実で判定する「主張から探す」と、「連携協約で十分」「道州制こそ本筋」などの対案を一次資料で確かめる「対案の穴」のページです。</p>
         <p style="margin-top: 12px;"><a class="btn btn-primary" href="assets/taian.html">うそ？ほんと？判定所を読む</a></p>
       </div>
@@ -888,7 +935,7 @@
         <p style="margin-top: 12px;"><a class="btn btn-primary" href="assets/taian.html#renkei-mondai">連携協約の問題点を、詳しく読む</a></p>
       </div>
 <div class="contrast-band reveal" id="hitokoto">
-        <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す</h2>
+        <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す<span class="sec-en" aria-hidden="true">IN ONE LINE</span></h2>
         <p class="role-line">入口その2 ― 「今」と「これから」の違いを、図で見る</p>
         <p>大阪副首都構想の中心は、この「今」と「これから」の違いです。</p>
         <div class="contrast-grid">
@@ -910,7 +957,7 @@
         </figure>
       </div>
 <div class="summary30 reveal" id="summary30">
-        <h2>30秒まとめ ― つまり、どういうこと？ <span class="new-badge">新着 11/29</span></h2>
+        <h2>30秒まとめ ― つまり、どういうこと？<span class="sec-en" aria-hidden="true">SUMMARY</span> <span class="new-badge">新着 11/29</span></h2>
         <p class="role-line">入口その3 ― 要点を文章で読む（この内容は、下の道具でカード画像にして共有もできます）</p>
         <ol class="summary30-list" id="summary30-list">
           <li>大阪市を、淀川・北・中央・天王寺の<strong class="hl-g">4つの特別区</strong>に作り替える提案です。</li>
@@ -998,7 +1045,7 @@
         <button type="button" id="acc-close-all">全部閉じる</button>
       </div>
 <div class="hub-strip reveal" id="hub">
-        <h2>最新情報を追うならここ</h2>
+        <h2>最新情報を追うならここ<span class="sec-en" aria-hidden="true">FOLLOW</span></h2>
         <p>構想に関する情報を集める場所です。一次情報は大阪府・大阪市の公式資料で確認できます。</p>
         <p class="note-small">各セクションは、見出しの下にある大きな「内容を開く」ボタンで開いて読めます。</p>
         <div class="hub-links">
@@ -1133,6 +1180,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v33.4：姉妹サイト「おおさか未来ごよみ」の雰囲気を、兄サイトの紙色＋深緑のまま、控えめに取り入れました。①トップページ「今日の大阪」の冒頭に、日めくりの「きょうのごよみ」カードを追加しました（日付と二十四節気は端末の時計で計算し、節気には「目安」、住民投票の日付には「予定」のタグを付けています。毎日のごよみは姉妹サイトへのリンクから開けます）。②トップページの主要な見出し6件に、英字の小ラベル（TODAY／SUMMARYなど）を添えました。③状態タグ（予定／目安）を丸いピル型の表示にそろえました。パステル配色や丸ゴシックなど、世界観が混ざる要素は入れていません。</li>
                                                                                                 <li>2026年12月9日 ― v33.3：新ページ「パブリックコメントの歴史」を追加しました。副首都構想と特別区について行政が行ってきた意見公募を、大阪府・大阪市・総務省の公式資料で確認できた範囲で時系列にまとめました。2016〜2017年の意見募集・説明会（延べ2,328件）、2017年の副首都ビジョンへの意見募集（延べ65件）、2020年の特別区制度（案）への意見募集（受付888件・意見総数2,376件）、2023年の副首都ビジョン改定版への意見募集（34件）の4回を、実施主体・期間・件数・結果の公表つきで載せています。全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.2：新ページ「大阪サウンドマップ」を追加しました。大阪城公園、大阪メトロの車内、JR大阪環状線103系など、実在の場所で録音されCC0で公開されている実録音5件を、場所・音の説明・出典とライセンスを明記して聞けるようにしました。音は自動再生せず、同時に鳴るのは1つだけです。全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.1：特集ページ「タイムトラベル通信」を新設し、第1号を発行しました。過去の記事は、2015年・2020年の住民投票の結果など出典のある事実と写真だけで構成し、未来の記事は協定書案など公式に示されている計画の範囲に留め、想像で描く図には「イメージ図」と明記して区別しています。メール配信は行わず、ページのみの発行です。全体目次と年表ページからも読めるようにしました。</li>
@@ -1621,7 +1669,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v33.3</p>
+        <p class="version">バージョン v33.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -3021,7 +3069,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3330"></script>
-<script src="assets/enhance.js?v=3330"></script>
+<script src="assets/seasonal.js?v=3340"></script>
+<script src="assets/enhance.js?v=3340"></script>
 </body>
 </html>

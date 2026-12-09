@@ -3854,3 +3854,17 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
   }
   body:not(.page-break) .sec-head h2::after { display: none; }
 }
+
+/* ===== v33.4 姉妹サイト「おおさか未来ごよみ」の雰囲気の取り込み（3点） ===== */
+/* 1) 日めくり「きょうのごよみ」カード：紙色＋深緑のまま、角丸と柔らかい影だけを借りる */
+.goyomi-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px;margin:0 0 16px;}
+.goyomi-date-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;}
+.goyomi-dnum{font-size:1.7rem;font-weight:800;line-height:1;color:var(--green-d);}
+.goyomi-date{font-weight:700;color:var(--ink);}
+.goyomi-chip{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--surface-2);color:var(--green-d);border:1px solid var(--line);}
+.goyomi-line{margin:8px 0 0;font-size:1.02rem;font-weight:700;line-height:1.7;color:var(--ink);}
+.goyomi-sub{margin:6px 0 0;font-size:.86rem;line-height:1.8;color:var(--ink-soft);}
+/* 3) 状態タグ（予定／目安）のピル：未来ごよみの tag-yotei 相当を深緑系で */
+.tag-pill{display:inline-block;padding:0 8px;border-radius:999px;font-size:.72rem;font-weight:700;vertical-align:2px;background:var(--surface-2);color:var(--green-d);border:1px solid var(--line);}
+/* 2) 見出しの英字小ラベル：未来ごよみの sec-en 相当 */
+.sec-en{display:inline-block;margin-left:.55em;font-size:.58em;font-weight:700;letter-spacing:.22em;color:var(--green-d);vertical-align:baseline;white-space:nowrap;}
