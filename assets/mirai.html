@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3890" />
+    <link rel="stylesheet" href="site.css?v=3900" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -550,7 +550,64 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
           </figure>
           <p class="merit-links">関連Q&amp;A：<a href="qa.html#qa-92">「バーチャル大阪都で十分では？」</a>／<a href="qa.html#qa-63">「職員が足りなくて、4区では仕事が回らないのでは？」</a></p>
         </article>
-      </section>
+      
+<div class="sub-block" id="generations">
+<div class="sec-head reveal">
+          <span class="sec-tag tag-green">世代別</span>
+          <h2>世代で見る、どう良くなる？</h2>
+          <p>3つのビジョンを、世代ごとに「どう良くなるか」でまとめました。タイトルを押すと開きます。</p>
+        </div>
+        <div class="gen-grid">
+          <div id="gen-1" class="gen-card reveal" style="border-top-color: var(--green);">
+            <h3>子ども・子育て世代</h3>
+            <ul>
+              <li><strong>最先端の学びの環境づくり</strong> ― 研究拠点と直結した教育環境で、次世代のリーダーを育てることを目指します</li>
+              <li><strong>子育て支援の継続と強化</strong> ― これまで築いてきた手厚いサポートを維持し、さらに拡充するとされています</li>
+              <li><strong>待機児童ゼロの継続</strong> ― すべての子どもが学びやすい環境づくりを進めます</li>
+              <li><strong>成長の果実を子育て支援へ</strong> ― 成長の成果は、特別区を通じて子育て支援などの住民サービスに還元される設計です</li>
+              <li><strong>大阪公立大学の学費支援</strong> ― 府立・市立の2大学を統合した公立大学で、入学金・授業料の無償化を推進しています</li>
+            </ul>
+          </div>
+          <div id="gen-2" class="gen-card reveal" style="border-top-color: var(--blue);">
+            <h3>現役・親世代</h3>
+            <ul>
+              <li><strong>未来産業の創出による雇用の広がり</strong> ― 大阪から世界へ挑戦する企業を支援し、新しい産業と雇用を生み出すことを目指します</li>
+              <li><strong>人・企業・投資の誘致</strong> ― 世界から人や企業、投資を呼び込み、まちに活気を生みます</li>
+              <li><strong>インフラ機能の強化</strong> ― 大規模なインフラ強化によって、新たな産業と雇用を生み出すとされています</li>
+              <li><strong>地域に応じた財源の還元</strong> ― 選挙で選ばれた区長が、地域のニーズに応じて財源を還元する仕組みです</li>
+              <li><strong>なにわ筋線などのインフラ整備</strong> ― 市域を越える事業を府が一元化して進め、通勤や移動の利便性を高めます</li>
+            </ul>
+          </div>
+          <div id="gen-3" class="gen-card reveal" style="border-top-color: var(--orange);">
+            <h3>高齢世代</h3>
+            <ul>
+              <li><strong>見守りネットワークの拡充</strong> ― 健康と暮らしに寄り添う体制を広げ、在宅医療・介護の充実を目指します</li>
+              <li><strong>誰一人取り残さない仕組み</strong> ― 身近な特別区が住民サービスに専念し、きめ細かい対応を目指す設計です</li>
+              <li><strong>強靭な防災拠点の整備</strong> ― 巨大災害への備えを整え、災害時も安心できる体制づくりを進めます</li>
+              <li><strong>窓口は今の区役所のまま</strong> ― 現在の24区は「地域自治区」として残るため（協定書案）、通い慣れた場所が変わりません</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media-figure reveal">
+          <img src="mimamori.jpg" alt="イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子" width="1920" height="1280" loading="lazy" />
+          <figcaption>イラスト：地域の見守り ― 在宅医療・介護の体制が、暮らしのすぐそばに<span class="illus-tag">イラスト</span></figcaption>
+        </figure>
+        <figure class="photo-banner reveal">
+          <img src="umekita-park.jpg" alt="青空の下、芝生と水盤が広がるうめきた公園（グラングリーン大阪）とグランフロント大阪方面のビル群" width="896" height="672" loading="lazy" />
+          <figcaption>
+            <strong>未来の大阪の風景 ― うめきた</strong>
+            グランフロント大阪に隣接する「うめきた公園」（グラングリーン大阪）。みどりと都心がつながる、新しい大阪の日常です。
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure reveal">
+          <img src="gif-sedai.gif" alt="図解アニメーション：子ども・子育て世代、現役・親世代、高齢世代それぞれの「良くなること」と、成長の果実が住民サービスへ返っていくことを示す図解" width="800" height="520" loading="lazy" />
+          <figcaption>図解：世代ごとに「良くなること」があります</figcaption>
+        </figure>
+
+        <div class="slot-grid video-embed" id="video-slot-gen"></div>
+</div>
+</section>
 <section id="vision">
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">VISION</span>
@@ -640,9 +697,9 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         </figure>
 
         <p class="merit-links">公式の説明もあわせてご覧ください。大阪市は公式ガイド「副首都ビジョンガイド ― 大阪は福の首都」を公開しています。公式ガイドが掲げる3つの柱は「経済成長」「首都機能のバックアップ」「行政・政治基盤の充実」で、副首都・大阪の実現は2050年代をゴールとしています。→ <a href="https://www.city.osaka.lg.jp/contents/wdu300/fukushuto_vision_guide/" target="_blank" rel="noopener">大阪市公式「副首都ビジョンガイド ― 大阪は福の首都」</a></p>
-      </section>
-<section id="gallery">
-        <div class="sec-head reveal">
+      
+<div class="sub-block" id="gallery">
+<div class="sec-head reveal">
           <span class="sec-tag tag-cyan">GALLERY</span>
           <h2>未来の大阪ギャラリー</h2>
           <p>副首都・大阪が目指す風景を集めました。タイトルを押すと、その1点が開きます。</p>
@@ -668,63 +725,10 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         </div>
 
         <div class="slot-grid video-embed" id="video-slot-gallery"></div>
-      </section>
-<section id="generations">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">世代別</span>
-          <h2>世代で見る、どう良くなる？</h2>
-          <p>3つのビジョンを、世代ごとに「どう良くなるか」でまとめました。タイトルを押すと開きます。</p>
-        </div>
-        <div class="gen-grid">
-          <div id="gen-1" class="gen-card reveal" style="border-top-color: var(--green);">
-            <h3>子ども・子育て世代</h3>
-            <ul>
-              <li><strong>最先端の学びの環境づくり</strong> ― 研究拠点と直結した教育環境で、次世代のリーダーを育てることを目指します</li>
-              <li><strong>子育て支援の継続と強化</strong> ― これまで築いてきた手厚いサポートを維持し、さらに拡充するとされています</li>
-              <li><strong>待機児童ゼロの継続</strong> ― すべての子どもが学びやすい環境づくりを進めます</li>
-              <li><strong>成長の果実を子育て支援へ</strong> ― 成長の成果は、特別区を通じて子育て支援などの住民サービスに還元される設計です</li>
-              <li><strong>大阪公立大学の学費支援</strong> ― 府立・市立の2大学を統合した公立大学で、入学金・授業料の無償化を推進しています</li>
-            </ul>
-          </div>
-          <div id="gen-2" class="gen-card reveal" style="border-top-color: var(--blue);">
-            <h3>現役・親世代</h3>
-            <ul>
-              <li><strong>未来産業の創出による雇用の広がり</strong> ― 大阪から世界へ挑戦する企業を支援し、新しい産業と雇用を生み出すことを目指します</li>
-              <li><strong>人・企業・投資の誘致</strong> ― 世界から人や企業、投資を呼び込み、まちに活気を生みます</li>
-              <li><strong>インフラ機能の強化</strong> ― 大規模なインフラ強化によって、新たな産業と雇用を生み出すとされています</li>
-              <li><strong>地域に応じた財源の還元</strong> ― 選挙で選ばれた区長が、地域のニーズに応じて財源を還元する仕組みです</li>
-              <li><strong>なにわ筋線などのインフラ整備</strong> ― 市域を越える事業を府が一元化して進め、通勤や移動の利便性を高めます</li>
-            </ul>
-          </div>
-          <div id="gen-3" class="gen-card reveal" style="border-top-color: var(--orange);">
-            <h3>高齢世代</h3>
-            <ul>
-              <li><strong>見守りネットワークの拡充</strong> ― 健康と暮らしに寄り添う体制を広げ、在宅医療・介護の充実を目指します</li>
-              <li><strong>誰一人取り残さない仕組み</strong> ― 身近な特別区が住民サービスに専念し、きめ細かい対応を目指す設計です</li>
-              <li><strong>強靭な防災拠点の整備</strong> ― 巨大災害への備えを整え、災害時も安心できる体制づくりを進めます</li>
-              <li><strong>窓口は今の区役所のまま</strong> ― 現在の24区は「地域自治区」として残るため（協定書案）、通い慣れた場所が変わりません</li>
-            </ul>
-          </div>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="mimamori.jpg" alt="イラスト：和室のリビングでお茶を飲む高齢の夫婦と、見守りに訪れたケアスタッフ、若い家族が笑顔で過ごす様子" width="1920" height="1280" loading="lazy" />
-          <figcaption>イラスト：地域の見守り ― 在宅医療・介護の体制が、暮らしのすぐそばに<span class="illus-tag">イラスト</span></figcaption>
-        </figure>
-        <figure class="photo-banner reveal">
-          <img src="umekita-park.jpg" alt="青空の下、芝生と水盤が広がるうめきた公園（グラングリーン大阪）とグランフロント大阪方面のビル群" width="896" height="672" loading="lazy" />
-          <figcaption>
-            <strong>未来の大阪の風景 ― うめきた</strong>
-            グランフロント大阪に隣接する「うめきた公園」（グラングリーン大阪）。みどりと都心がつながる、新しい大阪の日常です。
-          </figcaption>
-        </figure>
+</div>
+</section>
 
-        <figure class="media-figure reveal">
-          <img src="gif-sedai.gif" alt="図解アニメーション：子ども・子育て世代、現役・親世代、高齢世代それぞれの「良くなること」と、成長の果実が住民サービスへ返っていくことを示す図解" width="800" height="520" loading="lazy" />
-          <figcaption>図解：世代ごとに「良くなること」があります</figcaption>
-        </figure>
 
-        <div class="slot-grid video-embed" id="video-slot-gen"></div>
-      </section>
 <section id="mirai-wards">
 <div class="sec-head reveal">
 <h2>4つの特別区 ― 人口と役割</h2>
@@ -853,6 +857,13 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <p>特別区設置の住民投票は2027年4月11日（予定）に行われ、可決された場合に2031年1月1日に特別区が設置されます。投票の仕組みは「<a href="vote.html">住民投票のページ</a>」、1日の暮らしの解説版は「<a href="ichinichi.html">特別区の1日</a>」にあります。</p>
 </div>
 </section>
+
+<div id="ichinichi-last">
+<div class="ms-note reveal">
+          <p><strong>おわりに ― この1日は、まだ未来の話です。</strong>描いた1日が実現するかどうかは、2027年4月11日（予定）の住民投票で決まります。暮らしの細部は準備期間に詰めていくものも多く、このページの「想像」と実際の制度が違うところが出てくるかもしれません。そのときは、このページも直していきます。</p>
+          <p><a class="btn btn-ghost" href="vote.html">住民投票のページへ →</a>　<a class="btn btn-ghost" href="michinori.html">2031年までの道のり（年表）へ →</a></p>
+        </div>
+</div>
 </div>
 
 <section class="section reveal" id="ichinichi-video">
@@ -863,12 +874,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         </video>
         <p style="margin-top:10px">動画の一覧は<a href="video.html#video-105">解説動画のページ（105本目）</a>から、音声だけなら<a href="video.html#radio">副首都ラジオ</a>でも聞けます。</p>
       </section>
-<section id="ichinichi-last">
-        <div class="ms-note reveal">
-          <p><strong>おわりに ― この1日は、まだ未来の話です。</strong>描いた1日が実現するかどうかは、2027年4月11日（予定）の住民投票で決まります。暮らしの細部は準備期間に詰めていくものも多く、このページの「想像」と実際の制度が違うところが出てくるかもしれません。そのときは、このページも直していきます。</p>
-          <p><a class="btn btn-ghost" href="vote.html">住民投票のページへ →</a>　<a class="btn btn-ghost" href="michinori.html">2031年までの道のり（年表）へ →</a></p>
-        </div>
-      </section>
+
 <section id="mirai-scenes">
 <div class="sec-head reveal">
 <h2>暮らしの場面 ― 副首都ではたらく、育てる</h2>
@@ -902,14 +908,213 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 </div>
 </section>
 
-<section id="mirai-horizon">
-<div class="sec-head reveal">
-<h2>その先の風景 ― 変わるのは、仕組みから</h2>
-</div>
-<p>このページで描いた未来の大阪は、空を飛ぶ車が行き交うような未来ではありません。窓口の場所も、通い慣れたまちも、毎日の暮らしの多くはそのままに、行政の単位と決める仕組みが変わっている。その地味な変化の積み重ねが、10年、20年先のまちの選択肢を広げていく――それが、都構想と副首都構想の重ね描く未来の形です。</p>
-<p>そして、この未来が実現するかどうかは、まず住民投票（2027年4月11日（予定））で決まります。想像のページを読み終えたら、制度の中身そのものも確かめてみてください。</p>
-</section>
 
+
+<section id="moshi">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">SPECIAL</span>
+          <h2>もし、維新がいなかったら ― 大阪の「もう一つの予想図」</h2>
+          <p>「もし橋下徹氏や大阪維新の会が登場していなかったら、大阪はどうなっていたか」を、公開されている事実と資料をもとに想像してみる読み物です。</p>
+        </div>
+
+        <div class="ms-alert reveal">
+          <p><strong>これは仮定のシナリオです。</strong> このページは、「もし橋下徹氏や大阪維新の会が登場していなかったら、大阪はどうなっていたか」を、公開されている事実と資料をもとに想像してみる読み物です。各項目で、<strong>「維新がいなかった場合」の想定</strong>と<strong>「今の大阪」の事実</strong>を並べています。想定はあくまで仮定であり、断定するものではありません。</p>
+        </div>
+
+        <figure class="ms-fig reveal">
+          <img src="moshi-yosou-zu.webp" alt="もし、維新がいなかったら ― 天王寺公園を舞台にした予想画像。左はリニューアル前の天王寺公園をもとにした「維新がいなかった場合の大阪」の想像イラスト、右は今の天王寺公園の入口エリア「てんしば」のイメージイラスト" width="1600" height="868" />
+          <figcaption>予想画像：左＝維新がいなかった場合の大阪の想像イラスト（舞台：天王寺公園）／右＝今の大阪のイメージイラスト（舞台：天王寺公園の入口エリア「てんしば」）。どちらも写真ではありません。左は想像図で、実際の姿ではありません。</figcaption>
+        </figure>
+
+        <div class="ms-note reveal">
+          <p><strong>予想画像の舞台についてのメモ（事実の根拠）：</strong>予想画像の舞台は天王寺公園に統一しました。左の想像図の根拠の一つが、実際の昔の天王寺公園の姿です。リニューアル前の天王寺公園では、園内の木々の間にブルーシートの仮住まいやバラック小屋が数多く点在していました（事実）。左のイラストは、この実情をもとに「リニューアルがなかった場合」の姿として描いたもので、仮住まいは見世物ではなく生活の場として淡々と描く方針にしています。右は、リニューアル後の現在の天王寺公園の入口エリア「てんしば」（芝生広場やカフェが並ぶエリア）のイメージです。</p>
+        </div>
+
+        <h3 id="moshi-about" style="margin-top:26px;">このページの読み方</h3>
+        <ul>
+          <li><strong>維新がいなかった場合（想定）</strong> … 改革前の状況がそのまま続いたと仮定した場合の姿です。実際に起きたことではありません。</li>
+          <li><strong>今の大阪（事実）</strong> … 公開資料で確認できる、現在の事実です。</li>
+          <li><strong>根拠メモ</strong> … 想定のもとになった「改革前の事実」です。出典はページ末尾にまとめています。</li>
+        </ul>
+        <p>なお、改革への評価は人によって分かれます。財政再建を評価する声もあれば、定数削減や無償化の仕組みに疑問を持つ声もあります。このページは一つの見方として読んでください。</p>
+
+        <h3 id="moshi-items" style="margin-top:26px;">7つの対比</h3>
+        <h3 style="margin-top:26px;">1. 借金返済の「貯金」は、どうなっていたか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>減債基金の穴は埋まらないまま。毎年の予算は「返済の貯金を取り崩す」運営から抜け出せず、新しい施策の財源は生まれなかったかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>減債基金の復元は2023年度に完了。復元に充てていた財源が、高校授業料の無償化などに回るようになりました。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>大阪府の減債基金は、太田房江知事の時代（2001〜2007年）に約5,200億円が取り崩され、大きな穴が空いていました。橋下知事以降、取り崩しを止めて毎年200億〜300億円規模の埋め戻しが続き、吉村知事が記者会見で「復元が無償化の財源の土台」と説明しています。</p>
+        <h3 style="margin-top:26px;">2. 大阪市の借金は、どれだけ残っていたか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>借金の削減ペースは緩やかなまま。5兆円を超える残高が高止まりし、返済と利払いに消える税金が、今より多かったかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>市債残高は2026年度末に2兆7,766億円の見込み。ピークから約半分（49.7％減）になりました（大阪市）。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>大阪市の市債残高は2004年度にピークの5兆5,196億円。その後、事業の選択と集中を中心とする市政改革が続けられました（借金削減の流れ自体は維新以前の市政改革から始まっています）。</p>
+        <h3 style="margin-top:26px;">3. 地下鉄は、まだ「市営」だったか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>民営化の議論は止まったまま、地下鉄とバスは市営のまま。駅の商業開発や新しいサービスは、公営の枠の中では今ほど進まなかったかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>2018年4月、全国で初めて公営地下鉄が民営化され、「Osaka Metro」と「大阪シティバス」が発足しました。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>民営化の議論は2000年代半ばに始まったものの平松市長時代に沈静化し、橋下市長時代には廃止議案が2度否決されました。実現したのは吉村市長時代の2017年3月です。なお市営地下鉄は民営化前から黒字経営で、民営化は「赤字の処理」ではなく経営の形を変える改革でした。</p>
+        <h3 style="margin-top:26px;">4. 高校の授業料は、家計次第のままだったか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>府独自の上乗せ支援は生まれず、授業料の支援は国の制度の範囲内にとどまっていたかもしれません。「行きたい学校」を家計の事情で諦める家庭は、今より多かった可能性があります。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>大阪府は2010年度に全国初の私立高校授業料無償化を開始。2024年度から所得制限の撤廃が段階的に始まり、2026年度に公立・私立とも完全無償化が実現します。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>制度は橋下知事時代に、国の就学支援金への上乗せとして始まりました（当初は年収350万円未満の世帯が対象）。無償化の仕組みについては、私立学校側から負担のあり方への懸念も出ており、評価は分かれるところです。</p>
+        <h3 style="margin-top:26px;">5. 給食費は、払い続けていたか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>給食費は保護者負担のまま。子育て世帯は、子ども1人につき年約5万円の負担を払い続けていたかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>大阪市の小中学校の給食費は2020年4月から無償化が始まり、2023年に政令指定都市で初めて「恒久的な無償化」の方針が決まりました。対象は約16万5,000人、1人あたり年4万5,000円〜5万円程度の負担減です。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>大阪市立中学校の全員喫食の給食は2014年に始まりました（導入決定には平松市長時代に予算が可決された経緯もあります）。無償化は当初コロナ対応の時限措置でしたが、恒久化に切り替わりました。</p>
+        <h3 style="margin-top:26px;">6. 議員は、もっと多かったか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>定数も報酬も据え置きのまま。議員にかかる経費は今より多く、知事の退職金も残っていたかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>大阪府議会の定数は109→79（約3割減）。大阪市議会も81→70への削減が決まりました。知事の退職金廃止や議員報酬のカットも行われています。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>「身を切る改革」として維新が主導した見直しです。一方で、定数を減らすことには「多様な声が届きにくくなる」という指摘もあり、効率と代表性の兼ね合いが論点になっています。</p>
+        <h3 style="margin-top:26px;">7. 府と市は、まだ「別々」だったか</h3>
+        <div class="ms-compare">
+          <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>府と市の協議は止まったまま。2つの公立大学は別々のままで、同じような施設や窓口が市内に重なって残り、重なりのコストは続いていたかもしれません。</p></div>
+          <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>2011年に大阪府市統合本部が設置され、府立大学と市立大学は2022年に「大阪公立大学」として統合（公立大学で最大規模）。研究所や信用保証協会などの統合も進み、府市は二重行政の解消などによる財政効果を2012〜2020年度の累計で約1,994億円と試算しています。</p></div>
+        </div>
+        <p class="ms-konkyo"><strong>根拠メモ：</strong>大阪府の公式資料でも、2011年以前の府市の協議は大半の項目で「進展なし」と整理されています。府と市が別々に進めた大規模開発は「負の遺産」と呼ばれる債務処理問題も生みました（例：WTCの債務643億円）。財政効果の数字は府市の試算値です。</p>
+
+        <figure class="ms-fig reveal">
+          <img src="moshi-diagram.gif" alt="維新がいなかった場合（想定）と今の大阪を、借金・地下鉄・授業料・給食・議員・府市の一体化などの数字と事実で対比した図解" width="1200" height="860" loading="lazy" />
+          <figcaption>対比図：維新がいなかった場合（想定）と今の大阪を、数字と事実で並べた図解です。</figcaption>
+        </figure>
+
+        <h3 id="moshi-media" style="margin-top:26px;">動画とマンガでも</h3>
+        <div class="ms-media">
+          <a class="reveal" href="video.html#video-102"><strong>解説動画「もし、維新がいなかったら」</strong><span>この特集を動画でもまとめました（自作動画の102本目）。冒頭で「これは仮定のシナリオです」と明示しています。</span></a>
+          <a class="reveal" href="manga.html#manga-ep212"><strong>4コマ漫画 第212話「もし、維新がいなかったら？ 天王寺公園の巻」</strong><span>天王寺公園を舞台にした特集回です。ブルーシートの仮住まいがあった昔の公園と、今の「てんしば」を描きました。</span></a>
+          <a class="reveal" href="mirai.html#moshi2"><strong>第2弾「うめきた編」も公開しました</strong><span>舞台は大阪駅北側の貨物駅跡地「うめきた」。「事業は維新以前から始まっていた」という留保を明示しながら、更地の期間・駅と街のつながり・公園という使い方を対比します。テーマ別「地下鉄が民営化されなかったら」も収録。</span></a>
+        </div>
+
+        <h3 id="moshi-matome" style="margin-top:26px;">まとめ ― 「一続き」の先にある副首都へ</h3>
+        <p>並べてみると、今の大阪の姿は、決して当たり前ではなかったことが分かります。借金の穴を埋めること、市の借金を半分にすること、地下鉄の形を変えること、府と市を一体にすること。その積み重ねの先に、いま議論されている副首都構想があります。</p>
+        <p>もちろん、これは一つの仮定のシナリオです。別の前提を置けば、別の予想図も描けるでしょう。大切なのは、「今の姿は選ばれてきた結果だ」ということだと思います。</p>
+        <p>副首都構想もまた、これからの大阪を選ぶ議論です。この応援サイトでは、2027年4月11日（予定）の住民投票に向けて、仕組みと事実をできるだけ分かりやすく伝えていきます。</p>
+
+        <h3 id="moshi-sources" style="margin-top:26px;">出典</h3>
+        <ul class="ms-sources">
+          <li>大阪府「令和6年（2024年）2月14日 知事記者会見内容」 <a href="https://www.pref.osaka.lg.jp/o070050/koho/kaiken2/20240214.html" target="_blank" rel="noopener">https://www.pref.osaka.lg.jp/o070050/koho/kaiken2/20240214.html</a></li>
+          <li>大阪市「令和8年2月19日 大阪市長会見全文」 <a href="https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000673959.html" target="_blank" rel="noopener">https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000673959.html</a></li>
+          <li>大阪市「令和8年度（2026年度）当初予算」 <a href="https://www.city.osaka.lg.jp/zaisei/page/0000671888.html" target="_blank" rel="noopener">https://www.city.osaka.lg.jp/zaisei/page/0000671888.html</a></li>
+          <li>大阪府（副首都推進局）「特別区制度（いわゆる『大阪都構想』）の意義・効果」 <a href="https://www.pref.osaka.lg.jp/documents/13111/0915syusei01_kouhousiryou.pdf" target="_blank" rel="noopener">https://www.pref.osaka.lg.jp/documents/13111/0915syusei01_kouhousiryou.pdf</a></li>
+          <li>野村資本市場研究所「大阪市営地下鉄の株式会社化（民営化）と公営企業への示唆」 <a href="https://www.nicmr.com/nicmr/report/repo/2017/2017sum06web.pdf" target="_blank" rel="noopener">https://www.nicmr.com/nicmr/report/repo/2017/2017sum06web.pdf</a></li>
+          <li>中井歩「大阪維新の会と地方議会の議員定数削減」『京都産業大学世界問題研究所紀要』第40巻（2025年） <a href="https://ksu.repo.nii.ac.jp/record/2000346/files/BIWAKSU_40_129.pdf" target="_blank" rel="noopener">https://ksu.repo.nii.ac.jp/record/2000346/files/BIWAKSU_40_129.pdf</a></li>
+          <li>FNNプライムオンライン「吉村知事が公約に掲げた所得制限なき高校授業料の“完全”無償化」 <a href="https://www.fnn.jp/articles/-/584884" target="_blank" rel="noopener">https://www.fnn.jp/articles/-/584884</a></li>
+          <li>読売新聞「自公維の高校無償化協議、焦点は所得制限」 <a href="https://www.yomiuri.co.jp/politics/20250201-OYT1T50167/" target="_blank" rel="noopener">https://www.yomiuri.co.jp/politics/20250201-OYT1T50167/</a></li>
+          <li>朝日新聞「給食無償化、大阪市は来年度以降も」 <a href="https://www.asahi.com/articles/ASQBW67BYQBWOXIE022.html" target="_blank" rel="noopener">https://www.asahi.com/articles/ASQBW67BYQBWOXIE022.html</a></li>
+          <li>リセマム「大阪市立小中学校、給食を無償化…2020年度限り」 <a href="https://resemom.jp/article/2020/03/27/55533.html" target="_blank" rel="noopener">https://resemom.jp/article/2020/03/27/55533.html</a></li>
+        </ul>
+        </section>
+<section id="moshi2">
+  <div class="sec-head reveal">
+    <span class="sec-tag tag-green">SPECIAL</span>
+    <h2>もし、維新がいなかったら ― うめきた編（反実仮想シリーズ第2弾）</h2>
+    <p>第1弾（天王寺公園）に続く第2弾です。舞台は、大阪駅の北側に広がっていた梅田貨物駅の跡地「うめきた」。「もし改革の流れが止まっていたら、この場所はどうなっていたか」を、公開されている事実と資料をもとに想像してみる読み物です。</p>
+  </div>
+
+  <div class="ms-alert reveal">
+    <p><strong>これは仮定のシナリオです。</strong> このページは、「もし橋下徹氏や大阪維新の会が登場せず、改革の流れが止まっていたら、大阪はどうなっていたか」を想像してみる読み物です。各項目で、<strong>「維新がいなかった場合」の想定</strong>と<strong>「今の大阪」の事実</strong>を並べています。想定はあくまで仮定であり、断定するものではありません。第1弾はこちら：<a href="mirai.html#moshi">もし、維新がいなかったら ― 大阪の「もう一つの予想図」（天王寺公園編）</a></p>
+  </div>
+
+  <figure class="ms-fig reveal">
+    <img src="moshi2-yosou.jpg" alt="もし、維新がいなかったら（うめきた編）の予想画像。左はサッカースタジアムと大仏が建つ梅田の想像イラスト、右はうめきた公園の芝生とにぎわいのイメージイラスト" width="1600" height="868" />
+    <figcaption>予想画像：左＝維新がいなかった場合の梅田の想像イラスト（舞台：梅田貨物駅の跡地。サッカースタジアムと大仏は、下のメモにある実在の構想・提言をもとに描いたものです）／右＝今の大阪のイメージイラスト（舞台：うめきた公園）。どちらも写真ではありません。左は想像図で、実際の姿ではありません。</figcaption>
+  </figure>
+
+  <div class="ms-note reveal">
+    <p><strong>予想画像の舞台についてのメモ（事実の根拠）：</strong>予想画像の舞台は「うめきた」に統一しました。JR大阪駅の北側、約24ヘクタールの梅田貨物駅を中心とする一帯は「大阪最後の一等地」と呼ばれながら、貨物機能の移転先をめぐる調整に長い年月がかかりました（事実）。左のイラストは、この経緯をもとに「再開発の歩みが止まっていた場合」の姿として描いたものです。右は、2024年9月に先行まちびらきしたグラングリーン大阪の中心にある「うめきた公園」（約4.5ヘクタール）のイメージです。</p>
+    <p><strong>スタジアムと大仏の元ネタ（事実）：</strong>左のイラストに描いたサッカースタジアムと大仏には、どちらも実在の元ネタがあります。サッカースタジアムは、サッカーワールドカップ招致に向けて2010年に発足した誘致検討協議会（平松邦夫市長が会長）で検討された構想で、場所はまさにこの梅田北ヤード（うめきた）、常設約3万8千人・ワールドカップ時は最大8万人規模、土地購入と建設に約1,000億円の見通しでした。日本の招致が実らなかったことで、構想も消えました。大仏は、平松市長のブレーンを務めた内田樹氏が、梅田に大仏を立てて集客の核にするよう提言したことがある、という話が元ネタです。どちらも実現はしませんでしたが、「もし別の道を選んでいたら、この場所に建っていたかもしれないもの」として描きました。</p>
+  </div>
+
+  <h3 id="moshi2-about" style="margin-top:26px;">このページの読み方</h3>
+  <ul>
+    <li><strong>維新がいなかった場合（想定）</strong> … 改革前の状況や事業の停滞傾向がそのまま続いたと仮定した場合の姿です。実際に起きたことではありません。</li>
+    <li><strong>今の大阪（事実）</strong> … 公開資料で確認できる、現在の事実です。</li>
+    <li><strong>根拠メモ</strong> … 想定のもとになった「改革前の事実」です。出典はページ末尾にまとめています。</li>
+  </ul>
+  <p>なお、改革への評価は人によって分かれます。このページは一つの見方として読んでください。</p>
+
+  <h3 id="moshi2-items" style="margin-top:26px;">うめきた 3つの対比</h3>
+
+  <h3 style="margin-top:26px;">1. 更地の期間は、どれだけ続いていたか（事業の歩み）</h3>
+  <div class="ms-compare">
+    <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>2期区域の土地取得や方針づくりで府市一体の後押しが弱く、事業の決定や着工は遅れて、大阪駅前の「最後の一等地」はフェンスと更地の姿のまま2020年代を迎えていたかもしれません。</p></div>
+    <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>梅田貨物駅は2013年3月に営業を終え、跡地では2013年4月に1期「グランフロント大阪」が開業。2期「グラングリーン大阪」は2024年9月6日に先行まちびらきし、2027年春頃に公園全体の開園、2027年度に全体まちびらきが予定されています。</p></div>
+  </div>
+  <p class="ms-konkyo"><strong>根拠メモ：</strong>貨物機能の移転は、1999年の基本協定と2006年の関係5者による着手合意を経て進められ、移転先は吹田貨物ターミナル駅と百済貨物ターミナル駅になりました。1期の事業着手は2005年で、うめきたの再開発そのものは維新の前から始まっていた事業です（詳しくは下の「正直な留保」をご覧ください）。</p>
+
+  <h3 style="margin-top:26px;">2. 駅と街は、つながっていたか（南北の歩行者動線）</h3>
+  <div class="ms-compare">
+    <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>貨物線の地下化やデッキ整備のような、鉄道事業者・国・府市・民間事業者の利害を束ねる調整が遅れれば、駅の北と南は線路とフェンスで分かれた状態が長く続き、梅田の回遊性は今より低かったかもしれません。</p></div>
+    <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>東海道線支線（梅田貨物線）は2023年2月に地下へ切り替わり、同年3月に大阪駅（うめきたエリア）の地下ホームが開業しました。鉄道による地域分断の解消と踏切除去が図られ、グランフロント大阪とグラングリーン大阪を結ぶデッキなど、歩行者ネットワークの整備も進んでいます。</p></div>
+  </div>
+  <p class="ms-konkyo"><strong>根拠メモ：</strong>地下化と新駅は、JR西日本と大阪市などが進めた事業です。府市の改革だけで実現したものではありません。ここでは「関係者を束ねる調整が進む土壌があったかどうか」という仮定の置き方をしています。</p>
+
+  <h3 style="margin-top:26px;">3. 駅前の土地は、「公園」になっていたか</h3>
+  <div class="ms-compare">
+    <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>収益性の高いビル中心の計画に見直され、公園は小さな緑地程度にとどまっていたかもしれません。駅前の真ん中に、誰でも自由に入れる大きな芝生広場は生まれなかった可能性があります。</p></div>
+    <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>うめきた公園は約4.5ヘクタール（約45,000平方メートル）。ターミナル駅に直結する都市公園としては世界最大級とされ、芝生広場や大屋根のイベントスペースを中心に、連日にぎわっています。</p></div>
+  </div>
+  <p class="ms-konkyo"><strong>根拠メモ：</strong>2期区域の目標「『みどり』と『イノベーション』の融合拠点」は、2015年3月に国・大阪府・大阪市・関西経済界などが検討を重ねて策定した「うめきた2期区域まちづくりの方針」で定められました。公園の整備主体は大阪市とUR都市機構で、特定の誰かだけの成果ではありません。</p>
+
+  <figure class="ms-fig reveal">
+    <img src="diagram-umekita.gif" alt="維新がいなかった場合（想定）と今の大阪を、更地の期間・駅と街のつながり・公園という使い方の3点で対比した図解GIF" width="1200" height="900" loading="lazy" />
+    <figcaption>対比図：維新がいなかった場合（想定）と今の大阪を、3つの視点で並べた図解です（静止画版は <a href="diagram-umekita.png">diagram-umekita.png</a>）。</figcaption>
+  </figure>
+
+  <h3 id="moshi2-metro" style="margin-top:26px;">テーマ別 ― 地下鉄が民営化されなかったら</h3>
+  <p>場所の対比に加えて、第1弾でも扱った「地下鉄」を、テーマ別のブロックとしてもう一度だけ取り上げます。</p>
+
+  <h3 style="margin-top:26px;">4. 駅の開発やサービスは、誰がどう決めていたか</h3>
+  <div class="ms-compare">
+    <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>民営化の議論は止まったまま、地下鉄とバスは市営のまま。駅ナカの商業施設や不動産など「鉄道以外の稼ぐ力」を広げる経営は、公営の枠の中では進みにくかったかもしれません。</p></div>
+    <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>2018年4月1日、全国で初めて公営地下鉄が民営化され、「Osaka Metro」と「大阪シティバス」が発足しました。発足にあわせて、駅ナカ商業施設の拡大や非鉄道事業の展開が打ち出されています。</p></div>
+  </div>
+  <p class="ms-konkyo"><strong>根拠メモ：</strong>民営化の議論は2000年代半ばに始まったものの平松市長時代に沈静化し、橋下市長時代には廃止議案が2度否決されました。実現したのは吉村市長時代の2017年3月です。なお現在のOsaka Metroは大阪市の全額出資会社で、「完全な民間会社」ではありません。</p>
+
+  <h3 style="margin-top:26px;">5. 夢洲への延伸と、万博の輸送はどうなっていたか</h3>
+  <div class="ms-compare">
+    <div class="ms-card ms-assume reveal"><span class="ms-lab">維新がいなかった場合（想定）</span><p>地下鉄が市営のままだった場合でも、万博の開催が決まれば夢洲への延伸の必要性は生じたと考えられます。ただ、意思決定の進め方には違いが出て、開業の時期や駅の規模は今と違っていたかもしれません。</p></div>
+    <div class="ms-card ms-now reveal"><span class="ms-lab">今の大阪（事実）</span><p>Osaka Metro中央線はコスモスクエア駅から夢洲駅まで約3.2キロ延伸され、2025年1月19日に夢洲駅が開業しました。夢洲駅は万博会場に直接乗り入れる唯一の鉄道の終点となり、万博輸送の中心を担いました。</p></div>
+  </div>
+  <p class="ms-konkyo"><strong>根拠メモ：</strong>夢洲延伸は、大阪・関西万博という国家的な事業と一体のものです。民営化だけの成果とは言えません。ここでも「進め方に違いが出た可能性がある」という仮定にとどめています。</p>
+
+  <div class="ms-note reveal">
+    <p><strong>留保 ― 民営化前から黒字でした：</strong>市営地下鉄は民営化前から黒字経営で、2003年度以降は経常黒字を計上し、2010年度には累積欠損金を解消していました。「赤字だから民営化した」という説明は誤りです。民営化は「赤字の処理」ではなく、黒字でも公営の制約があるという経営形態の問題として進められた改革でした。</p>
+  </div>
+
+  <h3 id="moshi2-ryuho" style="margin-top:26px;">正直な留保 ― このページの前提について</h3>
+  <div class="ms-alert reveal">
+    <p><strong>うめきたの再開発は維新の前から始まっていた事業です。</strong>貨物機能の移転合意は1999年・2006年、1期の事業着手は2005年のことで、グランフロント大阪の開業（2013年）も含め、うめきたは長い年月をかけて多くの関係者が進めてきた事業です。このページは「維新がうめきたを作った」と主張するものではなく、<strong>「改革の流れが止まっていたら」</strong>という仮定で描いています。府市が一体で国や事業者に働きかける場面が弱ければ、歩みは今よりゆっくりだったかもしれない――その可能性を、事実と並べて考えるための読み物です。</p>
+    <p>なお、改革への評価は人によって分かれます。再開発の進め方を評価する声もあれば、公園のあり方や開発の規模に疑問を持つ声もあります。このページは一つの見方として読んでください。</p>
+  </div>
+
+  <h3 id="moshi2-sources" style="margin-top:26px;">出典</h3>
+  <ul class="ms-sources">
+    <li>UR都市機構「うめきた2期区域の先行まちびらきについて」（2023年9月25日） <a href="https://www.ur-net.go.jp/produce/case/umekita/v8klms0000003ik5-att/umekita0925.pdf" target="_blank" rel="noopener">https://www.ur-net.go.jp/produce/case/umekita/v8klms0000003ik5-att/umekita0925.pdf</a></li>
+    <li>大阪市「うめきた2期区域において『（仮称）うめきた公園』の工事に本格着手します」 <a href="https://www.city.osaka.lg.jp/kensetsu/page/0000566794.html" target="_blank" rel="noopener">https://www.city.osaka.lg.jp/kensetsu/page/0000566794.html</a></li>
+    <li>大阪府「府政だよりNo.473（令和6年9月号）大阪駅北側にみどりあふれる新しいまちが誕生」 <a href="https://www.pref.osaka.lg.jp/j_fusei/2409/cts0101_473.html" target="_blank" rel="noopener">https://www.pref.osaka.lg.jp/j_fusei/2409/cts0101_473.html</a></li>
+    <li>大阪府・大阪市 大阪都市計画局「うめきた2期区域のまちづくり」（建設マネジメント技術2025年2月号） <a href="https://kenmane.kensetsu-plaza.com/bookpdf/324/fa_06.pdf" target="_blank" rel="noopener">https://kenmane.kensetsu-plaza.com/bookpdf/324/fa_06.pdf</a></li>
+    <li>UR都市機構 公式note「グラングリーン大阪『うめきた公園』｜世界最大級の駅直結公園の見どころと誕生までの軌跡」 <a href="https://note.ur-net.go.jp/n/n4a22d34d6b06?magazine_key=m3fba1c4f138b&gs=90e20a18f0d34b107e457ae97961064c" target="_blank" rel="noopener">https://note.ur-net.go.jp/n/n4a22d34d6b06</a></li>
+    <li>グラングリーン大阪開発事業者JV「『グラングリーン大阪』先行まちびらき日を2024年9月6日に決定！」（2024年2月26日） <a href="https://www.sekisuihouse.co.jp/company/topics/library/2024/20240226/20240226.pdf" target="_blank" rel="noopener">https://www.sekisuihouse.co.jp/company/topics/library/2024/20240226/20240226.pdf</a></li>
+    <li>グラングリーン大阪開発事業者JV「グラングリーン大阪 南館 3月21日グランドオープン」（2025年3月21日） <a href="https://www.takenaka.co.jp/news/2025/03/07/pdf/20250321_Release_grandgreenosaka.pdf" target="_blank" rel="noopener">https://www.takenaka.co.jp/news/2025/03/07/pdf/20250321_Release_grandgreenosaka.pdf</a></li>
+    <li>うめきた2期開発事業者JV「（仮称）うめきた2期地区開発事業 始動」（2020年3月25日） <a href="https://www.sekisuihouse.co.jp/library/company/topics/datail/__icsFiles/afieldfile/2020/03/30/20200325.pdf" target="_blank" rel="noopener">https://www.sekisuihouse.co.jp/library/company/topics/datail/__icsFiles/afieldfile/2020/03/30/20200325.pdf</a></li>
+    <li>大林組「うめきた（大阪駅北地区）先行開発区域プロジェクト 計画概要」 <a href="https://www.obayashi.co.jp/news/upload/img/110421umekita_bessi.pdf" target="_blank" rel="noopener">https://www.obayashi.co.jp/news/upload/img/110421umekita_bessi.pdf</a></li>
+    <li>野村資本市場研究所「大阪市営地下鉄の株式会社化（民営化）と公営企業への示唆」 <a href="https://www.nicmr.com/nicmr/report/repo/2017/2017sum06web.pdf" target="_blank" rel="noopener">https://www.nicmr.com/nicmr/report/repo/2017/2017sum06web.pdf</a></li>
+    <li>大阪市「都市交通局所管の外郭団体」 <a href="https://www.city.osaka.lg.jp/toshikotsu/page/0000499957.html" target="_blank" rel="noopener">https://www.city.osaka.lg.jp/toshikotsu/page/0000499957.html</a></li>
+    <li>Osaka Metro「Osaka Metro 中央線延伸部（コスモスクエア駅から夢洲駅間）が2025年1月19日（日曜日）に開業します」（2024年9月5日） <a href="https://subway.osakametro.co.jp/news/news_release/20240905_chuo_line_enshin.php" target="_blank" rel="noopener">https://subway.osakametro.co.jp/news/news_release/20240905_chuo_line_enshin.php</a></li>
+    <li>時事通信（Manila STV転載）「Osaka Metro launched to take over municipal subway operations」（2018年4月1日） <a href="https://manila-stv.ph/japan_news/osaka-metro-launched-to-take-over-municipal-subway-operations.html" target="_blank" rel="noopener">https://manila-stv.ph/japan_news/osaka-metro-launched-to-take-over-municipal-subway-operations.html</a></li>
+    <li>朝日新聞「大阪・関西万博の玄関口『夢洲駅』開業、一番列車が出発」（2025年1月19日） <a href="https://www.asahi.com/articles/AST1L7XH6T1LPTIL00YM.html?iref=expo2025-chronology" target="_blank" rel="noopener">https://www.asahi.com/articles/AST1L7XH6T1LPTIL00YM.html</a></li>
+  </ul>
+</section>
 <section id="mirai-related">
 <div class="sec-head reveal">
 <h2>関連ページ</h2>
@@ -923,6 +1128,14 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
  <li><a href="vote.html">住民投票のページ</a> ― この未来が実現するかどうかを決める投票の案内です。</li>
 </ul>
 <p class="mr-note-src">※ このページは想像の未来像です。日付・数字は2026年12月10日時点で確認できる公式の情報（副首都法・特別区設置協定書案・大阪府と大阪市の財政試算など）に基づき、住民投票の日は「2027年4月11日（予定）」で、正式な日程は今後の手続きで決まります。財政試算の数字は前提によって変わる試算です。出典は各場面の「制度のポイント」と「<a href="shiryo.html">資料室</a>」にまとめています。</p>
+
+<div class="sub-block" id="mirai-horizon">
+<div class="sec-head reveal">
+<h2>その先の風景 ― 変わるのは、仕組みから</h2>
+</div>
+<p>このページで描いた未来の大阪は、空を飛ぶ車が行き交うような未来ではありません。窓口の場所も、通い慣れたまちも、毎日の暮らしの多くはそのままに、行政の単位と決める仕組みが変わっている。その地味な変化の積み重ねが、10年、20年先のまちの選択肢を広げていく――それが、都構想と副首都構想の重ね描く未来の形です。</p>
+<p>そして、この未来が実現するかどうかは、まず住民投票（2027年4月11日（予定））で決まります。想像のページを読み終えたら、制度の中身そのものも確かめてみてください。</p>
+</div>
 </section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="michinori.html">2031年までの道のり</a></li><li><a href="mayoi.html#kawaranai">変わらないこと</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
@@ -938,6 +1151,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
                                                                                                 <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
@@ -1050,7 +1264,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v38.9</p>
+        <p class="version">バージョン v39.0</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2328,7 +2542,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=3890"></script>
-<script src="enhance.js?v=3890"></script>
+<script src="seasonal.js?v=3900"></script>
+<script src="enhance.js?v=3900"></script>
 </body>
 </html>
