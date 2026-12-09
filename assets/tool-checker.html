@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3390" />
+    <link rel="stylesheet" href="site.css?v=3400" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -198,6 +198,7 @@
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
         <a href="#tool-top">生活影響シミュレーター</a>
+        <a href="#tool-address">住所変換ツール</a>
         <a href="tool.html">応援ツールの一覧へ</a>
       </div>
     </nav>
@@ -207,13 +208,16 @@
 .sim-theme h4 { margin: 0 0 8px; font-size: 1.02rem; }
 .sim-theme p { margin: 6px 0; }
 .sim-links { font-size: .9rem; }
+.addr-line { font-size: 1.12rem; line-height: 1.7; word-break: break-all; }
+.addr-after { font-size: 1.3rem; font-weight: 700; }
+.addr-rule { border: 1px solid var(--line); border-radius: 14px 4px 14px 4px; padding: 10px 14px; margin: 10px 0; background: var(--surface); text-align: left; }
 </style>
 <main class="wrap">
 <section id="tool-top">
         <div class="sec-head reveal">
           <span class="sec-tag tag-blue">SUPPORT</span>
           <h2>生活影響シミュレーター</h2>
-          <p>あなたの区・年齢層・関心のあるテーマを選ぶと、暮らしへの影響を「現在の仕組み」「特別区になった場合」「注意点・まだ決まっていないこと」に整理して表示します。投票できるかのチェックも、このページでできます。（この道具は、暮らしチェッカーと「あなたの区はどうなる？」の内容を合わせて格上げしたものです）</p>
+          <p>あなたの区・年齢層・関心のあるテーマを選ぶと、暮らしへの影響を「現在の仕組み」「特別区になった場合」「注意点・まだ決まっていないこと」に整理して表示します。投票できるかのチェックも、このページでできます。特別区になった後の住所の書き方を試せる「住所変換ツール」も、このページの下の方にあります。（この道具は、暮らしチェッカーと「あなたの区はどうなる？」の内容を合わせて格上げしたものです）</p>
         </div>
 <div class="tool-block reveal" id="tool-checker">
           <h3>生活影響シミュレーター <span class="new-badge">格上げ 12/8</span></h3>
@@ -273,6 +277,29 @@
           <div class="checker-result" id="vote-result" aria-live="polite"></div>
           <p class="note-small">※ これは目安の確認です。実際に投票できるかどうかは、選挙人名簿への登録で確定します。</p>
         </div>
+<div class="tool-block reveal" id="tool-address">
+          <h3>住所変換ツール <span class="new-badge">新 12/9</span></h3>
+          <p>今の行政区と町名を選ぶ／入れると、特別区設置後の住所の書き方に変換して表示します。原則は「特別区名＋今の行政区名（「区」を除いた部分）＋町名」で、今の区名が住所の中に残ります。変換のルールと例外は、Q&amp;A「住所が変わってしまうのでは？」（qa-8）と区データ（ward-data.js）の表記にそろえています。</p>
+          <p class="tool-howto">使い方：①今の行政区を選ぶ　②町名を入れる（区を選ぶと、その区の代表的な町名が入ります。書き換えてもかまいません）　③丁目・番地などは任意です　④変換後の住所がその場で表示されます</p>
+          <div class="form-row">
+            <label>今の行政区
+              <select id="addr-ward"></select>
+            </label>
+            <label>町名（自由入力）
+              <input type="text" id="addr-town" autocomplete="off" />
+            </label>
+            <label>丁目・番地など（任意）
+              <input type="text" id="addr-rest" placeholder="例：1丁目3番20号" autocomplete="off" />
+            </label>
+          </div>
+          <div class="checker-result" id="addr-result" aria-live="polite"></div>
+          <div class="tool-actions">
+            <button type="button" class="share-btn copy share-copy" id="addr-copy"><span>変換後の住所をコピー</span></button>
+          </div>
+          <p class="share-status" id="addr-status" aria-live="polite"></p>
+          <p class="note-small">※ これは<strong>現在の協定書案に基づく表記</strong>です。確定した制度の表記ではありません。正式な住所表記は、今後の手続き（住民の意見を聞く手続きを含みます）の中で決まります。町名は自由入力で、実在する町名かどうかのチェックはしません。入力した町名・番地は外部へ送信されず、この端末の中だけで変換します。</p>
+          <p class="sim-links">くわしく：<a href="qa-article.html?no=8">Q&amp;A「住所が変わってしまうのでは？ 引っ越しが必要になるの？」</a>／<a href="qa-article.html?no=28">Q&amp;A「町名は誰がどうやって決めるの？」</a>／<a href="myward.html">あなたの区はどうなる？（未来カルテ・24区マップ）</a></p>
+        </div>
         <div class="hub-links" style="margin-top: 18px;">
           <a class="hub-link" href="myward.html"><strong>あなたの区はどうなる？ ― 未来カルテと24区マップ</strong><span>区ごとの本庁舎・住所の変わり方と、地図から選べる24区マップはこちらです。</span></a>
           <a class="hub-link" href="tool.html"><strong>応援ツールの一覧へもどる</strong><span>ほかの道具は、こちらから選べます。</span></a>
@@ -291,6 +318,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.0：暮らしチェッカー（tool-checker）に「住所変換ツール」を追加しました。今の行政区を選んで町名を入れると、特別区設置後の住所の書き方にその場で変換して表示します。原則は「特別区名＋今の行政区名（「区」を除いた部分）＋町名」で、変換ルールと例外（特別区名と行政区名が同じ区、「淀川」の漢字が続く西淀川区・東淀川区、方位と混同されやすい西区では行政区名を入れない）は、Q&amp;A「住所が変わってしまうのでは？」（qa-8）と区データ（ward-data.js）の表記にそろえ、全24区で既存の表記例と一致することを確認しました。表示には「現在の協定書案に基づく表記です。正式な住所表記は今後の手続きで決まります」と明記し、町名は自由入力（実在チェックはしません）であることも添えています。Q&amp;A qa-8 の本文と応援ツール一覧からも、この道具へ進めるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.9：印刷物にポスター4点（F〜I）を追加し、全9点にしました。F「住民投票は、2027年4月11日（予定）」（両議会→住民投票→可決なら2031年1月1日設置の道のり付き）／G「4つの特別区 ― 淀川・北・中央・天王寺」（人口・議員定数は協定書案の検証済みの数字）／H「ぐるりんと一緒に、考えよう」（当サイトのマスコット主役の親しみ版）／I「数字で見る、大阪副首都構想」（財政調整75.1％・初期費用624億円など、サイト掲載済みの出典つき数字）。いずれもA4判PDF・画像で、ポスター内にも「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています（保管庫の印刷物の置き場と、印刷用チラシのページで見られます）。</li>
                                                                                                 <li>2026年12月9日 ― v33.8：印刷物に「副首都新聞 第1号」（A4判PDF・全2ページ）を追加しました。サイトの要点を新聞風にまとめた、紙で渡せるミニ新聞です。トップ記事（ロードマップ：2027年2月 両議会 → 住民投票 2027年4月11日（予定） → 可決なら2031年1月1日 設置）／4特別区ひと目表（人口・議員定数）／数字コーナー（財政調整75.1％・初期費用624億円など、サイト掲載済みの検証済みの数字を出典つきで）／Q&amp;A 3問／ぐるりんのコーナー／サイトのQRコードを収録し、「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています。スマホが苦手なご家族などへ印刷して渡せます（保管庫の印刷物の置き場からダウンロードできます）。</li>
                                                                                                 <li>2026年12月9日 ― v33.7：資料室の全67件に「要点まとめ」を付けました。各資料のカードに「この資料は」（何を決めた／示した資料か1行）と「要点」（数字・日付は原文の表記のまま転記した箇条書き）を追加し、住民の暮らしに関わる点がある資料には「暮らしとの関係」も付けました。あわせて、資料室に「要点チェック」を設け、全67件の要点を種別（公式資料／議事録・発言／政党公表物）で絞り込みながら流し読みできるようにしました。議事録・発言の資料は、開催の概要と主な議題のレベルに留めています。要点のテキストは「ぐるりんに聞く」の端末内検索の対象にも加えたので、要点に書かれた言葉からでも公式資料を探せます。</li>
@@ -694,7 +722,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v33.9</p>
+        <p class="version">バージョン v34.0</p>
       </div>
     </footer>
 <script>
@@ -1874,6 +1902,106 @@ age.addEventListener('change', voteUpdate);
 })();
 
 </script>
+<script src="ward-data.js?v=3400"></script>
+<script>
+/* ---------- 住所変換ツール（項目18・v34.0） ----------
+   変換ルールは ward-data.js の addrAfter / addrNote（qa-8 の正本）を正とする。
+   原則：特別区名＋今の行政区名（「区」を除く）＋町名。
+   例外（行政区名を入れない）：特別区名と行政区名が同じ区（淀川区・北区・中央区・天王寺区）、
+   「淀川」の漢字が続く西淀川区・東淀川区、方位と混同されやすい西区。 */
+(function () {
+var wardSel = document.getElementById('addr-ward');
+var townIn = document.getElementById('addr-town');
+var restIn = document.getElementById('addr-rest');
+var result = document.getElementById('addr-result');
+if (!wardSel || !townIn || !result) return;
+var FALLBACK_SPECIAL = {'此花区':'淀川区','西淀川区':'淀川区','淀川区':'淀川区','東淀川区':'淀川区','北区':'北区','都島区':'北区','福島区':'北区','旭区':'北区','城東区':'北区','鶴見区':'北区','中央区':'中央区','西区':'中央区','港区':'中央区','大正区':'中央区','浪速区':'中央区','住之江区':'中央区','西成区':'中央区','天王寺区':'天王寺区','東成区':'天王寺区','生野区':'天王寺区','阿倍野区':'天王寺区','住吉区':'天王寺区','東住吉区':'天王寺区','平野区':'天王寺区'};
+var FALLBACK_EXCEPT = {'西淀川区':1,'淀川区':1,'東淀川区':1,'北区':1,'中央区':1,'西区':1,'天王寺区':1};
+var FALLBACK_TOWN = {'浪速区':'日本橋','北区':'中之島','淀川区':'十三東','中央区':'久太郎町','天王寺区':'真法院町'};
+var entries = [];
+if (window.WARD_DATA && window.WARD_DATA.length) {
+  window.WARD_DATA.forEach(function (w) {
+    var stem = w.name.replace(/区$/, '');
+    var included = w.addrAfter.indexOf(w.special + stem) === 0;
+    entries.push({ name: w.name, special: w.special, stem: stem, included: included, note: w.addrNote, town: w.town || '' });
+  });
+} else {
+  Object.keys(FALLBACK_SPECIAL).forEach(function (name) {
+    entries.push({ name: name, special: FALLBACK_SPECIAL[name], stem: name.replace(/区$/, ''), included: !FALLBACK_EXCEPT[name], note: '', town: FALLBACK_TOWN[name] || '' });
+  });
+}
+var byName = {};
+entries.forEach(function (e) { byName[e.name] = e; });
+entries.forEach(function (e) {
+  var o = document.createElement('option');
+  o.value = e.name; o.textContent = e.name + '（→ 特別区 ' + e.special + '）';
+  wardSel.appendChild(o);
+});
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+var lastAutoTown = '';
+function current() {
+  var e = byName[wardSel.value] || entries[0];
+  var town = townIn.value.replace(/\s+/g, '').trim();
+  var usedExample = false;
+  if (!town) { town = e.town || ''; usedExample = !!town; }
+  var rest = restIn ? restIn.value.replace(/\s+/g, '').trim() : '';
+  var before = '大阪市' + e.name + town + rest;
+  var after = e.special + (e.included ? e.stem : '') + town + rest;
+  return { e: e, town: town, rest: rest, before: before, after: after, usedExample: usedExample };
+}
+var addrText = '';
+function update() {
+  var c = current();
+  var e = c.e;
+  var rule = e.included
+    ? '原則どおり、特別区名「' + e.special + '」の後に、今の行政区名「' + e.stem + '」が続きます。'
+    : '例外として、行政区名「' + e.stem + '」は入りません。';
+  var html = '';
+  html += '<p class="addr-line">いま：<strong>' + esc(c.before) + '</strong></p>';
+  html += '<p class="addr-line">特別区になったら：<span class="addr-after">' + esc(c.after) + '</span></p>';
+  html += '<div class="addr-rule"><p><strong>変換のルール：</strong>' + esc(rule) + '</p>';
+  if (e.note) html += '<p>' + esc(e.note) + '</p>';
+  html += '<p>引っ越しは不要で、変わるのは住所の「表記」だけです。正式な住所は「大阪府」から書きます（例：大阪府' + esc(c.after) + '）。</p></div>';
+  if (c.usedExample) html += '<p>※ 町名を入れていないため、その区の代表的な町名「' + esc(c.town) + '」での例です。町名は自由に入れられます（実在チェックはしません）。</p>';
+  html += '<p>これは現在の協定書案に基づく表記で、正式な住所表記は今後の手続きで決まります。</p>';
+  result.innerHTML = html;
+  addrText = c.after;
+  var st = document.getElementById('addr-status');
+  if (st) st.textContent = '';
+}
+wardSel.addEventListener('change', function () {
+  var e = byName[wardSel.value];
+  if (e && (townIn.value.trim() === '' || townIn.value.trim() === lastAutoTown)) {
+    townIn.value = e.town || '';
+    lastAutoTown = townIn.value;
+  }
+  update();
+});
+townIn.addEventListener('input', update);
+if (restIn) restIn.addEventListener('input', update);
+var copyBtn = document.getElementById('addr-copy');
+if (copyBtn) copyBtn.addEventListener('click', function () {
+  var c = current();
+  var st = document.getElementById('addr-status');
+  function done() { if (st) st.textContent = '変換後の住所「' + c.after + '」をコピーしました。'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(c.after).then(done, function () { if (st) st.textContent = 'コピーできませんでした。表示された住所を長押し／選択してコピーしてください。'; });
+  } else if (st) { st.textContent = 'お使いの環境では自動コピーに対応していません。表示された住所を選択してコピーしてください。'; }
+});
+wardSel.value = byName['浪速区'] ? '浪速区' : entries[0].name;
+var de = byName[wardSel.value];
+townIn.value = de.town || '';
+lastAutoTown = townIn.value;
+update();
+window.__addrConvert = function (ward, town, rest) {
+  var e = byName[ward]; if (!e) return null;
+  town = (town || e.town || '').replace(/\s+/g, '').trim();
+  rest = (rest || '').replace(/\s+/g, '').trim();
+  return e.special + (e.included ? e.stem : '') + town + rest;
+};
+})();
+
+</script>
 <script>
 
       (function () {
@@ -2101,7 +2229,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3390"></script>
-<script src="enhance.js?v=3390"></script>
+<script src="seasonal.js?v=3400"></script>
+<script src="enhance.js?v=3400"></script>
 </body>
 </html>
