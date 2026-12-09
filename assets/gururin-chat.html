@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3340" />
+    <link rel="stylesheet" href="site.css?v=3350" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -79,14 +79,6 @@
 .gc-refs ul { margin: 0; padding-left: 1.1em;}
 .gc-refs li { margin: 2px 0;}
 .gc-refs a { font-weight: 600;}
-.ai-chat-frame { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card2); margin: 14px 0 6px; }
-      /* サイト内検索は副次ブロックとして控えめに（v32.1） */
-      #gururin-chat.gc-sub { margin-top: 36px; padding: 20px 16px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card2); }
-      #gururin-chat.gc-sub h2 { font-size: 1.18rem; }
-      #gururin-chat.gc-sub .sec-head p { font-size: .93rem; }
-      #gururin-chat.gc-sub .gc-log { background: var(--surface); margin-top: 12px; }
-      #gururin-chat.gc-sub .gc-theme { font-size: .95rem; margin-top: 12px; }
-      #gururin-chat.gc-sub .gc-chip { font-size: .86rem; padding: 5px 11px; }
     </style>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
 </head>
@@ -234,28 +226,17 @@
     <nav class="page-toc" aria-label="このページの内容">
       <div class="wrap">
         <span class="page-toc-title">このページの内容</span>
-        <a href="#ai-chat">AIチャットで聞く</a>
-        <a href="#gururin-chat">キーワードで探す（サイト内検索）</a>
+        <a href="#gururin-chat">ぐるりんに聞く</a>
       </div>
     </nav>
 
     
 <main class="wrap">
-        <section id="ai-chat">
+        <section id="gururin-chat">
         <div class="sec-head reveal">
-          <span class="sec-tag tag-green">AI CHAT</span>
-          <h2>AIチャットで聞く（副首都構想 AIチャット）</h2>
-          <p>当サイトのマスコット「ぐるりん」が案内する、<strong>文章で自由に質問できるAIチャット</strong>です。当サイトの知識ベース（Q&amp;A・判定所・数字・公式資料の抜粋など）をもとに、AIが文章で答えます。聞きたいことをそのまま文章で入力してみてください。</p>
-        </div>
-        <iframe class="ai-chat-frame" src="https://udify.app/chatbot/ktH2G5AwwM2QLh8K" style="width: 100%; height: 100%; min-height: 700px" frameborder="0" allow="microphone;clipboard-write" title="副首都構想 AIチャット"></iframe>
-        <p>チャットがうまく表示されないときは、<a href="https://udify.app/chat/ktH2G5AwwM2QLh8K" target="_blank" rel="noopener"><strong>AIチャットを別タブで開く</strong></a>こともできます。</p>
-        <p class="note-small">ご利用にあたって：回答は、当サイトの知識ベースをもとにAIが自動で生成したものです。誤りが含まれることがあるため、大事な数字や日程は、出典のページや公式資料でも確認してください。入力した質問文は、外部サービス（Dify）のサーバーに送信されます。氏名・住所などの個人情報は入力しないでください。このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
-        </section>
-        <section id="gururin-chat" class="gc-sub">
-        <div class="sec-head reveal">
-          <span class="sec-tag tag-green">SEARCH</span>
-          <h2>キーワードで探す（サイト内検索）</h2>
-          <p>上のAIチャットとは別に、サイト内の資料から探す検索も使えます。<strong>質問やキーワードを入力すると、サイト内のQ&amp;A（全108項目）・判定所（全58件）・ブログ（全179記事）・動画（全126本）・用語集（全40語）の中から関係する資料を探して案内します</strong>。答えには、必ず「参照した資料」を並べて表示します。サイトの中に答えが見つからないときは、そのことを正直にお伝えして、近い論点を案内します。</p>
+          <span class="sec-tag tag-green">CHAT</span>
+          <h2>ぐるりんに聞く ― チャットで疑問に答えます</h2>
+          <p>当サイトのマスコット「ぐるりん」が、チャットの形で疑問に答えるコーナーです。<strong>質問を自由に入力すると、サイト内のQ&amp;A（全108項目）・判定所（全58件）・ブログ（全179記事）・動画（全126本）・用語集（全40語）の中から関係する資料を探して案内します</strong>。答えには、必ず「参照した資料」を並べて表示します。サイトの中に答えが見つからないときは、そのことを正直にお伝えして、近い論点を案内します。</p>
           <p class="note-small">外部のAIサービスは使っていません。入力した内容が外部に送信されることもありません（照合はすべて端末の中です）。うまく見つからないときは、<a href="search.html">サイト内検索</a>や<a href="qa.html">Q&amp;A（全108項目）</a>も試してみてください。</p>
         </div>
         <div class="gc-log" id="gc-log" aria-live="polite">
@@ -388,8 +369,8 @@ function ensureData() {
 if (INDEX && VIDEOS) return Promise.resolve();
 if (loading) return loading;
 loading = Promise.all([
-loadScript('search-index-full.js?v=3340').catch(function () {}),
-loadScript('blog-video-data.js?v=3340').catch(function () {})
+loadScript('search-index-full.js?v=3350').catch(function () {}),
+loadScript('blog-video-data.js?v=3350').catch(function () {})
 ]).then(function () {
 INDEX = (window.SEARCH_INDEX_FULL || []).slice();
 VIDEOS = [];
@@ -537,6 +518,7 @@ log.appendChild(res.row);
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v33.5：「ぐるりんに聞く」のページから、AIチャット（Dify）を終了し、サイト内検索中心の構成に戻しました。外部サービス（Dify）の埋め込みチャット（入力した質問文が外部サーバーへ送信される仕組み）は取り除き、端末の中でサイトの資料から探すチャット形式の検索「ぐるりんに聞く」を、ページの中心に戻しました。入力した内容が外部に送信されることはありません。</li>
                                                                                                 <li>2026年12月9日 ― v33.4：姉妹サイト「おおさか未来ごよみ」の雰囲気を、兄サイトの紙色＋深緑のまま、控えめに取り入れました。①トップページ「今日の大阪」の冒頭に、日めくりの「きょうのごよみ」カードを追加しました（日付と二十四節気は端末の時計で計算し、節気には「目安」、住民投票の日付には「予定」のタグを付けています。毎日のごよみは姉妹サイトへのリンクから開けます）。②トップページの主要な見出し6件に、英字の小ラベル（TODAY／SUMMARYなど）を添えました。③状態タグ（予定／目安）を丸いピル型の表示にそろえました。パステル配色や丸ゴシックなど、世界観が混ざる要素は入れていません。</li>
                                                                                                 <li>2026年12月9日 ― v33.3：新ページ「パブリックコメントの歴史」を追加しました。副首都構想と特別区について行政が行ってきた意見公募を、大阪府・大阪市・総務省の公式資料で確認できた範囲で時系列にまとめました。2016〜2017年の意見募集・説明会（延べ2,328件）、2017年の副首都ビジョンへの意見募集（延べ65件）、2020年の特別区制度（案）への意見募集（受付888件・意見総数2,376件）、2023年の副首都ビジョン改定版への意見募集（34件）の4回を、実施主体・期間・件数・結果の公表つきで載せています。全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.2：新ページ「大阪サウンドマップ」を追加しました。大阪城公園、大阪メトロの車内、JR大阪環状線103系など、実在の場所で録音されCC0で公開されている実録音5件を、場所・音の説明・出典とライセンスを明記して聞けるようにしました。音は自動再生せず、同時に鳴るのは1つだけです。全体目次からも開けるようにしました。</li>
@@ -935,7 +917,7 @@ log.appendChild(res.row);
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v33.4</p>
+        <p class="version">バージョン v33.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1014,7 +996,7 @@ log.appendChild(res.row);
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3340"></script>
-<script src="enhance.js?v=3340"></script>
+<script src="seasonal.js?v=3350"></script>
+<script src="enhance.js?v=3350"></script>
 </body>
 </html>
