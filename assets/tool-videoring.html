@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3430" />
+    <link rel="stylesheet" href="site.css?v=3440" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -308,6 +308,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v34.4：「会議を3分で ― 公式会議ダイジェスト」（kaigi.html）を新しく作りました（項目20）。副首都推進本部会議・法定協議会・国の推進本部など、副首都構想の公式会議の直近6件（2026年11月27日の国の推進本部、11月26日の第16回法定協議会、11月18日の第15回協議会、11月17日の第14回協議会、11月10日の第13回協議会、11月4日の第27回副首都推進本部（大阪府市）会議）を、各回「決まったこと（1行）・要点・次の一手・出典リンク」の形でまとめました。要点は公式の会議資料・議事録で確認できる内容だけを使い、数字・日付は資料の表記のまま載せています。知事・市長の発言を追う「記者会見まとめ」とは役割を分け、こちらは会議の決定と資料を追うページとし、両ページと資料室のあいだに相互リンクを付けました。</li>
                                                                                                 <li>2026年12月9日 ― v34.2：応援ツールに「ぐるりんスタンプメーカー」を追加しました（項目19）。これまでのスタンプ風メーカーを作り替え、当サイトのマスコット「ぐるりん」のポーズ6種（ふつう／おさんぽ／たこ焼き／やきゅう／おやすみ／トロフィー）と一言を選ぶと、LINEスタンプ風の透過PNG（720×720・正方形）が作れます。一言はサイトらしい前向きなプリセット10件（「応援してるで！」「一緒に考えよう」「投票に行こう」など）から選べるほか、12文字までの自由入力もできます。ポーズの絵は既存のぐるりん素材から背景を抜いた透過素材を新しく用意し、生成は端末の中（canvas）だけで完結して外部へ送信されません。応援ツールの一覧と全体目次からも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v34.0：暮らしチェッカー（tool-checker）に「住所変換ツール」を追加しました。今の行政区を選んで町名を入れると、特別区設置後の住所の書き方にその場で変換して表示します。原則は「特別区名＋今の行政区名（「区」を除いた部分）＋町名」で、変換ルールと例外（特別区名と行政区名が同じ区、「淀川」の漢字が続く西淀川区・東淀川区、方位と混同されやすい西区では行政区名を入れない）は、Q&amp;A「住所が変わってしまうのでは？」（qa-8）と区データ（ward-data.js）の表記にそろえ、全24区で既存の表記例と一致することを確認しました。表示には「現在の協定書案に基づく表記です。正式な住所表記は今後の手続きで決まります」と明記し、町名は自由入力（実在チェックはしません）であることも添えています。Q&amp;A qa-8 の本文と応援ツール一覧からも、この道具へ進めるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v33.9：印刷物にポスター4点（F〜I）を追加し、全9点にしました。F「住民投票は、2027年4月11日（予定）」（両議会→住民投票→可決なら2031年1月1日設置の道のり付き）／G「4つの特別区 ― 淀川・北・中央・天王寺」（人口・議員定数は協定書案の検証済みの数字）／H「ぐるりんと一緒に、考えよう」（当サイトのマスコット主役の親しみ版）／I「数字で見る、大阪副首都構想」（財政調整75.1％・初期費用624億円など、サイト掲載済みの出典つき数字）。いずれもA4判PDF・画像で、ポスター内にも「非公式の応援サイトです。大阪維新の会の公式サイトではありません」と明記しています（保管庫の印刷物の置き場と、印刷用チラシのページで見られます）。</li>
@@ -713,7 +714,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v34.3</p>
+        <p class="version">バージョン v34.4</p>
       </div>
     </footer>
 <script>
@@ -2284,7 +2285,7 @@ document.addEventListener('play', function (e) {
 }, true);
 
 </script>
-<script src="seasonal.js?v=3430"></script>
-<script src="enhance.js?v=3430"></script>
+<script src="seasonal.js?v=3440"></script>
+<script src="enhance.js?v=3440"></script>
 </body>
 </html>

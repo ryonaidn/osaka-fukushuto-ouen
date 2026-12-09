@@ -1430,7 +1430,7 @@
     ["❓ 疑問に答える", [["qa.html", "💬 チャット・Q&A"], ["taian.html", "⚖️ うそ？ほんと？判定所"], ["ronten.html", "🗺️ 論点マップ"]]],
     ["🎈 楽しむ", [["manga.html", "🖼️ 4コマ漫画"], ["longmanga.html", "📗 長編マンガ"], ["quiz.html", "🎯 クイズ"], ["breakroom.html", "☕ 休憩室"]]],
     ["📣 参加する・広める", [["vote.html", "🗳️ 住民投票"], ["tool.html", "📤 応援ツール・シェア"], ["info.html", "🏛️ 公式情報・プロジェクト"], ["family.html", "👨‍👩‍👧 家族で話すネタ集"], ["memo.html", "📝 わたしの投票メモ"]]],
-    ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
+    ["📖 ライブラリ収蔵", [["gif.html", "🎞️ 図解GIF置き場"], ["kaiken.html", "🎤 記者会見まとめ"], ["kaigi.html", "🗂️ 会議を3分で"], ["flyer-print.html", "🖨️ 印刷用チラシ（A4）"]]],
     ["🧰 応援ツール", [["tool-gen.html", "✍️ SNS投稿文ジェネレーター"], ["tool-frame.html", "⭕ 輪っかフレームメーカー"], ["tool-videokit.html", "🎥 動画作成キット"], ["tool-checker.html", "✅ 暮らしチェッカー"], ["tool-checker.html", "☑️ 投票できる？チェック"], ["tool-shindan.html", "📊 あなたの考えチェック"], ["tool-copy.html", "#️⃣ ハッシュタグ・文面コピペ集"], ["tool-reason.html", "❤️ 「私が賛成な理由」カード"], ["tool-qacard.html", "🎴 Q&A画像カード"], ["tool-wallpaper.html", "📱 スマホ壁紙メーカー"], ["tool-flyer.html", "📄 チラシ作成機"], ["flyer-maker.html", "🖨️ チラシ作成機（専用ページ）"], ["stamp-maker.html", "🌀 ぐるりんスタンプ風メーカー"]]],
     ["🔧 応援ツール（その他の道具）", [["tool.html#tools-more", "📦 その他の道具（まとめ）"], ["tool-videoring.html", "🔄 動画輪っかメーカー"], ["tool-gifkit.html", "✨ GIF作成キット"], ["tool-gifmaker.html", "🧩 図解GIFメーカー"], ["tool-countdown.html", "⏳ 住民投票カウントダウン"], ["tool-cdimg.html", "📅 「あと○日」カウントダウン画像メーカー"], ["tool-poster.html", "🎫 応援カード作成機"], ["tool-header.html", "🌐 SNSヘッダー画像メーカー"], ["tool-pcwallpaper.html", "💻 PC壁紙メーカー"]]]
   ];
