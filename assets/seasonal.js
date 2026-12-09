@@ -1084,7 +1084,7 @@
     { key: 'news', name: '大阪ニュース', file: 'news.html' },
     { key: 'qa', name: 'チャット・Q&A', file: 'qa.html' },
     { key: 'media', name: 'マンガ・動画・図解・家族', file: 'manga.html' },
-    { key: 'longmanga', name: '長編マンガ', file: 'longmanga.html' },
+    { key: 'longmanga', name: '長編マンガ', file: 'manga.html' },
     { key: 'quiz', name: 'クイズ', file: 'quiz.html' },
     { key: 'breakroom', name: '休憩室', file: 'breakroom.html' },
     { key: 'tool', name: '応援ツール・シェア', file: 'tool.html' },
