@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3740" />
+    <link rel="stylesheet" href="site.css?v=3750" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -216,7 +216,7 @@
 </div>
 
 <div class="sr-alert reveal" id="shiryo-about">
-<p><strong>このページの約束。</strong>資料ごとに、出所の種別を必ず明示します。<strong>［公式資料］</strong>は国・大阪府・大阪市などの公式文書と公表値、<strong>［議事録・発言］</strong>は協議会や議会での発言の記録（発言者名は原典の記載どおり）、<strong>［政党公表物：大阪維新の会］</strong>は政党の公表物で、行政の資料とは分けて表示します。載せているのは公式ドメインで公表された資料だけです。日程は「2027年4月11日（予定）」のように、予定のものは予定と分かる表記にそろえています。この資料室の内容は、<a href="gururin-chat.html">ぐるりんに聞く</a>の検索対象にもなっていて、質問すると出典つきで資料が案内されます。</p>
+<p><strong>このページの約束。</strong>資料ごとに、出所の種別を必ず明示します。<strong>［公式資料］</strong>は国・大阪府・大阪市などの公式文書と公表値、<strong>［議事録・発言］</strong>は協議会や議会での発言の記録（発言者名は原典の記載どおり）、<strong>［政党公表物：大阪維新の会］</strong>は政党の公表物で、行政の資料とは分けて表示します。載せているのは公式ドメインで公表された資料だけです。日程は「2027年4月11日（予定）」のように、予定のものは予定と分かる表記にそろえています。この資料室の内容は、<a href="search.html#gururin-chat">ぐるりんに聞く</a>の検索対象にもなっていて、質問すると出典つきで資料が案内されます。</p>
 </div>
 
 <h3 id="shiryo-core" style="margin-top:30px;">コアファクト ― 核になる事実だけを集めた7項目</h3>
@@ -982,7 +982,7 @@
 <h3 id="shiryo-links" style="margin-top:34px;">関連ページ</h3>
 <p>公式会議の中身だけを短く追いたいときは「<a href="kaigi.html">会議を3分で ― 公式会議ダイジェスト</a>」をご覧ください。法定協議会・副首都推進本部会議・国の推進本部の直近の回を、「決まったこと・要点・次の一手・出典」の形でまとめています。</p>
 <div class="sr-links">
-<a href="gururin-chat.html"><strong>ぐるりんに聞く</strong><span>この資料室の資料も対象に、チャット形式で質問できます。答えには出典つきの参照資料が並びます。</span></a>
+<a href="search.html#gururin-chat"><strong>ぐるりんに聞く</strong><span>この資料室の資料も対象に、チャット形式で質問できます。答えには出典つきの参照資料が並びます。</span></a>
 <a href="kyotei.html"><strong>協定書案の読み解き</strong><span>協定書案の区割り・定数・財政調整を、図解つきで読み解くページです。</span></a>
 <a href="qa.html"><strong>チャット・Q&amp;A（全108項目）</strong><span>よくある疑問への答えを、項目ごとにまとめたページです。</span></a>
 <a href="taian.html"><strong>うそ？ほんと？判定所（全60件）</strong><span>広まっている主張を、公式資料と照らして判定するページです。</span></a>
@@ -1088,6 +1088,504 @@
 <a href="contents.html"><strong>全体目次</strong><span>このサイトの全ページを、目的別に1行説明つきで並べています。</span></a>
 </div>
 </section>
+
+<section id="info">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-cyan">報道と一次資料</span>
+          <h2>報道・一次資料 ― 報道と公式発表・一次資料</h2>
+          <p>このページは「報道」「公式情報」「発信リンク集」を分けて載せています。このセクションは報道と一次資料です（報道は新しい順）。大阪維新の会の公式情報は次のセクション、このサイトの発信先は最後のセクションにまとめました。</p>
+        </div>
+
+        <div class="sub-block" id="news">
+          <div class="sub-head">
+            <span class="sec-tag tag-orange">報道</span>
+            <h3 class="sub-title">報道で見る大阪副首都構想</h3>
+            <p>構想をめぐる新聞・通信社の報道を、新しい順に集めています。</p>
+          </div>
+        <figure class="media-figure reveal">
+          <img src="gif-hodo-koshiki.gif" alt="図解アニメーション：報道と公式発表の違い。報道は記者の取材と要約で、全体像が早く分かります。公式発表・一次資料は協定書案や議事録などの原文で、数字や条件を確かめられます。報道で知って、一次資料で確かめる読み方を示す図解" width="800" height="730" loading="lazy" />
+          <figcaption>図解：報道と公式発表の見分け方</figcaption>
+        </figure>
+        <div class="news-list">
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#7a2d6e;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月8日</span>
+              <span class="news-media">読売テレビ</span>
+            </div>
+            <h3><a href="https://news.ntv.co.jp/n/ytv/category/society/ytb70c8099c7e947059f002516d4d6f2de" target="_blank" rel="noopener">【大阪都構想】維新が掲げる“大阪副首都構想”に公明・自民など大阪市議会3会派が反対 「看板の掛け替え」「大阪市の廃止と副首都の実現は別問題」</a></h3>
+            <div class="share-slot small" data-text="【大阪都構想】維新が掲げる“大阪副首都構想”に公明・自民など大阪市議会3会派が反対（読売テレビ）" data-url="https://news.ntv.co.jp/n/ytv/category/society/ytb70c8099c7e947059f002516d4d6f2de"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#1f6f8b;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月8日</span>
+              <span class="news-media">共同通信</span>
+            </div>
+            <h3><a href="https://www.47news.jp/15348321.html" target="_blank" rel="noopener">「大阪都構想」に「断固反対」 自、公、国民3会派が合同会見</a></h3>
+            <div class="share-slot small" data-text="「大阪都構想」に「断固反対」 自、公、国民3会派が合同会見（共同通信）" data-url="https://www.47news.jp/15348321.html"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#0e6b5c;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月4日</span>
+              <span class="news-media">共同通信</span>
+            </div>
+            <h3><a href="https://www.47news.jp/15331784.html" target="_blank" rel="noopener">住民投票と統一選は同日実施回避 大阪市議会財政総務委員会が陳情を採択</a></h3>
+            <div class="share-slot small" data-text="住民投票と統一選は同日実施回避 大阪市議会財政総務委員会が陳情を採択（共同通信）" data-url="https://www.47news.jp/15331784.html"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#a03d2d;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月4日</span>
+              <span class="news-media">毎日新聞</span>
+            </div>
+            <h3><a href="https://news.yahoo.co.jp/articles/e674a69060abe380e2ba76226c8bd53b4d183601" target="_blank" rel="noopener">「大阪市廃止表記」の陳情採択 都構想巡り市議会財政総務委員会が正反対の判断</a></h3>
+            <div class="share-slot small" data-text="「大阪市廃止表記」の陳情採択 都構想巡り市議会財政総務委員会が正反対の判断（毎日新聞）" data-url="https://news.yahoo.co.jp/articles/e674a69060abe380e2ba76226c8bd53b4d183601"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#6a4c93;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月4日</span>
+              <span class="news-media">産経ニュース</span>
+            </div>
+            <h3><a href="https://www.sankei.com/article/20261204-S5LCMXUBDJLP7EYSYJGHTSM2XU/" target="_blank" rel="noopener">「統一選と住民投票別に」大阪都構想を巡り弁護士団体、「最大限調整」を大阪市に要請</a></h3>
+            <div class="share-slot small" data-text="「統一選と住民投票別に」大阪都構想を巡り弁護士団体、「最大限調整」を大阪市に要請（産経ニュース）" data-url="https://www.sankei.com/article/20261204-S5LCMXUBDJLP7EYSYJGHTSM2XU/"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#8c5a0f;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月2日</span>
+              <span class="news-media">読売テレビ</span>
+            </div>
+            <h3><a href="https://news.yahoo.co.jp/articles/9bd9b6fc3e81a9f71cef097be3055bb200f1888b" target="_blank" rel="noopener">【都構想】『特別区』職員は本当に足りる？…現場4局試算『2300人超の増員必要』も…事務局発表の試算とは大きな隔たり 内部資料で判明</a></h3>
+            <div class="share-slot small" data-text="【都構想】『特別区』職員は本当に足りる？…現場4局試算『2300人超の増員必要』も…事務局発表の試算とは大きな隔たり 内部資料で判明（読売テレビ）" data-url="https://news.yahoo.co.jp/articles/9bd9b6fc3e81a9f71cef097be3055bb200f1888b"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#0f5e8c;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年12月1日</span>
+              <span class="news-media">NHKニュース</span>
+            </div>
+            <h3><a href="https://news.web.nhk/newsweb/na/nd-20261201de84433" target="_blank" rel="noopener">維新“大阪副首都構想”打ち出しに他党から批判も</a></h3>
+            <div class="share-slot small" data-text="維新“大阪副首都構想”打ち出しに他党から批判も（NHKニュース）" data-url="https://news.web.nhk/newsweb/na/nd-20261201de84433"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#357a0d;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月28日</span>
+              <span class="news-media">読売新聞</span>
+            </div>
+            <h3><a href="https://news.yahoo.co.jp/articles/245cdae57b1a2082b31f3a60c1e90e03fc1e5dae" target="_blank" rel="noopener">「副首都」来年６月以降に申請受け付け、指定は１０～１１月…北海道・愛知・大阪・福岡の４道県が準備中</a></h3>
+            <div class="share-slot small" data-text="「副首都」来年６月以降に申請受け付け、指定は１０～１１月…北海道・愛知・大阪・福岡の４道県が準備中（読売新聞）" data-url="https://news.yahoo.co.jp/articles/245cdae57b1a2082b31f3a60c1e90e03fc1e5dae"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#b3402a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月28日</span>
+              <span class="news-media">朝日新聞</span>
+            </div>
+            <h3><a href="https://www.asahi.com/articles/ASVCW4T4YVCWOXIE056M.html?iref=ogimage_rek" target="_blank" rel="noopener">維新、住民投票で問うのは「大阪副首都構想」？　混乱を招く可能性も</a></h3>
+            <div class="share-slot small" data-text="維新、住民投票で問うのは「大阪副首都構想」？　混乱を招く可能性も（朝日新聞）" data-url="https://www.asahi.com/articles/ASVCW4T4YVCWOXIE056M.html?iref=ogimage_rek"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#2f7fc4;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月28日</span>
+              <span class="news-media">共同通信</span>
+            </div>
+            <h3><a href="https://news.yahoo.co.jp/articles/e46ef62c22db8be1f498181b44e8ba04d992a6aa" target="_blank" rel="noopener">自民「大阪副首都構想」を批判　府連幹部、混乱懸念</a></h3>
+            <div class="share-slot small" data-text="自民「大阪副首都構想」を批判　府連幹部、混乱懸念（共同通信）" data-url="https://news.yahoo.co.jp/articles/e46ef62c22db8be1f498181b44e8ba04d992a6aa"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#3d9970;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M2.5 13h19"/><path d="M9 13V3.5h6V13"/><path d="M10.6 6.5h2.8"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月27日</span>
+              <span class="news-media">ABCニュース</span>
+            </div>
+            <h3><a href="https://news.yahoo.co.jp/articles/496a5fc008f032c84dacf5f4c3d96e31e9ba90af" target="_blank" rel="noopener">「大阪都構想」からバージョンアップ？制度案だけでなく未来像も問う「大阪副首都構想」に</a></h3>
+            <div class="share-slot small" data-text="「大阪都構想」からバージョンアップ？制度案だけでなく未来像も問う「大阪副首都構想」に（ABCニュース）" data-url="https://news.yahoo.co.jp/articles/496a5fc008f032c84dacf5f4c3d96e31e9ba90af"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#e8833a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M2.5 13h19"/><path d="M9 13V3.5h6V13"/><path d="M10.6 6.5h2.8"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月27日</span>
+              <span class="news-media">日本経済新聞</span>
+            </div>
+            <h3><a href="https://www.nikkei.com/article/DGXZQOUF27AW40X21C26A1000000/" target="_blank" rel="noopener">大阪維新、都構想実現後の住民サービス意見募集 3度目の投票に向け</a></h3>
+            <div class="share-slot small" data-text="大阪維新、都構想実現後の住民サービス意見募集 3度目の投票に向け（日本経済新聞）" data-url="https://www.nikkei.com/article/DGXZQOUF27AW40X21C26A1000000/"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#2f7fc4;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月26日</span>
+              <span class="news-media">日本経済新聞</span>
+            </div>
+            <h3><a href="https://www.nikkei.com/article/DGXZQOUF2463G0U6A121C2000000/" target="_blank" rel="noopener">大阪都構想制度案、維新のみで5カ月短期決着 府市議会で論戦本格化へ</a></h3>
+            <div class="share-slot small" data-text="大阪都構想制度案、維新のみで5カ月短期決着 府市議会で論戦本格化へ（日本経済新聞）" data-url="https://www.nikkei.com/article/DGXZQOUF2463G0U6A121C2000000/"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#3d9970;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月26日</span>
+              <span class="news-media">産経ニュース</span>
+            </div>
+            <h3><a href="https://www.sankei.com/article/20261126-YKNIWFGDMFJIHLZQOSU2YQRW4E/?outputType=asynd" target="_blank" rel="noopener">大阪都構想の『設計図』決定、国に送付へ 2027年2月の府市両議会へ提出の見通し</a></h3>
+            <div class="share-slot small" data-text="大阪都構想の『設計図』決定、国に送付へ 2027年2月の府市両議会へ提出の見通し（産経ニュース）" data-url="https://www.sankei.com/article/20261126-YKNIWFGDMFJIHLZQOSU2YQRW4E/?outputType=asynd"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#e8833a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M2.5 13h19"/><path d="M9 13V3.5h6V13"/><path d="M10.6 6.5h2.8"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月26日</span>
+              <span class="news-media">時事通信（nippon.com）</span>
+            </div>
+            <h3><a href="https://www.nippon.com/ja/articles/-/58008" target="_blank" rel="noopener">都構想の協定書案を正式決定＝大阪市を4特別区に再編―来春にも3度目住民投票</a></h3>
+            <div class="share-slot small" data-text="都構想の協定書案を正式決定＝大阪市を4特別区に再編―来春にも3度目住民投票（時事通信）" data-url="https://www.nippon.com/ja/articles/-/58008"></div>
+          </div>
+          </article>
+
+          <article class="news-item reveal">
+            <div class="news-thumb" style="background:#7a5fd0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M8 2.8V7M16 2.8V7"/><path d="M12 12.8l1.1 2.2 2.4.35-1.75 1.7.4 2.4L12 18.3l-2.15 1.15.4-2.4-1.75-1.7 2.4-.35z"/></svg></div>
+            <div class="news-body">
+            <div class="news-meta">
+              <span class="news-date">2026年11月10日</span>
+              <span class="news-media">日本経済新聞</span>
+            </div>
+            <h3><a href="https://www.nikkei.com/article/DGXZQOUF1032A0Q6A111C2000000/" target="_blank" rel="noopener">大阪都構想、特別区設置『31年元日』に 制度案に副首都像を明記へ</a></h3>
+            <div class="share-slot small" data-text="大阪都構想、特別区設置『31年元日』に 制度案に副首都像を明記へ（日本経済新聞）" data-url="https://www.nikkei.com/article/DGXZQOUF1032A0Q6A111C2000000/"></div>
+          </div>
+          </article>
+
+        </div>
+        <p class="note-small" style="margin-top: 14px;">※ 見出しは各媒体の記事へのリンクです。報道欄には、新聞・通信社の記事のみを掲載しています（意見・論評のコラムは載せていません）。</p>
+        </div>
+        <div class="sub-block" id="gov">
+          <div class="sub-head">
+            <span class="sec-tag tag-blue">大阪府・大阪市</span>
+            <h3 class="sub-title">公式情報をチェック（大阪府・大阪市）</h3>
+            <p>協定書案や議事録など、府・市が公表している一次資料へのリンクです。</p>
+          </div>
+        <figure class="media-figure reveal">
+          <img src="gif-ichiji-shiryo.gif" alt="図解アニメーション：一次資料へのたどり着き方。知りたいことを決めて、大阪府・大阪市の公式ページから、法定協議会（大都市制度協議会）の協定書案・議事録・試算の資料へたどる手順を示す図解" width="800" height="700" loading="lazy" />
+          <figcaption>図解：一次資料へのたどり着き方</figcaption>
+        </figure>
+        <div class="official-grid">
+          <div class="official-card reveal">
+            <img class="gov-emblem" src="emblem-osaka-pref.png" alt="大阪府章（千成びょうたんを図案化した府章）" width="402" height="289" loading="lazy" />
+            <h3>大阪府 公式ホームページ</h3>
+            <p>大阪府庁の公式サイトです。府政の最新情報や、知事のプロフィール・発言はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/" target="_blank" rel="noopener">大阪府公式HPを見る</a>
+            <a class="btn btn-ghost" href="https://www.pref.osaka.lg.jp/o020020/hisho/tijiprofile/index.html" target="_blank" rel="noopener">知事のプロフィール</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="gov-emblem" src="emblem-osaka-city.jpg" alt="大阪市章（澪標を図案化した市章）" width="397" height="399" loading="lazy" />
+            <h3>大阪市 公式ホームページ</h3>
+            <p>大阪市役所の公式サイトです。市政の最新情報や、市長のプロフィール・会見はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/" target="_blank" rel="noopener">大阪市公式HPを見る</a>
+            <a class="btn btn-ghost" href="https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000013641.html" target="_blank" rel="noopener">市長のプロフィール</a>
+          </div>
+                    <div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+            <h3>大阪市「副首都・大阪にふさわしい大都市制度協議会について」</h3>
+            <p>特別区設置協定書（案）そのものが掲載されている、大阪市の公式ページです。一次資料なので、自分の目で確かめられます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/fukushutosuishin/page/0000692055.html" target="_blank" rel="noopener">協定書案のページを見る</a>
+          </div>
+<div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
+            <h3>大阪府「副首都・大阪にふさわしい大都市制度協議会の設置」</h3>
+            <p>協議会の設置を定めた大阪府の例規（条例・規則）のページです。協議会がどのような位置づけで設けられたのかが確認できます。</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/houbun/reiki/reiki_honbun/k201RG00002346.html" target="_blank" rel="noopener">大阪府のページを見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+            <h3>大阪市「大都市制度協議会 第11回議事録」<span class="pdf-badge">PDF</span></h3>
+            <p>協定書案を決定した会議の議事録です。どのような議論を経て設計図が決まったのか、発言の記録からたどれます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000689/689275/11giziroku.pdf" target="_blank" rel="noopener">議事録（PDF）を見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+            <h3>大阪市「特別区設置協定書（案）と旧協定書の主な相違点」<span class="pdf-badge">PDF</span></h3>
+            <p>今回の協定書案と、前回の都構想の協定書との違いを大阪市が整理した資料です。何が変わったのかを比べられます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/fukushutosuishin/cmsfiles/contents/0000541/541015/kyoteisyo_sinkyu.pdf" target="_blank" rel="noopener">資料（PDF）を見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><circle cx="17.5" cy="5.5" r="2.5"/><path d="M3 13c3.5-4.5 14.5-4.5 18 0"/></svg></span>
+            <h3>大阪IR 公式情報（大阪市）</h3>
+            <p>夢洲で進む大阪IR（統合型リゾート）について、大阪市が公表している公式情報のページです。計画の進み具合はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/contents/wdu220/osakair/" target="_blank" rel="noopener">大阪市のページを見る</a>
+          </div>
+          <div class="official-card reveal">
+            <span class="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V8.5L12 3l7 5.5V21"/><path d="M2 21h20"/><path d="M9.5 21v-5h5v5"/></svg></span>
+            <h3>森之宮新駅の構想（大阪メトロ公式）</h3>
+            <p>大阪メトロ中央線に新しくできる「森之宮新駅」の構想を、大阪メトロが公表したニュースリリースです。大阪城東部地区のまちづくりとあわせて確認できます。</p>
+            <a class="btn btn-primary" href="https://subway.osakametro.co.jp/news/news_release/20221221_morinomiya_ekikousou.php" target="_blank" rel="noopener">大阪メトロのページを見る</a>
+          </div>
+        </div>
+        <figure class="media-figure reveal">
+          <img src="gif-kyotei-gijiroku.gif" alt="図解アニメーション：協定書案と議事録の違い。協定書案は、区割り・財政・職員体制など「決める内容」を示す設計図で、住民投票で問われる対象です。議事録は、発言と決まった経過を示す議論の記録です" width="800" height="730" loading="lazy" />
+          <figcaption>図解：協定書案と議事録の違い</figcaption>
+        </figure>
+        </div>
+        
+        
+        
+      </section>
+<section id="official-sec">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-cyan">OFFICIAL</span>
+          <h2>公式情報 ― 大阪維新の会の公式発信</h2>
+          <p>構想の正確な情報は公式サイトで。公式SNSや、意見を届けられる公式アンケートもこちらにまとめました。</p>
+        </div>
+<div class="sub-block" id="official">
+          <div class="sub-head">
+            <span class="sec-tag tag-cyan">OFFICIAL</span>
+            <h3 class="sub-title">公式の情報・ご意見はこちら</h3>
+            <p>正確な情報は公式サイトで。意見やアイデアは公式アンケートから届けられます。</p>
+          </div>
+        <h4 class="official-cat">公式サイト</h4>
+<div class="official-grid">
+<div class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.6 3 14.4 0 18"/><path d="M12 3c-3 3.6-3 14.4 0 18"/></svg></span>
+            <h3>公式サイト「大阪副首都構想、はじまる。」</h3>
+            <p>大阪維新の会による公式の特設サイトです。構想の全文や最新情報はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトを見る</a>
+          </div>
+<div class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="10" height="18"/><path d="M15 10h4v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
+            <h3>大阪維新の会 公式サイト</h3>
+            <p>大阪維新の会そのものの公式サイトです。政策や活動全般の情報はこちらで確認できます。</p>
+            <a class="btn btn-primary" href="https://oneosaka.jp/" target="_blank" rel="noopener">oneosaka.jp を見る</a>
+          </div>
+</div>
+<h4 class="official-cat">ボランティア募集</h4>
+<div class="official-grid">
+<div class="official-card reveal">
+<span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+<h3>副首都構想 ボランティアスタッフ募集（大阪維新の会）</h3>
+<p>大阪維新の会の公式ボランティア募集です。応募の方法や活動の内容、条件は公式フォームの説明をご覧ください。この応援サイト（非公式）の募集ではありません。</p>
+<a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp/volunteer/recruit/" target="_blank" rel="noopener">公式フォームを開く</a>
+</div>
+</div>
+<h4 class="official-cat">アンケート・ご意見</h4>
+<div class="official-grid">
+<div class="official-card reveal">
+            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>
+            <h3>公式アンケート「あなたのもっと！を聞かせてください」</h3>
+            <p>「変えなければいけないこと、変えてはいけないこと、やるべきアイデア」——未来の大阪への声を集める公式アンケートです。</p>
+            <a class="btn btn-primary" href="https://survey.oneosaka.jp" target="_blank" rel="noopener">アンケートに答える</a>
+          </div>
+</div>
+<h4 class="official-cat">公式SNS</h4>
+<div class="official-grid">
+<div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span>
+            <h3>公式X（@oneosaka）</h3>
+            <p>大阪維新の会の公式Xアカウントです。大阪副首都構想に関する発信や動画も投稿されています。</p>
+            <a class="btn btn-primary" href="https://x.com/oneosaka" target="_blank" rel="noopener">Xで見る</a>
+          </div>
+<div class="official-card reveal">
+            <span class="card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 7L10 4h4l1.5 3"/></svg></span>
+            <h3>公式Instagram（@osaka.ishin）</h3>
+            <p>大阪維新の会の公式Instagramアカウントです。写真や動画で活動の様子が発信されています。</p>
+            <a class="btn btn-primary" href="https://www.instagram.com/osaka.ishin/" target="_blank" rel="noopener">Instagramで見る</a>
+          </div>
+<div class="official-card reveal">
+            <span class="card-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+            <h3>公式Facebook</h3>
+            <p>大阪維新の会の公式Facebookページです。イベント情報や活動報告が掲載されています。</p>
+            <a class="btn btn-primary" href="https://www.facebook.com/osakaishin" target="_blank" rel="noopener">Facebookで見る</a>
+          </div>
+</div>
+
+        </div>
+      </section>
+<section id="links-sec">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">LINKS</span>
+          <h2>発信リンク集 ― このサイトの発信先</h2>
+          <p>この応援サイト（非公式）自身が情報を発信している場所と、更新通知を受け取れるLINE公式アカウントをまとめました。いずれも大阪維新の会の公式アカウントではありません。</p>
+          <p>紙で広めたい方へ：要点をA4判1枚にまとめた<a href="flyer-print.html">印刷用チラシ</a>もあります（ブラウザの印刷からPDF保存もできます）。</p>
+        </div>
+<div class="sub-block" id="line-official">
+          <div class="sub-head">
+            <span class="sec-tag tag-green">COMMUNITY</span>
+            <h3 class="sub-title">発信の場 ― LINE公式アカウント</h3>
+            <p>更新通知を受け取れる、この応援サイト（非公式）の公式アカウントです。大阪維新の会の公式のものではありません。</p>
+          </div>
+        <div class="official-grid">
+          <div class="official-card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <h3>LINE公式アカウント ― 更新通知</h3>
+            <p>LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」です。友だち追加すると、サイトや記事の更新情報をLINEで受け取れます。この応援サイト（非公式）自身の公式アカウントで、大阪維新の会の公式アカウントではありません。</p>
+            <a class="btn btn-primary" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener">友だち追加する</a>
+          </div>
+        </div>
+        </div>
+<div class="sub-block" id="links">
+          <div class="sub-head">
+            <span class="sec-tag tag-green">発信リンク集</span>
+            <h3 class="sub-title">発信リンク集 ― このサイトの発信先</h3>
+            <p>この応援サイト（非公式）が情報を発信している場所をまとめました。いずれもこのサイト自身の発信用アカウントで、大阪維新の会の公式アカウントではありません。</p>
+          </div>
+        <div class="official-grid">
+          <div class="official-card reveal">
+            <img class="account-icon" src="icon-x.png" alt="Xアカウント（@kenken77600759）のアイコン画像" width="400" height="400" loading="lazy" />
+            <h3>X（@kenken77600759）</h3>
+            <p>サイトの更新情報や、マンガ・動画の紹介を投稿している場所です。新しいコンテンツのお知らせをいち早く受け取れます。</p>
+            <a class="btn btn-primary" href="https://x.com/kenken77600759" target="_blank" rel="noopener">Xを開く</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="account-icon" src="icon-note.png" alt="noteアカウント（@kenken77600759）のアイコン画像" width="400" height="400" loading="lazy" />
+            <h3>note（@kenken77600759）</h3>
+            <p>副首都構想の解説記事や、サイト更新のお知らせを書いている場所です。記事は全部無料で読めます。</p>
+            <a class="btn btn-primary" href="https://note.com/kenken77600759" target="_blank" rel="noopener">noteを開く</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="account-icon" src="icon-tiktok.png" alt="TikTokアカウント（@kenken77600759）のアイコン画像" width="400" height="400" loading="lazy" />
+            <h3>TikTok（@kenken77600759）</h3>
+            <p>サイトで公開している解説動画を、そのまま投稿している場所です。短い動画で構想のポイントを紹介しています。</p>
+            <a class="btn btn-primary" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener">TikTokを開く</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="account-icon" src="icon-512.png" alt="YouTubeチャンネルのアイコン（マスコット「ぐるりん」）" width="512" height="512" loading="lazy" />
+            <h3>YouTube（大阪副首都構想 応援サイト（非公式）チャンネル）</h3>
+            <p>オンライン演説や解説動画のYouTube版を公開していく場所です。</p>
+            <a class="btn btn-primary" href="https://www.youtube.com/channel/UChYXE3OTCUqa0SNrTOpKZxQ" target="_blank" rel="noopener">YouTubeを開く</a>
+          </div>
+          <div class="official-card reveal">
+            <img class="account-icon" src="icon-line-yes.jpg" alt="LINE公式アカウントのアイコン（輪っかに「Yes！都構想」の文字）" width="900" height="900" loading="lazy" />
+            <h3>LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」</h3>
+            <p>サイトの更新情報をLINEで受け取れる場所です。友だち追加で登録できます。</p>
+            <a class="btn btn-primary" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener">友だち追加する</a>
+          </div>
+        </div>
+        </div>
+      </section>
+<section id="projects">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">PROJECTS</span>
+          <h2>大阪市内で進むプロジェクト</h2>
+          <p>大阪市内で進む、大きなまちづくり・交通インフラの事業です。各カードから公式サイトで計画と進み具合を確認できます。タイトルを押すと開きます。</p>
+        </div>
+        <div class="official-grid">
+          <div id="project-1" class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8.5 21L10 17M15.5 21L14 17"/><path d="M9 13.5h.01M15 13.5h.01"/></svg></span>
+            <h3>なにわ筋線（大阪府）</h3>
+            <p>大阪駅（うめきたエリア）とJR難波駅・南海新今宮駅を結ぶ、約7.2kmの新しい鉄道路線です。途中に（仮称）中之島駅・（仮称）西本町駅・（仮称）南海新難波駅ができ、関西空港へのアクセスも速くなります。総事業費は約3,300億円で、工事が進んでおり、開業目標は2031年春です。</p>
+            <p class="note-small src-line">出典：大阪府の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/o130080/toshikotsu/naniwasuzisen/index.html" target="_blank" rel="noopener">大阪府の公式ページを見る</a>
+          </div>
+          <div id="project-2" class="official-card reveal">
+            <h3>グラングリーン大阪（うめきた2期）（大阪府）</h3>
+            <img class="card-img" src="umekita-night4.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景。池の水面にタワーの明かりが映る広角の夜景" width="2048" height="1536" loading="lazy" />
+            <p>JR大阪駅北側の旧梅田貨物駅跡地を再開発する「うめきた2期」です。約4.5haの都市公園「うめきた公園」を中心に、オフィス・ホテル・商業施設が集まります。2024年9月に先行まちびらきし、2026年には公園のエリアが広がって滝や森ができました。全体の完成は2027年度の予定ですが、今でもすでに大阪駅前に大きな公園が広がり、多くの人が憩う場所になっています。</p>
+            <div class="card-subgrid">
+              <img src="umekita-night1.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景。滝と池、タワーを見上げる" width="2048" height="1536" loading="lazy" />
+              <img src="umekita-night2.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景。滝の前に立つ人々とタワー" width="2048" height="1536" loading="lazy" />
+              <img src="umekita-night3.jpg" alt="写真：グラングリーン大阪（うめきた公園）の夜景。池の向こうにタワー群が並ぶ" width="2048" height="1536" loading="lazy" />
+            </div>
+            <p class="note-small" style="margin-top: 10px;">写真：グラングリーン大阪（うめきた公園）の夜景 ― 滝と池とタワーが映える、夜の公園の姿です。</p>
+            <p class="note-small src-line">出典：大阪府の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/o140030/daitoshimachi/umekita2ki/index.html" target="_blank" rel="noopener">大阪府の公式ページを見る</a>
+          </div>
+          <div id="project-3" class="official-card reveal">
+            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21L10 3M19 21L14 3"/><path d="M12 18v-2.5M12 12.5v-2.5M12 7V4.5"/></svg></span>
+            <h3>御堂筋の歩行者空間化（大阪市）</h3>
+            <p>大阪のシンボルストリート・御堂筋を、車中心から人中心のストリートへ変える取り組みです。「御堂筋将来ビジョン」に基づき側道の歩行者空間化を進めており、長堀通から千日前通までの区間は2025年3月に整備が完成しました。御堂筋完成100周年の2037年を目標に、全面歩行者空間化（フルモール化）を目指しています。</p>
+            <p class="note-small src-line">出典：大阪市の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/kensetsu/page/0000577275.html" target="_blank" rel="noopener">大阪市の公式ページを見る</a>
+          </div>
+          <div id="project-4" class="official-card reveal">
+            <span class="card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21L10 3M19 21L14 3"/><path d="M12 18v-2.5M12 12.5v-2.5M12 7V4.5"/></svg></span>
+            <h3>淀川左岸線（2期）（大阪市）</h3>
+            <p>阪神高速3号神戸線の海老江ジャンクションから新御堂筋までを結ぶ、約4.4kmの自動車専用道路です。大阪市と阪神高速道路が協力して整備を進めており、都心北部の渋滞緩和が期待されます。完成目標は2032年度（トンネル工事等が順調に進んだ場合）です。</p>
+            <p class="note-small src-line">出典：大阪市の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/kensetsu/page/0000160706.html" target="_blank" rel="noopener">大阪市の公式ページを見る</a>
+          </div>
+          <div id="project-5" class="official-card reveal">
+            <span class="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><circle cx="17.5" cy="5.5" r="2.5"/><path d="M3 13c3.5-4.5 14.5-4.5 18 0"/></svg></span>
+            <h3>夢洲まちづくり ― 万博跡地の活用（大阪市）<span class="pdf-badge">PDF</span></h3>
+            <p>万博の舞台となった夢洲のまちづくりです。第1期は大阪IR（統合型リゾート）を中心に整備が進み、第2期は万博会場跡地などで「万博の理念を継承したまちづくり」を進める方針が、大阪市などの「夢洲まちづくり基本方針」にまとめられています。</p>
+            <p class="note-small src-line">出典：大阪市の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.city.osaka.lg.jp/osakatokei/cmsfiles/contents/0000473/473459/housinhp.pdf" target="_blank" rel="noopener">基本方針（PDF）を見る</a>
+          </div>
+          <div id="project-6" class="official-card reveal">
+            <span class="card-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8.5 21L10 17M15.5 21L14 17"/><path d="M9 13.5h.01M15 13.5h.01"/></svg></span>
+            <h3>リニア中央新幹線（JR東海）</h3>
+            <p>終点は新大阪です。まずは品川・名古屋間を開業し、その後に名古屋・大阪間を建設する計画で、東京と大阪が約1時間で結ばれるようになります。なお、名古屋・大阪間は環境影響評価の手続きがこれからで、大阪までの開業時期はまだ決まっていません。</p>
+            <p class="note-small src-line">出典：JR東海の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://company.jr-central.co.jp/chuoshinkansen/" target="_blank" rel="noopener">JR東海の公式ページを見る</a>
+          </div>
+          <div id="project-7" class="official-card reveal">
+            <h3>森之宮新駅（Osaka Metro中央線）</h3>
+            <img class="card-img" src="morinomiya-station2.jpg" alt="イラスト（完成イメージ図）：森之宮新駅の駅舎と大阪メトロ中央線の高架、大阪公立大学森之宮キャンパス" width="1540" height="1220" loading="lazy" />
+            <p>大阪メトロ中央線の森之宮〜森ノ宮間にできる新しい駅です。大阪公立大学の森之宮キャンパスや大阪城東部地区のまちづくりとあわせて整備が進み、2028年春の開業を目指しています。<span class="illus-tag">イラスト（完成イメージ）</span></p>
+            <div class="card-subgrid" style="grid-template-columns: repeat(2, 1fr);">
+              <img src="osaka-castle.jpg" alt="写真：大阪城公園の庭園から見上げる大阪城の天守閣" width="1536" height="2048" loading="lazy" />
+              <img src="toyotomi-ishigaki.jpg" alt="写真：地下の展示施設で公開されている、豊臣時代の石垣" width="1536" height="2048" loading="lazy" />
+            </div>
+            <p class="note-small" style="margin-top: 10px;">写真：大阪城と、公開展示されている豊臣時代の石垣 ― 森之宮・大阪城公園エリアは、新しいまちづくりと歴史の見どころが重なる場所です。</p>
+            <p class="note-small src-line">出典：大阪メトロの公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://subway.osakametro.co.jp/news/news_release/20221221_morinomiya_ekikousou.php" target="_blank" rel="noopener">大阪メトロの公式ページを見る</a>
+          </div>
+          <div id="project-8" class="official-card reveal">
+            <span class="card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M7 7l2.5 2.5M17 7l-2.5 2.5M7 17l2.5-2.5M17 17l-2.5-2.5"/></svg></span>
+            <h3>空飛ぶクルマ（大阪府）</h3>
+            <p>大阪・関西万博ではデモ飛行が実施されました。拠点となる「大阪港バーティポート」（バーティポート＝空飛ぶクルマ専用の離着陸場）は、日本初の空飛ぶクルマ専用離着陸場として2025年3月に完成し、Osaka Metroが運営しています。大阪府・大阪市・Osaka Metro・SkyDrive・Soracle・丸紅の6者で、商用運航に向けたコンソーシアムを設立。SkyDriveは2028年に周遊飛行サービスの開始をめざしています。</p>
+            <p class="note-small src-line">出典：大阪府の公式ページ（このカードのリンク先）</p>
+            <a class="btn btn-primary" href="https://www.pref.osaka.lg.jp/o110020/energy/sorakuru_jigyouhi/index.html" target="_blank" rel="noopener">大阪府の公式ページを見る</a>
+          </div>
+        </div>
+
+        <figure class="media-figure reveal">
+          <img src="gif-machi.gif" alt="図解アニメーション：森之宮新駅（2028年春開業目標）と、なにわ筋線（2031年春開業目標）という、市域を越える事業を府と市が一体で進めるまちづくりの図解" width="800" height="470" loading="lazy" />
+          <figcaption>図解：市域を越える事業は、府と市が一体で進めます</figcaption>
+        </figure>
+      </section>
+<div class="gururin-spot" style="text-align:right"><button type="button" class="gururin-hidden" data-gururin-page="info" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
 </main>
 <script>
 (function(){var btns=document.querySelectorAll("[data-pt-filter]");var items=document.querySelectorAll("#sr-pt-list .sr-pt-item");var cnt=document.getElementById("sr-pt-count");function apply(f){var n=0;items.forEach(function(it){var show=(f==="all"||it.getAttribute("data-tag")===f);it.style.display=show?"":"none";if(show)n++;});btns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-pt-filter")===f?"true":"false");});if(cnt)cnt.textContent="表示中："+n+"件";}btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-pt-filter"));});});apply("all");})();
@@ -1106,6 +1604,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
                                                                                                 <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
@@ -1207,7 +1706,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.4</p>
+        <p class="version">バージョン v37.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1286,8 +1785,8 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="docs-points.js?v=3740"></script>
-<script src="seasonal.js?v=3740"></script>
-<script src="enhance.js?v=3740"></script>
+<script src="docs-points.js?v=3750"></script>
+<script src="seasonal.js?v=3750"></script>
+<script src="enhance.js?v=3750"></script>
 </body>
 </html>

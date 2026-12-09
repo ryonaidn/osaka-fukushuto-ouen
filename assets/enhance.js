@@ -1258,7 +1258,7 @@
       '<h2>🧭 サイトの使い方</h2>' +
       '<p>はじめての方へ。このサイトの歩き方を、短くご案内します。</p>' +
       '<ul class="gp-links">' +
-      '<li><a href="' + base + 'gururin-chat.html">🌀 ぐるりんに聞く（質問を選ぶだけ）</a></li>' +
+      '<li><a href="' + base + 'search.html#gururin-chat">🌀 ぐるりんに聞く（質問を選ぶだけ）</a></li>' +
       '<li><a href="' + base + 'shindan.html">🔍 関心から探す ― 入口診断</a></li>' +
       '<li><a href="' + base + 'michinori.html">🗓️ 2031年までの道のり（年表）</a></li>' +
       detailRow +
@@ -1434,7 +1434,7 @@
      v36.4（再設計・Ryo承認）：「全部載せ」を改め、柱ページ15件＋全体目次への入口に
      絞った。残りのページは全体目次・各ページの文脈リンク・横断検索から辿れる。
      補助リンク（使い方／ライブラリ／ぐるりんに聞く）は従来どおり上部のピル。 */
-  var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['gururin-chat.html', '💬 ぐるりんに聞く']];
+  var UTILS = [['guide.html', '📖 使い方'], ['library.html', '📚 ライブラリ'], ['search.html', '💬 ぐるりんに聞く']];
 
   function hrefFor(f) {
     if (f === 'index.html') return base ? base.replace(/[^/]+\/$/, '') + 'index.html' : '../index.html';

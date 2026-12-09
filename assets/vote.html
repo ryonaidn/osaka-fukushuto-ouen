@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3740" />
+    <link rel="stylesheet" href="site.css?v=3750" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -53,6 +53,27 @@
     }
     </script>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<style>
+      /* 投票のあと（v22.50）：ページ内スタイル。色は既存のCSS変数のみ使用。moshi.html の流儀を踏襲 */
+      .ms-alert { background: var(--card2); border: 2px solid var(--green); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; line-height: 1.8; }
+      .ms-note { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: var(--radius); padding: 10px 16px; margin: 12px 0; line-height: 1.8; font-size: .95rem; }
+      .ms-media { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 12px 0 6px; }
+      @media (min-width: 720px) { .ms-media { grid-template-columns: 1fr 1fr 1fr; } }
+      .ms-media a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; text-decoration: none; color: var(--ink); }
+      .ms-media strong { display: block; font-size: 1.02rem; margin-bottom: 3px; }
+      .ms-media span { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+      .ms-sources { font-size: .92rem; line-height: 1.9; }
+      .ms-sources li { margin: 6px 0; overflow-wrap: anywhere; }
+      .ta-switch { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 4px; }
+      .ta-btn { flex: 1 1 180px; padding: 14px 12px; border-radius: var(--radius); border: 2px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: 1.02rem; cursor: pointer; line-height: 1.5; }
+      .ta-btn[aria-pressed="true"] { border-color: var(--green); background: var(--card2); }
+      .ta-panel[hidden] { display: none; }
+      .ta-steps { list-style: none; padding: 0; margin: 12px 0; }
+      .ta-step { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0; line-height: 1.8; }
+      .ta-step .ta-date { display: block; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+      .ta-panel-b .ta-step { border-left-color: var(--muted); }
+      .ta-panel-b .ta-step .ta-date { color: var(--ink-soft); }
+    </style>
 </head>
 <body>
 
@@ -296,7 +317,7 @@
           </article>
         </div>
         <p style="margin-top:18px">暮らしの窓口は今のまま、広域の仕事は府へ。だからこそ、2027年4月11日（予定）の住民投票では「賛成」に一票を。</p>
-        <p style="margin-top:14px">投票の結果で、その後がどう変わるかは、<a href="tohyo-no-ato.html">「投票のあと ― 賛成・反対で、どう変わる？」</a>で分岐シミュレーションとして読み比べられます。</p>
+        <p style="margin-top:14px">投票の結果で、その後がどう変わるかは、<a href="vote.html#tohyo-no-ato">「投票のあと ― 賛成・反対で、どう変わる？」</a>で分岐シミュレーションとして読み比べられます。</p>
 </section>
 <section id="vote-how">
         <div class="sec-head reveal">
@@ -409,6 +430,70 @@
 <p><a class="btn btn-primary" href="https://fukushutokoso.oneosaka.jp/volunteer/recruit/" target="_blank" rel="noopener">公式フォームを開く（大阪維新の会）</a></p>
 </div>
 </section>
+
+<section id="tohyo-no-ato">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">SPECIAL</span>
+          <h2>投票のあと ― 賛成・反対で、どう変わる？</h2>
+          <p>2027年4月11日（予定）の住民投票の結果で、その後の大阪がどう変わるか。賛成が多かった場合と、反対が多かった場合の2つの道のりを、分岐で読み比べられるシミュレーションです。</p>
+        </div>
+
+        <div class="ms-alert reveal">
+          <p><strong>これは想定にもとづくシミュレーションです。</strong> このページは、住民投票の結果によってその後がどう変わるかを、協定書案・副首都法・公表資料の手続きの流れにもとづいて想像してみる読み物です。将来の出来事は予定・想定を含み、断定するものではありません。手続きの公式な流れは<a href="michinori.html">「2031年までの道のり」</a>もあわせてご覧ください。</p>
+        </div>
+
+        <h3 id="ta-about" style="margin-top:26px;">このページの読み方</h3>
+        <p>下のボタンで、2つの分岐を切り替えられます。「両方ならべる」を選ぶと、2つの道のりを続けて読めます。どちらの分岐も、相手側を貶める書き方はせず、手続きと構造の説明に徹しています。</p>
+
+        <div class="ta-switch" role="group" aria-label="分岐の切り替え">
+          <button type="button" class="ta-btn" data-ta="a" aria-pressed="true">分岐A<br />賛成が多かったら</button>
+          <button type="button" class="ta-btn" data-ta="b" aria-pressed="false">分岐B<br />反対が多かったら</button>
+          <button type="button" class="ta-btn" data-ta="both" aria-pressed="false">両方ならべる</button>
+        </div>
+
+        <div class="ta-panel ta-panel-a" id="ta-panel-a">
+          <h3 style="margin-top:26px;">分岐A ― 賛成が多かったら</h3>
+          <ol class="ta-steps">
+            <li class="ta-step reveal"><span class="ta-date">2027年2月（予定） ― 両議会で承認</span>大阪府議会と大阪市議会で協定書が審議され、承認されます。ここが道のりの最初の大きな関門で、承認がなければ住民投票には進みません。</li>
+            <li class="ta-step reveal"><span class="ta-date">2027年4月11日（予定） ― 住民投票で賛成が過半数</span>大阪市の有権者の投票で、賛成が反対を上回れば可決です。投票率による成立要件はありません。</li>
+            <li class="ta-step reveal"><span class="ta-date">可決のあと ― 総務大臣へ特別区設置を申請</span>可決を受けて、大阪府知事が総務大臣へ特別区の設置を申請します。手続きが進み、特別区の設置が正式に決まります。</li>
+            <li class="ta-step reveal"><span class="ta-date">2027年6月以降 ― 副首都の指定申出も可能に</span>副首都法にもとづく副首都の指定申出は、2027年6月以降に行えます。ただし特別区ルートでは、指定の効力が発生するのは特別区の設置日（2031年1月1日）です。国の手続きは、特別区設置の手続きとは別に進みます。</li>
+            <li class="ta-step reveal"><span class="ta-date">2027年〜2030年 ― 約4年の準備期間</span>システムの移行、庁舎の使い方、職員の配置などを具体的に詰めていく期間です。初期コストは624億円（大半はシステム改修費）という試算が示され、職員の具体的な配置はこの期間中に精査されます。その間も、窓口は今の区役所の場所で、これまで通り使えます。</li>
+            <li class="ta-step reveal"><span class="ta-date">2031年1月1日 ― 4つの特別区が設置</span>大阪市は4つの特別区（淀川区・北区・中央区・天王寺区）へ移行します。今の24行政区は地域自治区として残り、窓口は今の区役所の場所で続きます。副首都指定の効力も、この日に発生します。</li>
+          </ol>
+        </div>
+
+        <div class="ta-panel ta-panel-b" id="ta-panel-b" hidden>
+          <h3 style="margin-top:26px;">分岐B ― 反対が多かったら</h3>
+          <p>住民投票で反対が多かった場合、それは「今の大阪市の形を選ぶ」という住民の判断です。その先の姿を、分岐Aと同じ物差しで描きます。</p>
+          <ol class="ta-steps">
+            <li class="ta-step reveal"><span class="ta-date">特別区は設置されない</span>大阪市は政令指定都市のまま残ります。協定書にもとづく区割り・財産分け・職員の移行は行われません。</li>
+            <li class="ta-step reveal"><span class="ta-date">二重行政の構造は残る</span>大阪府と大阪市が、それぞれ広域の仕事を担う構造はそのままです。仕事の重なりをどう解消するかは、引き続き個別の連携で対応していく課題として残ります。</li>
+            <li class="ta-step reveal"><span class="ta-date">府市連携で対応していく</span>府市一体条例などの仕組みを使い、今の府市の体制（このサイトで「バーチャル大阪都」と呼ぶ形）で連携を続けます。ただし、この形は知事と市長の合意が土台のため、首長が代われば連携の形が揺らぐ面は残ります。</li>
+            <li class="ta-step reveal"><span class="ta-date">副首都の指定は、別の道が残る</span>副首都法には、大阪府と大阪市が連携協約を結んで指定をめざすルートもあります。このルートでは指定の効力は告示の日に発生しますが、連携協約が解消されれば指定が取り消される場合があります。</li>
+            <li class="ta-step reveal"><span class="ta-date">再挑戦するなら、最初から</span>もう一度特別区の設置をめざす場合は、法定協議会の設置から手続きをやり直すことになります。協定書を作り直し、両議会の承認と住民投票を経る、時間のかかる道のりです。</li>
+          </ol>
+        </div>
+
+        <h3 id="ta-common" style="margin-top:26px;">どちらの結果でも変わらないこと</h3>
+        <div class="ms-note reveal">
+          <p>投票の結果にかかわらず、投票日までの暮らしは今のまま続きます。また、どちらの結果でも、副首都をめざすための法律（副首都法）自体は残ります。分岐Aでも分岐Bでも、暮らしの窓口は今の区役所の場所で使えます（分岐Aでは、設置後に24行政区が地域自治区として残るためです）。</p>
+        </div>
+        <p>このサイトは副首都構想を応援する立場ですが、反対が多かった場合の姿も、事実と構造にもとづいて正直に描くことが、知ってから決めるための材料になると考えています。</p>
+
+        <h3 id="ta-links" style="margin-top:26px;">あわせて読みたい</h3>
+        <div class="ms-media">
+          <a class="reveal" href="michinori.html"><strong>2031年までの道のり</strong><span>協定書案の決定から両議会・住民投票・準備期間・特別区設置まで、公式の流れを年表でまとめました。</span></a>
+          <a class="reveal" href="vote.html"><strong>住民投票のページ</strong><span>投票の仕組みと、いまの疑問への短い回答をまとめています。投票日は2027年4月11日（予定）です。</span></a>
+          <a class="reveal" href="hikaku.html"><strong>比べてみる</strong><span>特別区と今の政令市の仕組みの違いを、項目ごとに並べて比べられます。</span></a>
+        </div>
+
+        <h3 style="margin-top:26px;">出典</h3>
+        <ul class="ms-sources">
+          <li>このサイト「2031年までの道のり」（協定書案・大阪府・大阪市の公表資料をもとに作成） <a href="michinori.html">michinori.html</a></li>
+          <li>公式サイト「大阪副首都構想、はじまる。」 <a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">https://fukushutokoso.oneosaka.jp</a></li>
+        </ul>
+        </section>
 </main>
 <section id="vote-action-next"><h2>投票に行く準備を、カードで宣言する</h2><p>準備ができたら、<a href="tool-reason.html#tool-vote">「投票に行く」宣言カード</a>で気持ちを形にできます。あわせて<a href="tool.html#ouen-checklist">応援チェックリスト</a>で、投票日（2027年4月11日（予定））のカレンダー登録が済んでいるか確認してください。</p></section>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
@@ -424,6 +509,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
                                                                                                 <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
@@ -524,7 +610,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.4</p>
+        <p class="version">バージョン v37.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1316,7 +1402,26 @@ head.appendChild(wrap);
   }
 })();
 </script>
-<script src="seasonal.js?v=3740"></script>
-<script src="enhance.js?v=3740"></script>
+<script>
+    (function () {
+      var btns = document.querySelectorAll('.ta-btn');
+      var pa = document.getElementById('ta-panel-a');
+      var pb = document.getElementById('ta-panel-b');
+      if (!btns.length || !pa || !pb) return;
+      function show(mode) {
+        pa.hidden = (mode === 'b');
+        pb.hidden = (mode === 'a');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-ta') === mode ? 'true' : 'false');
+        }
+      }
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () { show(this.getAttribute('data-ta')); });
+      }
+      show('a');
+    })();
+    </script>
+<script src="seasonal.js?v=3750"></script>
+<script src="enhance.js?v=3750"></script>
 </body>
 </html>

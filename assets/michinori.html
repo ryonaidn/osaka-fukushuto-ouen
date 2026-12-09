@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3740" />
+    <link rel="stylesheet" href="site.css?v=3750" />
     <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -89,6 +89,27 @@
       }
     </style>
       <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+<style>
+.sg-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+.sg-cell { border: 2px solid var(--border, #c9d4c5); border-radius: 12px; padding: 10px 8px; min-height: 86px; background: var(--card, #fff); line-height: 1.5; }
+.sg-cell .sg-no { display: block; font-size: .78em; font-weight: 700; color: #0f5132; }
+html[data-theme="dark"] .sg-cell .sg-no { color: #9fd3ae; }
+.sg-cell .sg-name { display: block; font-weight: 700; font-size: .92em; margin-top: 2px; }
+.sg-cell.is-done { opacity: .75; }
+.sg-cell.is-now { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15,81,50,.25); }
+.sg-cell.is-goal { border-color: #b7791f; }
+.sg-panel { border: 2px solid #0f5132; border-radius: 14px; padding: 16px; margin: 14px 0; line-height: 1.8; background: var(--card, #fff); }
+.sg-panel h3 { margin: 0 0 6px; }
+.sg-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.sg-btn { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid #0f5132; background: #0f5132; color: #fff; cursor: pointer; min-height: 44px; }
+.sg-btn.sub { background: transparent; color: #0f5132; }
+html[data-theme="dark"] .sg-btn.sub { color: #9fd3ae; border-color: #9fd3ae; }
+.sg-dice { font-size: 1.6em; font-weight: 800; min-width: 2.2em; text-align: center; }
+.sg-status { font-weight: 700; }
+.sg-points { margin: 0 0 10px; padding-left: 1.4em; line-height: 1.8; }
+.sg-points li { margin-bottom: 4px; }
+.sg-note { margin-top: 18px; line-height: 1.8; }
+</style>
 </head>
 <body>
 
@@ -201,7 +222,7 @@
         <a href="#michinori-vis">インタラクティブ年表</a> <a href="#vote">住民投票とは</a>
         <a href="#michinori-howto">使い方</a>
         <a href="#michinori-links">あわせて読みたい</a>
-        <a href="sugoroku.html">手続きすごろく（遊べる版）</a>
+        <a href="michinori.html#sugoroku-game">手続きすごろく（遊べる版）</a>
       </div>
     </nav>
 
@@ -211,7 +232,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">ROADMAP</span>
           <h2>2031年までの道のり ― 協定書案から、特別区の設置まで</h2>
-          <p>2026年11月26日に協定書案が決まりました。その前には、2010年の提唱、2度の住民投票（2015年・2020年）、副首都法の制定という歩みがありました。ここから先は、両議会での承認、住民投票、準備期間を経て、2031年1月1日の特別区設置までが一本の道のりです。この年表は、過去から将来までを一続きでたどれるようにしています。節目ごとに「何が起きるか」と、詳しく知るためのリンクをまとめました。遊びながら手続きの順番を覚えたい方は「<a href="sugoroku.html">手続きすごろく</a>」もどうぞ。将来の日付は、決まっていること・予定・想定を区別して書いています。</p>
+          <p>2026年11月26日に協定書案が決まりました。その前には、2010年の提唱、2度の住民投票（2015年・2020年）、副首都法の制定という歩みがありました。ここから先は、両議会での承認、住民投票、準備期間を経て、2031年1月1日の特別区設置までが一本の道のりです。この年表は、過去から将来までを一続きでたどれるようにしています。節目ごとに「何が起きるか」と、詳しく知るためのリンクをまとめました。遊びながら手続きの順番を覚えたい方は「<a href="michinori.html#sugoroku-game">手続きすごろく</a>」もどうぞ。将来の日付は、決まっていること・予定・想定を区別して書いています。</p>
         </div>
         <div class="mc-guide reveal">
           <img src="gururin-mini.png" alt="" width="54" height="56" loading="lazy" />
@@ -525,6 +546,49 @@
           </div>
         </div>
       </section>
+
+<section id="sugoroku-intro">
+<div class="sec-head reveal">
+<span class="sec-tag tag-green">遊んで学ぶ</span>
+<h2>手続きすごろく ― 遊びながら学ぶ、副首都への道のり</h2>
+<p>副首都構想が実現するまでには、法律・議会・住民投票・国の指定といった手続きのステップがあります。このページは、その道のりをすごろくにした「遊べる版」です。サイコロを振る（または「1マス進む」ボタン）たびに、止まったマスの手続きの説明が読めます。</p>
+<p>事実を時系列で正確に追いたい方は、年表の「<a href="michinori.html">2031年までの道のり</a>」をご覧ください。このすごろくは、その年表をもとに、手続きの順番と意味を楽しく覚えるためのページです。各マスの説明は、副首都法や協定書案、政府の「基本的考え方」など、出典のある事実だけをもとに書いています。</p>
+<p>遊びはすべて端末の中で完結します。サイコロの結果や進み具合が外部へ送信されることはありません。</p>
+</div>
+<h3>遊び方</h3>
+<ul class="sg-points">
+ <li>「サイコロを振る」を押すと、1〜3の目が出て、その数だけマスを進みます。「1マス進む」ボタンでも1つずつ進めます。</li>
+ <li>止まったマスの説明と、くわしく読める関連ページへのリンクが下のパネルに表示されます。マスをクリックしても、そのマスの説明が見られます。</li>
+ <li>最後のマス「2031年1月1日 特別区設置」に着くとゴールです。「はじめから」でスタートに戻れます。</li>
+</ul>
+</section>
+<section id="sugoroku-game">
+<div class="sec-head reveal">
+<h2>すごろく</h2>
+</div>
+<ol class="sg-board" id="sg-board"></ol>
+<div class="sg-controls">
+ <button type="button" class="sg-btn" id="sg-roll">🎲 サイコロを振る</button>
+ <button type="button" class="sg-btn sub" id="sg-step">1マス進む</button>
+ <button type="button" class="sg-btn sub" id="sg-reset">はじめから</button>
+ <span class="sg-dice" id="sg-dice" aria-label="サイコロの目">―</span>
+ <span class="sg-status" id="sg-status" role="status"></span>
+</div>
+<div class="sg-panel" id="sg-panel" aria-live="polite"></div>
+<p class="sg-note">※ マスの日付・手続きは、2026年12月9日時点で確認できる公式の情報に基づきます。住民投票の日は「2027年4月11日（予定）」で、正式な日程は今後の手続きで決まります。くわしい出典は年表「<a href="michinori.html">2031年までの道のり</a>」と「<a href="shiryo.html">資料室</a>」にまとめています。</p>
+</section>
+<section id="sugoroku-related">
+<div class="sec-head reveal">
+<h2>関連ページ</h2>
+</div>
+<ul class="sg-points">
+ <li><a href="michinori.html">2031年までの道のり</a> ― このすごろくの元になった年表です。節目ごとに、関係するQ&amp;A・解説動画・図解GIFへのリンクがあります。</li>
+ <li><a href="vote.html">住民投票のページ</a> ― 住民投票の仕組みと、投票日（2027年4月11日（予定））の案内です。</li>
+ <li><a href="kyotei.html">協定書案の読み解き</a> ― 特別区設置協定書案の区割り・定数・財政調整を読み解きます。</li>
+ <li><a href="shiryo.html">資料室</a> ― 副首都法の条文や協定書案など、公式資料と議事録の置き場です。</li>
+ <li><a href="contents.html">全体目次</a> ― サイトの全ページの一覧です。</li>
+</ul>
+</section>
 </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="ronten.html">論点マップ（論点から探す）</a></li><li><a href="contents.html">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
@@ -539,6 +603,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
                                                                                                 <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
                                                                                                 <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
                                                                                                 <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
@@ -639,7 +704,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v37.4</p>
+        <p class="version">バージョン v37.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -833,7 +898,75 @@
   }
 })();
 </script>
-<script src="seasonal.js?v=3740"></script>
-<script src="enhance.js?v=3740"></script>
+<script>
+(function () {
+  var CELLS = [
+    { name: "スタート", date: "出発点", text: "ここがスタートです。副首都構想は、法律（副首都法）にもとづいて、議会・住民投票・国の指定という手続きを順番に進んでいく仕組みになっています。サイコロを振って、ゴールを目指しましょう。", links: [["concept.html", "構想の中身・ヒストリー"]] },
+    { name: "副首都法が成立", date: "2026年7月24日", text: "「副首都法」（令和8年法律第78号）が2026年7月24日に成立しました。特別区の設置と副首都の指定を一続きで進めるための、法的な土台となる法律です。", links: [["shiryo.html", "資料室（副首都法の条文）"], ["michinori.html", "年表で見る"]] },
+    { name: "副首都法の公布・施行", date: "2026年7月31日公布・10月30日施行", text: "副首都法は2026年7月31日に公布され、10月30日に施行されました。法律が実際に効力を持ち始めたことで、その後の協定書案づくりや議会の手続きを進められるようになりました。", links: [["shiryo.html", "資料室"], ["michinori.html", "年表で見る"]] },
+    { name: "協定書案が決定", date: "2026年11月26日", text: "特別区設置協定書案が、2026年11月26日に決まりました。4つの特別区（淀川・北・中央・天王寺）の区割りや議員定数、財政調整の仕組みなど、特別区の設計図にあたる内容がまとまった節目です。", links: [["kyotei.html", "協定書案の読み解き"], ["kaigi.html", "会議を3分で"]] },
+    { name: "政府の「基本的考え方」が正式決定", date: "2026年11月27日", text: "政府の副首都に関する「基本的考え方」が、2026年11月27日に正式に決まりました。副首都の指定の進め方など、国としての考え方が示されたことで、指定に向けた道筋がはっきりしました。", links: [["shiryo.html", "資料室"], ["michinori.html", "年表で見る"]] },
+    { name: "両議会で審議・承認", date: "2027年2月", text: "協定書案は、大阪府議会と大阪市議会の両方で審議され、承認される必要があります（両議会）。両方の議会で認められてはじめて、次の住民投票へ進みます。", links: [["kaigi.html", "会議を3分で"], ["michinori.html", "年表で見る"]] },
+    { name: "住民投票", date: "2027年4月11日（予定）", text: "大阪市民が、特別区の設置に賛成か反対かを直接投票で決めます。投票日は2027年4月11日（予定）です。賛成が多数になれば、次の指定の手続きへ進みます。", links: [["vote.html", "住民投票のページ"], ["vote.html#tohyo-no-ato", "投票のあと"]] },
+    { name: "副首都の指定を申請", date: "2027年6〜9月（可決の場合）", text: "住民投票で可決されたら、2027年6〜9月に、副首都の指定を国へ申請する想定です。申請は、住民投票の結果を受けて行う手続きです。", links: [["michinori.html", "年表で見る"], ["concept.html", "構想の中身・ヒストリー"]] },
+    { name: "副首都の指定", date: "申請のあと", text: "国の審査を経て、大阪が副首都に指定されます。指定されると、副首都としての機能を発揮するための取り組みが、国と連携して進められていきます。", links: [["concept.html", "構想の中身・ヒストリー"], ["michinori.html", "年表で見る"]] },
+    { name: "寄り道：名称変更の手続き", date: "別のルート", text: "「大阪府」の名称変更は、このすごろくの本線とは別の手続きです。副首都法の附則では、議会の議決と国会の承認で進める仕組みとされ、住民投票の規定はありません。住民投票で問われるのは、特別区設置協定書への賛否です。", links: [["qa.html", "チャット・Q&A"], ["michinori.html", "年表で見る"]] },
+    { name: "設置に向けた準備期間", date: "2027年〜2030年", text: "特別区の設置に向けて、庁舎やシステム、職員の移行などの準備が進められる期間です。協定書案では、設置の初期費用として624億円（システム改修561億円・庁舎改修48億円など）が見込まれています。", links: [["numbers.html", "数字で見る大阪"], ["kyotei.html", "協定書案の読み解き"]] },
+    { name: "ゴール：特別区が設置される", date: "2031年1月1日", text: "ゴールです。住民投票で可決されれば、2031年1月1日に4つの特別区（淀川・北・中央・天王寺）が設置される想定です。ここまでたどった手続きの一つひとつが、この日につながっています。年表でも流れを確認してみてください。", links: [["michinori.html", "2031年までの道のり（年表）"], ["myward.html", "あなたの区"]] }
+  ];
+  var pos = 0;
+  var board = document.getElementById('sg-board');
+  var panel = document.getElementById('sg-panel');
+  var status = document.getElementById('sg-status');
+  var diceEl = document.getElementById('sg-dice');
+  CELLS.forEach(function (c, i) {
+    var li = document.createElement('li');
+    li.className = 'sg-cell' + (i === CELLS.length - 1 ? ' is-goal' : '');
+    li.id = 'sg-cell-' + i;
+    var no = document.createElement('span'); no.className = 'sg-no'; no.textContent = i === 0 ? 'START' : (i === CELLS.length - 1 ? 'GOAL' : String(i));
+    var nm = document.createElement('span'); nm.className = 'sg-name'; nm.textContent = c.name;
+    li.appendChild(no); li.appendChild(nm);
+    li.addEventListener('click', function () { show(i); });
+    board.appendChild(li);
+  });
+  function show(i) {
+    var c = CELLS[i];
+    panel.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = c.name + '（' + c.date + '）'; panel.appendChild(h);
+    var p = document.createElement('p'); p.textContent = c.text; panel.appendChild(p);
+    var lp = document.createElement('p');
+    lp.appendChild(document.createTextNode('くわしくは：'));
+    c.links.forEach(function (l, j) {
+      if (j > 0) lp.appendChild(document.createTextNode('／'));
+      var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1]; lp.appendChild(a);
+    });
+    panel.appendChild(lp);
+  }
+  function render() {
+    for (var i = 0; i < CELLS.length; i++) {
+      var el = document.getElementById('sg-cell-' + i);
+      el.classList.toggle('is-now', i === pos);
+      el.classList.toggle('is-done', i < pos);
+    }
+    show(pos);
+    status.textContent = pos === CELLS.length - 1 ? 'ゴールに着きました！🎉' : 'いまのマス：' + (pos + 1) + '／' + CELLS.length;
+  }
+  function move(n) {
+    pos = Math.min(pos + n, CELLS.length - 1);
+    render();
+  }
+  document.getElementById('sg-roll').addEventListener('click', function () {
+    if (pos >= CELLS.length - 1) return;
+    var n = 1 + Math.floor(Math.random() * 3);
+    diceEl.textContent = '🎲 ' + n;
+    move(n);
+  });
+  document.getElementById('sg-step').addEventListener('click', function () { diceEl.textContent = '―'; move(1); });
+  document.getElementById('sg-reset').addEventListener('click', function () { pos = 0; diceEl.textContent = '―'; render(); });
+  render();
+})();
+</script>
+<script src="seasonal.js?v=3750"></script>
+<script src="enhance.js?v=3750"></script>
 </body>
 </html>
