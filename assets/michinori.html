@@ -1071,25 +1071,62 @@
 (function () {
   'use strict';
   var el = document.getElementById('roadmap-vis');
-  if (!el || !window.vis) return;
-  var items = new vis.DataSet([
-    { id: 1, content: '「大阪の副首都構想」を策定', start: '2026-02-01', className: 'done-item' },
-    { id: 2, content: '大都市制度協議会を設置', start: '2026-06-01', className: 'done-item' },
-    { id: 3, content: '「副首都法」が施行', start: '2026-10-01', className: 'done-item' },
-    { id: 4, content: '協定書案を法定協議会で決定', start: '2026-11-26', className: 'done-item' },
-    { id: 5, content: '大阪維新の会が「大阪副首都構想」を発表', start: '2026-11-27', className: 'done-item' },
-    { id: 6, content: '政府が副首都整備の「基本的考え方」を決定', start: '2026-11-27', className: 'done-item' },
-    { id: 7, content: '総務大臣と協議・確認', start: '2026-12-01', end: '2027-01-31', className: 'plan-item' },
-    { id: 8, content: '協定書を決定・両議会で承認', start: '2027-02-01', className: 'plan-item' },
-    { id: 9, content: '住民投票（2027年4月11日（予定））', start: '2027-04-11', className: 'plan-item' },
-    { id: 10, content: '特別区を設置（可決の場合）', start: '2031-01-01', className: 'plan-item' }
-  ]);
-  new vis.Timeline(el, items, {
-    start: '2026-01-01', end: '2027-12-31',
-    min: '2025-06-01', max: '2032-06-01',
-    zoomable: true, stack: true, locale: 'ja',
-    margin: { item: 8 }
-  });
+  if (!el) return;
+  /* 年表の10項目（動かせる年表と静的フォールバックで共用する正本データ） */
+  var ITEMS = [
+    { content: '「大阪の副首都構想」を策定', start: '2026-02-01', label: '2026年2月', className: 'done-item' },
+    { content: '大都市制度協議会を設置', start: '2026-06-01', label: '2026年6月', className: 'done-item' },
+    { content: '「副首都法」が施行', start: '2026-10-01', label: '2026年10月', className: 'done-item' },
+    { content: '協定書案を法定協議会で決定', start: '2026-11-26', label: '2026年11月26日', className: 'done-item' },
+    { content: '大阪維新の会が「大阪副首都構想」を発表', start: '2026-11-27', label: '2026年11月27日', className: 'done-item' },
+    { content: '政府が副首都整備の「基本的考え方」を決定', start: '2026-11-27', label: '2026年11月27日', className: 'done-item' },
+    { content: '総務大臣と協議・確認', start: '2026-12-01', end: '2027-01-31', label: '2026年12月〜2027年1月', className: 'plan-item' },
+    { content: '協定書を決定・両議会で承認', start: '2027-02-01', label: '2027年2月', className: 'plan-item' },
+    { content: '住民投票（2027年4月11日（予定））', start: '2027-04-11', label: '2027年4月11日（予定）', className: 'plan-item' },
+    { content: '特別区を設置（可決の場合）', start: '2031-01-01', label: '2031年1月1日', className: 'plan-item' }
+  ];
+  /* フォールバック：vis-timeline が読み込めない・描画できない端末でも、同じ10項目を静的リストで必ず読めるようにする（v35.4追加修正） */
+  function renderFallback() {
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
+    el.innerHTML = '';
+    var note = document.createElement('p');
+    note.textContent = '動かせる年表を表示できなかったため、同じ内容を一覧で表示しています。緑が実施済み、黄色が予定・想定です。';
+    el.appendChild(note);
+    var ul = document.createElement('ul');
+    ul.className = 'roadmap-fallback';
+    ul.style.cssText = 'list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;';
+    ITEMS.forEach(function (it) {
+      var li = document.createElement('li');
+      var done = it.className === 'done-item';
+      li.style.cssText = done
+        ? 'background:#e3efe0;border:1px solid #9db98f;color:#243018;border-radius:8px;padding:8px 12px;'
+        : 'background:#fdf3e0;border:1px solid #dbb96a;color:#3d2f10;border-radius:8px;padding:8px 12px;';
+      var when = document.createElement('strong');
+      when.textContent = it.label;
+      li.appendChild(when);
+      li.appendChild(document.createTextNode(' ― ' + it.content + '（' + (done ? '実施済み' : '予定・想定') + '）'));
+      ul.appendChild(li);
+    });
+    el.appendChild(ul);
+  }
+  try {
+    if (!window.vis || !vis.DataSet || !vis.Timeline) throw new Error('vis-timeline unavailable');
+    var items = new vis.DataSet(ITEMS.map(function (it) {
+      var o = { content: it.content, start: it.start, className: it.className };
+      if (it.end) o.end = it.end;
+      return o;
+    }));
+    new vis.Timeline(el, items, {
+      start: '2026-01-01', end: '2027-12-31',
+      min: '2025-06-01', max: '2032-06-01',
+      zoomable: true, stack: true, locale: 'ja',
+      margin: { item: 8 }
+    });
+    if (!el.childNodes.length) renderFallback();
+  } catch (e) {
+    renderFallback();
+  }
 })();
 </script>
 <script src="seasonal.js?v=3540"></script>
