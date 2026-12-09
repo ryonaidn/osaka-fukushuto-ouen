@@ -186,5 +186,16 @@
       <itunes:duration>10:02</itunes:duration>
       <itunes:episode>15</itunes:episode>
     </item>
+    <item>
+      <title>「看板の掛け替え」と言われた — 12月8日、3会派の共同会見にどう答える？</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=16</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=16</guid>
+      <pubDate>Wed, 09 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分39秒。朝に聴くのがおすすめです。
+ミューとハルが、12月8日の大阪市議会・三会派の共同会見に答えます。「看板の掛け替え」という批判、連携協約と特別区のルートの違い、財政試算の前提の話です。反対の声にも向き合い、一次資料で確かめていくという話です。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-06.mp3" length="9270605" type="audio/mpeg"/>
+      <itunes:duration>9:39</itunes:duration>
+      <itunes:episode>16</itunes:episode>
+    </item>
   </channel>
 </rss>
