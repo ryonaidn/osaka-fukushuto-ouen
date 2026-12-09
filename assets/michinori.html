@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3610" />
+    <link rel="stylesheet" href="site.css?v=3620" />
     <link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -76,6 +76,12 @@
       .mc-card p { margin: 0 0 8px; line-height: 1.75; }
       .mc-note { margin-top: 12px; background: var(--card2); border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px 14px; font-size: 0.94rem; line-height: 1.7; }
       .mc-links { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+      .lv-table-wrap { overflow-x: auto; margin: 10px 0; }
+      .lv-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+      .lv-table th, .lv-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; line-height: 1.6; }
+      .lv-table th { background: var(--card2); }
+      .lv-table td.num, .lv-table th.num { text-align: right; white-space: nowrap; }
       .mc-anim .mc-node { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
       .mc-anim .mc-node.mc-in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) {
@@ -326,6 +332,7 @@
               <p>「副首都法」（令和8年法律第78号）が成立し、2026年10月30日に施行されました（参議院本会議では賛成123票・反対121票）。これにより、特別区の設置と副首都の指定を一続きで進める「副首都構想」の法的な土台ができました。この法律のもとで、同じ年の11月26日に協定書案が決まります。</p>
               <ul class="mc-links">
                 <li><a href="qa-article.html?no=91">Q&amp;A「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」</a></li>
+                <li><a href="#law-votes">副首都法の国会採決 ― 政党・会派別の賛否はこちら</a></li>
                 <li><a href="qa-article.html?no=17">Q&amp;A「決まるまでの手続きはどうなっているの？」</a></li>
               </ul>
             </div>
@@ -475,6 +482,53 @@
           </figure>
           <p>指定の効力が発生する日は、進め方で違います。府と市が約束事で進める「<a href="qa.html#term-renkei">連携協約</a>」ルートでは国の告示の日、特別区を設置するルートでは特別区が始まる日（2031年1月1日）です。詳しくは、Q&amp;Aの<a href="qa.html#qa-91">「特別区だと副首都の効力発生が2031年で遅すぎるのでは？」</a>で解説しています。</p>
         </div>
+
+        <div class="history-card reveal" id="law-votes">
+          <h3>副首都法の国会採決 ― 政党・会派別の賛否</h3>
+          <p>副首都法（正式名称「国家社会機能継続性確保施策及び副首都の整備に係る施策の推進に関する法律」、令和8年法律第78号）は、議員立法（第221回国会・衆法第27号）として国会で審議され、成立しました。提出者は簗和生君外7名で、提出会派は自由民主党・無所属の会と日本維新の会です。ここでは、成立までの経過と、衆議院・参議院それぞれの政党・会派別の賛否を、公式記録に基づいて並べます。国会の会派名は衆議院と参議院で異なるため、公式記録の会派名のまま書いています。</p>
+          <h4>成立までの経過</h4>
+          <ul>
+            <li><strong>2026年6月24日</strong>：衆議院に提出。6月26日に地域活性化・こども政策・デジタル社会形成に関する特別委員会へ付託され、6月30日に趣旨説明、7月1日・13日・14日・15日に質疑が行われました（国民民主党・無所属クラブ提出の「特別市」法案・「同日選挙禁止」法案と一括して審議）。</li>
+            <li><strong>2026年7月15日</strong>：衆議院の委員会で、自民・維新・チームみらいの三会派共同提案による修正案と、修正部分を除く原案が可決されました（修正議決）。同日の衆議院本会議に緊急上程され、起立採決で起立多数となり、委員長報告のとおり修正議決（可決）され、参議院へ送られました。</li>
+            <li><strong>2026年7月21〜24日</strong>：参議院の沖縄・北方問題及び地方に関する特別委員会で審議（総務委員会との連合審査会、参考人質疑を含む）。7月24日に委員会で可決され、あわせて7項目の附帯決議が付されました。</li>
+            <li><strong>2026年7月24日</strong>：参議院本会議に緊急上程され、押しボタン式投票で<strong>賛成123・反対121</strong>の賛成多数で可決・成立しました。</li>
+            <li><strong>2026年7月31日</strong>：公布（令和8年法律第78号）。<strong>10月30日</strong>に施行されました。</li>
+          </ul>
+          <h4>衆議院の賛否（2026年7月15日）</h4>
+          <p>委員会（地域活性化・こども政策・デジタル社会形成に関する特別委員会）では、修正案・原案とも次の賛否で可決されました。本会議でも、会派別の態度は委員会と同一と記録されています。</p>
+          <div class="lv-table-wrap"><table class="lv-table">
+            <tr><th>態度</th><th>会派</th></tr>
+            <tr><td>賛成</td><td>自由民主党・無所属の会、日本維新の会、チームみらい</td></tr>
+            <tr><td>反対</td><td>中道改革連合・無所属、国民民主党・無所属クラブ、参政党、日本共産党</td></tr>
+          </table></div>
+          <p>※衆議院本会議は<strong>起立採決</strong>のため、<strong>票数の公式記録はありません</strong>。人数を会派の所属議員数に当てはめた数字が参考値として紹介されることがありますが、公式の票数ではないため、このサイトでは載せていません。また、れいわ新選組については、衆議院の会派別採決記録に同会派が現れておらず、<strong>衆議院での態度の記録はありません</strong>（参議院では反対に5票が記録されています）。</p>
+          <h4>参議院の賛否（2026年7月24日）</h4>
+          <p>委員会（沖縄・北方問題及び地方に関する特別委員会）では可決され、7項目の附帯決議が行われたことが参議院公報で確認できます。ただし、<strong>委員会採決の会派別内訳は公式公報に掲載されておらず、未確認</strong>です（報道では「与党の賛成多数により可決」とされています）。委員会では、立憲民主・無所属の鬼木誠氏と日本共産党の大門実紀史氏が反対討論を行いました。</p>
+          <p>本会議は押しボタン式投票で、議員個人別の賛否が公式記録に残ります。投票総数244、賛成123・反対121（投票しなかった議員3名、総員247名）でした。会派別の内訳は次のとおりです。</p>
+          <div class="lv-table-wrap"><table class="lv-table">
+            <tr><th>会派</th><th class="num">賛成</th><th class="num">反対</th><th class="num">投票なし</th><th class="num">計</th></tr>
+            <tr><td>自由民主党・無所属の会</td><td class="num">99</td><td class="num">0</td><td class="num">2</td><td class="num">101</td></tr>
+            <tr><td>日本維新の会</td><td class="num">19</td><td class="num">0</td><td class="num">0</td><td class="num">19</td></tr>
+            <tr><td>チームみらい・無所属の会</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
+            <tr><td>立憲民主・無所属</td><td class="num">0</td><td class="num">40</td><td class="num">0</td><td class="num">40</td></tr>
+            <tr><td>国民民主党・新緑風会</td><td class="num">0</td><td class="num">25</td><td class="num">0</td><td class="num">25</td></tr>
+            <tr><td>公明党</td><td class="num">0</td><td class="num">21</td><td class="num">0</td><td class="num">21</td></tr>
+            <tr><td>参政党</td><td class="num">0</td><td class="num">15</td><td class="num">0</td><td class="num">15</td></tr>
+            <tr><td>日本共産党</td><td class="num">0</td><td class="num">7</td><td class="num">0</td><td class="num">7</td></tr>
+            <tr><td>れいわ新選組</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">5</td></tr>
+            <tr><td>日本保守党</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr>
+            <tr><td>沖縄の風</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr>
+            <tr><td>社会民主党</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr>
+            <tr><td>各派に属しない議員（無所属）</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">6</td></tr>
+            <tr><td><strong>合計</strong></td><td class="num"><strong>123</strong></td><td class="num"><strong>121</strong></td><td class="num"><strong>3</strong></td><td class="num"><strong>247</strong></td></tr>
+          </table></div>
+          <p>自由民主党・無所属の会で投票しなかったのは、山崎正昭氏・高橋克法氏の2名です（公式の議員別記録による）。</p>
+          <h4>採決の場で述べられた見解</h4>
+          <p>賛成の立場からは、参議院本会議で日本維新の会の岡崎太氏が「自民、維新を代表して」賛成討論を行い、副首都の整備は国家の危機管理を強化し、国際社会からの信頼向上にも資するなど、立法の必要性を主張しました。衆議院の委員会では、日本維新の会の横田光弘氏が、大規模災害に備えた危機管理と、多極分散型経済圏の形成を通じた経済成長の二つの目標を一体として掲げる法案だと述べ、チームみらいの高山聡史氏は、首都直下地震の発生確率など課題の喫緊性と、修正案で情報通信技術の活用や国会報告の仕組みを盛り込んだ意義を説明しました。成立後、日本維新の会の吉村洋文代表は「戦後以来の統治機構改革だ。首都機能のバックアップ、多極成長で日本を引っ張る法案が成立した」と評価しました（日本経済新聞）。</p>
+          <p>反対の立場からは、参議院の委員会で立憲民主・無所属の鬼木誠氏が「日本維新の会が進める『大阪都構想』を後押しするための法案との疑念を払拭できない」「党利党略ではなく、国民全体の利益を最優先に慎重な議論を行うべきだ」と述べ、日本共産党の大門実紀史氏は「大阪都構想を副首都への指定で実現させようとする維新による維新のための党利党略の法案にほかならない」と述べました（いずれも朝日新聞報道）。参議院本会議では公明党の司隆史氏が反対討論を行い、公明党・国民民主党共同提出の同日選挙禁止法案への賛成を表明しました。衆議院の委員会では、国民民主党の日野紗里亜氏が副首都法案への反対と同日選挙禁止法案への賛成の立場から、参政党の谷浩一郎氏が、首都機能のバックアップや東京一極集中の是正の必要性は認めつつ本法案には「重大な問題がある」として、それぞれ討論しました（会議録）。</p>
+          <p>採決に至る協議では、参議院の野党6党（立憲民主、国民民主、公明、参政、共産、れいわ新選組）が、住民投票と地方選挙の同日実施の禁止を附帯決議で確約するよう求め、与党が当初示した「やむを得ず重複する場合」との文言を削除することで合意し、7月24日の委員会採決・本会議採決に至りました（東京新聞・共同通信報道）。附帯決議には、特別区設置の住民投票の期間と関係する選挙の期間が重複しないよう最大限調整することなどが含まれます。なお、吉村代表が成立後に都構想の住民投票と統一地方選挙の「同日選を目指していくべきだ」と述べたことには、国民民主党の玉木雄一郎代表が「国会軽視も甚だしい」と批判するなど、野党から批判が出ています（FNN・関西テレビ）。賛否それぞれの主張と、その後の議論まで含めて、記録として並べました。</p>
+          <p>出典：参議院調査室「副首都法案をめぐる国会論議」（立法と調査 2026.10 No.488）、<a href="https://www.sangiin.go.jp/japanese/joho1/kousei/koho/221/keika/ke2700437.htm" target="_blank" rel="noopener">参議院公報（沖縄・北方問題及び地方に関する特別委員会の経過）</a>、<a href="http://www.shugiin.go.jp/internet/itdb_rchome.nsf/html/rchome/News/Honbun/chikodigi22120260715014.pdf/$File/chikodigi22120260715014.pdf" target="_blank" rel="noopener">衆議院 特別委員会ニュース（令和8年7月15日）</a>、参議院本会議の投票結果に基づく整理、日本経済新聞・朝日新聞・東京新聞の各報道（2026年7月24日）。関連法案では、「同日選挙禁止」法案は衆議院・参議院で否決され、「特別市」法案は衆議院で継続審査となりました。</p>
+        </div>
         </div>
         <div class="sub-block" id="michinori-howto">
           <div class="sub-head">
@@ -521,6 +575,7 @@
         <div class="update-history">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月9日 ― v36.2：副首都法の国会採決と政党・会派別の賛否を掲載しました（項目36）。「2031年までの道のり」のページに、成立までの経過（2026年6月24日提出→7月15日衆議院で可決→7月24日参議院本会議で賛成123・反対121で可決・成立→7月31日公布→10月30日施行）と、衆議院・参議院それぞれの会派別賛否の一覧、採決の場で述べられた各党の見解を、参議院調査室の論文・参議院公報・衆議院委員会ニュースなどの公式記録に基づいて追加しました。衆議院は起立採決のため票数の公式記録がないこと、参議院委員会の会派別内訳は未確認であること、れいわ新選組の衆議院での態度は記録がないことも、そのまま明記しています。判定所の関連する主張（claim-11・12・13・40）からも、この賛否一覧へ辿れるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v36.1：連携協約の手続きをまとめました（項目35）。ブログ第197回「連携協約は『簡単にできる』のか」（聞き取り音声つき）、Q&A第110問「連携協約って、簡単に結べるんですか？」、解説動画128本目を追加しました。締結には府・市双方の議会の議決が必須で、8分野の役割分担の具体化、共同組織の設置、指定の申出と議決は最低3回通り、指定後も年2回以上の調整会議と議会報告・公表の義務が続きます。各段階の重さを、議決の回数・分野の広さ・継続義務の有無という基準で星（★）で示し、特別区ルートとも比べられるようにしました。効力発生の早さ（2028年4月頃の想定）は連携協約が上という事実も、あわせて記しています。ブログは全180記事、Q&Aは全110項目、動画は全128本になりました。</li>
                                                                                                 <li>2026年12月9日 ― v36.0：検索流入を強化しました（項目34）。想定クエリ（「大阪 副首都」「都構想 わかりやすく」「副首都構想 メリット」「住民投票 大阪 2027」）に合わせて、構想解説ページとビジョンのページのタイトル・メタ説明を見直し、Q&A・ブログ・ラジオのタイトル件数を実数（109項目・179記事・127本）に直しました。あわせて、Q&A全109項目・判定所全59件・ブログ全179記事・用語集40語・24区・ポッドキャスト15回ぶんの個別ページ（記事ページのURL）を sitemap.xml に収載し（全513件）、不足していたQ&A第109項目の個別ページも新設して、検索から個別ページへ直接入れるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v35.9：「投票に行く」シェアカードと行動導線を強化しました（項目33）。応援ツールに「投票に行く」宣言カードメーカー（tool-vote.html）を新設し、「投票に行く／期日前投票に行く／投票に行きました／期日前投票に行きました」の4文言（自由編集可）で、サイト名「大阪副首都構想 応援サイト（非公式）」とURL入りの画像カード（1200×630・端末内canvas生成・PNG保存）が作れるようにしました。カードとページの投票日表記は「2027年4月11日（予定）」です。あわせて、トップページの呼びかけ欄と住民投票のページから、投票のしかた・期日前投票ガイド（vote.html#vote-how）と応援チェックリストのカレンダー登録確認（tool.html#ouen-checklist）、宣言カードへの導線を強めました（トップの並び順は変更していません）。応援ツールの一覧・ページ内目次・ツール早見ガイド・共通メニューにも宣言カードを登録しました。</li>
@@ -943,7 +998,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v36.1</p>
+        <p class="version">バージョン v36.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1137,7 +1192,7 @@
   }
 })();
 </script>
-<script src="seasonal.js?v=3610"></script>
-<script src="enhance.js?v=3610"></script>
+<script src="seasonal.js?v=3620"></script>
+<script src="enhance.js?v=3620"></script>
 </body>
 </html>

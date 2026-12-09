@@ -235,6 +235,7 @@ window.CLAIM_DATA = {
     "協約が解消されるなどして要件を満たさなくなれば、指定は取り消されることがあります（副首都法第18条第6項）"
    ],
    "qa": "qa-105",
+   "link": {"href": "michinori.html#law-votes", "label": "副首都法の国会採決・政党別賛否を見る（道のりのページ）"},
    "gif": {
     "src": "gif-two-routes.gif",
     "title": "2つのルート、連携協約と特別区の違い"
@@ -257,6 +258,7 @@ window.CLAIM_DATA = {
     "指定の解除は、要件を満たさなくなった場合だけです（第18条第6項）"
    ],
    "qa": "qa-91",
+   "link": {"href": "michinori.html#law-votes", "label": "副首都法の国会採決・政党別賛否を見る（道のりのページ）"},
    "gif": {
     "src": "gif-shitei.gif",
     "title": "副首都指定までの国の手続き"
@@ -279,6 +281,7 @@ window.CLAIM_DATA = {
     "連携協約の道は要件を失えば指定を取り消されることがありますが、特別区の道は制度として残ります"
    ],
    "qa": "qa-104",
+   "link": {"href": "michinori.html#law-votes", "label": "副首都法の国会採決・政党別賛否を見る（道のりのページ）"},
    "gif": {
     "src": "gif-futatsu-michi.gif",
     "title": "副首都指定への、2つの道"
@@ -894,6 +897,7 @@ window.CLAIM_DATA = {
    ],
    "qa": "qa-105",
    "qa2": "qa-91",
+   "link": {"href": "michinori.html#law-votes", "label": "副首都法の国会採決・政党別賛否を見る（道のりのページ）"},
    "gif": {
     "src": "gif-renkei-mondai.gif",
     "title": "連携協約の、弱いところ"
