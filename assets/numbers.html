@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39120" />
+    <link rel="stylesheet" href="site.css?v=39130" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -1073,6 +1073,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.13：「未来の大阪」ページの予測イメージ13点を、写真風のリアルなイメージ図に差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.12：「未来の大阪」ページの予測イラスト13点を、新しく描き起こしたイラストに差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.11：スマホで読むとき、画面の上のほうにサイト名などのヘッダーが残り続けて本文の邪魔になる、という声を受けて直しました。ヘッダーはスクロールに合わせて流れるようにして追随をやめ、あわせてスマホではSNSボタンをアイコンだけにするなどヘッダー自体も薄くしました（いちばん厚い状態で356px→210px）。非公式の明記は従来どおり全ページに残しています。記事やデータの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.10：デザイン刷新の自己チェック（PC幅1280pxの全ページ実測）で見つけた不具合を直しました。応援ツール「メッセージカードメーカー」のQ&Aカード作成で、質問を選ぶ欄が欄の幅を超えて広がり、ページ全体が横にはみ出していたため、フォームの部品が枠の幅を超えないようにしました。あわせて、フォーム部品全般に「枠の幅を超えない」基準を共通CSSへ追加しました。記事やデータの中身は変えていません。</li>
@@ -1199,7 +1200,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.12</p>
+        <p class="version">バージョン v39.13</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2471,8 +2472,8 @@ document.addEventListener('play', function (e) {
   fromHash();
 })();
 </script>
-<script src="seasonal.js?v=39120"></script>
-<script src="enhance.js?v=39120"></script>
+<script src="seasonal.js?v=39130"></script>
+<script src="enhance.js?v=39130"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {
