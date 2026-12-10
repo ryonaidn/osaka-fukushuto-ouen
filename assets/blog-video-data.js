@@ -1053,6 +1053,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-1-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-1.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-shimin-ushinau.mp4",
+   "title": "市民が失うものは何ですか？ ― ひとつずつ確かめてみました（113秒）",
+   "caption": "「市民が失うものは何ですか？」を、住所・区役所の窓口・学校・ごみや水道・区長と区議会の選び方など、暮らしの項目ごとに確かめる動画です。変わること、変わらないこと、未確定のことを分けて紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimin-ushinau-poster.jpg",
+   "vtt": "sub-shimin-ushinau.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
