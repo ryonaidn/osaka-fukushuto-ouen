@@ -5,217 +5,217 @@
     <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
     <description>大阪副首都構想（大阪都構想）を応援する非公式サイトの更新情報です。新しい記事・解説動画・マンガの追加などをお知らせします。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:05:26 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:29:00 +0900</lastBuildDate>
     <atom:link href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>デザイン刷新の第2段階として、主要ページへ新しい共通枠を展開し、全ページを実測で自己チェックしました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>デザイン刷新の第2段階として、主要ページへ新しい共通枠を展開し、全ページを実測で自己チェックしました。Q&amp;Aページの「言葉の解説」で、長い見出し語（財政調整交付金（特別区財政調整交付金）など）がスマートフォンではみ出していた不具合を見つけて直し、狭い画面では見出し語と説明を縦に積む辞書形式にしました。「未来の大阪」のBefore／After見比べスライダーは、枠と角丸を共通部品に合わせ、ダークモードでも浮かない色にしました。トップページの目的別入り口の案内文から、無くなっていた入口への言及を外しました。全43ページで横はみ出しがないことを実測で確認済みです。記事やデータの中身は変えていません。</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.9-0</guid>
+    </item>
+    <item>
+      <title>未来の大阪に「今の大阪／2031年の大阪」の見比べスライダーを追加（ドラッグで切り替えるBefore／After比較、2031年側はイメージ…</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>未来の大阪に「今の大阪／2031年の大阪」の見比べスライダーを追加（ドラッグで切り替えるBefore／After比較、2031年側はイメージ図）</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.8-1</guid>
+    </item>
+    <item>
+      <title>イベントカレンダーを追加（両議会・住民投票・指定・特別区設置など節目の日程をカレンダー形式で表示し、Googleカレンダーへの追加ボタンを付…</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>イベントカレンダーを追加（両議会・住民投票・指定・特別区設置など節目の日程をカレンダー形式で表示し、Googleカレンダーへの追加ボタンを付けました）</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.7-2</guid>
+    </item>
     <item>
       <title>サイト全体のデザイン刷新の第1段階として、共通の枠組みとトップページを作り替えました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>サイト全体のデザイン刷新の第1段階として、共通の枠組みとトップページを作り替えました。見出しの書体・余白・色・カードやボタンなどの部品の基準を、大企業の公式サイトのような整った見た目に統一し、ヘッダーはスクロールに追随する形にすっきりさせました。トップページは、ヒーロー（主題と入口ボタン）のすぐ下に住民投票までのカウントダウンと検索を置き、重なっていたタイトル表示をなくしました。写真カルーセルと「改革の実績」は、今日の大阪や数字ハイライトより後ろの「大阪の風景と、改革の実績」の帯へ移し、30秒まとめも数字ハイライトの後ろへ下げました。全ページのフッターには、サイトマップ型の案内（知る／疑問に答える／楽しむ・読む／参加する・広める）を追加しました。記事やデータの中身は変えていません。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.6-0</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.6-3</guid>
     </item>
     <item>
       <title>ポッドキャストに「文字起こし」を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャストに「文字起こし」を追加しました。各回のページに台本テキストを掲載し（台本の保管がない第2回を除く）、音声の代わりに読んで確かめられるようにしました。あわせて、サイト内検索（探す・聞く）で台本の本文からも探せるようにし、各回の文字起こしには関連する判定所・ブログへの案内も付けました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.5-1</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.5-4</guid>
     </item>
     <item>
       <title>トップページに「ぐるりんの今日の一問」を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>トップページに「ぐるりんの今日の一問」を追加しました。「うそ？ほんと？判定所」の主張（全60件）から毎日1問を日替わりで出題し、3つの答えから選ぶと、ぐるりんの一言解説と判定所のくわしい解説への案内が出ます。結果は、メッセージカードメーカーで画像カードにして共有することもできます。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.4-2</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.4-5</guid>
     </item>
     <item>
       <title>長いページに「目次」と「読書進捗バー」を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>長いページに「目次」と「読書進捗バー」を追加しました。数字で見る大阪・未来の大阪・構想の中身・2031年までの道のり・迷っているあなたに知ってほしい12のこと・資料室などの長いページでは、ページの初めに目次が出て、押すとその節へ移動できます。あわせて、画面の一番上に読み進めた割合を示すバーを表示するようにしました（どちらも、長いページだけに出ます）。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.3-3</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.3-6</guid>
     </item>
     <item>
       <title>報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.2-4</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.2-7</guid>
     </item>
     <item>
       <title>第3次合併の最終弾として、ページの中の項目を整理しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.1-5</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.1-8</guid>
     </item>
     <item>
       <title>第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v39.0-6</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v39.0-9</guid>
     </item>
     <item>
       <title>第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.9-7</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.9-10</guid>
     </item>
     <item>
       <title>第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.8-8</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.8-11</guid>
     </item>
     <item>
       <title>第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.7-9</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.7-12</guid>
     </item>
     <item>
       <title>第3次合併の第2弾として、応援ツールを整理しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&amp;A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.6-10</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.6-13</guid>
     </item>
     <item>
       <title>第3次合併の第1弾として、重なる内容を正本へ一本化しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.5-11</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.5-14</guid>
     </item>
     <item>
       <title>ポッドキャスト第18回「特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか」（朝6時の回、約10分）を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第18回「特別区の権限は「村以下」？ — 政令市と特別区、何が変わるのか」（朝6時の回、約10分）を追加しました。</description>
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261209-v38.4-12</guid>
+      <guid isPermaLink="false">fukushuto-update-20261209-v38.4-15</guid>
     </item>
     <item>
       <title>ポッドキャスト第17回「移行に1,340億円もかかるの？ — コストの疑問に、内訳から答える」（朝6時の回、約10分）を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第17回「移行に1,340億円もかかるの？ — コストの疑問に、内訳から答える」（朝6時の回、約10分）を追加しました。</description>
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261209-v38.3-13</guid>
+      <guid isPermaLink="false">fukushuto-update-20261209-v38.3-16</guid>
     </item>
     <item>
       <title>ポッドキャスト第16回「「看板の掛け替え」と言われた — 12月8日、3会派の共同会見にどう答える？」（朝6時の回、約10分）を追加しました…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第16回「「看板の掛け替え」と言われた — 12月8日、3会派の共同会見にどう答える？」（朝6時の回、約10分）を追加しました。</description>
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261209-v38.2-14</guid>
+      <guid isPermaLink="false">fukushuto-update-20261209-v38.2-17</guid>
     </item>
     <item>
       <title>4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.1-15</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.1-18</guid>
     </item>
     <item>
       <title>「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。4つのフェーズ（2027年 住民投票／2027〜2028年 指定申請〜本格始動／2031年 特別区設置／2030年代 その先）のタブを選ぶと、その時期の内容だけが表示されます。最初に表示されるのは「2027年 住民投票」のタブです。年表以外の節は変更ありません。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v38.0-16</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v38.0-19</guid>
     </item>
     <item>
       <title>「手続きすごろく」を大きくしました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>「手続きすごろく」を大きくしました。マスを12から23に増やし（2010年の提唱・2度の住民投票・副首都法の国会での審議・指定の申請と国の審査など、道のりの節目を細かくたどれるようにしました）、止まったマスの内容と対応した「○マス進む／戻る」「一回休み」の効果も付けました。あわせて、同じ端末を回して2〜4人で交代で遊べる複数人プレイ（パス＆プレイ）に対応し、ゴールした順に順位が表示されるようにしました。1人プレイもこれまでどおりできます。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.9-17</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.9-20</guid>
     </item>
     <item>
       <title>「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。年表を4つのフェーズ（フェーズ1：2027年 住民投票で未来が決まる／フェーズ2：2027〜2028年 指定申請から本格始動へ／フェーズ3：2031年 4つの特別区が始まる／フェーズ4：2030年代 その先の大阪）に分け、フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。最初はすべて開いた状態で表示され、ステップごとの細かい開閉はありません。年表以外の節（4つの特別区・暮らしの場面・その先の風景など）は、これまでどおり開いた表示のままです。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.8-18</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.8-21</guid>
     </item>
     <item>
       <title>インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.7-19</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.7-22</guid>
     </item>
     <item>
       <title>第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.6-20</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.6-23</guid>
     </item>
     <item>
       <title>第2次合併の第3弾として、入口をさらに4つ統合しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.5-21</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.5-24</guid>
     </item>
     <item>
       <title>第2次合併の第2弾として、動画と音声の入口を1つに統合しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&amp;Aとボイスドラマ）・音声Q&amp;A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.4-22</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.4-25</guid>
     </item>
     <item>
       <title>第2次合併の第1弾として、マンガの入口を1つに統合しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.3-23</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.3-26</guid>
     </item>
     <item>
       <title>応援ツールの重なりを合併し、19ページから15ページに整理しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.2-24</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.2-27</guid>
     </item>
     <item>
       <title>未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.1-25</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.1-28</guid>
     </item>
     <item>
       <title>応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&amp;A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</description>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v37.0-26</guid>
-    </item>
-    <item>
-      <title>新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</description>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v36.9-27</guid>
-    </item>
-    <item>
-      <title>判定所に新しい主張を1件追加しました（全60件）。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>判定所に新しい主張を1件追加しました（全60件）。大阪市会議員の西のりひと氏がXで述べた「本当の目的は大阪市廃止で、副首都実現は手段にすぎない」という主張を、単発の投稿としてではなく、同じ型の主張が繰り返される「動機の決めつけ」として検証したものです。特別区が設置されれば大阪市という自治体がなくなることは事実として認めた上で、それは隠された目的ではなく公表された提案そのものであり、住民投票はその是非を有権者が直接判断する場であること、副首都の目的と指定の要件は副首都法の条文に定められていること、「本当の目的は別にある」という物差しはどちらの立場の主張にも使えてしまうため、動機の決めつけは制度の判定にはならないことを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加し、Q&amp;A第11問とも相互にリンクしています。解説動画は準備中です。</description>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261210-v36.8-28</guid>
-    </item>
-    <item>
-      <title>再設計の仕上げとして、全体目次を全ページ収載に改め、サイト内のリンクを全点検しました（リンク切れ0件）。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>再設計の仕上げとして、全体目次を全ページ収載に改め、サイト内のリンクを全点検しました（リンク切れ0件）。検索まわりも整え、全文検索の索引を作り直し、sitemapには住民投票のページを再び収載しました（sitemapは検索エンジン向けの目次で、画面に表示されるものではありません）。ブログ・Q&amp;Aなどの件数表記も実数に合わせています。これで今回の抜本的な見直し（全4段階）は完了です。</description>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261209-v36.7-29</guid>
+      <guid isPermaLink="false">fukushuto-update-20261210-v37.0-29</guid>
     </item>
   </channel>
 </rss>

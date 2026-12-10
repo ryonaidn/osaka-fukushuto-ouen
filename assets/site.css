@@ -4058,3 +4058,19 @@ section.daily-quiz {
   border: 1px solid var(--line); border-top: 3px solid var(--blue);
   background: var(--surface);
 }
+
+/* ---------- 第2段階の自己チェックで見つけた不具合の修正 ---------- */
+/* Q&Aページ「言葉の解説」：長い説明文がグリッドをはみ出していた（390pxで実測） */
+.glossary dl > div { min-width: 0; }
+.glossary dd { min-width: 0; }
+/* 未来の大阪 Before/Afterスライダー：枠と角丸を共通部品に寄せ、ダークモードでも浮かないように */
+main .ba-wrap {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2);
+}
+/* 用語集の長い見出し語（財政調整交付金（特別区財政調整交付金）など）対策：
+   狭い画面では見出し語と説明を縦に積み、見出し語の折り返しも許可する */
+@media (max-width: 720px) {
+  .glossary dl > div { flex-direction: column; gap: 2px; }
+  .glossary dt { white-space: normal; }
+}
