@@ -1029,6 +1029,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-mokuteki-haishi-poster.jpg",
    "vtt": "sub-mokuteki-haishi.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-shinsei-2027.mp4",
+   "title": "副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？（124秒）",
+   "caption": "「副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？」への答えです。申請時点で特別区はまだ存在しないこと、効力発生の早さは連携協約ルートが上であることは事実です。ただし指定の要件は「特別区が設置済み」であることではなく、住民投票の可決こそ特別区ルートで申請する根拠そのものです（claim-59の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shinsei-2027-poster.jpg",
+   "vtt": "sub-shinsei-2027.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

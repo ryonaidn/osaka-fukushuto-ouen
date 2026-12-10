@@ -1218,6 +1218,11 @@ window.CLAIM_DATA = {
    "gif": {
     "src": "gif-futatsu-michi.gif",
     "title": "副首都指定への、2つの道"
+   },
+   "video": {
+    "title": "副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？（124秒）",
+    "poster": "video-shinsei-2027-poster.jpg",
+    "anchor": "video-130"
    }
   },
   {

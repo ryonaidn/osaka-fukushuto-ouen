@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=39130" />
+    <link rel="stylesheet" href="assets/site.css?v=39140" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -235,7 +235,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=39130';
+          s.src = 'assets/search-index-full.js?v=39140';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -650,7 +650,7 @@
             <!-- TODAY-NEW-START -->
 <li><a href="assets/manga.html#manga-ep241">4コマ漫画 第241話「本当の目的は、大阪市廃止なん？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#longmanga-ep35">長編マンガ 第35話「副首都のメリット、4つの視点」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/video.html#video-129">動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/video.html#video-130">動画130本目「副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/blog.html#blog-198">ブログ第198回「タイムトラベル通信 第1号 ― 過去からの便り、未来への便り」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/guide.html#contents">全体目次 →</a></p>
@@ -697,7 +697,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=39130"></script>
+<script src="assets/daily-quiz-data.js?v=39140"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -1203,6 +1203,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.14：解説動画130本目「副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？」（claim-59）を追加しました。判定所の全60件に解説動画が付きました。動画は全130本になりました。</li>
                                                                                                 <li>2026年12月10日 ― v39.13：「未来の大阪」ページの予測イメージ13点を、写真風のリアルなイメージ図に差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.12：「未来の大阪」ページの予測イラスト13点を、新しく描き起こしたイラストに差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.11：スマホで読むとき、画面の上のほうにサイト名などのヘッダーが残り続けて本文の邪魔になる、という声を受けて直しました。ヘッダーはスクロールに合わせて流れるようにして追随をやめ、あわせてスマホではSNSボタンをアイコンだけにするなどヘッダー自体も薄くしました（いちばん厚い状態で356px→210px）。非公式の明記は従来どおり全ページに残しています。記事やデータの中身は変えていません。</li>
@@ -1332,7 +1333,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.13</p>
+        <p class="version">バージョン v39.14</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2626,7 +2627,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=39130"></script>
-<script src="assets/enhance.js?v=39130"></script>
+<script src="assets/seasonal.js?v=39140"></script>
+<script src="assets/enhance.js?v=39140"></script>
 </body>
 </html>
