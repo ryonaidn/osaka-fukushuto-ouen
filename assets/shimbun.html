@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39200" />
+    <link rel="stylesheet" href="site.css?v=39210" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -311,6 +311,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.21：副首都新聞第2号の紙面を検品・修正した最終版（文字の重なり解消、見出しの整理、数字の表記統一）に差し替えました。</li>
                                                                                                 <li>2026年12月11日 ― v39.20：副首都新聞第2号の紙面を、文字数を増やして空白なく埋めた最終版に差し替えました。訂正：v39.19の履歴で「旧URLからも新しいURLへ転送されます」と書きましたが、実際は転送されず旧URL（fukushuto-shimbun）では2面以降の画像が表示されませんでした。旧URLから新URL（hukusyuto-shimbun）へ転送する仕組みを別途用意し、旧URLで開いても新しい紙面が読めるようにしました。</li>
                                                                                                 <li>2026年12月11日 ― v39.19：副首都新聞の専用サイトのURL表記を「hukusyuto-shimbun」に変更しました（https://ryonaidn.github.io/hukusyuto-shimbun/）。新聞タブからのリンクも新しいURLに書き換えています。旧URLからも新しいURLへ転送されます。</li>
                                                                                                 <li>2026年12月11日 ― v39.18：「副首都新聞」の専用ページ（新聞タブ）を新設し、第2号「「つなぎ連携協約」は後退ではない」（2026年12月11日発行、一面画像版）を掲載しました。副首都新聞は毎日発行し、新しい号はこのページに投函していきます。各号は画像とPDFの両方を無料でダウンロードでき、SNSへの投稿や印刷しての配布など拡散を歓迎します。第1号（2026年12月9日発行、A4判PDF全2ページ）もバックナンバーに収録し、資料室の印刷物一覧からも案内しています。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
@@ -445,7 +446,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.20</p>
+        <p class="version">バージョン v39.21</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -524,7 +525,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="shimbun-data.js?v=39200"></script>
+<script src="shimbun-data.js?v=39210"></script>
 <script>
 (function () {
   var data = window.SHIMBUN_DATA;
@@ -623,7 +624,7 @@
   if (listBox) listBox.innerHTML = data.map(cardHtml).join('');
 })();
 </script>
-<script src="seasonal.js?v=39200"></script>
-<script src="enhance.js?v=39200"></script>
+<script src="seasonal.js?v=39210"></script>
+<script src="enhance.js?v=39210"></script>
 </body>
 </html>
