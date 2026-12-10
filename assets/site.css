@@ -3896,3 +3896,159 @@ html[data-theme="dark"] :focus-visible { outline-color: #ffb84d; }
 .tn-label{margin:8px 0 0;font-size:.9rem;line-height:1.6}
 .tn-more{margin:14px 0 0}
 @media (max-width:640px){.tn-grid{grid-template-columns:1fr}.tn-num{font-size:1.9rem}}
+
+/* ================================================================
+   デザイン刷新（2026-12-10）上書き層
+   物差し：大企業のコーポレートサイトのような「整っていて読みやすい」。
+   既存の部品・機能・JSの前提は壊さず、タイポグラフィ／余白／色／
+   角丸／影の基準だけをここで新しい基準に寄せる。
+   ダークモードは data-theme 属性（head の早期スクリプトが必ず付ける）
+   前提で、必要な箇所だけ個別に上書きする。
+   ================================================================ */
+
+/* ---------- トークン：角丸は12pxに統一、影は薄く ---------- */
+:root {
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(31, 46, 24, 0.07), 0 10px 28px rgba(31, 46, 24, 0.06);
+}
+
+/* ---------- 土台：背景はフラット、見出しは標準ゴシック ---------- */
+body { background: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body { background: var(--bg); }
+}
+html[data-theme="dark"] body { background: var(--bg); }
+
+h1, h2, h3, h4, .display,
+.site-brand-name, .vote-band-main, .fv-title, .fv-card-title,
+.pe-title, .pe-card-title, .record-slide h4, .expo-stat strong, .tl-date {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+}
+[id] { scroll-margin-top: 92px; }
+.wrap { max-width: 1080px; }
+.vote-band-inner { max-width: 1080px; }
+
+/* ---------- 非公式バー：フラットな深緑 ---------- */
+.notice-bar { background: var(--green-d); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .notice-bar { background: #0b5136; }
+}
+html[data-theme="dark"] .notice-bar { background: #0b5136; }
+
+/* ---------- ヘッダー：固定・白・静かな操作系 ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 800;
+  box-shadow: 0 1px 5px rgba(31, 46, 24, 0.07);
+}
+.site-header-inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 12px; }
+.site-brand { gap: 10px; }
+.site-brand-mark { width: 38px; height: 38px; box-shadow: none; }
+.site-brand-name { font-size: 1.1rem; letter-spacing: 0.02em; }
+.site-brand-sub { font-size: 0.72rem; }
+.sns-btn {
+  border-width: 1px; border-radius: 10px; padding: 5px 13px;
+  font-size: 0.84rem; font-weight: 700; min-height: 2.1rem;
+}
+.theme-toggle, .season-fx-toggle {
+  border: 1px solid transparent; background: transparent;
+  border-radius: 8px; font-size: 0.78rem; font-weight: 500;
+  padding: 4px 9px; min-height: 2rem;
+}
+.theme-toggle:hover, .season-fx-toggle:hover {
+  background: var(--surface-2); border-color: transparent; color: var(--ink);
+}
+.theme-toggle[aria-pressed="true"], .season-fx-toggle[aria-pressed="true"] {
+  background: var(--surface-2); color: var(--ink); opacity: 1;
+}
+.season-pill {
+  border-width: 1px; border-radius: 8px; box-shadow: none;
+  font-size: 0.78rem; font-weight: 700; padding: 4px 11px; min-height: 2rem;
+}
+.font-switch { padding: 2px; border-radius: 10px; }
+.font-switch > span { font-size: 0.72rem; padding-left: 6px; }
+.font-switch button { font-size: 0.78rem; padding: 3px 9px; border-radius: 8px; }
+.header-utils { padding: 2px; border-radius: 10px; }
+.header-utils a { font-size: 0.78rem; padding: 3px 9px; border-radius: 8px; }
+@media (max-width: 640px) {
+  .site-header-inner { padding-top: 8px; padding-bottom: 8px; gap: 6px 8px; }
+  .theme-toggle, .season-fx-toggle, .season-pill { font-size: 0.72rem; }
+}
+
+/* ---------- 住民投票の全幅帯：黄色の二重線を外し、フラットな深緑に ---------- */
+.vote-band { background: #00693a; border-top: 0; border-bottom: 0; }
+html[data-theme="dark"] .vote-band { background: #0b5136; }
+.vote-band-inner { padding: 30px 20px 32px; }
+.vote-band-btn { box-shadow: none; border-width: 1px; padding: 8px 20px; }
+.vote-band-btn:hover { background: #fff; border-color: #fff; color: #00512d; text-decoration: underline; }
+
+/* ---------- タブナビ：白地に静かなピル、現在地だけ緑 ---------- */
+nav.topnav .wrap { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+.navlink { border-radius: 8px; padding: 6px 12px; font-size: 0.88rem; }
+.navlink-qa { box-shadow: none; margin: 0 2px; }
+.topnav .navlink[aria-current="page"] { box-shadow: none; }
+.topnav .navlink-qa[aria-current="page"] { box-shadow: none; }
+.topnav .navlink-break[aria-current="page"] { box-shadow: none; }
+.nav-group-label { letter-spacing: 0.08em; }
+.page-toc a { border-radius: 8px; }
+.page-toc a.is-current { box-shadow: none; }
+
+/* ---------- ボタン：余白と太さをコーポレート基準に ---------- */
+.btn { padding: 11px 24px; border-width: 1px; font-size: 0.98rem; }
+.btn-ghost { border-color: var(--line); }
+
+/* ---------- ヒーロー：淡い緑の面＋大きな見出し＋整った余白 ---------- */
+.hero { background: linear-gradient(180deg, #f2f5ec 0%, var(--bg) 92%); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .hero { background: linear-gradient(180deg, #272d20 0%, var(--bg) 88%); }
+}
+html[data-theme="dark"] .hero { background: linear-gradient(180deg, #272d20 0%, var(--bg) 88%); }
+.hero-inner { gap: 40px; }
+.hero h1 { font-size: clamp(2.05rem, 4.6vw, 3.05rem); letter-spacing: 0.02em; line-height: 1.3; }
+.hero p.lead { line-height: 1.9; }
+.hero-badge { border-radius: 6px; letter-spacing: 0.06em; }
+.ring-swirl { box-shadow: 0 10px 30px rgba(31, 46, 24, 0.12); }
+.chip { box-shadow: none; font-weight: 500; }
+
+/* ---------- カルーセル／実績：角丸と影を新基準に ---------- */
+.carousel, .record-slide, .expo-figure img { border-radius: var(--radius); }
+.carousel-btn { border-radius: 8px; }
+
+/* ---------- ハブ（最新情報を追うならここ） ---------- */
+.hub-strip {
+  border: 1px solid var(--line); border-top: 4px solid var(--blue);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.hub-link { border-radius: 10px; border: 1px solid transparent; }
+.hub-link:hover { border-color: var(--blue); }
+
+/* ---------- フッター：サイトマップ型ナビを新設 ---------- */
+footer { background: var(--surface-2); }
+.footer-nav {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 28px;
+  padding: 6px 0 20px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.footer-nav h4 {
+  margin: 0 0 10px; font-size: 0.92rem; font-weight: 800; color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.footer-nav ul { list-style: none; margin: 0; padding: 0; }
+.footer-nav li { margin: 0 0 7px; }
+.footer-nav a {
+  color: var(--ink-soft); text-decoration: none; font-size: 0.86rem; line-height: 1.5;
+}
+.footer-nav a:hover { color: var(--blue); text-decoration: underline; }
+@media (max-width: 760px) {
+  .footer-nav { grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+}
+
+/* ---------- 目次＋読書進捗バー（enhance.js 注入分）の見た目寄せ ---------- */
+main .read-toc {
+  border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: 10px; background: var(--surface);
+}
+main .read-toc .read-toc-title { color: var(--ink); }
+html[data-theme="dark"] main .read-toc {
+  border-color: var(--line); border-left-color: #4ade80; background: var(--surface);
+}
+html[data-theme="dark"] main .read-toc .read-toc-title { color: var(--ink); }

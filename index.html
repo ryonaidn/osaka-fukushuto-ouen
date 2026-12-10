@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=3930" />
+    <link rel="stylesheet" href="assets/site.css?v=3940" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -204,7 +204,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=3930';
+          s.src = 'assets/search-index-full.js?v=3940';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -831,6 +831,104 @@
           </div>
         </div>
       </section>
+<section class="daily-quiz reveal" id="daily-quiz" aria-label="ぐるりんの今日の一問">
+  <style>
+    .daily-quiz{border:2px solid #00693a;border-radius:12px;padding:16px 18px;margin:22px 0;background:rgba(0,105,58,.05)}
+    .daily-quiz .dq-head{display:flex;gap:12px;align-items:center}
+    .daily-quiz .dq-head img{flex:none;border-radius:50%}
+    .daily-quiz .dq-head h2{margin:0 0 4px}
+    .daily-quiz .dq-head p{margin:0}
+    .daily-quiz .dq-claim{font-weight:700;font-size:1.06rem;margin:14px 0 10px}
+    .daily-quiz .dq-choices{display:grid;gap:8px}
+    .daily-quiz .dq-choice{font:inherit;text-align:left;padding:10px 12px;border:2px solid #00693a;border-radius:8px;background:#fff;cursor:pointer;line-height:1.5}
+    .daily-quiz .dq-choice:disabled{cursor:default;opacity:.85}
+    .daily-quiz .dq-choice.is-correct{background:#00693a;color:#fff}
+    .daily-quiz .dq-choice.is-wrong{background:#a33b32;border-color:#a33b32;color:#fff}
+    .daily-quiz .dq-result{margin-top:12px;border-top:1px dashed #00693a;padding-top:10px}
+    .daily-quiz .dq-verdict{font-weight:700;font-size:1.05rem;margin:0 0 6px}
+    .daily-quiz .dq-comment{margin:0 0 8px}
+    .daily-quiz .dq-reply{margin:0 0 8px}
+    .daily-quiz .dq-links{margin:0}
+    html[data-theme="dark"] .daily-quiz{border-color:#4ade80;background:rgba(74,222,128,.07)}
+    html[data-theme="dark"] .daily-quiz .dq-choice{background:transparent;color:inherit;border-color:#4ade80}
+    html[data-theme="dark"] .daily-quiz .dq-choice.is-correct{background:#00693a;color:#fff}
+    html[data-theme="dark"] .daily-quiz .dq-result{border-top-color:#4ade80}
+  </style>
+  <div class="dq-head">
+    <img src="assets/gururin-mini.png" alt="当サイトのマスコット「ぐるりん」" width="64" height="64" />
+    <div>
+      <h2>ぐるりんの今日の一問<span class="sec-en" aria-hidden="true">DAILY QUIZ</span></h2>
+      <p>「うそ？ほんと？判定所」の主張から、毎日1問だけ出題します。この言い分への判定所の答えは、どれでしょう？</p>
+    </div>
+  </div>
+  <p class="dq-claim" id="dq-claim">今日の一問を読み込んでいます…</p>
+  <div class="dq-choices" id="dq-choices"></div>
+  <div class="dq-result" id="dq-result" hidden>
+    <p class="dq-verdict" id="dq-verdict"></p>
+    <p class="dq-comment" id="dq-comment"></p>
+    <p class="dq-reply" id="dq-reply"></p>
+    <p class="dq-links"><a id="dq-detail" href="assets/taian.html">判定所でくわしく見る</a>　／　<a id="dq-share" href="assets/tool-reason.html#tool-qacard">この一問を画像カードにする（メッセージカードメーカー）</a></p>
+  </div>
+  <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
+</section>
+<script src="assets/daily-quiz-data.js?v=3940"></script>
+<script>
+(function () {
+  var data = window.DAILY_QUIZ || [];
+  var claimEl = document.getElementById('dq-claim');
+  var choicesEl = document.getElementById('dq-choices');
+  if (!data.length || !claimEl || !choicesEl) return;
+  var now = new Date();
+  var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  var dayNum = Math.floor(Date.UTC(jst.getFullYear(), jst.getMonth(), jst.getDate()) / 86400000);
+  var idx = ((dayNum % data.length) + data.length) % data.length;
+  var q = data[idx];
+  var choices = [
+    { t: q.card, ok: true },
+    { t: data[(idx + 13) % data.length].card, ok: false },
+    { t: data[(idx + 29) % data.length].card, ok: false }
+  ];
+  var seed = (dayNum * 2654435761) % 4294967296;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for (var i = choices.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1));
+    var tmp = choices[i]; choices[i] = choices[j]; choices[j] = tmp;
+  }
+  claimEl.textContent = '言い分：' + q.claim;
+  var result = document.getElementById('dq-result');
+  var verdict = document.getElementById('dq-verdict');
+  var comment = document.getElementById('dq-comment');
+  var reply = document.getElementById('dq-reply');
+  var detail = document.getElementById('dq-detail');
+  var share = document.getElementById('dq-share');
+  var OK_MSGS = ['やった、正解！ その調子で、言い分と答えをセットで覚えていこう。', '正解！ ぐるりんも納得の答えです。', '大正解！ 事実で確かめる習慣がついてきましたね。'];
+  var NG_MSGS = ['おしい！ 正解は光っている答えです。言い分と答えは、セットで覚えるのがコツです。', '残念、正解はこっちでした。くわしくは判定所で確かめてみてください。', '今回ははずれ。でも、確かめに来たこと自体が大事な一歩です。'];
+  var done = false;
+  choices.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dq-choice';
+    b.textContent = c.t;
+    b.addEventListener('click', function () {
+      if (done) return;
+      done = true;
+      choicesEl.querySelectorAll('.dq-choice').forEach(function (x, xi) {
+        x.disabled = true;
+        if (choices[xi].ok) x.classList.add('is-correct');
+      });
+      if (!c.ok) b.classList.add('is-wrong');
+      verdict.textContent = c.ok ? '⭕ 正解です' : '❌ 不正解です';
+      comment.textContent = 'ぐるりん：' + (c.ok ? OK_MSGS[dayNum % OK_MSGS.length] : NG_MSGS[dayNum % NG_MSGS.length]);
+      reply.textContent = q.reply;
+      detail.href = 'assets/' + q.href;
+      share.href = 'assets/tool-reason.html?from=daily-quiz&q=' +
+        encodeURIComponent('言い分：' + q.claim) + '&a=' + encodeURIComponent(q.card) + '#tool-qacard';
+      result.hidden = false;
+    });
+    choicesEl.appendChild(b);
+  });
+})();
+</script>
 <div class="spotlight taian-callout reveal">
         <h2>うそ？ほんと？判定所<span class="sec-en" aria-hidden="true">CHECK</span></h2>
         <p>SNSなどで広まる主張を事実で判定する「主張から探す」と、「連携協約で十分」「道州制こそ本筋」などの対案を一次資料で確かめる「対案の穴」のページです。</p>
@@ -1042,6 +1140,48 @@
 <footer>
       <div class="wrap">
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
+        <nav class="footer-nav" aria-label="サイトマップ">
+          <div class="footer-nav-col">
+            <h4>知る</h4>
+            <ul>
+              <li><a href="assets/concept.html">構想の中身・ヒストリー</a></li>
+              <li><a href="assets/numbers.html">数字で見る大阪</a></li>
+              <li><a href="assets/mirai.html">未来の大阪</a></li>
+              <li><a href="assets/michinori.html">2031年までの道のり</a></li>
+              <li><a href="assets/myward.html">あなたの区はどうなる？</a></li>
+              <li><a href="assets/news.html">大阪ニュース</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>疑問に答える</h4>
+            <ul>
+              <li><a href="assets/qa.html">チャット・Q&A</a></li>
+              <li><a href="assets/taian.html">うそ？ほんと？判定所</a></li>
+              <li><a href="assets/mayoi.html">迷っているあなたに</a></li>
+              <li><a href="assets/search.html">横断検索</a></li>
+              <li><a href="assets/shiryo.html">資料室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>楽しむ・読む</h4>
+            <ul>
+              <li><a href="assets/blog.html">ブログ</a></li>
+              <li><a href="assets/manga.html">マンガ</a></li>
+              <li><a href="assets/video.html">動画・音声</a></li>
+              <li><a href="assets/gif.html">図解GIF</a></li>
+              <li><a href="assets/breakroom.html">休憩室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>参加する・広める</h4>
+            <ul>
+              <li><a href="assets/vote.html">住民投票</a></li>
+              <li><a href="assets/tool.html">応援ツール</a></li>
+              <li><a href="assets/guide.html">サイトの使い方</a></li>
+              <li><a href="assets/concept.html#site-about">このサイトについて</a></li>
+            </ul>
+          </div>
+        </nav>
         <p class="footer-about">このサイトについて：<a href="assets/concept.html#site-about">このサイトを作った理由</a>／<a href="assets/guide.html">使い方ガイド</a></p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
@@ -1051,6 +1191,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.4：トップページに「ぐるりんの今日の一問」を追加しました。「うそ？ほんと？判定所」の主張（全60件）から毎日1問を日替わりで出題し、3つの答えから選ぶと、ぐるりんの一言解説と判定所のくわしい解説への案内が出ます。結果は、メッセージカードメーカーで画像カードにして共有することもできます。</li>
                                                                                                 <li>2026年12月10日 ― v39.3：長いページに「目次」と「読書進捗バー」を追加しました。数字で見る大阪・未来の大阪・構想の中身・2031年までの道のり・迷っているあなたに知ってほしい12のこと・資料室などの長いページでは、ページの初めに目次が出て、押すとその節へ移動できます。あわせて、画面の一番上に読み進めた割合を示すバーを表示するようにしました（どちらも、長いページだけに出ます）。</li>
                                                                                                 <li>2026年12月10日 ― v39.2：報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
                                                                                                 <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
@@ -1170,7 +1311,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.3</p>
+        <p class="version">バージョン v39.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2464,7 +2605,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=3930"></script>
-<script src="assets/enhance.js?v=3930"></script>
+<script src="assets/seasonal.js?v=3940"></script>
+<script src="assets/enhance.js?v=3940"></script>
 </body>
 </html>

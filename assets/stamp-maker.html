@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3930" />
+    <link rel="stylesheet" href="site.css?v=3940" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -374,6 +374,48 @@
 <footer>
       <div class="wrap">
         <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
+        <nav class="footer-nav" aria-label="サイトマップ">
+          <div class="footer-nav-col">
+            <h4>知る</h4>
+            <ul>
+              <li><a href="concept.html">構想の中身・ヒストリー</a></li>
+              <li><a href="numbers.html">数字で見る大阪</a></li>
+              <li><a href="mirai.html">未来の大阪</a></li>
+              <li><a href="michinori.html">2031年までの道のり</a></li>
+              <li><a href="myward.html">あなたの区はどうなる？</a></li>
+              <li><a href="news.html">大阪ニュース</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>疑問に答える</h4>
+            <ul>
+              <li><a href="qa.html">チャット・Q&A</a></li>
+              <li><a href="taian.html">うそ？ほんと？判定所</a></li>
+              <li><a href="mayoi.html">迷っているあなたに</a></li>
+              <li><a href="search.html">横断検索</a></li>
+              <li><a href="shiryo.html">資料室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>楽しむ・読む</h4>
+            <ul>
+              <li><a href="blog.html">ブログ</a></li>
+              <li><a href="manga.html">マンガ</a></li>
+              <li><a href="video.html">動画・音声</a></li>
+              <li><a href="gif.html">図解GIF</a></li>
+              <li><a href="breakroom.html">休憩室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>参加する・広める</h4>
+            <ul>
+              <li><a href="vote.html">住民投票</a></li>
+              <li><a href="tool.html">応援ツール</a></li>
+              <li><a href="guide.html">サイトの使い方</a></li>
+              <li><a href="concept.html#site-about">このサイトについて</a></li>
+            </ul>
+          </div>
+        </nav>
         <p class="footer-about">このサイトについて：<a href="concept.html#site-about">このサイトを作った理由</a>／<a href="guide.html">使い方ガイド</a></p>
         <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
         <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
@@ -383,6 +425,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.4：トップページに「ぐるりんの今日の一問」を追加しました。「うそ？ほんと？判定所」の主張（全60件）から毎日1問を日替わりで出題し、3つの答えから選ぶと、ぐるりんの一言解説と判定所のくわしい解説への案内が出ます。結果は、メッセージカードメーカーで画像カードにして共有することもできます。</li>
                                                                                                 <li>2026年12月10日 ― v39.3：長いページに「目次」と「読書進捗バー」を追加しました。数字で見る大阪・未来の大阪・構想の中身・2031年までの道のり・迷っているあなたに知ってほしい12のこと・資料室などの長いページでは、ページの初めに目次が出て、押すとその節へ移動できます。あわせて、画面の一番上に読み進めた割合を示すバーを表示するようにしました（どちらも、長いページだけに出ます）。</li>
                                                                                                 <li>2026年12月10日 ― v39.2：報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
                                                                                                 <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
@@ -499,7 +542,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.3</p>
+        <p class="version">バージョン v39.4</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -578,7 +621,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=3930"></script>
-<script src="enhance.js?v=3930"></script>
+<script src="seasonal.js?v=3940"></script>
+<script src="enhance.js?v=3940"></script>
 </body>
 </html>
