@@ -4052,3 +4052,9 @@ html[data-theme="dark"] main .read-toc {
   border-color: var(--line); border-left-color: #4ade80; background: var(--surface);
 }
 html[data-theme="dark"] main .read-toc .read-toc-title { color: var(--ink); }
+
+/* ---------- 今日の一問（enhance ではなく index 内蔵分）の見た目寄せ ---------- */
+section.daily-quiz {
+  border: 1px solid var(--line); border-top: 3px solid var(--blue);
+  background: var(--surface);
+}
