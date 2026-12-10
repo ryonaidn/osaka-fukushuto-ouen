@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39290" />
+    <link rel="stylesheet" href="site.css?v=39300" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -347,7 +347,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'search-index-full.js?v=39290';
+          s.src = 'search-index-full.js?v=39300';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -590,7 +590,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.29</p>
+        <p class="version">バージョン v39.30</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -731,9 +731,9 @@ function ensureData() {
 if (INDEX && VIDEOS) return Promise.resolve();
 if (loading) return loading;
 loading = Promise.all([
-loadScript('search-index-full.js?v=39290').catch(function () {}),
-loadScript('docs-index.js?v=39290').catch(function () {}),
-loadScript('blog-video-data.js?v=39290').catch(function () {})
+loadScript('search-index-full.js?v=39300').catch(function () {}),
+loadScript('docs-index.js?v=39300').catch(function () {}),
+loadScript('blog-video-data.js?v=39300').catch(function () {})
 ]).then(function () {
 INDEX = (window.SEARCH_INDEX_FULL || []).slice();
 if (window.DOCS_INDEX) INDEX = INDEX.concat(window.DOCS_INDEX);
@@ -875,7 +875,7 @@ log.appendChild(res.row);
 });
 })();
 </script>
-<script src="seasonal.js?v=39290"></script>
-<script src="enhance.js?v=39290"></script>
+<script src="seasonal.js?v=39300"></script>
+<script src="enhance.js?v=39300"></script>
 </body>
 </html>
