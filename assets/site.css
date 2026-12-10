@@ -4074,3 +4074,7 @@ main .ba-wrap {
   .glossary dl > div { flex-direction: column; gap: 2px; }
   .glossary dt { white-space: normal; }
 }
+/* フォーム部品がコンテナ幅を超えないように（tool-reason の長い選択肢で実測） */
+main select, main input, main textarea { max-width: 100%; }
+/* フォーム行の子要素が長い部品（選択肢など）に引っ張られて広がらないように */
+.form-row > * { min-width: 0; }
