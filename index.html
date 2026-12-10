@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=39310" />
+    <link rel="stylesheet" href="assets/site.css?v=39320" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -235,7 +235,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=39310';
+          s.src = 'assets/search-index-full.js?v=39320';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -713,7 +713,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=39310"></script>
+<script src="assets/daily-quiz-data.js?v=39320"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -1222,6 +1222,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.32：ポッドキャスト第19回「バーチャル大阪都で十分？ — うまくいっている今だからこそ、仕組みに変える話」・第20回「二回否決されたのに、なぜ三回目？ — 2015年・2020年と今回の違い」・第21回「投票用紙には何と書かれるの？ — 住民投票の手続きと決まり方」を追加しました（全21回）。</li>
                                                                                                 <li>2026年12月11日 ― v39.31：4コマ漫画第242話「申請は2027年6〜9月、特別区は間に合わへんの？」・長編マンガ第36話「特別区になったら、なにが変わるん？」・解説動画133本目「市民が失うものは何ですか？ ― ひとつずつ確かめてみました」を追加しました。休憩室に大阪の小ネタ2件（住吉大社の反橋・天神橋筋の商店街）も追加しました。4コマ漫画は全242話、長編マンガは全36話、動画は全133本になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.30：訂正：解説動画132本目「副首都新聞 第1号 新聞解説 ― 住民投票までのロードマップ」のナレーションと画面から、非公式である旨の文言を外した版に差し替えました（サイト各ページの明記は従来どおりです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.29：解説動画132本目「副首都新聞 第1号 新聞解説 ― 住民投票までのロードマップ」を追加しました。第2号に続いて第1号（2026年12月9日発行・全2ページ）の紙面も、テレビの新聞解説のように見せながら解説します。新聞タブでは第1号の紙面とあわせて見られます。動画は全132本になりました。</li>
@@ -1370,7 +1371,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.31</p>
+        <p class="version">バージョン v39.32</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2664,7 +2665,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=39310"></script>
-<script src="assets/enhance.js?v=39310"></script>
+<script src="assets/seasonal.js?v=39320"></script>
+<script src="assets/enhance.js?v=39320"></script>
 </body>
 </html>

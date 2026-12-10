@@ -219,5 +219,38 @@
       <itunes:duration>9:40</itunes:duration>
       <itunes:episode>18</itunes:episode>
     </item>
+    <item>
+      <title>バーチャル大阪都で十分？ — うまくいっている今だからこそ、仕組みに変える話</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=19</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=19</guid>
+      <pubDate>Wed, 09 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分15秒。昼に聴くのがおすすめです。
+ミューとハルが、「バーチャル大阪都で十分では」という声に向き合います。今の府市連携がうまくいっているのは事実としたうえで、それが何に支えられているのかを、2021年4月1日に施行された府市一体条例と副首都推進本部・大阪府市会議から確かめます。首長同士の合意に支えられた連携を、役割分担ごと仕組みとして固定する考え方を整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-11.mp3" length="9855437" type="audio/mpeg"/>
+      <itunes:duration>10:16</itunes:duration>
+      <itunes:episode>19</itunes:episode>
+    </item>
+    <item>
+      <title>二回否決されたのに、なぜ三回目？ — 2015年・2020年と今回の違い</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=20</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=20</guid>
+      <pubDate>Wed, 09 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分16秒。昼に聴くのがおすすめです。
+ミューとハルが、2015年と2020年の住民投票の結果を数字で確かめます。どちらも僅差の否決でしたが、問われる中身は変わっています。副首都の指定という国の制度と、還元策の明記という新しい要素、変わらない投票の仕組みを整理し、過去の結果をそのまま今回に当てはめないことが大事だという話です。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-11-2.mp3" length="9864269" type="audio/mpeg"/>
+      <itunes:duration>10:16</itunes:duration>
+      <itunes:episode>20</itunes:episode>
+    </item>
+    <item>
+      <title>投票用紙には何と書かれるの？ — 住民投票の手続きと決まり方</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=21</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=21</guid>
+      <pubDate>Wed, 09 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分18秒。昼に聴くのがおすすめです。
+ミューとハルが、住民投票の投票用紙には何と書かれるのか、当日はどうやって投票するのか、という疑問に答えます。「大阪市を廃止」という表記を求める陳情と議会での議論、投票できる人の範囲、有効投票の過半数で決まり成立要件はないこと、期日前投票や統一地方選挙との同日実施の話まで、手続きの全体像を整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-11-3.mp3" length="9898829" type="audio/mpeg"/>
+      <itunes:duration>10:19</itunes:duration>
+      <itunes:episode>21</itunes:episode>
+    </item>
   </channel>
 </rss>
