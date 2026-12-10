@@ -567,7 +567,7 @@
     var line = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
     var out = '';
     if (e.video) out += '<a class="shimbun-btn shimbun-btn-main" href="video.html#video-' + e.video + '">🎬 新聞解説動画を見る</a>';
-    if (e.img) out += '<a class="shimbun-btn' + (e.video ? '' : ' shimbun-btn-main') + '" href="' + esc(e.img) + '" download="fukushuto-shimbun-no' + e.no + '.jpg">画像をダウンロード</a>';
+    if (e.img) out += '<a class="shimbun-btn shimbun-dl' + (e.video ? '' : ' shimbun-btn-main') + '" href="' + esc(e.img) + '" download="fukushuto-shimbun-no' + e.no + '.jpg">画像をダウンロード</a>';
     if (e.pdf) out += '<a class="shimbun-btn' + (e.img ? '' : ' shimbun-btn-main') + '" href="' + esc(e.pdf) + '" download="fukushuto-shimbun-no' + e.no + '.pdf">PDFをダウンロード</a>';
     out += '<a class="shimbun-btn" href="' + x + '" target="_blank" rel="noopener">Xで共有</a>';
     out += '<a class="shimbun-btn" href="' + line + '" target="_blank" rel="noopener">LINEで共有</a>';
@@ -611,7 +611,7 @@
     var next = document.getElementById('shimbun-next');
     var ind = document.getElementById('shimbun-page-ind');
     var nums = document.getElementById('shimbun-pagenums');
-    var dl = document.querySelector('#shimbun-latest-box .shimbun-btn-main');
+    var dl = document.querySelector('#shimbun-latest-box .shimbun-dl');
     if (!img || !prev || !next || !ind) return;
     var cur = 0;
     function show(i) {
