@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39140" />
+    <link rel="stylesheet" href="site.css?v=39150" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -246,8 +246,10 @@
         <p class="footer-updated">最終更新：2026年12月10日</p>
         <p class="footer-subscribe">更新情報を受け取る：<a href="guide.html#subscribe">RSS・メール登録のご案内</a>／<a href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml">RSSフィード</a></p>
         <div class="update-history" data-archive="full">
-          <h3>更新履歴</h3>
+          <details class="history-details">
+            <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.15：全ページの「更新履歴」を開閉できる形にしました。最初は畳んだ状態で、「更新履歴」の見出しをタップ（クリック）すると開きます。履歴そのものと、過去分を読み込む仕組みはそのままです。</li>
                                                                                                 <li>2026年12月10日 ― v39.14：解説動画130本目「副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？」（claim-59）を追加しました。判定所の全60件に解説動画が付きました。動画は全130本になりました。</li>
                                                                                                 <li>2026年12月10日 ― v39.13：「未来の大阪」ページの予測イメージ13点を、写真風のリアルなイメージ図に差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.12：「未来の大阪」ページの予測イラスト13点を、新しく描き起こしたイラストに差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
@@ -299,6 +301,7 @@
                                                                                                 <li>2026年12月9日 ― v35.3：新ページ「音声Q&A『もしもし、ぐるりん』」（moshimoshi.html）を「知る」に作りました（項目27）。質問を選ぶと、当サイトのマスコット「ぐるりん」の声で答えが流れる、電話みたいな「聞く」専用の入口です。答えは既存のQ&A（全108項目）から代表的な10問（都構想とは何か／副首都とは何か／住民投票の日程／住所／住民サービス／大阪市がなくなるのか／財政調整／設置コスト／子ども医療費助成と敬老パス／水道料金）を選んで短い音声にしたもので、新しい主張は作っていません。答えのテキストも併記し、出典のQ&A全文ページへのリンクも付けました。住民投票の日程は「2027年4月11日（予定）」と予定であることを含めて読み上げています。音声はブログの「聴くブログ」と同じ方式（Edge TTS・Nanami）で作り、音量はpyloudnormの実測で−14 LUFSにそろえました。ブログ音声・ポッドキャスト・副首都ラジオとは役割を分け、短いQ&A音声に特化したコーナーです。全体目次と共通ナビからも開けるようにしました。</li>
                                                                                                 <li>2026年12月9日 ― v35.2：新ページ「スクロールで進む『2031年の大阪』 ― 特別区が始まった1日」（osaka-2031.html）を「知る」に作りました（項目26）。住民投票（2027年4月11日（予定））で可決された場合に2031年1月1日に特別区が設置された大阪の1日を、朝の窓口・通勤・昼の特別区役所・午後の財政調整・夕方の役割分担・夜の副首都・1日の終わりの7場面でたどる読み物です。各場面の終わりに「制度のポイント」として協定書案などで確認できる内容（24行政区は地域自治区として残り窓口は今の場所のまま／4特別区＝淀川526,548人・北710,023人・中央678,219人・天王寺892,745人、議員定数計70人／財政調整75.1％・24.9％は2023〜2025年度平均の試算）を分けて書き、確定的な未来予測ではなく「起こり得ること」として描いています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。スクロールで場面が浮かび上がる演出は軽いものだけにし、サイト全体の軽いモーションと同じく端末の「動きを減らす」設定では止まり、演出がなくても本文はすべて読めます。全体目次と共通ナビからも開けるようにしました。</li>
           </ul>
+          </details>
         </div>
         <div class="image-credits">
           <h3>画像の出典・ライセンス</h3>
@@ -375,7 +378,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.14</p>
+        <p class="version">バージョン v39.15</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -656,7 +659,7 @@
     }
     if (window.PODCAST_TRANSCRIPTS) { build(); return; }
     var s2 = document.createElement('script');
-    s2.src = 'podcast-transcripts.js?v=39140';
+    s2.src = 'podcast-transcripts.js?v=39150';
     s2.onload = build;
     s2.onerror = function () {};
     document.head.appendChild(s2);
@@ -686,13 +689,13 @@
   }
   if (window.PODCAST_EPISODES) { maybeRender(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=39140';
+  s.src = 'podcast-data.js?v=39150';
   s.onload = maybeRender;
   s.onerror = function () { showError('ポッドキャストのデータを読み込めませんでした。'); };
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=39140"></script>
-<script src="enhance.js?v=39140"></script>
+<script src="seasonal.js?v=39150"></script>
+<script src="enhance.js?v=39150"></script>
 </body>
 </html>

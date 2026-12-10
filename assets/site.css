@@ -4094,3 +4094,23 @@ main .ba-wrap {
 main select, main input, main textarea { max-width: 100%; }
 /* フォーム行の子要素が長い部品（選択肢など）に引っ張られて広がらないように */
 .form-row > * { min-width: 0; }
+
+/* 更新履歴の開閉（v39.15、Ryo指示）：初期は畳んだ状態で、見出しをタップ／
+   クリックすると開く。<details> 方式なのでJSなしでも開閉できる。
+   過去分の遅延読み込みボタンは ul の直後（details の中）に付く。 */
+.update-history .history-summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  min-height: 44px; cursor: pointer; list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.update-history .history-summary::-webkit-details-marker { display: none; }
+.update-history .history-summary h3 { margin: 14px 0 6px; }
+.update-history .history-summary-note {
+  display: inline-block; padding: 2px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink-soft); font-size: 0.8rem; font-weight: 700; line-height: 1.6;
+}
+.update-history .history-summary-note::after { content: "タップで開く"; }
+.update-history details[open] .history-summary-note::after { content: "閉じる"; }
+.update-history .history-summary:hover .history-summary-note { border-color: var(--green); }
+.update-history .history-summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 8px; }
