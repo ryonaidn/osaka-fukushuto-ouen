@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39110" />
+    <link rel="stylesheet" href="site.css?v=39120" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -40,7 +40,8 @@ html[data-theme="dark"] .mr-badge-imag { background: #3a2f14; color: #f0c169; bo
 .mr-guide { display: flex; gap: 14px; align-items: center; background: var(--card, #fff); border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 12px 16px; margin: 16px 0; line-height: 1.8; }
 .mr-guide img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
 .mr-fig { margin: 14px 0; background: #eef6ee; border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 14px 14px 8px; }
-.mr-fig svg { display: block; width: 100%; height: auto; }
+.mr-fig svg, .mr-fig img { display: block; width: 100%; height: auto; }
+.mr-fig img { border-radius: 8px; }
 .mr-fig figcaption { font-size: .88em; color: #41543f; padding: 6px 2px 4px; line-height: 1.6; }
 html[data-theme="dark"] .mr-fig figcaption { color: #b9cdb4; }
 .mr-point { border-left: 5px solid #0f5132; background: var(--card, #fff); border-radius: 0 12px 12px 0; padding: 12px 16px; margin: 14px 0; line-height: 1.85; }
@@ -77,7 +78,8 @@ html[data-theme="dark"] .mr-ward .mr-num { color: #9fd3ae; }
 .o31-time { display: inline-block; font-weight: 800; font-size: 1.05em; color: #0f5132; border: 2px solid #0f5132; border-radius: 999px; padding: 2px 14px; margin-bottom: 8px; background: var(--card, #fff); }
 html[data-theme="dark"] .o31-time { color: #9fd3ae; border-color: #9fd3ae; }
 .o31-fig { margin: 14px 0; background: #eef6ee; border: 1.5px solid #c9d4c5; border-radius: 14px; padding: 14px 14px 8px; }
-.o31-fig svg { display: block; width: 100%; height: auto; }
+.o31-fig svg, .o31-fig img { display: block; width: 100%; height: auto; }
+.o31-fig img { border-radius: 8px; }
 .o31-fig figcaption { font-size: .88em; color: #41543f; padding: 6px 2px 4px; line-height: 1.6; }
 .o31-point { border-left: 5px solid #0f5132; background: var(--card, #fff); border-radius: 0 12px 12px 0; padding: 12px 16px; margin: 14px 0; line-height: 1.85; }
 .o31-point h3 { margin: 0 0 6px; font-size: 1.02em; }
@@ -310,7 +312,8 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <style>
   /* Before/After比較スライダー（v39.8）：最小限のスタイル。配色はこのページの既存パレットに合わせた */
   .ba-wrap { position: relative; margin: 14px 0; border: 1.5px solid #c9d4c5; border-radius: 14px; overflow: hidden; background: #eef6ee; touch-action: none; }
-  .ba-wrap svg { display: block; width: 100%; height: auto; }
+  .ba-wrap svg, .ba-wrap > img { display: block; width: 100%; height: auto; }
+  .ba-after img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
   .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #0f5132; pointer-events: none; }
   .ba-handle::after { content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0f5132; color: #fff; font-size: 11px; line-height: 1; padding: 7px 5px; border-radius: 999px; white-space: nowrap; }
@@ -341,31 +344,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <rect y="160" width="320" height="20" fill="#b9bcb6"/>
 </svg>
 <div class="ba-after" id="ba-after">
-<svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：2031年の大阪。副首都の塔と4つの特別区の庁舎、なにわ筋線のイメージ">
-<rect width="320" height="180" fill="#e8f2fb"/>
-<circle cx="284" cy="30" r="17" fill="#f2b234"/>
-<rect x="128" y="34" width="64" height="112" fill="#ffffff" stroke="#0f5132" stroke-width="3"/>
-<polygon points="160,14 160,34 178,28 160,23" fill="#d9930d"/>
-<line x1="160" y1="14" x2="160" y2="34" stroke="#0f5132" stroke-width="3"/>
-<rect x="142" y="52" width="12" height="12" fill="#f2b234"/><rect x="166" y="52" width="12" height="12" fill="#f2b234"/>
-<rect x="142" y="78" width="12" height="12" fill="#f2b234"/><rect x="166" y="78" width="12" height="12" fill="#f2b234"/>
-<rect x="150" y="118" width="20" height="28" fill="#0f5132"/>
-<text x="160" y="108" font-size="11" font-weight="700" fill="#0f5132" text-anchor="middle">副首都</text>
-<rect x="14" y="102" width="34" height="44" fill="#ffffff" stroke="#0f5132" stroke-width="2"/>
-<rect x="56" y="102" width="34" height="44" fill="#ffffff" stroke="#0f5132" stroke-width="2"/>
-<rect x="230" y="102" width="34" height="44" fill="#ffffff" stroke="#0f5132" stroke-width="2"/>
-<rect x="272" y="102" width="34" height="44" fill="#ffffff" stroke="#0f5132" stroke-width="2"/>
-<text x="31" y="96" font-size="8" fill="#0f5132" text-anchor="middle">淀川区</text>
-<text x="73" y="96" font-size="8" fill="#0f5132" text-anchor="middle">北区</text>
-<text x="247" y="96" font-size="8" fill="#0f5132" text-anchor="middle">中央区</text>
-<text x="289" y="96" font-size="8" fill="#0f5132" text-anchor="middle">天王寺区</text>
-<circle cx="106" cy="126" r="13" fill="#7fb069"/><rect x="103" y="134" width="6" height="12" fill="#41543f"/>
-<circle cx="214" cy="126" r="13" fill="#7fb069"/><rect x="211" y="134" width="6" height="12" fill="#41543f"/>
-<rect y="146" width="320" height="10" fill="#c9d4c5"/>
-<rect x="96" y="152" width="128" height="16" rx="6" fill="#31456b"/>
-<rect x="106" y="156" width="14" height="8" fill="#fdf6e0"/><rect x="126" y="156" width="14" height="8" fill="#fdf6e0"/><rect x="146" y="156" width="14" height="8" fill="#fdf6e0"/><rect x="166" y="156" width="14" height="8" fill="#fdf6e0"/><rect x="186" y="156" width="14" height="8" fill="#fdf6e0"/>
-<text x="160" y="178" font-size="8" fill="#41543f" text-anchor="middle">なにわ筋線（イメージ）</text>
-</svg>
+<img src="mirai-ba-after.jpg" alt="イメージ図：2031年の大阪。副首都の塔と4つの特別区の庁舎、なにわ筋線のイメージ" width="1280" height="720">
 </div>
 <span class="ba-label ba-label-before">今の大阪</span>
 <span class="ba-label ba-label-after">2031年の大阪（イメージ図）</span>
@@ -421,7 +400,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="mr-date">2027年4月11日（予定）</span>
 <h3>ステップ1：住民投票で、未来の行き先が決まる</h3>
 <p><span class="mr-badge mr-badge-fact">制度で決まっていること</span><span class="mr-badge mr-badge-plan">公表されている計画・試算</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：住民投票の投票箱と投票用紙のイメージ"><rect width="320" height="180" fill="#fdf6e0"/><rect x="96" y="96" width="128" height="64" rx="6" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="136" y="88" width="48" height="10" rx="4" fill="#0f5132"/><rect x="128" y="26" width="64" height="58" rx="4" fill="#ffffff" stroke="#0f5132" stroke-width="3" transform="rotate(-8 160 55)"/><path d="M140 52 l14 14 l26 -30" stroke="#d9930d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="52" r="16" fill="#7fb069"/><circle cx="268" cy="52" r="16" fill="#7fb069"/><rect x="46" y="66" width="12" height="30" fill="#41543f"/><rect x="262" y="66" width="12" height="30" fill="#41543f"/></svg><figcaption>イメージ図：住民投票の投票箱と投票用紙のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-tl-vote.jpg" alt="イメージ図：住民投票の投票箱と投票用紙のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：住民投票の投票箱と投票用紙のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>未来の大阪への入口は、住民投票です。大阪市内で行われる特別区設置の住民投票で可決されれば、特別区設置への道が開けます。このページは、その「可決された未来」を描いています。</p>
 <p>投票日は2027年4月11日（予定）です。投票の結果そのものは、もちろん有権者が決めることです。「可決された場合」の姿を先に見ておくことが、投票の判断材料のひとつになる――それがこのページの狙いです。</p>
 <div class="mr-point">
@@ -438,7 +417,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="mr-date">2027年 6〜9月</span>
 <h3>ステップ2：副首都の指定を申し出る</h3>
 <p><span class="mr-badge mr-badge-fact">制度で決まっていること</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：指定の申し出の書類と庁舎のイメージ"><rect width="320" height="180" fill="#e8f2fb"/><rect x="52" y="60" width="120" height="100" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><polygon points="44,60 180,60 112,30" fill="#0f5132"/><rect x="98" y="118" width="28" height="42" fill="#0f5132"/><rect x="196" y="44" width="66" height="84" rx="4" fill="#ffffff" stroke="#1d4e79" stroke-width="3"/><line x1="208" y1="66" x2="250" y2="66" stroke="#1d4e79" stroke-width="4"/><line x1="208" y1="82" x2="250" y2="82" stroke="#1d4e79" stroke-width="4"/><line x1="208" y1="98" x2="238" y2="98" stroke="#1d4e79" stroke-width="4"/><circle cx="246" cy="112" r="9" fill="none" stroke="#d9930d" stroke-width="3"/></svg><figcaption>イメージ図：指定の申し出の書類と庁舎のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-tl-shinsei.jpg" alt="イメージ図：指定の申し出の書類と庁舎のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：指定の申し出の書類と庁舎のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>住民投票の結果を受けて、大阪は副首都の指定に向けた手続きへ進みます。副首都の指定は、2026年に成立した副首都法（令和8年法律第78号）に基づく国の手続きで、特別区の設置とは別の道筋です。</p>
 <p>指定を受けるための申請の期間は2027年6〜9月とされています。大阪がどのルートで申請するかは、住民投票の結果によって変わります（可決されれば特別区ルート、否決されれば連携協約ルートが残ります）。</p>
 <div class="mr-point">
@@ -451,7 +430,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="mr-date">2028年ごろ</span>
 <h3>ステップ3：副首都としての歩みが本格化する</h3>
 <p><span class="mr-badge mr-badge-plan">公表されている計画・試算</span><span class="mr-badge mr-badge-imag">想像で描いた描写</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：朝日とともに動き出すまちのイメージ"><rect width="320" height="180" fill="#fdf6e0"/><circle cx="160" cy="58" r="26" fill="#f2b234"/><rect x="30" y="104" width="52" height="56" fill="#31456b"/><rect x="96" y="84" width="56" height="76" fill="#0f5132"/><rect x="166" y="96" width="44" height="64" fill="#7fb069"/><rect x="224" y="76" width="60" height="84" fill="#31456b"/><rect x="106" y="96" width="10" height="10" fill="#f2b234"/><rect x="234" y="90" width="10" height="10" fill="#f2b234"/><rect x="176" y="108" width="10" height="10" fill="#fdf6e0"/><path d="M60 40 q14 -14 30 -6" stroke="#0f5132" stroke-width="4" fill="none"/><path d="M230 34 q16 -8 30 6" stroke="#0f5132" stroke-width="4" fill="none"/><rect y="160" width="320" height="20" fill="#c9d4c5"/></svg><figcaption>イメージ図：朝日とともに動き出すまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-tl-asahi.jpg" alt="イメージ図：朝日とともに動き出すまちのイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：朝日とともに動き出すまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>指定を受けた大阪では、副首都としての体制づくりが本格化していきます。首都機能のバックアップの拠点づくりや、東京とは別の成長の柱としての取り組みが、少しずつ形になっていく――このステップの描写は、構想が目指す姿をもとにした想像です。</p>
 <p>まちの風景が目に見えて変わるのは、もっと先のことです。まず変わるのは、行政の仕組みと役割分担であり、その積み重ねが時間をかけてまちの姿に表れてきます。</p>
 <div class="mr-point">
@@ -468,7 +447,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="mr-date">2031年1月1日</span>
 <h3>ステップ4：4つの特別区が始まる</h3>
 <p><span class="mr-badge mr-badge-fact">制度で決まっていること</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：4つの特別区の旗が並ぶイメージ"><rect width="320" height="180" fill="#eef6ee"/><line x1="160" y1="14" x2="160" y2="166" stroke="#41543f" stroke-width="4"/><rect x="36" y="26" width="56" height="34" fill="#0f5132"/><rect x="118" y="26" width="56" height="34" fill="#7fb069"/><rect x="146" y="26" width="0" height="0" fill="none"/><rect x="196" y="26" width="56" height="34" fill="#1d4e79"/><rect x="252" y="26" width="0" height="0" fill="none"/><rect x="36" y="96" width="56" height="34" fill="#d9930d"/><rect x="118" y="96" width="56" height="34" fill="#0f5132"/><rect x="196" y="96" width="56" height="34" fill="#7fb069"/><rect x="84" y="150" width="152" height="12" rx="6" fill="#c9d4c5"/><polygon points="92,26 92,60 118,60" fill="#0f5132" opacity="0"/><circle cx="64" cy="150" r="7" fill="#41543f"/><circle cx="256" cy="150" r="7" fill="#41543f"/></svg><figcaption>イメージ図：4つの特別区の旗が並ぶイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-tl-flag.jpg" alt="イメージ図：4つの特別区の旗が並ぶイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：4つの特別区の旗が並ぶイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>住民投票で可決された場合、2031年1月1日に大阪市は4つの特別区（淀川区・北区・中央区・天王寺区）に移ります。それぞれの特別区に、公選の区長と区議会が置かれ、身近な行政は特別区が、広域の行政は大阪府が担う形になります。</p>
 <p>一方で、今の24の行政区は「地域自治区」として残り、区役所の窓口は今の場所のままです。暮らしの足元は急には変わらない、というのが協定書案の描く移行の姿です（詳しくは次の「4つの特別区」と「暮らしの場面」で見ていきます）。</p>
 <div class="mr-point">
@@ -485,7 +464,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="mr-date">2030年代〜</span>
 <h3>ステップ5：その先の大阪</h3>
 <p><span class="mr-badge mr-badge-plan">公表されている計画・試算</span><span class="mr-badge mr-badge-imag">想像で描いた描写</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：緑と建物が調和する未来のまちのイメージ"><rect width="320" height="180" fill="#e8f2fb"/><circle cx="52" cy="38" r="20" fill="#f2b234"/><path d="M0 130 Q80 104 160 122 T320 116 V180 H0 Z" fill="#7fb069"/><rect x="36" y="66" width="40" height="58" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="88" y="50" width="48" height="74" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="148" y="76" width="36" height="48" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="196" y="58" width="52" height="66" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="258" y="84" width="34" height="40" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><circle cx="272" cy="138" r="16" fill="#7fb069"/><rect x="268" y="148" width="7" height="16" fill="#41543f"/><circle cx="52" cy="142" r="13" fill="#7fb069"/><rect x="49" y="150" width="6" height="13" fill="#41543f"/></svg><figcaption>イメージ図：緑と建物が調和する未来のまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-tl-green.jpg" alt="イメージ図：緑と建物が調和する未来のまちのイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：緑と建物が調和する未来のまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>特別区が始まってからも、まちは1日で変わるわけではありません。区ごとに選ばれた区長と区議会が、それぞれの地域の課題に向き合い、大阪府は広域の成長戦略や防災の連携を担う。その積み重ねの先に、どんな大阪があるかは、これからの選択次第です。</p>
 <p>お金の面では、大阪府・大阪市自身の財政試算で、特別区案は10年間すべて黒字が続き、累積で8,833億円の黒字になるという結果が出ています（前提によって変わる試算であり、確定した未来ではありません）。数字の出典と前提は「<a href="numbers.html">数字で見る大阪</a>」で確かめられます。</p>
 </div>
@@ -878,7 +857,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="o31-time">7:00 朝</span>
 <h2>窓口は、いつもの場所で開く朝</h2>
 </div>
-<figure class="o31-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：朝の光の中の区役所の窓口のイメージ"><rect width="320" height="180" fill="#fdf6e0"/><circle cx="262" cy="42" r="24" fill="#f2b234"/><rect x="30" y="70" width="180" height="95" rx="6" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="30" y="70" width="180" height="24" rx="6" fill="#0f5132"/><rect x="52" y="112" width="34" height="34" fill="#bcd8c0" stroke="#0f5132" stroke-width="2"/><rect x="102" y="112" width="34" height="34" fill="#bcd8c0" stroke="#0f5132" stroke-width="2"/><rect x="152" y="112" width="34" height="34" fill="#bcd8c0" stroke="#0f5132" stroke-width="2"/><rect x="232" y="96" width="58" height="69" rx="6" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><circle cx="261" cy="118" r="10" fill="none" stroke="#0f5132" stroke-width="2"/></svg><figcaption>イメージ図：朝の光の中の区役所の窓口のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="o31-fig"><img src="mirai-o31-madoguchi.jpg" alt="イメージ図：朝の光の中の区役所の窓口のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：朝の光の中の区役所の窓口のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>2031年1月1日に特別区が始まっても、朝の暮らしは大きくは変わらないかもしれません。住民票や戸籍の手続きに行く窓口は、これまでの区役所の場所のまま開いている――それが協定書案の描く姿です。看板や住所の書き方は新しい特別区のものに変わっていても、通い慣れた場所で手続きができる、という点は変わりません。</p><p>住所の表記は「特別区名＋今の行政区名＋町名」が原則とされ、今の24の行政区は「地域自治区」として名前が残ります。「区がなくなる」のではなく、区の役割が変わる、というのが制度の建て付けです。</p>
 <div class="o31-point">
 <h3>制度のポイント：窓口と地域自治区</h3>
@@ -890,7 +869,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="o31-time">8:00 通勤・通学</span>
 <h2>4つの特別区から、1日が動き出す</h2>
 </div>
-<figure class="o31-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：通勤電車のイメージ"><rect width="320" height="180" fill="#e8f2fb"/><rect y="140" width="320" height="40" fill="#c9d4c5"/><rect x="28" y="52" width="264" height="76" rx="14" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="28" y="52" width="264" height="20" rx="10" fill="#0f5132"/><rect x="48" y="86" width="36" height="28" rx="4" fill="#bcd8c0"/><rect x="96" y="86" width="36" height="28" rx="4" fill="#bcd8c0"/><rect x="144" y="86" width="36" height="28" rx="4" fill="#bcd8c0"/><rect x="192" y="86" width="36" height="28" rx="4" fill="#bcd8c0"/><rect x="240" y="86" width="36" height="28" rx="4" fill="#bcd8c0"/><circle cx="80" cy="140" r="9" fill="#41543f"/><circle cx="240" cy="140" r="9" fill="#41543f"/></svg><figcaption>イメージ図：通勤電車のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="o31-fig"><img src="mirai-o31-train.jpg" alt="イメージ図：通勤電車のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：通勤電車のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>朝の電車に乗る人の暮らす場所は、2031年からは4つの特別区のどこかになります。淀川区（526,548人）、北区（710,023人）、中央区（678,219人）、天王寺区（892,745人）――人口は協定書案の区割りに基づく数字です。通勤・通学の足そのものは、これまでどおりの鉄道やバスです。</p><p>変わるのは、暮らしの身近な行政を担う単位です。大きな市ひとつではなく、4つの特別区それぞれが、地域の実情に合わせた行政を担うことになります。</p>
 <div class="o31-point">
 <h3>制度のポイント：4特別区の区割り</h3>
@@ -902,7 +881,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="o31-time">12:00 昼</span>
 <h2>決める人が、近くにいる昼</h2>
 </div>
-<figure class="o31-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：特別区の庁舎のイメージ"><rect width="320" height="180" fill="#eef6ee"/><rect x="70" y="58" width="180" height="102" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><polygon points="60,58 260,58 160,22" fill="#0f5132"/><rect x="88" y="84" width="26" height="40" fill="#bcd8c0"/><rect x="128" y="84" width="26" height="40" fill="#bcd8c0"/><rect x="168" y="84" width="26" height="40" fill="#bcd8c0"/><rect x="208" y="84" width="26" height="40" fill="#bcd8c0"/><rect x="146" y="128" width="28" height="32" fill="#0f5132"/><line x1="160" y1="22" x2="160" y2="6" stroke="#0f5132" stroke-width="3"/><polygon points="160,6 178,10 160,14" fill="#f2b234"/></svg><figcaption>イメージ図：特別区の庁舎のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="o31-fig"><img src="mirai-o31-chosha.jpg" alt="イメージ図：特別区の庁舎のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：特別区の庁舎のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>昼どきの特別区の庁舎では、それぞれの区の区長と区議会が、その区の課題を扱っています。子育て、福祉、まちづくりといった身近なテーマについて、約53万〜89万人の単位で決める仕組みです。約280万人に1人だった市長と比べて、決める人が暮らしの近くに来る、というのが特別区制度の狙いのひとつです。</p><p>もちろん、区ごとに考え方の違いが出ることもあり得ます。それも含めて、地域で選ばれた代表が決める、という形に近づきます。</p>
 <div class="o31-point">
 <h3>制度のポイント：区長・区議会</h3>
@@ -938,7 +917,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="o31-time">20:00 夜</span>
 <h2>副首都としての大阪の夜</h2>
 </div>
-<figure class="o31-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：夜の大阪のまちのイメージ"><rect width="320" height="180" fill="#22304a"/><circle cx="272" cy="36" r="17" fill="#f5eeda"/><circle cx="40" cy="30" r="2.5" fill="#ffffff"/><circle cx="90" cy="52" r="2" fill="#ffffff"/><circle cx="150" cy="24" r="2.5" fill="#ffffff"/><circle cx="210" cy="46" r="2" fill="#ffffff"/><rect x="30" y="96" width="42" height="64" fill="#31456b"/><rect x="86" y="76" width="52" height="84" fill="#31456b"/><rect x="152" y="106" width="38" height="54" fill="#31456b"/><rect x="204" y="66" width="48" height="94" fill="#31456b"/><rect x="40" y="106" width="8" height="8" fill="#f2b234"/><rect x="98" y="88" width="8" height="8" fill="#f2b234"/><rect x="216" y="80" width="8" height="8" fill="#f2b234"/><rect x="160" y="116" width="8" height="8" fill="#f2b234"/><rect y="160" width="320" height="20" fill="#182238"/></svg><figcaption>イメージ図：夜の大阪のまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="o31-fig"><img src="mirai-o31-night.jpg" alt="イメージ図：夜の大阪のまちのイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：夜の大阪のまちのイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>夜のまちに明かりが灯る頃、この制度変更が「副首都構想」と呼ばれる理由が見えてきます。首都機能のバックアップや、東京とは別の成長の柱を大阪に持つこと――それが、副首都の指定を目指す構想全体の狙いです。特別区への移行は、その土台となる大阪側の体制づくりとして位置づけられています。</p><p>ただし、副首都の指定そのものは、特別区の設置とは別の手続きで決まるものです。この場面は、構想が目指す姿を描いたイメージとしてお読みください。</p>
 <div class="o31-point">
 <h3>制度のポイント：副首都の指定は別の手続き</h3>
@@ -950,7 +929,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <span class="o31-time">22:00 1日の終わり</span>
 <h2>変わるものと、変わらないもの</h2>
 </div>
-<figure class="o31-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：夜の住宅のイメージ"><rect width="320" height="180" fill="#eef6ee"/><polygon points="90,74 160,26 230,74" fill="#0f5132"/><rect x="104" y="74" width="112" height="76" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><rect x="146" y="106" width="28" height="44" fill="#0f5132"/><rect x="116" y="88" width="24" height="24" fill="#f2b234"/><rect x="182" y="88" width="24" height="24" fill="#bcd8c0"/><circle cx="262" cy="118" r="26" fill="#7fb069"/><rect x="258" y="132" width="8" height="22" fill="#41543f"/></svg><figcaption>イメージ図：夜の住宅のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="o31-fig"><img src="mirai-o31-house.jpg" alt="イメージ図：夜の住宅のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：夜の住宅のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>1日が終わります。この読み物で描いた2031年の大阪は、劇的に変わった未来ではありません。窓口の場所、通い慣れたまち、毎日の暮らしの多くはそのままに、行政の単位と決める仕組みが変わっている――その積み重ねが、まちの将来の選択肢を広げる、というのが当サイトの見方です。</p><p>この未来が実現するかどうかは、まず住民投票（2027年4月11日（予定））で決まります。読み終えたら、制度の中身そのものも確かめてみてください。</p>
 <div class="o31-point">
 <h3>制度のポイント：決めるのは住民投票</h3>
@@ -988,7 +967,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <div class="mr-scene">
 <h3>場面1：副首都の拠点で働く</h3>
 <p><span class="mr-badge mr-badge-imag">想像で描いた描写</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：副首都の拠点となるオフィス街のイメージ"><rect width="320" height="180" fill="#e8f2fb"/><rect x="26" y="70" width="64" height="90" fill="#31456b"/><rect x="102" y="44" width="76" height="116" fill="#31456b"/><rect x="190" y="62" width="58" height="98" fill="#31456b"/><rect x="258" y="88" width="40" height="72" fill="#31456b"/><rect x="114" y="58" width="12" height="12" fill="#f2b234"/><rect x="138" y="58" width="12" height="12" fill="#f2b234"/><rect x="114" y="84" width="12" height="12" fill="#f2b234"/><rect x="202" y="78" width="12" height="12" fill="#f2b234"/><rect x="40" y="84" width="10" height="10" fill="#f2b234"/><path d="M20 160 H300" stroke="#41543f" stroke-width="4"/><path d="M140 30 v-14 M140 16 l16 5 l-16 5" stroke="#0f5132" stroke-width="3" fill="none"/></svg><figcaption>イメージ図：副首都の拠点となるオフィス街のイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-scene-office.jpg" alt="イメージ図：副首都の拠点となるオフィス街のイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：副首都の拠点となるオフィス街のイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>副首都の指定を受けた大阪では、首都機能のバックアップに関わる仕事や、広域の成長を担う仕事が、少しずつ増えていくかもしれません。大阪で働く選択肢が広がることは、若い世代が大阪に残る理由のひとつにもなります。この場面は、構想が目指す姿をもとにした想像です。</p>
 <div class="mr-point">
 <h3>制度のポイント：指定は2027年の手続きで決まる</h3>
@@ -999,7 +978,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
 <div class="mr-scene">
 <h3>場面2：育てる・学ぶは、身近な区で</h3>
 <p><span class="mr-badge mr-badge-imag">想像で描いた描写</span></p>
-<figure class="mr-fig"><svg viewBox="0 0 320 180" role="img" aria-label="イメージ図：学校と子どもたちのイメージ"><rect width="320" height="180" fill="#eef6ee"/><circle cx="278" cy="34" r="18" fill="#f2b234"/><rect x="86" y="62" width="148" height="84" fill="#ffffff" stroke="#0f5132" stroke-width="3"/><polygon points="76,62 244,62 160,30" fill="#0f5132"/><rect x="104" y="88" width="26" height="26" fill="#bcd8c0"/><rect x="146" y="88" width="26" height="26" fill="#bcd8c0"/><rect x="188" y="88" width="26" height="26" fill="#bcd8c0"/><rect x="148" y="118" width="24" height="28" fill="#0f5132"/><circle cx="52" cy="128" r="10" fill="#d9930d"/><rect x="48" y="136" width="8" height="20" fill="#41543f"/><circle cx="268" cy="128" r="10" fill="#7fb069"/><rect x="264" y="136" width="8" height="20" fill="#41543f"/><rect y="156" width="320" height="24" fill="#c9d4c5"/></svg><figcaption>イメージ図：学校と子どもたちのイメージ（実際の風景写真ではありません）</figcaption></figure>
+<figure class="mr-fig"><img src="mirai-scene-school.jpg" alt="イメージ図：学校と子どもたちのイメージ" width="1280" height="720" loading="lazy"><figcaption>イメージ図：学校と子どもたちのイメージ（実際の風景写真ではありません）</figcaption></figure>
 <p>子どもを預ける場所や学校のことは、暮らしにいちばん近い行政の仕事です。特別区になれば、こうした身近なテーマは、それぞれの区の区長と区議会が扱うことになります。区ごとに力を入れる点が違ってくることもあり得ますが、それも含めて「近くの代表が決める」形に近づきます。</p>
 <div class="mr-point">
 <h3>制度のポイント：身近な行政は特別区、広域は府</h3>
@@ -1293,6 +1272,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.12：「未来の大阪」ページの予測イラスト13点を、新しく描き起こしたイラストに差し替えました。Before／After見比べスライダーの「2031年の大阪」、年表、「2031年の1日」、暮らしの場面の絵です。いずれも想像で描いたイメージ図で、実際の風景写真ではありません。文章や数字などの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.11：スマホで読むとき、画面の上のほうにサイト名などのヘッダーが残り続けて本文の邪魔になる、という声を受けて直しました。ヘッダーはスクロールに合わせて流れるようにして追随をやめ、あわせてスマホではSNSボタンをアイコンだけにするなどヘッダー自体も薄くしました（いちばん厚い状態で356px→210px）。非公式の明記は従来どおり全ページに残しています。記事やデータの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.10：デザイン刷新の自己チェック（PC幅1280pxの全ページ実測）で見つけた不具合を直しました。応援ツール「メッセージカードメーカー」のQ&Aカード作成で、質問を選ぶ欄が欄の幅を超えて広がり、ページ全体が横にはみ出していたため、フォームの部品が枠の幅を超えないようにしました。あわせて、フォーム部品全般に「枠の幅を超えない」基準を共通CSSへ追加しました。記事やデータの中身は変えていません。</li>
                                                                                                 <li>2026年12月10日 ― v39.9：デザイン刷新の第2段階として、主要ページへ新しい共通枠を展開し、全ページを実測で自己チェックしました。Q&Aページの「言葉の解説」で、長い見出し語（財政調整交付金（特別区財政調整交付金）など）がスマートフォンではみ出していた不具合を見つけて直し、狭い画面では見出し語と説明を縦に積む辞書形式にしました。「未来の大阪」のBefore／After見比べスライダーは、枠と角丸を共通部品に合わせ、ダークモードでも浮かない色にしました。トップページの目的別入り口の案内文から、無くなっていた入口への言及を外しました。全43ページで横はみ出しがないことを実測で確認済みです。記事やデータの中身は変えていません。</li>
@@ -1417,7 +1397,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.11</p>
+        <p class="version">バージョン v39.12</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2695,7 +2675,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=39110"></script>
-<script src="enhance.js?v=39110"></script>
+<script src="seasonal.js?v=39120"></script>
+<script src="enhance.js?v=39120"></script>
 </body>
 </html>
