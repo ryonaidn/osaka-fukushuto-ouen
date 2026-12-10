@@ -1982,3 +1982,113 @@ prefers-reduced-motion に連動させる（サイト独自トグルは作らな
     init();
   }
 })();
+
+/* ============ 読書進捗バー＋目次（2026-12-10 追加） ============
+   長いページに、画面上部の読書進捗バーと、見出し（h2）から自動生成する
+   目次を追加する。対象ページは下記リストのみ。JSが動かなくても本文は
+   そのまま読める（プログレッシブ・エンハンスメント）。
+   実装場所: enhance.js 本ブロック。クラス名は read-progress / read-toc 系。 */
+(function () {
+  'use strict';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var TOC_PAGES = ['numbers.html', 'mirai.html', 'concept.html', 'michinori.html',
+                   'mayoi.html', 'shiryo.html', 'kaiken.html'];
+  if (TOC_PAGES.indexOf(page) === -1) return;
+
+  var CSS = [
+    '.read-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:9998;background:rgba(0,105,58,.14);pointer-events:none}',
+    '.read-progress-bar{height:100%;width:0;background:#00693a;transition:width .08s linear}',
+    'html[data-theme="dark"] .read-progress{background:rgba(74,222,128,.18)}',
+    'html[data-theme="dark"] .read-progress-bar{background:#4ade80}',
+    '.read-toc{border:2px solid #00693a;border-radius:10px;padding:12px 16px 10px;margin:18px 0;background:rgba(0,105,58,.05)}',
+    '.read-toc .read-toc-title{font-size:1.02rem;font-weight:700;margin:0 0 8px;color:#00693a}',
+    'html[data-theme="dark"] .read-toc{border-color:#4ade80;background:rgba(74,222,128,.07)}',
+    'html[data-theme="dark"] .read-toc .read-toc-title{color:#4ade80}',
+    '.read-toc ol{margin:0;padding-left:1.4em}',
+    '.read-toc li{margin:3px 0;line-height:1.45}',
+    '.read-toc a{text-decoration:none}',
+    '.read-toc a:hover{text-decoration:underline}',
+    '.read-toc-target{scroll-margin-top:84px}'
+  ].join('\n');
+
+  function label(h2) {
+    var c = h2.cloneNode(true);
+    c.querySelectorAll('.sec-en, .new-badge, .anchorjs-link').forEach(function (n) { n.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function init() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    /* ---- 進捗バー ---- */
+    var wrap = document.createElement('div');
+    wrap.className = 'read-progress';
+    wrap.setAttribute('aria-hidden', 'true');
+    var bar = document.createElement('div');
+    bar.className = 'read-progress-bar';
+    wrap.appendChild(bar);
+    document.body.appendChild(wrap);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    /* ---- 目次（最上位の節の h2 だけを拾う） ---- */
+    var heads = [];
+    main.querySelectorAll('h2').forEach(function (h2) {
+      if (h2.closest('.update-history, .next-links, footer, nav, [role="tabpanel"], .read-toc, .page-band, .vote-band')) return;
+      // 最上位の節（親が main の section）の見出しだけを目次に入れる。
+      // タブパネル内や場面ごとの小見出し（親が div 等）は入れない。
+      var sec = h2.closest('section');
+      if (sec) { if (sec.parentElement !== main) return; }
+      else if (h2.parentElement !== main) return;
+      var t = label(h2);
+      if (t && t.replace(/[#＃\s]/g, '').length >= 2) heads.push(h2);
+    });
+    if (heads.length < 3) return;
+    var nav = document.createElement('nav');
+    nav.className = 'read-toc';
+    nav.setAttribute('aria-label', 'このページの目次');
+    var title = document.createElement('p');
+    title.className = 'read-toc-title';
+    title.textContent = '目次 ― このページで読めること';
+    nav.appendChild(title);
+    var ol = document.createElement('ol');
+    heads.forEach(function (h2, i) {
+      if (!h2.id) {
+        var sec = h2.closest('section');
+        h2.id = (sec && sec.id && sec.querySelector('h2') === h2) ? sec.id + '-h' : 'read-toc-' + (i + 1);
+      }
+      h2.classList.add('read-toc-target');
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h2.id;
+      a.textContent = label(h2);
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    nav.appendChild(ol);
+    var first = heads[0];
+    var anchor = first.closest('section') || first;
+    anchor.parentNode.insertBefore(nav, anchor);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
