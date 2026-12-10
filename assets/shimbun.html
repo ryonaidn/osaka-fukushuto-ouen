@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39210" />
+    <link rel="stylesheet" href="site.css?v=39220" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -207,7 +207,11 @@
           <span class="sec-tag tag-green">NEWSPAPER</span>
           <h2>副首都新聞 ― 毎日発行、拡散歓迎</h2>
           <p>サイトの要点を新聞の形にまとめた「副首都新聞」を、<strong>毎日発行</strong>しています。各号は<strong>画像とPDFの両方を無料でダウンロード</strong>でき、SNSへの投稿、印刷しての配布など、<strong>拡散を歓迎</strong>します。新しい号はこのページに投函していきますので、ブックマークしてのぞいてみてください。</p>
-          <p>この新聞は<strong>非公式の応援サイト</strong>が発行するものです。<strong>大阪維新の会の公式サイトではありません。</strong></p>
+          <div id="shimbun-dedicated-site" style="border:2px solid #00693a;border-radius:12px;padding:14px 16px;margin:14px 0;background:rgba(0,105,58,.05)">
+          <p style="margin:0 0 8px"><strong>📰 専用サイト【副首都新聞】でも読めます。</strong>毎朝発行・全5ページ、無料で読めて画像・PDFのダウンロードも無料です。リンクの共有・拡散を歓迎します。</p>
+          <p style="margin:0"><a href="https://ryonaidn.github.io/fukusyuto-shimbun/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#00693a;color:#fff;font-weight:700;text-decoration:none">専用サイト【副首都新聞】を開く →</a>　https://ryonaidn.github.io/fukusyuto-shimbun/</p>
+        </div>
+        <p>この新聞は<strong>非公式の応援サイト</strong>が発行するものです。<strong>大阪維新の会の公式サイトではありません。</strong></p>
         </div>
         </section>
 
@@ -251,7 +255,7 @@
         <section id="shimbun-about">
           <h3 class="shimbun-h">この新聞について</h3>
           <p class="shimbun-note">副首都新聞は、大阪副首都構想 応援サイト（非公式）が発行するミニ新聞です。内容はサイト掲載の検証・記事の要点をまとめたもので、新しい主張や未確認の数字は載せていません。画像・PDFは無料でダウンロードでき、SNSへの投稿や印刷しての配布など、拡散を歓迎します。出典やくわしい解説は、各号の見出しに対応するサイトの記事（<a href="blog.html">ブログ</a>・<a href="qa.html">Q&amp;A</a>・<a href="taian.html">判定所</a>）でご確認ください。</p>
-          <p class="shimbun-note">副首都新聞は、専用サイト「<a href="https://ryonaidn.github.io/hukusyuto-shimbun/" target="_blank" rel="noopener">副首都新聞</a>」でも同じ号が読めます。印刷物の一覧は<a href="shiryo.html#library">資料室のライブラリ</a>にもあります。</p>
+          <p class="shimbun-note">副首都新聞は、専用サイト「<a href="https://ryonaidn.github.io/fukusyuto-shimbun/" target="_blank" rel="noopener">副首都新聞</a>」でも同じ号が読めます。印刷物の一覧は<a href="shiryo.html#library">資料室のライブラリ</a>にもあります。</p>
         </section>
       </main>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>新聞の見出しのくわしい中身はブログとQ&amp;Aで、印刷物の一覧は資料室のライブラリでどうぞ。</p><ul class="next-links-list"><li><a href="blog.html">ブログ</a></li><li><a href="qa.html">チャット・Q&amp;A</a></li><li><a href="shiryo.html#library">ライブラリ（印刷物）</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
@@ -269,6 +273,7 @@
               <li><a href="myward.html">あなたの区はどうなる？</a></li>
               <li><a href="news.html">大阪ニュース</a></li>
               <li><a href="shimbun.html">副首都新聞</a></li>
+              <li><a href="https://ryonaidn.github.io/fukusyuto-shimbun/" target="_blank" rel="noopener">副首都新聞（専用サイト）</a></li>
             </ul>
           </div>
           <div class="footer-nav-col">
@@ -311,6 +316,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.22：副首都新聞の専用サイト（https://ryonaidn.github.io/fukusyuto-shimbun/）への案内を、トップページのカード、新聞タブ冒頭のバナー、全ページのフッターサイトマップに追加しました。毎朝発行・全5ページ、無料で読めて画像・PDFのダウンロードも無料です。訂正：専用サイトのURL表記は「fukusyuto-shimbun」が最終形です（v39.19で変更した「hukusyuto-shimbun」から改めました）。</li>
                                                                                                 <li>2026年12月11日 ― v39.21：副首都新聞第2号の紙面を検品・修正した最終版（文字の重なり解消、見出しの整理、数字の表記統一）に差し替えました。</li>
                                                                                                 <li>2026年12月11日 ― v39.20：副首都新聞第2号の紙面を、文字数を増やして空白なく埋めた最終版に差し替えました。訂正：v39.19の履歴で「旧URLからも新しいURLへ転送されます」と書きましたが、実際は転送されず旧URL（fukushuto-shimbun）では2面以降の画像が表示されませんでした。旧URLから新URL（hukusyuto-shimbun）へ転送する仕組みを別途用意し、旧URLで開いても新しい紙面が読めるようにしました。</li>
                                                                                                 <li>2026年12月11日 ― v39.19：副首都新聞の専用サイトのURL表記を「hukusyuto-shimbun」に変更しました（https://ryonaidn.github.io/hukusyuto-shimbun/）。新聞タブからのリンクも新しいURLに書き換えています。旧URLからも新しいURLへ転送されます。</li>
@@ -446,7 +452,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.21</p>
+        <p class="version">バージョン v39.22</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -525,7 +531,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="shimbun-data.js?v=39210"></script>
+<script src="shimbun-data.js?v=39220"></script>
 <script>
 (function () {
   var data = window.SHIMBUN_DATA;
@@ -624,7 +630,7 @@
   if (listBox) listBox.innerHTML = data.map(cardHtml).join('');
 })();
 </script>
-<script src="seasonal.js?v=39210"></script>
-<script src="enhance.js?v=39210"></script>
+<script src="seasonal.js?v=39220"></script>
+<script src="enhance.js?v=39220"></script>
 </body>
 </html>
