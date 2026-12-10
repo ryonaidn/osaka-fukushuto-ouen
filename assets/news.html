@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3940" />
+    <link rel="stylesheet" href="site.css?v=3950" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -278,6 +278,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.5：ポッドキャストに「文字起こし」を追加しました。各回のページに台本テキストを掲載し（台本の保管がない第2回を除く）、音声の代わりに読んで確かめられるようにしました。あわせて、サイト内検索（探す・聞く）で台本の本文からも探せるようにし、各回の文字起こしには関連する判定所・ブログへの案内も付けました。</li>
                                                                                                 <li>2026年12月10日 ― v39.4：トップページに「ぐるりんの今日の一問」を追加しました。「うそ？ほんと？判定所」の主張（全60件）から毎日1問を日替わりで出題し、3つの答えから選ぶと、ぐるりんの一言解説と判定所のくわしい解説への案内が出ます。結果は、メッセージカードメーカーで画像カードにして共有することもできます。</li>
                                                                                                 <li>2026年12月10日 ― v39.3：長いページに「目次」と「読書進捗バー」を追加しました。数字で見る大阪・未来の大阪・構想の中身・2031年までの道のり・迷っているあなたに知ってほしい12のこと・資料室などの長いページでは、ページの初めに目次が出て、押すとその節へ移動できます。あわせて、画面の一番上に読み進めた割合を示すバーを表示するようにしました（どちらも、長いページだけに出ます）。</li>
                                                                                                 <li>2026年12月10日 ― v39.2：報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
@@ -395,7 +396,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.4</p>
+        <p class="version">バージョン v39.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1664,7 +1665,7 @@ document.addEventListener('play', function (e) {
   apply();
 })();
 </script>
-<script src="seasonal.js?v=3940"></script>
-<script src="enhance.js?v=3940"></script>
+<script src="seasonal.js?v=3950"></script>
+<script src="enhance.js?v=3950"></script>
 </body>
 </html>
