@@ -31,9 +31,9 @@ window.SHIMBUN_DATA = [
     img: null,
     pdf: "fukushuto-shimbun.pdf",
     thumb: "shimbun/no1-cover.jpg",
-    video: null,
-    videoSrc: null,
-    videoPoster: null,
+    video: 132,
+    videoSrc: "video-shimbun-kaisetsu-1.mp4",
+    videoPoster: "video-shimbun-kaisetsu-1-poster.jpg",
     note: "A4判・全2ページの印刷用PDF。ロードマップ／4特別区ひと目表／数字コーナー／Q&A 3問／ぐるりんのコーナー／サイトのQRコードを収録。印刷して紙で渡せます。"
   }
 ];
