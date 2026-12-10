@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=3910" />
+    <link rel="stylesheet" href="site.css?v=3920" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -110,7 +110,7 @@
         <div class="search-results" id="search-results" hidden></div>
       </div>
     </div>
-    <a class="news-ticker" href="news.html" aria-label="大阪ニュースを開く（ニュースと更新情報）"><span class="news-ticker-label">ニュース・更新情報</span><span class="news-ticker-view"><span class="news-ticker-track"><span class="news-ticker-item">【ニュース】2026年12月9日｜新生「大阪マルビル」12月9日着工、「パーク ハイアット 大阪」2032年開業へ</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span><span class="news-ticker-item" aria-hidden="true">【ニュース】2026年12月9日｜新生「大阪マルビル」12月9日着工、「パーク ハイアット 大阪」2032年開業へ</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span></span></span></a>
+    <a class="news-ticker" href="news.html" aria-label="大阪ニュースを開く（ニュースと更新情報）"><span class="news-ticker-label">ニュース・更新情報</span><span class="news-ticker-view"><span class="news-ticker-track"><span class="news-ticker-item">【ニュース】2026年12月17日｜OWNDAYS イオンスタイル野田阪神店、12月17日オープン（予定）</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span><span class="news-ticker-item" aria-hidden="true">【ニュース】2026年12月17日｜OWNDAYS イオンスタイル野田阪神店、12月17日オープン（予定）</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span></span></span></a>
 
     <nav class="topnav" aria-label="ページ内メニュー">
       <div class="wrap">
@@ -188,35 +188,35 @@
         <div class="news-list">
           <!-- ニュース項目の追加方法（定時チェック用）：新しい項目は、この直下（先頭）に <article class="news-item"> を追加する。1項目の形は「日付＝.news-date の time datetime／見出し＝.news-headline／本文（事実のみ簡潔に）／出典＝.news-source（媒体名と日付を明記）」でそろえ、新しい順（日付の降順）に並べる。あわせて、全ページのテロップバナー（.news-ticker）の先頭項目も最新のニュース見出しに差し替えること。トップページのニュース帯（index.html の #news-band、NEWS-BAND-ITEMS の3件）も、このページの最新3件（日付＋見出し＋出典）に差し替えること。月が変わる場合は、その月の最初の項目の直前に <h3 class="news-month" id="news-YYYY-MM">YYYY年M月</h3> を置き、月別アーカイブ（.news-archive）にもその月へのリンク（件数つき）を追加すること。 -->
           <h3 class="news-month" id="news-2026-12">2026年12月</h3>
-          <article id="news-16" class="news-item reveal">
-            <p class="news-date"><time datetime="2026-12-18">2026年12月18日</time>（予定）</p>
-            <h3 class="news-headline">しまじろうストア ジュンク堂書店 難波店、12月18日オープン（予定）</h3>
-            <p>「こどもちゃれんじ」のキャラクター「しまじろう」の公式ストア「しまじろうストア」の第1号店が、ジュンク堂書店 難波店内（大阪市浪速区湊町）に12月18日にオープンします。全国展開の第1号店で、2028年度初頭までに全国10店舗を目指す計画です。</p>
-            <p class="news-source">出典：<a href="https://prtimes.jp/main/html/rd/p/000001524.000000120.html" target="_blank" rel="noopener">PR TIMES（ベネッセコーポレーション）</a></p>
+          <article id="news-21" class="news-item reveal">
+            <p class="news-date"><time datetime="2026-12-17">2026年12月17日</time>（予定）</p>
+            <h3 class="news-headline">OWNDAYS イオンスタイル野田阪神店、12月17日オープン（予定）</h3>
+            <p>メガネのOWNDAYSが、イオンスタイル野田阪神（大阪市福島区）の3階に12月17日にオープンします。</p>
+            <p class="news-source">出典：<a href="https://www.owndays.com/jp/ja/information/1127" target="_blank" rel="noopener">OWNDAYS（公式）</a></p>
           </article>
-          <article id="news-17" class="news-item reveal">
-            <p class="news-date"><time datetime="2026-12-12">2026年12月12日</time>（予定）</p>
-            <h3 class="news-headline">OSHMAN'S ルクア イーレ店、12月12日オープン（予定）</h3>
-            <p>スポーツ専門店「OSHMAN'S」と新業態「RUN &amp; FITNESS」が一体化した新店舗が、ルクア イーレ6F（大阪市北区梅田）に12月12日にオープンします。</p>
-            <p class="news-source">出典：<a href="https://prtimes.jp/main/html/rd/p/000000031.000171061.html" target="_blank" rel="noopener">PR TIMES（オッシュマンズ・ジャパン）</a></p>
+          <article id="news-22" class="news-item reveal">
+            <p class="news-date"><time datetime="2026-12-15">2026年12月15日</time>（予定）</p>
+            <h3 class="news-headline">オオサカホイール、12月15日に営業再開（予定）</h3>
+            <p>日本一高い観覧車「オオサカホイール」（EXPOCITY）が、落雷事故による休止から約1年ぶりに12月15日に営業を再開します。落雷対策や緊急備品の配備を行いました。</p>
+            <p class="news-source">出典：<a href="https://www.toonippo.co.jp/articles/-/2420546" target="_blank" rel="noopener">共同通信</a></p>
           </article>
-          <article id="news-18" class="news-item reveal">
+          <article id="news-23" class="news-item reveal">
+            <p class="news-date"><time datetime="2026-12-10">2026年12月10日</time></p>
+            <h3 class="news-headline">パンとエスプレッソと新業態「日と々と」堂島にグランドオープン</h3>
+            <p>「パンとエスプレッソと」が手がける、パンが主役のデリカテッセン「日と々と」が、新ダイビル1階（大阪市北区堂島浜）に12月10日にグランドオープンしました。</p>
+            <p class="news-source">出典：<a href="https://prtimes.jp/main/html/rd/p/000000136.000035358.html" target="_blank" rel="noopener">PR TIMES（日と々と）</a></p>
+          </article>
+          <article id="news-24" class="news-item reveal">
+            <p class="news-date"><time datetime="2026-12-10">2026年12月10日</time></p>
+            <h3 class="news-headline">リカーマウンテン なんば店、12月10日オープン</h3>
+            <p>ウイスキーを10mlから選べる「リカーマウンテン なんば店」が、難波千日前（大阪市中央区）に12月10日13時にオープンしました。</p>
+            <p class="news-source">出典：<a href="https://monolab.tokyo/articles/13172" target="_blank" rel="noopener">MONOLAB</a></p>
+          </article>
+          <article id="news-25" class="news-item reveal">
             <p class="news-date"><time datetime="2026-12-09">2026年12月9日</time></p>
-            <h3 class="news-headline">新生「大阪マルビル」12月9日着工、「パーク ハイアット 大阪」2032年開業へ</h3>
-            <p>梅田のランドマークだった大阪マルビルの跡地で、ホテルやコンサートホール、ミュージアムなどを備えた複合施設「大阪マルビル」の建て替えが12月9日に着工しました。2031年の竣工を予定し、完成後の2032年にはラグジュアリーホテル「パーク ハイアット 大阪」が開業します。円筒形の外観を継承する計画です。</p>
-            <p class="news-source">出典：<a href="https://www.daiwahouse.co.jp/about/release/house/20261204162308.html" target="_blank" rel="noopener">大和ハウス工業（公式リリース）</a></p>
-          </article>
-          <article id="news-19" class="news-item reveal">
-            <p class="news-date"><time datetime="2026-12-09">2026年12月9日</time></p>
-            <h3 class="news-headline">クレーンプラネットなんば店、12月9日オープン</h3>
-            <p>大型クレーンゲーム専門店「クレーンプラネット」の3号店が、難波千日前の難波グランド花月前に12月9日にオープンしました。クレーンゲーム機398台を備えます。</p>
-            <p class="news-source">出典：<a href="https://prtimes.jp/main/html/rd/p/000000014.000187004.html" target="_blank" rel="noopener">PR TIMES（松原興産）</a></p>
-          </article>
-          <article id="news-20" class="news-item reveal">
-            <p class="news-date"><time datetime="2026-12-09">2026年12月9日</time></p>
-            <h3 class="news-headline">麺屋いっぺい 南船場、12月9日オープン</h3>
-            <p>行列店「らーめん小僧」の新ブランド「麺屋いっぺい」が、大阪市中央区南船場に12月9日にオープンしました。煮干し出汁の中華そばを提供する、カウンター7席の店舗です。</p>
-            <p class="news-source">出典：<a href="https://newscast.jp/smart/news/6489068" target="_blank" rel="noopener">newscast</a></p>
+            <h3 class="news-headline">NIWAKA 梅田ハービスENT店、「茶庭」コンセプトの新フロアをオープン</h3>
+            <p>ジュエリーブランドNIWAKAが、「茶庭」をコンセプトにした新フロアをハービスPLAZA ENT 1階（大阪市北区梅田）に12月9日にオープンしました。</p>
+            <p class="news-source">出典：<a href="http://www.excite.co.jp/news/article/Prtimes_2026-12-09-2555-78/" target="_blank" rel="noopener">PR TIMES（エキサイトニュース配信）</a></p>
           </article>
           <p class="news-empty" id="news-empty" hidden>「<span id="news-empty-word"></span>」に合うニュースは見つかりませんでした。キーワードを変えてお試しください。</p>
         </div>
@@ -236,6 +236,7 @@
         <div class="update-history" data-archive="full">
           <h3>更新履歴</h3>
           <ul>
+                                                                                                <li>2026年12月10日 ― v39.2：報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
                                                                                                 <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
                                                                                                 <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
                                                                                                 <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
@@ -350,7 +351,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.1</p>
+        <p class="version">バージョン v39.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1619,7 +1620,7 @@ document.addEventListener('play', function (e) {
   apply();
 })();
 </script>
-<script src="seasonal.js?v=3910"></script>
-<script src="enhance.js?v=3910"></script>
+<script src="seasonal.js?v=3920"></script>
+<script src="enhance.js?v=3920"></script>
 </body>
 </html>
