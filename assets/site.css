@@ -3924,7 +3924,7 @@ h1, h2, h3, h4, .display,
 .pe-title, .pe-card-title, .record-slide h4, .expo-stat strong, .tl-date {
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
 }
-[id] { scroll-margin-top: 92px; }
+[id] { scroll-margin-top: 24px; }
 .wrap { max-width: 1080px; }
 .vote-band-inner { max-width: 1080px; }
 
@@ -3935,9 +3935,12 @@ h1, h2, h3, h4, .display,
 }
 html[data-theme="dark"] .notice-bar { background: #0b5136; }
 
-/* ---------- ヘッダー：固定・白・静かな操作系 ---------- */
+/* ---------- ヘッダー：白・静かな操作系（v39.11で追随を廃止） ----------
+   当初は position: sticky でスクロール追随させていたが、スマホでは
+   ヘッダーが画面の上半分近くを占めたまま残り続け、本文の邪魔になると
+   Ryo が指摘（2026-12-10）。追随は廃止し、通常の流れに戻す。 */
 .site-header {
-  position: sticky; top: 0; z-index: 800;
+  position: static;
   box-shadow: 0 1px 5px rgba(31, 46, 24, 0.07);
 }
 .site-header-inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 12px; }
@@ -3971,7 +3974,20 @@ html[data-theme="dark"] .notice-bar { background: #0b5136; }
 .header-utils a { font-size: 0.78rem; padding: 3px 9px; border-radius: 8px; }
 @media (max-width: 640px) {
   .site-header-inner { padding-top: 8px; padding-bottom: 8px; gap: 6px 8px; }
-  .theme-toggle, .season-fx-toggle, .season-pill { font-size: 0.72rem; }
+  .theme-toggle, .season-fx-toggle, .season-pill { font-size: 0.72rem; padding: 3px 8px; }
+  /* v39.11：スマホではヘッダーを圧縮する。SNSボタンはアイコンのみ（リンクに
+     aria-label があるため支障なし）、文字サイズ切替はラベルを省いて1行に収める */
+  .site-brand { gap: 8px; }
+  .site-brand-mark { width: 34px; height: 34px; }
+  .site-brand-name { font-size: 1rem; }
+  .site-brand-sub { font-size: 0.68rem; }
+  .site-sns { gap: 6px; }
+  .site-header .sns-btn { padding: 6px 9px; min-height: 2rem; }
+  .site-header .sns-btn span { display: none; }
+  .font-switch > span { display: none; }
+  .font-switch button { font-size: 0.74rem; padding: 2px 7px; min-height: 1.8rem; }
+  .header-utils a { font-size: 0.74rem; padding: 3px 8px; }
+  .notice-bar { font-size: 0.78rem; padding: 7px 0; }
 }
 
 /* ---------- 住民投票の全幅帯：黄色の二重線を外し、フラットな深緑に ---------- */
