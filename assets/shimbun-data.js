@@ -5,6 +5,9 @@
            pages=全ページ画像のパス配列（1面から順。画像が無い号は null）
            img=1面画像パス（pages[0] と同じ。無ければ null） / pdf=PDFパス
            thumb=一覧用サムネイル（無ければ null） / note=一言説明
+           video=新聞解説動画の番号（無ければ null） / videoSrc=動画ファイル / videoPoster=動画ポスター
+   毎号、紙面と解説動画の両方を貼る（Ryo指示 2026-12-11）。動画があれば最新号で紙面の隣に埋め込み再生、
+   バックナンバーには「新聞解説動画を見る」ボタンを出す。無ければどちらも出さない。
    パスは assets/ からの相対パス。 */
 window.SHIMBUN_DATA = [
   {
@@ -15,6 +18,9 @@ window.SHIMBUN_DATA = [
     img: "shimbun/no2.jpg",
     pdf: "shimbun/no2.pdf",
     thumb: "shimbun/no2.jpg",
+    video: 131,
+    videoSrc: "video-shimbun-kaisetsu-2.mp4",
+    videoPoster: "video-shimbun-kaisetsu-2-poster.jpg",
     note: "全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。"
   },
   {
@@ -25,6 +31,9 @@ window.SHIMBUN_DATA = [
     img: null,
     pdf: "fukushuto-shimbun.pdf",
     thumb: "shimbun/no1-cover.jpg",
+    video: null,
+    videoSrc: null,
+    videoPoster: null,
     note: "A4判・全2ページの印刷用PDF。ロードマップ／4特別区ひと目表／数字コーナー／Q&A 3問／ぐるりんのコーナー／サイトのQRコードを収録。印刷して紙で渡せます。"
   }
 ];

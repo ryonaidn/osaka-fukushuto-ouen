@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39260" />
+    <link rel="stylesheet" href="site.css?v=39270" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -68,6 +68,14 @@
       .shimbun-btn-main { background: #00693a; color: #fff; }
       html[data-theme="dark"] .shimbun-btn { border-color: #4ade80; color: #4ade80; }
       html[data-theme="dark"] .shimbun-btn-main { background: #14532d; color: #fff; border-color: #14532d; }
+      .shimbun-media { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; margin-bottom: 14px; }
+      @media (min-width: 900px) { .shimbun-media.has-video { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+      .shimbun-media .shimbun-img { margin-bottom: 0; }
+      .shimbun-video-box { border: 2px solid #00693a; border-radius: 12px; padding: 12px; background: rgba(0,105,58,.05); }
+      html[data-theme="dark"] .shimbun-video-box { border-color: #14532d; }
+      .shimbun-video-title { font-weight: 700; margin: 0 0 8px; }
+      .shimbun-video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; }
+      .shimbun-video-note { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; margin: 8px 0 10px; }
       .shimbun-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
       .shimbun-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; }
       .shimbun-card .shimbun-headline { font-size: 1.05rem; }
@@ -222,9 +230,19 @@
             <div class="shimbun-latest-head"><span class="shimbun-no">第2号</span><span class="shimbun-date">2026年12月11日発行</span></div>
             <h3 class="shimbun-headline">「つなぎ連携協約」は後退ではない</h3>
             <p class="shimbun-note">全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。</p>
+            <div class="shimbun-media has-video">
+            <div>
             <img class="shimbun-img" src="shimbun/no2.jpg" alt="副首都新聞 第2号 1面（2026年12月11日発行）" width="2400" height="3600" loading="lazy" />
-            <div class="shimbun-pagenums" aria-label="各面の画像">
+            <div class="shimbun-pagenums" aria-label="各面の画像" style="margin-top:12px">
               <a href="shimbun/no2.jpg">1面</a><a href="shimbun/no2-p2.jpg">2面</a><a href="shimbun/no2-p3.jpg">3面</a><a href="shimbun/no2-p4.jpg">4面</a><a href="shimbun/no2-p5.jpg">5面</a>
+            </div>
+            </div>
+            <div class="shimbun-video-box">
+              <p class="shimbun-video-title">🎬 新聞解説動画（第2号）</p>
+              <video class="shimbun-video" controls preload="metadata" poster="video-shimbun-kaisetsu-2-poster.jpg" src="video-shimbun-kaisetsu-2.mp4"></video>
+              <p class="shimbun-video-note">紙面を見ながら、テレビの新聞解説のように記事をひとつずつ読み解く動画です。</p>
+              <div class="shimbun-btns"><a class="shimbun-btn shimbun-btn-main" href="video.html#video-131">新聞解説動画を見る</a></div>
+            </div>
             </div>
             <div class="shimbun-btns"><a class="shimbun-btn shimbun-btn-main" href="shimbun/no2.jpg" download="fukushuto-shimbun-no2.jpg">画像をダウンロード</a><a class="shimbun-btn" href="shimbun/no2.pdf" download="fukushuto-shimbun-no2.pdf">PDFをダウンロード</a><a class="shimbun-btn" href="https://twitter.com/intent/tweet?text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA&url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2" target="_blank" rel="noopener">Xで共有</a><a class="shimbun-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2&text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">LINEで共有</a></div>
           </article>
@@ -239,7 +257,7 @@
             <h3 class="shimbun-headline">「つなぎ連携協約」は後退ではない</h3>
             <img class="shimbun-thumb" src="shimbun/no2.jpg" alt="副首都新聞 第2号の一面" loading="lazy" />
             <p class="shimbun-note">全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。</p>
-            <div class="shimbun-btns"><a class="shimbun-btn shimbun-btn-main" href="shimbun/no2.jpg" download="fukushuto-shimbun-no2.jpg">画像をダウンロード</a><a class="shimbun-btn" href="shimbun/no2.pdf" download="fukushuto-shimbun-no2.pdf">PDFをダウンロード</a><a class="shimbun-btn" href="https://twitter.com/intent/tweet?text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA&url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2" target="_blank" rel="noopener">Xで共有</a><a class="shimbun-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2&text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">LINEで共有</a></div>
+            <div class="shimbun-btns"><a class="shimbun-btn shimbun-btn-main" href="video.html#video-131">🎬 新聞解説動画を見る</a><a class="shimbun-btn" href="shimbun/no2.jpg" download="fukushuto-shimbun-no2.jpg">画像をダウンロード</a><a class="shimbun-btn" href="shimbun/no2.pdf" download="fukushuto-shimbun-no2.pdf">PDFをダウンロード</a><a class="shimbun-btn" href="https://twitter.com/intent/tweet?text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA&url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2" target="_blank" rel="noopener">Xで共有</a><a class="shimbun-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fshimbun.html%23no2&text=%F0%9F%93%B0%E5%89%AF%E9%A6%96%E9%83%BD%E6%96%B0%E8%81%9E%20%E7%AC%AC2%E5%8F%B7%E3%80%8C%E3%80%8C%E3%81%A4%E3%81%AA%E3%81%8E%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%80%8D%E3%81%AF%E5%BE%8C%E9%80%80%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%80%8D%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%94%BB%E5%83%8F%E3%83%BBPDF%E3%81%A8%E3%82%82%E7%84%A1%E6%96%99%E3%81%A7%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E6%8B%A1%E6%95%A3%E6%AD%93%E8%BF%8E%EF%BC%81%20%23%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E9%83%BD%E6%A7%8B%E6%83%B3%20%23%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">LINEで共有</a></div>
           </article>
           <article class="shimbun-card reveal" id="no1">
             <div class="shimbun-latest-head"><span class="shimbun-no">第1号</span><span class="shimbun-date">2026年12月9日</span></div>
@@ -316,6 +334,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.27：新聞タブの最新号に、紙面と並べて見られる「新聞解説動画」を埋め込みました。第2号は解説動画131「副首都新聞 第2号 新聞解説 ― 「つなぎ連携協約」は後退ではない」を紙面の隣でそのまま再生でき、動画ページへのリンクも付けました。今後の号も毎回、紙面と解説動画の両方を貼る形にします。</li>
                                                                                                 <li>2026年12月11日 ― v39.26：副首都新聞第2号の紙面を、数字「1」が「i」に見える表記を直した最終版に差し替えました。</li>
                                                                                                 <li>2026年12月11日 ― v39.25：副首都新聞第2号の紙面を見出しの単語区切り・字下げ・区切り線の被り・広告欄一か所化を修正した最終版に差し替えました。</li>
                                                                                                 <li>2026年12月11日 ― v39.23：副首都新聞第2号の紙面を広告ラベル修正の最終版に差し替えました。</li>
@@ -455,7 +474,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.26</p>
+        <p class="version">バージョン v39.27</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -534,7 +553,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="shimbun-data.js?v=39260"></script>
+<script src="shimbun-data.js?v=39270"></script>
 <script>
 (function () {
   var data = window.SHIMBUN_DATA;
@@ -547,7 +566,8 @@
     var x = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
     var line = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
     var out = '';
-    if (e.img) out += '<a class="shimbun-btn shimbun-btn-main" href="' + esc(e.img) + '" download="fukushuto-shimbun-no' + e.no + '.jpg">画像をダウンロード</a>';
+    if (e.video) out += '<a class="shimbun-btn shimbun-btn-main" href="video.html#video-' + e.video + '">🎬 新聞解説動画を見る</a>';
+    if (e.img) out += '<a class="shimbun-btn' + (e.video ? '' : ' shimbun-btn-main') + '" href="' + esc(e.img) + '" download="fukushuto-shimbun-no' + e.no + '.jpg">画像をダウンロード</a>';
     if (e.pdf) out += '<a class="shimbun-btn' + (e.img ? '' : ' shimbun-btn-main') + '" href="' + esc(e.pdf) + '" download="fukushuto-shimbun-no' + e.no + '.pdf">PDFをダウンロード</a>';
     out += '<a class="shimbun-btn" href="' + x + '" target="_blank" rel="noopener">Xで共有</a>';
     out += '<a class="shimbun-btn" href="' + line + '" target="_blank" rel="noopener">LINEで共有</a>';
@@ -566,11 +586,21 @@
         + pages.map(function (p, i) { return '<button type="button" data-page="' + i + '"' + (i === 0 ? ' aria-current="page"' : '') + '>' + (i + 1) + '面</button>'; }).join('')
         + '</div>';
     }
+    var videoBox = '';
+    if (e.video && e.videoSrc) {
+      videoBox = '<div class="shimbun-video-box">'
+        + '<p class="shimbun-video-title">🎬 新聞解説動画（第' + e.no + '号）</p>'
+        + '<video class="shimbun-video" controls preload="metadata"'
+        + (e.videoPoster ? ' poster="' + esc(e.videoPoster) + '"' : '')
+        + ' src="' + esc(e.videoSrc) + '"></video>'
+        + '<p class="shimbun-video-note">紙面を見ながら、テレビの新聞解説のように記事をひとつずつ読み解く動画です。</p>'
+        + '<div class="shimbun-btns"><a class="shimbun-btn shimbun-btn-main" href="video.html#video-' + e.video + '">新聞解説動画を見る</a></div></div>';
+    }
     return '<article class="shimbun-latest" id="no' + e.no + '">'
       + '<div class="shimbun-latest-head"><span class="shimbun-no">第' + e.no + '号</span><span class="shimbun-date">' + esc(e.date) + '発行</span></div>'
       + '<h3 class="shimbun-headline">' + esc(e.headline) + '</h3>'
       + (e.note ? '<p class="shimbun-note">' + esc(e.note) + '</p>' : '')
-      + img + pager
+      + '<div class="shimbun-media' + (videoBox ? ' has-video' : '') + '"><div>' + img + pager + '</div>' + videoBox + '</div>'
       + '<div class="shimbun-btns">' + btnsHtml(e) + '</div></article>';
   }
   function wirePager(e) {
@@ -633,7 +663,7 @@
   if (listBox) listBox.innerHTML = data.map(cardHtml).join('');
 })();
 </script>
-<script src="seasonal.js?v=39260"></script>
-<script src="enhance.js?v=39260"></script>
+<script src="seasonal.js?v=39270"></script>
+<script src="enhance.js?v=39270"></script>
 </body>
 </html>
