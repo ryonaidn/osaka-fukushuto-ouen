@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+        <title>イベントカレンダー ― 住民投票までの節目と日程｜大阪副首都構想 応援サイト</title>
+    <meta name="description" content="大阪副首都構想の節目となる日程（2027年2月の両議会での協定書案の審議・議決、2027年4月11日（予定）の住民投票、副首都の指定、2031年1月1日（予定）の特別区設置など）をカレンダー形式でまとめました。各日程にはGoogleカレンダーへの追加ボタンを付けています。日程には予定・想定を含みます。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/calendar.html" />
+    <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/calendar.html" />
+    <meta property="og:title" content="イベントカレンダー ― 住民投票までの節目と日程｜大阪副首都構想 応援サイト" />
+    <meta property="og:description" content="大阪副首都構想の節目となる日程（2027年2月の両議会での協定書案の審議・議決、2027年4月11日（予定）の住民投票、副首都の指定、2031年1月1日（予定）の特別区設置など）をカレンダー形式でまとめました。各日程にはGoogleカレンダーへの追加ボタンを付けています。日程には予定・想定を含みます。" />
+    <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="イベントカレンダー ― 住民投票までの節目と日程｜大阪副首都構想 応援サイト" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="イベントカレンダー ― 住民投票までの節目と日程｜大阪副首都構想 応援サイト" />
+    <meta name="twitter:description" content="大阪副首都構想の節目となる日程（2027年2月の両議会での協定書案の審議・議決、2027年4月11日（予定）の住民投票、副首都の指定、2031年1月1日（予定）の特別区設置など）をカレンダー形式でまとめました。各日程にはGoogleカレンダーへの追加ボタンを付けています。日程には予定・想定を含みます。" />
+    <meta name="twitter:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
+    <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <link rel="stylesheet" href="site.css?v=3970" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="theme-color" content="#0f5132" />
+      <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://ryonaidn.github.io/osaka-fukushuto-ouen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "イベントカレンダー",
+          "item": "https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/calendar.html"
+        }
+      ]
+    }
+    </script>
+        <style>
+      /* イベントカレンダー（v39.7）：ページ内スタイル。色は既存のCSS変数を基本に使う */
+      .cal-h { font-size: 1.15rem; margin: 28px 0 10px; }
+      .cal-grids { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+      .cal-month { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+      .cal-month-title { font-weight: 700; margin: 0 0 8px; }
+      .cal-table { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: center; }
+      .cal-table th, .cal-table td { padding: 3px 0; }
+      .cal-table .cal-ev { background: #00693a; color: #fff; font-weight: 700; border-radius: 6px; }
+      html[data-theme="dark"] .cal-table .cal-ev { background: #14532d; }
+      .cal-month-note { color: var(--ink-soft); font-size: .85rem; line-height: 1.6; margin: 8px 0 0; }
+      .cal-list { display: grid; gap: 10px; }
+      .cal-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
+      .cal-date { color: #00693a; font-weight: 700; margin: 0 0 2px; }
+      html[data-theme="dark"] .cal-date { color: #4ade80; }
+      .cal-title { font-size: 1.02rem; margin: 0 0 4px; }
+      .cal-note { color: var(--ink-soft); font-size: .92rem; line-height: 1.7; margin: 0; }
+      .cal-gcal { display: inline-block; margin-top: 8px; font-size: .9rem; }
+    </style>
+      <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
+</head>
+<body>
+
+    <!-- 非公式の明記（上部） -->
+    <div class="notice-bar">
+      <div class="wrap">
+        <span>このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</span>
+        <a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">公式サイトはこちら</a>
+      </div>
+    </div>
+
+    <!-- サイトヘッダー（v3.52）：左上にサイト名、右上にSNSリンク -->
+    <header class="site-header">
+      <div class="wrap site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="大阪副首都構想 応援サイト トップへ">
+          <img class="site-brand-mark" src="gururin-mini.png" alt="当サイトのマスコット「ぐるりん」" width="44" height="44" />
+          <span class="site-brand-text">
+            <span class="site-brand-name">大阪副首都構想 応援サイト</span>
+            <span class="site-brand-sub">非公式・応援サイト</span>
+          </span>
+        </a>
+        <div class="site-sns" aria-label="このサイトのSNS（応援アカウント @kenken77600759）">
+          <span class="site-sns-label">応援アカウント</span>
+          <a class="sns-btn sns-x" href="https://x.com/kenken77600759" target="_blank" rel="noopener" aria-label="X（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>X</span></a>
+          <a class="sns-btn" href="https://www.tiktok.com/@kenken77600759" target="_blank" rel="noopener" aria-label="TikTok（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg><span>TikTok</span></a>
+          <a class="sns-btn" href="https://note.com/kenken77600759" target="_blank" rel="noopener" aria-label="note（@kenken77600759）を開く"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 20.5v-17h3.1v2.1c.8-1.4 2.3-2.3 4.2-2.3 3.2 0 5.2 2.2 5.2 5.7v11.5h-3.4V10.1c0-2-1-3.2-2.8-3.2-2 0-3 1.4-3 3.6v10z"/></svg><span>note</span></a>
+          <a class="sns-btn sns-line-official" href="https://lin.ee/5CQ2Lsf" target="_blank" rel="noopener" aria-label="LINE公式アカウント「大阪副首都構想 応援サイト（非公式）」を友だち追加する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>公式LINE</span></a>
+        </div>
+        <nav class="header-utils" aria-label="補助リンク">
+          <a href="shiryo.html#library">ライブラリ</a>
+        </nav>
+        <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
+          <span>文字サイズ</span>
+          <button type="button" data-font="font-xsmall" aria-pressed="false">極小</button>
+          <button type="button" data-font="font-small" aria-pressed="false">小</button>
+          <button type="button" data-font="" aria-pressed="true">標準</button>
+          <button type="button" data-font="font-large" aria-pressed="false">大</button>
+          <button type="button" data-font="font-xlarge" aria-pressed="false">特大</button>
+        </div>
+      </div>
+    </header>
+    <!-- 住民投票 全幅帯（v15.60）：全ページ共通・サイト最重要の導線。通常のタブ／ナビから切り離した独立した全幅の帯 -->
+    <div class="vote-band" role="region" aria-label="住民投票への案内">
+      <div class="vote-band-inner">
+        <p class="vote-band-main">住民投票で、大阪の未来が決まります</p>
+        <p class="vote-band-sub">投票日：2027年4月11日（予定） ― 大阪の未来は、あなたの一票で決まります。</p>
+        <a class="vote-band-btn" href="vote.html">住民投票のページを見る</a>
+      </div>
+    </div>
+    <!-- サイト内検索（v8.38）：全ページ共通・サイトヘッダー（SNSリンク）のすぐ下＝上から3段目 -->
+    <div class="wrap">
+      <div class="site-search site-search-head">
+        <label for="site-search-input">サイト内検索 ― 知りたい言葉を入力すると、関係する場所へ飛べます</label>
+        <input type="search" id="site-search-input" placeholder="例：区役所、給食、住民投票、二重行政…" autocomplete="off" />
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+    </div>
+    <a class="news-ticker" href="news.html" aria-label="大阪ニュースを開く（ニュースと更新情報）"><span class="news-ticker-label">ニュース・更新情報</span><span class="news-ticker-view"><span class="news-ticker-track"><span class="news-ticker-item">【ニュース】2026年12月17日｜OWNDAYS イオンスタイル野田阪神店、12月17日オープン（予定）</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span><span class="news-ticker-item" aria-hidden="true">【ニュース】2026年12月17日｜OWNDAYS イオンスタイル野田阪神店、12月17日オープン（予定）</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.66 テロップに直近の更新情報も流れるようにしました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.56 「大阪ニュース」ページを新設し、タブに「ニュース」を追加しました</span><span class="news-ticker-item" aria-hidden="true">【更新情報】2026年12月1日｜v4.46 ビジョンに「森之宮地区のアリーナ開発」の項目を追加しました</span></span></span></a>
+
+    <nav class="topnav" aria-label="ページ内メニュー">
+      <div class="wrap">
+        <div class="nav-group nav-group-know">
+          <span class="nav-group-label">知る</span>
+          <a class="navlink nav-concept" href="concept.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4-2.2-8-2.2v14.4c4 0 6.2.6 8 2.2 1.8-1.6 4-2.2 8-2.2V3.8c-4 0-6.2.6-8 2.2Z"/><path d="M12 6v14.4"/></svg></span>構想の中身・ヒストリー</a>
+          <a class="navlink nav-numbers" href="numbers.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/></svg></span>数字で見る大阪</a>
+          <a class="navlink nav-blog" href="blog.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19.5 3 20.5l1-4Z"/></svg></span>ブログ</a>
+          <a class="navlink nav-myward" href="myward.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>あなたの区</a>
+          <a class="navlink nav-michinori" href="michinori.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M5.5 15.5v-3a4 4 0 0 1 4-4h3"/><path d="M12.5 2.5v6"/><path d="M12.5 3h5.2l-1.7 2 1.7 2h-5.2"/></svg></span>2031年までの道のり</a>
+          <a class="navlink nav-video" href="video.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>動画・音声</a>
+          
+          <a class="navlink nav-news" href="news.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h1.2A1.8 1.8 0 0 1 20 9.8V17a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4.5"/></svg></span>ニュース</a>
+        </div>
+        <div class="nav-group nav-group-qa">
+          <span class="nav-group-label">疑問に答える</span>
+          <a class="navlink nav-qa navlink-qa" href="qa.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 20l.8-5.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3c-.9.4-1.3 1-1.3 1.9"/><path d="M12.2 16.9h.01"/></svg></span>チャット・Q&A</a>
+          <a class="navlink nav-taian" href="taian.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.8v3.7M12 17.5v3.7M2.8 12h3.7M17.5 12h3.7"/></svg></span>うそ？ほんと？判定所</a>
+          <a class="navlink nav-mayoi" href="mayoi.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 3.5L17 11H5"/></svg>12の論点</a>
+          <a class="navlink nav-search" href="search.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>横断検索</a>
+        </div>
+        <div class="nav-group nav-group-fun">
+          <span class="nav-group-label">楽しむ</span>
+          <a class="navlink nav-manga" href="manga.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></span>マンガ</a>
+          
+          <a class="navlink nav-quiz navlink-quiz" href="shindan.html#quiz"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6"/><path d="M12 16.9h.01"/></svg></span>クイズ</a>
+          <a class="navlink nav-break navlink-break" href="breakroom.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5Z"/><path d="M17 10h1.3a2.9 2.9 0 0 1 0 5.8H17"/></svg></span>休憩室</a>
+        </div>
+        <div class="nav-group nav-group-join">
+          <span class="nav-group-label">参加する・広める</span>
+          <a class="navlink nav-vote" href="vote.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5V9h-5z"/><rect x="4" y="12" width="16" height="8.5" rx="1"/><path d="M8.5 16.2h7"/></svg></span>住民投票</a>
+          <a class="navlink nav-tool" href="tool.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3v-4z"/><path d="M7 10l12-5v14l-12-5"/><path d="M9.5 14.5V20"/></svg></span>応援ツール・シェア</a>
+          
+          <a class="navlink nav-library" href="shiryo.html#library"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v17M5 3.5h4.5v17H5z"/><path d="M12.5 3.8 17 3l3.2 16.8-4.5.9z"/></svg></span>ライブラリ</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 現在地表示（v3.54）：固定バーではなく、タブナビの直下に置く -->
+    <div class="page-band" aria-label="現在のページ">
+      <div class="wrap">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="crumb-sep" aria-hidden="true">＞</span><span aria-current="page">イベントカレンダー</span></nav>
+        <h1 class="page-band-title">いまここ：<strong>イベントカレンダー</strong></h1>
+      </div>
+    </div>
+
+    <!-- このページの内容（v3.54）：小見出しの一覧。固定バーではなく、現在地表示の直下に置く -->
+    <nav class="page-toc" aria-label="このページの内容">
+      <div class="wrap">
+        <span class="page-toc-title">このページの内容</span>
+        <a href="#cal-view">月ごとのカレンダー</a>
+        <a href="#cal-events">節目の一覧</a>
+        <a href="#cal-related">関連ページ</a>
+      </div>
+    </nav>
+
+    
+<main class="wrap">
+        <section id="cal-top">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">CALENDAR</span>
+          <h2>イベントカレンダー ― 住民投票までの節目</h2>
+          <p>大阪副首都構想の節目になる日程を、カレンダーの形でまとめました。各日程には「Googleカレンダーに追加」ボタンを付けています。<strong>日程には予定・想定を含みます</strong>。正確な日程は、公式サイト・各議会や自治体の公表でご確認ください。年表で流れを見たい方は「<a href="michinori.html">2031年までの道のり</a>」もどうぞ。</p>
+        </div>
+        </section>
+
+        <section id="cal-view">
+          <h3 class="cal-h">月ごとのカレンダー</h3>
+          <div id="cal-grids" class="cal-grids"></div>
+          <noscript><p class="cal-note">月ごとのカレンダーはJavaScriptで表示します。下の「節目の一覧」はそのまま読めます。</p></noscript>
+        </section>
+
+        <section id="cal-events">
+          <h3 class="cal-h">節目の一覧</h3>
+          <div class="cal-list">
+          <article class="cal-card reveal"><p class="cal-date">2027年2月（日程は未定）</p><h3 class="cal-title">府議会・市議会で協定書案を審議・議決</h3><p class="cal-note">協定書案は2026年11月26日に決定済みです。2027年2月の府議会・市議会で審議・議決される見通しで、具体的な日程は各議会の発表をご確認ください。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%BA%9C%E8%AD%B0%E4%BC%9A%E3%83%BB%E5%B8%82%E8%AD%B0%E4%BC%9A%E3%81%A7%E5%8D%94%E5%AE%9A%E6%9B%B8%E6%A1%88%E3%82%92%E5%AF%A9%E8%AD%B0%E3%83%BB%E8%AD%B0%E6%B1%BA&dates=20270201%2F20270301&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2027年4月11日（予定）</p><h3 class="cal-title">住民投票</h3><p class="cal-note">特別区を設置することの賛否を問う住民投票の投票日（予定）です。可決されれば、副首都の指定と2031年1月1日（予定）の特別区設置へ進みます。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E4%BD%8F%E6%B0%91%E6%8A%95%E7%A5%A8&dates=20270411%2F20270412&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2027年6月〜9月</p><h3 class="cal-title">副首都指定の申請期間</h3><p class="cal-note">住民投票で可決された場合に、副首都の指定を申請する想定の期間です。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%89%AF%E9%A6%96%E9%83%BD%E6%8C%87%E5%AE%9A%E3%81%AE%E7%94%B3%E8%AB%8B%E6%9C%9F%E9%96%93&dates=20270601%2F20271001&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2027年10月〜11月（想定）</p><h3 class="cal-title">副首都の指定</h3><p class="cal-note">申請を受けた国が審査し、副首都に指定する想定の時期です。複数の地域が指定される可能性もあります。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%89%AF%E9%A6%96%E9%83%BD%E3%81%AE%E6%8C%87%E5%AE%9A&dates=20271001%2F20271201&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2028年4月1日（想定）</p><h3 class="cal-title">副首都の運用開始（連携協約ルート）</h3><p class="cal-note">吉村知事が2026年12月9日の府議会で示した方針では、2028年4月から2030年12月までは連携協約による指定とし、特別区の設置に合わせて切り替えます。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%89%AF%E9%A6%96%E9%83%BD%E3%81%AE%E9%81%8B%E7%94%A8%E9%96%8B%E5%A7%8B%EF%BC%88%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%83%AB%E3%83%BC%E3%83%88%EF%BC%89&dates=20280401%2F20280402&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2030年12月31日</p><h3 class="cal-title">連携協約による指定の期間はここまで（方針）</h3><p class="cal-note">上の「つなぎ」方針による期間の終わりです。翌2031年1月1日からは、特別区を基礎とする指定に切り替わる想定です。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E9%80%A3%E6%90%BA%E5%8D%94%E7%B4%84%E3%81%AB%E3%82%88%E3%82%8B%E6%8C%87%E5%AE%9A%E3%81%AE%E6%9C%9F%E9%96%93%E3%81%AF%E3%81%93%E3%81%93%E3%81%BE%E3%81%A7%EF%BC%88%E6%96%B9%E9%87%9D%EF%BC%89&dates=20301231%2F20310101&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2031年1月1日（予定）</p><h3 class="cal-title">特別区の設置</h3><p class="cal-note">住民投票で可決された場合、淀川区・北区・中央区・天王寺区の4つの特別区が設置される予定の日です。今の24区は地域自治区として残ります。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E7%89%B9%E5%88%A5%E5%8C%BA%E3%81%AE%E8%A8%AD%E7%BD%AE&dates=20310101%2F20310102&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          <article class="cal-card reveal"><p class="cal-date">2031年3月31日</p><h3 class="cal-title">副首都の集中推進期間の終了</h3><p class="cal-note">集中推進期間の区切りです。副首都の指定そのものが終わるわけではありません。</p><a class="cal-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%89%AF%E9%A6%96%E9%83%BD%E3%81%AE%E9%9B%86%E4%B8%AD%E6%8E%A8%E9%80%B2%E6%9C%9F%E9%96%93%E3%81%AE%E7%B5%82%E4%BA%86&dates=20310331%2F20310401&details=%E5%A4%A7%E9%98%AA%E5%89%AF%E9%A6%96%E9%83%BD%E6%A7%8B%E6%83%B3+%E5%BF%9C%E6%8F%B4%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E9%9D%9E%E5%85%AC%E5%BC%8F%EF%BC%89%E3%81%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%82%88%E3%82%8A%E3%80%82%E6%97%A5%E7%A8%8B%E3%81%AF%E4%BA%88%E5%AE%9A%E3%83%BB%E6%83%B3%E5%AE%9A%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%82%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1%E3%81%AF%E5%85%AC%E5%BC%8F%E7%99%BA%E8%A1%A8%E3%82%92%E3%81%94%E7%A2%BA%E8%AA%8D%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+https%3A%2F%2Fryonaidn.github.io%2Fosaka-fukushuto-ouen%2Fassets%2Fcalendar.html" target="_blank" rel="noopener">Googleカレンダーに追加</a></article>
+          </div>
+        </section>
+
+        <section id="cal-related">
+          <h3 class="cal-h">関連ページ</h3>
+          <p class="cal-note">流れを年表で見る：<a href="michinori.html">2031年までの道のり</a>／投票の仕組みと準備：<a href="vote.html">住民投票のページ</a></p>
+        </section>
+        <script>
+        (function () {
+          var box = document.getElementById('cal-grids');
+          if (!box) return;
+          var DATA = [{"y": 2027, "m": 2, "days": {}, "note": "この月のうちに、府議会・市議会で協定書案を審議・議決（日程は未定）"}, {"y": 2027, "m": 4, "days": {"11": "住民投票（予定）"}, "note": ""}, {"y": 2027, "m": 6, "days": {}, "note": "副首都指定の申請期間は6月〜9月の想定"}, {"y": 2027, "m": 10, "days": {}, "note": "副首都の指定は10月〜11月の想定"}, {"y": 2028, "m": 4, "days": {"1": "副首都の運用開始（想定）"}, "note": ""}, {"y": 2030, "m": 12, "days": {"31": "連携協約の期間はここまで（方針）"}, "note": ""}, {"y": 2031, "m": 1, "days": {"1": "特別区の設置（予定）"}, "note": ""}, {"y": 2031, "m": 3, "days": {"31": "集中推進期間の終了"}, "note": ""}];
+          var WD = ['日', '月', '火', '水', '木', '金', '土'];
+          DATA.forEach(function (g) {
+            var first = new Date(g.y, g.m - 1, 1).getDay();
+            var last = new Date(g.y, g.m, 0).getDate();
+            var html = '<div class="cal-month"><p class="cal-month-title">' + g.y + '年' + g.m + '月</p><table class="cal-table"><thead><tr>';
+            WD.forEach(function (w) { html += '<th scope="col">' + w + '</th>'; });
+            html += '</tr></thead><tbody><tr>';
+            var col = 0;
+            for (var i = 0; i < first; i++) { html += '<td></td>'; col++; }
+            for (var d = 1; d <= last; d++) {
+              var ev = g.days[String(d)];
+              html += '<td' + (ev ? ' class="cal-ev" title="' + ev.replace(/"/g, '&quot;') + '"' : '') + '>' + d + '</td>';
+              col++;
+              if (col === 7 && d < last) { html += '</tr><tr>'; col = 0; }
+            }
+            while (col > 0 && col < 7) { html += '<td></td>'; col++; }
+            html += '</tr></tbody></table>';
+            if (g.note) html += '<p class="cal-month-note">' + g.note + '</p>';
+            var dayList = Object.keys(g.days);
+            if (dayList.length) {
+              html += '<p class="cal-month-note">' + dayList.map(function (k) { return g.m + '月' + k + '日：' + g.days[k]; }).join('／') + '</p>';
+            }
+            html += '</div>';
+            box.insertAdjacentHTML('beforeend', html);
+          });
+        })();
+        </script>
+      </main>
+</main>
+<section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>日程の流れを年表で確認するなら「2031年までの道のり」、投票の仕組みと準備は「住民投票のページ」へ。</p><ul class="next-links-list"><li><a href="michinori.html">2031年までの道のり</a></li><li><a href="vote.html">住民投票のページ</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
+<footer>
+      <div class="wrap">
+        <p class="unofficial">このサイトは非公式の応援サイトです。大阪維新の会の公式サイトではありません。</p>
+        <nav class="footer-nav" aria-label="サイトマップ">
+          <div class="footer-nav-col">
+            <h4>知る</h4>
+            <ul>
+              <li><a href="concept.html">構想の中身・ヒストリー</a></li>
+              <li><a href="numbers.html">数字で見る大阪</a></li>
+              <li><a href="mirai.html">未来の大阪</a></li>
+              <li><a href="michinori.html">2031年までの道のり</a></li>
+              <li><a href="myward.html">あなたの区はどうなる？</a></li>
+              <li><a href="news.html">大阪ニュース</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>疑問に答える</h4>
+            <ul>
+              <li><a href="qa.html">チャット・Q&A</a></li>
+              <li><a href="taian.html">うそ？ほんと？判定所</a></li>
+              <li><a href="mayoi.html">迷っているあなたに</a></li>
+              <li><a href="search.html">横断検索</a></li>
+              <li><a href="shiryo.html">資料室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>楽しむ・読む</h4>
+            <ul>
+              <li><a href="blog.html">ブログ</a></li>
+              <li><a href="manga.html">マンガ</a></li>
+              <li><a href="video.html">動画・音声</a></li>
+              <li><a href="gif.html">図解GIF</a></li>
+              <li><a href="breakroom.html">休憩室</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>参加する・広める</h4>
+            <ul>
+              <li><a href="vote.html">住民投票</a></li>
+              <li><a href="tool.html">応援ツール</a></li>
+              <li><a href="guide.html">サイトの使い方</a></li>
+              <li><a href="concept.html#site-about">このサイトについて</a></li>
+            </ul>
+          </div>
+        </nav>
+        <p class="footer-about">このサイトについて：<a href="concept.html#site-about">このサイトを作った理由</a>／<a href="guide.html">使い方ガイド</a></p>
+        <p>内容は公式サイト「大阪副首都構想、はじまる。」（<a href="https://fukushutokoso.oneosaka.jp" target="_blank" rel="noopener">fukushutokoso.oneosaka.jp</a>）、大阪府・大阪市の公表資料および報道をもとに、個人が大阪副首都構想を応援する立場から分かりやすくまとめたものです。日程には予定・想定を含み、今後の状況により変更となる場合があります。正確な情報は公式サイト・各自治体の公表資料でご確認ください。</p>
+        <p>写真について：掲載している写真は、本人が撮影した実写写真と、公開されている資料をもとにしたものです。公式キャラクターのイラスト・写真は使用していません。本文中の「イラスト」と明記した画像は、未来の大阪のイメージとして描かれたもので、実際の風景写真ではありません。外部の写真・図版の出典とライセンスは、下の「画像の出典・ライセンス」にまとめています。</p>
+        <p>BGMについて：動画のBGMには、フリーBGM素材「甘茶の音楽工房」の楽曲「夏休みの探検」を使用しています（作曲：甘茶、https://amachamusic.chagasi.com/）。</p>
+        <p class="footer-updated">最終更新：2026年12月10日</p>
+        <p class="footer-subscribe">更新情報を受け取る：<a href="guide.html#subscribe">RSS・メール登録のご案内</a>／<a href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml">RSSフィード</a></p>
+        <div class="update-history" data-archive="full">
+          <h3>更新履歴</h3>
+          <ul>
+                                                                                                <li>2026年12月10日 ― v39.7：イベントカレンダーを追加（両議会・住民投票・指定・特別区設置など節目の日程をカレンダー形式で表示し、Googleカレンダーへの追加ボタンを付けました）</li>
+                                                                                                <li>2026年12月10日 ― v39.6：サイト全体のデザイン刷新の第1段階として、共通の枠組みとトップページを作り替えました。見出しの書体・余白・色・カードやボタンなどの部品の基準を、大企業の公式サイトのような整った見た目に統一し、ヘッダーはスクロールに追随する形にすっきりさせました。トップページは、ヒーロー（主題と入口ボタン）のすぐ下に住民投票までのカウントダウンと検索を置き、重なっていたタイトル表示をなくしました。写真カルーセルと「改革の実績」は、今日の大阪や数字ハイライトより後ろの「大阪の風景と、改革の実績」の帯へ移し、30秒まとめも数字ハイライトの後ろへ下げました。全ページのフッターには、サイトマップ型の案内（知る／疑問に答える／楽しむ・読む／参加する・広める）を追加しました。記事やデータの中身は変えていません。</li>
+                                                                                                <li>2026年12月10日 ― v39.5：ポッドキャストに「文字起こし」を追加しました。各回のページに台本テキストを掲載し（台本の保管がない第2回を除く）、音声の代わりに読んで確かめられるようにしました。あわせて、サイト内検索（探す・聞く）で台本の本文からも探せるようにし、各回の文字起こしには関連する判定所・ブログへの案内も付けました。</li>
+                                                                                                <li>2026年12月10日 ― v39.4：トップページに「ぐるりんの今日の一問」を追加しました。「うそ？ほんと？判定所」の主張（全60件）から毎日1問を日替わりで出題し、3つの答えから選ぶと、ぐるりんの一言解説と判定所のくわしい解説への案内が出ます。結果は、メッセージカードメーカーで画像カードにして共有することもできます。</li>
+                                                                                                <li>2026年12月10日 ― v39.3：長いページに「目次」と「読書進捗バー」を追加しました。数字で見る大阪・未来の大阪・構想の中身・2031年までの道のり・迷っているあなたに知ってほしい12のこと・資料室などの長いページでは、ページの初めに目次が出て、押すとその節へ移動できます。あわせて、画面の一番上に読み進めた割合を示すバーを表示するようにしました（どちらも、長いページだけに出ます）。</li>
+                                                                                                <li>2026年12月10日 ― v39.2：報道欄に日本経済新聞（12月9日）『大阪府の吉村洋文知事「30年末までは連携協約で」 副首都の運用巡り』と共同通信（12月9日）『都構想住民投票中止に1万人署名 市民団体、大阪府市に提出』を追加しました。年表（2031年までの道のり）と構想の中身のロードマップに、2026年12月9日に吉村知事が府議会で示した「2028年4月から2030年12月までは連携協約で副首都指定を受け、2031年1月1日の特別区設置へつなぐ」方針を反映しました。記者会見まとめに12月9日の横山市長と吉村知事の囲み会見を追加しました（連携協約の進め方・住民投票中止を求める署名への受け止め・来春の住民投票の時期などについて発言がありました）。大阪ニュースに『OWNDAYS イオンスタイル野田阪神店』12月17日オープン（予定）『オオサカホイール』12月15日営業再開『日と々と』堂島12月10日グランドオープン『リカーマウンテン なんば店』12月10日オープン『NIWAKA 梅田ハービスENT店』12月9日オープンの5件を追加し、保持ルールにより古い5件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」も最新の状態に差し替えました。</li>
+                                                                                                <li>2026年12月10日 ― v39.1：第3次合併の最終弾として、ページの中の項目を整理しました。「数字で見る大阪」は、データの節をテーマ別タブ（人口・世帯／お金／経済・観光・交通／区の数字・暮らし）に束ねました。「図解GIF」は87点をテーマ別に絞り込めるようにしました。休憩室の雑談・小ネタには、過去分を一覧から読み返せる導線を付けました。資料室には探し方の案内を置きました。</li>
+                                                                                                <li>2026年12月10日 ― v39.0：第3次合併の第6弾として、「もし、維新がいなかったら」を「未来の大阪」へ統合しました。あわせて「未来の大阪」の中を整理し、世代で見るメリットは図解の節へ、ギャラリーはビジョンの節へ、おわりにの文章は「2031年の1日」へ、その先の風景は関連ページの節へ、それぞれまとめました。</li>
+                                                                                                <li>2026年12月10日 ― v38.9：第3次合併の第5弾として、「変わらないこと」を「迷っているあなたに知ってほしい12のこと」へ、「協定書案の読み解き」と「保管庫」を「資料室」へ統合しました。旧ページからは自動で移動します。</li>
+                                                                                                <li>2026年12月10日 ― v38.8：第3次合併の第4弾として、「世界の副首都・行政首都」を「数字で見る大阪」へ、「クイズ」を「関心別診断」へ、「実績と課題」を「2031年までの道のり」へ（過去編として）統合しました。旧ページからは自動で移動します。</li>
+                                                                                                <li>2026年12月10日 ― v38.7：第3次合併の第3弾として、入口を「サイトの使い方」に一本化しました。全体目次は「サイトの使い方」のページ下部へ統合し（旧・全体目次ページからは自動で移動します）、サイドメニューの入口も付け替えました。あわせて「このサイトを作った理由」を「構想の中身・ヒストリー」の末尾「このサイトについて」へ統合しました。</li>
+                                                                                                <li>2026年12月10日 ― v38.6：第3次合併の第2弾として、応援ツールを整理しました。カウントダウン画像メーカー・Q&A画像カード・応援カード作成機を「メッセージカードメーカー」のページへ合併し（旧ページからは自動で移動します）、利用の少なかった動画輪っかメーカーと動画作成キットは終了しました。応援ツールは16件から12件になりました。</li>
+                                                                                                <li>2026年12月10日 ― v38.5：第3次合併の第1弾として、重なる内容を正本へ一本化しました。「論点マップ」は内容が判定所の並べ替えだったため、判定所へ統合しました（テーマ別に並べ替える表示は終了し、全60件は判定所の一覧とチェッカーから探せます）。「未来の大阪」の『ある家族の1日』は、同じページの『スクロールで進む2031年の大阪』と重なるため、そちらへ一本化しました。「数字で見る大阪」の比較は、テーマ別と項目別の2節を1節にまとめました。トップページの連携協約の要点は、判定所とブログへの案内に縮小しました。</li>
+                                                                                                <li>2026年12月10日 ― v38.1：4コマ漫画第241話「本当の目的は、大阪市廃止なん？」・長編マンガ第35話「副首都のメリット、4つの視点」・解説動画129本目「副首都の本当の目的は、大阪市廃止なのですか？」（claim-60）を追加しました。休憩室に雑談「大阪の銭湯の話」も追加しました。4コマ漫画は全241話、長編マンガは全35話、動画は全129本になりました。</li>
+                                                                                                <li>2026年12月10日 ― v38.0：「未来の大阪」の年表の見せ方を、フェーズごとの開閉（アコーディオン）からタブ切り替えに変えました。4つのフェーズ（2027年 住民投票／2027〜2028年 指定申請〜本格始動／2031年 特別区設置／2030年代 その先）のタブを選ぶと、その時期の内容だけが表示されます。最初に表示されるのは「2027年 住民投票」のタブです。年表以外の節は変更ありません。</li>
+                                                                                                <li>2026年12月10日 ― v37.9：「手続きすごろく」を大きくしました。マスを12から23に増やし（2010年の提唱・2度の住民投票・副首都法の国会での審議・指定の申請と国の審査など、道のりの節目を細かくたどれるようにしました）、止まったマスの内容と対応した「○マス進む／戻る」「一回休み」の効果も付けました。あわせて、同じ端末を回して2〜4人で交代で遊べる複数人プレイ（パス＆プレイ）に対応し、ゴールした順に順位が表示されるようにしました。1人プレイもこれまでどおりできます。</li>
+                                                                                                <li>2026年12月10日 ― v37.8：「未来の大阪」の年表に、時期のまとまり（フェーズ）ごとの開閉を付けました。年表を4つのフェーズ（フェーズ1：2027年 住民投票で未来が決まる／フェーズ2：2027〜2028年 指定申請から本格始動へ／フェーズ3：2031年 4つの特別区が始まる／フェーズ4：2030年代 その先の大阪）に分け、フェーズの見出しを押すと、その時期の内容を開いたり閉じたりできます。最初はすべて開いた状態で表示され、ステップごとの細かい開閉はありません。年表以外の節（4つの特別区・暮らしの場面・その先の風景など）は、これまでどおり開いた表示のままです。</li>
+                                                                                                <li>2026年12月10日 ― v37.7：インタラクティブ年表（「2031年までの道のり」のページ）が一部の端末で表示されない問題を直しました。年表の中身を最初からページに表示する形に変え、動かせる年表は正しく表示できると確認できた場合にだけ切り替わるようにしたので、端末や通信の状態によらず年表が必ず読めるようになりました。</li>
+                                                                                                <li>2026年12月10日 ― v37.6：第2次合併の第4弾として、「家族で話すネタ集」を「迷っているあなたに知ってほしい12のこと」のページへ合併し、旧ページからは自動で移動します。あわせてサイト全体の節の折りたたみ（アコーディオン）を廃止し、最初から開いた形に統一しました（未来の大阪では図解の折りたたみ8件も開放し、重なる注意書きを整理）。残した開閉は、応援ツールの各ツールを開く仕組みと、画像の出典リスト、更新履歴の過去分ボタンだけです。</li>
+                                                                                                <li>2026年12月10日 ― v37.5：第2次合併の第3弾として、入口をさらに4つ統合しました。「公式情報リンク集」を資料室へ、「手続きすごろく」を2031年までの道のりへ、「投票のあと」を住民投票のページへ、「ぐるりんに聞く」を探す・聞くのページへまとめ、旧ページからは自動で移動します。</li>
+                                                                                                <li>2026年12月10日 ― v37.4：第2次合併の第2弾として、動画と音声の入口を1つに統合しました。解説動画・ポッドキャスト・副首都ラジオ（聞くQ&Aとボイスドラマ）・音声Q&A「もしもし、ぐるりん」を「動画・音声」ページのタブ切り替えにまとめ、旧ページからは自動で移動します（ポッドキャストの配信フィードは変更ありません）。あわせて、全ページで更新履歴の折りたたみをやめ、新しい12件は最初から見える形にしました（過去分はボタン1つで読み込めます）。</li>
+                                                                                                <li>2026年12月10日 ― v37.3：第2次合併の第1弾として、マンガの入口を1つに統合しました。4コマ漫画（全240話）と長編マンガ「まち日記」（全34話）を「マンガ」ページ内のタブ切り替えにまとめ、旧・長編マンガのページからは自動で移動します。あわせて同ページの節の折りたたみ（アコーディオン）をやめ、最初から開いた形にしました。</li>
+                                                                                                <li>2026年12月10日 ― v37.2：応援ツールの重なりを合併し、19ページから15ページに整理しました。PC壁紙メーカーを「壁紙メーカー」（tool-wallpaper.html）へ、「投票に行く」宣言カードメーカーを「メッセージカードメーカー」（tool-reason.html）へ、GIF作成キットを「GIFメーカー」（tool-gifmaker.html）へ、ハッシュタグ・文面コピペ集を「文案ツール」（tool-gen.html）へ、それぞれ合併し、元のページからは転送で案内します。どの道具も、機能はそのまま全部使えます。あわせて、図解GIFメーカーでGIF生成の部品（エンコーダ）が単独ページでは読み込まれない不具合も、合併により解消しました。</li>
+                                                                                                <li>2026年12月10日 ― v37.1：未来像のコンテンツを「未来の大阪」（mirai.html）へ統合しました。これまで別ページだった「副首都ビジョン」（vision.html：副首都のメリット・3つのビジョン・未来の大阪ギャラリー・世代ごとの未来像）と、「スクロールで進む『2031年の大阪』」（osaka-2031.html：特別区が始まった1日の読み物と「特別区の1日」）の内容を、すべて「未来の大阪」へ移しています。旧ページのURLからは、新しいページの該当する節へ転送で案内します。統合にあわせて、「未来の大阪」自身の場面のうち「2031年の1日」と重なる2場面は整理し、全体目次・使い方ガイド・サイト内検索などの導線も新しい場所へ付け替えました。未来の大阪の姿は、この1ページで見渡せるようになりました。</li>
+                                                                                                <li>2026年12月10日 ― v37.0：応援ツールに「言い分への即答集」（tool-sokuto.html）を新設しました。Xなどで見かける定番の言い分5件（#都構想は大阪市廃止／#都構想反対／#都構想特別区は村以下／#都構想より維新撲滅構想／「本当の目的は大阪市廃止で、副首都は口実」という型）について、論点の正体（事実か・印象か・動機の決めつけか）、まず認める点と返す点、その場でコピーして使える一言の即答、くわしい判定（判定所・Q&A）へのリンクをまとめました。相手を言い負かすためではなく、事実で確かめる場所へ案内するための道具です。応援ツールの一覧・全体目次・判定所・ハッシュタグ・文面コピペ集からも辿れるようにしました。</li>
+                                                                                                <li>2026年12月10日 ― v36.9：新ページ「未来の大阪 ― 都構想と副首都構想が実現した先の大阪（イメージ）」（mirai.html）を「知る」に作りました。住民投票（2027年4月11日（予定））から副首都の指定、2028年ごろの本格始動、2031年1月1日の特別区設置、その先のまちの姿までを、年表と場面のイラストで見渡す想像の未来像のページです。冒頭に「このページは想像の未来像です」と明記し、制度として決まっていること（副首都法・協定書案）／公表されている計画・試算／想像で描いた描写を、色の違うバッジで区別しています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。4特別区の人口・議員定数（淀川526,548人・13人／北710,023人・17人／中央678,219人・18人／天王寺892,745人・22人、計70人）と財政試算（府市試算で特別区案は10年すべて黒字・累積8,833億円、前提で変わる試算と明記）など、数字は出典のあるものだけを使っています。姉妹ページ「2031年の大阪」（ある1日の読み物）とは役割を分け、全体目次と相互リンクから辿れるようにしました。</li>
+                                                                                                <li>2026年12月10日 ― v36.8：判定所に新しい主張を1件追加しました（全60件）。大阪市会議員の西のりひと氏がXで述べた「本当の目的は大阪市廃止で、副首都実現は手段にすぎない」という主張を、単発の投稿としてではなく、同じ型の主張が繰り返される「動機の決めつけ」として検証したものです。特別区が設置されれば大阪市という自治体がなくなることは事実として認めた上で、それは隠された目的ではなく公表された提案そのものであり、住民投票はその是非を有権者が直接判断する場であること、副首都の目的と指定の要件は副首都法の条文に定められていること、「本当の目的は別にある」という物差しはどちらの立場の主張にも使えてしまうため、動機の決めつけは制度の判定にはならないことを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加し、Q&A第11問とも相互にリンクしています。解説動画は準備中です。</li>
+                                                                                                <li>2026年12月9日 ― v36.7：再設計の仕上げとして、全体目次を全ページ収載に改め、サイト内のリンクを全点検しました（リンク切れ0件）。検索まわりも整え、全文検索の索引を作り直し、sitemapには住民投票のページを再び収載しました（sitemapは検索エンジン向けの目次で、画面に表示されるものではありません）。ブログ・Q&Aなどの件数表記も実数に合わせています。これで今回の抜本的な見直し（全4段階）は完了です。</li>
+                                                                                                <li>2026年12月9日 ― v36.6：再設計の第3段階として、役割の重なるページを統合しました。「もし、維新がいなかったら」第2弾は第1弾のページの第2章に、「特別区の1日」は「2031年の大阪」に、パブリックコメントの歴史は資料室に、公式会議ダイジェスト「会議を3分で」は記者会見まとめに、「比べてみる」は数字ページの節に、それぞれ移しています。チラシ作成機は応援ツールの方に一本化し、特集「タイムトラベル通信」はブログ第198回として移しました。旧ページのURLからは転送で新しい場所へ案内します。あわせて「大阪サウンドマップ」と「住民投票カウントダウン（個別ページ）」は終了しました。</li>
+                                                                                                <li>2026年12月9日 ― v36.5：再設計の第2段階として、トップページの並びを組み替えました。入口は「目的別の入り口」に一本化し、検索窓はトップの1つだけにしました。見出しと実績の紹介を上の方へ寄せ、入門動画→30秒まとめ→今日の大阪→数字ハイライト（まず3つだけ）の順に整理しています。記者会見・生配信と公式動画は動画ページへ移し、ポッドキャストやYouTubeチャンネルなどの案内はページ下部のフォロー欄の手前にまとめました。</li>
+                                                                                                <li>2026年12月9日 ― v36.4：サイトの抜本的な見直し（再設計）の第1段階として、全ページの共通部分を軽くしました。上部のタブメニューは4つのグループ・20リンクに絞り、左のサイドメニューも柱となる15ページと全体目次への入口だけにしました（残りのページは全体目次・各ページのリンク・検索から辿れます）。各ページ下部の「関連するページへ」は小さな案内に置き換え、更新履歴は新しい12件だけをページに残し、過去分は開いたときに読み込む形にしました（履歴そのものは消していません）。</li>
+                                                                                                <li>2026年12月9日 ― v36.3：サイトマップの収載範囲を見直し、投票の案内のページ（vote.html）をサイトマップから外しました。ページ自体はこれまでどおり公開しており、サイト内のリンクからも辿れます。</li>
+                                                                                                <li>2026年12月9日 ― v36.2：副首都法の国会採決と政党・会派別の賛否を掲載しました（項目36）。「2031年までの道のり」のページに、成立までの経過（2026年6月24日提出→7月15日衆議院で可決→7月24日参議院本会議で賛成123・反対121で可決・成立→7月31日公布→10月30日施行）と、衆議院・参議院それぞれの会派別賛否の一覧、採決の場で述べられた各党の見解を、参議院調査室の論文・参議院公報・衆議院委員会ニュースなどの公式記録に基づいて追加しました。衆議院は起立採決のため票数の公式記録がないこと、参議院委員会の会派別内訳は未確認であること、れいわ新選組の衆議院での態度は記録がないことも、そのまま明記しています。判定所の関連する主張（claim-11・12・13・40）からも、この賛否一覧へ辿れるようにしました。</li>
+                                                                                                <li>2026年12月9日 ― v36.1：連携協約の手続きをまとめました（項目35）。ブログ第197回「連携協約は『簡単にできる』のか」（聞き取り音声つき）、Q&A第110問「連携協約って、簡単に結べるんですか？」、解説動画128本目を追加しました。締結には府・市双方の議会の議決が必須で、8分野の役割分担の具体化、共同組織の設置、指定の申出と議決は最低3回通り、指定後も年2回以上の調整会議と議会報告・公表の義務が続きます。各段階の重さを、議決の回数・分野の広さ・継続義務の有無という基準で星（★）で示し、特別区ルートとも比べられるようにしました。効力発生の早さ（2028年4月頃の想定）は連携協約が上という事実も、あわせて記しています。ブログは全180記事、Q&Aは全110項目、動画は全128本になりました。</li>
+                                                                                                <li>2026年12月9日 ― v36.0：検索流入を強化しました（項目34）。想定クエリ（「大阪 副首都」「都構想 わかりやすく」「副首都構想 メリット」「住民投票 大阪 2027」）に合わせて、構想解説ページとビジョンのページのタイトル・メタ説明を見直し、Q&A・ブログ・ラジオのタイトル件数を実数（109項目・179記事・127本）に直しました。あわせて、Q&A全109項目・判定所全59件・ブログ全179記事・用語集40語・24区・ポッドキャスト15回ぶんの個別ページ（記事ページのURL）を sitemap.xml に収載し（全513件）、不足していたQ&A第109項目の個別ページも新設して、検索から個別ページへ直接入れるようにしました。</li>
+                                                                                                <li>2026年12月9日 ― v35.9：「投票に行く」シェアカードと行動導線を強化しました（項目33）。応援ツールに「投票に行く」宣言カードメーカー（tool-vote.html）を新設し、「投票に行く／期日前投票に行く／投票に行きました／期日前投票に行きました」の4文言（自由編集可）で、サイト名「大阪副首都構想 応援サイト（非公式）」とURL入りの画像カード（1200×630・端末内canvas生成・PNG保存）が作れるようにしました。カードとページの投票日表記は「2027年4月11日（予定）」です。あわせて、トップページの呼びかけ欄と住民投票のページから、投票のしかた・期日前投票ガイド（vote.html#vote-how）と応援チェックリストのカレンダー登録確認（tool.html#ouen-checklist）、宣言カードへの導線を強めました（トップの並び順は変更していません）。応援ツールの一覧・ページ内目次・ツール早見ガイド・共通メニューにも宣言カードを登録しました。</li>
+                                                                                                <li>2026年12月9日 ― v35.8：期日前投票・投票ガイドを拡充しました（項目32）。新ページは作らず、住民投票のページの「投票のしかた」を投票ガイドとして厚くしました。冒頭に「2027年分の期日前投票・不在者投票の期間・場所・時間はまだ公式発表がなく、詳細は告示後に大阪市選挙管理委員会の発表で更新します」というお知らせを明記し、期日前投票は一般の枠組み（告示日の翌日から投票日の前日まで／原則午前8時30分から午後8時まで／大阪市では名簿に登録されている区の区役所など、登録区以外では投票できないこと／宣誓書の手続き）を、総務省と大阪市選挙管理委員会の公式案内をもとに整理しました。不在者投票（滞在地での投票／指定された病院・施設での投票／郵便などによる投票と、事前の請求や証明書が必要なこと）も新たに加えました。あわせて、過去2回の住民投票の結果（2015年：賛成694,844票／反対705,585票・投票率66.83％、2020年：賛成675,829票／反対692,996票・投票率62.35％、いずれも大阪市の公式記録）を「どちらも僅差でした」として出典つきで掲載し、道のりのページの「住民投票とは」からもガイドへ進めるようにしました。住民投票の日は2027年4月11日（予定）の表記のままです。</li>
+                                                                                                <li>2026年12月9日 ― v35.7：不安解消コンテンツを補強しました（項目31）。「変わらないこと」のページに、「大阪」の名前（大阪府のままで、可決しても「大阪都」にはなりません）／水道と水道料金／子ども医療費助成・敬老パスの3項目を追加し、ごみ収集（協定書案に民営化の定めはないこと）と町名（原則として今の町名が残り、決める前に住民の意見を聞く手続きがあること）の説明を厚くしました。「迷っているあなたに知ってほしい12のこと」には、漠然とした不安の言葉（名前が消える？／住所が変わる？／区役所が遠くなる？／水道・料金が上がる？／サービスが悪くなる？／学校は？など10件）から、対応するQ&amp;A・判定所・「変わらないこと」へ直接進める「不安から探す」の入口を新設しました（ページのタイトルは変更していません）。あわせて、ごみ収集についてのQ&amp;Aを1件追加し、Q&amp;Aは全109項目になりました。追加分は横断検索（サイト内検索の対象データ）にも反映しています。</li>
+                                                                                                <li>2026年12月9日 ― v35.6：「数字で見る大阪」を大きく拡張しました（項目30）。公式統計・公式発表で確認できた数字だけを52件追加し、テーマは7つ増えました。大阪府の人口と世帯（国勢調査：人口は2010年の8,865,245人をピークにほぼ横ばい、一般世帯は4,126,995世帯まで増加）／大阪市の決算（市税収入8,305億円は3年連続で過去最高、市債現在高は1兆9,623億円）／大阪の経済（府内総生産は令和5年度44兆9,924億円で全国の7.6％、事業所・従業者は全国2位）／観光（来阪外国人旅行者は2024年に推計1,409万4千人）／交通（なにわ筋線は2026年度の精査で総事業費6,425億円・想定利用者24.3万人／日・B/C 1.05）／他都市比較（2020年国勢調査で東京都特別区部9,733,276人・横浜市3,777,491人・大阪市2,752,412人など、同じ調査・同じ時点の数字だけを並べました）／保育（府内の保育所等は2,979か所・定員207,700人、待機児童は194人）。万博の節には、協会の事後調査報告書による来場者の確定値（総来場者29,017,924人・一般来場者25,578,986人）も追加しました。新しいグラフは3点（大阪府の人口の推移、府内総生産の推移、他都市比較）で、いずれもゼロ起点です。各数字には出典（機関名・資料名・URL）と基準時点を付け、推計・試算はその旨を明記しています。ダウンロード用のExcel・CSVも同じ52行を追加し、全174行になりました。経済産業省の経済波及効果の推計は、公式資料を実地で確認できなかったため今回は載せていません。</li>
+                                                                                                <li>2026年12月9日 ― v35.5：判定所に新しい主張を1件追加しました（項目29、全59件）。行政学者の佐々木信夫氏がXで述べた「副首都の申請は2027年6〜9月で、特別区の設置は間に合わない。大阪も連携協約しか選べず、住民投票は副首都指定に関係ない」という主張を検証したものです。申請受付が2027年6〜9月であること、申請時点では特別区はまだ存在しないこと（設置は2031年1月1日）、効力発生の早さは連携協約ルートが上であることは事実として認めた上で、指定の要件は「特別区が設置済み」であることではなく、どちらのルートで体制を整えるかであること、特別区ルートは住民投票で可決された協定書という設置の道筋をもって申請する形で、法律と国の基本的考え方は大阪の日程（2027年4月11日（予定）の住民投票→同年6〜9月の申請）を前提に設計されていること、否決されれば連携協約ルートしか残らず投票結果が申請ルートを決めること、「特別区への移行は2030年」という年次は協定書案の設置日（2031年1月1日）と1年ずれていることを、根拠と出典つきで整理しました。判定所の目次と論点マップ（投票と決め方）にも追加しています。解説動画は準備中です。</li>
+                                                                                                <li>2026年12月9日 ― v35.4：既存機能すべての拡充と相互リンクの強化を行いました（項目28）。全ページ（印刷用・オフライン用を除く78ページ）のフッター手前に「関連するページへ」ハブを追加し、同じ論点のブログ・Q&A・判定所・動画・ポッドキャスト・用語集へ論点マップ経由で2〜3クリックで行き来できるようにしました。各ページには文脈に合う応援ツールへの直接リンクも付けました（住民投票のページ→カウントダウン、Q&A→Q&A画像カード、ブログ→文案生成など全28種の文脈リンク）。応援ツール集には「何ができるか」が一目で分かる早見ガイドを追加し、全ツール共通で、出力物を広めるときはサイト名とURLを一緒に添える統一ルールを明記しました。サイト内検索の索引に新ページ7件（会議を3分で／海外比較／まちの変化トラッカー／手続きすごろく／分岐ストーリー／2031年の大阪／もしもし、ぐるりん）を追加しました。「基本的考え方（案）」という古い表記が残っていないことも確認済みです（2026年11月27日に正式決定された表記で統一されています）。</li>
+                                                                                                <li>2026年12月9日 ― v35.3：新ページ「音声Q&A『もしもし、ぐるりん』」（moshimoshi.html）を「知る」に作りました（項目27）。質問を選ぶと、当サイトのマスコット「ぐるりん」の声で答えが流れる、電話みたいな「聞く」専用の入口です。答えは既存のQ&A（全108項目）から代表的な10問（都構想とは何か／副首都とは何か／住民投票の日程／住所／住民サービス／大阪市がなくなるのか／財政調整／設置コスト／子ども医療費助成と敬老パス／水道料金）を選んで短い音声にしたもので、新しい主張は作っていません。答えのテキストも併記し、出典のQ&A全文ページへのリンクも付けました。住民投票の日程は「2027年4月11日（予定）」と予定であることを含めて読み上げています。音声はブログの「聴くブログ」と同じ方式（Edge TTS・Nanami）で作り、音量はpyloudnormの実測で−14 LUFSにそろえました。ブログ音声・ポッドキャスト・副首都ラジオとは役割を分け、短いQ&A音声に特化したコーナーです。全体目次と共通ナビからも開けるようにしました。</li>
+                                                                                                <li>2026年12月9日 ― v35.2：新ページ「スクロールで進む『2031年の大阪』 ― 特別区が始まった1日」（osaka-2031.html）を「知る」に作りました（項目26）。住民投票（2027年4月11日（予定））で可決された場合に2031年1月1日に特別区が設置された大阪の1日を、朝の窓口・通勤・昼の特別区役所・午後の財政調整・夕方の役割分担・夜の副首都・1日の終わりの7場面でたどる読み物です。各場面の終わりに「制度のポイント」として協定書案などで確認できる内容（24行政区は地域自治区として残り窓口は今の場所のまま／4特別区＝淀川526,548人・北710,023人・中央678,219人・天王寺892,745人、議員定数計70人／財政調整75.1％・24.9％は2023〜2025年度平均の試算）を分けて書き、確定的な未来予測ではなく「起こり得ること」として描いています。イラストはすべて自作の図で、各図に「イメージ図」と明記しました。スクロールで場面が浮かび上がる演出は軽いものだけにし、サイト全体の軽いモーションと同じく端末の「動きを減らす」設定では止まり、演出がなくても本文はすべて読めます。全体目次と共通ナビからも開けるようにしました。</li>
+          </ul>
+        </div>
+        <div class="image-credits">
+          <h3>画像の出典・ライセンス</h3>
+          <ul>
+            <li>実績スライド「てんしば（天王寺公園）」の写真 ― 撮影：Mr.ちゅらさん／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>実績スライド「大阪公立大学」の写真 ― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>実績スライド「Osaka Metro（地下鉄の民営化）」の写真 ― 撮影：Tokumeigakarinoaoshima／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>実績スライド「財政の健全化」（大阪市役所）の写真 ― 撮影：螺钉／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>図「4つの特別区の区割り」の原図 ― Lincun『政令市区画図 27100』／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0（データ：国土交通省 国土数値情報）</li>
+            <li>大阪府章 ― 提供：Ryo（利用者提供の画像）。府章は1968年制定で、Wikimedia Commonsの同図版「Emblem of Osaka Prefecture.svg」はパブリックドメイン（PD-Japan-organization）として公開されています</li>
+            <li>大阪市章 ― 提供：Ryo（利用者提供の画像）。市章は1894年制定（澪標）で、Wikimedia Commonsの同図版「Emblem of Osaka, Osaka.svg」はパブリックドメインとして公開されています</li>
+            <li>吉村洋文 大阪府知事の顔写真 ― 撮影：Noukei314／出典：<a href="https://commons.wikimedia.org/wiki/File:Hirofumi_Yoshimura_2022-6-26.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：CC BY-SA 4.0（顔まわりをトリミングして使用）</li>
+            <li>横山英幸 大阪市長の顔写真 ― 撮影：在大阪・神戸米国総領事館／出典：<a href="https://commons.wikimedia.org/wiki/File:Hideyuki_Yokoyama_cropped_1_Hideyuki_Yokoyama_and_Richard_N._Larsen_20260403_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>／ライセンス：パブリックドメイン</li>
+            <li>チラシ作成機の背景写真（うめきたの夜景・大阪城・大屋根リングの夜景／海・うめきた公園・森之宮のまち）― 本人撮影（このサイトの他の作成機でも使っている写真と同じものです）</li>
+            <li>「変わらないこと」のイラスト（区役所の窓口の場面）― AI生成のイラスト（水彩風）。実在の人物・風景ではありません</li>
+            <li>図解GIF「特別区の強み」― このサイトで描画した図解（外部素材不使用）</li>
+            <li>大阪さんぽ動画で使った写真「中之島公園」― 撮影：Mc681／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「大阪市中央公会堂」― 撮影：Daniel Lu (dllu)／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「法善寺横丁」― 撮影：Hyppolyte de Saint-Rambert／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪さんぽ動画で使った写真「道頓堀」― 撮影：inunami／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「新世界・通天閣」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「四天王寺」― 撮影：George N／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪さんぽ動画で使った写真「慶沢園」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「住吉大社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画で使った写真「毛馬桜之宮公園」― 撮影：m-louis .®／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪さんぽ動画で使った写真「藤田邸跡公園」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「長居植物園」― 撮影：Laitche／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「天保山・大阪港」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画で使った写真「海遊館」― 撮影：At by At／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪さんぽ動画で使った写真「靱公園」― 撮影：Ex.ungue.leonem／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「大阪城天守閣」― 撮影：Balon Greyjoy／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「大阪城公園」― 撮影：Luka Peternel／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「大阪城公園・極楽橋」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「森之宮」― 撮影：DXR／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「大阪天満宮」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「天神橋筋商店街」― 撮影：Ethan Doyle White／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「グラングリーン大阪」― 撮影：Tokumeigakarinoaoshima／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「御堂筋」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「天王寺公園「てんしば」」― 撮影：Mr.ちゅらさん／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「ジャンジャン横丁」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「京橋」― 撮影：Mc681／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「夢洲・大屋根リング」― 撮影：LondonArchitectureGuide／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「夢洲・大屋根リング」― 撮影：Bea Phi／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪さんぽ動画（第2回）で使った写真「梅田」― 撮影：Ludovic Lubeigt／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+                      <li>大阪観光ガイドの写真「大阪城天守閣」― 撮影：Dick Thomas Johnson／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪観光ガイドの写真「道頓堀」― 撮影：DXR／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「通天閣」― 撮影：そらみみ／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「あべのハルカス」― 撮影：Laitche／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「大阪市中央公会堂」― 撮影：Daniel Lu／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「梅田スカイビル」― 撮影：Ferthewriter／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「海遊館」― 撮影：At by At／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪観光ガイドの写真「四天王寺」― 撮影：George N／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
+            <li>大阪観光ガイドの写真「住吉大社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「大阪天満宮」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「ユニバーサル・スタジオ・ジャパン」― 撮影：Rebirth10／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「万博記念公園」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY 2.5</li>
+            <li>大阪観光ガイドの写真「箕面大滝」― 撮影：Otto Domes／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「勝尾寺」― 撮影：Don Ramey Logan／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「カップヌードルミュージアム大阪池田」― 撮影：663highland／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「ひらかたパーク」― 撮影：Japan Maik／出典：Wikimedia Commons／ライセンス：CC BY-SA 3.0</li>
+            <li>大阪観光ガイドの写真「石切劔箭神社」― 撮影：Naokijp／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「枚岡神社」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「花園ラグビー場」― 撮影：Kst01／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「大仙古墳（仁徳天皇陵古墳）」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「堺市博物館」― 撮影：Wei-Te Wong／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪観光ガイドの写真「旧堺燈台」― 撮影：Sakai Yayoi／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「古市古墳群」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「道明寺天満宮」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「観心寺」― 撮影：dlovins99／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「狭山池」― 撮影：Hyppolyte de Saint-Rambert／出典：Wikimedia Commons／ライセンス：CC BY 4.0</li>
+            <li>大阪観光ガイドの写真「岸和田城」― 撮影：Saigen Jiro／出典：Wikimedia Commons／ライセンス：CC0</li>
+            <li>大阪観光ガイドの写真「りんくうタウン」― 撮影：brian25_tw／出典：Wikimedia Commons／ライセンス：CC BY-SA 2.0</li>
+            <li>大阪観光ガイドの写真「関西国際空港」― 撮影：Ankou1192／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+            <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
+</ul>
+        </div>
+        <p class="version">バージョン v39.7</p>
+      </div>
+    </footer>
+<!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
+    <button type="button" class="to-top" id="to-top" aria-label="ページのトップへ戻る">
+      <svg viewBox="0 0 64 48" aria-hidden="true">
+        <polygon points="4,44 32,44 28,36 8,36" fill="#a8bfcc" />
+        <rect x="10" y="28" width="16" height="8" fill="#ffffff" stroke="#d7e6ef" />
+        <rect x="15" y="30.5" width="2.6" height="3.4" fill="#33546e" />
+        <rect x="20" y="30.5" width="2.6" height="3.4" fill="#33546e" />
+        <polygon points="6,29 18,21 30,29" fill="#0ea08c" />
+        <rect x="13" y="15" width="10" height="6.5" fill="#ffffff" stroke="#d7e6ef" />
+        <rect x="16.6" y="16.8" width="2.6" height="3.2" fill="#33546e" />
+        <polygon points="10.5,16 18,9 25.5,16" fill="#0ea08c" />
+        <circle cx="18" cy="7.2" r="1.8" fill="#ffc400" />
+        <line x1="56" y1="23" x2="48" y2="32" stroke="#9c6b30" stroke-width="2.4" stroke-linecap="round" />
+        <ellipse cx="46" cy="41.5" rx="13.5" ry="3.6" fill="#63990f" />
+        <circle cx="37" cy="36.5" r="5" fill="#c1681f" />
+        <circle cx="46.5" cy="35.8" r="5.4" fill="#c1681f" />
+        <circle cx="55" cy="36.5" r="5" fill="#b85c1e" />
+        <circle cx="35.6" cy="34.8" r="1.1" fill="#3fae2a" />
+        <circle cx="45" cy="33.8" r="1.2" fill="#3fae2a" />
+        <circle cx="53.8" cy="34.8" r="1.1" fill="#3fae2a" />
+        <path d="M 42 37.5 q 2.2 -1.8 4.5 0 q 2.2 1.8 4.5 0" fill="none" stroke="#fff3d6" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <span>↑ トップへ</span>
+    </button>
+<script>
+      (function () {
+        var btn = document.getElementById('to-top');
+        if (!btn) return;
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        btn.addEventListener('click', function () {
+          try {
+            window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, 0);
+          }
+          if (document.documentElement) document.documentElement.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+        });
+        /* ボタンは常時表示。隠す処理は一切しない（消えたように見える事故を防ぐため）。
+           万一ほかの処理が is-hidden を付けても、ここで外し直す。 */
+        function ensureVisible() {
+          btn.classList.remove('is-hidden');
+          btn.classList.add('is-visible');
+        }
+        /* 実際に見えている範囲（visualViewport）の右下にボタンを貼り付ける。
+           visualViewport の offsetLeft/offsetTop はレイアウト上の画面を基準にした
+           位置で、position:fixed の top/left と同じ基準なので、そのまま使える。 */
+        var vv = window.visualViewport || null;
+        function pinToVisibleArea() {
+          ensureVisible();
+          if (!vv) return;
+          var w = btn.offsetWidth;
+          var h = btn.offsetHeight;
+          if (!w || !h) return;
+          var left = vv.offsetLeft + vv.width - w - 14;
+          var top = vv.offsetTop + vv.height - h - 14;
+          if (left < 0) left = 0;
+          if (top < 0) top = 0;
+          btn.style.left = left + 'px';
+          btn.style.top = top + 'px';
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+        }
+        if (vv) {
+          vv.addEventListener('resize', pinToVisibleArea);
+          vv.addEventListener('scroll', pinToVisibleArea);
+        }
+        window.addEventListener('resize', pinToVisibleArea, { passive: true });
+        window.addEventListener('scroll', pinToVisibleArea, { passive: true });
+        document.addEventListener('scroll', pinToVisibleArea, { passive: true, capture: true });
+        window.addEventListener('touchmove', pinToVisibleArea, { passive: true });
+        window.addEventListener('orientationchange', pinToVisibleArea);
+        window.addEventListener('load', pinToVisibleArea);
+        pinToVisibleArea();
+      })();
+    </script>
+<script src="seasonal.js?v=3970"></script>
+<script src="enhance.js?v=3970"></script>
+</body>
+</html>
