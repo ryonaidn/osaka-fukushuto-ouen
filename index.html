@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=39230" />
+    <link rel="stylesheet" href="assets/site.css?v=39240" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -235,7 +235,7 @@
           if (loading) return;
           loading = true;
           var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=39230';
+          s.src = 'assets/search-index-full.js?v=39240';
           s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
           s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
           document.head.appendChild(s);
@@ -652,7 +652,7 @@
 <li><a href="assets/shimbun.html">副首都新聞 第2号「「つなぎ連携協約」は後退ではない」を発行、新聞タブを新設（毎日発行・画像とPDFとも無料で拡散歓迎）</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#manga-ep241">4コマ漫画 第241話「本当の目的は、大阪市廃止なん？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#longmanga-ep35">長編マンガ 第35話「副首都のメリット、4つの視点」</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/video.html#video-130">動画130本目「副首都の申請は2027年6〜9月で、特別区は間に合わないのですか？」</a><span class="today-badge">NEW</span></li>
+<li><a href="assets/video.html#video-131">動画131本目「副首都新聞 第2号 新聞解説 ― 「つなぎ連携協約」は後退ではない」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/blog.html#blog-200">ブログ第200回「「つなぎ連携協約」は後退なのか？ ― 2028年に始めて2031年へつなぐ段取り」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/guide.html#contents">全体目次 →</a></p>
@@ -713,7 +713,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=39230"></script>
+<script src="assets/daily-quiz-data.js?v=39240"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -1222,6 +1222,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.24：解説動画131本目「副首都新聞 第2号 新聞解説 ― 「つなぎ連携協約」は後退ではない」を追加しました。テレビの新聞解説のように、朝刊・全5ページの紙面を見せながら記事をひとつずつ解説する新しい形式で、今後は毎日の新聞発行に合わせて続けていく予定です。動画は全131本になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.23：副首都新聞第2号の紙面を広告ラベル修正の最終版に差し替えました。</li>
                                                                                                 <li>2026年12月11日 ― v39.22：副首都新聞の専用サイト（https://ryonaidn.github.io/fukusyuto-shimbun/）への案内を、トップページのカード、新聞タブ冒頭のバナー、全ページのフッターサイトマップに追加しました。毎朝発行・全5ページ、無料で読めて画像・PDFのダウンロードも無料です。訂正：専用サイトのURL表記は「fukusyuto-shimbun」が最終形です（v39.19で変更した「hukusyuto-shimbun」から改めました）。</li>
                                                                                                 <li>2026年12月11日 ― v39.21：副首都新聞第2号の紙面を検品・修正した最終版（文字の重なり解消、見出しの整理、数字の表記統一）に差し替えました。</li>
@@ -1362,7 +1363,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.23</p>
+        <p class="version">バージョン v39.24</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2656,7 +2657,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=39230"></script>
-<script src="assets/enhance.js?v=39230"></script>
+<script src="assets/seasonal.js?v=39240"></script>
+<script src="assets/enhance.js?v=39240"></script>
 </body>
 </html>

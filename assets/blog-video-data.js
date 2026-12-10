@@ -1037,6 +1037,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shinsei-2027-poster.jpg",
    "vtt": "sub-shinsei-2027.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-shimbun-kaisetsu-2.mp4",
+   "title": "副首都新聞 第2号 新聞解説 ― 「つなぎ連携協約」は後退ではない（124秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第2号（2026年12月11日 朝刊・全5ページ）の紙面を見せながら、一面「「つなぎ連携協約」は後退ではない」から下段の検証・数字・日程、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-2-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-2.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
