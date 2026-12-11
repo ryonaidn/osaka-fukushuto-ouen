@@ -19,7 +19,7 @@ window.SHIMBUN_DATA = [
     pdf: "shimbun/no2.pdf",
     thumb: "shimbun/no2.jpg",
     video: 131,
-    videoSrc: "video-shimbun-kaisetsu-2.mp4",
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-2.mp4",
     videoPoster: "video-shimbun-kaisetsu-2-poster.jpg",
     note: "全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。"
   },
@@ -32,7 +32,7 @@ window.SHIMBUN_DATA = [
     pdf: "fukushuto-shimbun.pdf",
     thumb: "shimbun/no1-cover.jpg",
     video: 132,
-    videoSrc: "video-shimbun-kaisetsu-1.mp4",
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-1.mp4",
     videoPoster: "video-shimbun-kaisetsu-1-poster.jpg",
     note: "A4判・全2ページの印刷用PDF。ロードマップ／4特別区ひと目表／数字コーナー／Q&A 3問／ぐるりんのコーナー／サイトのQRコードを収録。印刷して紙で渡せます。"
   }

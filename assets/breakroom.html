@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39540" />
+    <link rel="stylesheet" href="site.css?v=39550" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -497,6 +497,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.55：動画ファイルの置き場所を専用の保管庫へ移しました。見た目・内容・並びは変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.54：サイトの容量をさらに圧縮しました（ブログ音声の再圧縮）。内容と音量は変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.53：サイトの容量をさらに圧縮しました（ポッドキャスト音声と画像の再圧縮）。見た目と内容、音量は変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.52：サイトの容量を圧縮しました（音声・画像の再圧縮と、表示に使われていない重複画像の整理）。見た目と内容、音量は変わりません。更新が反映されやすくなります。</li>
@@ -986,7 +987,7 @@
             <li>大阪さんぽ動画（第8回）で使った写真「でんでんタウン」― 撮影：Clemens Vasters／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.54</p>
+        <p class="version">バージョン v39.55</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2062,7 +2063,7 @@ head.appendChild(wrap);
    動画要素は開いたときに初めて作り（preload="none" で読み込みは再生を押すまで始まりません）、
    閉じると要素を取り除いて再生を止めます。
    回を追加するときは、この一覧に1件足すだけで、タブと表示が自動で増えます。
-   例） { no: '第2回', title: '…', date: '2026年…', src: 'video-osaka-sanpo2.mp4', poster: 'poster-osaka-sanpo2.jpg', caption: '…' } */
+   例） { no: '第2回', title: '…', date: '2026年…', src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo2.mp4', poster: 'poster-osaka-sanpo2.jpg', caption: '…' } */
 (function () {
   var tabsWrap = document.getElementById('break-video-tabs');
   if (!tabsWrap) return;
@@ -2070,42 +2071,42 @@ head.appendChild(wrap);
   var BREAK_VIDEO_EPISODES = [
     {
       no: '第1回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年11月30日',
-      src: 'video-osaka-sanpo1.mp4', poster: 'poster-osaka-sanpo1.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo1.mp4', poster: 'poster-osaka-sanpo1.jpg',
       caption: '中之島・道頓堀・新世界・四天王寺・住吉大社など、大阪の名所の写真をめぐる2分07秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第2回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月1日',
-      src: 'video-osaka-sanpo2.mp4', poster: 'poster-osaka-sanpo2.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo2.mp4', poster: 'poster-osaka-sanpo2.jpg',
       caption: '大阪城・森之宮・天神橋筋商店街・御堂筋・てんしば・夢洲など、大阪の名所の写真をめぐる2分06秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第3回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月2日',
-      src: 'video-osaka-sanpo3.mp4', poster: 'poster-osaka-sanpo3.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo3.mp4', poster: 'poster-osaka-sanpo3.jpg',
       caption: '万博記念公園・箕面の滝・鶴見緑地・黒門市場・心斎橋筋・あべのハルカス・百舌鳥古墳群・岸和田城など、大阪の名所の写真14点をめぐる2分06秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第4回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月2日',
-      src: 'video-osaka-sanpo4.mp4', poster: 'poster-osaka-sanpo4.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo4.mp4', poster: 'poster-osaka-sanpo4.jpg',
       caption: '服部緑地・摂津峡・星のブランコ・千林商店街・中之島美術館・枚岡神社・石切劔箭神社・錦織公園・富田林寺内町・大鳥大社・大泉緑地・水間寺・二色の浜公園・犬鳴山など、街と自然の写真14点をめぐる2分09秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第5回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月2日',
-      src: 'video-osaka-sanpo5.mp4', poster: 'video-osaka-sanpo5-poster.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo5.mp4', poster: 'video-osaka-sanpo5-poster.jpg',
       caption: '神崎川・山田池公園・大和川・狭山池・久米田池・大阪湾・千歳橋・港大橋・難波橋・淀屋橋・天神橋・桜宮橋・十三大橋・長柄橋など、橋と水辺の写真14点をめぐる2分09秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第6回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月2日',
-      src: 'video-osaka-sanpo6.mp4', poster: 'video-osaka-sanpo6-poster.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo6.mp4', poster: 'video-osaka-sanpo6-poster.jpg',
       caption: '能勢妙見山・勝尾寺・安満遺跡公園・坐摩神社・高津宮・三光神社・杭全神社・住吉公園・住之江公園・浜寺公園・方違神社・葛井寺・道明寺天満宮・花の文化園など、緑と歴史の写真14点をめぐる2分09秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第7回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月5日',
-      src: 'video-osaka-sanpo7.mp4', poster: 'video-osaka-sanpo7-poster.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo7.mp4', poster: 'video-osaka-sanpo7-poster.jpg',
       caption: '適塾・生國魂神社・今宮戎神社・難波八阪神社・お初天神・今昔館・市立美術館・コスモタワー・京セラドーム・天王寺動物園・鶴橋・少彦名神社・道具屋筋・コリアタウンなど、神社と下町の写真14点をめぐる2分07秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     },
     {
       no: '第8回', title: '大阪さんぽ 〜休憩室から〜', date: '2026年12月9日',
-      src: 'video-osaka-sanpo8.mp4', poster: 'video-osaka-sanpo8-poster.jpg',
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-osaka-sanpo8.mp4', poster: 'video-osaka-sanpo8-poster.jpg',
       caption: '中之島図書館・大阪天満宮・国立国際美術館・大阪歴史博物館・長居スタジアム・御霊神社・ダイビル本館・造幣局・大阪市役所・堂島川・難波神社・アメリカ村・空堀商店街・でんでんタウンなど、街なかの名所の写真14点をめぐる2分07秒のおさんぽ動画です。BGMは甘茶の音楽工房の楽曲です。'
     }
   ];
@@ -2364,9 +2365,9 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="seasonal.js?v=39540"></script>
-<script src="enhance.js?v=39540"></script>
-<script src="gururin-room.js?v=39540"></script>
+<script src="seasonal.js?v=39550"></script>
+<script src="enhance.js?v=39550"></script>
+<script src="gururin-room.js?v=39550"></script>
 <script>document.querySelectorAll('.corner-share .share-copy').forEach(function(b){ if(!b.getAttribute('data-orig')) b.setAttribute('data-orig', b.innerHTML); });</script>
 </body>
 </html>

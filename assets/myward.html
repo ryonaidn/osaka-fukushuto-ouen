@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39540" />
+    <link rel="stylesheet" href="site.css?v=39550" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -585,6 +585,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.55：動画ファイルの置き場所を専用の保管庫へ移しました。見た目・内容・並びは変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.54：サイトの容量をさらに圧縮しました（ブログ音声の再圧縮）。内容と音量は変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.53：サイトの容量をさらに圧縮しました（ポッドキャスト音声と画像の再圧縮）。見た目と内容、音量は変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.52：サイトの容量を圧縮しました（音声・画像の再圧縮と、表示に使われていない重複画像の整理）。見た目と内容、音量は変わりません。更新が反映されやすくなります。</li>
@@ -748,7 +749,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.54</p>
+        <p class="version">バージョン v39.55</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -833,7 +834,7 @@
          素材が届いたら、ここに1行ずつ追加するだけで各セクションに自動表示されます。
          例） gif: [ { src: 'nijugyosei.gif', title: '二重行政の図解', caption: '府と市の役割の重なり' } ]
              manga: [ { src: 'manga1.jpg', title: '第1話', caption: '…' } ]
-             video: [ { src: 'movie1.mp4', title: '60秒でわかる', caption: '…', poster: 'movie1.jpg' } ]
+             video: [ { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/movie1.mp4', title: '60秒でわかる', caption: '…', poster: 'movie1.jpg' } ]
       */
       var MEDIA = {
         gif: [
@@ -848,22 +849,22 @@
           { src: 'gif-tsuyomi.gif', title: '特別区の強み', caption: '今の行政区は区長が市長の任命で、区の議会も独自の予算もありません。特別区になれば、区長は選挙で選ばれ、区議会ができ、条例・予算も自分たちで決められます。' }
         ],
         video: [
-          { src: 'video-fukushuto.mp4', title: '動画でわかる大阪副首都構想', caption: '音声ナレーションとBGMで、構想のポイントをまとめた紹介動画です。字幕・音声はボタンでオン／オフできます。', poster: 'video-poster.jpg', vtt: 'sub-fukushuto.vtt' },
-          { src: 'video-kuwari.mp4', title: '4つの特別区を知ろう（25秒）', caption: '淀川・北・中央・天王寺の4特別区の区割りと、地域自治区として残る今の24区について紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kuwari.vtt' },
-          { src: 'video-sedai.mp4', title: '世代で見る、大阪副首都構想（30秒）', caption: '子ども・子育て世代、現役・親世代、高齢世代それぞれにとっての良くなるポイントを紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-sedai.vtt' },
-          { src: 'video-mirai.mp4', title: '未来の大阪、まち歩き（29秒）', caption: '大阪城、うめきた、夢洲など、副首都・大阪が目指す未来の風景をめぐる紹介動画です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-mirai.vtt' },
-          { src: 'video-jisseki.mp4', title: '大阪の実績と、これから（25秒）', caption: '万博をはじめとする大阪の実績と、大阪副首都構想が描くこれからを紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-jisseki.vtt' },
-          { src: 'video-nijyu.mp4', title: '二重行政の実例（42秒）', caption: 'WTCとりんくうゲートタワーの高さ競争、淀川左岸線・なにわ筋線の停滞など、府と市が重なっていた仕事の実例を紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-nijyu.vtt' },
-          { src: 'video-zaisei.mp4', title: '財政の話（39秒）', caption: '府と市の二重行政を整理し、生まれた力を住民サービスへ回す、財政の考え方を紹介します。税金の行き先と財政調整交付金の仕組みもあわせてどうぞ。', poster: 'video-bousai-poster.jpg', vtt: 'sub-zaisei.vtt' },
-          { src: 'video-bousai.mp4', title: '防災と副首都（39秒）', caption: '首都に何かあったときに大阪が代わりを担う副首都の考え方と、広域の防災は府、身近な避難所は特別区という役割分担を紹介します。防災に強い大阪への賛成理由にもつながる動画です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-bousai.vtt' },
-          { src: 'video-kosodate.mp4', title: '子育て支援の中身（39秒）', caption: '給食の無償化や高校授業料の無償化など、大阪で実施されている子育て支援の中身を紹介します。身近な特別区が担うことで、地域に合った支援を続けていく考え方も紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kosodate.vtt' },
-          { src: 'video-naniwa.mp4', title: 'なにわ筋線とインフラ（41秒）', caption: 'なにわ筋線や森之宮の新しい駅など、府と市が協力して進めるインフラ整備を紹介します。広域の仕事を府がまとめるからこそ進む、まちの成長の実例です。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-naniwa.vtt' },
-          { src: 'video-kangen.mp4', title: '成長の果実の還元先（41秒）', caption: 'まちの成長で生まれた力を、子育て・福祉・防災などの住民サービスへ還元する考え方を紹介します。マンガ第15話「成長の果実って、なんのこと？」とあわせて見ると分かりやすい内容です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kangen.vtt' },
-          { src: 'video-kucho.mp4', title: '区長選挙の話（42秒）', caption: '今の行政区の区長は市長が任命する職員ですが、特別区になれば区長も区議会議員も住民の直接選挙で選ばれます。身近なことは身近な選挙で決める、仕組みの変化を紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-kucho.vtt' },
-          { src: 'video-gokai.mp4', title: 'よくある誤解を正す（50秒）', caption: '「住所が消える」「市民税がなくなる」「窓口が遠くなる」――よくある3つの誤解を、協定書案とQ&Aで確認できた事実で、1つずつ短く正していく動画です。新しい「誤解バスター」のカードとあわせてどうぞ。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-gokai.vtt' },
-          { src: 'video-zeikin.mp4', title: '税金の話（48秒）', caption: '個人市民税は特別区の税として身近なサービスへ、法人市民税・固定資産税は府の税として広域の仕事へ。府の税収の約75%は財政調整交付金として特別区に配られる試算も紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-zeikin.vtt' },
-          { src: 'video-agaru.mp4', title: '税金が上がる？への答え（74秒）', caption: '「税金が上がる」という声への答えです。税率は法律と条例で決まるため、制度が変わった当日に自動で上がる仕組みではありません。個人市民税は特別区の税として残り、法人市民税・固定資産税など府の税収の75.1%は特別区財政調整交付金として特別区に配られ、財政調整で特別区どうしの1人当たり税収の差は約2.3倍から約1.1倍に縮まる試算です。将来の税率を決めるのは、選挙で選ばれる区議会です。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-agaru.vtt' },
-          { src: 'video-jusho.mp4', title: '住所って、どう変わるん？（57秒）', caption: '大阪市が特別区になっても、変わるのは住所の「表記」だけ。今の区名も番地もそのまま残り、引っ越しは不要、窓口は今の区役所のまま――当サイトのマスコット「ぐるりん」が解説役で登場します。', poster: 'video-poster-shared-a.jpg', vtt: 'sub-jusho.vtt' }
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-fukushuto.mp4', title: '動画でわかる大阪副首都構想', caption: '音声ナレーションとBGMで、構想のポイントをまとめた紹介動画です。字幕・音声はボタンでオン／オフできます。', poster: 'video-poster.jpg', vtt: 'sub-fukushuto.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kuwari.mp4', title: '4つの特別区を知ろう（25秒）', caption: '淀川・北・中央・天王寺の4特別区の区割りと、地域自治区として残る今の24区について紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kuwari.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-sedai.mp4', title: '世代で見る、大阪副首都構想（30秒）', caption: '子ども・子育て世代、現役・親世代、高齢世代それぞれにとっての良くなるポイントを紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-sedai.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-mirai.mp4', title: '未来の大阪、まち歩き（29秒）', caption: '大阪城、うめきた、夢洲など、副首都・大阪が目指す未来の風景をめぐる紹介動画です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-mirai.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-jisseki.mp4', title: '大阪の実績と、これから（25秒）', caption: '万博をはじめとする大阪の実績と、大阪副首都構想が描くこれからを紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-jisseki.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-nijyu.mp4', title: '二重行政の実例（42秒）', caption: 'WTCとりんくうゲートタワーの高さ競争、淀川左岸線・なにわ筋線の停滞など、府と市が重なっていた仕事の実例を紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-nijyu.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-zaisei.mp4', title: '財政の話（39秒）', caption: '府と市の二重行政を整理し、生まれた力を住民サービスへ回す、財政の考え方を紹介します。税金の行き先と財政調整交付金の仕組みもあわせてどうぞ。', poster: 'video-bousai-poster.jpg', vtt: 'sub-zaisei.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-bousai.mp4', title: '防災と副首都（39秒）', caption: '首都に何かあったときに大阪が代わりを担う副首都の考え方と、広域の防災は府、身近な避難所は特別区という役割分担を紹介します。防災に強い大阪への賛成理由にもつながる動画です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-bousai.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kosodate.mp4', title: '子育て支援の中身（39秒）', caption: '給食の無償化や高校授業料の無償化など、大阪で実施されている子育て支援の中身を紹介します。身近な特別区が担うことで、地域に合った支援を続けていく考え方も紹介します。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kosodate.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-naniwa.mp4', title: 'なにわ筋線とインフラ（41秒）', caption: 'なにわ筋線や森之宮の新しい駅など、府と市が協力して進めるインフラ整備を紹介します。広域の仕事を府がまとめるからこそ進む、まちの成長の実例です。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-naniwa.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kangen.mp4', title: '成長の果実の還元先（41秒）', caption: 'まちの成長で生まれた力を、子育て・福祉・防災などの住民サービスへ還元する考え方を紹介します。マンガ第15話「成長の果実って、なんのこと？」とあわせて見ると分かりやすい内容です。', poster: 'video-bousai-poster.jpg', vtt: 'sub-kangen.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kucho.mp4', title: '区長選挙の話（42秒）', caption: '今の行政区の区長は市長が任命する職員ですが、特別区になれば区長も区議会議員も住民の直接選挙で選ばれます。身近なことは身近な選挙で決める、仕組みの変化を紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-kucho.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gokai.mp4', title: 'よくある誤解を正す（50秒）', caption: '「住所が消える」「市民税がなくなる」「窓口が遠くなる」――よくある3つの誤解を、協定書案とQ&Aで確認できた事実で、1つずつ短く正していく動画です。新しい「誤解バスター」のカードとあわせてどうぞ。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-gokai.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-zeikin.mp4', title: '税金の話（48秒）', caption: '個人市民税は特別区の税として身近なサービスへ、法人市民税・固定資産税は府の税として広域の仕事へ。府の税収の約75%は財政調整交付金として特別区に配られる試算も紹介します。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-zeikin.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-agaru.mp4', title: '税金が上がる？への答え（74秒）', caption: '「税金が上がる」という声への答えです。税率は法律と条例で決まるため、制度が変わった当日に自動で上がる仕組みではありません。個人市民税は特別区の税として残り、法人市民税・固定資産税など府の税収の75.1%は特別区財政調整交付金として特別区に配られ、財政調整で特別区どうしの1人当たり税収の差は約2.3倍から約1.1倍に縮まる試算です。将来の税率を決めるのは、選挙で選ばれる区議会です。', poster: 'video-poster-shared-c.jpg', vtt: 'sub-agaru.vtt' },
+          { src: 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-jusho.mp4', title: '住所って、どう変わるん？（57秒）', caption: '大阪市が特別区になっても、変わるのは住所の「表記」だけ。今の区名も番地もそのまま残り、引っ越しは不要、窓口は今の区役所のまま――当サイトのマスコット「ぐるりん」が解説役で登場します。', poster: 'video-poster-shared-a.jpg', vtt: 'sub-jusho.vtt' }
         ]
       };
 
@@ -885,20 +886,20 @@
          時間帯だけ、同じ位置に渦巻きを重ねて覆い、再生中は回します。
          時間帯は各動画の実測（冒頭・末尾の輪っか画面）に基づきます。 */
       var RING_WINDOWS = {
-        'video-fukushuto.mp4': [[0, 5.5], [41.5, 9999]],
-        'video-kuwari.mp4': [[0, 3.5], [15.5, 9999]],
-        'video-sedai.mp4': [[0, 8.7], [37.5, 9999]],
-        'video-mirai.mp4': [[0, 3.5], [25.5, 9999]],
-        'video-jisseki.mp4': [[0, 21.5], [35.5, 9999]],
-        'video-nijyu.mp4': [[0, 5.2], [35.5, 9999]],
-        'video-zaisei.mp4': [[0, 5.5], [29.5, 9999]],
-        'video-bousai.mp4': [[0, 5.5], [33.5, 9999]],
-        'video-kosodate.mp4': [[0, 5.5], [31.5, 9999]],
-        'video-naniwa.mp4': [[0, 7.5], [35.5, 9999]],
-        'video-kangen.mp4': [[0, 7.5], [35.5, 9999]],
-        'video-kucho.mp4': [[0, 8.4], [33.6, 9999]],
-        'video-gokai.mp4': [[0, 7.9], [41.3, 9999]],
-        'video-zeikin.mp4': [[0, 7.7], [39.5, 9999]]
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-fukushuto.mp4': [[0, 5.5], [41.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kuwari.mp4': [[0, 3.5], [15.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-sedai.mp4': [[0, 8.7], [37.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-mirai.mp4': [[0, 3.5], [25.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-jisseki.mp4': [[0, 21.5], [35.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-nijyu.mp4': [[0, 5.2], [35.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-zaisei.mp4': [[0, 5.5], [29.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-bousai.mp4': [[0, 5.5], [33.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kosodate.mp4': [[0, 5.5], [31.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-naniwa.mp4': [[0, 7.5], [35.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kangen.mp4': [[0, 7.5], [35.5, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kucho.mp4': [[0, 8.4], [33.6, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gokai.mp4': [[0, 7.9], [41.3, 9999]],
+        'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-zeikin.mp4': [[0, 7.7], [39.5, 9999]]
       };
       function wrapVideoWithRing(vid) {
         if (!vid || vid.closest('.vr-wrap')) return null;
@@ -907,7 +908,7 @@
         vid.parentNode.insertBefore(wrap, vid);
         wrap.appendChild(vid);
         var src = (vid.getAttribute('src') || vid.currentSrc || '').split('/').pop();
-        var isFuku = src === 'video-fukushuto.mp4';
+        var isFuku = src === 'https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-fukushuto.mp4';
         var center = document.createElement('span');
         center.className = 'vr-center' + (isFuku ? ' is-fukushuto' : '');
         center.setAttribute('aria-hidden', 'true');
@@ -2331,7 +2332,7 @@ ctx.fill();
         }
 })();
 </script>
-<script src="ward-data.js?v=39540"></script>
+<script src="ward-data.js?v=39550"></script>
 
 <script>
 /* 住所から特別区を調べる（v39.41、Turf.js）：静的対応表が既定表示（RC-26）。
@@ -2433,7 +2434,7 @@ ctx.fill();
     }).catch(function () { /* 静的対応表のまま */ });
 })();
 </script>
-<script src="ward-map-data.js?v=39540"></script>
+<script src="ward-map-data.js?v=39550"></script>
 <script>
 /* インタラクティブ区マップ（バッチ第46弾）：ward-map-data.js の境界＋ ward-data.js の区情報で描く。
    区を選ぶと、既存の区ボタン（#myward）と同じ選択が働き、「あなたの区のまとめ」も切り替わる。 */
@@ -2546,7 +2547,7 @@ ctx.fill();
   }
 })();
 </script>
-<script src="seasonal.js?v=39540"></script>
-<script src="enhance.js?v=39540"></script>
+<script src="seasonal.js?v=39550"></script>
+<script src="enhance.js?v=39550"></script>
 </body>
 </html>
