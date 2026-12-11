@@ -23,6 +23,7 @@
 | cropper.min.js / cropper.min.css | Cropper.js（賛成理由カードの写真の切り抜き、tool で遅延読込） | 1.6.2 | MIT | npm: cropperjs |
 | tabulator.min.js / tabulator.min.css | Tabulator（数字ページの全174行の並び替え・絞り込み表、遅延読込） | 6.7.1 | MIT | npm: tabulator-tables |
 | echarts.min.js | Apache ECharts（数字ページの財政調整サンキー図、遅延読込） | 6.1.0 | Apache-2.0 | npm: echarts |
+| swiper-bundle.min.js / swiper-bundle.min.css | Swiper（副首都新聞の紙面ページ送り横スワイプ、遅延読込） | 14.5.0 | MIT | npm: swiper |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。

@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39390" />
+    <link rel="stylesheet" href="site.css?v=39400" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -1305,6 +1305,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.40：「副首都新聞」の最新号の紙面を、左右にスワイプ（ドラッグ）してページ送りできるようにしました（前のページ／次のページと面番号のボタン、表示中の面のダウンロード、共有、新聞解説動画はこれまで通りです。読み込めない環境では従来の表示のままです）。あわせて用語集（全40語）のふりがなを制作時に生成し直し、財政調整・目的税交付金にも付くようにしました。用語の個別ページでは用語名にふりがなが付きます。</li>
                                                                                                 <li>2026年12月11日 ― v39.39：解説動画134本目「連携協約だけでは、なぜ足りないのですか？ ― 2028年に始めて2031年へつなぐ段取り」を追加しました。動画は全134本になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.36：サイト内検索をPagefindによる全文検索に切り替えました。トップページと横断検索ページの検索窓から、Q&A・判定所・ブログ・用語集・あなたの区・ポッドキャスト文字起こし・各解説ページの本文までまとめて探せて、結果には見つかった前後の文が表示されます。索引は更新のたびに作り直す手順にしました。</li>
                                                                                                 <li>2026年12月11日 ― v39.35：4コマ漫画第243話「『つなぎ』は後退ちゃうの？」を追加しました。マンガ制作にAI Manga Studioを採用し、その型で作った第1話です。4コマ漫画は全243話になりました。</li>
@@ -1453,7 +1454,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.39</p>
+        <p class="version">バージョン v39.40</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2725,8 +2726,8 @@ document.addEventListener('play', function (e) {
   fromHash();
 })();
 </script>
-<script src="seasonal.js?v=39390"></script>
-<script src="enhance.js?v=39390"></script>
+<script src="seasonal.js?v=39400"></script>
+<script src="enhance.js?v=39400"></script>
 <script src="vendor/uPlot.iife.min.js"></script>
 <script>
 (function () {
