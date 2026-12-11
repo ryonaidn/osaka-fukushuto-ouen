@@ -717,6 +717,7 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.57：チラシ作成のQRコードが表示されない不具合を直し、QRコード生成をサイト内の部品に切り替えました（外部CDNへの接続がなくなります）。あわせて、ブログ・動画・ポッドキャストの一覧を絞り込んだときに項目がなめらかに並び替わる動きを付けました（動きを減らす設定の端末では動きません。読み込めない環境では従来の表示のままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.56：副首都新聞第1号・第2号を、新しい組版部品とフォントで作り直しました。内容・見出し・数字はそのままで、見た目だけ新しくなっています。</li>
 <li>2026年12月11日 ― v39.55：動画ファイルの置き場所を専用の保管庫へ移しました。見た目・内容・並びは変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.54：サイトの容量をさらに圧縮しました（ブログ音声の再圧縮）。内容と音量は変わりません。</li>
@@ -882,7 +883,7 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.56</p>
+        <p class="version">バージョン v39.57</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2390,17 +2391,34 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
         function applyGroup() {
           var filtering = !!(FILTER.genre || FILTER.q);
           var shown = 0;
+          /* v39.57：出し分けは表示の切り替えではなく、ボタンとパネルの組を
+             一覧から外す／戻す方式にしました（AutoAnimate の並び替え
+             アニメーションが効くため）。外れた組は items に保持され、
+             条件を戻せば元の順序で戻ります。隠れる項目のパネルを閉じる
+             従来の動き（再生停止）はそのままです。 */
+          var visItems = [];
           items.forEach(function (it, i) {
             var vis = matchFilter(i) && (filtering || groupOf(i) === activeGroup);
-            it.btn.style.display = vis ? '' : 'none';
+            it.btn.style.display = '';
+            it.panel.style.display = '';
             if (!vis) {
               if (!it.panel.hidden) setOpen(i, false);
-              it.panel.style.display = 'none';
+              if (it.btn.parentNode === tabsWrap) tabsWrap.removeChild(it.btn);
+              if (it.panel.parentNode === tabsWrap) tabsWrap.removeChild(it.panel);
             } else {
-              it.panel.style.display = '';
+              visItems.push(it);
               shown++;
             }
           });
+          for (var vi = visItems.length - 1; vi >= 0; vi--) {
+            var anchor = vi + 1 < visItems.length ? visItems[vi + 1].btn : null;
+            if (visItems[vi].panel.parentNode !== tabsWrap || visItems[vi].panel.nextSibling !== anchor) {
+              tabsWrap.insertBefore(visItems[vi].panel, anchor);
+            }
+            if (visItems[vi].btn.parentNode !== tabsWrap || visItems[vi].btn.nextSibling !== visItems[vi].panel) {
+              tabsWrap.insertBefore(visItems[vi].btn, visItems[vi].panel);
+            }
+          }
           if (groupBar) {
             groupBar.style.display = filtering ? 'none' : '';
             Array.prototype.forEach.call(groupBar.children, function (gb, g) {
@@ -2420,6 +2438,23 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
           var g = groupOf(i);
           if (g !== activeGroup) { activeGroup = g; applyGroup(); }
         }
+        /* v39.57：#video-N の着地用。表示範囲外の項目は一覧から外れている
+           ため、グループを合わせてから開く入口を公開します。 */
+        window.__openVideoItem = function (i) {
+          if (!items[i]) return null;
+          FILTER.genre = ''; FILTER.q = '';
+          var vs = document.getElementById('video-search');
+          if (vs) vs.value = '';
+          var chips = document.querySelectorAll('#video-genre-chips .checker-chip');
+          Array.prototype.forEach.call(chips, function (c, ci) {
+            c.classList.toggle('is-active', ci === 0);
+            c.setAttribute('aria-pressed', ci === 0 ? 'true' : 'false');
+          });
+          activeGroup = groupOf(i);
+          applyGroup();
+          items[i].btn.click();
+          return items[i].btn;
+        };
         if (items.length > GROUP_SIZE) {
           groupBar = document.createElement('div');
           groupBar.className = 'media-group-tabs';
@@ -2686,6 +2721,12 @@ head.appendChild(wrap);
         var isItem = /^(gif|video|family)-\d+$/.test(h) || /^manga-ep\d+$/.test(h);
         var isTool = /^tool(-|$)/.test(h);
         if (!isItem && !isTool) return;
+        var vm = h.match(/^video-(\d+)$/);
+        if (vm && typeof window.__openVideoItem === 'function') {
+          var vbtn = window.__openVideoItem(parseInt(vm[1], 10) - 1);
+          if (vbtn) setTimeout(function () { vbtn.scrollIntoView({ block: 'start' }); }, 120);
+          return;
+        }
         var el = document.getElementById(h);
         if (!el) return;
         var sec = el.closest ? el.closest('section') : null;
@@ -3196,12 +3237,36 @@ document.addEventListener('play', function (e) {
   function applyFilter() {
     var shown = 0;
     var secShown = {};
+    /* v39.57：出し分けは項目を日付グループから外す／戻す方式にしました
+       （AutoAnimate の並び替えアニメーションが効くため）。再生中の回だけは
+       外すと音が止まるため、従来どおり表示だけ隠して残します。 */
+    var hitsBySec = {};
     rendered.forEach(function (r) {
       var hit = (!pFilter.slot || r.ep.slot === pFilter.slot) &&
         (!pFilter.genre || r.ep.genre === pFilter.genre) &&
         (!pFilter.q || r.el.textContent.toLowerCase().indexOf(pFilter.q) !== -1);
-      r.el.style.display = hit ? '' : 'none';
-      if (hit) { shown++; secShown[r.secIdx] = true; }
+      if (hit) {
+        r.el.style.display = '';
+        shown++; secShown[r.secIdx] = true;
+        (hitsBySec[r.secIdx] = hitsBySec[r.secIdx] || []).push(r.el);
+      } else {
+        var au = r.el.querySelector('audio');
+        if (au && !au.paused && !au.ended) {
+          r.el.style.display = 'none';
+        } else if (r.el.parentNode) {
+          r.el.parentNode.removeChild(r.el);
+        }
+      }
+    });
+    Object.keys(hitsBySec).forEach(function (k) {
+      var sec = sections[+k];
+      var hits = hitsBySec[k];
+      for (var hi = hits.length - 1; hi >= 0; hi--) {
+        var anchor = hi + 1 < hits.length ? hits[hi + 1] : null;
+        if (hits[hi].parentNode !== sec || hits[hi].nextSibling !== anchor) {
+          sec.insertBefore(hits[hi], anchor);
+        }
+      }
     });
     sections.forEach(function (sec, i) {
       sec.style.display = secShown[i] ? '' : 'none';
@@ -3730,7 +3795,7 @@ document.addEventListener('play', function (e) {
       })();
     </script>
 <script src="seasonal.js?v=39550"></script>
-<script src="enhance.js?v=39550"></script>
+<script src="enhance.js?v=39570"></script>
 
   <script>
     /* ld-auto: VideoObject一覧を MEDIA.video から自動生成 */

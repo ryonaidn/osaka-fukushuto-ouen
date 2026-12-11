@@ -47,6 +47,9 @@
        data-theme 属性で行い（未設定時は端末の prefers-color-scheme に
        追随）、ここでは表示の反映とクリック時の切替・保存
        （localStorage の fukushuto.theme）だけを担う。
+   26) AutoAnimate: ブログ・動画・ポッドキャスト一覧の絞り込み並び替え
+       アニメーション（v39.57、対象ページ限定・遅延読込。動きを減らす
+       設定では読み込まない。MIT）
    どれも自前ホストのライブラリだけを使い、外部へデータは送らない。
    動的に描画される内容（ブログ記事など）には適用されない。 */
 (function () {
@@ -2615,3 +2618,58 @@ prefers-reduced-motion に連動させる（サイト独自トグルは作らな
   } else { init(); }
 })();
 
+
+/* ============ v39.57 拡張（AutoAnimate 0.11.0：絞り込み並び替えアニメーション） ============
+   ブログ（#blog-articles）・動画（#video-tabs）・ポッドキャスト
+   （#podcast-list 内の日付グループ）の一覧を絞り込んだとき、項目の
+   出入りと並び替えをなめらかに動かします。各一覧の出し分けは
+   「項目を外す／戻す」方式に変更済みで、AutoAnimate はその
+   子要素の出入りを観測してアニメーションします。
+   対象一覧があるページでだけ遅延読込し、動きを減らす設定
+   （prefers-reduced-motion）の端末では読み込み自体をしません。
+   ライブラリが読めない環境では従来どおり一覧がそのまま表示されます
+   （静的フォールバック、RC-26）。外部へデータは送りません。 */
+(function () {
+  'use strict';
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var blogList = document.getElementById('blog-articles');
+  var videoTabs = document.getElementById('video-tabs');
+  var podcastList = document.getElementById('podcast-list');
+  if (!blogList && !videoTabs && !podcastList) return;
+
+  function attach(autoAnimate, el) {
+    if (!el || el.dataset.aaAttached) return;
+    el.dataset.aaAttached = '1';
+    try { autoAnimate(el, { duration: 250, easing: 'ease-in-out' }); } catch (e) {}
+  }
+
+  import(base + 'vendor/auto-animate.min.js').then(function (mod) {
+    var autoAnimate = mod.autoAnimate || mod.default;
+    if (typeof autoAnimate !== 'function') return;
+    attach(autoAnimate, blogList);
+    attach(autoAnimate, videoTabs);
+    if (podcastList) {
+      var attachGroups = function () {
+        podcastList.querySelectorAll('.podcast-group').forEach(function (g) {
+          attach(autoAnimate, g);
+        });
+      };
+      attachGroups();
+      /* ポッドキャスト一覧はデータ読込後に描画されるため、グループが
+         現れるまで見張って付けます（付いたら見張りを止めます）。 */
+      if (!podcastList.querySelector('.podcast-group') && window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          if (podcastList.querySelector('.podcast-group')) {
+            attachGroups();
+            mo.disconnect();
+          }
+        });
+        mo.observe(podcastList, { childList: true });
+        setTimeout(function () { mo.disconnect(); }, 30000);
+      }
+    }
+  }).catch(function () { /* 読めなければ従来表示のまま */ });
+})();

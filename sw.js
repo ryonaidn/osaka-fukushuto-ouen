@@ -13,7 +13,7 @@
    - 新しいSWは自動で有効化せず待機させる。ページ側の通知バナーで利用者が
      「更新する」を押したときだけ、メッセージ（SKIP_WAITING）で有効化する。
    - オフラインで未キャッシュのページを開いたら offline.html を出す。 */
-var CACHE = 'fukushuto-pwa-v39.51';
+var CACHE = 'fukushuto-pwa-v39.57';
 
 /* プリキャッシュ対象（すべて実在ファイルのみ。HTMLはオフライン時のフォールバック用） */
 var PRECACHE_URLS = [
@@ -22,7 +22,7 @@ var PRECACHE_URLS = [
   './offline.html',
   './manifest.webmanifest',
   './assets/site.css?v=39550',
-  './assets/enhance.js?v=39550',
+  './assets/enhance.js?v=39570',
   './assets/seasonal.js?v=39550',
   './assets/favicon-192.png',
   './assets/icon-512.png',

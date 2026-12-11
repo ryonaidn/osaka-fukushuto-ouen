@@ -34,3 +34,5 @@ BudouX の npm パッケージには LICENSE ファイルが同梱されてい�
 各ライブラリは改変せず、そのまま読み込んで使う。
 | dexie.min.js | Dexie.js（既読・お気に入りの端末内保存。IndexedDBのみ、Dexie Cloud不使用、対象ページで遅延読込） | 4.4.7 | Apache-2.0 | npm: dexie |
 | focus-trap.umd.min.js / tabbable.umd.min.js | focus-trap（検索オーバーレイのフォーカス閉じ込め、開くときに遅延読込） | 8.2.6 / 6.5.3 | MIT | npm: focus-trap, tabbable |
+| qrcode.js | qrcode-generator（チラシ作成のQRコード生成、tool／tool-flyer で読込） | 2.0.4 | MIT | npm: qrcode-generator |
+| auto-animate.min.js | AutoAnimate（ブログ・動画・ポッドキャスト一覧の絞り込み並び替えアニメーション、enhance.js で遅延読込） | 0.11.0 | MIT | npm: @formkit/auto-animate |

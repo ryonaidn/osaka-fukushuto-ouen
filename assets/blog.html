@@ -283,6 +283,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.57：チラシ作成のQRコードが表示されない不具合を直し、QRコード生成をサイト内の部品に切り替えました（外部CDNへの接続がなくなります）。あわせて、ブログ・動画・ポッドキャストの一覧を絞り込んだときに項目がなめらかに並び替わる動きを付けました（動きを減らす設定の端末では動きません。読み込めない環境では従来の表示のままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.56：副首都新聞第1号・第2号を、新しい組版部品とフォントで作り直しました。内容・見出し・数字はそのままで、見た目だけ新しくなっています。</li>
 <li>2026年12月11日 ― v39.55：動画ファイルの置き場所を専用の保管庫へ移しました。見た目・内容・並びは変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.54：サイトの容量をさらに圧縮しました（ブログ音声の再圧縮）。内容と音量は変わりません。</li>
@@ -448,7 +449,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.56</p>
+        <p class="version">バージョン v39.57</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -811,18 +812,33 @@
       if (a.genre) tagCount[a.genre] = (tagCount[a.genre] || 0) + 1;
     });
     var genres = ['暮らし', '他都市比較', 'お金の流れ', '未来', '検証'].filter(function (g) { return tagCount[g]; });
+    var allItems = null;
     function apply() {
       var q = input.value.trim();
       if ((q || genre) && blogEnsureAll) blogEnsureAll();
-      var items = listEl.querySelectorAll('.blog-item');
-      var shown = 0;
+      /* v39.57：絞り込みは表示の切り替えではなく、項目を一覧から外す／戻す
+         方式にしました（AutoAnimate の並び替えアニメーションが効くため）。
+         外した項目は allItems に保持し、条件を戻せば元の順序で戻ります。
+         ライブラリが読めない環境でも一覧の出し分け自体は同じに動きます。 */
+      if ((q || genre) && !allItems) {
+        allItems = Array.prototype.slice.call(listEl.querySelectorAll('.blog-item'));
+      }
+      var items = allItems || Array.prototype.slice.call(listEl.querySelectorAll('.blog-item'));
+      var hits = [];
       items.forEach(function (item) {
         var hitG = !genre || genreOf[item.id] === genre;
         var hitQ = !q || item.textContent.indexOf(q) !== -1;
-        var hit = hitG && hitQ;
-        item.style.display = hit ? '' : 'none';
-        if (hit) shown++;
+        item.style.display = '';
+        if (hitG && hitQ) hits.push(item);
+        else if (item.parentNode === listEl) listEl.removeChild(item);
       });
+      var shown = hits.length;
+      for (var hi = hits.length - 1; hi >= 0; hi--) {
+        var anchor = hi + 1 < hits.length ? hits[hi + 1] : listEl.querySelector('.blog-more-wrap');
+        if (hits[hi].parentNode !== listEl || hits[hi].nextSibling !== anchor) {
+          listEl.insertBefore(hits[hi], anchor);
+        }
+      }
       if (empty) empty.hidden = shown !== 0;
       if (emptyWord) emptyWord.textContent = q || genre;
       if (count) {
@@ -1075,7 +1091,7 @@
 })();
 </script>
 <script src="seasonal.js?v=39550"></script>
-<script src="enhance.js?v=39550"></script>
+<script src="enhance.js?v=39570"></script>
 
   <script>
     /* ld-auto: BlogPosting一覧を BLOG_ARTICLES の読み込み後に自動生成 */
