@@ -1,5 +1,7 @@
 /* 大阪副首都構想 応援サイト（非公式）サービスワーカー
    v30.10で導入、v32.4で強化（プリキャッシュ／更新通知／オフラインページ）。
+   v39.47でプリキャッシュの版数（?v=）を現行へ是正し、副首都新聞ページを追加。
+   キャッシュ名を版数ごとに変えることで、旧キャッシュは activate 時に全て消える。
    方針：日々更新されるサイトなので、HTMLはネットワーク優先（オンライン時は常に最新、
    オフライン時のみキャッシュを出す）。画像・CSS・JSなどの静的ファイルは
    キャッシュ優先＋裏側で更新（stale-while-revalidate）。?v= の版数管理とは衝突しない
@@ -11,7 +13,7 @@
    - 新しいSWは自動で有効化せず待機させる。ページ側の通知バナーで利用者が
      「更新する」を押したときだけ、メッセージ（SKIP_WAITING）で有効化する。
    - オフラインで未キャッシュのページを開いたら offline.html を出す。 */
-var CACHE = 'fukushuto-pwa-v37.7';
+var CACHE = 'fukushuto-pwa-v39.47';
 
 /* プリキャッシュ対象（すべて実在ファイルのみ。HTMLはオフライン時のフォールバック用） */
 var PRECACHE_URLS = [
@@ -19,9 +21,9 @@ var PRECACHE_URLS = [
   './index.html',
   './offline.html',
   './manifest.webmanifest',
-  './assets/site.css?v=3770',
-  './assets/enhance.js?v=3770',
-  './assets/seasonal.js?v=3770',
+  './assets/site.css?v=39470',
+  './assets/enhance.js?v=39470',
+  './assets/seasonal.js?v=39470',
   './assets/favicon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
@@ -41,7 +43,8 @@ var PRECACHE_URLS = [
   './assets/tool.html',
   './assets/contents.html',
   './assets/guide.html',
-  './assets/news.html'
+  './assets/news.html',
+  './assets/shimbun.html'
 ];
 
 self.addEventListener('install', function (event) {

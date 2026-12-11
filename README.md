@@ -15,3 +15,15 @@ cd ~/workspace/fukushuto-deploy && python3 build_pagefind.py
 ```
 
 ブログ・Q&A・判定所・用語集・区・ポッドキャスト文字起こし・静的ページ本文を索引化する（2026-12-11 v39.36 組み込み）。
+
+## 圧縮とpush前チェック（v39.47〜）
+
+デプロイ同期 → `apply_pages_extras.py` → `build_pagefind.py` の後、commit 前に:
+
+```bash
+node tools/minify-assets.cjs   # site.css（Lightning CSS）/ enhance.js・seasonal.js（esbuild）を圧縮
+bash tools/prepush-check.sh    # gitleaks（変更ファイルのみ・redact）＋構文＋プリキャッシュ実在
+```
+
+圧縮はデプロイ側コピーだけにかかり、ソース側は読みやすいまま。同期のたびに
+未圧縮へ戻るため毎回実行する（忘れても表示は壊れない）。

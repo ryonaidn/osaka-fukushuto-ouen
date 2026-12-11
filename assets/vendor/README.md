@@ -32,3 +32,5 @@
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。
 各ライブラリは改変せず、そのまま読み込んで使う。
+| dexie.min.js | Dexie.js（既読・お気に入りの端末内保存。IndexedDBのみ、Dexie Cloud不使用、対象ページで遅延読込） | 4.4.7 | Apache-2.0 | npm: dexie |
+| focus-trap.umd.min.js / tabbable.umd.min.js | focus-trap（検索オーバーレイのフォーカス閉じ込め、開くときに遅延読込） | 8.2.6 / 6.5.3 | MIT | npm: focus-trap, tabbable |

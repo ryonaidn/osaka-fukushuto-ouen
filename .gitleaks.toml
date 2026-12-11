@@ -1,0 +1,12 @@
+# gitleaks 設定（v39.47）。既定ルール＋誤検出1件のallowlistのみ。
+title = "osaka-fukushuto-ouen"
+
+[extend]
+useDefault = true
+
+# localStorage のキー名（例: fukushuto-favorites.v1）を generic-api-key が
+# 誤検出するため、その形の文字列だけを除外する。実キー・トークンは対象外のまま。
+[[allowlists]]
+description = "localStorage key names"
+regexTarget = "line"
+regexes = ['''fukushuto-[a-z]+\.v1''']
