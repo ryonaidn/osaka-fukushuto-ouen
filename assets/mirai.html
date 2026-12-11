@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39500" />
+    <link rel="stylesheet" href="site.css?v=39510" />
       <style>
 .mr-notice { border: 3px solid #d9930d; background: #fdf6e0; border-radius: 14px; padding: 16px 18px; margin: 16px 0; line-height: 1.85; }
 .mr-notice strong { font-size: 1.15em; }
@@ -1277,6 +1277,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.51：サイトの公開処理を静的ファイルそのままの配信に切り替えました（.nojekyll）。更新が反映されるまでの待ち時間が短くなります。見た目と内容は変わりません。</li>
                                                                                                 <li>2026年12月11日 ― v39.50：ヘッダーの「新聞」アイコン（副首都新聞の別サイトへのリンク）を、全ページのHTMLに直接埋め込む形に直しました。古い表示が残っている端末でも、ページを開き直せば出ます。</li>
                                                                                                 <li>2026年12月11日 ― v39.49：ブログ第201回「住民投票中止を求める署名1万953筆が提出されました ― 意味と規模を整理します」を追加しました。2026年12月9日に大阪府・大阪市へ提出された署名について、署名活動への敬意を前提に、署名者の居住地内訳が公表されていないこと、要請署名には住民投票を止める法的効力がないこと（両議会が承認すれば大都市法第7条で住民投票は必須）、有権者2,269,295人（2026年9月1日現在）と比べた規模感をグラフ付きで整理しました。</li>
                                                                                                 <li>2026年12月11日 ― v39.48：ヘッダーのSNSアイコン（X・TikTok・note・LINE）の並びに、副首都新聞の別サイトへのリンクを新聞アイコンで追加しました。押すと別タブで開きます。</li>
@@ -1436,7 +1437,7 @@ html.o31-anim .o31-scene.is-active { opacity: 1; transform: none; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.50</p>
+        <p class="version">バージョン v39.51</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2714,7 +2715,7 @@ document.addEventListener('play', function (e) {
   }
 })();
 </script>
-<script src="seasonal.js?v=39500"></script>
-<script src="enhance.js?v=39500"></script>
+<script src="seasonal.js?v=39510"></script>
+<script src="enhance.js?v=39510"></script>
 </body>
 </html>
