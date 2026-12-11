@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -317,6 +317,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-06-3.mp3" length="3411773" type="audio/mpeg"/>
       <itunes:duration>9:29</itunes:duration>
       <itunes:episode>27</itunes:episode>
+    </item>
+    <item>
+      <title>「大阪特別市構想」は対案になるの？ — 12月5日、国民民主党が提示した新しい選択肢</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=28</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=28</guid>
+      <pubDate>Thu, 10 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分57秒。昼に聴くのがおすすめです。
+ミューとハルが、12月5日に国民民主党が提示した「大阪特別市構想」が都構想の対案になるのか、制度が今の法律にないこと、独立は分離であって役割分担の整理ではないこと、府の姿が見えないこと、副首都の指定ルートに入っていないことの4つの点から確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-11.mp3" length="9560909" type="audio/mpeg"/>
+      <itunes:duration>9:57</itunes:duration>
+      <itunes:episode>28</itunes:episode>
+    </item>
+    <item>
+      <title>地域未来戦略は副首都の「代わり」になるの？ — 国の文書で確かめる</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=29</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=29</guid>
+      <pubDate>Thu, 10 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分14秒。昼に聴くのがおすすめです。
+ミューとハルが、2026年11月27日の政府の基本的考え方に「地域未来戦略や防災、減災、国土強靭化の推進、国家戦略特区などの施策も含め、必要な施策を総合的かつ一体的に講ずる」と書かれていることを確かめ、地域未来戦略は副首都の代わりではなく一緒に使う施策だと整理します。空飛ぶクルマの計画や、副首都の2つの機能まで、国の文書で確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-11-2.mp3" length="8875469" type="audio/mpeg"/>
+      <itunes:duration>9:15</itunes:duration>
+      <itunes:episode>29</itunes:episode>
+    </item>
+    <item>
+      <title>特別区にしたら財政はどうなる？ — 財政シミュレーションを読み解く</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=30</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=30</guid>
+      <pubDate>Thu, 10 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分18秒。昼に聴くのがおすすめです。
+ミューとハルが、11月17日の法定協議会で示された財政シミュレーションを読み解きます。特別区を設置した場合の10年間すべて黒字という試算と、大阪市が存続した場合の後半の赤字、成長率の前提の違い、再試算を求める声まで、数字の読み方を丁寧に確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-11-3.mp3" length="8942285" type="audio/mpeg"/>
+      <itunes:duration>9:19</itunes:duration>
+      <itunes:episode>30</itunes:episode>
     </item>
   </channel>
 </rss>
