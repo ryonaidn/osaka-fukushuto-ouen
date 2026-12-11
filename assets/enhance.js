@@ -242,7 +242,12 @@
         bundlePath: rootBase + 'pagefind/',
         showImages: false,
         showSubResults: true,
-        resetStyles: false
+        resetStyles: false,
+        /* 日本語複合語（区役所など）を分かち書きの区切りをまたいで当てる */
+        processTerm: function (term) {
+          term = (term || '').trim();
+          return (!term || /[\s　"]/.test(term)) ? term : '"' + term + '"';
+        }
       });
     }
     var input = overlay.querySelector('.pagefind-ui__search-input');

@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=39350" />
+    <link rel="stylesheet" href="assets/site.css?v=39360" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -212,7 +212,7 @@
         
         <div class="fv-search">
         <div class="xs-box top-search-box">
-          <label for="top-search-input">サイト内を検索（Q&amp;A・判定所・ブログ・用語集）</label>
+          <label for="top-search-input">サイト内を検索（本文までまとめて探せます）</label>
           <input type="search" id="top-search-input" class="xs-input top-search-input" placeholder="例：区役所、水道、保険料、住民投票…" autocomplete="off" />
           <p class="top-search-count" id="top-search-count" aria-live="polite"></p>
           <div class="top-search-results" id="top-search-results"></div>
@@ -221,61 +221,7 @@
         </div>
       </div>
     </div>
-<script>
-      (function () {
-        var input = document.getElementById('top-search-input');
-        var results = document.getElementById('top-search-results');
-        var count = document.getElementById('top-search-count');
-        if (!input || !results) return;
-        var data = null, loading = false;
-        var KIND_LABEL = { qa: 'Q&A', claim: '判定所', blog: 'ブログ', term: '用語集', ward: 'あなたの区' };
-        function norm(s) { return (s || '').toLowerCase().replace(/[\s　]/g, ''); }
-        function load(cb) {
-          if (data) { cb(); return; }
-          if (loading) return;
-          loading = true;
-          var s = document.createElement('script');
-          s.src = 'assets/search-index-full.js?v=39350';
-          s.onload = function () { data = window.SEARCH_INDEX_FULL || []; cb(); };
-          s.onerror = function () { count.textContent = '検索データを読み込めませんでした。'; };
-          document.head.appendChild(s);
-        }
-        function run() {
-          var q = norm(input.value);
-          results.innerHTML = '';
-          if (!q) { count.textContent = ''; return; }
-          if (!data) { load(run); count.textContent = '検索データを読み込んでいます…'; return; }
-          var hits = [];
-          data.forEach(function (e) {
-            var tt = norm(e.t), ss = norm(e.s), score = -1;
-            if (tt.indexOf(q) >= 0) score = 2; else if (ss.indexOf(q) >= 0) score = 1;
-            if (score >= 0) hits.push({ e: e, score: score });
-          });
-          hits.sort(function (a, b) { return b.score - a.score; });
-          var shown = hits.slice(0, 8);
-          count.textContent = '「' + input.value.trim() + '」の結果：' + hits.length + '件' + (hits.length > shown.length ? '（上位' + shown.length + '件を表示）' : '');
-          if (!shown.length) { count.textContent += ' ― 別の言葉で探してみてください。'; return; }
-          shown.forEach(function (h) {
-            var a = document.createElement('a');
-            a.className = 'xs-card top-search-card';
-            a.href = 'assets/' + h.e.h;
-            var b = document.createElement('span');
-            b.className = 'xs-badge ' + h.e.k;
-            b.textContent = KIND_LABEL[h.e.k] || '';
-            var st = document.createElement('strong');
-            st.textContent = h.e.t;
-            var sn = document.createElement('span');
-            sn.className = 'xs-snip';
-            sn.textContent = h.e.s;
-            a.appendChild(b); a.appendChild(st); a.appendChild(sn);
-            results.appendChild(a);
-          });
-        }
-        var timer = null;
-        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-        input.addEventListener('focus', function () { if (!data) load(function () {}); });
-      })();
-    </script>
+<script src="assets/pagefind-search.js?v=39360" defer></script>
 
     <!-- 目的別の入り口（v32.3新設）：ファーストビューの3入口が「まず何から始めるか」の最初の導線なのに対し、こちらは関心ごとの深掘り導線。リンク先はすべて既存ページ・既存アンカー -->
     <style>
@@ -649,12 +595,12 @@
           <div class="today-col">
             <h3>新着コンテンツ</h3>
             <!-- TODAY-NEW-START -->
+<li><a href="assets/search.html">サイト内検索を全文検索に切り替え（本文まで探せます）</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#manga-ep243">4コマ漫画 第243話「『つなぎ』は後退ちゃうの？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#manga-ep242">4コマ漫画 第242話「申請は2027年6〜9月、特別区は間に合わへんの？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/manga.html#longmanga-ep36">長編マンガ 第36話「特別区になったら、なにが変わるん？」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/video.html#video-133">動画133本目「市民が失うものは何ですか？ ― ひとつずつ確かめてみました」</a><span class="today-badge">NEW</span></li>
 <li><a href="assets/shimbun.html">副首都新聞 第2号「「つなぎ連携協約」は後退ではない」を発行、新聞タブを新設（毎日発行・画像とPDFとも無料で拡散歓迎）</a><span class="today-badge">NEW</span></li>
-<li><a href="assets/blog.html#blog-200">ブログ第200回「「つなぎ連携協約」は後退なのか？ ― 2028年に始めて2031年へつなぐ段取り」</a><span class="today-badge">NEW</span></li>
 <!-- TODAY-NEW-END -->
             <p class="today-more"><a href="assets/manga.html">4コマ漫画 →</a>　<a href="assets/video.html">動画 →</a>　<a href="assets/blog.html">ブログ →</a>　<a href="assets/guide.html#contents">全体目次 →</a></p>
           </div>
@@ -714,7 +660,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=39350"></script>
+<script src="assets/daily-quiz-data.js?v=39360"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -1223,6 +1169,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.36：サイト内検索をPagefindによる全文検索に切り替えました。トップページと横断検索ページの検索窓から、Q&A・判定所・ブログ・用語集・あなたの区・ポッドキャスト文字起こし・各解説ページの本文までまとめて探せて、結果には見つかった前後の文が表示されます。索引は更新のたびに作り直す手順にしました。</li>
                                                                                                 <li>2026年12月11日 ― v39.35：4コマ漫画第243話「『つなぎ』は後退ちゃうの？」を追加しました。マンガ制作にAI Manga Studioを採用し、その型で作った第1話です。4コマ漫画は全243話になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.34：ポッドキャスト第22回「「大阪」という名前は消えるの？ — 住所・町名・区名はどうなる？」・第23回「税金は上がるの？ — 住民税・固定資産税と市の借金」・第24回「成長の果実って、結局なに？ — 還元策アンケートと暮らしへの返し方」を追加しました（全24回）。</li>
                                                                                                 <li>2026年12月11日 ― v39.33：報道欄に日本経済新聞（12月9日）『大阪市議会、選管委員の解職求める陳情不採択 「元維新が複数」問題視』を追加しました。記者会見まとめに12月10日の横山市長定例会見（連携協約でつなぐ間の考え方・住民投票の認識・署名への受け止めなど）と吉村知事囲み会見（都構想・副首都構想に関する発言はありませんでした）を追加しました（全16件）。大阪ニュースに『カナダグース 心斎橋フラッグシップストア』12月11日オープンと『えびそば緋織』大阪・福島に12月11日グランドオープンの2件を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。トップページ「今日の大阪」の記者会見まとめを最新2件に差し替えました。</li>
@@ -1375,7 +1322,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.35</p>
+        <p class="version">バージョン v39.36</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2669,7 +2616,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=39350"></script>
-<script src="assets/enhance.js?v=39350"></script>
+<script src="assets/seasonal.js?v=39360"></script>
+<script src="assets/enhance.js?v=39360"></script>
 </body>
 </html>
