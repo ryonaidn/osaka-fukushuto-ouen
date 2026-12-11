@@ -717,6 +717,7 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月12日 ― v39.63：マンガ本編（4コマ・長編・休憩室マンガ全295枚）を別サイトの画像保管庫へ移しました。内容・順序・説明はそのままで、本体サイトの容量を約187MB減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月12日 ― v39.62：副首都新聞の紙面画像とPDFを、別サイト【副首都新聞】のものを直接参照する形に切り替えました。内容・号数・見出しはそのままで、本体サイトの容量を減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月11日 ― v39.61：音声ファイル（ブログ読み上げ・ポッドキャスト・ラジオなど全362本）を別サイトの音声保管庫へ移しました。内容・順序・説明はそのままで、本体サイトの容量を約488MB減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月11日 ― v39.60：構想ページに「制度の関係図」を追加しました。国・大阪府・大阪市・4つの特別区・法定協議会・府議会と市会・住民投票・連携協約などが、どの順番で決めてどうつながるかを図で示し、「特別区ルート」「連携協約ルート」の強調と、項目タップでの説明表示ができます。同じ内容は「関係の一覧」でも文字で読め、図が読み込めない環境では一覧のままです。</li>
@@ -887,7 +888,7 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.62</p>
+        <p class="version">バージョン v39.63</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1770,258 +1771,258 @@ html[data-theme="dark"] .mm-q { background: #232a1e; border-color: #41543f; }
 
       /* ========= マンガ庫 =========
          話を追加するときは、この一覧に1件足すだけで、タブと表示が自動で増えます。
-         例） { no: '第3話', title: '…', date: '2026年…', src: 'manga-ep3.jpg', width: …, height: …, alt: '…', caption: '…' }
+         例） { no: '第3話', title: '…', date: '2026年…', src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep3.jpg', width: …, height: …, alt: '…', caption: '…' }
       */
       var MANGA_EPISODES = [
         {
           no: '第1話', title: '都構想って何なん？', date: '2026年11月29日',
-          src: 'manga-ep1.jpg', width: 1062, height: 2397,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep1.jpg', width: 1062, height: 2397,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第1話「都構想って何なん？」。大阪市を4つの特別区に作り替える都構想を、二重行政の整理から住民投票まで紹介する',
           caption: '「大阪市がなくなるってほんま？」――都構想の基本を、あかりとしおりがやさしく紹介します。'
         },
         {
           no: '第2話', title: '副首都って何なん？', date: '2026年11月29日',
-          src: 'manga-ep2.jpg', width: 1188, height: 2107,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep2.jpg', width: 1188, height: 2107,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第2話「副首都って何なん？」。首都に何かあったとき代わりを担える街としての副首都と、24の行政区が4つの特別区にまとまる話を紹介する',
           caption: '「そもそも副首都って何なん？」――東京だけに頼らないための、もう一つの中心の話です。'
         },
         {
           no: '第3話', title: '住民投票って何なん？', date: '2026年11月29日',
-          src: 'manga-ep3.jpg', width: 1017, height: 2386,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep3.jpg', width: 1017, height: 2386,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第3話「住民投票って何なん？」。大阪市民が対象で2027年4月11日（予定）に賛否を決めること、可決されれば2031年1月に特別区がスタートすること、過去2回の投票が僅差で否決だったことを紹介する',
           caption: '「住民投票って、誰が投票できるん？」――投票の仕組みと、これまでの2回の投票について紹介します。'
         },
         {
           no: '第4話', title: '暮らしはどう変わる？', date: '2026年11月29日',
-          src: 'manga-ep4.jpg', width: 1029, height: 2398,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep4.jpg', width: 1029, height: 2398,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第4話「暮らしはどう変わる？」。今の24区が地域自治区として残り窓口がそのまま使えること、特別区の区長を選挙で選ぶこと、広域は府・身近なことは特別区という役割分担を紹介する',
           caption: '「特別区になったら区役所は遠くなるん？」――窓口は今のまま、という安心の話です。'
         },
         {
           no: '第5話', title: 'もしもの時、どうなるん？', date: '2026年11月29日',
-          src: 'manga-ep5.jpg', width: 1063, height: 2388,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep5.jpg', width: 1063, height: 2388,
           alt: '道頓堀あかりと中之島しおり、祖母フミと祖父清の4コマ漫画 第5話「もしもの時、どうなるん？」。消防など広域の仕事は府がまとめ、避難所の運営は身近な特別区が担うこと、首都に何かあったとき大阪が代わりを担う副首都の役目を紹介する',
           caption: '「もし地震が来たら、どうなるん？」――祖父母と一緒に考える、防災の話です。'
         },
         {
           no: '第6話', title: '子育て支援って、どんなん？', date: '2026年11月29日',
-          src: 'manga-ep6.jpg', width: 900, height: 2274,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep6.jpg', width: 900, height: 2274,
           alt: '食卓で母・由美があかりに給食費の無償化を伝え、家計簿を見ながら高校の授業料支援を説明する4コマ。しおりが「成長した分を暮らしに返すのが還元」と解説し、3人の笑顔で締めくくられます。',
           caption: '給食費の無償化や高校の授業料支援など、大阪の子育て支援と「成長の果実を暮らしに還元する」考え方を、母・由美と一緒に紹介します。'
         },
         {
           no: '第7話', title: '区長は選挙で選べるん？', date: '2026年11月29日',
-          src: 'manga-ep7.jpg', width: 999, height: 2273,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep7.jpg', width: 999, height: 2273,
           alt: '区役所風の建物の前であかりが「区長は誰が決めるん？」と尋ね、しおりが「今は市長が任命、特別区になると選挙で選べる」と答える4コマ。自分たちで選べる大切さと一票の重みを描きます。',
           caption: '今の区長は市長が任命していますが、特別区になれば区長を住民の選挙で選べるようになる、という仕組みの変化を解説します。'
         },
         {
           no: '第8話', title: '通勤、どう変わる？', date: '2026年11月29日',
-          src: 'manga-ep8.jpg', width: 902, height: 2332,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep8.jpg', width: 902, height: 2332,
           alt: '駅のホームで父・健太が乗り換えの多さをこぼし、工事が進む鉄道の高架を指さして「府と市が協力している」と話す4コマ。電車の車内や夕方の駅前で、便利になる通勤への期待を笑顔で語ります。',
           caption: '父・健太の通勤を題材に、なにわ筋線のように府と市が協力して進めるインフラ整備と、つながることで便利になるまちの姿を描きます。'
         },
         {
           no: '第9話', title: '年いっても、安心なん？', date: '2026年11月29日',
-          src: 'manga-ep9.jpg', width: 1077, height: 2385,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep9.jpg', width: 1077, height: 2385,
           alt: '祖母・フミが窓口への不安を口にし、祖父・清が「今の区役所はそのまま残る」と安心させる4コマ。見守りや医療は特別区が担うと分かり、3人でお茶を飲む温かい締めになっています。',
           caption: '祖父母の不安に寄り添い、見守りや医療・窓口は身近な特別区が担い、今の区役所は地域自治区として場所も窓口もそのまま残ることを伝えます。'
         },
         {
           no: '第10話', title: 'これからの大阪、どうなるん？', date: '2026年11月29日',
-          src: 'manga-ep10.jpg', width: 999, height: 2296,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep10.jpg', width: 999, height: 2296,
           alt: '大阪城を望む公園であかりとしおりが大阪の将来を語り合う4コマ。発展する街並みや掲示板を背景に「決めるのは住民投票、自分たちの一票」と確認し、夕焼けの大阪城を背に笑顔で締めくくります。',
           caption: '連載の締めくくり。副首都として成長する大阪の将来と、住民投票は2027年4月11日（予定）、決めるのは自分たちの一票という前向きなメッセージで締めます。'
         },
         {
           no: '第11話', title: '二重行政って、そんなに無駄なん？', date: '2026年11月30日',
-          src: 'manga-ep11.jpg', width: 1009, height: 2727,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep11.jpg', width: 1009, height: 2727,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第11話「二重行政って、そんなに無駄なん？」。高さを競う2棟のタワーを例に、府と市で似た仕事が重なっていた二重行政の実例と、整理すれば力が集中することを紹介する',
           caption: '高さを競った2棟のタワーのように、府と市で似た仕事が重なっていたのが二重行政。整理すれば力が集中し、浮いた分を暮らしに返せる、という実例の話です。'
         },
         {
           no: '第12話', title: '財政って、どう変わるん？', date: '2026年11月30日',
-          src: 'manga-ep12.jpg', width: 864, height: 3341,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep12.jpg', width: 864, height: 3341,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第12話「財政って、どう変わるん？」。カフェで貯金箱を見ながら、重なった仕事に二重にかかっていたお金を整理し、広域は府・身近は特別区に分けて、生まれた力を子育てや福祉へ回す財政の考え方を紹介する',
           caption: '重なった仕事には、人もお金も二重にかかっていました。整理して生まれた力を、子育てや福祉など暮らしのサービスへ回していく、財政の考え方の話です。'
         },
         {
           no: '第13話', title: '住所って、消えてしまうん？', date: '2026年11月30日',
-          src: 'manga-ep13.jpg', width: 1019, height: 2379,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep13.jpg', width: 1019, height: 2379,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第13話「住所って、消えてしまうん？」。玄関先で手紙を持つあかりの不安に、しおりが「変わるのは住所の表記だけで、今の区名も続き、引っ越しは不要」と答える、よくある誤解を正す話',
           caption: '「大阪市がなくなると住所も消える？」――それは誤解です。変わるのは住所の表記だけで、今の区名も残り、引っ越しも不要。その安心を伝える話です。'
         },
         {
           no: '第14話', title: '税金って、どうなるん？', date: '2026年11月30日',
-          src: 'manga-ep14.jpg', width: 1071, height: 2470,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep14.jpg', width: 1071, height: 2470,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第14話「税金って、どうなるん？」。財布と封筒を心配そうに見るあかりに、しおりが「個人市民税は特別区の税として残り、子育てや福祉など身近なサービスに使われる」と説明する話',
           caption: '「市民税はなくなってしまうん？」――個人市民税は特別区の税として残り、住んでいる特別区に納めて、子育てや福祉など身近なサービスに使われます。税金の行き先の話です。'
         },
         {
           no: '第15話', title: '成長の果実って、なんのこと？', date: '2026年11月30日',
-          src: 'manga-ep15.jpg', width: 1055, height: 2431,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep15.jpg', width: 1055, height: 2431,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第15話「成長の果実って、なんのこと？」。大屋根リングと発展する街並み、子どもたちが遊ぶ公園をめぐりながら、まちの成長で生まれた力を子育てや福祉へ返していく「成長の果実の還元」を紹介する',
           caption: '万博やまちづくりで育った大阪の力は、働く場やにぎわいを生みます。その力を子育てや福祉へ返していく「成長の果実の還元」を、公園の子どもたちと一緒に描く話です。'
         },
         {
           no: '第16話', title: '特別区って「村以下」なん？', date: '2026年11月30日',
-          src: 'manga-ep16.jpg', width: 1039, height: 2516,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep16.jpg', width: 1039, height: 2516,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第16話「特別区って『村以下』なん？」。小さな祠を見て首をかしげるあかりに、しおりが「区長は選挙で選べ、区議会で条例も予算も自分たちで決められる」と特別区の強みを説明し、投票箱の前で締めくくる反論の話',
           caption: '「特別区は村以下になる」という批判への反論です。区長は選挙で選ばれ、条例も予算も自分たちで決められる――今の行政区より自治の仕組みがそろう、特別区の強みの話です。'
         },
         {
           no: '第17話', title: '学校って、どう変わるん？', date: '2026年11月30日',
-          src: 'manga-ep17.jpg', width: 1068, height: 2999,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep17.jpg', width: 1068, height: 2999,
           alt: '道頓堀あかりと母・道頓堀由美の4コマ漫画 第17話「学校って、どう変わるん？」。小学校の校門前で、学校そのものはなくならず、身近なことは特別区が決めること、区の声が届きやすくなることを紹介する',
           caption: '学校そのものはなくならず、身近なことは特別区が決める――区の声が届きやすくなる、教育をめぐる母とあかりの話です。'
         },
         {
           no: '第18話', title: 'お年寄りの見守り、どう変わるん？', date: '2026年12月1日',
-          src: 'manga-ep18.jpg', width: 1065, height: 2882,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep18.jpg', width: 1065, height: 2882,
           alt: '道頓堀あかりと祖母・道頓堀フミ、祖父・道頓堀清の4コマ漫画 第18話「お年寄りの見守り、どう変わるん？」。お年寄りの見守りは今も区役所が担い、特別区になっても身近なことは区が決めることを紹介する',
           caption: 'お年寄りの見守りは、今も区役所が担っています。特別区になっても身近なことは区が決める――祖父母とあかりの、安心の話です。'
         },
         {
           no: '第19話', title: '協定書案って、なんのこと？', date: '2026年12月1日',
-          src: 'manga-ep19.jpg', width: 1007, height: 2895,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep19.jpg', width: 1007, height: 2895,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第19話「協定書案って、なんのこと？」。協定書案は区割りなどの決めごとをまとめた案で、府と市の協議会で話し合って決めたこと、両議会の承認を経て、最後は住民投票で決まることを紹介する',
           caption: '「協定書案が決まったって、なんのこと？」――区割りなどの決めごとをまとめた案のことです。両議会の承認を経て、最後に決めるのは住民投票、みんなの一票です。'
         },
         {
           no: '第20話', title: 'お父さんの仕事、どう変わるん？', date: '2026年12月1日',
-          src: 'manga-ep20.jpg', width: 1038, height: 2901,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep20.jpg', width: 1038, height: 2901,
           alt: '道頓堀あかりと父・道頓堀健太の4コマ漫画 第20話「お父さんの仕事、どう変わるん？」。身近な仕事は特別区、広域の仕事は府に分かれること、窓口は今の区役所のままで場所は変わらないこと、給料は条例などで決まるため急には変わらないことを紹介する',
           caption: '身近な仕事は区、広域は府へ。窓口は今の区役所のままで、給料も条例で決まるから急には変わらない――お父さんの仕事をめぐる、あかりと健太の安心の話です。'
         },
         {
           no: '第21話', title: '過去2回、否決されてるのに、またやるん？', date: '2026年12月1日',
-          src: 'manga-ep21.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep21.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第21話「過去2回、否決されてるのに、またやるん？」。2015年・2020年の住民投票がいずれも僅差だったこと、今回は成長の果実の還元を組み込んだ新しい設計であることを紹介する',
           caption: '2015年と2020年の住民投票は、どちらも僅差で否決。今回は、成長の果実を暮らしに返す仕組みを組み込んだ新しい設計になっている、という話です。'
         },
         {
           no: '第22話', title: 'なにわ筋線って、どう変わるん？', date: '2026年12月1日',
-          src: 'manga-ep22.jpg', width: 973, height: 2854,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep22.jpg', width: 973, height: 2854,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第22話「なにわ筋線って、どう変わるん？」。なにわ筋線は府と市が協力して進めるインフラで、関空へ行きやすくなること、広域の仕事は府にまとめることを紹介する',
           caption: 'なにわ筋線は、府と市が協力して進めるインフラ。関空へ行きやすくなって、広域の仕事は府にまとめる――あかりとしおりの、まちの未来の話です。'
         },
         {
           no: '第23話', title: '議員や職員って、増えるん？', date: '2026年12月2日',
-          src: 'manga-ep23.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep23.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第23話「議員や職員って、増えるん？」。特別区になっても議員や職員が増えるわけではなく、議員は4区で70人、職員は仕事と一緒に移ることを紹介する',
           caption: '「議員や職員って、増えるん？」――議員は4区あわせて70人、職員は仕事と一緒に移る設計。増える話ではない、という安心の話です。'
         },
         {
           no: '第24話', title: '職員の仕事と給与って、どうなるん？', date: '2026年12月2日',
-          src: 'manga-ep24.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep24.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第24話「職員の仕事と給与って、どうなるん？」。身近な仕事は特別区へ、広域の仕事は府へ移り、給与は条例と人事委員会の勧告で決まることを紹介する',
           caption: '身近な仕事は区、広域は府へ。給与は条例と人事委員会の勧告で決まるから、急には変わらない――職員の仕事と給与の話です。'
         },
         {
           no: '第25話', title: '特別区の名前、どうなるん？', date: '2026年12月2日',
-          src: 'manga-ep25.jpg', width: 1069, height: 2909,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep25.jpg', width: 1069, height: 2909,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第25話「特別区の名前、どうなるん？」。東京の北区と同じ名前でも、東京都北区の区長からの要請があっても、2026年の協定書案では北区の名称が維持され、住所は大阪府から始まるため区別がつくことを紹介する',
           caption: '「北区って、東京にもあるやん」――東京都北区からの要請があっても、協定書案では北区のまま。住所は大阪府から始まるから、区別はつく――名前をめぐる話です。'
         },
         {
           no: '第26話', title: '町名は誰が決めるん？', date: '2026年12月2日',
-          src: 'manga-ep26.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep26.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第26話「町名は誰が決めるん？」。町名は原則として「特別区名＋今の区名＋町名」で、市長が住民の意見を聞いて決めること、住所は表記だけの変更で引っ越しは不要なことを紹介する',
           caption: '「町名って、誰が決めるん？」――勝手には決まらず、住民の意見を聞く場があって、市長が聞いて決める。住所は表記だけの変更で、引っ越しは不要――町名をめぐる話です。'
         },
         {
           no: '第27話', title: '否決されたら、どうなるん？', date: '2026年12月2日',
-          src: 'manga-ep27.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep27.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第27話「否決されたら、どうなるん？」。否決されたら設計図どおりの再編はなく大阪市は残り、副首都の指定は国で住民投票の対象ではないこと、決めるのは住民投票であることを紹介する',
           caption: '「否決されたら、どうなるん？」――設計図どおりの再編はなし、大阪市は残る。副首都の指定は国で、投票の対象ではありません。'
         },
         {
           no: '第28話', title: '動物園や美術館は、誰のものになるん？', date: '2026年12月2日',
-          src: 'manga-ep28.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep28.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第28話「動物園や美術館は、誰のものになるん？」。天王寺動物園や大阪市立美術館は地方独立行政法人の施設で、市の財産分けの対象ではなく、運営は今の法人がそのまま続けることを紹介する（画像内のセリフには、制作時点の「施設のある区が引き継ぐ」という説明が残っています）',
           caption: '「動物園って、なくなるん？」――施設はそのまま。動物園と美術館は独立行政法人の施設で、財産分けの対象ではなく、運営は今の法人が続けます（画像内のセリフは制作時点の説明のままです）。'
         },
         {
           no: '第29話', title: '周辺の市も、特別区になるん？', date: '2026年12月2日',
-          src: 'manga-ep29.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep29.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第29話「周辺の市も、特別区になるん？」。今回の対象は大阪市だけで、法律では隣の市も手続きすれば特別区になれるが、その市の議会と投票が要ることを紹介する',
           caption: '「堺市とかも、特別区になるん？」――今回の対象は大阪市だけ。隣の市がなるには、その市の議会と投票が要ります。'
         },
         {
           no: '第30話', title: '投票率の条件って、あるん？', date: '2026年12月2日',
-          src: 'manga-ep30.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep30.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第30話「投票率の条件って、あるん？」。大都市法に投票率の条件はなく、有効投票で賛成が過半数なら成立すること、投票は2027年4月11日（予定）であることを紹介する',
           caption: '「投票率、何％以上なら成立なん？」――大都市法に条件はなし。有効投票で賛成が過半数やったら成立します。投票は2027年4月11日（予定）です。'
         },
         {
           no: '第31話', title: '市営住宅って、続くん？', date: '2026年12月2日',
-          src: 'manga-ep31.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep31.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第31話「市営住宅って、続くん？」。市営住宅は続き、住んでる人はそのまま住めて、家賃は収入に応じて法律で決まり、細かい減免は各区の条例で決まることを紹介する',
           caption: '「隣の団地、なくなるって聞いたで」――市営住宅は続くんよ。住んでる人はそのまま住めて、家賃は収入に応じて法律で決まります。'
         },
         {
           no: '第32話', title: '児童相談所って、どこが持つの？', date: '2026年12月2日',
-          src: 'manga-ep32.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep32.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第32話「児童相談所って、どこが持つの？」。児童相談所は特別区が担う設計で、今は市にまとまっているものが区に分かれ、保健所と一緒で身近になることを紹介する',
           caption: '「児童相談所って、どこが持つの？」――特別区が担う設計やで。今は市にまとまってるものが、区に分かれるんよ。'
         },
         {
           no: '第33話', title: '地下鉄って、誰のものになるん？', date: '2026年12月2日',
-          src: 'manga-ep33.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep33.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第33話「地下鉄って、誰のものになるん？」。地下鉄は2018年に民営化して株式会社になっており、株は4つの特別区で等分に引き継ぐ設計で、運賃は会社が決め都構想とは別であることを紹介する',
           caption: '「地下鉄って、誰のものになるん？」――もう株式会社やで。株は4つで等分に引き継ぐ設計。運賃は会社が決めます。'
         },
         {
           no: '第34話', title: '624億円って、何に使うん？', date: '2026年12月2日',
-          src: 'manga-ep34.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep34.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第34話「624億円って、何に使うん？」。特別区の設置には試算で624億円かかり、前の案より増えたのは事実で、約9割はシステム改修であること、一度きりか続く無駄かで見る考え方を紹介する',
           caption: '「特別区の設置って、いくらかかるん？」――試算では624億円やで。約9割はシステム改修。一度きりか、続く無駄かで見るんよ。'
         },
         {
           no: '第35話', title: '都構想って、カジノ頼みなん？', date: '2026年12月2日',
-          src: 'manga-ep35.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep35.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第35話「都構想って、カジノ頼みなん？」。IRの納付金は年約650億円が特別区の案にも市が残る案にも両方入っており、試算の差は成長率の前提から生じ、IRへの賛否は別の話であることを紹介する',
           caption: '「都構想って、カジノ頼みなん？」――IRの納付金は両方の案に入ってるんよ。差は成長率の前提。賛否は別やで。'
         },
         {
           no: '第36話', title: 'この市役所、どうなるん？', date: '2026年12月2日',
-          src: 'manga-ep36.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep36.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第36話「この市役所、どうなるん？」。今の大阪市役所はなくならず中之島庁舎になり、新しい庁舎は建てず今のを使い、使うのは淀川区と天王寺区だけで、窓口は今の区役所のままであることを紹介する',
           caption: '「この市役所、なくなるん？」――なくならへん。中之島庁舎になるんよ。使うのは淀川区と天王寺区だけ、窓口は今の区役所のままやで。'
         },
         {
           no: '第37話', title: '総合区って、どうなったん？', date: '2026年12月2日',
-          src: 'manga-ep37.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep37.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第37話「総合区って、どうなったん？」。総合区は大阪市を残したまま区の権限を強める公明党の案で、2017年から議論され、2019年の選挙のあと協力に回り、2020年に白紙撤回され再提案はしないと明言されたことを紹介する',
           caption: '「総合区って、なんやったっけ？」――大阪市を残したまま区の権限を強める案やで。2020年に白紙撤回、再提案はしないと明言されました。'
         },
         {
           no: '第38話', title: '国費って、なんぼかかるん？', date: '2026年12月2日',
-          src: 'manga-ep38.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep38.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第38話「国費って、なんぼかかるん？」。副首都の整備にかかる全体の費用はまだ示されておらず、法律は枠だけで中身は計画と予算審議で決まり、費用対効果は出てから冷静に判断することを紹介する',
           caption: '「副首都の整備って、国費がかかるん？」――全体の費用は、まだ示されてへんの。費用対効果は、出てから冷静に判断やで。'
         },
         {
           no: '第39話', title: '財産と借金、どない分けるん？', date: '2026年12月2日',
-          src: 'manga-ep39.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep39.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第39話「財産と借金、どない分けるん？」。財産は約7割が特別区側へ、借金（市債）はほぼ全部を府が引き継ぎ、返済にかかる費用は仕事の分担で分け合い、総括表で行き先まで示されていることを紹介する',
           caption: '「大阪市の借金って、どないなるん？」――財産は約7割が区側へ、借金はほぼ全部、府へ。返済の費用は、仕事の分担で分け合うんよ。'
         },
         {
           no: '第40話', title: '警察は、どないなるん？', date: '2026年12月2日',
-          src: 'manga-ep40.jpg', width: 1065, height: 2893,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep40.jpg', width: 1065, height: 2893,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第40話「警察は、どないなるん？」。「大阪警視庁」という案が出ているが国への提案の段階でまだ決まっておらず、毎日の警察は急には変わらないこと、いざという時に国の中枢を支えるための体制であることを紹介する',
           caption: '「警察って、どないなるん？」――「大阪警視庁」ゆう案が出てるで。まだ国への提案の段階や。毎日の警察は、急には変わらへん。'
         },
         {
           no: '第41話', title: '特別区って、格下げなん？', date: '2026年12月2日',
-          src: 'manga-ep41.jpg', width: 864, height: 3562,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep41.jpg', width: 864, height: 3562,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第41話「特別区って、格下げなん？」。政令市（今の大阪市）は市の仕事に加えて府の仕事の一部も担い府と重なりやすいこと、特別区は身近な行政に絞られ広域の仕事は府に一本化されること、福祉・子育て・窓口は特別区が決めること、「格下げではなく分け直し」であることを紹介する',
           caption: '「特別区になったら、権限へるん？」――格下げちゃうで。分け直しや。広域の仕事は府に一本化、身近なことは特別区が決める――権限の分け直しの話です。'
         },
         {
           no: '第42話', title: '外国籍の住民は、投票できへんの？', date: '2026年12月3日',
-          src: 'manga-ep42.jpg', width: 862, height: 3528,
+          src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-ep42.jpg', width: 862, height: 3528,
           alt: '道頓堀あかりと中之島しおりの4コマ漫画 第42話「外国籍の住民は、投票できへんの？」。住民投票の投票権は公職選挙法の枠組みに準じて外国籍住民にはなく、過去2回の住民投票でも同様で、2026年11月には大阪市在住の特別永住者らが大阪地裁に提訴したと報じられたこと、長く住み税金を納めている住民の声をどう扱うかは重い論点であることを紹介する',
           caption: '「外国籍の住民は、投票できへんの？」――今の制度やと、外国籍の住民に投票権はないんや。過去2回も同じで、11月には裁判も起こってる。長く住んで税金を納めてる人の声を、どう扱うか――重い話やで。'
         }

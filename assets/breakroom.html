@@ -497,6 +497,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月12日 ― v39.63：マンガ本編（4コマ・長編・休憩室マンガ全295枚）を別サイトの画像保管庫へ移しました。内容・順序・説明はそのままで、本体サイトの容量を約187MB減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月12日 ― v39.62：副首都新聞の紙面画像とPDFを、別サイト【副首都新聞】のものを直接参照する形に切り替えました。内容・号数・見出しはそのままで、本体サイトの容量を減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月11日 ― v39.61：音声ファイル（ブログ読み上げ・ポッドキャスト・ラジオなど全362本）を別サイトの音声保管庫へ移しました。内容・順序・説明はそのままで、本体サイトの容量を約488MB減らして表示の安定化を図りました。</li>
                                                                                                 <li>2026年12月11日 ― v39.60：構想ページに「制度の関係図」を追加しました。国・大阪府・大阪市・4つの特別区・法定協議会・府議会と市会・住民投票・連携協約などが、どの順番で決めてどうつながるかを図で示し、「特別区ルート」「連携協約ルート」の強調と、項目タップでの説明表示ができます。同じ内容は「関係の一覧」でも文字で読め、図が読み込めない環境では一覧のままです。</li>
@@ -993,7 +994,7 @@
             <li>大阪さんぽ動画（第8回）で使った写真「でんでんタウン」― 撮影：Clemens Vasters／出典：Wikimedia Commons／ライセンス：CC BY 2.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.62</p>
+        <p class="version">バージョン v39.63</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -1891,7 +1892,7 @@ head.appendChild(wrap);
    タイトルボタンのすぐ下に、その話がその場で開きます。
    画像は開いたときに初めて読み込みます（遅延読み込み）。
    話を追加するときは、この一覧に1件足すだけで、タブと表示が自動で増えます。
-   例） { no: '第2話', title: '…', date: '2026年…', src: 'manga-break-ep2.jpg', width: …, height: …, alt: '…', caption: '…' } */
+   例） { no: '第2話', title: '…', date: '2026年…', src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep2.jpg', width: …, height: …, alt: '…', caption: '…' } */
 (function () {
   var tabsWrap = document.getElementById('break-manga-tabs');
   if (!tabsWrap) return;
@@ -1899,91 +1900,91 @@ head.appendChild(wrap);
   var BREAK_MANGA_EPISODES = [
     {
       no: '第1話', title: '商店街は宝箱や 〜休憩室の4コマ〜', date: '2026年11月30日',
-      src: 'manga-break-ep1.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep1.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第1話「商店街は宝箱や 〜休憩室の4コマ〜」。晩ごはんの買い出しに商店街へ出かけたあかりとしおりが、八百屋で立派な大根をおまけにもらい、揚げたてコロッケを追加で買って、夕方の帰り道を歩くほのぼの4コマ',
       caption: '連載スタート。晩ごはんの買い出しは商店街へ。おまけの大根と揚げたてコロッケで、歩くだけで楽しい、ええ休日です。'
     },
     {
       no: '第2話', title: '喫茶店のミックスジュース 〜休憩室の4コマ〜', date: '2026年12月1日',
-      src: 'manga-break-ep2.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep2.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第2話「喫茶店のミックスジュース」〜休憩室の4コマ〜。商店街のレトロな喫茶店に入ってミックスジュースと玉子サンドを分け合い、窓の外を眺めてひと息つく、政治色なしのほのぼの4コマ',
       caption: '商店街のレトロな喫茶店でひと息。ミックスジュースと玉子サンドを分け合って、窓の外をのんびり眺める。なんでもない時間が、ええもんです。'
     },
     {
       no: '第3話', title: '商店街のたこ焼き 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep3.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep3.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第3話「商店街のたこ焼き 〜休憩室の4コマ〜」。放課後の商店街でたこ焼きを買い、焼きたてのたこ焼きをふうふうしながら食べて、夕方の商店街を歩く、政治色なしのほのぼの4コマ',
       caption: '放課後の商店街で、焼きたてのたこ焼きを一舟ずつ。あつあつをふうふうしながら食べ歩く、なんでもない幸せの時間です。'
     },
     {
       no: '第4話', title: '帰り道のたい焼き 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep4.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep4.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第4話「帰り道のたい焼き 〜休憩室の4コマ〜」。帰り道のたい焼き屋で焼きたてを半分こし、あんこがしっぽまで入ったたい焼きを分け合って、夕方の帰り道を歩く、政治色なしのほのぼの4コマ',
       caption: '帰り道のたい焼きは、半分こがちょうどええ。あんこはしっぽまでぎっしり。手の温もりが残る、夕方の帰り道です。'
     },
     {
       no: '第5話', title: '帰り道のコロッケ 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep5.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep5.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第5話「帰り道のコロッケ 〜休憩室の4コマ〜」。帰り道のコロッケ屋で揚げたてをひとつずつ買い、衣はサクサク、中はほっこりと食べ歩く、政治色なしのほのぼの4コマ',
       caption: '帰り道のコロッケ屋で、揚げたてをひとつずつ。衣はサクサク、中はほっこり。明日も寄ろか、な夕方の帰り道です。'
     },
     {
       no: '第6話', title: '川べりのお団子 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep6.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep6.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第6話「川べりのお団子 〜休憩室の4コマ〜」。夕方の川べりを歩いてベンチでみたらし団子を食べ、温かいお茶を注いで夕日を眺める、政治色なしのほのぼの4コマ',
       caption: '夕方の川べりで、みたらし団子と温かいお茶。風が気持ちええなあ。この時間、ええよな。'
     },
     {
       no: '第7話', title: '公園のねこちゃん 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep7.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep7.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第7話「公園のねこちゃん 〜休憩室の4コマ〜」。公園のベンチで丸うなって寝る猫を見つけ、あくびをする猫を眺めながら日向ぼっこする、政治色なしのほのぼの4コマ',
       caption: '公園のベンチで丸うなって寝てる、ねこちゃん。逃げへんやん、この子。このまんま、いたいな。'
     },
     {
       no: '第8話', title: '夕方の古本屋さん 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep8.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep8.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第8話「夕方の古本屋さん 〜休憩室の4コマ〜」。夕方の古本屋さんに入って古い本の匂いを楽しみ、表紙のええ本をおすすめしてもらって買って帰る、政治色なしのほのぼの4コマ',
       caption: '夕方の古本屋さんで、古い本の匂いと表紙を楽しむ。あったかい店やったな。また寄ろな。'
     },
     {
       no: '第9話', title: '雨上がりの虹 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep9.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep9.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第9話「雨上がりの虹 〜休憩室の4コマ〜」。雨上がりの川べりで大きな虹を見つけ、通り雨のおかげやなあと夕方の帰り道を歩く、政治色なしのほのぼの4コマ',
       caption: '雨上がりの川べりに、大きな虹。ちょっと得した気分やわ。靴ぬれても平気やで。'
     },
     {
       no: '第10話', title: '夕暮れの小さな神社 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep10.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep10.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第10話「夕暮れの小さな神社 〜休憩室の4コマ〜」。帰り道の小さな神社で石灯籠に火が入り、お賽銭をちょっとだけ入れて手を合わせる、政治色なしのほのぼの4コマ',
       caption: '帰り道に見つけた、夕暮れの小さな神社。石灯籠に火が入って、あったかそう。なんか、ええもん見たな。'
     },
     {
       no: '第11話', title: '冬の焼き芋 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep11.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep11.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第11話「冬の焼き芋 〜休憩室の4コマ〜」。冬の夜の焼き芋の車で半分こし、はふはふしながら食べて手を温める、政治色なしのほのぼの4コマ',
       caption: '冬の帰り道はこれやな。焼き芋の車で半分こ。あっつ！手が温まるわ。明日も買おうな。'
     },
     {
       no: '第12話', title: '駅前の自販機とコーンスープ 〜休憩室の4コマ〜', date: '2026年12月2日',
-      src: 'manga-break-ep12.jpg', width: 1071, height: 2982,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep12.jpg', width: 1071, height: 2982,
       alt: 'あかりとしおりの おさんぽ日記 第12話「駅前の自販機とコーンスープ 〜休憩室の4コマ〜」。寒い駅前の自販機でコーンスープを買い、あったか〜い缶で手を温めながら飲む、政治色なしのほのぼの4コマ',
       caption: '寒っ！駅前の自販機でコーンスープ。あったか〜、手ぇ生き返る。この一杯が冬のごほうびや。'
     },
     {
       no: '第13話', title: '銭湯のゆず湯 〜休憩室の4コマ〜', date: '2026年12月3日',
-      src: 'manga-break-ep13.jpg', width: 1038, height: 2906,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep13.jpg', width: 1038, height: 2906,
       alt: 'あかりとしおりの おさんぽ日記 第13話「銭湯のゆず湯 〜休憩室の4コマ〜」。銭湯のゆず湯の日に、ゆずがぷかぷか浮かぶ湯船で温まり、帰り道もほのぼのする、政治色なしのほのぼの4コマ',
       caption: '銭湯は、ゆず湯の日。ぷかぷか浮かぶゆずに、ええ匂い。あったまるわぁ。また行こな。'
     },
     {
       no: '第14話', title: 'ほかほか肉まん 〜休憩室の4コマ〜', date: '2026年12月4日',
-      src: 'manga-break-ep14.jpg', width: 1039, height: 3072,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep14.jpg', width: 1039, height: 3072,
       alt: 'あかりとしおりの おさんぽ日記 第14話「ほかほか肉まん 〜休憩室の4コマ〜」。雪の降る夕方の商店街で肉まんの屋台を見つけ、ほかほかの肉まんを両手で温めながら頬張る、政治色なしのほのぼの4コマ',
       caption: '雪の降る夕方、商店街で肉まん発見！ほかほか、はふはふ。両手も心もあったまるわ。'
     },
     {
       no: '第15話', title: 'こたつとみかん 〜休憩室の4コマ〜', date: '2026年12月8日',
-      src: 'manga-break-ep15.jpg', width: 1069, height: 2984,
+      src: 'https://ryonaidn.github.io/osaka-fukushuto-images/assets/manga-break-ep15.jpg', width: 1069, height: 2984,
       alt: 'あかりとしおりの おさんぽ日記 第15話「こたつとみかん 〜休憩室の4コマ〜」。こたつに入ってみかんを食べる冬の休憩室。皮をむいて、もう一個。政治色なしのほのぼの4コマ',
       caption: 'こたつ、さいこーやな。みかんをむいて、もう一個。冬の休憩室は、あったかくて甘い。'
     }
