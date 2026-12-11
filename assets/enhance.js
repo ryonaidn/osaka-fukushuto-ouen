@@ -2199,3 +2199,248 @@ prefers-reduced-motion に連動させる（サイト独自トグルは作らな
     init();
   }
 })();
+
+/* ============ ツール組み込みバッチ5 (v39.44) ============
+   Choices.js / medium-zoom / tocbot(記事ページ拡張) / MiniSearch(入力候補)。
+   いずれも静的表示が既定で、ライブラリ描画を確認できた場合だけ置き換える (RC-26)。
+   読み込めない環境では従来表示・従来検索のまま。外部送信なし。 */
+(function () {
+  'use strict';
+  var scriptEl = document.currentScript;
+  var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    document.head.appendChild(l);
+  }
+  var style = document.createElement('style');
+  style.textContent = [
+    '.choices{max-width:100%;color:#1a1a1a}',
+    '.choices__inner{background:#fff;border:2px solid #00693a;border-radius:8px;min-height:44px}',
+    '.choices__list--dropdown,.choices__list[aria-expanded]{z-index:9990;word-break:break-word}',
+    'html[data-theme="dark"] .choices{color:#e8f5ec}',
+    'html[data-theme="dark"] .choices__inner,html[data-theme="dark"] .choices__list--dropdown,html[data-theme="dark"] .choices__list[aria-expanded]{background:#12241a;color:#e8f5ec}',
+    'html[data-theme="dark"] .choices__input{background:#12241a;color:#e8f5ec}',
+    '.medium-zoom-overlay{z-index:9995}.medium-zoom-image--opened{z-index:9996}',
+    '.suggest-box{position:absolute;left:0;right:0;top:100%;z-index:9992;background:#fff;border:2px solid #00693a;border-radius:8px;margin:4px 0 0;padding:4px;list-style:none;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:60vh;overflow:auto}',
+    '.suggest-box li{margin:0}.suggest-box a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:#1a1a1a;line-height:1.4}',
+    '.suggest-box a:hover,.suggest-box a:focus{background:rgba(0,105,58,.1)}',
+    '.suggest-box .suggest-label{display:block;font-size:.8rem;color:#00693a;font-weight:700;padding:6px 10px 2px}',
+    'html[data-theme="dark"] .suggest-box{background:#12241a;border-color:#4ade80}',
+    'html[data-theme="dark"] .suggest-box a{color:#e8f5ec}',
+    'html[data-theme="dark"] .suggest-box .suggest-label{color:#4ade80}',
+    '.toc-box .toc-list{margin:0;padding-left:1.2em}.toc-box .is-active-link{color:#00693a;font-weight:700}',
+    'html[data-theme="dark"] .toc-box .is-active-link{color:#4ade80}'
+  ].join('\n');
+  document.head.appendChild(style);
+
+  /* ---- 1) Choices.js: Q&Aカード選択 / 判定所チェッカー選択 ---- */
+  function initChoices() {
+    var targets = ['qacard-select', 'checker-select']
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    if (!targets.length) return;
+    var tries = 0;
+    (function waitOptions() {
+      tries += 1;
+      var ready = targets.every(function (el) { return el.options.length > 5; });
+      if (!ready && tries < 40) { setTimeout(waitOptions, 250); return; }
+      if (!ready) return; /* 静的セレクトのまま */
+      loadCss(base + 'vendor/choices.min.css');
+      loadScript(base + 'vendor/choices.min.js').then(function () {
+        if (!window.Choices) return;
+        targets.forEach(function (el) {
+          try {
+            var inst = new window.Choices(el, {
+              searchEnabled: true, shouldSort: false, itemSelectText: '',
+              searchPlaceholderValue: '言葉で絞り込む', noResultsText: '見つかりませんでした',
+              noChoicesText: '選べる項目がありません'
+            });
+            var wrap = el.closest('.choices');
+            if (!wrap || wrap.getBoundingClientRect().height < 10) inst.destroy();
+          } catch (e) { /* 静的セレクトのまま */ }
+        });
+      }).catch(function () {});
+    })();
+  }
+
+  /* ---- 2) medium-zoom: 新聞紙面・図解GIF・図版 ---- */
+  function zoomTargets() {
+    return Array.prototype.slice.call(document.querySelectorAll(
+      '.shimbun-img, .shimbun-slide-img, .lib-item > img, main figure img'
+    )).filter(function (img) {
+      return !img.closest('a,button') && (img.getAttribute('src') || '').indexOf('gif-meisho') === -1;
+    });
+  }
+  function initZoom() {
+    if (!zoomTargets().length) return;
+    loadScript(base + 'vendor/medium-zoom.min.js').then(function () {
+      if (!window.mediumZoom) return;
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var zoom = window.mediumZoom([], { margin: 16, background: dark ? 'rgba(10,20,14,.94)' : 'rgba(255,255,255,.96)' });
+      var attach = function () {
+        zoomTargets().forEach(function (img) {
+          if (!img.dataset.zoomAttached) { img.dataset.zoomAttached = '1'; zoom.attach(img); }
+        });
+      };
+      attach();
+      /* 新聞の号切替などで差し替わる画像にも付ける */
+      var mo = new MutationObserver(function () { attach(); });
+      mo.observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 60000);
+    }).catch(function () {});
+  }
+
+  /* ---- 3) tocbot: 記事ページの目次（静的目次が既定、描画確認後に置換） ---- */
+  function initArticleToc() {
+    if (['blog-article.html', 'qa-article.html', 'claim-article.html', 'podcast-article.html'].indexOf(page) === -1) return;
+    var tries = 0;
+    (function waitHeads() {
+      tries += 1;
+      var root = document.getElementById('article-root') || document.querySelector('main');
+      var heads = root ? Array.prototype.slice.call(root.querySelectorAll('h2, h3')).filter(function (h) {
+        return h.textContent.trim().length >= 2 && !h.closest('.next-links, footer, nav');
+      }) : [];
+      if (heads.length < 3) {
+        if (tries < 40) setTimeout(waitHeads, 250);
+        return;
+      }
+      heads.forEach(function (h, i) { if (!h.id) h.id = 'toc-sec-' + (i + 1); });
+      var details = document.createElement('details');
+      details.className = 'toc-box';
+      details.open = true;
+      var summary = document.createElement('summary');
+      summary.textContent = 'この記事の目次';
+      var staticNav = document.createElement('nav');
+      staticNav.setAttribute('aria-label', 'この記事の目次');
+      var ol = document.createElement('ol');
+      heads.forEach(function (h) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a); ol.appendChild(li);
+      });
+      staticNav.appendChild(ol);
+      var tocNav = document.createElement('nav');
+      tocNav.className = 'js-article-toc toc-nav';
+      tocNav.setAttribute('aria-label', 'この記事の目次');
+      tocNav.style.display = 'none';
+      details.appendChild(summary);
+      details.appendChild(staticNav);
+      details.appendChild(tocNav);
+      heads[0].parentNode.insertBefore(details, heads[0]);
+      loadCss(base + 'vendor/tocbot.css');
+      loadScript(base + 'vendor/tocbot.min.js').then(function () {
+        if (!window.tocbot) return;
+        window.tocbot.init({
+          tocSelector: '.js-article-toc',
+          contentSelector: root.id ? '#' + root.id : 'main',
+          headingSelector: 'h2, h3',
+          hasInnerContainers: true, orderedList: false,
+          scrollSmooth: false, collapseDepth: 6
+        });
+        tocNav.style.display = '';
+        var links = tocNav.querySelectorAll('a');
+        if (links.length >= 3 && tocNav.getBoundingClientRect().height > 10) {
+          staticNav.remove();
+        } else {
+          tocNav.remove(); /* 静的目次を残す */
+        }
+      }).catch(function () { tocNav.remove(); });
+    })();
+  }
+
+  /* ---- 4) MiniSearch: 検索窓の入力候補（Pagefind全文検索はそのまま） ---- */
+  var suggestReady = null;
+  function bigrams(text) {
+    var t = String(text || '').replace(/[\s　]+/g, '');
+    var out = [];
+    for (var i = 0; i + 2 <= t.length; i += 1) out.push(t.slice(i, i + 2));
+    if (t.length === 1) out.push(t);
+    return out;
+  }
+  function loadSuggest() {
+    if (suggestReady) return suggestReady;
+    suggestReady = Promise.all([
+      loadScript(base + 'vendor/minisearch.js'),
+      loadScript(base + 'suggest-index.js')
+    ]).then(function () {
+      if (!window.MiniSearch || !window.SUGGEST_INDEX) return null;
+      var ms = new window.MiniSearch({
+        fields: ['t', 'k'], storeFields: ['t', 'h'],
+        tokenize: function (text) { return bigrams(text); },
+        searchOptions: { combineWith: 'AND' }
+      });
+      ms.addAll(window.SUGGEST_INDEX.map(function (d, i) {
+        return { id: i, t: d.t, k: d.k || '', h: d.h };
+      }));
+      return ms;
+    }).catch(function () { return null; });
+    return suggestReady;
+  }
+  function attachSuggest(input) {
+    if (!input || input.dataset.suggestAttached) return;
+    input.dataset.suggestAttached = '1';
+    var parent = input.parentElement;
+    if (parent && getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    var box = document.createElement('ul');
+    box.className = 'suggest-box';
+    box.hidden = true;
+    box.setAttribute('aria-label', '入力候補');
+    input.insertAdjacentElement('afterend', box);
+    var timer = null;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+      timer = setTimeout(function () {
+        loadSuggest().then(function (ms) {
+          if (!ms || input.value.trim() !== q) return;
+          var hits = [];
+          try { hits = ms.search(q).slice(0, 6); } catch (e) { hits = []; }
+          if (!hits.length) { box.hidden = true; box.innerHTML = ''; return; }
+          box.innerHTML = '';
+          var lab = document.createElement('li');
+          lab.innerHTML = '<span class="suggest-label">候補（押すとそのページへ）</span>';
+          box.appendChild(lab);
+          hits.forEach(function (hit) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = hit.h === 'index.html' ? base + '../index.html' : base + hit.h;
+            a.textContent = hit.t;
+            li.appendChild(a); box.appendChild(li);
+          });
+          box.hidden = false;
+        });
+      }, 180);
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () { box.hidden = true; }, 200);
+    });
+  }
+  function initSuggest() {
+    attachSuggest(document.getElementById('site-search-input'));
+    /* Pagefind検索オーバーレイの入力欄は開いたときに生成されるため見張る */
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries += 1;
+      attachSuggest(document.querySelector('.pagefind-ui__search-input'));
+      if (tries > 120) clearInterval(iv);
+    }, 1000);
+  }
+
+  function start() { initChoices(); initZoom(); initArticleToc(); initSuggest(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else { start(); }
+})();
