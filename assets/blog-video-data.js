@@ -1077,6 +1077,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-3-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-3.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kodomo-iryo-kyushoku.mp4",
+   "title": "子ども医療費や給食は、特別区で差が出るのですか？（95秒）",
+   "caption": "子ども医療費や給食に、特別区で差が出るのかを確かめる動画です。区ごとに独自の施策ができる一方、財政調整で区の差を縮める仕組みもあり、給食費の無償化や子ども医療費の最終判断はまだ決まっていないことを正直に紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kodomo-iryo-kyushoku-poster.jpg",
+   "vtt": "sub-kodomo-iryo-kyushoku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
