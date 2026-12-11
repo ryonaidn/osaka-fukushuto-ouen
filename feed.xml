@@ -5,8 +5,15 @@
     <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
     <description>大阪副首都構想（大阪都構想）を応援する非公式サイトの更新情報です。新しい記事・解説動画・マンガの追加などをお知らせします。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 23:55:50 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:10:00 +0900</lastBuildDate>
     <atom:link href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>副首都新聞の紙面画像とPDFを、別サイト【副首都新聞】のものを直接参照する形に切り替えました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>副首都新聞の紙面画像とPDFを、別サイト【副首都新聞】のものを直接参照する形に切り替えました。内容・号数・見出しはそのままで、本体サイトの容量を減らして表示の安定化を図りました。</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261212-v39.62-0</guid>
+    </item>
     <item>
       <title>音声ファイル（ブログ読み上げ・ポッドキャスト・ラジオなど全362本）を別サイトの音声保管庫へ移しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
