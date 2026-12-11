@@ -17,7 +17,7 @@ window.BLOG_ARTICLES = [
    "社会",
    "まちづくり"
   ],
-  "cover": "blog/cover-b1.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b1.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。最近ニュースなどで「大阪副首都構想」という言葉を耳にすることはありませんか？「なんだか難しそうだな」「自分たちの生活に関係あるのかな？」と思っている方も多いかもしれません。"
@@ -177,7 +177,7 @@ window.BLOG_ARTICLES = [
    "なにわ筋線",
    "まちづくり"
   ],
-  "cover": "blog/cover-b2.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b2.jpg",
   "body": [
    {
     "p": "ニュースやSNSなどで「二重行政」という言葉を聞いたことはありませんか？「なんだかもったいないことをしていそうだけど、具体的に何がそんなにムダなの？」と思っている方も多いかもしれません。"
@@ -382,7 +382,7 @@ window.BLOG_ARTICLES = [
    "中央区",
    "天王寺区"
   ],
-  "cover": "blog/cover-b3.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b3.jpg",
   "body": [
    {
     "p": "これからの大阪がどう変わるのか、ニュースで耳にすることも多いのではないでしょうか。大阪副首都構想と特別区の設置は一続きの取り組みで、その設計図となる「特別区設置協定書（案）」が、2026年11月26日に法定協議会（府と市の代表が集まって決める公式の話し合いの場）で決まりました。"
@@ -540,7 +540,7 @@ window.BLOG_ARTICLES = [
    "防災",
    "まちづくり"
   ],
-  "cover": "blog/cover-b4.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b4.jpg",
   "body": [
    {
     "p": "「副首都になると、どんないいことがあるの？」――副首都のメリットを、国全体／大阪・関西／暮らし／将来の世代という4つの視点で整理しました。"
@@ -688,7 +688,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "まちづくり"
   ],
-  "cover": "blog/cover-b5.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b5.jpg",
   "body": [
    {
     "p": "「特別区になると、今と何が変わるの？」――大阪副首都構想の話で、いちばん多い質問です。今回は、今の大阪市（政令市・24の行政区）と、特別区になったあとの姿を比べて、違いを総まとめします。"
@@ -824,7 +824,7 @@ window.BLOG_ARTICLES = [
    "子育て",
    "まちづくり"
   ],
-  "cover": "blog/cover-b6.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b6.jpg",
   "body": [
    {
     "p": "「特別区になったら、毎日の暮らしはどう変わってしまうんだろう？」――そんな不安をよく聞きます。"
@@ -978,7 +978,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "社会"
   ],
-  "cover": "blog/cover-b7.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b7.jpg",
   "body": [
    {
     "p": "大阪副首都構想は、どんな順番で進んでいくのでしょうか。構想の策定から住民投票、そして特別区の設置まで、2026年12月以降は現時点の予定・想定ですが、決まっている歩みを時系列で整理します。"
@@ -1134,7 +1134,7 @@ window.BLOG_ARTICLES = [
    "用語解説",
    "政治"
   ],
-  "cover": "blog/cover-b8.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b8.jpg",
   "body": [
    {
     "p": "大阪のこれからについて、「結局なにが変わるの？」「言葉がむずかしくてよく分からない」と感じている方も多いのではないでしょうか。"
@@ -1318,7 +1318,7 @@ window.BLOG_ARTICLES = [
    "副首都",
    "政治"
   ],
-  "cover": "blog/cover-b9.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b9.jpg",
   "body": [
    {
     "p": "みなさんは「大阪副首都構想」や「大阪都構想」という言葉を聞いて、どんなことを思い浮かべますか。「仕組みが変わるのは分かったけれど、結局私たちの暮らしにどんな良いことがあるの？」と疑問に思っている方も多いかもしれません。"
@@ -1553,7 +1553,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b10.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b10.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪をより良くしようという大きな計画、「大阪副首都構想」について、皆さんはどのようなイメージを持っていますか？"
@@ -1804,7 +1804,7 @@ window.BLOG_ARTICLES = [
    "大阪の歴史",
    "副首都"
   ],
-  "cover": "blog/cover-b11.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b11.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。今日は大阪の未来を考えるうえでとても大切な「大阪副首都構想（おおさかふくしゅとうこうそう）」についてお話ししたいと思います。"
@@ -1996,7 +1996,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b12.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b12.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪の未来について一緒に考えていくこのシリーズ。前回は、大阪都構想がなぜ生まれ、どのような道のりを歩んできたのか、その始まりから2015年の最初の住民投票までを振り返りました。"
@@ -2225,7 +2225,7 @@ window.BLOG_ARTICLES = [
    "タウンミーティング",
    "政治"
   ],
-  "cover": "blog/cover-b13.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b13.jpg",
   "body": [
    {
     "p": "みなさんは、大阪のニュースで「大阪都構想」や「大阪副首都構想」という言葉を聞いたことはありませんか？ 同じような話題に見えるけれど、「どうして呼び方が変わったの？」「中身も別物になったのかな？」と疑問に思った方も多いかもしれません。"
@@ -2407,7 +2407,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b14.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b14.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。今の大阪の街を見て、「昔よりも明るくなったな」「新しい建物や便利なサービスが増えたな」と感じることはありませんか？実は、今の大阪があるのは、これまでの「当たり前」を根本から見直してきた、長い改革の道のりがあったからなのです。"
@@ -2636,7 +2636,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b15.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b15.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。最近の大阪の街並みを見て、「なんだか活気があるな」と感じることはありませんか？その大きな理由の一つが、世界中から注目を集めた「大阪・関西万博2025」の成功です。"
@@ -2819,7 +2819,7 @@ window.BLOG_ARTICLES = [
    "大都市法",
    "副首都"
   ],
-  "cover": "blog/cover-b16.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b16.jpg",
   "body": [
    {
     "p": "「大阪の特別区をつくる構想って、これまでに2回も住民投票で否決されているんですよね？」"
@@ -3011,7 +3011,7 @@ window.BLOG_ARTICLES = [
    "特別区",
    "副首都"
   ],
-  "cover": "blog/cover-b17.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b17.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。今日は私たちが暮らす大阪の未来について、少し先の姿を一緒に想像してみませんか。"
@@ -3289,7 +3289,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b18.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b18.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。「大阪副首都構想」と聞くと、役所の仕組みの話ばかりで、自分には関係ないと感じる方もいるかもしれません。でも実は、この構想が目指しているものは、子どもから高齢の方まで、世代ごとに「暮らしがどう良くなるか」という形で整理されています。"
@@ -3418,7 +3418,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b19.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b19.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪の未来を考えるとき、一番気になるのはやはり「お金」のことではないでしょうか。大阪副首都構想、つまり大阪都構想と一続きのこの計画が進むと、私たちの暮らしに欠かせないお金がどう動くのか、不安に思う方もいらっしゃるかもしれません。"
@@ -3651,7 +3651,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b20.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b20.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪の未来を考えるとき、「今の暮らしがどう変わるのかな？」と不安になることもあるかもしれません。特に、私たちが普段使っているプールや図書館、公園などの施設がなくなってしまうのではないか、という心配の声を耳にすることがあります。"
@@ -3847,7 +3847,7 @@ window.BLOG_ARTICLES = [
    "特別区",
    "副首都"
   ],
-  "cover": "blog/cover-b21.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b21.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。これからの大阪がどうなっていくのか、期待と不安の両方を感じている方も多いのではないでしょうか。特に、毎日通う学校のことや、子育て、福祉のサービスが「制度が変わることで、どう変わってしまうのか」というのは、みなさんの生活に直結するとても大切なテーマですよね。"
@@ -4079,7 +4079,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b22.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b22.jpg",
   "body": [
    {
     "p": "大阪の未来に関わる「副首都」の取り組みや「都構想」の話を聞いたとき、「わたしたちの暮らしやお金のことはどう変わるのかな？」と気になったことはありませんか。大阪が副首都を目指す流れと、4つの特別区をつくる都構想は、別々のものではなく一続きの取り組みとして進められています。そのなかで多くの方が気にされるのが、「特別区に分かれたら、国民健康保険や介護保険の保険料も区ごとにバラバラになるのではないか」という点です。今回は、保険料の仕組みや、健康を支える保健所がどうなるのかについて、わかりやすくお伝えします。"
@@ -4181,7 +4181,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b23.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b23.jpg",
   "body": [
    {
     "p": "皆さんは、大阪を新しく生まれ変わらせる「大阪副首都構想（いわゆる都構想）」について、どんなイメージを持っていますか？「街が新しくなるのはいいけれど、自分の今の暮らしはどうなっちゃうの？」と、少し不安に感じている方もいるかもしれません。"
@@ -4376,7 +4376,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "副首都"
   ],
-  "cover": "blog/cover-b24.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b24.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪のこれからのカタチについて、一緒に考えていきませんか。大阪副首都構想は、私たちの暮らしに関わる大切なテーマです。でも、「仕組みが変わると、選挙はどうなるの？」「自分たちの代表はどうやって選ぶの？」と、少し難しく感じることもあるかもしれません。"
@@ -4563,7 +4563,7 @@ window.BLOG_ARTICLES = [
    "特別区",
    "副首都"
   ],
-  "cover": "blog/cover-b25.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b25.jpg",
   "body": [
    {
     "p": "大阪の副首都構想と都構想について、最近ニュースなどで見聞きする機会が増えてきましたよね。この二つは別々の制度ではなく、一続きのものとして議論が進んでいます。住民投票の時期として「2027年4月11日（予定）」という日程が話題にのぼるなか、みなさんは「そもそも投票のやり方は公正なのかな？」と疑問に思ったことはありませんか。"
@@ -4762,7 +4762,7 @@ window.BLOG_ARTICLES = [
    "特別区",
    "副首都"
   ],
-  "cover": "blog/cover-b26.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b26.jpg",
   "body": [
    {
     "p": "大阪のこれからについてのニュースを見ていると、「堺市や東大阪市など、大阪市のまわりに住んでいる自分たちの生活にも影響があるのかな？」と気になることはありませんか。大阪副首都構想と都構想という一続きの取り組みが話題になるなかで、まわりの市に住む方からは疑問や不安の声も聞こえてきます。そこで今回は、市民が賛成か反対かを直接えらぶ2027年4月11日（予定）の「住民投票」に向けて、堺市や周辺の市はどうなるのか、そしてなぜ大阪市だけが対象なのかをやさしく整理してお伝えします。"
@@ -4910,7 +4910,7 @@ window.BLOG_ARTICLES = [
    "政令市",
    "副首都"
   ],
-  "cover": "blog/cover-b27.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b27.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪の未来について考えるとき、いろいろな不安や疑問がわいてくるのは当然のことだと思います。大きな変化を前にして、「もし失敗したらどうなるの？」「前に言っていたことと違うんじゃない？」と感じることは、ごく自然な反応です。"
@@ -5149,7 +5149,7 @@ window.BLOG_ARTICLES = [
    "費用対効果",
    "副首都"
   ],
-  "cover": "blog/cover-b28.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b28.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。最近よく耳にする「大阪副首都構想」という言葉ですが、「なんだか難しそう」「本当のところはどうなの？」と感じている方も多いのではないでしょうか。"
@@ -5389,7 +5389,7 @@ window.BLOG_ARTICLES = [
    "副首都",
    "政治"
   ],
-  "cover": "blog/cover-b29.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b29.jpg",
   "body": [
    {
     "p": "最近の大阪を見ていて、「府と市がうまく連携できているし、もう2つの役所が同じ仕事をして無駄が出る『二重行政』は解消したんじゃないの？」と感じたことはありませんか？"
@@ -5573,7 +5573,7 @@ window.BLOG_ARTICLES = [
    "二重行政",
    "副首都"
   ],
-  "cover": "blog/cover-b30.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b30.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪の未来について考えるとき、「副首都（ふくしゅと）」や「大阪都構想（おおさかとこうそう）」という言葉を耳にすることが増えてきましたね。"
@@ -5770,7 +5770,7 @@ window.BLOG_ARTICLES = [
    "経済成長",
    "副首都"
   ],
-  "cover": "blog/cover-b31.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b31.jpg",
   "body": [
    {
     "p": "皆さんは「大阪を副首都にしよう」というお話を聞いたとき、どのようなことを思い浮かべるでしょうか。最近では「副首都を目指すよりも、国が進めている『地域未来戦略』という仕組みを大事にした方が、経済が良くなるのではないか」という意見も出ているようです。"
@@ -5997,7 +5997,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "副首都"
   ],
-  "cover": "blog/cover-b32.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b32.jpg",
   "body": [
    {
     "p": "みなさん、こんにちは。大阪副首都構想や都構想の話題になると、「都構想のような中途半端なものではなく、道州制こそ本筋では？」「そもそも道州制と何が違うの？」という声を聞くことがあります。"
@@ -6114,7 +6114,7 @@ window.BLOG_ARTICLES = [
    "地方自治法",
    "副首都"
   ],
-  "cover": "blog/cover-b33.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b33.jpg",
   "body": [
    {
     "p": "みなさんは、大阪の副首都づくりを進める都構想の話題を聞いたとき、こんな疑問を持ったことはありませんか？「わざわざ特別区を作るような新しい仕組みにしなくても、今の大阪府と大阪市が協力し合えばいいのでは？」と。実際、広い地域に関わる仕事は、自治体が力を合わせて仕事を進める「広域連合」や「一部事務組合」を使って処理すれば十分だ、という声もあります。とても自然な疑問ですよね。今回は、法律で確認できる仕組みの範囲をもとに、このやり方で「できること」と「できないこと」を一緒に整理してみます。"
@@ -6279,7 +6279,7 @@ window.BLOG_ARTICLES = [
    "バーチャル大阪都",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b34.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b34.jpg",
   "body": [
    {
     "p": "住民投票を前に、「都構想の代わりに、別の案はないの？」という声をよく見かけます。実は、これまでに5つの「対案」が示され、それぞれの結末があります。公開中の「大阪副首都構想 応援サイト」のQ&Aには、その顛末を一件ずつたどる項目が並んでいます。この記事は、その5つを時系列で読み直したものです。"
@@ -6502,7 +6502,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b35.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b35.jpg",
   "body": [
    {
     "p": "SNSで「特別区になると水道料金が上がるらしい」「議員の数が半分に減らされるらしい」といった話を見かけて、本当なのか気になったことはないでしょうか。公開中の「大阪副首都構想 応援サイト」には、そうした主張を1つずつ取り上げ、説明文と根拠、図解で答える「うそ？ほんと？判定所」というページがあります。この記事は、その判定所そのものの使い方と、並んでいる主張の全体像を紹介するものです。"
@@ -6736,7 +6736,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b36.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b36.jpg",
   "body": [
    {
     "p": "「大阪市はカジノ業者に100億円を払った」「万博は大赤字だった」「IRができたら治安が悪くなる」「夢洲のインフラは全部税金」。どれも、SNSで一度は見かける言い方です。けれど、よく読むと、正しい事実と、別の話が混ざっています。"
@@ -6957,7 +6957,7 @@ window.BLOG_ARTICLES = [
    "地域自治区",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b37.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b37.jpg",
   "body": [
    {
     "p": "「中之島の市役所は、特別区になっても残るん？」「淀川区と天王寺区が中之島を使うって、どういうこと？」――区役所の場所の話は、いちばん気になるところです。この記事は、公開中の「大阪副首都構想 応援サイト」のQ&Aと応援ツールから、本庁舎と窓口の記述だけを取り出して整理するものです。紹介するのは、非公式の応援サイトに書かれている内容です。"
@@ -7144,7 +7144,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b38.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b38.jpg",
   "body": [
    {
     "p": "「副首都」「特別区」「一元化」。聞いたことはあるけれど、人に説明しようとすると言葉に詰まる。そんな言葉を、中学生でも分かる言い方でまとめたのが、公開中の「大阪副首都構想 応援サイト」の用語集です。全38語のうち、この記事では前半の19語を読みます。バラバラに覚えるのではなく、制度の組み立てが分かる順に並べ直しました。サイトは非公式の応援サイトで、大阪維新の会や大阪府・大阪市の公式サイトではありません。"
@@ -7287,7 +7287,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "地方自治法"
   ],
-  "cover": "blog/cover-b39.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b39.jpg",
   "body": [
    {
     "p": "「告示」「減債基金」「経過措置」。ニュースで見かけるのに、意味を聞かれると言葉に詰まる言葉があります。公開中の「大阪副首都構想 応援サイト」の用語集は、そうした言葉を中学生でも分かる言い方で説明しています。収録は全38語。前編では「副首都」から「公選区長」までの19語を扱いました。この後編で読むのは、20語目の「特別区長」から最後の「経過措置」までの19語です。"
@@ -7560,7 +7560,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "情報リテラシー"
   ],
-  "cover": "blog/cover-b40.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b40.jpg",
   "body": [
    {
     "p": "ニュースで「協定書案」「法定協議会」「特別区設置」という言葉を見かけて、少し調べようとしたものの、どのページを見ればいいのか分からずに閉じてしまった。そんな経験はないでしょうか。公開中の「大阪副首都構想 応援サイト」には、報道と、大阪府・大阪市の公表資料と、公式サイトの発信を分けて並べた「公式情報・プロジェクト」のページがあります。この記事は、その並び方を、情報を自分で確かめるための手順として読み直すものです。"
@@ -7719,7 +7719,7 @@ window.BLOG_ARTICLES = [
    "御堂筋",
    "まちづくり"
   ],
-  "cover": "blog/cover-b41.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b41.jpg",
   "body": [
    {
     "p": "大阪駅の北に広がる公園、御堂筋の歩道、夢洲の万博跡地、そして新大阪に届くリニア。大阪市内では、名前は聞くけれど中身までは知らない大きな事業が、いくつも同時に動いています。この記事は、公開中の「大阪副首都構想 応援サイト」の「公式情報・プロジェクト」ページに並ぶ8件を、1本にまとめたものです。数字と予定時期は、同ページに書かれている内容と、そこからリンクされている府・市・事業者の公式ページで確認できる範囲に限りました。決まっていないことは、決まっていないと書きます。"
@@ -7865,7 +7865,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "大阪"
   ],
-  "cover": "blog/cover-b42.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b42.jpg",
   "body": [
    {
     "p": "2026年11月20日から27日までの1週間は、大阪の副首都構想にとって、節目が2つ重なった週でした。26日には、特別区の設計図となる「特別区設置協定書（案）」が法定協議会で決まりました。27日には、政府が副首都整備の「基本的考え方」を公表しています。"
@@ -8070,7 +8070,7 @@ window.BLOG_ARTICLES = [
    "吉村洋文",
    "大阪"
   ],
-  "cover": "blog/cover-b43.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b43.jpg",
   "body": [
    {
     "p": "2026年11月30日と12月1日、横山英幸市長と吉村洋文知事が記者会見に臨みました。この2日間に詰められたのは、成長の果実の還元策と、住民投票の投票権という2つの論点です。どちらも「住民投票で、何を、誰が判断するのか」に関わる話でした。"
@@ -8276,7 +8276,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "暮らし"
   ],
-  "cover": "blog/cover-b44.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b44.jpg",
   "body": [
    {
     "p": "「で、うちはどうなるん？」。家族で副首都の話になると、たいてい、この一言に戻ってきます。制度の名前や法律の話は、食卓には少し遠い。けれど「区役所はどこになるん」「保育所は」「投票は誰が行くん」に置き換えると、急に自分の話になります。"
@@ -8478,7 +8478,7 @@ window.BLOG_ARTICLES = [
    "読みどころ",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b45.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b45.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」のマンガ庫には、4コマ漫画が全42話そろっています。1話が4コマで、1枚の縦長の画像。タイトルボタンを押すと、その場で開きます。第1話が公開されたのは2026年11月29日で、最新の第42話は12月3日に追加されました。ここまでの5日間で、42話です。"
@@ -8716,7 +8716,7 @@ window.BLOG_ARTICLES = [
    "読みどころ",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b46.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b46.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の長編マンガのページに、「あかりとしおりの まち日記」は、1話8コマの縦長1枚の長編マンガです。第1話「幕1枚のモヤモヤ」が公開されたのは2026年11月30日で、第10話「おばあちゃんの心配」は12月3日に追加されました。この記事では、11月30日から12月3日に公開された第1話から第10話を案内します。"
@@ -8937,7 +8937,7 @@ window.BLOG_ARTICLES = [
    "テーマ別",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b47.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b47.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の「動画でわかる大阪副首都構想」には、動画が全43本そろっています。短いもので25秒、長いものは2分を超えます。タイトルボタンを押すと、ページを離れずにその場で開きます。2026年12月3日の更新で、43本目「改革効果額って、ブラックボックスなん？（102秒）」が加わりました。"
@@ -9219,7 +9219,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b48.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b48.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」のマンガに、道頓堀あかりと中之島しおりという2人の女の子が出てきます。4コマ漫画は全42話、長編「あかりとしおりの まち日記」は第10話まで、休憩室の「おさんぽ日記」は全13話。この記事は、公開中のサイトのキャラクター紹介と各話の記述から、2人と、あかりの家族4人を紹介します。サイトのマスコット「ぐるりん」を紹介した記事の姉妹編です。"
@@ -9389,7 +9389,7 @@ window.BLOG_ARTICLES = [
    "経路プラン",
    "大阪"
   ],
-  "cover": "blog/cover-b49.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b49.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト（非公式）」の休憩室に、「大阪観光ガイド」があります。大阪の観光地を367件、神社とお寺を1,440件あつめた、おでかけ用のコーナーです。この記事は、その使い方を、画面の順番に沿って紹介します。政治の話はひと休みして、大阪を歩く準備にどうぞ。"
@@ -9636,7 +9636,7 @@ window.BLOG_ARTICLES = [
    "休憩室",
    "おでかけ"
   ],
-  "cover": "blog/cover-b50.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b50.jpg",
   "body": [
    {
     "p": "大阪府内の神社とお寺を、1,440件。大阪副首都構想の非公式応援サイトの「休憩室」に、そんな一覧があります。観光ガイドのコーナーに並ぶ「大阪の神社お寺」で、小さな社寺まで含めた一覧、季節の「今日のおすすめ神社仏閣」、名前やご利益からの検索、観光スポットと共通の経路プランが、ひとつになっています。"
@@ -9904,7 +9904,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "ほのぼの"
   ],
-  "cover": "blog/cover-b51.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b51.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の休憩室には、制度の話から少し離れてひと息つくための小部屋があります。そこで少しずつ増えているのが、あかりとしおりの日常マンガ「おさんぽ日記」と、大阪のまちを写真でめぐる「大阪さんぽ動画」です。2026年12月3日時点で、日常マンガは全13話、大阪さんぽ動画は全6回。この記事は、公開中の休憩室ページをそのまま読んで、いま何が見られるのかを案内するガイドです。政治の話は出てきません。"
@@ -10119,7 +10119,7 @@ window.BLOG_ARTICLES = [
    "中之島",
    "大阪観光"
   ],
-  "cover": "blog/cover-b52.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b52.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の休憩室には、制度の話から少し離れてひと息つくための小部屋があります。そこでボタンひとつで遊べるのが、「大阪の小ネタ・豆知識」と「あかりとしおりの雑談」の2つです。2026年12月3日時点で、小ネタは14件、雑談は11本。この記事は、公開中の休憩室ページのデータを直接読んで数え、いま何が入っているのかを紹介するガイドです。政治の話は出てきません。"
@@ -10309,7 +10309,7 @@ window.BLOG_ARTICLES = [
    "まちづくり",
    "ニュース"
   ],
-  "cover": "blog/cover-b53.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b53.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の「大阪ニュース」は、大阪のまちづくり・開発・副首都構想に関わるニュースを、日付と出典つきで新しい順に並べているコーナーです。この記事は、そのコーナーに2026年11月から12月3日までに載った5本を、月ごとに並べ直して眺める「月次まとめ」の第1回です。"
@@ -10495,7 +10495,7 @@ window.BLOG_ARTICLES = [
    "投票率",
    "大阪"
   ],
-  "cover": "blog/cover-b54.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b54.jpg",
   "body": [
    {
     "p": "「住民投票で、どれくらいの差で負けたのか」。大阪副首都構想の話をしていると、この質問がよく出ます。2015年と2020年、大阪都構想は2回続けて住民投票で否決されました。その差は10,741票と17,167票です。どちらも「僅差」と一言で片づけられがちですが、数字を並べてみると、同じ「僅差」でも中身は少し違って見えます。この記事では、公開中の応援サイトの「数字で見る大阪」と「ヒストリー」に載っている数字だけを使って、2回の票差を読み直します。3度目の住民投票は2027年4月11日（予定）です。"
@@ -10685,7 +10685,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "暮らし"
   ],
-  "cover": "blog/cover-b55.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b55.jpg",
   "body": [
    {
     "p": "蛇口をひねれば、当たり前に水が出る。その水を運んでいるのが、道路の下に埋まった水道管です。大阪市の水道管は、大都市の中でもいちばん古い部類に入ります。それなのに、配水管の事故の少なさはトップクラスです。「古いのに、大丈夫なの？」という不安に、数字の両面から答えてみます。"
@@ -10859,7 +10859,7 @@ window.BLOG_ARTICLES = [
    "数字で見る",
    "住民投票"
   ],
-  "cover": "blog/cover-b56.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b56.jpg",
   "body": [
    {
     "p": "「大阪市は、4つの特別区に分かれる」。2026年11月26日に法定協議会で決まった特別区設置協定書案には、その新しい区の規模を示す数字が並んでいます。この記事では、人口・議員・職員の3つを横に並べて、4つの特別区の大きさを比べてみます。"
@@ -11091,7 +11091,7 @@ window.BLOG_ARTICLES = [
    "データマップ",
    "住民投票"
   ],
-  "cover": "blog/cover-b57.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b57.jpg",
   "body": [
    {
     "p": "大阪市の24区には、どんな違いがあるのか。2026年12月3日、大阪副首都構想 応援サイトの「数字で見る大阪」に「大阪のデータマップ」が加わりました。24区の地図を、特別区の区割り・人口・高齢化率・子ども割合の4つに切り替えて見られるページです。この記事では、データマップに載っている数字だけを使って、区ごとの街のすがたを読みます。"
@@ -11268,7 +11268,7 @@ window.BLOG_ARTICLES = [
    "数字で見る",
    "住民投票"
   ],
-  "cover": "blog/cover-b58.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b58.jpg",
   "body": [
    {
     "p": "「大阪市の財産は、特別区になると誰のものになるのか」。2026年11月26日に法定協議会で決まった特別区設置協定書案には、その答えが金額で書き込まれています。大阪市の財産は12兆6,088億円。このうち8兆9,617億円が特別区側へ、3兆6,471億円が大阪府へ。数字の行き先を、順に追ってみます。"
@@ -11457,7 +11457,7 @@ window.BLOG_ARTICLES = [
    "数字で見る",
    "住民投票"
   ],
-  "cover": "blog/cover-b59.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b59.jpg",
   "body": [
    {
     "p": "「大阪市の借金は、特別区になると誰が返すのか」。2026年11月26日に決まった特別区設置協定書案には、その答えが金額で書き込まれています。市が発行した市債の残高は2兆7,569億円。このうち2兆7,550億円を大阪府が引き継ぎます。でも、返済にかかるお金の負担は65%と35%に分かれる。借り手と負担者が同じではないところが、この数字のいちばん面白いところです。"
@@ -11646,7 +11646,7 @@ window.BLOG_ARTICLES = [
    "学費",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b101.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b101.jpg",
   "body": [
    {
     "p": "「給食費は、これからも無料なん？」「通っている学校がなくなることはない？」「児童相談所が遠うなるんは、いややな」。副首都構想の話になると、制度の名前より先に、こうした子どもの暮らしの話が出てきます。この記事は、公開中の「大阪副首都構想 応援サイト」のビジョンとQ&Aから、子どもの未来に関わる記述だけを取り出して整理するものです。確認できたことと、確認できないことを分けて書きます。"
@@ -11840,7 +11840,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b102.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b102.jpg",
   "body": [
    {
     "p": "祖父母の通院につきそう日、救急車を呼ぶかもしれない夜、敬老パスで出かける午後、届いた介護保険の通知。お年寄りの暮らしに関わる話は、制度の名前が出てきたとたんに分かりにくくなります。この記事は、公開中の「大阪副首都構想 応援サイト」のQ&Aから、介護保険、敬老パス、高齢者の見守り、救急、病院について書かれていることを集め、家族に説明するつもりで束ね直したものです。お墓については、サイトに記載が見当たらなかったので、後半でそのことを正直に書きます。サイトに書かれている事実だけを使い、決まっていないことは決まっていないと書きます。"
@@ -12059,7 +12059,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "暮らし"
   ],
-  "cover": "blog/cover-b103.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b103.jpg",
   "body": [
    {
     "p": "引っ越しはしなくていい。家も、通っている学校も、いつもの商店街もそのまま。それなのに、住所の表記だけが変わる。2027年4月11日（予定）の住民投票で問われる大阪都構想と、それと一続きの副首都構想は、住んでいる人にそんな「引っ越さない引っ越し」を起こします。"
@@ -12304,7 +12304,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "まちづくり"
   ],
-  "cover": "blog/cover-b104.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b104.jpg",
   "body": [
    {
     "p": "大阪副首都構想（都構想）では、大阪市をなくして4つの特別区を作るという大きな計画が進められています。この記事では、そんな「特別区」という言葉の意味を、中学生でも分かるようにやさしく解説します。"
@@ -12524,7 +12524,7 @@ window.BLOG_ARTICLES = [
    "社会",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b105.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b105.jpg",
   "body": [
    {
     "h": "大都市法の基本って何？"
@@ -12748,7 +12748,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "まちづくり"
   ],
-  "cover": "blog/cover-b106.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b106.jpg",
   "body": [
    {
     "h": "法定協議会って何？"
@@ -12870,7 +12870,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "まちづくり"
   ],
-  "cover": "blog/cover-b107.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b107.jpg",
   "body": [
    {
     "h": "協定書って何？"
@@ -13040,7 +13040,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "お金"
   ],
-  "cover": "blog/cover-b108.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b108.jpg",
   "body": [
    {
     "h": "はじめに"
@@ -13186,7 +13186,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "まちづくり"
   ],
-  "cover": "blog/cover-b109.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b109.jpg",
   "body": [
    {
     "p": "大阪が「副首都構想」と「都構想」を合わせた新しい形に変わろうとしています。その中で出てくるのが「地域自治区」です。この記事では、専門的な言葉はなるべく使わずに、やさしく仕組みを解説します。"
@@ -13375,7 +13375,7 @@ window.BLOG_ARTICLES = [
    "福祉",
    "暮らし"
   ],
-  "cover": "blog/cover-b110.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b110.jpg",
   "body": [
    {
     "h": "広域連合とは何か？"
@@ -13488,7 +13488,7 @@ window.BLOG_ARTICLES = [
    "政治",
    "まちづくり"
   ],
-  "cover": "blog/cover-b111.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b111.jpg",
   "body": [
    {
     "h": "政令指定都市ってどんなところ？"
@@ -13619,7 +13619,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "議員定数"
   ],
-  "cover": "blog/cover-b112.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b112.jpg",
   "body": [
    {
     "h": "大阪副首都構想と北区の位置づけ"
@@ -13741,7 +13741,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "大阪市"
   ],
-  "cover": "blog/cover-b113.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b113.jpg",
   "body": [
    {
     "h": "「大阪副首都・都構想」って何？"
@@ -13879,7 +13879,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "大阪市"
   ],
-  "cover": "blog/cover-b114.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b114.jpg",
   "body": [
    {
     "h": "「大阪副首都・都構想」って何？"
@@ -14013,7 +14013,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "大阪市"
   ],
-  "cover": "blog/cover-b115.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b115.jpg",
   "body": [
    {
     "h": "「大阪副首都・都構想」って何？"
@@ -14150,7 +14150,7 @@ window.BLOG_ARTICLES = [
    "統計",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b116.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b116.jpg",
   "body": [
    {
     "h": "気になる数字の出どころ"
@@ -14256,7 +14256,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "使い方"
   ],
-  "cover": "blog/cover-b117.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b117.jpg",
   "body": [
    {
     "h": "データマップはどこにあるの？"
@@ -14361,7 +14361,7 @@ window.BLOG_ARTICLES = [
    "ファクトチェック",
    "大阪市"
   ],
-  "cover": "blog/cover-b118.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b118.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -14488,7 +14488,7 @@ window.BLOG_ARTICLES = [
    "ファクトチェック",
    "大阪市"
   ],
-  "cover": "blog/cover-b119.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b119.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -14593,7 +14593,7 @@ window.BLOG_ARTICLES = [
    "ファクトチェック",
    "大阪市"
   ],
-  "cover": "blog/cover-b120.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b120.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -14701,7 +14701,7 @@ window.BLOG_ARTICLES = [
    "ファクトチェック",
    "大阪市"
   ],
-  "cover": "blog/cover-b121.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b121.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -14808,7 +14808,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "大阪市"
   ],
-  "cover": "blog/cover-b122.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b122.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -14916,7 +14916,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "大阪市"
   ],
-  "cover": "blog/cover-b123.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b123.jpg",
   "body": [
    {
     "h": "判定所を読む、ということ"
@@ -15020,7 +15020,7 @@ window.BLOG_ARTICLES = [
    "大阪府",
    "大阪市"
   ],
-  "cover": "blog/cover-b124.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b124.jpg",
   "body": [
    {
     "h": "「バーチャル大阪都」って、何のこと？"
@@ -15138,7 +15138,7 @@ window.BLOG_ARTICLES = [
    "天王寺区",
    "住民投票"
   ],
-  "cover": "blog/cover-b60.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b60.jpg",
   "body": [
    {
     "p": "「特別区の名前は、どうやって決まるのか」。2026年11月26日に法定協議会で決まった特別区設置協定書案には、4つの特別区の名前と区域が書かれています。名前は淀川区・北区・中央区・天王寺区。区域は、今の24区を4つにまとめた形です。この名前と区域が、どこで、どう決まるのか。そして「東京と紛らわしくないの？」という声に、今の案はどう答えているのか。順に整理します。"
@@ -15259,7 +15259,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "住民投票"
   ],
-  "cover": "blog/cover-b61.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b61.jpg",
   "body": [
    {
     "p": "「大阪市はいつなくなるのか」。その答えが、協定書案に日付で書かれています。2031年1月1日。この日、大阪市が廃止され、4つの特別区と大阪府への再編が始まります。協定書案が「設置の日」と呼ぶ日です。その日までに何が決まり、その日に何が変わり、何が変わらないのか。時系列で追ってみます。"
@@ -15401,7 +15401,7 @@ window.BLOG_ARTICLES = [
    "数字で見る",
    "住民投票"
   ],
-  "cover": "blog/cover-b62.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b62.jpg",
   "body": [
    {
     "p": "「どの仕事が大阪府に移り、どれが特別区の仕事になるのか」。協定書案の項目5「府と特別区の事務の分担」は、その線引きを決める部分です。今の大阪市と大阪府は、同じような仕事を両方で持っているために「二重行政」と言われてきました。その重なりをどう分け直すのか。協定書案に書かれた範囲で整理します。"
@@ -15534,7 +15534,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2031年1月1日"
   ],
-  "cover": "blog/cover-b63.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b63.jpg",
   "body": [
    {
     "p": "2026年11月26日に法定協議会で決まった「特別区設置協定書案」は、全35ページです。そのうち12ページを占めるのが、最後の項目「その他 ― 副首都の姿」。制度の細かい設計が並ぶ協定書の末尾に、大阪がこれから目指すまちの姿と、成長の果実を住民に返す仕組みが書かれています。数字と制度の話のあとに置かれた「将来像」を、住民の目線で読み解いてみます。"
@@ -15725,7 +15725,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "財政"
   ],
-  "cover": "blog/cover-b64.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b64.jpg",
   "body": [
    {
     "p": "「移行コストは624億円」。2026年11月26日に決まった特別区設置協定書案には、そう書かれています。ただ、この数字だけを見て「高い」とも「安い」とも言えません。何に使うお金なのか、毎年80億円という数字は何なのか、そしてよく混同される1,340億円とは何が違うのか。サイトに載っている数字を、一つずつ並べて読みます。"
@@ -15936,7 +15936,7 @@ window.BLOG_ARTICLES = [
    "地域自治区",
    "住民投票"
   ],
-  "cover": "blog/cover-b65.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b65.jpg",
   "body": [
    {
     "p": "「淀川区」という名前の特別区が、2031年1月1日に生まれます。入るのは、今の此花区・西淀川区・淀川区・東淀川区の4区です。名前は今の淀川区と同じですが、中身は4区分。本庁舎はどこになるのか、窓口は今のままなのか、住所はどう変わるのか。4区の顔ぶれから、順に見ていきます。"
@@ -16120,7 +16120,7 @@ window.BLOG_ARTICLES = [
    "区議会議員",
    "住民投票"
   ],
-  "cover": "blog/cover-b66.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b66.jpg",
   "body": [
    {
     "p": "「北区」という名前の特別区が、2031年1月1日に生まれます。入るのは、今の北区・都島区・福島区・旭区・城東区・鶴見区の6区です。キタの都心から、大川をはさんだ下町、東部の住宅地まで、性格の違う6つの街がひとつの区になります。本庁舎は中之島の現・大阪市役所本庁舎。窓口は今の区役所のままです。6区の顔ぶれから、順に見ていきます。"
@@ -16316,7 +16316,7 @@ window.BLOG_ARTICLES = [
    "住之江区",
    "西成区"
   ],
-  "cover": "blog/cover-b67.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b67.jpg",
   "body": [
    {
     "p": "「中央区」という名前の特別区が、2031年1月1日に生まれます。入るのは、今の中央区・西区・港区・大正区・浪速区・住之江区・西成区の7区。大阪城のある都心から港のベイエリアまで、7区でひとつの区になります。本庁舎、窓口、住所はどうなるのか。順に見ていきます。"
@@ -16488,7 +16488,7 @@ window.BLOG_ARTICLES = [
    "住所表記",
    "住民投票"
   ],
-  "cover": "blog/cover-b68.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b68.jpg",
   "body": [
    {
     "p": "「天王寺区」という名前の特別区が、2031年1月1日に生まれます。入るのは、今の天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の7区です。7区は中央区と並んで4つの特別区で最も多い区分けで、人口は約89万人と最も大きくなります。本庁舎は真法院町の現・天王寺区役所。窓口は今の区役所のままです。7区の顔ぶれから、順に見ていきます。"
@@ -16684,7 +16684,7 @@ window.BLOG_ARTICLES = [
    "地域自治区",
    "住民投票"
   ],
-  "cover": "blog/cover-b69.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b69.jpg",
   "body": [
    {
     "p": "大阪市は、2031年1月1日に4つの特別区に生まれ変わります。そのとき、今の24区に住む自分はどうなるのか。「あなたの区」は、24の行政区から自分の区を選ぶと、入る特別区、本庁舎、窓口、住所の変化、まちの見どころまでを1枚にまとめてくれるページです。この記事では、そこで何が分かるのかを順に案内します。"
@@ -16868,7 +16868,7 @@ window.BLOG_ARTICLES = [
    "大阪さんぽ",
    "水都大阪"
   ],
-  "cover": "blog/cover-b70.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b70.jpg",
   "body": [
    {
     "p": "「水都」と呼ばれる大阪。その北側に、川と海の近くにある4つの区があります。此花区・西淀川区・淀川区・東淀川区です。2031年1月1日には、この4区がまとまって「淀川区」という名前の特別区になります。むずかしい話はひとまず置いて、今回はこの4区を歩いてみます。橋を渡り、川だった道をたどり、商店街のアーケードに入る。そんな一日の下書きとして読んでもらえたらうれしいです。"
@@ -17047,7 +17047,7 @@ window.BLOG_ARTICLES = [
    "街歩き",
    "大阪観光"
   ],
-  "cover": "blog/cover-b71.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b71.jpg",
   "body": [
    {
     "p": "大阪のキタと、東の下町。そのあいだに、性格の違う6つの区が並んでいます。北区・都島区・福島区・旭区・城東区・鶴見区です。中之島のレトロな建物、大川沿いの桜、市場と商店街、そして花の万博の跡地の公園。川と環状線が、6つの街をつないでいます。この記事では、区ごとの見どころを順にたどりながら、半日で歩ける道筋を紹介します。なお、この6区は2031年1月1日に生まれる特別区「北区」の区域になります。"
@@ -17243,7 +17243,7 @@ window.BLOG_ARTICLES = [
    "西成区",
    "大阪観光"
   ],
-  "cover": "blog/cover-b72.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b72.jpg",
   "body": [
    {
     "p": "ミナミの真ん中から、大阪港の岸辺まで。性格の違う7つの区が、ひとつづきに並んでいます。中央区・西区・港区・大正区・浪速区・住之江区・西成区です。道頓堀の看板、大阪城の石垣、海遊館の大水槽、木津川を渡る小さな渡船。にぎわいと、水と、下町の暮らしが重なるエリアを、区ごとに歩いてみます。この7区は、2031年1月1日に生まれる特別区「中央区」の区域になります。"
@@ -17404,7 +17404,7 @@ window.BLOG_ARTICLES = [
    "寺社めぐり",
    "大阪観光"
   ],
-  "cover": "blog/cover-b73.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b73.jpg",
   "body": [
    {
     "p": "大阪の南には、時代の違う顔がいくつも重なっています。聖徳太子ゆかりの四天王寺、住吉大社へ続く上町台地の坂道、鶴橋と生野の市場の熱気、長居公園の広い緑、そして中世の自治都市の面影を残す平野郷。この記事では、天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の7区を、北から南へ順に歩いていきます。なお、この7区は2031年1月1日に生まれる特別区「天王寺区」の区域になります。"
@@ -17609,7 +17609,7 @@ window.BLOG_ARTICLES = [
    "大阪都構想",
    "国の制度"
   ],
-  "cover": "blog/cover-b74.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b74.jpg",
   "body": [
    {
     "p": "2026年11月27日、政府が副首都の整備に関する「基本的考え方」を決定しました。副首都という制度を動かすための、国のルールと日程が示されたことになります。同じ日、吉村洋文知事と横山英幸市長が記者会見に臨み、この文書をどう受け止めたかを語っています。この記事では、何が書かれているのか、なぜ大事なのか、2人の発言がどこで重なりどこで違うのかを整理します。住民投票は2027年4月11日（予定）。副首都と都構想は、一続きの話として進んでいます。"
@@ -17784,7 +17784,7 @@ window.BLOG_ARTICLES = [
    "連携協約",
    "大阪"
   ],
-  "cover": "blog/cover-b75.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b75.jpg",
   "body": [
    {
     "p": "11月の終わりから12月はじめ、同じテーマで、2人が別々に記者から問われています。大阪府知事の吉村洋文さんと、大阪市長の横山英幸さんです。成長の果実の還元、住民投票の投票権、連携協約と特別区のどちらで副首都を目指すのか。論点はほとんど共通なのに、答えの力点は少しずつ違います。この記事では、応援サイトの「記者会見まとめ」にある11月20日から12月2日までの発言だけを使い、同じ問いへの2人の答えを横に並べて読み比べます。住民投票は2027年4月11日（予定）で、都構想と副首都は一続きの話です。"
@@ -17951,7 +17951,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "連携協約"
   ],
-  "cover": "blog/cover-b76.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b76.jpg",
   "body": [
    {
     "p": "吉村知事と横山市長の囲み会見は、制度の言葉がそのまま飛び交う場です。「基本的考え方」「効力発生」「法定協議会」。耳では追えても、どこで何が決まったのかまでは分かりにくいものです。この記事では、2026年11月20日から12月1日までの会見に出てきた言葉だけを拾って、短く説明します。サイトの用語集は全38語ありますが、ここでは会見で実際に口に出た言葉と、その場での使われ方に絞りました。住民投票は2027年4月11日（予定）。副首都と都構想は、一続きの話として進んでいます。"
@@ -18129,7 +18129,7 @@ window.BLOG_ARTICLES = [
    "特別区",
    "大阪都構想"
   ],
-  "cover": "blog/cover-b77.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b77.jpg",
   "body": [
    {
     "p": "2026年12月の記者会見を、月ごとにまとめて追う連載の第1回です。12月3日時点で公開されている12月の会見記録は、12月1日の知事と市長、12月2日の知事の3件。このうち都構想・副首都構想に触れたのは、12月1日の知事会見だけでした。件数だけを見ると少なく感じますが、月の単位で並べると、12月がどんな月なのかが見えてきます。この記事では、いま公開されている範囲を整理し、これから更新されるたびに同じ形で読めるよう、見取り図を作ります。住民投票は2027年4月11日（予定）。副首都と都構想は、一続きの話として進んでいます。"
@@ -18305,7 +18305,7 @@ window.BLOG_ARTICLES = [
    "区役所",
    "暮らし"
   ],
-  "cover": "blog/cover-b78.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b78.jpg",
   "body": [
    {
     "p": "「特別区になると、住民サービスが下がるんじゃないか」。住民投票を前に、いちばん多く聞く不安です。窓口が遠くなる、お金が府に取られる、権限が小さくなる。不安の理由はいくつかありますが、突き詰めると「サービス水準を何が決めているのか」という同じ問いに行き着きます。この記事では、公開サイトのQ&Aと協定書案の読み解きに出てくる事実だけを使って、水準を左右する5つの条件を一つずつ確かめます。住民投票は2027年4月11日（予定）で、副首都構想と都構想は一続きの取り組みです。"
@@ -18489,7 +18489,7 @@ window.BLOG_ARTICLES = [
    "2020年",
    "2027年"
   ],
-  "cover": "blog/cover-b79.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b79.jpg",
   "body": [
    {
     "p": "2015年5月17日と2020年11月1日。大阪市を特別区に再編する案は、いずれも僅差で否決されました。3度目の住民投票は2027年4月11日（予定）です。「2度も否決されたのに、なぜもう一度」という声がある一方で、この10年で案の中身も、それを取り巻く条件も変わりました。この記事では、賛成・反対のどちらかに寄せるのではなく、3回の住民投票で何が問われ、何がどう変わったのかを、区割り・時期・費用・仕組み・法律の土台という5つの条件で並べます。副首都と都構想は、一続きの話です。"
@@ -18661,7 +18661,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "基礎自治体"
   ],
-  "cover": "blog/cover-b80.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b80.jpg",
   "body": [
    {
     "p": "「大阪市がなくなるらしい」。そう聞くと、住んでいる街そのものが消えてしまうように思えます。でも、なくなるのは「大阪市という自治体の形」です。まちや、暮らしの場所が消えるわけではありません。この記事では、2026年11月26日に決まった特別区設置協定書案と、公開中の応援サイトのQ&A・「変わらないこと」のページをもとに、「市という制度」と「住所・地名」という2つの層を分けて、どこまでが本当なのかを確かめます。住民投票は2027年4月11日（予定）、特別区が始まるのは2031年1月1日の想定です。副首都と都構想は、一続きの話です。"
@@ -18825,7 +18825,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪市"
   ],
-  "cover": "blog/cover-b81.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b81.jpg",
   "body": [
    {
     "p": "「大阪の特別区は、東京23区の真似なんじゃないの」。住民投票を前に、よく聞かれる疑問です。結論から書くと、「広域の仕事は都・府が、身近な仕事は区が担う」という大都市制度の型は、東京と共通しています。大阪府と特別区の事務の分担も、東京都と特別区の分担の考え方をベースに、法定協議会で決められました。そのうえで、生まれ方、権限の配り方、窓口の残し方、1つの区の規模、財政の作り方、名前と住所は違います。似ている部分を先に認めたうえで、違う部分を6つに分けます。副首都と都構想は一続きの話で、目的は東京をコピーすることではなく、東京への一極集中をやわらげ、首都が止まっても国が止まらない備えを持つことにあります。"
@@ -18985,7 +18985,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "二重行政"
   ],
-  "cover": "blog/cover-b82.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b82.jpg",
   "body": [
    {
     "p": "「都構想と副首都は別の制度なのに、一緒に問うのは混乱では？」。住民投票を前に、よく聞かれる声です。先に結論を書きます。2027年4月11日（予定）の住民投票で問われるのは、特別区設置協定書（案）全体への賛否です。副首都の指定は、副首都法に基づいて国が別の手続きで決めるもので、投票で決まるものではありません。では、なぜ一続きに語られるのか。法律の要件、府と市の役割分担、投票で決まることの3つに分けて整理します。"
@@ -19145,7 +19145,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "2020年"
   ],
-  "cover": "blog/cover-b83.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b83.jpg",
   "body": [
    {
     "p": "2027年4月11日（予定）の住民投票で、大阪市民が問われるのは、特別区設置協定書（案）全体への賛否です。賛成か反対かを決める前に、まず知っておきたいのは、その日に投票所で何をするのかということ。受付から投票箱まで、体を動かす手順は4つしかありません。この記事では、大阪市選挙管理委員会の案内と、前回2020年の住民投票の資料をもとに、投票日の1日を順番にたどります。副首都と都構想は一続きの話ですが、当日の動きは、制度の議論とは別に決まった手順として存在します。"
@@ -19305,7 +19305,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "住民投票"
   ],
-  "cover": "blog/cover-b125.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b125.jpg",
   "body": [
    {
     "p": "「区役所で全部の手続きはできるの？」。特別区になると、身近な窓口でどこまで済むのか、という疑問です。先に結論を書きます。日常の手続きは、今の区役所の場所のまま。特別区の本庁舎も今ある庁舎を使い、遠くに新しくできるわけではありません。ただ、本庁でしか扱わない専門的な手続きは、今もこれからも残ります。「全部が近所で完結する」わけでも、「結局は本庁舎まで行く」わけでもない。この記事では、窓口へ行く人の目線で、手続きの分かれ道を整理します。"
@@ -19463,7 +19463,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "財政調整"
   ],
-  "cover": "blog/cover-b126.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b126.jpg",
   "body": [
    {
     "p": "「図書館は、隣の区の本も借りられるの？」。身近な施設ほど、特別区になった後の使い勝手が気になります。先に結論を書きます。図書館の貸し借りの細かいルールまで確定した一次情報は、現時点では確認できていません。そのため「今と同じ」と断定はできません。一方で、協定書案には、今ある施設はそのまま使うこと、区をまたぐサービスは特別区同士の連携で続けること、市内に1か所しかない施設は共同利用の調整をすること、という方針が書かれています。決まっていることと、これから決まることを分けて整理します。"
@@ -19617,7 +19617,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "地方自治法"
   ],
-  "cover": "blog/cover-b127.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b127.jpg",
   "body": [
    {
     "p": "「大阪市を廃止しなくても、特別市を目指せばよかったのでは？」。住民投票を前に、こんな声をよく聞きます。先に結論を書きます。特別市は、今の地方自治法に存在しない制度です。実現には国の法律の整備が必要で、今回の住民投票で選べる選択肢ではありません。副首都法が行政体制の選択肢として用意したのは、特別区の設置か、政令市との連携協約の2つです。特別市という制度の位置づけと、今回の制度との違いを、事実に沿って整理します。"
@@ -19766,7 +19766,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2027年"
   ],
-  "cover": "blog/cover-b128.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b128.jpg",
   "body": [
    {
     "p": "「1つの家を4つに分けたら、台所も玄関も4つになって、かえってお金がかかるのでは？」。特別区の話をすると、よく出てくるたとえです。先に結論を書きます。移行にお金がかかるのは事実で、2026年の協定書案では初期費用624億円、毎年の経費約80億円と試算されています。ただし「家を4つに分ける」というたとえは、実際の設計と合いません。新しい庁舎を4つ建てるわけでも、職員が4倍になるわけでもありません。どこが違うのかを、費用の面から順に見ていきます。"
@@ -19923,7 +19923,7 @@ window.BLOG_ARTICLES = [
    "国の制度",
    "地方自治"
   ],
-  "cover": "blog/cover-b129.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b129.jpg",
   "body": [
    {
     "p": "「副首都法は、大阪が有利になるように作られたのでは？」。法律の成立が大阪の動きと重なっているだけに、素直に出てくる疑問です。先に結論を書きます。指定の要件は「大阪」という名前ありきの基準ではなく、首都機能の代替を担える都市の条件を並べたものです。候補は大阪だけではなく、指定に先着順も数の上限もありません。法律は特別区の設置を必須ともしておらず、政令市を残したままの連携協約という道も認めています。ただし、法律ができるきっかけに大阪の政治の動きがあったことは事実で、その点は隠しません。有利に見える点と、制度として開かれている点を、分けて整理します。"
@@ -20085,7 +20085,7 @@ window.BLOG_ARTICLES = [
    "2027年",
    "地方自治"
   ],
-  "cover": "blog/cover-b130.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b130.jpg",
   "body": [
    {
     "p": "「特別区を4つ作ったら、今度は特別区と府で、新しい二重行政が生まれるのでは？」。大阪市を4つに分ける話では、ここが気になります。結論から書きます。新制度は、同じ仕事を2つの役所が両方持つ構造をなくす設計です。協定書で仕事の持ち主を先に決め、法律にも「相互に競合しない」義務があり、連絡調整は府の仕事、常設の話し合いの場と財政調整も用意されています。ただし、調整が必要な場面はゼロになりません。残る調整と、これまでの二重行政は性質が違います。その違いを整理します。"
@@ -20250,7 +20250,7 @@ window.BLOG_ARTICLES = [
    "ファクトチェック",
    "大阪市"
   ],
-  "cover": "blog/cover-b131.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b131.jpg",
   "body": [
    {
     "p": "「大阪副首都構想」をめぐる報道は、サイトの報道欄に2026年11月10日から12月2日まで11本が並んでいます。見出しを順に読むと、同じ出来事でも紙面ごとに力点が違うことが分かります。決定を淡々と伝える記事、名前の分かりにくさを突く記事、職員の数をただす記事。この記事では、その11本を「前進として報じられたこと」と「懸念として報じられたこと」に分け、サイトのQ&Aが示す事実と重ねます。賛否のどちらかに決めるためではなく、両方の見方を手元に置くために使ってください。"
@@ -20410,7 +20410,7 @@ window.BLOG_ARTICLES = [
    "連携協約",
    "地方自治"
   ],
-  "cover": "blog/cover-b132.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b132.jpg",
   "body": [
    {
     "p": "「副首都」と聞くと、大阪だけの話に見えます。でも、名乗りを上げているのは大阪だけではありません。2026年11月28日の読売新聞は、政府が2027年6月以降に申請を受け付け、10〜11月に指定する見通しで、北海道・愛知・大阪・福岡の4道県が準備を進めていると報じました。サイトの報道欄にも、この見出しが載っています。ここでは、報道の見出しと、公開しているQ&A・構想ページの範囲で、4道県の現在地と指定までの道筋を整理します。どこが指定されるかは決めつけず、制度の動きを順番に見ていきます。"
@@ -20567,7 +20567,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2027年"
   ],
-  "cover": "blog/cover-b133.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b133.jpg",
   "body": [
    {
     "p": "「あなたのもっと！を聞かせてください」。大阪維新の会が2026年11月27日に発表した「大阪副首都構想」では、住民サービスの具体策をアンケートで募集し、住民投票までにまとめて政策に反映する方針が示されました。サイトの公式情報ページにも、このアンケートのカードが1枚あります。ここでは、何を聞かれ、どこから入り、どんな手順で声を出せるのかを、サイトの掲載内容と、公式アンケートのページで2026年12月3日に確かめた範囲で案内します。先に結論を書くと、回答は3つの画面で、聞かれるのは住まい・性別・年代と、住民サービスへの意見1つ（1,000字まで）。投票ではないので賛否を問う欄ではなく、締切日の表示もありません。"
@@ -20721,7 +20721,7 @@ window.BLOG_ARTICLES = [
    "2027年",
    "大阪"
   ],
-  "cover": "blog/cover-b134.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b134.jpg",
   "body": [
    {
     "p": "森之宮と聞いて、まず思い浮かぶのは大阪城公園ではないでしょうか。その東側で、1万人を超える観客を収容するアリーナの計画が動いています。2026年11月30日、大阪メトロが、アリーナ開発の優先交渉権者を三菱地所を代表とする5社の共同事業体に決めたと発表しました。この記事では、このサイトに載っている範囲で、何が決まって、何がまだ決まっていないのか。そして、この開発が周りの暮らしとどう関わるのかを整理します。"
@@ -20911,7 +20911,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "読み方"
   ],
-  "cover": "blog/cover-b135.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b135.jpg",
   "body": [
    {
     "p": "2026年11月26日、法定協議会で特別区設置協定書案が決まりました。住民投票で賛否を問われるのは、この協定書そのものです。サイトでは8つの論点に分けて読み解いていますが、原文のPDFを開くと、最初のページから表と条文が続いて、どこから手を付ければいいか分からなくなります。この記事では、PDFの構成を地図にして、自分の関心のある論点がどこに書かれているかを引けるようにします。一次資料の読み方の、協定書案バージョンです。"
@@ -21116,7 +21116,7 @@ window.BLOG_ARTICLES = [
    "コンテンツ案内",
    "2027年"
   ],
-  "cover": "blog/cover-b136.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b136.jpg",
   "body": [
    {
     "p": "大阪副首都構想の仕組みを、動く図で見られるコーナーが、サイトの「図解GIF」ページです。2026年12月4日時点で、86点の図解が並んでいます。どれも短いアニメーションで、止まった図では追いにくい「変わる前と変わる後」の違いを、順番に見せてくれます。"
@@ -21289,7 +21289,7 @@ window.BLOG_ARTICLES = [
    "見どころ",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b137.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b137.jpg",
   "body": [
    {
     "p": "長編マンガ「あかりとしおりの まち日記」は、大阪副首都構想 応援サイトに掲載されている1話8コマの縦長マンガです。道頓堀あかりと中之島しおりの2人が、まちで見かけたことから疑問を持ち、調べて、誰かに話すまでを描いています。2026年12月3日時点で、第1話から第23話までの全23話がそろっています。第1話が公開されたのは11月30日で、第10話「おばあちゃんの心配」から第23話「区の名前、どう決まるん？」までの14話は、すべて12月3日に追加されたものです。"
@@ -21464,7 +21464,7 @@ window.BLOG_ARTICLES = [
    "2031年",
    "大阪市"
   ],
-  "cover": "blog/cover-b138.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b138.jpg",
   "body": [
    {
     "p": "大阪副首都構想 応援サイトの動画は、2026年12月3日時点で、解説動画44本と縦型ショート動画6本の合わせて50本になりました。前回このブログで43本を案内したときから、1本増えています。"
@@ -21657,7 +21657,7 @@ window.BLOG_ARTICLES = [
    "学校",
    "住民投票"
   ],
-  "cover": "blog/cover-b139.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b139.jpg",
   "body": [
    {
     "p": "「で、うちはどうなるん」。家族で副首都の話になると、たいてい、この一言に戻ります。制度の名前や法律の話は食卓には遠い。けれど「引っ越しは要るん」「税金は上がるん」「学校はどうなるん」に置き換えると、急に自分の話になります。"
@@ -21862,7 +21862,7 @@ window.BLOG_ARTICLES = [
    "大阪市内",
    "大阪"
   ],
-  "cover": "blog/cover-b140.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b140.jpg",
   "body": [
    {
     "p": "「大阪観光ガイド」は、大阪の観光地を367件あつめた休憩室のコーナーです。エリアは9つに分かれていて、この記事では第1弾として「大阪市内・キタ」を歩きます。キタの区分は、北区・都島区・福島区・淀川区・東淀川区・旭区の6区。スポットは63件あります。中之島のレトロ建築、梅田の駅前、天満の商店街、大川沿いの桜、そして十三や新大阪の下町まで、ひと続きで歩ける範囲です。"
@@ -22032,7 +22032,7 @@ window.BLOG_ARTICLES = [
    "大阪市内",
    "大阪"
   ],
-  "cover": "blog/cover-b141.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b141.jpg",
   "body": [
    {
     "p": "「大阪観光ガイド」は、大阪の観光地を367件あつめた休憩室のコーナーです。エリアは9つに分かれていて、この記事では第2弾として「大阪市内・中央」を歩きます。区分の名前は中央ですが、中身は中央区・西区・天王寺区・浪速区の4区。難波、道頓堀、心斎橋、新世界、通天閣、そして四天王寺と天王寺。大阪らしいにぎわいが集まる「ミナミ」の一帯で、スポットは74件あります。"
@@ -22211,7 +22211,7 @@ window.BLOG_ARTICLES = [
    "モデルコース",
    "大阪"
   ],
-  "cover": "blog/cover-b142.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b142.jpg",
   "body": [
    {
     "p": "「大阪観光ガイド」は、大阪の観光地を367件あつめた休憩室のコーナーです。エリアは9つに分かれていて、この記事はエリア別シリーズの第3弾。「大阪市内・湾岸」のベイエリアを歩きます。湾岸の区分は此花区・港区・大正区・西淀川区の4区で、スポットは21件あります。ジンベエザメの海遊館と大きな観覧車の天保山、テーマパークと夢洲の此花区、木津川の渡し船が残る大正区、川だった道を歩ける西淀川区。コンテナと客船、赤い橋と観覧車が同じ空の下に並ぶ、大阪の港の匂いが濃く残る一角です。営業時間や料金はガイドに載っていないので、出かける前に各施設の公式案内で確かめてください。副首都の話はひと休みして、おでかけの計画にどうぞ。"
@@ -22374,7 +22374,7 @@ window.BLOG_ARTICLES = [
    "モデルコース",
    "大阪"
   ],
-  "cover": "blog/cover-b143.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b143.jpg",
   "body": [
    {
     "p": "「大阪観光ガイド」は、大阪の観光地を367件あつめた休憩室のコーナーです。エリアは9つに分かれ、この記事はエリア別シリーズの第4弾。今回は「大阪市内・東部」と、大阪府内の4エリアを歩きます。東部は東成・生野・城東・鶴見の4区で11件。府内は北摂・北河内67件、大阪府・東部36件、堺・南河内28件、泉州30件の161件です。鶴橋の市場から鶴見緑地、池田と伊丹、石切さんと花園、堺の古墳、岸和田から関西空港まで。営業時間や料金はガイドにないので、出かける前に各施設の公式案内で確かめてください。"
@@ -22544,7 +22544,7 @@ window.BLOG_ARTICLES = [
    "2026年12月",
    "大阪市"
   ],
-  "cover": "blog/cover-b144.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b144.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」の「大阪ニュース」は、大阪のまちづくり・開発・副首都構想に関わるニュースを、日付と出典つきで新しい順に並べているコーナーです。この記事は、そのコーナーを月ごとに眺める「月次まとめ」の第2回。前回の第1回は、11月30日から12月2日までの5本を扱いました。今回は2026年12月3日時点の掲載分、全8件を並べ直します。12月分が7件、11月分が1件。前回から3本増えて、12月の顔ぶれが少しにぎやかになりました。"
@@ -22713,7 +22713,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "一次資料"
   ],
-  "cover": "blog/cover-b145.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b145.jpg",
   "body": [
    {
     "p": "「特別区の職員は、本当に足りるのか」。2026年12月2日、読売テレビがこうした報道を出しました。サイトの報道欄にも、その見出しが並んでいます。「【都構想】『特別区』職員は本当に足りる？…現場4局試算『2300人超の増員必要』も…事務局発表の試算とは大きな隔たり 内部資料で判明」。一方、2026年の協定書案には、4つの特別区の職員配置の目安として、4区あわせて約12,800人という数字が示されています。2,300人超と約12,800人。並べると、かなり離れて見えます。この記事では、この2つをそのまま比べるのではなく、何を数えた数字なのか、いつの時点の話なのか、誰の試算なのかを分けて整理します。第10本「職員はどうなる？ 行き先と給与を数字で分けて考える」の続編です。"
@@ -22864,7 +22864,7 @@ window.BLOG_ARTICLES = [
    "ロードマップ",
    "2027年2月"
   ],
-  "cover": "blog/cover-b146.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b146.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」のロードマップには、構想の策定から住民投票までの歩みが、実施済みと予定を色分けして並べてあります。この記事は、その中でもいちばん手前の部分、2026年12月から2027年4月11日（予定）の投票日までの4か月あまりを、時系列で追いかけるものです。"
@@ -23023,7 +23023,7 @@ window.BLOG_ARTICLES = [
    "事務分担",
    "防災"
   ],
-  "cover": "blog/cover-b147.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b147.jpg",
   "body": [
    {
     "p": "「119番に電話したら、誰が来てくれるのか」。特別区になると消防が大阪府に移る、と聞いて、いちばん気になるのはここではないでしょうか。先に結論を書くと、通報の仕組みも、助けに来てくれる仕組みも、なくなるわけではありません。変わるのは、消防という仕事の「持ち主」です。この記事では、その2つを分けて整理します。"
@@ -23175,7 +23175,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2027年4月11日"
   ],
-  "cover": "blog/cover-b148.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b148.jpg",
   "body": [
    {
     "p": "2026年の協定書案に、「大阪消防庁」「大阪警視庁」という名前が出てきました。どちらも「仮称」と添えられていて、まだ存在しない組織です。この記事は、この2つの名前が何を指しているのか、どこまでが決まっていて、どこからがこれからの話なのかを、公開サイトの記載に沿って整理するものです。"
@@ -23345,7 +23345,7 @@ window.BLOG_ARTICLES = [
    "2027年4月11日",
    "協定書案"
   ],
-  "cover": "blog/cover-b149.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b149.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト」のQ&Aには、「災害対策本部は、新しい特別区の4箇所にしか置かれなくなるのでは？」という質問が載っています。2020年11月の住民投票のときにも広がった言い方で、いまも折に触れて見かけます。けれど、この言い方には根拠がありません。産経新聞のファクトチェックは「根拠不明」と判定しています。"
@@ -23501,7 +23501,7 @@ window.BLOG_ARTICLES = [
    "基本的考え方",
    "副首都指定"
   ],
-  "cover": "blog/cover-b150.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b150.jpg",
   "body": [
    {
     "p": "「副首都の整備には、巨額の国費がかかるのでは」。大阪副首都構想について調べると、よく出てくる不安がこれです。もっともな疑問だと思います。2026年10月に副首都法が施行され、大阪の取り組みが国の制度に位置づけられてから、この言葉を目にする機会も増えました。"
@@ -23659,7 +23659,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2027年4月11日"
   ],
-  "cover": "blog/cover-b151.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b151.jpg",
   "body": [
    {
     "p": "「住民税は、上がるの？」。大阪副首都構想の話をしていると、いちばん多く返ってくるのが、この質問です。先に結論を書くと、制度が変わった日に住民税の金額が自動で上がる、という仕組みにはなっていません。変わるのは、金額ではなく「納める先」です。"
@@ -23819,7 +23819,7 @@ window.BLOG_ARTICLES = [
    "2027年4月11日",
    "協定書案"
   ],
-  "cover": "blog/cover-b152.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b152.jpg",
   "body": [
    {
     "p": "「副首都への賛否を問う住民投票」。ニュースや会話では、そう言い切られることがあります。けれど、実際に投票で問われるのは何なのか。ここを確かめずに読み進めると、話がかみ合わなくなります。先に結論を書くと、投票の対象は「特別区設置協定書」の全体です。そして、副首都の指定は、この投票とは別の国の手続きで決まります。この記事では、その2段構えを、順番にほどいていきます。"
@@ -23968,7 +23968,7 @@ window.BLOG_ARTICLES = [
    "2027年4月11日",
    "総務大臣"
   ],
-  "cover": "blog/cover-b153.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b153.jpg",
   "body": [
    {
     "p": "「可決されたら、その日から大阪は生まれ変わる」。そんなふうに言われることがあります。けれど、実際はそうではありません。住民投票で可決されても、4つの特別区が始まるのは2031年1月1日の想定です。投票日は2027年4月11日（予定）ですから、その間に3年9か月の準備期間があります。この記事では、投票のあとに何が待っているのかを、サイトで確認できる範囲で、時系列に沿って並べていきます。"
@@ -24152,7 +24152,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "2027年4月11日"
   ],
-  "cover": "blog/cover-b154.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b154.jpg",
   "body": [
    {
     "p": "「第1副首都」という言葉を、ニュースや会話で見かけたことはあるでしょうか。2026年11月27日、吉村知事が記者会見で使った言い方です。けれど「第1」と聞くと、ほかの地域より上なのか、順番を競うものなのか、と身構えてしまいます。先に結論を書くと、これは順位の話ではありません。大阪が担う役割の重さの話です。この記事では、その「第1」を、政府の「基本的考え方」と知事の発言から、順番にほどいていきます。"
@@ -24297,7 +24297,7 @@ window.BLOG_ARTICLES = [
    "2031年",
    "大阪府"
   ],
-  "cover": "blog/cover-b155.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b155.jpg",
   "body": [
    {
     "p": "「なにわ筋線」という名前は、ニュースでも工事の看板でも見かけるようになりました。けれど、どこからどこへ伸びる線なのか、と聞かれてすぐ答えられる人は、案外少ないのではないでしょうか。この記事では、公開サイトの「公式情報・プロジェクト」に載っている内容を軸に、この1本の路線がどこを結び、何が便利になるのかを、開業目標とセットで整理します。"
@@ -24452,7 +24452,7 @@ window.BLOG_ARTICLES = [
    "2032年度",
    "大阪市"
   ],
-  "cover": "blog/cover-b156.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b156.jpg",
   "body": [
    {
     "p": "「淀川左岸線（2期）」という名前を、聞いたことはあるでしょうか。淀川の左岸、つまり川の南側の市街地の下を、海老江ジャンクションから新御堂筋まで結ぶ、約4.4kmの自動車専用道路です。大阪市と阪神高速道路が協力して整備を進めていて、完成の目標は2032年度とされています。ただし、この目標には「トンネル工事等が順調に進んだ場合」という条件が付いています。この記事では、どこからどこまでを結ぶのか、何のために造るのか、そして「目標」と「決定」の違いを、大阪市の事業概要とサイトの記述から順に確かめます。"
@@ -24573,7 +24573,7 @@ window.BLOG_ARTICLES = [
    "梅田",
    "難波"
   ],
-  "cover": "blog/cover-b157.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b157.jpg",
   "body": [
    {
     "p": "「御堂筋」という名前は、大阪で暮らしていれば一度は耳にします。大阪のシンボルストリートと呼ばれる通りで、車も人も多く行き交います。その御堂筋が、車中心から人中心のストリートへ変わろうとしています。ただし、もう変わったところと、これから変わる目標は、分けて読む必要があります。この記事では、公開サイトの「公式情報・プロジェクト」に載っている内容と、そこからたどれる大阪市の公表資料をもとに、いまどこまで来ているのかを整理します。"
@@ -24722,7 +24722,7 @@ window.BLOG_ARTICLES = [
    "森之宮",
    "大阪府"
   ],
-  "cover": "blog/cover-b158.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b158.jpg",
   "body": [
    {
     "p": "「空飛ぶクルマ」と聞くと、まだ少し先の話のように感じます。けれど大阪では、そのための「場所」がもうできています。2025年の大阪・関西万博ではデモ飛行が行われ、拠点となった「大阪港バーティポート」は、日本初の空飛ぶクルマ専用の離着陸場として2025年3月に完成しました。運営しているのはOsaka Metroです。この記事では、万博のデモ飛行の次に何が起きるのかを、誰が運営しているのか、いつを目標にしているのか、という2つの点から整理します。ブログ第41記事「大阪市内で進むプロジェクト8件」で1項目だけ触れた話を、もう少し深く見ていく続編です。"
@@ -24867,7 +24867,7 @@ window.BLOG_ARTICLES = [
    "インフラ",
    "大阪府"
   ],
-  "cover": "blog/cover-b159.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b159.jpg",
   "body": [
    {
     "p": "「リニア中央新幹線は、いつ新大阪に来るのか」。結論から書くと、大阪までの開業時期はまだ決まっていません。ただし、決まっていないのは時期だけです。どこまでが決まっていて、どこからがこれからなのか。そこを分けて見ると、ニュースの読み方が変わります。この記事は、公開サイトの「公式情報・プロジェクト」にある説明と、そこからリンクされているJR東海・大阪市の一次資料をもとに、いまの位置を整理するものです。"
@@ -25003,7 +25003,7 @@ window.BLOG_ARTICLES = [
    "ベイエリア",
    "夢洲駅"
   ],
-  "cover": "blog/cover-b160.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b160.jpg",
   "body": [
    {
     "p": "「万博が終わったら、夢洲はどうなるん？」。ベイエリアで、よく出る疑問です。答えは「終わらない」。夢洲には、万博の前から島全体の使い方を決めた「夢洲まちづくり基本方針」があり、島を3つの期に分けて順番につくる段取りが書かれています。この記事では、公開サイトの「公式情報・プロジェクト」と、そこからたどれる大阪市の公表資料から、3つの期の中身と現在地を見ていきます。IR（統合型リゾート）の中身には踏み込みません。"
@@ -25148,7 +25148,7 @@ window.BLOG_ARTICLES = [
    "図書館",
    "バーチャル大阪都"
   ],
-  "cover": "blog/cover-b161.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b161.jpg",
   "body": [
    {
     "p": "4コマ漫画のマンガ庫に、第43話から第55話までの13話が増えました。2026年12月3日に、3回に分けて追加された分です。前の記事では全42話を5つのまとまりで案内しました。この記事はその続編として、増えた13話を暮らし・制度・投票の3つに分けて案内します。"
@@ -25299,7 +25299,7 @@ window.BLOG_ARTICLES = [
    "読み方",
    "大阪"
   ],
-  "cover": "blog/cover-b162.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b162.jpg",
   "body": [
    {
     "p": "ニュースで「住民税はどうなるの」「災害対策本部は4か所だけ？」と見かけて、どの記事を読めばいいか迷ったことはないでしょうか。ブログの「論点」タブにある「論点チェッカー」は、その迷いを減らすための道具です。関心のあるテーマを選ぶと、その論点の「事実」「よくある主張への判定」「関連するQ&A」「関連するブログ記事」が1か所にまとまって出ます。この記事では、7つのテーマがどう違い、どこから入ると早いのかを案内します。"
@@ -25465,7 +25465,7 @@ window.BLOG_ARTICLES = [
    "4コマ漫画",
    "休憩室"
   ],
-  "cover": "blog/cover-b163.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b163.jpg",
   "body": [
    {
     "p": "この応援サイトは、トップを入れて37ページあります。ページが増えたぶん、「どこから読めばいいのか分からない」という声も届くようになりました。この記事では、中心になるページを「知る」「確かめる」「楽しむ」「広める」の4つの目的に分けて、1ページずつ、そのページが答えている問いを1行で示します。画面の操作の説明ではなく、読みたい問いからページを選ぶための道しるべです。"
@@ -25643,7 +25643,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "副首都"
   ],
-  "cover": "blog/cover-b164.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b164.jpg",
   "body": [
    {
     "p": "「特別区にすれば毎年800億円を超える黒字、大阪市を残せば赤字になる」――そんな試算が報道され、「維新に都合よく作られた恣意的な試算では」という批判も出ています。この記事では、もとの公式資料に当たって、大阪市を存続させた場合と特別区を設置した場合を、財政試算を軸に比べてみます。数字はすべて、法定協議会に示された公式資料のものです。"
@@ -25786,7 +25786,7 @@ window.BLOG_ARTICLES = [
    "財政",
    "大阪"
   ],
-  "cover": "blog/cover-b165.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b165.jpg",
   "body": [
    {
     "p": "「大阪市が政令市でなくなると、宝くじの販売による収益を失います。大阪市は年間96億円を宝くじ販売から得ているそうですが、この収入をそっくり府に奪われます」――2026年11月28日、Xにこんな投稿がありました（江草乗氏）。税金でも似た言い回しがあります。「固定資産税や法人市民税、特別土地保有税の3税が府税に変わり、市税の約7割が府に吸い上げられる」というものです（FACTA ONLINE、2020年11月）。「奪われる」「吸い上げられる」は強い言葉です。この記事では、公式資料に当たって、お金の行き先を1つずつ確かめます。"
@@ -25914,7 +25914,7 @@ window.BLOG_ARTICLES = [
    "制度",
    "大阪市"
   ],
-  "cover": "blog/cover-b166.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b166.jpg",
   "body": [
    {
     "p": "「大阪の特別区は、東京の真似では？」――そんな疑問に答えるため、大阪市の公式資料「東京の区からみた大阪都構想」を参考に、当サイトで東京23区と大阪の特別区の違いを整理しました。この記事は当サイトが作成したもので、数字は現在の制度設計と最新の統計で示します。"
@@ -26043,7 +26043,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "まちづくり"
   ],
-  "cover": "blog/cover-b167.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b167.jpg",
   "body": [
    {
     "p": "2026年12月4日、大阪副首都構想 応援サイト（非公式）に、「比べてみる ― 特別区になる場合／今のままの場合」というページが加わりました。6つのテーマについて、「特別区になる場合」と「今のままの場合」を、左右（スマートフォンでは上下）に並べて読めるページです。"
@@ -26242,7 +26242,7 @@ window.BLOG_ARTICLES = [
    "暮らし",
    "比較"
   ],
-  "cover": "blog/cover-b168.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b168.jpg",
   "body": [
    {
     "p": "「特別区になると、区役所の窓口は遠くなるの？」「住所が変わって、引っ越しが必要になるの？」。大阪副首都構想の話で、最初に出てくる不安は、たいていこの2つです。"
@@ -26456,7 +26456,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "比較"
   ],
-  "cover": "blog/cover-b169.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b169.jpg",
   "body": [
    {
     "p": "「税金と財政」は、「比べてみる」の6つのテーマの中で、いちばん数字が多く並ぶところです。1人当たりの税収の差、交付金の割合、財産と借金の分け方、移行にかかる費用。どれも大事な数字ですが、並べて読むと、かえって全体が見えにくくなります。"
@@ -26673,7 +26673,7 @@ window.BLOG_ARTICLES = [
    "市営住宅",
    "大阪"
   ],
-  "cover": "blog/cover-b170.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b170.jpg",
   "body": [
    {
     "p": "大阪副首都構想 応援サイト（非公式）に、2026年12月4日、「比べてみる ― 特別区になる場合／今のままの場合」のページができました。6つのテーマを、左右（スマホでは上下）に並べて読めるページです。この記事では、その3番目にある「福祉・医療サービス」を取り上げます。"
@@ -26851,7 +26851,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b171.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b171.jpg",
   "body": [
    {
     "p": "「特別区になると、議員が半分に減らされるって聞いた」「区長が知事の部下になるって本当？」。大阪副首都構想の話をしていると、この2つをよく聞きます。どちらも、議員と区長の話です。"
@@ -27077,7 +27077,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b172.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b172.jpg",
   "body": [
    {
     "p": "「特別区になると、消防や水道はどうなるの？」「なにわ筋線は、誰が進めるの？」。大阪副首都構想の話をしていると、区役所の窓口のような身近な話とは別に、この種類の質問が来ます。水道の蛇口、119番、工事中の道路。どれも、毎日は意識しないけれど、止まったら困るものです。"
@@ -27336,7 +27336,7 @@ window.BLOG_ARTICLES = [
    "2031年",
    "大阪"
   ],
-  "cover": "blog/cover-b173.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b173.jpg",
   "body": [
    {
     "p": "「10年後、大阪はどうなっているんやろ」。そう聞かれたとき、答えは一つではありません。このサイトの「比べてみる」は、同じ問いに対して「特別区になる場合」と「今のままの場合」を左右に並べるページです。6つのテーマの最後に置かれているのが「まちの将来・成長」です。"
@@ -27508,7 +27508,7 @@ window.BLOG_ARTICLES = [
    "想定",
    "大阪"
   ],
-  "cover": "blog/cover-b174.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b174.jpg",
   "body": [
    {
     "p": "2026年11月26日、2027年2月、2027年4月11日、2031年1月1日。この秋、大阪の将来を指す日付が、まとめて並びました。けれど、並んだ日付は、どれも同じ重さではありません。もう決まった日もあれば、これから決める予定の日、政府の見通しにすぎない日もあります。この記事では、サイトの年表「2031年までの道のり」に並ぶ7つの節目を、ページに付いている札の言葉のまま、1つずつ読み分けます。"
@@ -27719,7 +27719,7 @@ window.BLOG_ARTICLES = [
    "寝る前",
    "大阪"
   ],
-  "cover": "blog/cover-b175.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b175.jpg",
   "body": [
    {
     "p": "大阪副首都構想 応援サイト（非公式）に、2026年12月4日、「副首都ラジオ ― 聞くQ&A」のページができました。解説動画の音声だけを集めた、耳で聞くためのコーナーです。この記事では、何が入っているのか、どんな場面で使うと気持ちよく聞けるのかを、サイトの表示にもとづいて整理します。数字は、2026年12月4日17時台、サイト版v21.30の時点で数えたものです。"
@@ -27921,7 +27921,7 @@ window.BLOG_ARTICLES = [
    "2027年4月11日",
    "まちづくり"
   ],
-  "cover": "blog/cover-b176.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b176.jpg",
   "body": [
    {
     "p": "2026年12月4日、大阪副首都構想 応援サイトの「印刷用チラシ」のページに、配布用のポスターが2種類加わりました。A案とB案で、どちらもA4判のPDFです。「応援ツール」のページからも、同じPDFをダウンロードできます。"
@@ -28126,7 +28126,7 @@ window.BLOG_ARTICLES = [
    "読む",
    "大阪"
   ],
-  "cover": "blog/cover-b177.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b177.jpg",
   "body": [
    {
     "p": "大阪副首都構想 応援サイト（非公式）には、同じ疑問に三つの入口があります。耳で聞く「副首都ラジオ」、目で見る「動画」、活字で確かめる「Q&A」です。どれか一つを使えば足りるので、三つとも読む必要はありません。この記事では、2026年12月4日時点（サイト版v21.60）の表示にもとづいて、「聞きたい」「見たい」「確かめたい」の順に、三つの入口の違いを整理します。"
@@ -28301,7 +28301,7 @@ window.BLOG_ARTICLES = [
    "国会",
    "大阪"
   ],
-  "cover": "blog/cover-b178.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b178.jpg",
   "body": [
    {
     "p": "2026年12月、大阪副首都構想 応援サイト（非公式）のQ&Aに、ひとつの追記が入りました。「副首都法の附則で、『大阪都』への名称変更が抱き合わせになっているのでは？」という質問への答えに、副首都法の附則第7条の手続きが書き加えられたものです。"
@@ -28482,7 +28482,7 @@ window.BLOG_ARTICLES = [
    "大きな施設",
    "住民投票"
   ],
-  "cover": "blog/cover-b179.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b179.jpg",
   "body": [
    {
     "p": "2026年12月4日、大阪副首都構想 応援サイトの解説動画に、84本目から91本目までの8本が加わりました。どれも、サイトのQ&Aや判定所で扱ってきた問いを、1本につき1つの疑問や声への答えとしてまとめた回です。"
@@ -28675,7 +28675,7 @@ window.BLOG_ARTICLES = [
    "法定協議会",
    "大阪"
   ],
-  "cover": "blog/cover-b180.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b180.jpg",
   "body": [
    {
     "p": "「特別区になったら、区長と議員を選ぶ選挙があるんやろ？ いつ、どうやって選ぶん？」"
@@ -28889,7 +28889,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b181.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b181.jpg",
   "body": [
    {
     "p": "「内部の試算やと、2,321人も増えるん？」。4コマ漫画の第160話「内部の試算って、表と違うん？」で、道頓堀あかりが祖父の清に、こう尋ねます。清は「現場4局の積み上げ試算やな」と答え、あかりが「公式の試算と、だいぶ違うやん」と返すと、「公式は差し引き620人増 760人増えて、140人減る」と説明します。あかりの「内部の数字は、間違いなん？」という問いに、清は「試算が出る直前に、現場の意見を伝えた設計途中のもんや」と答えます。"
@@ -29052,7 +29052,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b182.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b182.jpg",
   "body": [
    {
     "p": "「区長と知事、意見が違ったらどうなるん？」"
@@ -29242,7 +29242,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "大阪"
   ],
-  "cover": "blog/cover-b183.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b183.jpg",
   "body": [
    {
     "p": "「総合区って、なんやったっけ？」"
@@ -29501,7 +29501,7 @@ window.BLOG_ARTICLES = [
    "住民票",
    "大阪"
   ],
-  "cover": "blog/cover-b184.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b184.jpg",
   "body": [
    {
     "p": "「特別区になったら、免許証の住所も書き換えなあかんの？ 銀行の口座は？ 自分で手続きするん？」"
@@ -29712,7 +29712,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "まちづくり"
   ],
-  "cover": "blog/cover-b185.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b185.jpg",
   "body": [
    {
     "p": "「おばあちゃん、大阪が日本の首都になるん？」"
@@ -29926,7 +29926,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "2027年"
   ],
-  "cover": "blog/cover-b186.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b186.jpg",
   "body": [
    {
     "p": "「なぜ大阪なん？」「大阪でなければあかんの？」"
@@ -30191,7 +30191,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "地方自治"
   ],
-  "cover": "blog/cover-b187.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b187.jpg",
   "body": [
    {
     "p": "「副首都を作っても、東京一極集中は解消せえへんのちゃう？ 結局、ミニ東京ができるだけやろ」"
@@ -30405,7 +30405,7 @@ window.BLOG_ARTICLES = [
    "政令指定都市",
    "わかりやすく"
   ],
-  "cover": "blog/cover-b188.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b188.jpg",
   "body": [
    {
     "p": "「2020年の住民投票のとき、反対した側は、代わりに何をしようとしていたの？」"
@@ -30604,7 +30604,7 @@ window.BLOG_ARTICLES = [
    "大阪府",
    "住民投票"
   ],
-  "cover": "blog/cover-b189.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b189.jpg",
   "body": [
    {
     "p": "「2021年に府市一体条例ができたんやから、二重行政はもう片付いたんと違う？」"
@@ -30806,7 +30806,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "大阪"
   ],
-  "cover": "blog/cover-b190.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b190.jpg",
   "body": [
    {
     "p": "「特別区の税金が大阪府に吸い上げられて、堺市や東大阪市に使われるんちゃうの？」"
@@ -31002,7 +31002,7 @@ window.BLOG_ARTICLES = [
    "たい焼き",
    "ほのぼの"
   ],
-  "cover": "blog/cover-b191.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b191.jpg",
   "body": [
    {
     "p": "休憩室の日常マンガ「あかりとしおりの おさんぽ日記」に、2026年12月4日、第14話「ほかほか肉まん」が加わって全14話になりました。あかりとしおりが、商店街や帰り道で、食べものを買ったり、ちょっと寄ったりするだけの4コマです。事件は起きません。政治の話も出てきません。"
@@ -31174,7 +31174,7 @@ window.BLOG_ARTICLES = [
    "休憩室",
    "季節"
   ],
-  "cover": "blog/cover-b192.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b192.jpg",
   "body": [
    {
     "p": "大阪府内の神社とお寺を、1,440件。大阪副首都構想の非公式応援サイトの休憩室に、そんな一覧があります。観光ガイドのコーナーに置かれた「大阪の神社お寺」で、小さな社寺まで含めた一覧です。"
@@ -31382,7 +31382,7 @@ window.BLOG_ARTICLES = [
    "大阪",
    "応援サイト"
   ],
-  "cover": "blog/cover-b193.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b193.jpg",
   "body": [
    {
     "p": "「大阪副首都構想 応援サイト（非公式）」の休憩室に、「ぐるりんの部屋」があります。公式マスコットのぐるりんのプロフィールとイラスト集に、3つの遊びが入った小部屋です。遊びはどれも短く、待ち時間の長さで選べるようになっています。政治の話は出てきません。この記事では、3つの中身と、場面ごとの選び方を紹介します。"
@@ -31569,7 +31569,7 @@ window.BLOG_ARTICLES = [
    "雑談",
    "ほのぼの"
   ],
-  "cover": "blog/cover-b194.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b194.jpg",
   "body": [
    {
     "p": "大阪副首都構想の応援サイトに、「休憩室」という小部屋があります。制度の話の合間にひと息つくための場所で、あかりとしおりの雑談、大阪の小ネタ、写真、マンガが並んでいます。そのいちばん下にあるのが、「今日のひとこと」です。"
@@ -31807,7 +31807,7 @@ window.BLOG_ARTICLES = [
    "大阪旅行",
    "散歩"
   ],
-  "cover": "blog/cover-b195.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b195.jpg",
   "body": [
    {
     "p": "休憩室の「大阪観光ガイド」には、大阪の観光スポットが367件（大阪市内206件・大阪府内161件）、神社とお寺が1,440件。そのうえ、そのまま歩けるモデル経路が24本そろっています。"
@@ -32036,7 +32036,7 @@ window.BLOG_ARTICLES = [
    "大阪市",
    "検証"
   ],
-  "cover": "blog/cover-b196.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b196.jpg",
   "body": [
    {
     "p": "2025年、大阪・関西万博の舞台になった夢洲（ゆめしま）。実はこの島には、もう一つの「なるはずだった姿」がありました。2008年のオリンピックで、選手村が置かれる予定だったのです。"
@@ -32162,7 +32162,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "検証"
   ],
-  "cover": "blog/cover-b197.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b197.jpg",
   "body": [
    {
     "p": "「副首都は、連携協約で十分ではないか」「連携協約の方が早くて簡単だ」という声があります。では、連携協約で副首都の指定を受けるまでに、実際にどんな手続きが要るのでしょうか。この記事では、法律と国の資料で段取りを一つずつ追い、段階ごとに「どれだけ重い手続きか」を星（★）で示します。"
@@ -32291,7 +32291,7 @@ window.BLOG_ARTICLES = [
    "年表",
    "特集"
   ],
-  "cover": "blog/cover-b198.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b198.jpg",
   "body": [
    {
     "p": "大阪副首都構想にまつわる「過去」と「未来」を行き来する特集ページです。過去に起きたことを出典のある事実で振り返り、未来については、公式に示されている計画の範囲で静かに見通します。"
@@ -32411,7 +32411,7 @@ window.BLOG_ARTICLES = [
    "住民投票",
    "まちづくり"
   ],
-  "cover": "blog/cover-b199.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b199.jpg",
   "qa": [
    {
     "id": "qa-8",
@@ -32570,7 +32570,7 @@ window.BLOG_ARTICLES = [
    "吉村知事",
    "制度"
   ],
-  "cover": "blog/cover-b200.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b200.jpg",
   "qa": [
    {
     "id": "qa-105",
@@ -32701,7 +32701,7 @@ window.BLOG_ARTICLES = [
    "まちづくり",
    "検証"
   ],
-  "cover": "blog/cover-b201.jpg",
+  "cover": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/cover-b201.jpg",
   "qa": [
    {
     "id": "qa-44",
@@ -32758,7 +32758,7 @@ window.BLOG_ARTICLES = [
     "p": "1万953筆という数字を、大阪市の有権者数や過去の住民投票と比べてみます。大阪市の有権者は2,269,295人（2026年9月1日現在、大阪市選挙管理委員会）です。署名数は、これと比べると約0.48%の規模です。過去の住民投票の有効投票総数は、2015年が1,400,429票（賛成694,844票・反対705,585票）、2020年が1,368,825票（賛成675,829票・反対692,996票）で、署名数はその約0.8%です。"
    },
    {
-    "img": "blog/shomei-scale-201.png",
+    "img": "https://ryonaidn.github.io/osaka-fukushuto-images/assets/blog/shomei-scale-201.png",
     "alt": "横棒グラフ：署名1万953筆と、大阪市有権者2,269,295人（2026年9月1日現在）、2015年住民投票の有効投票総数1,400,429票、2020年住民投票の有効投票総数1,368,825票との比較。署名数は有権者の約0.48%の規模であることを示す。横軸は0から表示",
     "cap": "図：署名1万953筆の規模感。出典は記事末尾に記載しています。"
    },
