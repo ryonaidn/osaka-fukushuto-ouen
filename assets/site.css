@@ -24,26 +24,29 @@
         --muted: #666666;
         --radius: 18px;
       }
+      /* ダーク配色は Radix Colors（MIT）の dark スケールで体系化（v39.43）：
+         背景・面・罫線＝Olive dark、深緑アクセント＝Grass dark、補助＝Teal dark。
+         対応表とコントラスト実測は html[data-theme="dark"] 側のコメント参照。 */
       @media (prefers-color-scheme: dark) {
         :root {
-          --blue: #7fce4f;
-          --cyan: #3ec9b2;
-          --sky: #54683a;
-          --green: #7fce4f;
-          --ink: #f4f6ef;
-          --ink-soft: #ccd6bf;
-          --bg: #171b13;
-          --surface: #232a1e;
-          --surface-2: #2d3626;
-          --line: #49523e;
-          --band-a: #232a1e;
-          --band-b: #1f2619;
+          --blue: #71d083;        /* Grass dark 11 */
+          --cyan: #0bd8b6;        /* Teal dark 11 */
+          --sky: #366740;         /* Grass dark 7 */
+          --green: #71d083;       /* Grass dark 11 */
+          --ink: #eceeec;         /* Olive dark 12 */
+          --ink-soft: #c2f0c2;    /* Grass dark 12 */
+          --bg: #181917;          /* Olive dark 2 */
+          --surface: #212220;     /* Olive dark 3 */
+          --surface-2: #282a27;   /* Olive dark 4 */
+          --line: #454843;        /* Olive dark 7 */
+          --band-a: #212220;      /* Olive dark 3 */
+          --band-b: #181917;      /* Olive dark 2 */
           --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-          --card: #232a1e;
-          --card2: #2d3626;
-          --green-d: #7fce4f;
-          --accent-dark: #7fce4f;
-          --muted: #a8b39a;
+          --card: #212220;        /* Olive dark 3 */
+          --card2: #1b2a1e;       /* Grass dark 3 */
+          --green-d: #71d083;     /* Grass dark 11 */
+          --accent-dark: #71d083; /* Grass dark 11 */
+          --muted: #afb5ad;       /* Olive dark 11 */
         }
       }
       * { box-sizing: border-box; }
@@ -61,18 +64,18 @@
       }
       @media (prefers-color-scheme: dark) {
 :where(html:not([data-theme="light"])) body { background: linear-gradient(180deg, #dcead9 0, var(--bg) 420px, var(--bg)); }
-:where(html:not([data-theme="light"])) .btn-primary, :where(html:not([data-theme="light"])) .acc-toggle { background: #4e7d15; border-color: #4e7d15; color: #fff; }
+:where(html:not([data-theme="light"])) .btn-primary, :where(html:not([data-theme="light"])) .acc-toggle { background: #3e7949; border-color: #3e7949; color: #fff; }
 :where(html:not([data-theme="light"])) .btn-primary:hover, :where(html:not([data-theme="light"])) .acc-toggle:hover { background: #5d911c; border-color: #5d911c; }
-:where(html:not([data-theme="light"])) .share-btn.native { background: #4e7d15; border-color: #4e7d15; }
-:where(html:not([data-theme="light"])) .tag-blue, :where(html:not([data-theme="light"])) .tag-green { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .share-btn.native { background: #3e7949; border-color: #3e7949; }
+:where(html:not([data-theme="light"])) .tag-blue, :where(html:not([data-theme="light"])) .tag-green { background: #3e7949; }
 :where(html:not([data-theme="light"])) .tag-cyan { background: #0f6e5c; }
 :where(html:not([data-theme="light"])) .tag-orange { background: #b35f06; }
 }
 :where(html[data-theme="dark"]) body { background: linear-gradient(180deg, #dcead9 0, var(--bg) 420px, var(--bg)); }
-:where(html[data-theme="dark"]) .btn-primary, :where(html[data-theme="dark"]) .acc-toggle { background: #4e7d15; border-color: #4e7d15; color: #fff; }
+:where(html[data-theme="dark"]) .btn-primary, :where(html[data-theme="dark"]) .acc-toggle { background: #3e7949; border-color: #3e7949; color: #fff; }
 :where(html[data-theme="dark"]) .btn-primary:hover, :where(html[data-theme="dark"]) .acc-toggle:hover { background: #5d911c; border-color: #5d911c; }
-:where(html[data-theme="dark"]) .share-btn.native { background: #4e7d15; border-color: #4e7d15; }
-:where(html[data-theme="dark"]) .tag-blue, :where(html[data-theme="dark"]) .tag-green { background: #4e7d15; }
+:where(html[data-theme="dark"]) .share-btn.native { background: #3e7949; border-color: #3e7949; }
+:where(html[data-theme="dark"]) .tag-blue, :where(html[data-theme="dark"]) .tag-green { background: #3e7949; }
 :where(html[data-theme="dark"]) .tag-cyan { background: #0f6e5c; }
 :where(html[data-theme="dark"]) .tag-orange { background: #b35f06; }
       /* 文字サイズ切替（極小／小／標準／大／特大） */
@@ -316,9 +319,9 @@
         background: var(--green); color: #fff; border-radius: 999px; padding: 1px 11px; margin-bottom: 8px;
       }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .record-slide .record-kicker { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .record-slide .record-kicker { background: #3e7949; }
 }
-:where(html[data-theme="dark"]) .record-slide .record-kicker { background: #4e7d15; }
+:where(html[data-theme="dark"]) .record-slide .record-kicker { background: #3e7949; }
       .record-slide h4 { margin: 0 0 10px; font-size: 1.18rem; font-family: "M PLUS Rounded 1c", sans-serif; }
       .record-slide .record-points {
         display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none;
@@ -1181,10 +1184,10 @@
         display: inline-flex; align-items: center; justify-content: center; margin-top: 0.35em;
       }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .check-list li::before { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .check-list li::before { background: #3e7949; }
 :where(html:not([data-theme="light"])) .legacy-list .lamt, :where(html:not([data-theme="light"])) .legacy-story strong.num { color: #ff9d85; }
 }
-:where(html[data-theme="dark"]) .check-list li::before { background: #4e7d15; }
+:where(html[data-theme="dark"]) .check-list li::before { background: #3e7949; }
 :where(html[data-theme="dark"]) .legacy-list .lamt, :where(html[data-theme="dark"]) .legacy-story strong.num { color: #ff9d85; }
       .jisseki-expo {
         background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -1207,9 +1210,9 @@
       .qa-badge.q { background: #b3402a; }
       .qa-badge.a { background: var(--green); }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .qa-badge.a { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .qa-badge.a { background: #3e7949; }
 }
-:where(html[data-theme="dark"]) .qa-badge.a { background: #4e7d15; }
+:where(html[data-theme="dark"]) .qa-badge.a { background: #3e7949; }
       .qa-card .qa-answer { margin: 0 0 10px; font-size: 1.02rem; }
       .qa-card p { margin: 0 0 10px; color: var(--ink-soft); }
       .qa-card p:last-child { margin-bottom: 0; }
@@ -1464,9 +1467,9 @@
       }
       .contrast-card.future .contrast-label { background: var(--green); }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .contrast-card.future .contrast-label { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .contrast-card.future .contrast-label { background: #3e7949; }
 }
-:where(html[data-theme="dark"]) .contrast-card.future .contrast-label { background: #4e7d15; }
+:where(html[data-theme="dark"]) .contrast-card.future .contrast-label { background: #3e7949; }
       .contrast-card strong { display: block; font-size: 1.18rem; font-family: "M PLUS Rounded 1c", sans-serif; line-height: 1.5; margin-bottom: 8px; }
       .contrast-card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
       .contrast-arrow {
@@ -1924,13 +1927,13 @@
       .topnav .navlink-qa[aria-current="page"] { background: #8a2b18; box-shadow: 0 0 0 2.5px var(--yellow), 0 4px 14px rgba(138, 43, 24, 0.5); }
       .topnav .navlink-qa[aria-current="page"]:hover { background: #8a2b18; color: #fff; }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .topnav .navlink[aria-current="page"] { background: #4e7d15; color: #fff; }
-:where(html:not([data-theme="light"])) .topnav .navlink[aria-current="page"]:hover { background: #4e7d15; }
+:where(html:not([data-theme="light"])) .topnav .navlink[aria-current="page"] { background: #3e7949; color: #fff; }
+:where(html:not([data-theme="light"])) .topnav .navlink[aria-current="page"]:hover { background: #3e7949; }
 :where(html:not([data-theme="light"])) .topnav .navlink-qa[aria-current="page"] { background: #a03a22; }
 :where(html:not([data-theme="light"])) .topnav .navlink-qa[aria-current="page"]:hover { background: #a03a22; }
 }
-:where(html[data-theme="dark"]) .topnav .navlink[aria-current="page"] { background: #4e7d15; color: #fff; }
-:where(html[data-theme="dark"]) .topnav .navlink[aria-current="page"]:hover { background: #4e7d15; }
+:where(html[data-theme="dark"]) .topnav .navlink[aria-current="page"] { background: #3e7949; color: #fff; }
+:where(html[data-theme="dark"]) .topnav .navlink[aria-current="page"]:hover { background: #3e7949; }
 :where(html[data-theme="dark"]) .topnav .navlink-qa[aria-current="page"] { background: #a03a22; }
 :where(html[data-theme="dark"]) .topnav .navlink-qa[aria-current="page"]:hover { background: #a03a22; }
             /* 現在地のタイトル帯（v3.67）：ページ名を大きく示し、パンくずも添える（固定バーではない） */
@@ -1965,9 +1968,9 @@
       .page-toc a:hover { border-color: var(--green); color: var(--blue); }
       .page-toc a.is-current { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 3px 10px rgba(0, 105, 58, 0.35); }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .page-toc a.is-current { background: #4e7d15; border-color: #4e7d15; }
+:where(html:not([data-theme="light"])) .page-toc a.is-current { background: #3e7949; border-color: #3e7949; }
 }
-:where(html[data-theme="dark"]) .page-toc a.is-current { background: #4e7d15; border-color: #4e7d15; }
+:where(html[data-theme="dark"]) .page-toc a.is-current { background: #3e7949; border-color: #3e7949; }
       /* 保管庫の種類タブ（v3.67） */
       .lib-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
       .lib-tab {
@@ -1978,9 +1981,9 @@
       .lib-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
       .lib-panel[hidden] { display: none; }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .lib-tab[aria-selected="true"] { background: #4e7d15; border-color: #4e7d15; }
+:where(html:not([data-theme="light"])) .lib-tab[aria-selected="true"] { background: #3e7949; border-color: #3e7949; }
 }
-:where(html[data-theme="dark"]) .lib-tab[aria-selected="true"] { background: #4e7d15; border-color: #4e7d15; }
+:where(html[data-theme="dark"]) .lib-tab[aria-selected="true"] { background: #3e7949; border-color: #3e7949; }
       /* 休憩室（v3.67） */
       .break-topic { margin: 0 0 10px; font-weight: 800; color: var(--blue); }
       .break-chat { display: flex; flex-direction: column; gap: 10px; }
@@ -2019,13 +2022,13 @@
       @media (prefers-color-scheme: dark) {
 :where(html:not([data-theme="light"])) .topnav .navlink.nav-taian { background: #4a3a10; color: #ffd968; box-shadow: inset 0 0 0 2px #a87f14; }
 :where(html:not([data-theme="light"])) .topnav .navlink.nav-taian:hover { background: #5a4714; color: #ffd968; }
-:where(html:not([data-theme="light"])) .topnav .navlink.nav-taian[aria-current="page"] { background: #4e7d15; color: #fff; }
-:where(html:not([data-theme="light"])) .topnav .navlink.nav-taian[aria-current="page"]:hover { background: #4e7d15; color: #fff; }
+:where(html:not([data-theme="light"])) .topnav .navlink.nav-taian[aria-current="page"] { background: #3e7949; color: #fff; }
+:where(html:not([data-theme="light"])) .topnav .navlink.nav-taian[aria-current="page"]:hover { background: #3e7949; color: #fff; }
 }
 :where(html[data-theme="dark"]) .topnav .navlink.nav-taian { background: #4a3a10; color: #ffd968; box-shadow: inset 0 0 0 2px #a87f14; }
 :where(html[data-theme="dark"]) .topnav .navlink.nav-taian:hover { background: #5a4714; color: #ffd968; }
-:where(html[data-theme="dark"]) .topnav .navlink.nav-taian[aria-current="page"] { background: #4e7d15; color: #fff; }
-:where(html[data-theme="dark"]) .topnav .navlink.nav-taian[aria-current="page"]:hover { background: #4e7d15; color: #fff; }
+:where(html[data-theme="dark"]) .topnav .navlink.nav-taian[aria-current="page"] { background: #3e7949; color: #fff; }
+:where(html[data-theme="dark"]) .topnav .navlink.nav-taian[aria-current="page"]:hover { background: #3e7949; color: #fff; }
       /* 対案の穴：タイトル帯の強調（v10.08）。帯は青地に白文字で、コントラストは既存のタイトル帯と同じ */
       .taian-band-title { font-size: clamp(1.9rem, 5.4vw, 2.55rem); letter-spacing: 0.02em; }
       /* トップの対案リンクカード（v10.08） */
@@ -2489,9 +2492,9 @@
       .topnav-tabs .nav-group.navtab-active { display: flex; }
       .topnav-tabs .nav-group-label { display: none; }
       @media (prefers-color-scheme: dark) {
-:where(html:not([data-theme="light"])) .navtab-btn[aria-selected="true"] { background: #4e7d15; border-color: #4e7d15; }
+:where(html:not([data-theme="light"])) .navtab-btn[aria-selected="true"] { background: #3e7949; border-color: #3e7949; }
 }
-:where(html[data-theme="dark"]) .navtab-btn[aria-selected="true"] { background: #4e7d15; border-color: #4e7d15; }
+:where(html[data-theme="dark"]) .navtab-btn[aria-selected="true"] { background: #3e7949; border-color: #3e7949; }
       /* タブ共通：白地＋グレーの枠に変え、タブ色はホバーとアイコンで見せる */
       .navlink { border: 1.5px solid var(--line); background: var(--surface); gap: 6px; }
       .navlink:hover {
@@ -3320,6 +3323,7 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       .driver-popover.fukushuto-tour-popover .driver-popover-progress-text { color: var(--ink-soft); font-size: .78rem; }
       .driver-popover.fukushuto-tour-popover button { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: .85rem; font-weight: 700; text-shadow: none; cursor: pointer; }
       .driver-popover.fukushuto-tour-popover .driver-popover-next-btn { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+      html[data-theme="dark"] .driver-popover.fukushuto-tour-popover .driver-popover-next-btn { background: #3e7949; border-color: #3e7949; }
       .driver-popover.fukushuto-tour-popover .driver-popover-close-btn { color: var(--ink-soft); }
       .driver-popover.fukushuto-tour-popover .driver-popover-arrow { border-color: var(--surface); }
       .map-zoom-controls { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 5; }
@@ -3596,24 +3600,33 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
          ============================================================ */
       html[data-theme="dark"] {
         color-scheme: dark;
-        --blue: #7fce4f;
-        --cyan: #3ec9b2;
-        --sky: #54683a;
-        --green: #7fce4f;
-        --ink: #f4f6ef;
-        --ink-soft: #ccd6bf;
-        --bg: #1b1e15;
-        --surface: #232a1e;
-        --surface-2: #2e3324;
-        --line: #4d5340;
-        --band-a: #232a1e;
-        --band-b: #21251a;
+        /* Radix Colors（MIT、@radix-ui/colors 3.0.0）dark スケール（v39.43で体系化）。
+           意味変数はこのスケールの段へ割り当てる。コントラストは Culori 実測で
+           従来値以上を確認済み（本文 13.56→13.70、補助文 9.81→12.58、
+           緑リンク 7.63→8.41、白文字ボタン 4.92→5.20。いずれも surface 上）。 */
+        --radix-olive-2: #181917;  --radix-olive-3: #212220;  --radix-olive-4: #282a27;
+        --radix-olive-7: #454843;  --radix-olive-11: #afb5ad; --radix-olive-12: #eceeec;
+        --radix-grass-3: #1b2a1e;  --radix-grass-7: #366740;  --radix-grass-8: #3e7949;
+        --radix-grass-11: #71d083; --radix-grass-12: #c2f0c2;
+        --radix-teal-11: #0bd8b6;
+        --blue: var(--radix-grass-11);
+        --cyan: var(--radix-teal-11);
+        --sky: var(--radix-grass-7);
+        --green: var(--radix-grass-11);
+        --ink: var(--radix-olive-12);
+        --ink-soft: var(--radix-grass-12);
+        --bg: var(--radix-olive-2);
+        --surface: var(--radix-olive-3);
+        --surface-2: var(--radix-olive-4);
+        --line: var(--radix-olive-7);
+        --band-a: var(--radix-olive-3);
+        --band-b: var(--radix-olive-2);
         --shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.3);
-        --card: #232a1e;
-        --card2: #2d3626;
-        --green-d: #7fce4f;
-        --accent-dark: #7fce4f;
-        --muted: #a8b39a;
+        --card: var(--radix-olive-3);
+        --card2: var(--radix-grass-3);
+        --green-d: var(--radix-grass-11);
+        --accent-dark: var(--radix-grass-11);
+        --muted: var(--radix-olive-11);
         --warm: #e09a52;
       }
       html[data-theme="light"] {
@@ -3660,7 +3673,7 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       /* ダーク時の個別補正（v26.60、全ページ機械監査の結果に基づく）：
          白文字を載せる部品の背景が var(--blue)/var(--green) のままだと、ダークでは
          明るい緑（#7fce4f）に反転して白文字が読めなくなるため、サイト既定の
-         ダーク用濃緑（#4e7d15＝従来の prefers-color-scheme 用上書きと同じ値）に落とす。
+         ダーク用濃緑（#3e7949＝Radix Grass dark 8、白文字とのコントラスト5.20）に落とす。
          ライト表示には一切影響しない（html[data-theme="dark"] のときだけ効く）。 */
       html[data-theme="dark"] .btn-primary,
       html[data-theme="dark"] .btn-primary:hover,
@@ -3683,16 +3696,16 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       html[data-theme="dark"] .side-tab-toggle,
       html[data-theme="dark"] .side-tab-panel .st-head,
       html[data-theme="dark"] .guide-pop .gp-close {
-        background: #4e7d15;
+        background: #3e7949;
       }
       html[data-theme="dark"] .rd-chip[aria-pressed="true"] {
-        background: #4e7d15; border-color: #4e7d15;
+        background: #3e7949; border-color: #3e7949;
       }
-      html[data-theme="dark"] .hk-chip[aria-pressed="true"] { border-color: #4e7d15; }
+      html[data-theme="dark"] .hk-chip[aria-pressed="true"] { border-color: #3e7949; }
       html[data-theme="dark"] .tag-cyan { background: #0f6e5c; }
       html[data-theme="dark"] .ms-assume .ms-lab { background: #5f6d52; }
       html[data-theme="dark"] .benefit .num[style*="var(--blue)"],
-      html[data-theme="dark"] .benefit .num[style*="var(--green)"] { background: #4e7d15 !important; }
+      html[data-theme="dark"] .benefit .num[style*="var(--green)"] { background: #3e7949 !important; }
       html[data-theme="dark"] .today-d { color: #7fce4f; }
       /* 明るい地色を直書きした部品は、ダークでは地色ごと暗くする */
       html[data-theme="dark"] .kind-legend { background: var(--surface-2); border-color: var(--line); }
@@ -3705,13 +3718,13 @@ html[data-theme="dark"] .nav-myward { --tab-accent: #4cc2a5; }
       html[data-theme="dark"] .tour-route-box { background: var(--surface); }
       /* ダーク時の個別補正その2（v26.60）：共有ボタン・絞り込みチップ・サイドパネルの閉じるボタンと、
          黄色が正本のクイズ開始ボタン（.btn-primary の一括補正から除外して元の配色に戻す） */
-      html[data-theme="dark"] .share-btn.native { background: #4e7d15; border-color: #4e7d15; }
-      html[data-theme="dark"] .xs-chip[aria-pressed="true"] { background: #4e7d15; border-color: #4e7d15; }
+      html[data-theme="dark"] .share-btn.native { background: #3e7949; border-color: #3e7949; }
+      html[data-theme="dark"] .xs-chip[aria-pressed="true"] { background: #3e7949; border-color: #3e7949; }
       html[data-theme="dark"] .side-tab-panel .st-x { background: rgba(0, 0, 0, 0.28); }
       html[data-theme="dark"] .quiz-start-btn { background: #f2b705; border-color: #f2b705; color: #3d2c00; }
       html[data-theme="dark"] .quiz-start-btn:hover { background: #dfa800; border-color: #dfa800; color: #3d2c00; }
-      html[data-theme="dark"] .share-btn.img { background: #4e7d15; }
-      html[data-theme="dark"] .share-btn.copy.copied { background: #4e7d15; border-color: #4e7d15; }
+      html[data-theme="dark"] .share-btn.img { background: #3e7949; }
+      html[data-theme="dark"] .share-btn.copy.copied { background: #3e7949; border-color: #3e7949; }
 
 /* 読みやすさ支援（v30.20）：ふりがな・文字拡大（enhance.js モジュール26と対） */
 .read-toggle { font-size:.78rem;}

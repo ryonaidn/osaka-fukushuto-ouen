@@ -297,6 +297,7 @@
   var ICS_INLINE_PAGES = ['kawaranai.html', 'tool.html']; // 自前の downloadICS 実装があるページは二重に付けない
   function initIcs() {
     if (ICS_INLINE_PAGES.indexOf(page) !== -1) return;
+    initCalIcs();
     var btns = document.querySelectorAll('.ics-btn');
     if (!btns.length) return;
     btns.forEach(function (b) {
@@ -332,6 +333,48 @@
             b.parentNode.insertBefore(note, b.nextSibling);
           }
           note.textContent = 'カレンダー用ファイル（.ics）を保存しました。開くと、2027年4月11日（予定）で予定を登録できます。';
+        }).catch(function () {});
+      });
+    });
+  }
+
+
+  /* イベントカレンダー（calendar.html）の各日程用 .ics 生成。
+     ボタン側の data 属性（既存の確定日程のみ）から作り、外部送信はしない。
+     iPhone の標準カレンダー等、Google カレンダー以外のアプリ向け。 */
+  function initCalIcs() {
+    var btns = document.querySelectorAll('.cal-ics-btn');
+    if (!btns.length) return;
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        loadScript(base + 'vendor/ics.min.js').then(function () {
+          if (!window.ICS) return;
+          function ymd(v) { return v.split('-').map(function (x) { return parseInt(x, 10); }); }
+          var title = b.getAttribute('data-title') || '';
+          var r = window.ICS.createEvent({
+            productId: '-//osaka-fukushuto-ouen//event-calendar//JP',
+            uid: (b.getAttribute('data-uid') || 'event') + '@ryonaidn.github.io',
+            title: title,
+            description: '大阪副首都構想 応援サイト（非公式）のイベントカレンダーより。日程は予定・想定を含みます。最新情報は公式発表をご確認ください。https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/calendar.html',
+            start: ymd(b.getAttribute('data-start')),
+            end: ymd(b.getAttribute('data-end'))
+          });
+          if (r.error || !r.value) return;
+          var blob = new Blob([r.value], { type: 'text/calendar;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = (b.getAttribute('data-uid') || 'event') + '.ics';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          var note = b.parentNode.querySelector('.ics-done-note');
+          if (!note) {
+            note = document.createElement('p');
+            note.className = 'ics-done-note note-small';
+            b.parentNode.appendChild(note);
+          }
+          note.textContent = 'カレンダー用ファイル（.ics）を保存しました。開くと「' + title + '」を予定に登録できます。';
         }).catch(function () {});
       });
     });
@@ -873,6 +916,63 @@
     }
   }
 
+
+  /* ---------------- 16b) 「サイトの使い方」案内ツアー（Driver.js、guide のみ） ----------------
+     検索・副首都新聞・判定所など主要導線を順にハイライトする。
+     開始はボタンのみ（自動開始しない）。本文は静的HTMLのまま読める。 */
+  function guideTourSteps() {
+    var defs = [
+      { sel: '.search-open-btn', title: 'まず検索', desc: '画面上の「検索」から、サイト全体を言葉で探せます。気になる言葉をそのまま入れてみてください。' },
+      { sel: '.nav-shimbun', title: '副首都新聞', desc: '要点を新聞の形にまとめた「副首都新聞」は毎朝発行です。まず今日の紙面からどうぞ。' },
+      { sel: '.nav-taian', title: 'うそ？ほんと？判定所', desc: '広まっている主張を、資料をもとに1件ずつ確かめています。気になる主張はここで確認できます。' },
+      { sel: '.nav-qa', title: 'チャット・Q&A', desc: 'よくある疑問に1つずつ答えています。テーマで絞り込むこともできます。' },
+      { sel: '.nav-search', title: '横断検索', desc: 'Q&A・判定所・ブログ・用語集をまとめて言葉で探せる入口です。' },
+      { sel: '#contents', title: '全体目次', desc: 'このページの下部に全ページの目次があります。迷ったら、ここに戻ってきてください。' }
+    ];
+    var steps = [];
+    defs.forEach(function (d) {
+      var el = document.querySelector(d.sel);
+      if (el) steps.push({ element: el, popover: { title: d.title, description: d.desc, side: 'bottom', align: 'start' } });
+    });
+    return steps;
+  }
+  function startGuideTour() {
+    var factory = null;
+    if (window.driver && window.driver.js && typeof window.driver.js.driver === 'function') factory = window.driver.js.driver;
+    else if (window.driver && typeof window.driver.driver === 'function') factory = window.driver.driver;
+    else if (typeof window.driver === 'function') factory = window.driver;
+    if (!factory) return;
+    var steps = guideTourSteps();
+    if (!steps.length) return;
+    var d = factory({
+      showProgress: true,
+      progressText: '{{current}} / {{total}}',
+      nextBtnText: '次へ →',
+      prevBtnText: '← 戻る',
+      doneBtnText: 'おわる',
+      allowClose: true,
+      overlayOpacity: 0.55,
+      stagePadding: 6,
+      popoverClass: 'fukushuto-tour-popover',
+      steps: steps
+    });
+    d.drive();
+  }
+  function initGuideTour() {
+    if (page !== 'guide.html') return;
+    var head = document.querySelector('#guide .sec-head');
+    if (!head) return;
+    loadCss(base + 'vendor/driver.css');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tour-start-btn guide-tour-btn';
+    btn.textContent = '▶ 主要な入口を案内するツアー（約30秒）';
+    btn.addEventListener('click', function () {
+      loadScript(base + 'vendor/driver.iife.min.js').then(startGuideTour).catch(function () {});
+    });
+    head.appendChild(btn);
+  }
+
   /* ---------------- 17) データマップの拡大・移動（svg-pan-zoom、numbers のみ） ----------------
      既存の自前SVGマップ（#ward-map）に、ドラッグ移動とピンチ／ボタンでの
      拡大縮小だけを足す。区のタップ選択はそのまま使えるよう、ドラッグした
@@ -963,6 +1063,7 @@
 
   function start5() {
     initTour();
+    initGuideTour();
     initWardMapZoom();
   }
   if (document.readyState === 'loading') {
@@ -1059,7 +1160,7 @@
   var base = scriptEl ? scriptEl.src.replace(/[^/?#]*(\?.*)?$/, '') : '';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (page === '') page = 'index.html';
-  if (page !== 'numbers.html') return;
+  if (page !== 'numbers.html' && page !== 'index.html') return;
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -1083,7 +1184,7 @@
     io.observe(el);
   }
 
-  /* ---------------- 20) 数字のカウントアップ（CountUp.js、numbers のみ） ----------------
+  /* ---------------- 20) 数字のカウントアップ（CountUp.js、numbers／トップ） ----------------
      [data-countup] を付けた統計値だけが対象。元のテキストが確定値として
      HTML に残っており、演出は上乗せのみ（失敗しても数字は正しく読める）。
      動きを減らす設定では演出をせず、確定値のままにする。 */

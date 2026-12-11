@@ -25,6 +25,8 @@
 | echarts.min.js | Apache ECharts（数字ページの財政調整サンキー図、遅延読込） | 6.1.0 | Apache-2.0 | npm: echarts |
 | swiper-bundle.min.js / swiper-bundle.min.css | Swiper（副首都新聞の紙面ページ送り横スワイプ、遅延読込） | 14.5.0 | MIT | npm: swiper |
 | muuri.min.js | Muuri（図解GIF一覧のカード詰め込み配置＋絞り込みアニメーション、遅延読込） | 0.9.5 | MIT | npm: muuri |
+| ics.min.js | ics（カレンダー用 .ics ファイル生成、住民投票・イベントカレンダーで遅延読込） | 3.13.0 | ISC | npm: ics |
+| （site.css内） | Radix Colors（ダークモード配色スケール Olive／Grass／Teal dark の値を site.css のCSS変数へ転記） | 3.0.0 | MIT | npm: @radix-ui/colors |
 | turf-point.min.js | Turf.js（@turf/boolean-point-in-polygon＋helpersのpointだけをesbuildで束ねたもの。あなたの区の地点判定、遅延読込） | 7.5.1 | MIT | npm: @turf/boolean-point-in-polygon, @turf/helpers |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、

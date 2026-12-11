@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=39420" />
+    <link rel="stylesheet" href="assets/site.css?v=39430" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -197,6 +197,7 @@
       var vote = dayNum('2027-04-11');
       if (today <= vote) {
         daysEl.textContent = String(vote - today);
+        daysEl.setAttribute('data-countup', String(vote - today));
       } else {
         daysEl.parentNode.textContent = '住民投票は終わりました。結果と今後の流れは、ニュースと「2031年までの道のり」でお知らせします。';
       }
@@ -221,7 +222,7 @@
         </div>
       </div>
     </div>
-<script src="assets/pagefind-search.js?v=39420" defer></script>
+<script src="assets/pagefind-search.js?v=39430" defer></script>
 
     <!-- 目的別の入り口（v32.3新設）：ファーストビューの3入口が「まず何から始めるか」の最初の導線なのに対し、こちらは関心ごとの深掘り導線。リンク先はすべて既存ページ・既存アンカー -->
     <style>
@@ -662,7 +663,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全60件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=39420"></script>
+<script src="assets/daily-quiz-data.js?v=39430"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -742,9 +743,9 @@
     <p>細かい数字と出典・計算の前提は「数字で見る大阪」にまとめています。ここでは入口として、よく聞かれる3つだけを挙げます。</p>
   </div>
   <div class="tn-grid">
-    <div class="tn-card"><p class="tn-num">75.1<span class="tn-unit">％</span></p><p class="tn-label">財政調整で特別区へ渡る割合（残り24.9％は大阪府へ。2023〜2025年度平均の試算）</p></div>
-    <div class="tn-card"><p class="tn-num">624<span class="tn-unit">億円</span></p><p class="tn-label">特別区の設置にかかる初期コスト（システム移行・庁舎など。協定書案の試算）</p></div>
-    <div class="tn-card"><p class="tn-num">約281<span class="tn-unit">万人</span></p><p class="tn-label">4つの特別区の人口の合計（淀川・北・中央・天王寺。現在の大阪市の区域）</p></div>
+    <div class="tn-card"><p class="tn-num"><span data-countup="75.1" data-decimals="1">75.1</span><span class="tn-unit">％</span></p><p class="tn-label">財政調整で特別区へ渡る割合（残り24.9％は大阪府へ。2023〜2025年度平均の試算）</p></div>
+    <div class="tn-card"><p class="tn-num"><span data-countup="624">624</span><span class="tn-unit">億円</span></p><p class="tn-label">特別区の設置にかかる初期コスト（システム移行・庁舎など。協定書案の試算）</p></div>
+    <div class="tn-card"><p class="tn-num"><span data-countup="281" data-prefix="約">約281</span><span class="tn-unit">万人</span></p><p class="tn-label">4つの特別区の人口の合計（淀川・北・中央・天王寺。現在の大阪市の区域）</p></div>
   </div>
   <p class="tn-more"><a href="assets/numbers.html">数字で見る大阪 ― 出典つきで全部見る →</a></p>
 </section>
@@ -1171,6 +1172,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.43：トップページの数字（住民投票までの日数と「数字で見る」の3件）にカウントアップの演出を付け、「サイトの使い方」に主要な入口を順に案内するツアーを追加しました。イベントカレンダーの各日程は、iPhoneの標準カレンダーなどへ登録できるカレンダーファイル（.ics）でも追加できます。あわせてダークモードの配色をRadix Colorsのスケールで整理し、文字のコントラストは従来以上にしました。演出が読み込めない環境では、数字も本文もこれまで通り表示されます。</li>
                                                                                                 <li>2026年12月11日 ― v39.42：図解GIF一覧のカード詰め込み配置が、表示直後から効くよう直しました（v39.41では配置の完了を待つ前に確認していたため、従来の並びのままになっていました）。</li>
                                                                                                 <li>2026年12月11日 ― v39.41：4コマ漫画第244話「窓口は今の場所、区長は選挙で」を追加しました。窓口は今の場所のまま、区長は選挙で選ぶようになる話です。4コマ漫画は全244話になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.41：「あなたの区」ページに、地図を押した地点が今のどの区で、どの特別区に入るかをその場で判定する「住所から特別区を調べる」を追加しました（判定は端末の中だけで行い、住所や地点を外部へ送ることはありません。区の境界データは国土交通省 国土数値情報によります）。あわせて図解GIF一覧のカードを、テーマで絞り込んだときにすき間なく詰めて並べ替えるようにしました（読み込めない環境では従来の並びのままです）。</li>
@@ -1331,7 +1333,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.42</p>
+        <p class="version">バージョン v39.43</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2625,7 +2627,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=39420"></script>
-<script src="assets/enhance.js?v=39420"></script>
+<script src="assets/seasonal.js?v=39430"></script>
+<script src="assets/enhance.js?v=39430"></script>
 </body>
 </html>
