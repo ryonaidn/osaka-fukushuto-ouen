@@ -28,7 +28,7 @@
       // 応援ツールの個別ページ化（v28.10）：旧アンカーで開いた場合は、各ツールの個別ページへ自動で移ります
       (function () { var map = { 'tool-gen': 'tool-gen.html', 'tool-frame': 'tool-frame.html', 'tool-checker': 'tool-checker.html', 'tool-shindan': 'tool-shindan.html', 'tool-copy': 'tool-gen.html#tool-copy', 'tool-reason': 'tool-reason.html', 'tool-qacard': 'tool-reason.html#tool-qacard', 'tool-wallpaper': 'tool-wallpaper.html', 'tool-flyer': 'tool-flyer.html', 'tool-gifkit': 'tool-gifmaker.html#tool-gifkit', 'tool-gifmaker': 'tool-gifmaker.html', 'tool-poster': 'tool-reason.html#tool-poster', 'tool-cdimg': 'tool-reason.html#tool-cdimg', 'tool-header': 'tool-header.html', 'tool-pcwallpaper': 'tool-wallpaper.html#tool-pcwallpaper', 'tool-vote': 'tool-checker.html', 'tool-myth': 'taian.html', 'tool-warddetail': 'concept.html', 'tool-hallintro': 'concept.html', 'tool-quiz': 'quiz.html' }; var to = map[location.hash.replace(/^#/, "")]; if (to) location.replace(to); })();
     </script>
-    <link rel="stylesheet" href="site.css?v=39410" />
+    <link rel="stylesheet" href="site.css?v=39420" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -476,6 +476,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.42：図解GIF一覧のカード詰め込み配置が、表示直後から効くよう直しました（v39.41では配置の完了を待つ前に確認していたため、従来の並びのままになっていました）。</li>
                                                                                                 <li>2026年12月11日 ― v39.41：4コマ漫画第244話「窓口は今の場所、区長は選挙で」を追加しました。窓口は今の場所のまま、区長は選挙で選ぶようになる話です。4コマ漫画は全244話になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.41：「あなたの区」ページに、地図を押した地点が今のどの区で、どの特別区に入るかをその場で判定する「住所から特別区を調べる」を追加しました（判定は端末の中だけで行い、住所や地点を外部へ送ることはありません。区の境界データは国土交通省 国土数値情報によります）。あわせて図解GIF一覧のカードを、テーマで絞り込んだときにすき間なく詰めて並べ替えるようにしました（読み込めない環境では従来の並びのままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.40：「副首都新聞」の最新号の紙面を、左右にスワイプ（ドラッグ）してページ送りできるようにしました（前のページ／次のページと面番号のボタン、表示中の面のダウンロード、共有、新聞解説動画はこれまで通りです。読み込めない環境では従来の表示のままです）。あわせて用語集（全40語）のふりがなを制作時に生成し直し、財政調整・目的税交付金にも付くようにしました。用語の個別ページでは用語名にふりがなが付きます。</li>
@@ -626,7 +627,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.41</p>
+        <p class="version">バージョン v39.42</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2884,8 +2885,8 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-    <script src="seasonal.js?v=39410"></script>
-<script src="enhance.js?v=39410"></script>
+    <script src="seasonal.js?v=39420"></script>
+<script src="enhance.js?v=39420"></script>
 <script src="vendor/html-to-image.js"></script>
 </body>
 </html>
