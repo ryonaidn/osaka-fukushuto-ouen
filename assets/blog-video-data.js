@@ -1061,6 +1061,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimin-ushinau-poster.jpg",
    "vtt": "sub-shimin-ushinau.vtt",
    "vertical": false
+  },
+  {
+   "src": "video-renkei-kyoyaku-dandori.mp4",
+   "title": "連携協約だけでは、なぜ足りないのですか？ ― 2028年に始めて2031年へつなぐ段取り（110秒）",
+   "caption": "2028年4月から2030年12月までは連携協約で副首都の指定を受け、2031年1月1日の特別区設置へつなぐ段取りを説明する動画です。連携協約は早く始められる一方、変更・廃止が可能で財政調整の仕組みも含まれないため、協約だけでは土台が弱いことも正直に紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-renkei-kyoyaku-dandori-poster.jpg",
+   "vtt": "sub-renkei-kyoyaku-dandori.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
