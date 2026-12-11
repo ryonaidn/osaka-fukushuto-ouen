@@ -119,6 +119,19 @@
     }
     :where(html[data-theme="dark"]) .sankey-box strong, :where(html[data-theme="dark"]) .sankey-arrow { color: #4ade80; }
 
+    /* ツール組み込みバッチ2 (v39.58)：Chart.js横棒・uPlot折れ線。静的表示が既定 (RC-26) */
+    :root { --chart-axis: #3d4a3a; --chart-grid: rgba(15,81,50,.16); }
+    html[data-theme="dark"] { --chart-axis: #cfe3d2; --chart-grid: rgba(207,227,210,.20); }
+    .cjs-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 8px; margin: 14px 0; }
+    .cjs-wrap { position: relative; width: 100%; height: 320px; }
+    .cjs-note { font-size: .86rem; line-height: 1.7; color: var(--muted, #5a625e); margin: 8px 0 4px; }
+    .cjs-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+    .cjs-toggle button { border: 1px solid var(--line, #cfd8cf); background: var(--card, #fff); color: var(--ink); border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .cjs-toggle button[aria-pressed="true"] { background: #0f5132; color: #fff; border-color: #0f5132; }
+    .chart-fallback { font-size: .9rem; color: var(--muted, #5a625e); margin: 10px 0; }
+    .uplot-wrap .u-legend { color: var(--ink); font-size: .9rem; }
+    @media (max-width: 640px) { .cjs-wrap { height: 300px; } .cjs-box { padding: 12px 8px 6px; } }
+
     html.nb-tabs-on .nb-panel { display: none; }
     html.nb-tabs-on .nb-panel.nb-active { display: block; }
 </style>
@@ -139,7 +152,6 @@
         ]
       }
     </script>
-  <link rel="stylesheet" href="vendor/uPlot.min.css" />
     <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
 <!-- 再設計 v36.6：hikaku.html の節のスタイル -->
 <style>
@@ -348,7 +360,7 @@
           <h2>大阪市の人口の推移 ― 緩やかに増えています</h2>
           <p>国勢調査による大阪市の人口の推移です。2000年から2020年にかけて、約15万人増えました。グラフの点に触れると、その年の人口が見られます。下に、数字の表も並べています。</p>
         </div>
-        <div class="uplot-wrap"><div id="pop-chart" role="img" aria-label="大阪市の人口推移グラフ（国勢調査、2000年から2020年）"></div></div>
+        <div class="uplot-wrap" id="pop-chart-wrap"><div id="pop-chart" role="img" aria-label="大阪市の人口推移グラフ（国勢調査、2000年から2020年）"><p class="chart-fallback">グラフを読み込んでいます。下の表でも同じ数字が見られます。</p></div></div>
         <div class="chart-table-wrap"><table class="myward-table" style="max-width:430px" aria-label="国勢調査による大阪市の人口（年別）">
           <tr><th>2000年</th><td>2,602,421人</td></tr>
           <tr><th>2005年</th><td>2,628,811人</td></tr>
@@ -365,7 +377,8 @@
           <p>市の人口の推移（上の節）は市域の話です。こちらは大阪府全体の人口と世帯です。国勢調査では、府の人口は2010年をピークにほぼ横ばいで、世帯数は増え続け、1世帯当たりの人数は減っています。</p>
         </div>
         <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 352" role="img" aria-label="大阪府の人口の推移グラフ（国勢調査、1990年から2020年、単位：万人）"><line class="grid" x1="150" y1="6" x2="150" y2="328"/><text class="cm" x="150" y="348" text-anchor="middle">0万人</text><line class="grid" x1="425" y1="6" x2="425" y2="328"/><text class="cm" x="425" y="348" text-anchor="middle">500万人</text><line class="grid" x1="700" y1="6" x2="700" y2="328"/><text class="cm" x="700" y="348" text-anchor="middle">1000万人</text><text class="cv" x="142" y="33" text-anchor="end">1990年</text><rect x="150" y="14" width="480" height="26" fill="#2e7d4f"/><text class="cv" x="638" y="33">873万5千人</text><text class="cv" x="142" y="79" text-anchor="end">1995年</text><rect x="150" y="60" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="79">879万7千人</text><text class="cv" x="142" y="125" text-anchor="end">2000年</text><rect x="150" y="106" width="484" height="26" fill="#2e7d4f"/><text class="cv" x="642" y="125">880万5千人</text><text class="cv" x="142" y="171" text-anchor="end">2005年</text><rect x="150" y="152" width="485" height="26" fill="#2e7d4f"/><text class="cv" x="643" y="171">881万7千人</text><text class="cv" x="142" y="217" text-anchor="end">2010年</text><rect x="150" y="198" width="488" height="26" fill="#2e7d4f"/><text class="cv" x="646" y="217">886万5千人</text><text class="cv" x="142" y="263" text-anchor="end">2015年</text><rect x="150" y="244" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="263">883万9千人</text><text class="cv" x="142" y="309" text-anchor="end">2020年</text><rect x="150" y="290" width="486" height="26" fill="#2e7d4f"/><text class="cv" x="644" y="309">883万8千人</text></svg><figcaption>グラフ：大阪府の人口の推移（国勢調査、単位：万人、ゼロ起点）。人口はほぼ横ばいで、世帯数は増え続けています。出典：大阪府総務部統計課「令和2年国勢調査 人口等基本集計結果【大阪府 概要版】」。</figcaption></figure>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="国勢調査による大阪府の人口・世帯">
+        <div id="fupop-chart-slot"></div>
+        <div class="chart-table-wrap"><table class="myward-table" id="fupop-table" aria-label="国勢調査による大阪府の人口・世帯">
           <tr><th>年</th><th>大阪府の人口</th></tr>
           <tr><th>1990年</th><td>8,734,516人</td></tr>
           <tr><th>1995年</th><td>8,797,268人</td></tr>
@@ -460,6 +473,15 @@
           <figcaption>図：財政調整の流れ。割合は2023〜2025年度の平均をもとにした試算で、確定した実績ではありません。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption>
         </figure>
         <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 168" role="img" aria-label="設置の初期コスト624億円の内訳グラフ（システム改修561億円、庁舎改修48億円、その他15億円）"><line class="grid" x1="118" y1="6" x2="118" y2="144"/><text class="cm" x="118" y="162" text-anchor="middle">0億円</text><line class="grid" x1="388" y1="6" x2="388" y2="144"/><text class="cm" x="388" y="162" text-anchor="middle">300億円</text><line class="grid" x1="658" y1="6" x2="658" y2="144"/><text class="cm" x="658" y="162" text-anchor="middle">600億円</text><text class="cv" x="110" y="32" text-anchor="end">システム改修</text><rect x="118" y="14" width="505" height="24" fill="#00693a"/><text class="cv" x="631" y="32">561億円</text><text class="cv" x="110" y="74" text-anchor="end">庁舎改修</text><rect x="118" y="56" width="43" height="24" fill="#5d8a3c"/><text class="cv" x="169" y="74">48億円</text><text class="cv" x="110" y="116" text-anchor="end">その他</text><rect x="118" y="98" width="14" height="24" fill="#8a6d3b"/><text class="cv" x="140" y="116">15億円</text></svg><figcaption>グラフ：設置の初期コスト624億円の内訳（単位：億円、ゼロ起点）。本文に載っている内訳（システム改修561億円・庁舎改修48億円）をグラフにしたもので、「その他」は合計624億円との差し引きです。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
+        <div id="cost-chart-slot"></div>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="設置の初期コスト624億円の内訳">
+          <tr><th>内訳</th><th>金額</th><th>全体に占める割合</th></tr>
+          <tr><th>システム改修</th><td>561億円</td><td>約89.9％</td></tr>
+          <tr><th>庁舎改修</th><td>48億円</td><td>約7.7％</td></tr>
+          <tr><th>その他</th><td>15億円</td><td>約2.4％</td></tr>
+          <tr><th>合計</th><td>624億円</td><td>100％</td></tr>
+        </table></div>
+        <p class="cjs-note">割合は当サイトが金額から計算したものです。「その他」15億円は、合計624億円からシステム改修561億円と庁舎改修48億円を差し引いた残りです。</p>
         <p class="num-src reveal">出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</p>
 </section>
 <section id="numbers-shisan">
@@ -676,7 +698,8 @@
           <div class="ncard"><h3>天王寺区</h3><p class="ncard-big">約89万人</p><p>今の天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区の区域<br />議員定数 22人／職員 約4,000人</p></div>
         </div>
         <figure class="num-fig chart-fig reveal"><svg viewBox="0 0 760 216" role="img" aria-label="4つの特別区の人口比較グラフ（淀川区約53万人、北区約71万人、中央区約68万人、天王寺区約89万人）"><line class="grid" x1="118" y1="6" x2="118" y2="192"/><text class="cm" x="118" y="210" text-anchor="middle">0万人</text><line class="grid" x1="388" y1="6" x2="388" y2="192"/><text class="cm" x="388" y="210" text-anchor="middle">50万人</text><line class="grid" x1="658" y1="6" x2="658" y2="192"/><text class="cm" x="658" y="210" text-anchor="middle">100万人</text><text class="cv" x="110" y="33" text-anchor="end">淀川区（特別区）</text><rect x="118" y="14" width="286" height="26" fill="#5d8a3c"/><text class="cv" x="412" y="33">約53万人</text><text class="cv" x="110" y="79" text-anchor="end">北区（特別区）</text><rect x="118" y="60" width="383" height="26" fill="#2e7d4f"/><text class="cv" x="509" y="79">約71万人</text><text class="cv" x="110" y="125" text-anchor="end">中央区（特別区）</text><rect x="118" y="106" width="367" height="26" fill="#c65a12"/><text class="cv" x="493" y="125">約68万人</text><text class="cv" x="110" y="171" text-anchor="end">天王寺区（特別区）</text><rect x="118" y="152" width="481" height="26" fill="#a8840c"/><text class="cv" x="607" y="171">約89万人</text></svg><figcaption>グラフ：4つの特別区の人口の比較（単位：万人、ゼロ起点）。上のカードと同じ数字をグラフにしたもので、新しい数字は足していません。人口は区割りにもとづく目安です。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料にもとづく数字です。</figcaption></figure>
-        <div class="chart-table-wrap"><table class="myward-table" aria-label="4つの特別区の人口・議員定数・職員数"><tr><th>特別区</th><th>人口（目安）</th><th>議員定数</th><th>職員（目安）</th></tr><tr><th>淀川区</th><td>約53万人</td><td>13人</td><td>約2,400人</td></tr><tr><th>北区</th><td>約71万人</td><td>17人</td><td>約3,100人</td></tr><tr><th>中央区</th><td>約68万人</td><td>18人</td><td>約3,300人</td></tr><tr><th>天王寺区</th><td>約89万人</td><td>22人</td><td>約4,000人</td></tr></table></div>
+        <div id="yonku-chart-slot"></div>
+        <div class="chart-table-wrap"><table class="myward-table" id="yonku-table" aria-label="4つの特別区の人口・議員定数・職員数"><tr><th>特別区</th><th>人口（目安）</th><th>議員定数</th><th>職員（目安）</th></tr><tr><th>淀川区</th><td>約53万人</td><td>13人</td><td>約2,400人</td></tr><tr><th>北区</th><td>約71万人</td><td>17人</td><td>約3,100人</td></tr><tr><th>中央区</th><td>約68万人</td><td>18人</td><td>約3,300人</td></tr><tr><th>天王寺区</th><td>約89万人</td><td>22人</td><td>約4,000人</td></tr></table></div>
         <ul class="point-list reveal">
           <li>議員定数は4区合計で70人です。区長と区議会議員は、それぞれの区の住民が選挙で選びます。</li>
           <li>職員は4区あわせて約12,800人（目安）です。住民に身近な仕事をする職員は特別区へ、広域の仕事をする職員は大阪府へ、という振り分けが基本です。</li>
@@ -822,10 +845,16 @@
           <h2>過去2回の住民投票の数字</h2>
           <p>2015年と2020年、2回とも反対がわずかに上回って否決になりました。その差は、どれくらいだったのか。</p>
         </div>
-        <figure class="num-fig reveal">
+        <figure class="num-fig reveal" id="vote-static-fig">
           <img src="numbers-vote-graph.png" alt="過去2回の住民投票の賛成・反対の票数。2015年は賛成694,844票・反対705,585票、2020年は賛成675,829票・反対692,996票" width="1200" height="640" loading="lazy" />
           <figcaption>出典：大阪市選挙管理委員会の公表結果。賛否の差は、2015年が10,741票、2020年が17,167票でした。</figcaption>
         </figure>
+        <div class="chart-table-wrap"><table class="myward-table" aria-label="過去2回の住民投票の賛成・反対の票数">
+          <tr><th>住民投票</th><th>賛成</th><th>反対</th><th>賛否の差</th></tr>
+          <tr><th>2015年</th><td>694,844票（約49.62％）</td><td>705,585票（約50.38％）</td><td>反対が10,741票多い</td></tr>
+          <tr><th>2020年</th><td>675,829票（約49.37％）</td><td>692,996票（約50.63％）</td><td>反対が17,167票多い</td></tr>
+        </table></div>
+        <p class="cjs-note">かっこ内の割合は、賛成と反対の合計に対する割合で、当サイトが票数から計算したものです。票数は大阪市選挙管理委員会の公表結果です。</p>
         <ul class="point-list reveal">
           <li>3回目の住民投票は、2027年4月11日（予定）です。正式な日付は今後決まります。</li>
           <li>住民投票に、投票率の成立要件はありません（何%投票しないと無効、というルールは大都市法にありません）。</li>
@@ -1306,6 +1335,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.58：数字ページのグラフを増やしました。過去2回の住民投票（賛成・反対）、4つの特別区（人口・議員定数・職員を切り替え）、初期コスト624億円の内訳、大阪府の人口の推移を、触って見られるグラフでも表示します。数字の表もあわせて載せ、グラフが読み込めない環境では従来の図と表のままです。</li>
                                                                                                 <li>2026年12月11日 ― v39.57：チラシ作成のQRコードが表示されない不具合を直し、QRコード生成をサイト内の部品に切り替えました（外部CDNへの接続がなくなります）。あわせて、ブログ・動画・ポッドキャストの一覧を絞り込んだときに項目がなめらかに並び替わる動きを付けました（動きを減らす設定の端末では動きません。読み込めない環境では従来の表示のままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.56：副首都新聞第1号・第2号を、新しい組版部品とフォントで作り直しました。内容・見出し・数字はそのままで、見た目だけ新しくなっています。</li>
 <li>2026年12月11日 ― v39.55：動画ファイルの置き場所を専用の保管庫へ移しました。見た目・内容・並びは変わりません。</li>
@@ -1473,7 +1503,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.57</p>
+        <p class="version">バージョン v39.58</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2747,38 +2777,6 @@ document.addEventListener('play', function (e) {
 </script>
 <script src="seasonal.js?v=39550"></script>
 <script src="enhance.js?v=39570"></script>
-<script src="vendor/uPlot.iife.min.js"></script>
-<script>
-(function () {
-  'use strict';
-  var el = document.getElementById('pop-chart');
-  if (!el || !window.uPlot) return;
-  var data = [
-    [2000, 2005, 2010, 2015, 2020],
-    [260.24, 262.88, 266.53, 269.12, 275.24]
-  ];
-  function width() { return Math.max(280, el.clientWidth || 320); }
-  var plot = new uPlot({
-    width: width(), height: 300,
-    title: '大阪市の人口（万人）',
-    scales: { x: { time: false } },
-    axes: [
-      { font: '13px sans-serif', values: function (u, ticks) { return ticks.map(function (v) { return v + '年'; }); } },
-      { size: 72, font: 'bold 13px sans-serif', values: function (u, ticks) { return ticks.map(function (v) { return Math.round(v) + '万人'; }); } }
-    ],
-    series: [
-      {},
-      { label: '人口（万人）', stroke: '#357a0d', width: 3, fill: 'rgba(53,122,13,0.12)',
-        points: { size: 9, fill: '#357a0d', stroke: '#ffffff', width: 1.5 },
-        value: function (u, v) { return v == null ? '-' : v.toFixed(2) + '万人'; } }
-    ],
-    cursor: { drag: { x: false, y: false } }
-  }, data, el);
-  window.addEventListener('resize', function () {
-    plot.setSize({ width: width(), height: 300 });
-  });
-})();
-</script>
 <script>
       /* 比べてみる（v19.20）：テーマごとの「特別区になる場合／今のままの場合」。両側ともサイトの検証済み事実（Q&A・協定書案・判定所）に基づく */
       (function () {
@@ -3139,6 +3137,385 @@ render('gyosei');
         });
       });
     }).catch(function () { /* 静的表のまま */ });
+  });
+})();
+</script>
+<script>
+/* ツール組み込みバッチ2 (v39.58)：Chart.js 横棒3点＋uPlot 折れ線2点（遅延読込）。
+   RC-26: 静的表示（PNG・SVG・表）を既定とし、仮置き場で描画して実寸を確認できた場合だけ
+   グラフを差し込む／置き換える。読めない・描画が空のときは静的表示のまま。
+   タブ非表示（幅0）の間は描画せず、表示されてから描く。軸色はCSS変数でダークに追随。 */
+(function () {
+  'use strict';
+  var scriptCache = {};
+  function loadScript(src) {
+    if (!scriptCache[src]) {
+      scriptCache[src] = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = src; sc.onload = resolve; sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+    }
+    return scriptCache[src];
+  }
+  function loadCss(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    document.head.appendChild(l);
+  }
+  function whenVisible(el, fn) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { rootMargin: '400px' });
+    io.observe(el);
+  }
+  function staging(width) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;width:' + width + 'px;';
+    document.body.appendChild(d);
+    return d;
+  }
+  function themeColors() {
+    var cs = getComputedStyle(document.documentElement);
+    return {
+      axis: cs.getPropertyValue('--chart-axis').trim() || '#3d4a3a',
+      grid: cs.getPropertyValue('--chart-grid').trim() || 'rgba(15,81,50,.16)'
+    };
+  }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var liveCharts = [];   /* Chart.js instances (テーマ追随用) */
+  var livePlots = [];    /* uPlot 再構築用 {el, build, plot} */
+
+  function axisOpts(unit) {
+    var c = themeColors();
+    return {
+      min: 0,
+      ticks: { color: c.axis, font: { size: 12, weight: '700' },
+               callback: function (v) { return v.toLocaleString('ja-JP') + unit; } },
+      grid: { color: c.grid }
+    };
+  }
+  function catOpts() {
+    var c = themeColors();
+    return { ticks: { color: c.axis, font: { size: 13, weight: '700' } }, grid: { display: false } };
+  }
+  function legendOpts(position) {
+    return { position: position || 'top',
+             labels: { color: themeColors().axis, font: { size: 13, weight: '700' }, boxWidth: 18 } };
+  }
+
+  /* anchor: 表示検知と差し込み位置の基準。opts.hide: 検証後に隠す静的要素。
+     build(box) は box 内に描画し、Chart インスタンスを返す。 */
+  function addChart(anchor, ariaLabel, note, build, opts) {
+    opts = opts || {};
+    whenVisible(anchor, function () {
+      loadScript('vendor/chart.umd.min.js').then(function () {
+        if (!window.Chart) return;
+        var width = anchor.clientWidth || (anchor.parentNode && anchor.parentNode.clientWidth) || 0;
+        if (width < 50) { /* タブ非表示などで幅0：表示されるまで待つ */
+          var mo = new MutationObserver(function () {
+            if (anchor.clientWidth >= 50) { mo.disconnect(); addChart(anchor, ariaLabel, note, build, opts); }
+          });
+          mo.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+          return;
+        }
+        window.Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+        var box = document.createElement('div');
+        box.className = 'cjs-box';
+        var wrap = document.createElement('div');
+        wrap.className = 'cjs-wrap';
+        var canvas = document.createElement('canvas');
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', ariaLabel);
+        wrap.appendChild(canvas);
+        box.appendChild(wrap);
+        if (note) {
+          var np = document.createElement('p');
+          np.className = 'cjs-note';
+          np.textContent = note;
+          box.appendChild(np);
+        }
+        var stage = staging(width);
+        stage.appendChild(box);
+        var chart = build(box, canvas);
+        if (!chart) { stage.remove(); return; }
+        requestAnimationFrame(function () {
+          var ok = canvas.width > 0 && canvas.height > 0 && wrap.clientHeight >= 200;
+          if (!ok) { chart.destroy(); stage.remove(); return; }
+          if (opts.hide) opts.hide.style.display = 'none';
+          anchor.parentNode.insertBefore(box, opts.after ? anchor.nextSibling : anchor);
+          stage.remove();
+          chart.resize();
+          liveCharts.push(chart);
+        });
+      }).catch(function () { /* 静的表示のまま */ });
+    });
+  }
+
+  /* --- 1) 過去2回住民投票 賛成/反対 グループ横棒（ゼロ起点、PNGが静的フォールバック） --- */
+  var voteFig = document.getElementById('vote-static-fig');
+  addChart(voteFig,
+    '過去2回の住民投票の賛成・反対の票数の横棒グラフ。2015年は賛成694,844票・反対705,585票、2020年は賛成675,829票・反対692,996票（ゼロ起点）',
+    'グラフ：過去2回の住民投票の賛成・反対の票数（ゼロ起点）。下の表にも同じ数字を載せています。出典：大阪市選挙管理委員会の公表結果。',
+    function (box, canvas) {
+      var totals = [694844 + 705585, 675829 + 692996];
+      return new window.Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['2015年', '2020年'],
+          datasets: [
+            { label: '賛成', data: [694844, 675829], backgroundColor: '#00693a' },
+            { label: '反対', data: [705585, 692996], backgroundColor: '#8a6d3b' }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          animation: reduced ? false : undefined,
+          scales: {
+            x: { min: 0, suggestedMax: 760000,
+                 ticks: { color: themeColors().axis, font: { size: 12, weight: '700' },
+                          callback: function (v) { return (v / 10000) + '万票'; } },
+                 grid: { color: themeColors().grid } },
+            y: catOpts()
+          },
+          plugins: {
+            legend: legendOpts('top'),
+            tooltip: { callbacks: { label: function (ctx) {
+              var pct = (ctx.parsed.x / totals[ctx.dataIndex] * 100).toFixed(2);
+              return ctx.dataset.label + ' ' + ctx.parsed.x.toLocaleString('ja-JP') + '票（約' + pct + '％、当サイト計算）';
+            } } }
+          }
+        }
+      });
+    }, { hide: voteFig });
+
+  /* --- 2) 4特別区 人口/議員定数/職員 トグル横棒（既存表DOMから読む） --- */
+  var yonkuSlot = document.getElementById('yonku-chart-slot');
+  var yonkuTable = document.getElementById('yonku-table');
+  if (yonkuSlot && yonkuTable) {
+    var rows = Array.prototype.slice.call(yonkuTable.querySelectorAll('tr')).slice(1);
+    var wards = rows.map(function (tr) { return tr.children[0].textContent.trim(); });
+    function col(i) {
+      return rows.map(function (tr) {
+        return parseFloat(tr.children[i].textContent.replace(/[^0-9.]/g, ''));
+      });
+    }
+    var metrics = [
+      { key: 'pop', label: '人口', unit: '万人', data: col(1), note: '目安' },
+      { key: 'giin', label: '議員定数', unit: '人', data: col(2), note: '協定書案' },
+      { key: 'shokuin', label: '職員', unit: '人', data: col(3), note: '目安' }
+    ];
+    var wardColors = ['#5d8a3c', '#2e7d4f', '#c65a12', '#a8840c'];
+    if (wards.length === 4 && metrics.every(function (m) { return m.data.every(isFinite); })) {
+      addChart(yonkuSlot,
+        '4つの特別区の人口・議員定数・職員数の横棒グラフ（切り替え式、ゼロ起点）。人口は淀川区約53万人・北区約71万人・中央区約68万人・天王寺区約89万人',
+        'グラフ：4つの特別区の数字（ゼロ起点）。人口と職員は区割りにもとづく目安、議員定数は協定書案の数字です。上の図・下の表にも同じ数字を載せています。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料。',
+        function (box, canvas) {
+          var toggle = document.createElement('div');
+          toggle.className = 'cjs-toggle';
+          toggle.setAttribute('role', 'group');
+          toggle.setAttribute('aria-label', 'グラフに表示する数字の切り替え');
+          box.insertBefore(toggle, box.firstChild);
+          var chart = new window.Chart(canvas, {
+            type: 'bar',
+            data: { labels: wards.map(function (w) { return w + '（特別区）'; }),
+                    datasets: [{ label: '人口（万人・目安）', data: metrics[0].data, backgroundColor: wardColors }] },
+            options: {
+              indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+              animation: reduced ? false : undefined,
+              scales: { x: axisOpts('万人'), y: catOpts() },
+              plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: function (ctx) {
+                  var m = metrics[chart.$metric || 0];
+                  return m.label + ' ' + (m.note === '目安' ? '約' : '') +
+                    ctx.parsed.x.toLocaleString('ja-JP') + m.unit + '（' + m.note + '）';
+                } } }
+              }
+            }
+          });
+          chart.$metric = 0;
+          metrics.forEach(function (m, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = m.label;
+            b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              chart.$metric = i;
+              chart.data.datasets[0].data = m.data;
+              chart.data.datasets[0].label = m.label + '（' + m.unit + '・' + m.note + '）';
+              chart.options.scales.x = axisOpts(m.unit);
+              chart.update();
+              Array.prototype.forEach.call(toggle.children, function (bb, j) {
+                bb.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+              });
+            });
+            toggle.appendChild(b);
+          });
+          return chart;
+        });
+    }
+  }
+
+  /* --- 3) 初期コスト624億円内訳 100%積み上げ横1本 --- */
+  var costSlot = document.getElementById('cost-chart-slot');
+  addChart(costSlot,
+    '設置の初期コスト624億円の内訳の積み上げ横棒グラフ。システム改修561億円、庁舎改修48億円、その他15億円',
+    'グラフ：設置の初期コスト624億円の内訳（1本の棒の積み上げ）。「その他」15億円は合計との差し引きです。上の図・下の表にも同じ数字を載せています。出典：特別区設置協定書案（2026年11月26日・法定協議会決定）と、その説明資料。',
+    function (box, canvas) {
+      var parts = [
+        { label: 'システム改修', value: 561, color: '#00693a' },
+        { label: '庁舎改修', value: 48, color: '#5d8a3c' },
+        { label: 'その他', value: 15, color: '#8a6d3b' }
+      ];
+      return new window.Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['初期コスト 624億円'],
+          datasets: parts.map(function (pt) {
+            return { label: pt.label, data: [pt.value], backgroundColor: pt.color };
+          })
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          animation: reduced ? false : undefined,
+          scales: {
+            x: { stacked: true, min: 0, max: 624,
+                 ticks: { color: themeColors().axis, font: { size: 12, weight: '700' },
+                          callback: function (v) { return v + '億円'; } },
+                 grid: { color: themeColors().grid } },
+            y: { stacked: true, ticks: { color: themeColors().axis, font: { size: 13, weight: '700' } },
+                 grid: { display: false } }
+          },
+          plugins: {
+            legend: legendOpts('bottom'),
+            tooltip: { callbacks: { label: function (ctx) {
+              var pct = (ctx.parsed.x / 624 * 100).toFixed(1);
+              return ctx.dataset.label + ' ' + ctx.parsed.x + '億円（全体の約' + pct + '％、当サイト計算）';
+            } } }
+          }
+        }
+      });
+    });
+
+  /* --- 4) uPlot 折れ線（大阪市・大阪府の人口、遅延読込） --- */
+  function addUPlot(anchor, el, build) {
+    if (!anchor || !el) return;
+    whenVisible(anchor, function () {
+      loadCss('vendor/uPlot.min.css');
+      loadScript('vendor/uPlot.iife.min.js').then(function () {
+        if (!window.uPlot) return;
+        var entry = { el: el, build: build, plot: null };
+        function draw() {
+          var width = el.clientWidth || (el.parentNode && el.parentNode.clientWidth) || 0;
+          if (width < 50) return false;
+          var stage = staging(Math.max(280, width));
+          var holder = document.createElement('div');
+          stage.appendChild(holder);
+          var plot = build(holder, Math.max(280, width));
+          var cv = holder.querySelector('canvas');
+          var ok = plot && cv && cv.width > 0 && holder.clientHeight >= 200;
+          if (!ok) { if (plot) plot.destroy(); stage.remove(); return false; }
+          el.innerHTML = '';
+          while (holder.firstChild) el.appendChild(holder.firstChild);
+          stage.remove();
+          plot.setSize({ width: Math.max(280, el.clientWidth || width), height: 300 });
+          entry.plot = plot;
+          return true;
+        }
+        entry.draw = draw;
+        if (draw()) livePlots.push(entry);
+        else { /* タブ非表示などで幅0：表示されてから描く */
+          var mo = new MutationObserver(function () {
+            if ((el.clientWidth || 0) >= 50 && draw()) { mo.disconnect(); livePlots.push(entry); }
+          });
+          mo.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+        }
+      }).catch(function () { /* 表・SVGの静的表示のまま */ });
+    });
+  }
+  function popPlot(title, years, values) {
+    return function (holder, width) {
+      var c = themeColors();
+      return new window.uPlot({
+        width: width, height: 300,
+        title: title,
+        scales: { x: { time: false } },
+        axes: [
+          { stroke: c.axis, grid: { stroke: c.grid }, ticks: { stroke: c.grid },
+            font: '13px sans-serif',
+            values: function (u, ticks) { return ticks.map(function (v) { return v + '年'; }); } },
+          { stroke: c.axis, grid: { stroke: c.grid }, ticks: { stroke: c.grid },
+            size: 76, font: 'bold 13px sans-serif',
+            values: function (u, ticks) { return ticks.map(function (v) { return Math.round(v) + '万人'; }); } }
+        ],
+        series: [
+          {},
+          { label: '人口（万人）', stroke: '#2e7d4f', width: 3, fill: 'rgba(46,125,79,0.12)',
+            points: { size: 9, fill: '#2e7d4f', stroke: '#ffffff', width: 1.5 },
+            value: function (u, v) { return v == null ? '-' : v.toFixed(2) + '万人'; } }
+        ],
+        cursor: { drag: { x: false, y: false } }
+      }, [years, values], holder);
+    };
+  }
+  var popWrap = document.getElementById('pop-chart-wrap');
+  var popEl = document.getElementById('pop-chart');
+  addUPlot(popWrap, popEl, popPlot('大阪市の人口（万人）',
+    [2000, 2005, 2010, 2015, 2020], [260.24, 262.88, 266.53, 269.12, 275.24]));
+
+  var fuSlot = document.getElementById('fupop-chart-slot');
+  var fuTable = document.getElementById('fupop-table');
+  if (fuSlot && fuTable) {
+    var fuRows = Array.prototype.slice.call(fuTable.querySelectorAll('tr')).slice(1);
+    var fuYears = fuRows.map(function (tr) { return parseInt(tr.children[0].textContent, 10); });
+    var fuVals = fuRows.map(function (tr) {
+      return parseFloat(tr.children[1].textContent.replace(/[^0-9.]/g, '')) / 10000;
+    });
+    if (fuYears.length === 7 && fuVals.every(isFinite)) {
+      var fuWrap = document.createElement('div');
+      fuWrap.className = 'uplot-wrap';
+      var fuEl = document.createElement('div');
+      fuEl.setAttribute('role', 'img');
+      fuEl.setAttribute('aria-label', '大阪府の人口推移グラフ（国勢調査、1990年から2020年）');
+      fuEl.innerHTML = '<p class="chart-fallback">グラフを読み込んでいます。上の図・下の表でも同じ数字が見られます。</p>';
+      fuWrap.appendChild(fuEl);
+      fuSlot.appendChild(fuWrap);
+      addUPlot(fuWrap, fuEl, popPlot('大阪府の人口（万人）', fuYears, fuVals));
+    }
+  }
+
+  /* テーマ切替に軸色を追随させる */
+  var lastTheme = document.documentElement.getAttribute('data-theme');
+  new MutationObserver(function () {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === lastTheme) return;
+    lastTheme = t;
+    var c = themeColors();
+    liveCharts.forEach(function (chart) {
+      ['x', 'y'].forEach(function (k) {
+        var sc = chart.options.scales[k];
+        if (sc && sc.ticks) sc.ticks.color = c.axis;
+        if (sc && sc.grid && sc.grid.display !== false) sc.grid.color = c.grid;
+      });
+      if (chart.options.plugins.legend.labels) chart.options.plugins.legend.labels.color = c.axis;
+      chart.update('none');
+    });
+    livePlots.forEach(function (entry) {
+      if (entry.plot) { entry.plot.destroy(); entry.plot = null; }
+      entry.draw();
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  window.addEventListener('resize', function () {
+    livePlots.forEach(function (entry) {
+      if (entry.plot && entry.el.clientWidth >= 50) {
+        entry.plot.setSize({ width: Math.max(280, entry.el.clientWidth), height: 300 });
+      }
+    });
   });
 })();
 </script>
