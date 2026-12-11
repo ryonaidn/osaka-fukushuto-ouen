@@ -1,0 +1,20 @@
+# Building this web artifact
+
+This directory is a web artifact — a lite static page: one self-contained
+`index.html` plus any binary assets under `./assets/`, with no server, database,
+or migrations (see `space.json` for its runtime and slug).
+
+Build, audit, and ship it only through the web-artifact tools your builder
+instructions describe. Do not hand-edit the built bundle under
+`~/workspace/ts-spaces/<slug>/.space-build/`, and do not `bun run build`:
+neither publishes the artifact.
+
+If you are not the builder subagent (for example, the main assistant landed
+here), do not build from this directory. List the existing artifacts and
+request a change by describing the edit — that spawns a builder to do the
+work.
+
+## サイト運用ルール（Ryo指示）
+- 動画の台本（ナレーション）は標準語の丁寧語（です・ます調）で書く（関西弁は入れない）。**2026-12-04 Ryo指示で全動画です・ます調に変更**（従来の「短くラフな常体は可」は廃止）。既存動画の標準語化・丁寧語化は低優先の継続タスク（最優先は「はじめての人向け動画」movie1 の丁寧語での再々制作）。進捗は series-state.md で管理する。
+- 文字中心のページには画像・GIF・動画を添えて見やすくする。
+- 素材のスタイル指針（2026-12-03 Ryo指示／2026-12-04明確化）：2015・2020年の当時の素材（吉村知事・松井市長の演説やSNS、大阪維新の会の資料）と黒田まりこ市議の投稿は、訴え方（有権者の具体的な疑問・不安を見出しにして短く直接答えるスタイル）を制作（GIF・動画・画像）の参考にするためのもの。素材そのものの紹介・まとめ掲載・転載はしない。取り入れるのは訴え方のエッセンスだけで、文言・構成・見せ方はこちらで新しく作り上げる。

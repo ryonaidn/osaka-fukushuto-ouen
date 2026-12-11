@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39400" />
+    <link rel="stylesheet" href="site.css?v=39410" />
       <style>
       .num-fig { margin: 20px 0; }
       .num-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -187,6 +187,7 @@
         <a href="#myward-card">あなたの区のまとめ</a>
         <a href="#ward-pages">区ごとの専用ページ</a>
         <a href="#ward-map">24区マップ</a>
+        <a href="#address-check">住所から調べる</a>
       </div>
     </nav>
 
@@ -296,6 +297,40 @@
           <p class="myward-empty">地図の区を押すと、その区の情報がここに出ます。</p>
         </div>
         <p class="note-small">区の境界は © OpenStreetMap contributors のデータをもとに、陸側に切り取って簡略化したものです。人口は住民基本台帳（令和8年9月末現在）です。面積は大阪府統計年鑑（令和7年度版）第1章の表（資料：国土交通省国土地理院「全国都道府県市区町村別面積調」、令和7年10月1日現在）によります。淀川区は豊中市との境界の一部が未定のため参考値です。24区の面積を合計すると225.35 km²で、各区の値の丸めの関係で、大阪市計（225.34 km²）とは0.01 km²の差があります。施設ピンは区役所・窓口だけを表示しています（位置は区名ラベルの位置に置いた概略です）。図書館や保健福祉センターは、区ごとの施設名・所在地・担い手の検証済みデータがそろっていないため、この地図には載せていません。</p>
+      </section>
+
+<style>
+.addr-check-map-wrap { max-width: 640px; margin: 0 auto; }
+#addr-check-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; }
+.addr-check-path { stroke: rgba(60,60,60,.45); stroke-width: 1; }
+.addr-check-path.sel { stroke: #14532d; stroke-width: 3; }
+.addr-check-pin { fill: #b91c1c; stroke: #fff; stroke-width: 2; pointer-events: none; }
+.addr-check-result { font-size: 1.05rem; }
+.addr-check-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.addr-check-table th, .addr-check-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+.addr-check-table th { background: var(--surface-2); white-space: nowrap; }
+@media (max-width: 540px) { .addr-check-table th { white-space: normal; } }
+</style>
+<section id="address-check">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-green">住所から調べる</span>
+          <h2>住所から特別区を調べる ― 地図を押して判定</h2>
+          <p>お住まいの場所のあたりを地図で押すと、その地点が今の大阪市のどの区で、特別区ではどの区に入るかをその場で判定します。判定はこの端末の中だけで行い、住所や押した地点を外部へ送ることはありません。区の境界は簡略化したデータのため、区境のすぐ近くでは実際の区とずれることがあります。正確な区は、上の区ボタンや下の対応表でも確かめられます。</p>
+        </div>
+        <div id="addr-check-app" hidden>
+          <p class="ward-map-legend"><span class="ward-map-chip"><span class="ward-map-dot" style="background:#a9c46a"></span>淀川区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#6fb98a"></span>北区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8a04c"></span>中央区</span><span class="ward-map-chip"><span class="ward-map-dot" style="background:#e8d06a"></span>天王寺区</span></p>
+          <div class="addr-check-map-wrap">
+            <svg id="addr-check-svg" role="img" aria-label="大阪市24区の地図（特別区ごとに色分け）。調べたい場所のあたりを押してください"></svg>
+          </div>
+          <div id="addr-check-result" aria-live="polite">
+            <p class="myward-empty">地図を押すと、判定結果がここに出ます。</p>
+          </div>
+        </div>
+        <table class="addr-check-table">
+          <caption>今の24区と、入る特別区の対応表</caption>
+          <tr><th scope="row">淀川区（特別区）</th><td>此花区・西淀川区・淀川区・東淀川区</td></tr><tr><th scope="row">北区（特別区）</th><td>北区・都島区・福島区・旭区・城東区・鶴見区</td></tr><tr><th scope="row">中央区（特別区）</th><td>中央区・西区・港区・大正区・浪速区・住之江区・西成区</td></tr><tr><th scope="row">天王寺区（特別区）</th><td>天王寺区・東成区・生野区・阿倍野区・住吉区・東住吉区・平野区</td></tr>
+        </table>
+        <p class="note-small">区の境界データの出典：国土交通省 国土数値情報（行政区域データ）を加工して作成。特別区と今の24区の対応は、特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。地図の判定が使えない環境では、この対応表と上の区ボタンでお調べください。</p>
       </section>
 <section id="myward-card">
         <div id="myward-result" aria-live="polite">
@@ -549,6 +584,8 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月11日 ― v39.41：4コマ漫画第244話「窓口は今の場所、区長は選挙で」を追加しました。窓口は今の場所のまま、区長は選挙で選ぶようになる話です。4コマ漫画は全244話になりました。</li>
+                                                                                                <li>2026年12月11日 ― v39.41：「あなたの区」ページに、地図を押した地点が今のどの区で、どの特別区に入るかをその場で判定する「住所から特別区を調べる」を追加しました（判定は端末の中だけで行い、住所や地点を外部へ送ることはありません。区の境界データは国土交通省 国土数値情報によります）。あわせて図解GIF一覧のカードを、テーマで絞り込んだときにすき間なく詰めて並べ替えるようにしました（読み込めない環境では従来の並びのままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.40：「副首都新聞」の最新号の紙面を、左右にスワイプ（ドラッグ）してページ送りできるようにしました（前のページ／次のページと面番号のボタン、表示中の面のダウンロード、共有、新聞解説動画はこれまで通りです。読み込めない環境では従来の表示のままです）。あわせて用語集（全40語）のふりがなを制作時に生成し直し、財政調整・目的税交付金にも付くようにしました。用語の個別ページでは用語名にふりがなが付きます。</li>
                                                                                                 <li>2026年12月11日 ― v39.39：解説動画134本目「連携協約だけでは、なぜ足りないのですか？ ― 2028年に始めて2031年へつなぐ段取り」を追加しました。動画は全134本になりました。</li>
                                                                                                 <li>2026年12月11日 ― v39.36：サイト内検索をPagefindによる全文検索に切り替えました。トップページと横断検索ページの検索窓から、Q&A・判定所・ブログ・用語集・あなたの区・ポッドキャスト文字起こし・各解説ページの本文までまとめて探せて、結果には見つかった前後の文が表示されます。索引は更新のたびに作り直す手順にしました。</li>
@@ -697,7 +734,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.40</p>
+        <p class="version">バージョン v39.41</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2280,8 +2317,109 @@ ctx.fill();
         }
 })();
 </script>
-<script src="ward-data.js?v=39400"></script>
-<script src="ward-map-data.js?v=39400"></script>
+<script src="ward-data.js?v=39410"></script>
+
+<script>
+/* 住所から特別区を調べる（v39.41、Turf.js）：静的対応表が既定表示（RC-26）。
+   ライブラリと境界データを遅延読込し、既知地点（JR大阪駅付近→北区）の判定と
+   24区の描画を確認できた場合だけ地図を表示する。判定は端末内のみ・外部送信なし。 */
+(function () {
+  var app = document.getElementById('addr-check-app');
+  var svg = document.getElementById('addr-check-svg');
+  var result = document.getElementById('addr-check-result');
+  if (!app || !svg || !result) return;
+  var SPECIAL_OF = {"此花区": "淀川区", "西淀川区": "淀川区", "淀川区": "淀川区", "東淀川区": "淀川区", "北区": "北区", "都島区": "北区", "福島区": "北区", "旭区": "北区", "城東区": "北区", "鶴見区": "北区", "中央区": "中央区", "西区": "中央区", "港区": "中央区", "大正区": "中央区", "浪速区": "中央区", "住之江区": "中央区", "西成区": "中央区", "天王寺区": "天王寺区", "東成区": "天王寺区", "生野区": "天王寺区", "阿倍野区": "天王寺区", "住吉区": "天王寺区", "東住吉区": "天王寺区", "平野区": "天王寺区"};
+  var WARDKEY = {"此花区":"konohana","西淀川区":"nishiyodogawa","淀川区":"yodogawa","東淀川区":"higashiyodogawa","北区":"kita","都島区":"miyakojima","福島区":"fukushima","旭区":"asahi","城東区":"joto","鶴見区":"tsurumi","中央区":"chuo","西区":"nishi","港区":"minato","大正区":"taisho","浪速区":"naniwa","住之江区":"suminoe","西成区":"nishinari","天王寺区":"tennoji","東成区":"higashinari","生野区":"ikuno","阿倍野区":"abeno","住吉区":"sumiyoshi","東住吉区":"higashisumiyoshi","平野区":"hirano"};
+  var COLORS = { '淀川区': '#a9c46a', '北区': '#6fb98a', '中央区': '#e8a04c', '天王寺区': '#e8d06a' };
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  Promise.all([loadScript('vendor/turf-point.min.js'), loadScript('osaka24-geojson.js')])
+    .then(function () {
+      var T = window.TurfPoint, fc = window.OSAKA24_GEOJSON;
+      if (!T || !fc || !fc.features || fc.features.length !== 24) return;
+      function judge(lon, lat) {
+        var pt = T.point([lon, lat]);
+        for (var i = 0; i < fc.features.length; i++) {
+          if (T.booleanPointInPolygon(pt, fc.features[i])) return fc.features[i].properties.name;
+        }
+        return null;
+      }
+      if (judge(135.49596, 34.70243) !== '北区') return; /* 既知地点で判定を検証 */
+      /* 投影：経度を cos(緯度) で縮める簡易投影 */
+      var minLon = 1e9, maxLon = -1e9, minLat = 1e9, maxLat = -1e9;
+      function eachCoord(geom, fn) {
+        var polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+        polys.forEach(function (poly) { poly.forEach(function (ring) {
+          ring.forEach(function (c) { fn(c[0], c[1]); }); }); });
+      }
+      fc.features.forEach(function (f) { eachCoord(f.geometry, function (lon, lat) {
+        if (lon < minLon) minLon = lon; if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat; if (lat > maxLat) maxLat = lat;
+      }); });
+      var kx = Math.cos((minLat + maxLat) / 2 * Math.PI / 180), W = 640;
+      var H = Math.round(W * (maxLat - minLat) / ((maxLon - minLon) * kx));
+      function X(lon) { return (lon - minLon) * kx / ((maxLon - minLon) * kx) * W; }
+      function Y(lat) { return (maxLat - lat) / (maxLat - minLat) * H; }
+      var NS = 'http://www.w3.org/2000/svg', paths = {};
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      fc.features.forEach(function (f) {
+        var name = f.properties.name, d = '';
+        var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+        polys.forEach(function (poly) { poly.forEach(function (ring) {
+          ring.forEach(function (c, i) {
+            d += (i === 0 ? 'M' : 'L') + X(c[0]).toFixed(1) + ' ' + Y(c[1]).toFixed(1);
+          });
+          d += 'Z';
+        }); });
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', COLORS[SPECIAL_OF[name]] || '#cccccc');
+        p.setAttribute('class', 'addr-check-path');
+        p.setAttribute('data-ward', name);
+        svg.appendChild(p);
+        paths[name] = p;
+      });
+      var pin = document.createElementNS(NS, 'circle');
+      pin.setAttribute('r', '7'); pin.setAttribute('class', 'addr-check-pin');
+      pin.style.display = 'none';
+      svg.appendChild(pin);
+      app.hidden = false;
+      if (svg.clientHeight < 100 || svg.querySelectorAll('.addr-check-path').length !== 24) {
+        app.hidden = true; return;
+      }
+      svg.addEventListener('click', function (ev) {
+        var r = svg.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = (ev.clientX - r.left) / r.width * W;
+        var y = (ev.clientY - r.top) / r.height * H;
+        var lon = minLon + x / W * (maxLon - minLon);
+        var lat = maxLat - y / H * (maxLat - minLat);
+        var name = judge(lon, lat);
+        pin.setAttribute('cx', x); pin.setAttribute('cy', y);
+        pin.style.display = '';
+        Object.keys(paths).forEach(function (n) {
+          paths[n].classList.toggle('sel', n === name);
+        });
+        if (!name) {
+          result.innerHTML = '<p class="addr-check-result">押した地点は、大阪市24区の外（または海・川の上）のようです。市内の場所を押してみてください。</p>';
+          return;
+        }
+        result.innerHTML = '<p class="addr-check-result">押した地点は、今の大阪市<strong>' + name
+          + '</strong>です。特別区では<strong>「' + SPECIAL_OF[name] + '」</strong>に入ります。</p>'
+          + '<p><a href="ward-article.html?ward=' + WARDKEY[name] + '">' + name
+          + 'の専用ページを見る →</a>　<a href="#mykarte">わたしの未来カルテで見る →</a></p>';
+        var sel = document.getElementById('mykarte-select');
+        if (sel) { sel.value = name; sel.dispatchEvent(new Event('change')); }
+      });
+    }).catch(function () { /* 静的対応表のまま */ });
+})();
+</script>
+<script src="ward-map-data.js?v=39410"></script>
 <script>
 /* インタラクティブ区マップ（バッチ第46弾）：ward-map-data.js の境界＋ ward-data.js の区情報で描く。
    区を選ぶと、既存の区ボタン（#myward）と同じ選択が働き、「あなたの区のまとめ」も切り替わる。 */
@@ -2394,7 +2532,7 @@ ctx.fill();
   }
 })();
 </script>
-<script src="seasonal.js?v=39400"></script>
-<script src="enhance.js?v=39400"></script>
+<script src="seasonal.js?v=39410"></script>
+<script src="enhance.js?v=39410"></script>
 </body>
 </html>

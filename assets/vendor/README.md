@@ -24,6 +24,8 @@
 | tabulator.min.js / tabulator.min.css | Tabulator（数字ページの全174行の並び替え・絞り込み表、遅延読込） | 6.7.1 | MIT | npm: tabulator-tables |
 | echarts.min.js | Apache ECharts（数字ページの財政調整サンキー図、遅延読込） | 6.1.0 | Apache-2.0 | npm: echarts |
 | swiper-bundle.min.js / swiper-bundle.min.css | Swiper（副首都新聞の紙面ページ送り横スワイプ、遅延読込） | 14.5.0 | MIT | npm: swiper |
+| muuri.min.js | Muuri（図解GIF一覧のカード詰め込み配置＋絞り込みアニメーション、遅延読込） | 0.9.5 | MIT | npm: muuri |
+| turf-point.min.js | Turf.js（@turf/boolean-point-in-polygon＋helpersのpointだけをesbuildで束ねたもの。あなたの区の地点判定、遅延読込） | 7.5.1 | MIT | npm: @turf/boolean-point-in-polygon, @turf/helpers |
 
 BudouX の npm パッケージには LICENSE ファイルが同梱されていないため、
 ライセンスは package.json の "license": "Apache-2.0" 表記に基づく。
