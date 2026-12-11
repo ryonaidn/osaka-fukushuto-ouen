@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -284,6 +284,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261209-17-6.mp3" length="10343885" type="audio/mpeg"/>
       <itunes:duration>10:46</itunes:duration>
       <itunes:episode>24</itunes:episode>
+    </item>
+    <item>
+      <title>つなぎの連携協約で、副首都の空白を埋める？ — 12月9日、吉村知事の府議会答弁</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=25</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=25</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分4秒。朝に聴くのがおすすめです。
+ミューとハルが、12月9日の府議会で吉村知事が示した「つなぎ」の連携協約の方針、2028年4月からの運用開始と2031年1月1日の特別区設置までの約3年の空白をどう埋めるか、連携協約と特別区の2ルートの違いまで、答弁をもとに丁寧に伝えます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261210-06.mp3" length="9678029" type="audio/mpeg"/>
+      <itunes:duration>10:05</itunes:duration>
+      <itunes:episode>25</itunes:episode>
+    </item>
+    <item>
+      <title>住民投票の中止を求める1万人の署名 — 反対の声に、どう向き合う？</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=26</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=26</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分27秒。朝に聴くのがおすすめです。
+ミューとハルが、12月9日に提出された住民投票の中止を求める約1万人の署名、法定協議会・両議会を経て住民投票で決める仕組み、反対の声の理由別の向き合い方まで、事実と一緒に丁寧に伝えます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261210-06-2.mp3" length="9073997" type="audio/mpeg"/>
+      <itunes:duration>9:27</itunes:duration>
+      <itunes:episode>26</itunes:episode>
+    </item>
+    <item>
+      <title>小中学校・給食費・子ども医療費 — 子育て・教育はどうなる？</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=27</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=27</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分28秒。朝に聴くのがおすすめです。
+ミューとハルが、小中学校は通う学校は変わらず特別区が受け持つこと、給食費の無償化や子ども医療費の助成は引き継ぎの対象で自動的に廃止されるものではないこと、児童相談所や保健所が身近な区の単位に分かれること、図書館の貸し借りはまだ決まっていないことまで、子育て・教育の疑問に丁寧に答えます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio/podcast-20261210-06-3.mp3" length="9097805" type="audio/mpeg"/>
+      <itunes:duration>9:29</itunes:duration>
+      <itunes:episode>27</itunes:episode>
     </item>
   </channel>
 </rss>

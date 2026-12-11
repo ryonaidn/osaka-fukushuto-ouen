@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39360" />
+    <link rel="stylesheet" href="site.css?v=39370" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -335,7 +335,7 @@
         <p style="margin-top:18px;">もっと探したいときは → <a href="qa.html"><strong>Q&amp;A（全109項目）を見る</strong></a>／<a href="taian.html"><strong>うそ？ほんと？判定所で主張から探す</strong></a></p>
         </section>
 </main>
-<script src="pagefind-search.js?v=39360" defer></script>
+<script src="pagefind-search.js?v=39370" defer></script>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
@@ -540,7 +540,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.36</p>
+        <p class="version">バージョン v39.37</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -681,9 +681,9 @@ function ensureData() {
 if (INDEX && VIDEOS) return Promise.resolve();
 if (loading) return loading;
 loading = Promise.all([
-loadScript('search-index-full.js?v=39360').catch(function () {}),
-loadScript('docs-index.js?v=39360').catch(function () {}),
-loadScript('blog-video-data.js?v=39360').catch(function () {})
+loadScript('search-index-full.js?v=39370').catch(function () {}),
+loadScript('docs-index.js?v=39370').catch(function () {}),
+loadScript('blog-video-data.js?v=39370').catch(function () {})
 ]).then(function () {
 INDEX = (window.SEARCH_INDEX_FULL || []).slice();
 if (window.DOCS_INDEX) INDEX = INDEX.concat(window.DOCS_INDEX);
@@ -825,7 +825,7 @@ log.appendChild(res.row);
 });
 })();
 </script>
-<script src="seasonal.js?v=39360"></script>
-<script src="enhance.js?v=39360"></script>
+<script src="seasonal.js?v=39370"></script>
+<script src="enhance.js?v=39370"></script>
 </body>
 </html>
