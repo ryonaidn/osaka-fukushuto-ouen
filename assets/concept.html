@@ -54,11 +54,11 @@
     </script>
     <link rel="alternate" type="application/rss+xml" title="大阪副首都構想 応援サイト（非公式）｜更新情報（RSS）" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" />
     <style>
-      /* 制度の関係図（v39.59、concept.html の #kankei-map 専用） */
+      /* 制度の関係図（v39.60、concept.html の #kankei-map 専用） */
       .kankei-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
       .kankei-controls[hidden] { display: none; }
       .kankei-btn[aria-pressed="true"] { background: #0f5132; color: #ffffff; border-color: #0f5132; }
-      #kankei-graph { width: 100%; height: min(520px, max(440px, 125vw)); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); touch-action: pan-y; }
+      #kankei-graph { width: 100%; height: min(640px, max(560px, 165vw)); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); touch-action: pan-y; }
       .kankei-detail { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
       .kankei-detail[hidden] { display: none; }
       .kankei-detail strong { display: block; margin-bottom: 4px; }
@@ -421,41 +421,32 @@
         </div>
         <div class="gururin-spot" style="text-align:left"><button type="button" class="gururin-hidden" data-gururin-page="concept" aria-label="かくれているぐるりん"><img src="gururin-mini.png" alt="" width="40" height="42" loading="lazy" /></button></div>
         <div class="detail-panel reveal" id="kankei-map">
-          <h3>制度の関係図 ― 誰が決めて、どうつながるか</h3>
-          <p class="detail-lead">副首都の指定へは、連携協約でつなぐ道と、特別区を設置する道の2つが示されています。下のボタンでそれぞれの道を強調できます。図の項目をタップ（クリック）すると、説明が下に出ます。図が読み込めない環境では、「関係の一覧」で同じ内容を確かめられます。</p>
+          <h3>どうやって決まるの？ ― 副首都までの道のり</h3>
+          <p class="detail-lead">やることは大きく2つです。まず府と市が約束して「つなぎ」で副首都になり、そのあと住民投票で決めて、4つの特別区を始めます。下の図を上から順に読むだけです。項目をタップすると説明が出ます。</p>
           <div class="kankei-controls" id="kankei-controls" hidden>
-            <button type="button" class="btn btn-ghost kankei-btn" id="kankei-btn-toku" aria-pressed="false">特別区ルートを強調</button>
-            <button type="button" class="btn btn-ghost kankei-btn" id="kankei-btn-renkei" aria-pressed="false">連携協約ルートを強調</button>
+            <button type="button" class="btn btn-ghost kankei-btn" id="kankei-btn-toku" aria-pressed="false">特別区までの道を強調</button>
+            <button type="button" class="btn btn-ghost kankei-btn" id="kankei-btn-renkei" aria-pressed="false">つなぎの道を強調</button>
           </div>
           <div id="kankei-graph-mount"></div>
           <div class="kankei-detail" id="kankei-detail" aria-live="polite" hidden>
             <strong id="kankei-detail-title">項目をタップしてください</strong>
-            <p id="kankei-detail-body">国・大阪府・大阪市・特別区などが、どの順番で決めて、どうつながるかを示した図です。</p>
+            <p id="kankei-detail-body">上から順に読むと、副首都になるまでの流れが分かります。</p>
             <p id="kankei-detail-link"></p>
           </div>
           <details class="kankei-static">
-            <summary>関係の一覧（図の内容を文字で読む）</summary>
+            <summary>流れを文字で読む</summary>
             <table class="kankei-table">
-              <thead><tr><th>主体</th><th>関係</th><th>相手・行き先</th></tr></thead>
+              <thead><tr><th>順番</th><th>すること</th><th>いつ</th></tr></thead>
               <tbody>
-                <tr><td>法定協議会</td><td>協定書案を決定（2026年11月26日）</td><td>協定書（案）</td></tr>
-                <tr><td>府議会・市会</td><td>承認（2027年2月予定）</td><td>協定書（案）</td></tr>
-                <tr><td>協定書（案）</td><td>承認のうえで問う</td><td>住民投票（2027年4月11日（予定））</td></tr>
-                <tr><td>住民投票</td><td>可決で設置（2031年1月1日想定）</td><td>4つの特別区</td></tr>
-                <tr><td>大阪市（現在）</td><td>4つの特別区に作り替える</td><td>4つの特別区</td></tr>
-                <tr><td>4つの特別区</td><td>今の24区は地域自治区として残る</td><td>24の地域自治区</td></tr>
-                <tr><td>24の地域自治区</td><td>窓口は今の区役所の場所</td><td>窓口（今の区役所）</td></tr>
-                <tr><td>4つの特別区</td><td>区長・区議会を選挙で選ぶ</td><td>区長・区議会</td></tr>
-                <tr><td>大阪府</td><td>府税などから配る</td><td>財政調整交付金</td></tr>
-                <tr><td>財政調整交付金</td><td>特別区へ配る</td><td>4つの特別区</td></tr>
-                <tr><td>大阪府</td><td>府と市で締結する</td><td>連携協約（つなぎ）</td></tr>
-                <tr><td>大阪市（現在）</td><td>府と市で締結する</td><td>連携協約（つなぎ）</td></tr>
-                <tr><td>府議会・市会</td><td>議決して締結</td><td>連携協約（つなぎ）</td></tr>
-                <tr><td>連携協約（つなぎ）</td><td>指定を受ける道①（2028年4月〜2030年12月のつなぎ）</td><td>国（副首都法・指定）</td></tr>
-                <tr><td>4つの特別区</td><td>指定を受ける道②（2031年1月1日から想定）</td><td>国（副首都法・指定）</td></tr>
+                <tr><td>つなぎ</td><td>大阪府と大阪市が約束（連携協約）して、国から副首都に指定してもらう</td><td>2028年4月〜2030年12月</td></tr>
+                <tr><td>①</td><td>府と市の話し合い（法定協議会）で、特別区の設計図（協定書案）を決める</td><td>2026年11月26日に決定</td></tr>
+                <tr><td>②</td><td>府議会と市会が、設計図を認める</td><td>2027年2月（予定）</td></tr>
+                <tr><td>③</td><td>住民投票で、住んでいる人が賛成・反対を決める</td><td>2027年4月11日（予定）</td></tr>
+                <tr><td>④</td><td>賛成が多ければ、今の大阪市を4つの特別区に作り替える</td><td>2031年1月1日（想定）</td></tr>
+                <tr><td>その後</td><td>窓口は今の区役所のまま。今の24区も残る。区長は選挙で選ぶ</td><td>2031年から</td></tr>
               </tbody>
             </table>
-            <p class="note-small">日程は現時点の予定・想定です（変更となる場合があります）。連携協約の段階では特別区はまだなく、大阪市はそのままです。</p>
+            <p class="note-small">日程は現時点の予定・想定です（変更となる場合があります）。つなぎの間は特別区はまだなく、大阪市はそのままです。</p>
           </details>
         </div>
 
@@ -937,7 +928,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
-                                                                                                <li>2026年12月11日 ― v39.59：構想ページに「制度の関係図」を追加しました。国・大阪府・大阪市・4つの特別区・法定協議会・府議会と市会・住民投票・連携協約などが、どの順番で決めてどうつながるかを図で示し、「特別区ルート」「連携協約ルート」の強調と、項目タップでの説明表示ができます。同じ内容は「関係の一覧」でも文字で読め、図が読み込めない環境では一覧のままです。</li>
+                                                                                                <li>2026年12月11日 ― v39.60：構想ページに「制度の関係図」を追加しました。国・大阪府・大阪市・4つの特別区・法定協議会・府議会と市会・住民投票・連携協約などが、どの順番で決めてどうつながるかを図で示し、「特別区ルート」「連携協約ルート」の強調と、項目タップでの説明表示ができます。同じ内容は「関係の一覧」でも文字で読め、図が読み込めない環境では一覧のままです。</li>
                                                                                                 <li>2026年12月11日 ― v39.58：数字ページのグラフを増やしました。過去2回の住民投票（賛成・反対）、4つの特別区（人口・議員定数・職員を切り替え）、初期コスト624億円の内訳、大阪府の人口の推移を、触って見られるグラフでも表示します。数字の表もあわせて載せ、グラフが読み込めない環境では従来の図と表のままです。</li>
                                                                                                 <li>2026年12月11日 ― v39.57：チラシ作成のQRコードが表示されない不具合を直し、QRコード生成をサイト内の部品に切り替えました（外部CDNへの接続がなくなります）。あわせて、ブログ・動画・ポッドキャストの一覧を絞り込んだときに項目がなめらかに並び替わる動きを付けました（動きを減らす設定の端末では動きません。読み込めない環境では従来の表示のままです）。</li>
                                                                                                 <li>2026年12月11日 ― v39.56：副首都新聞第1号・第2号を、新しい組版部品とフォントで作り直しました。内容・見出し・数字はそのままで、見た目だけ新しくなっています。</li>
@@ -1105,7 +1096,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.59</p>
+        <p class="version">バージョン v39.60</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2752,43 +2743,31 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
 </script>
 
 <script>
-/* 制度の関係図（v39.59）：Cytoscape.js を自前ホストから遅延読込する。
+/* 副首都までの道のり図（v39.60で追加、v39.60で単純化）：Cytoscape.js を自前ホストから遅延読込する。
    静的な「関係の一覧」を既定表示とし、仮置き場で実描画（canvas・実寸）を確認できた
    場合にだけ図を表示する（RC-26）。ズーム・ドラッグは無効、タップのみ。 */
 (function () {
   var mount = document.getElementById('kankei-graph-mount');
   if (!mount) return;
   var NODES = [
-    { id: 'kuni', label: '国\n（副首都法・指定）', x: 390, y: 55, nx: 280, ny: 60, cat: 'kuni', title: '国（副首都法・指定）', body: '副首都の仕組みを定める国の法律（副首都法）のもとで、副首都の指定を受けることが構想の土台です。指定への道は、連携協約でつなぐ道と、特別区を設置する道の2つが示されています。', href: 'qa.html#glossary', link: '用語集で「副首都法」を確かめる' },
-    { id: 'renkei', label: '連携協約\n（つなぎ）', x: 145, y: 185, nx: 135, ny: 205, cat: 'renkei', title: '連携協約（つなぎ）', body: '2028年4月から2030年12月までは府市連携協約で副首都の指定を受け、2031年1月1日の特別区設置へつなぐ方針が示されています（2026年12月9日、吉村知事が府議会で表明）。この段階では特別区はまだなく、大阪市はそのままです。', href: '#roadmap', link: '実現への歩み（要約）を見る' },
-    { id: 'pref', label: '大阪府', x: 390, y: 185, nx: 425, ny: 205, cat: 'pref', title: '大阪府', body: '成長戦略・都市計画・インフラなど大阪全体に関わる広域の仕事を一手に担います。消防や警察など、広域の安全も担います。', href: '#kyotei', link: '協定書案の中身を見る' },
-    { id: 'kyogikai', label: '法定協議会', x: 640, y: 185, nx: 135, ny: 495, cat: 'proc', title: '法定協議会', body: '府と市の代表が集まって決める、公式の話し合いの場です。2026年11月26日に、特別区の設計図となる協定書案を決定しました。', href: '#kyotei', link: '協定書案の中身を見る' },
-    { id: 'gikai', label: '府議会・市会', x: 145, y: 315, nx: 135, ny: 350, cat: 'proc', title: '府議会・市会', body: '大阪府議会と大阪市会です。2027年2月に協定書の承認が予定されています。連携協約も、両議会の議決を経て締結します。', href: '#roadmap', link: '実現への歩み（要約）を見る' },
-    { id: 'city', label: '大阪市\n（現在）', x: 390, y: 315, nx: 425, ny: 350, cat: 'city', title: '大阪市（現在）', body: '現在の大阪市です。住民投票で可決された場合、準備期間を経て2031年1月1日に4つの特別区へ移行する想定です。連携協約の段階では、大阪市はそのままです。', href: '#kyotei', link: '協定書案の中身を見る' },
-    { id: 'kyoteisho', label: '協定書（案）', x: 640, y: 315, nx: 425, ny: 495, cat: 'proc', title: '協定書（案）', body: '特別区の設計図です。4つの特別区の構成と人口、議員定数（4区あわせて70人）などが決められています。', href: '#kyotei', link: '協定書案の中身を見る' },
-    { id: 'zaisei', label: '財政調整\n交付金', x: 145, y: 445, nx: 135, ny: 640, cat: 'money', title: '財政調整交付金', body: '府税収入などから、特別区どうしの税収の差をならして特別区へ配る交付金です。', href: 'numbers.html', link: '数字ページで財政の仕組みを見る' },
-    { id: 'tokubetsu', label: '4つの特別区', x: 390, y: 445, nx: 280, ny: 785, cat: 'toku', title: '4つの特別区', body: '淀川・北・中央・天王寺の4区です。保健所の運営や住民票の事務、子育て・教育・福祉・ごみ収集など、毎日の暮らしに近い仕事を担います。', href: '#kyotei', link: '協定書案の中身を見る' },
-    { id: 'touhyo', label: '住民投票', x: 640, y: 445, nx: 425, ny: 640, cat: 'proc', title: '住民投票', body: '2027年4月11日（予定）に、住民のみなさんの意思を問います。可決された場合に、特別区の設置へ進みます（正式な日程は今後決まります）。', href: 'michinori.html', link: '2031年までの道のりを見る' },
-    { id: 'kucho', label: '区長・区議会', x: 145, y: 575, nx: 135, ny: 930, cat: 'toku', title: '区長・区議会', body: '区長は各区に1人を選挙で選び、区議会（定数は4区あわせて70人）もできます。身近なことは、選挙で選ばれた区長と区議会が地域に合わせて決められます。', href: '#chikasa', link: '「決める人の近さ」の図解を見る' },
-    { id: 'jichi', label: '24の\n地域自治区', x: 390, y: 575, nx: 425, ny: 930, cat: 'toku', title: '24の地域自治区', body: '現在の24行政区は「地域自治区」として残ります（協定書案）。', href: 'mayoi.html#kawaranai', link: '変わらないこと・わたしの区を見る' },
-    { id: 'madoguchi', label: '窓口\n（今の区役所）', x: 640, y: 575, nx: 280, ny: 1075, cat: 'toku', title: '窓口（今の区役所）', body: '住民票などの窓口は、今の区役所のままで利用できます（協定書案）。', href: 'mayoi.html#kawaranai', link: '変わらないこと・わたしの区を見る' }
+    { id: 'ima', label: '今の大阪府と大阪市', x: 400, y: 50, nx: 280, ny: 50, cat: 'city', title: '今の大阪府と大阪市', body: '今は大阪府と大阪市が、それぞれ仕事を分け合っています。副首都になるには、まずこの2つがしっかり組むことが出発点です。', href: '#kyotei', link: '協定書案の中身を見る' },
+    { id: 'renkei', label: 'つなぎの約束\n2028〜2030年', x: 170, y: 190, nx: 150, ny: 185, cat: 'renkei', title: 'つなぎの約束（連携協約）', body: '2028年4月から2030年12月までは、府と市が約束（連携協約）を結んで副首都に指定してもらい、2031年の特別区へつなぎます。この間、大阪市はそのままです。', href: '#roadmap', link: '実現への歩み（要約）を見る' },
+    { id: 'sekkei', label: '① 設計図を決める\n府と市の話し合い', x: 630, y: 190, nx: 410, ny: 185, cat: 'proc', title: '① 設計図を決める', body: '府と市の代表が集まる公式の話し合い（法定協議会）で、特別区の設計図（協定書案）を決めました（2026年11月26日）。4つの特別区の形などが書かれています。', href: '#kyotei', link: '協定書案の中身を見る' },
+    { id: 'gikai', label: '② 議会が認める\n府議会と市会', x: 630, y: 330, nx: 410, ny: 330, cat: 'proc', title: '② 議会が認める', body: '大阪府議会と大阪市会の両方が、設計図を認めます（2027年2月予定）。両方が認めて、はじめて住民投票に進めます。', href: '#roadmap', link: '実現への歩み（要約）を見る' },
+    { id: 'touhyo', label: '③ 住民投票\nみんなで決める', x: 630, y: 470, nx: 410, ny: 475, cat: 'proc', title: '③ 住民投票でみんなで決める', body: '2027年4月11日（予定）に、住んでいる人が賛成・反対を直接決めます。賛成が多ければ、特別区の設置へ進みます。', href: 'michinori.html', link: '2031年までの道のりを見る' },
+    { id: 'toku', label: '④ 4つの特別区\n2031年スタート', x: 400, y: 610, nx: 280, ny: 620, cat: 'toku', title: '④ 4つの特別区がスタート', body: '淀川・北・中央・天王寺の4区です。子育て・教育・福祉・ごみ収集など、毎日の暮らしに近い仕事を担います。区長は選挙で選びます。', href: '#kyotei', link: '協定書案の中身を見る' },
+    { id: 'kurashi', label: '窓口は今のまま\n24区も残る', x: 660, y: 610, nx: 410, ny: 765, cat: 'toku', title: '窓口は今のまま、24区も残る', body: '住民票などの窓口は、今の区役所のままで使えます。今の24区も「地域自治区」として残ります。', href: 'mayoi.html#kawaranai', link: '変わらないこと・わたしの区を見る' },
+    { id: 'kuni', label: '国が「副首都」に指定', x: 220, y: 760, nx: 180, ny: 920, cat: 'kuni', title: '国が「副首都」に指定', body: '国の法律（副首都法）のもとで、大阪が副首都に指定されます。つなぎの約束で先に指定を受け、2031年の特別区で土台を固める、という流れです。', href: 'qa.html#glossary', link: '用語集で「副首都法」を確かめる' }
   ];
   var EDGES = [
-    ['kyogikai', 'kyoteisho', '決定\n2026/11/26', 'toku'],
-    ['gikai', 'kyoteisho', '承認\n2027/2予定', 'toku'],
-    ['kyoteisho', 'touhyo', '承認のうえで問う', 'toku'],
-    ['touhyo', 'tokubetsu', '可決で設置\n2031/1/1想定', 'toku'],
-    ['city', 'tokubetsu', '4特別区に\n作り替える', 'toku'],
-    ['tokubetsu', 'jichi', '今の24区は\n地域自治区に', 'toku'],
-    ['jichi', 'madoguchi', '窓口は今の場所', 'toku'],
-    ['tokubetsu', 'kucho', '選挙で選ぶ', 'toku'],
-    ['pref', 'zaisei', '府税などから', 'toku'],
-    ['zaisei', 'tokubetsu', '特別区へ', 'toku'],
-    ['pref', 'renkei', '府と市で締結', 'renkei'],
-    ['city', 'renkei', '府と市で締結する', 'renkei'],
-    ['gikai', 'renkei', '議決して締結', 'renkei'],
-    ['renkei', 'kuni', '指定の道①つなぎ\n2028/4〜2030/12', 'renkei'],
-    ['tokubetsu', 'kuni', '指定の道②\n2031/1/1〜想定', 'toku']
+    ['ima', 'renkei', '', 'renkei'],
+    ['renkei', 'kuni', '', 'renkei'],
+    ['ima', 'sekkei', '', 'toku'],
+    ['sekkei', 'gikai', '', 'toku'],
+    ['gikai', 'touhyo', '', 'toku'],
+    ['touhyo', 'toku', '賛成が多ければ', 'toku'],
+    ['toku', 'kurashi', '', 'toku'],
+    ['toku', 'kuni', '', 'toku']
   ];
   var CATS = {
     kuni:   { light: ['#fdf3d7', '#b8860b'], dark: ['#3a3115', '#e9bc1c'] },
@@ -2811,8 +2790,8 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
     var edge = varColor('--ink-soft', isDark() ? '#c2f0c2' : '#46523c');
     var st = [
       { selector: 'node', style: {
-        'shape': 'round-rectangle', 'width': 205, 'height': 88,
-        'label': 'data(label)', 'text-wrap': 'wrap', 'text-max-width': 188,
+        'shape': 'round-rectangle', 'width': 250, 'height': 96,
+        'label': 'data(label)', 'text-wrap': 'wrap', 'text-max-width': 234,
         'text-valign': 'center', 'text-halign': 'center',
         'font-size': 26, 'font-weight': 700, 'color': ink,
         'background-color': surface, 'border-width': 3, 'border-color': edge
@@ -2865,8 +2844,8 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
         var n = byId[ele.id()];
         ele.position(narrow ? { x: n.nx, y: n.ny } : { x: n.x, y: n.y });
       });
-      cy.nodes().style({ 'width': narrow ? 250 : 205, 'height': narrow ? 120 : 88,
-                         'text-max-width': narrow ? 232 : 188 });
+      cy.nodes().style({ 'width': narrow ? 250 : 250, 'height': narrow ? 110 : 96,
+                         'text-max-width': 234 });
     }
     cy.resize();
     cy.fit(undefined, 12);
@@ -2885,7 +2864,7 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
     var box = document.createElement('div');
     box.id = 'kankei-graph';
     box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', '制度の関係図。国（副首都法・指定）、大阪府、大阪市（現在）、4つの特別区、24の地域自治区、法定協議会、府議会・市会、住民投票、連携協約（つなぎ）などの関係を示しています。同じ内容は下の「関係の一覧」で文字でも読めます。');
+    box.setAttribute('aria-label', '副首都までの道のりの図。今の大阪府と大阪市から、つなぎの約束と、設計図・議会・住民投票を経て4つの特別区へ進み、国が副首都に指定する流れを示しています。同じ内容は下の「流れを文字で読む」でも読めます。');
     stage.appendChild(box);
     var narrowMode = width < 560;
     var elements = NODES.map(function (n) {
@@ -2958,7 +2937,7 @@ if (canvas.parentNode) canvas.parentNode.insertBefore(bar, canvas.nextSibling);
       if (evt.target !== cy) return;
       cy.nodes().removeClass('picked');
       detailTitle.textContent = '項目をタップしてください';
-      detailBody.textContent = '国・大阪府・大阪市・特別区などが、どの順番で決めて、どうつながるかを示した図です。';
+      detailBody.textContent = '上から順に読むと、副首都になるまでの流れが分かります。';
       detailLink.innerHTML = '';
     });
     var current = null;
