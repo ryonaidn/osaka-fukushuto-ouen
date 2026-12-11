@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 3,
+    date: "2026年12月12日",
+    headline: "10,741票で決まった",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no3-1.jpg",
+    video: 135,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-3.mp4",
+    videoPoster: "video-shimbun-kaisetsu-3-poster.jpg",
+    note: "全5ページ。一面は過去2回の住民投票の僅差「10,741票で決まった」と、職員の行き先（約12,800人）。「問われるのは何か」「あと120日 手順を並べる」「気になる問いに答えます」も収録。投票所のイメージ図つき。"
+  },
+  {
     no: 2,
     date: "2026年12月11日",
     headline: "「つなぎ連携協約」は後退ではない",
