@@ -37,3 +37,4 @@ BudouX の npm パッケージには LICENSE ファイルが同梱されてい�
 | qrcode.js | qrcode-generator（チラシ作成のQRコード生成、tool／tool-flyer で読込） | 2.0.4 | MIT | npm: qrcode-generator |
 | auto-animate.min.js | AutoAnimate（ブログ・動画・ポッドキャスト一覧の絞り込み並び替えアニメーション、enhance.js で遅延読込） | 0.11.0 | MIT | npm: @formkit/auto-animate |
 | chart.umd.min.js | Chart.js（数字ページの横棒グラフ3点、遅延読込） | 4.6.3 | MIT | npm: chart.js |
+| cytoscape.min.js | Cytoscape.js（構想ページの制度の関係図、遅延読込） | 3.35.1 | MIT | npm: cytoscape |
