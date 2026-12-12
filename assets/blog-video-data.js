@@ -1085,6 +1085,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kodomo-iryo-kyushoku-poster.jpg",
    "vtt": "sub-kodomo-iryo-kyushoku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-saigai-kyoten-4kasho.mp4",
+   "title": "災害対策本部は、4か所だけになるのですか？（91秒）",
+   "caption": "災害対策本部が4か所だけになるのかを確かめる動画です。今の24行政区は地域自治区として残り事務所は今の区役所の場所のままで、最終的な置き方は各特別区の地域防災計画で定まります。必ず24か所とは断定せず、「4か所だけ」と決まった事実はないことを正直に紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-saigai-kyoten-4kasho-poster.jpg",
+   "vtt": "sub-saigai-kyoten-4kasho.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

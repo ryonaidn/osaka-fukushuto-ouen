@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39730" />
+    <link rel="stylesheet" href="site.css?v=39750" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -336,7 +336,7 @@
         <p style="margin-top:18px;">もっと探したいときは → <a href="qa.html"><strong>Q&amp;A（全109項目）を見る</strong></a>／<a href="taian.html"><strong>うそ？ほんと？判定所で主張から探す</strong></a></p>
         </section>
 </main>
-<script src="pagefind-search.js?v=39730" defer></script>
+<script src="pagefind-search.js?v=39750" defer></script>
 <section class="next-links" aria-label="次に読む・使うページ"><h2>次はこちらへ</h2><p>この文脈で使えるツール：<a href="tool.html">応援ツール集</a> ― 画像・カード・文案など、広めるための道具がそろっています。<a href="tool.html">応援ツール集の一覧</a>では、ほかの道具も目的別に選べます。</p><ul class="next-links-list"><li><a href="taian.html">うそ？ほんと？判定所（主張から探す）</a></li><li><a href="guide.html#contents">全体目次（すべてのページ）</a></li><li><a href="tool.html">応援ツール集</a></li><li><a href="../index.html">トップページ</a></li></ul></section>
 <footer>
       <div class="wrap">
@@ -395,6 +395,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月12日 ― v39.75：4コマ漫画第246話「災害の拠点、4か所だけになるん？」、長編マンガ第38話「おばあちゃんの防災メモ」、解説動画137本目「災害対策本部は、4か所だけになるのですか？」を追加しました。4コマ漫画は全246話、長編マンガは全38話、動画は全137本になりました。</li>
                                                                                                 <li>2026年12月12日 ― v39.74：ポッドキャスト第34回「あなたのまちはどの特別区？ — 淀川・北・中央・天王寺、4区を歩く」・第35回「大阪市域外の府民には関係ない？ — 投票できない人の関わり方」・第36回「副首都法で決まったこと、まだ決まっていないこと — 法律を読み解く」を追加しました（全36回）。</li>
                                                                                                 <li>2026年12月12日 ― v39.73：副首都新聞 夕刊第1号「負ける？ここからだ！」（2026年12月12日 夕刊・全5ページ）を発行し、新聞タブと別サイト【副首都新聞】の両方に投函しました。夕刊は今日創刊で、朝刊6時・夕刊17時の1日2回発行になりました。</li>
                                                                                                 <li>2026年12月12日 ― v39.72：ブログ第203回「前回までの住民投票で反対派が言ってきたこと ― 厳しめに再検証したら、誤り・言い過ぎが19件中14件でした」を追加しました。2015年・2020年の反対派の主要主張19件を、「芯は正しいか」だけでなく「実際の言い方まで含めて正しいか」という厳しめの基準で再検証し、誤り2件・言い過ぎ12件・一部正しい4件・正しい1件という判定をグラフ付きで1件ずつ整理しました。事実として正しい芯は正しいと認め、判定所（主張の判定 全61件）へのリンクと読み上げ音声も付けました。</li>
@@ -577,7 +578,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.74</p>
+        <p class="version">バージョン v39.75</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -718,9 +719,9 @@ function ensureData() {
 if (INDEX && VIDEOS) return Promise.resolve();
 if (loading) return loading;
 loading = Promise.all([
-loadScript('search-index-full.js?v=39730').catch(function () {}),
-loadScript('docs-index.js?v=39730').catch(function () {}),
-loadScript('blog-video-data.js?v=39730').catch(function () {})
+loadScript('search-index-full.js?v=39750').catch(function () {}),
+loadScript('docs-index.js?v=39750').catch(function () {}),
+loadScript('blog-video-data.js?v=39750').catch(function () {})
 ]).then(function () {
 INDEX = (window.SEARCH_INDEX_FULL || []).slice();
 if (window.DOCS_INDEX) INDEX = INDEX.concat(window.DOCS_INDEX);
@@ -862,7 +863,7 @@ log.appendChild(res.row);
 });
 })();
 </script>
-<script src="seasonal.js?v=39730"></script>
-<script src="enhance.js?v=39730"></script>
+<script src="seasonal.js?v=39750"></script>
+<script src="enhance.js?v=39750"></script>
 </body>
 </html>
