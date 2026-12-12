@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Sat, 12 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 11:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -350,6 +350,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-11-3.mp3" length="8942285" type="audio/mpeg"/>
       <itunes:duration>9:19</itunes:duration>
       <itunes:episode>30</itunes:episode>
+    </item>
+    <item>
+      <title>南海トラフ地震に備える — 副首都の災害時バックアップ機能</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=31</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=31</guid>
+      <pubDate>Thu, 10 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分4秒。夜に聴くのがおすすめです。
+ミューとハルが、政府の「基本的考え方」に示された副首都の災害時バックアップ機能を、南海トラフ地震の発生確率の見直し、大阪自身の被災経験と防災の二拠点体制、「災害の話で正当化しているのでは」という見方への向き合い方まで含めて確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-17.mp3" length="9665357" type="audio/mpeg"/>
+      <itunes:duration>10:04</itunes:duration>
+      <itunes:episode>31</itunes:episode>
+    </item>
+    <item>
+      <title>改革の実績を歩く — うめきた・てんしば・公立大学・メトロ</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=32</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=32</guid>
+      <pubDate>Thu, 10 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分48秒。夜に聴くのがおすすめです。
+ミューとハルが、うめきた・てんしば・大阪公立大学・Osaka Metroという四つの場所を歩きながら、府市連携で進んできた改革の実績と、役割分担そのものを制度として定める特別区設置との違いを確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-17-2.mp3" length="9412685" type="audio/mpeg"/>
+      <itunes:duration>9:48</itunes:duration>
+      <itunes:episode>32</itunes:episode>
+    </item>
+    <item>
+      <title>なぜ大阪なのか — 副首都に大阪が選ばれる理由</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=33</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=33</guid>
+      <pubDate>Thu, 10 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分8秒。夜に聴くのがおすすめです。
+ミューとハルが、なぜ副首都が大阪なのかを、難波宮以来の歴史と地理、人口と経済の規模、交通とインフラ、府市一体の行政体制から確かめ、「大阪だけが得をするのでは」という声にも向き合います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-17-3.mp3" length="9731405" type="audio/mpeg"/>
+      <itunes:duration>10:08</itunes:duration>
+      <itunes:episode>33</itunes:episode>
     </item>
   </channel>
 </rss>
