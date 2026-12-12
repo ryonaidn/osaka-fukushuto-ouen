@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 4,
+    date: "2026年12月13日",
+    headline: "初期コスト624億円の正体",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no4-1.jpg",
+    video: 138,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-4.mp4",
+    videoPoster: "video-shimbun-kaisetsu-4-poster.jpg",
+    note: "全5ページ。一面は初期コスト624億円の内訳「初期コスト624億円の正体」と、災害の拠点は4か所だけになる、は決まっていないこと。「災害の拠点は」「あと119日 手順を並べる」「気になる問いに答えます」も収録。2031年の梅田のイメージ図つき。"
+  },
+  {
     no: 1,
     slug: "yukan1",
     label: "夕刊 第1号",

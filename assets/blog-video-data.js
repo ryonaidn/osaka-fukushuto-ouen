@@ -1093,6 +1093,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-saigai-kyoten-4kasho-poster.jpg",
    "vtt": "sub-saigai-kyoten-4kasho.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-4.mp4",
+   "title": "副首都新聞 第4号 新聞解説 ― 初期コスト624億円の正体（125秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第4号（2026年12月13日 朝刊・全5ページ）の紙面を見せながら、一面「初期コスト624億円の正体」から災害の拠点、子ども医療費と給食、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-4-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-4.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
