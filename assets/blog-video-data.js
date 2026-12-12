@@ -1109,6 +1109,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-metro-akaji-poster.jpg",
    "vtt": "sub-metro-akaji.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shoki-cost-624oku.mp4",
+   "title": "初期コスト624億円は、何に使われるのですか？（81秒）",
+   "caption": "初期コスト624億円の内訳を確かめる動画です。約9割の561億円はシステム改修、庁舎改修は48億円で新築はなく、2020年案1,340億円の半分以下であることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shoki-cost-624oku-poster.jpg",
+   "vtt": "sub-shoki-cost-624oku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
