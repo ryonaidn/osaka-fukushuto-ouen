@@ -12,6 +12,21 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 1,
+    slug: "yukan1",
+    label: "夕刊 第1号",
+    date: "2026年12月12日",
+    headline: "負ける？ここからだ！",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan1-1.jpg",
+    video: null,
+    videoSrc: null,
+    videoPoster: null,
+    note: "夕刊・全5ページ。一面は「このままでは負けてしまう」内部資料報道に答える「負ける？ここからだ！」。「心を動かす」「反対の動き」「あと120日 夕刊創刊」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 3,
     date: "2026年12月12日",
     headline: "10,741票で決まった",
