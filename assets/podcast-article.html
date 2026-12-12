@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39550" />
+    <link rel="stylesheet" href="site.css?v=39720" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -253,6 +253,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+                                                                                                <li>2026年12月12日 ― v39.72：ブログ第203回「前回までの住民投票で反対派が言ってきたこと ― 厳しめに再検証したら、誤り・言い過ぎが19件中14件でした」を追加しました。2015年・2020年の反対派の主要主張19件を、「芯は正しいか」だけでなく「実際の言い方まで含めて正しいか」という厳しめの基準で再検証し、誤り2件・言い過ぎ12件・一部正しい4件・正しい1件という判定をグラフ付きで1件ずつ整理しました。事実として正しい芯は正しいと認め、判定所（主張の判定 全61件）へのリンクと読み上げ音声も付けました。</li>
                                                                                                 <li>2026年12月12日 ― v39.71：ブログ第202回「「大阪メトロは恒久的に赤字」は本当？ ― 決算で確かめました」と、判定所に新しい主張1件（全61件、大阪メトロの赤字・配当）を追加しました。民営化後に赤字決算になったのはコロナ禍の2020年度だけで、2025年度は営業利益528億円で民営化以降の最高であること、2020年の反対派の「配当見込みが楽観的」という批判は一部当たっていたが配当は回復していることを、公式決算のグラフ付きで整理しました。解説動画は準備中です。</li>
                                                                                                 <li>2026年12月12日 ― v39.70：訂正：副首都新聞 第3号（2026年12月12日 朝刊・全5ページ）の紙面を作り直しました。2〜5面の空白を文字と写真の拡大で埋め、3・4面で表の下端が枠に切れて重なっていた箇所と、見出しの不自然な改行を直しました。内容・見出し・数字はそのままです。</li>
                                                                                                 <li>2026年12月12日 ― v39.69：ポッドキャスト第31回「南海トラフ地震に備える — 副首都の災害時バックアップ機能」・第32回「改革の実績を歩く — うめきた・てんしば・公立大学・メトロ」・第33回「なぜ大阪なのか — 副首都に大阪が選ばれる理由」を追加しました（全33回）。</li>
@@ -432,7 +433,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v39.71</p>
+        <p class="version">バージョン v39.72</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -713,7 +714,7 @@
     }
     if (window.PODCAST_TRANSCRIPTS) { build(); return; }
     var s2 = document.createElement('script');
-    s2.src = 'podcast-transcripts.js?v=39550';
+    s2.src = 'podcast-transcripts.js?v=39720';
     s2.onload = build;
     s2.onerror = function () {};
     document.head.appendChild(s2);
@@ -743,13 +744,13 @@
   }
   if (window.PODCAST_EPISODES) { maybeRender(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=39550';
+  s.src = 'podcast-data.js?v=39720';
   s.onload = maybeRender;
   s.onerror = function () { showError('ポッドキャストのデータを読み込めませんでした。'); };
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=39550"></script>
-<script src="enhance.js?v=39570"></script>
+<script src="seasonal.js?v=39720"></script>
+<script src="enhance.js?v=39720"></script>
 </body>
 </html>
