@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Sat, 12 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 17:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -383,6 +383,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261210-17-3.mp3" length="9731405" type="audio/mpeg"/>
       <itunes:duration>10:08</itunes:duration>
       <itunes:episode>33</itunes:episode>
+    </item>
+    <item>
+      <title>あなたのまちはどの特別区？ — 淀川・北・中央・天王寺、4区を歩く</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=34</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=34</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分32秒。朝に聴くのがおすすめです。
+ミューとハルが、2026年11月26日の協定書案をもとに、淀川・北・中央・天王寺の4つの特別区を一つずつ歩きます。どの行政区がどこに入るのか、人口と区議会の定数、窓口はどうなるのか、そして区割りへの疑問や反対の声にも向き合います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-06.mp3" length="10117325" type="audio/mpeg"/>
+      <itunes:duration>10:32</itunes:duration>
+      <itunes:episode>34</itunes:episode>
+    </item>
+    <item>
+      <title>大阪市域外の府民には関係ない？ — 投票できない人の関わり方</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=35</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=35</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分52秒。朝に聴くのがおすすめです。
+ミューとハルが、大阪市域の外に住む府民には関係ないのか、という疑問に答えます。投票するのは大阪市民でも、府議会の議決や府へ移る仕事とお金、副首都としての大阪府全体の役割を通じて関わる部分と、還元策の対象が市域内に限られるなど関わらない部分を、正直に線引きして整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-06-2.mp3" length="9480269" type="audio/mpeg"/>
+      <itunes:duration>9:52</itunes:duration>
+      <itunes:episode>35</itunes:episode>
+    </item>
+    <item>
+      <title>副首都法で決まったこと、まだ決まっていないこと — 法律を読み解く</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=36</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=36</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分46秒。朝に聴くのがおすすめです。
+ミューとハルが、副首都法（令和八年法律第七十八号）で決まったことと、まだ決まっていないことの線引きを条文と公式資料から整理します。制度の器は法律で決まり、基本方針や指定先、国の支援の中身はこれから決まる、という話です。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-06-3.mp3" length="9385805" type="audio/mpeg"/>
+      <itunes:duration>9:47</itunes:duration>
+      <itunes:episode>36</itunes:episode>
     </item>
   </channel>
 </rss>
