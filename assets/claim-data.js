@@ -1266,7 +1266,12 @@ window.CLAIM_DATA = {
     "配当は再開・増加し、2024年度65億円・2025年度70億円・2026年度79億円です",
     "特別区設置後は、株式を4特別区へ均等に承継する方針です（一部を府へ売却して株数差を調整、詳細未定）",
     "出典：Osaka Metro公式決算資料・有価証券報告書／大阪市「大阪市高速電気軌道株式会社の配当」https://www.city.osaka.lg.jp/toshikotsu/page/0000569171.html"
-   ]
+   ],
+   "video": {
+    "title": "「大阪メトロは恒久的に赤字」は本当ですか？（102秒）",
+    "poster": "video-metro-akaji-poster.jpg",
+    "anchor": "video-139"
+   }
   }
  ],
  "others": [

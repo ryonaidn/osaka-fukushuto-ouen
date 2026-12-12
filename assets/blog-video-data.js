@@ -1101,6 +1101,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-4-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-4.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-metro-akaji.mp4",
+   "title": "「大阪メトロは恒久的に赤字」は本当ですか？（102秒）",
+   "caption": "「大阪メトロは恒久的に赤字で、配当も期待できないのでは」への答えです。民営化後に赤字決算になったのはコロナ禍の2020年度だけで、2025年度は営業利益528億円で民営化以降の最高でした。配当も再開し、2026年度は79億円まで増えています（claim-61の題材です）。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-metro-akaji-poster.jpg",
+   "vtt": "sub-metro-akaji.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
