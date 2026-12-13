@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 2,
+    slug: "yukan2",
+    label: "夕刊 第2号",
+    date: "2026年12月13日",
+    headline: "大阪、プラスだらけ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-1.jpg",
+    video: null,
+    note: "全5ページ。一面は「大阪、プラスだらけ」と、75.1％が戻ること、財政試算は10年すべて黒字で使える財源8,833億円、窓口は24か所そのまま。「プラス数字」「心配に答える」「あと119日 プラス」「ぐるりん夕刊だよ」も収録。2031年の梅田のイメージ図つき。"
+  },
+  {
     no: 4,
     date: "2026年12月13日",
     headline: "初期コスト624億円の正体",
