@@ -1133,6 +1133,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-5-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-5.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shokuin-ikan.mp4",
+   "title": "大阪市の職員は、特別区へどう移るのですか？（83秒）",
+   "caption": "協定書案の職員移管を紹介する動画です。淀川区約2,400人・北区約3,100人・中央区約3,300人・天王寺区約4,000人の見込みと、窓口は今の場所で続くことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shokuin-ikan-poster.jpg",
+   "vtt": "sub-shokuin-ikan.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
