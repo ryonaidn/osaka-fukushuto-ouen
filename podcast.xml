@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Sun, 13 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 06:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -515,6 +515,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-06-3.mp3" length="9927245" type="audio/mpeg"/>
       <itunes:duration>10:20</itunes:duration>
       <itunes:episode>45</itunes:episode>
+    </item>
+    <item>
+      <title>職員が足りなくなるの？ — 現場の試算と公式試算、数字の開きを確かめる</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=46</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=46</guid>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分20秒。昼に聴くのがおすすめです。
+ミューとハルが、特別区の職員数は足りるのかを確かめます。現場4局の試算（最大2,321人増）と公式試算（差し引き620人増）の開きを物差しの違いとして整理し、説明が途上であることも認めたうえで、準備期間中の精査が焦点になることを示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-11.mp3" length="9933389" type="audio/mpeg"/>
+      <itunes:duration>10:21</itunes:duration>
+      <itunes:episode>46</itunes:episode>
+    </item>
+    <item>
+      <title>黒字の前提はカジノ頼み？ — IR収入と成長率、試算の読み方</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=47</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=47</guid>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：8分58秒。昼に聴くのがおすすめです。
+ミューとハルが、財政シミュレーションの黒字はカジノ頼みなのかを読み解きます。IR納付金年500億円の仮置きは特別区・大阪市存続の両ケースに同じく計上され、差を生むのは名目経済成長率の前提であること、前提の妥当性への批判も受け止め、試算と実績・仮置きを分けて読むことを整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-11-2.mp3" length="8618957" type="audio/mpeg"/>
+      <itunes:duration>8:59</itunes:duration>
+      <itunes:episode>47</itunes:episode>
+    </item>
+    <item>
+      <title>「三度目はない」と言ったのに？ — 約束と変化、決めるのは市民</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=48</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=48</guid>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分6秒。昼に聴くのがおすすめです。
+ミューとハルが、2020年の否決後に「三度目の挑戦はない」と発言した事実を認めたうえで、その後の副首都法の成立や選挙での訴えという変化を示します。大都市法に回数制限はないこと、過去2回の僅差や中止を求める署名にも向き合い、最終的に決めるのは住民投票の一票であることを確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-11-3.mp3" length="9710285" type="audio/mpeg"/>
+      <itunes:duration>10:07</itunes:duration>
+      <itunes:episode>48</itunes:episode>
     </item>
   </channel>
 </rss>
