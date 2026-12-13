@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 5,
+    date: "2026年12月14日",
+    headline: "窓口は今の場所で続く",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no5-1.jpg",
+    video: 142,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-5.mp4",
+    videoPoster: "video-shimbun-kaisetsu-5-poster.jpg",
+    note: "全5ページ。一面は暮らしのサービスと窓口「窓口は今の場所で続く」と、区長は選挙で選ぶこと。「変わらないこと」「区で差が出る？」「あと118日 手順を並べる」「気になる問いに答えます」も収録。区役所の窓口のイメージ図つき。"
+  },
+  {
     no: 2,
     slug: "yukan2",
     label: "夕刊 第2号",

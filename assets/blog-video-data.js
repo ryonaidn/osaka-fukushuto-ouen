@@ -1125,6 +1125,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kuroji-6060oku-poster.jpg",
    "vtt": "sub-kuroji-6060oku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-5.mp4",
+   "title": "副首都新聞 第5号 新聞解説 ― 窓口は今の場所で続く（120秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第5号（2026年12月14日 朝刊・全5ページ）の紙面を見せながら、一面「窓口は今の場所で続く」から区長は選挙で選ぶこと、区で差が出るのか、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-5-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-5.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
