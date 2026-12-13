@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=39960" />
+    <link rel="stylesheet" href="site.css?v=40300" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -252,6 +252,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+<li>2026年12月13日 ― v40.3：ブログ第208回「プラスになる数字をまとめてお知らせします ― 黒字6,060億円・75.1%戻る・使える財源8,833億円」を追加しました。特別区の財政試算は10年すべて黒字で合計6,060億円、毎年508億〜837億円、4区とも全年度黒字です。返ってくるお金（財政調整交付金75.1%）は令和13年度4,429億円から令和22年度5,717億円へ、自由に使えるお金は令和13年度8,474億円、活用可能財源は令和22年度8,833億円です。表と図解GIF、音声読み上げ付きです。</li>
 <li>2026年12月13日 ― v40.2：ポッドキャスト第40回「「つなぎ」は後退じゃない — 連携協約と特別区、順序の意味」・第41回「一度決めたら元に戻せない？ — 戻す法律がない、という重さに向き合う」・第42回「知らないまま決まってしまう？ — 住民投票で問われることを、隠さず示す」を追加しました（全42回）。</li>
 <li>2026年12月13日 ― v40.1：訂正：応援ちらしの文言を「大阪の数字、まとめてお知らせ！」に差し替えました。</li>
 <li>2026年12月13日 ― v40.0：報道欄に関西テレビ（12月12日）『“都構想”「このままでは負けてしまう」大阪維新幹部が口にした“苦境”』を追加しました。大阪ニュースに『ミャクミャク自動運転バス、南河内で実証運行へ出発式』（12月12日）を追加し、保持ルールにより古い1件を削除しました（大阪ニュースは全5件）。</li>
@@ -451,7 +452,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v40.2</p>
+        <p class="version">バージョン v40.3</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -691,6 +692,37 @@
           fig.appendChild(cap);
         }
         body.appendChild(fig);
+      } else if (block.table) {
+        var wrap = document.createElement('div');
+        wrap.style.overflowX = 'auto'; wrap.style.margin = '1rem 0';
+        var tbl = document.createElement('table');
+        tbl.style.borderCollapse = 'collapse'; tbl.style.width = '100%'; tbl.style.fontSize = '.92rem';
+        if (block.table.cap) {
+          var cap = document.createElement('caption');
+          cap.textContent = block.table.cap;
+          cap.style.textAlign = 'left'; cap.style.fontWeight = '700'; cap.style.marginBottom = '.4rem';
+          tbl.appendChild(cap);
+        }
+        var thead = document.createElement('thead'); var htr = document.createElement('tr');
+        (block.table.head || []).forEach(function (h) {
+          var th = document.createElement('th'); th.textContent = h;
+          th.style.border = '1px solid var(--line)'; th.style.padding = '.45rem .6rem';
+          th.style.background = 'var(--surface-2)'; th.style.textAlign = 'center';
+          htr.appendChild(th);
+        });
+        thead.appendChild(htr); tbl.appendChild(thead);
+        var tbody = document.createElement('tbody');
+        (block.table.rows || []).forEach(function (row) {
+          var tr = document.createElement('tr');
+          row.forEach(function (cell, ci) {
+            var td = document.createElement('td'); td.textContent = cell;
+            td.style.border = '1px solid var(--line)'; td.style.padding = '.45rem .6rem';
+            td.style.textAlign = ci === 0 ? 'left' : 'right';
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody); wrap.appendChild(tbl); body.appendChild(wrap);
       } else if (block.c) {
         var pc = document.createElement('p');
         pc.className = 'blog-credit';
@@ -761,7 +793,7 @@
   if (!m) { showError('記事の番号が指定されていません。'); return; }
   var no = parseInt(m[1], 10);
   var s = document.createElement('script');
-  s.src = 'blog-data.js?v=39960';
+  s.src = 'blog-data.js?v=40300';
   s.onload = function () {
     var A = window.BLOG_ARTICLES;
     if (!A) { showError('記事データを読み込めませんでした。'); return; }
@@ -769,7 +801,7 @@
     A.forEach(function (a) { if (a.no === no) found = a; });
     if (!found) { showError('第' + no + '記事は見つかりませんでした。'); return; }
     var s2 = document.createElement('script');
-    s2.src = 'blog-audio-data.js?v=39960';
+    s2.src = 'blog-audio-data.js?v=40300';
     s2.onload = s2.onerror = function () {
       root.innerHTML = '';
       renderArticle(found, A);
@@ -783,7 +815,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=39960"></script>
-<script src="enhance.js?v=39960"></script>
+<script src="seasonal.js?v=40300"></script>
+<script src="enhance.js?v=40300"></script>
 </body>
 </html>
