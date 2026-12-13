@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Sun, 13 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -449,6 +449,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-11-3.mp3" length="8819405" type="audio/mpeg"/>
       <itunes:duration>9:11</itunes:duration>
       <itunes:episode>39</itunes:episode>
+    </item>
+    <item>
+      <title>「つなぎ」は後退じゃない — 連携協約と特別区、順序の意味</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=40</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=40</guid>
+      <pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分10秒。夜に聴くのがおすすめです。
+ミューとハルが、連携協約は特別区設置までのつなぎという横山市長の会見発言から、順序の意味を整理します。副首都の運用開始と特別区設置のあいだの空白を約束でつなぎ、ゴールは制度による二重行政の解消であること、協議を新体制で固める理由まで確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-17.mp3" length="9770189" type="audio/mpeg"/>
+      <itunes:duration>10:11</itunes:duration>
+      <itunes:episode>40</itunes:episode>
+    </item>
+    <item>
+      <title>一度決めたら元に戻せない？ — 戻す法律がない、という重さに向き合う</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=41</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=41</guid>
+      <pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分6秒。夜に聴くのがおすすめです。
+ミューとハルが、一度可決したら元に戻せないのではないかという重い問いに向き合います。現行の大都市法に特別区から市に戻す手続きはないこと、将来の立法自体は不可能ではないが現実には極めて大きな作業になること、だからこそ協定書の提示と議会審議、そして住民投票で市民が決める手続きの重さまで整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-17-2.mp3" length="9697997" type="audio/mpeg"/>
+      <itunes:duration>10:06</itunes:duration>
+      <itunes:episode>41</itunes:episode>
+    </item>
+    <item>
+      <title>知らないまま決まってしまう？ — 住民投票で問われることを、隠さず示す</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=42</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=42</guid>
+      <pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分3秒。夜に聴くのがおすすめです。
+ミューとハルが、住民投票で問われるのは大阪市を廃止して四つの特別区を設置することへの賛否であることを隠さず示し、投票用紙への明記をめぐる議論、住民投票中止を求める署名への受け止め、還元策を投票前に示す方針まで、知らないまま決まらないための説明の仕組みを考えます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-17-3.mp3" length="9658829" type="audio/mpeg"/>
+      <itunes:duration>10:04</itunes:duration>
+      <itunes:episode>42</itunes:episode>
     </item>
   </channel>
 </rss>
