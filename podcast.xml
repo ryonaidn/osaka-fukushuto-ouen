@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 17:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -482,6 +482,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261211-17-3.mp3" length="9658829" type="audio/mpeg"/>
       <itunes:duration>10:04</itunes:duration>
       <itunes:episode>42</itunes:episode>
+    </item>
+    <item>
+      <title>区長を選挙で選べるまちへ — 任命区長から公選区長へ</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=43</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=43</guid>
+      <pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分42秒。朝に聴くのがおすすめです。
+ミューとハルが、予算や条例の決定権を持たない任命区長から、選挙で選ぶ公選区長と区議会へ変わる意味を整理します。財政調整で土台をならしたうえで優先順位は区ごとに選ぶこと、格差や権限の弱さへの批判への受け止め、24区が地域自治区として残ることまで確かめます。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-06.mp3" length="9310925" type="audio/mpeg"/>
+      <itunes:duration>9:42</itunes:duration>
+      <itunes:episode>43</itunes:episode>
+    </item>
+    <item>
+      <title>国保・介護保険はバラバラになる？ — 保険の仕組みを確かめる</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=44</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=44</guid>
+      <pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分1秒。朝に聴くのがおすすめです。
+ミューとハルが、国民健康保険と介護保険は区ごとにバラバラになるのかを確かめます。どちらも国の法律に基づく制度で制度そのものはなくならず、介護保険は四つの特別区が共同で広域連合を作って実施する設計であること、申請の入口は身近な窓口に残ること、移行時の案内が重要であることまで整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-06-2.mp3" length="9611597" type="audio/mpeg"/>
+      <itunes:duration>10:01</itunes:duration>
+      <itunes:episode>44</itunes:episode>
+    </item>
+    <item>
+      <title>財産は消えない、借金も分ける — 十二兆円の引き継ぎを数字で見る</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=45</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=45</guid>
+      <pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分20秒。朝に聴くのがおすすめです。
+ミューとハルが、大阪市の財産と借金の引き継ぎを数字で見ます。一般会計等の財産12兆6,088億円のうち特別区側と大阪府側への分け方、市債の承継割合、引き継ぎ先が未定の債務など決まっていない細部への批判も受け止め、決まっている数字と準備期間に詰める部分を分けて示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-06-3.mp3" length="9927245" type="audio/mpeg"/>
+      <itunes:duration>10:20</itunes:duration>
+      <itunes:episode>45</itunes:episode>
     </item>
   </channel>
 </rss>
