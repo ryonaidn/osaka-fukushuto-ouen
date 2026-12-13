@@ -1117,6 +1117,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shoki-cost-624oku-poster.jpg",
    "vtt": "sub-shoki-cost-624oku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kuroji-6060oku.mp4",
+   "title": "特別区の財政は、10年間ずっと黒字なのですか？（91秒）",
+   "caption": "特別区の財政試算を紹介する動画です。収支は10年すべて黒字で合計6,060億円、4区とも全年度黒字、固定資産税などの75.1％が戻り、活用可能財源は8,833億円になることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kuroji-6060oku-poster.jpg",
+   "vtt": "sub-kuroji-6060oku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
