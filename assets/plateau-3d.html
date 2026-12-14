@@ -4,20 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>大阪3D地図 ― PLATEAUの建物と4特別区｜大阪副首都構想 応援サイト</title>
-    <meta name="description" content="国土交通省PLATEAUの3D都市モデルで大阪の建物を立体表示し、4特別区の範囲と主要地点を重ねて見られる3D地図です。" />
+        <title>大阪3D地図 ― 建物の立体表示と4特別区｜大阪副首都構想 応援サイト</title>
+    <meta name="description" content="大阪の建物を高さつきで立体表示し、4特別区の範囲と主要地点を重ねて見られる3D地図です。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/plateau-3d.html" />
     <link rel="canonical" href="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/plateau-3d.html" />
-    <meta property="og:title" content="大阪3D地図 ― PLATEAUの建物と4特別区｜大阪副首都構想 応援サイト" />
-    <meta property="og:description" content="PLATEAUの3D都市モデルで大阪の建物を立体表示。4特別区の色分けと主要地点つき。" />
+    <meta property="og:title" content="大阪3D地図 ― 建物の立体表示と4特別区｜大阪副首都構想 応援サイト" />
+    <meta property="og:description" content="大阪の建物を高さつきで立体表示。4特別区の色分けと主要地点つき。" />
     <meta property="og:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-search.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="サイト内横断検索 ― Q&A・判定所・ブログ・用語集をまとめて探す｜大阪副首都構想 応援サイト" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="大阪3D地図 ― PLATEAUの建物と4特別区｜大阪副首都構想 応援サイト" />
-    <meta name="twitter:description" content="PLATEAUの3D都市モデルで大阪の建物を立体表示。4特別区の色分けと主要地点つき。" />
+    <meta name="twitter:title" content="大阪3D地図 ― 建物の立体表示と4特別区｜大阪副首都構想 応援サイト" />
+    <meta name="twitter:description" content="大阪の建物を高さつきで立体表示。4特別区の色分けと主要地点つき。" />
     <meta name="twitter:image" content="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/og-card-search.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -246,7 +246,7 @@ html[data-theme="dark"] .map-stage{background:linear-gradient(160deg,#1d2b1f,#2b
 <main class="wrap">
 <section class="page-band"><h1 class="page-band-title">大阪3D地図 ― <strong>PLATEAUの建物と4特別区</strong></h1></section>
 <div class="feat-box">
-<p>国土交通省 <strong>Project PLATEAU</strong> の3D都市モデル（大阪市・建築物モデル）を使って、大阪の建物を立体で表示する地図です。地面の色分けは、特別区設置協定書案の<strong>4特別区</strong>（淀川区・北区・中央区・天王寺区）の範囲です。ドラッグで移動、右ドラッグ（スマホは2本指）で回転・傾き、ピンチやホイールで拡大縮小できます。</p>
+<p>建物の形と高さのデータを使って、大阪の建物を立体で表示する地図です。地面の色分けは、特別区設置協定書案の<strong>4特別区</strong>（淀川区・北区・中央区・天王寺区）の範囲です。ドラッグで移動、右ドラッグ（スマホは2本指）で回転・傾き、ピンチやホイールで拡大縮小できます。</p>
 <div class="feat-chips" id="plateau-spots" aria-label="主要地点へ移動">
 <button type="button" class="feat-chip" data-lng="135.5019" data-lat="34.6937" data-zoom="15">大阪市役所・中之島</button>
 <button type="button" class="feat-chip" data-lng="135.4952" data-lat="34.7055" data-zoom="15">うめきた</button>
@@ -257,15 +257,15 @@ html[data-theme="dark"] .map-stage{background:linear-gradient(160deg,#1d2b1f,#2b
 </div>
 <div id="plateau-stage" style="position:relative;width:100%;height:min(70vh,560px);min-height:340px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card2)">
 <div id="plateau-fallback" style="padding:20px;line-height:1.8">
-<p><strong>3D地図は、ボタンを押したときだけ読み込みます</strong>（建物データと描画ライブラリで数MB程度の通信があります）。</p>
-<p>表示されるもの：PLATEAUの建築物3Dモデル、4特別区の色分け（淀川区＝青／北区＝緑／中央区＝橙／天王寺区＝紫）、主要地点のピン（大阪市役所・うめきた・新大阪・大阪城・天王寺・夢洲）。</p>
+<p><strong>3D地図は、ボタンを押したときだけ読み込みます</strong>（描画ライブラリと地図タイルの通信があります）。</p>
+<p>表示されるもの：高さつきの建物モデル、4特別区の色分け（淀川区＝青／北区＝緑／中央区＝橙／天王寺区＝紫）、主要地点のピン（大阪市役所・うめきた・新大阪・大阪城・天王寺・夢洲）。</p>
 <p><button type="button" id="plateau-load" class="feat-chip" style="font-size:1.05rem;padding:12px 22px">🗺 3D地図を表示する</button></p>
 <p class="feat-note">読み込めない環境では、<a href="map-entry.html">地図から入る（24区タップ地図）</a>と<a href="https://osaka-city-3d-viewer.reearth.plateau.reearth.io/" target="_blank" rel="noopener">大阪市PLATEAU VIEW（公式）</a>をご利用ください。</p>
 </div>
 <div id="plateau-map" style="position:absolute;inset:0;display:none"></div>
 </div>
 <p class="feat-note" id="plateau-status" aria-live="polite"></p>
-<p class="feat-note">出典：3D都市モデルは国土交通省 Project PLATEAU「大阪府大阪市」建築物モデル（PLATEAU配信サービス経由、2025年度データ）。背景地図は国土地理院「地理院タイル（淡色地図）」。区境界は国土交通省 国土数値情報（行政区域データ）を加工。特別区の区割りは特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。建物の形・高さはモデル化されたもので、実際の建物と異なる場合があります。描画ライブラリはMapLibre GL JSとdeck.gl（いずれも無料・オープンソース）を自前ホストしています。</p>
+<p class="feat-note">出典：建物の形・高さはOpenStreetMap contributors（OpenFreeMap配信、ODbL）。背景地図は国土地理院「地理院タイル（淡色地図）」。区境界は国土交通省 国土数値情報（行政区域データ）を加工。特別区の区割りは特別区設置協定書案（2026年11月26日、法定協議会で決定）に基づきます。建物の形・高さはモデル化されたもので、実際の建物と異なる場合があります。描画ライブラリはMapLibre GL JS（無料・オープンソース）を自前ホストしています。</p>
 <p>区ごとの詳しい情報は、所属特別区と窓口が分かる<a href="map-entry.html"><strong>地図から入る</strong></a>、制度の中身は<a href="why.html"><strong>なぜ都構想がいるのか</strong></a>でどうぞ。</p>
 </div>
 <script>
@@ -287,7 +287,6 @@ btn.addEventListener('click',function(){
   loadCss('vendor/maplibre-gl.css');
   Promise.all([
     import('./vendor/maplibre-gl.mjs'),
-    loadScript('vendor/deck-bundle.min.js'),
     loadScript('osaka24-geojson.js')
   ]).then(function(r){
     var maplibregl=r[0].default||r[0];
@@ -302,18 +301,14 @@ btn.addEventListener('click',function(){
       map.addSource('wards',{type:'geojson',data:gj});
       map.addLayer({id:'ward-fill',type:'fill',source:'wards',paint:{'fill-color':['match',['get','special'],'淀川区',COLORS['淀川区'],'北区',COLORS['北区'],'中央区',COLORS['中央区'],'天王寺区',COLORS['天王寺区'],'#999999'],'fill-opacity':0.28}});
       map.addLayer({id:'ward-line',type:'line',source:'wards',paint:{'line-color':'#ffffff','line-width':1.6}});
-      var D=window.__deck;
-      var tileOk=false;
-      var overlay=new D.MapboxOverlay({interleaved:false,layers:[
-        new D.Tile3DLayer({id:'plateau-bldg',
-          data:'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/27100-bldg-lod1-texture-2025/tileset.json',
-          loader:D.Tiles3DLoader,
-          loadOptions:{core:{worker:false},modules:{'draco_wasm_wrapper.js':'vendor/draco/draco_wasm_wrapper.js','draco_decoder.wasm':'vendor/draco/draco_decoder.wasm'}},
-          onTileLoad:function(){if(!tileOk){tileOk=true;status.textContent='PLATEAUの建物モデルを表示しています。ドラッグで移動、右ドラッグ（2本指）で回転・傾きができます。';}},
-          onTileError:function(){if(!tileOk){status.textContent='建物モデルを読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてお試しください。背景地図と特別区の色分けは表示しています。';}}
-        })
-      ]});
-      map.addControl(overlay);
+      map.addSource('ofm',{type:'vector',url:'https://tiles.openfreemap.org/planet'});
+      map.addLayer({id:'building-3d',type:'fill-extrusion',source:'ofm','source-layer':'building',minzoom:13,
+        filter:['!=',['get','hide_3d'],true],
+        paint:{'fill-extrusion-color':['interpolate',['linear'],['get','render_height'],0,'#d9e2ec',30,'#9fb8cc',80,'#5b84a6',160,'#2f5d80'],
+        'fill-extrusion-height':['get','render_height'],
+        'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
+        'fill-extrusion-opacity':0.92}});
+      status.textContent='建物を立体表示しています。ドラッグで移動、右ドラッグ（2本指）で回転・傾きができます。';
       SPOTS.forEach(function(s){
         var d=document.createElement('div');
         d.textContent='📍'+s[0];
@@ -321,7 +316,7 @@ btn.addEventListener('click',function(){
         new maplibregl.Marker({element:d}).setLngLat([s[1],s[2]]).addTo(map);
       });
     });
-    map.on('error',function(){status.textContent='地図の一部が読み込めませんでした。通信環境をご確認ください。';});
+    map.on('error',function(e){if(e&&e.sourceId==='ofm'){status.textContent='建物データを読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてお試しください。';}});
   }).catch(function(){
     loading=false;btn.disabled=false;
     status.textContent='3D地図を読み込めませんでした。通信環境をご確認のうえ、もう一度お試しください。';
@@ -605,7 +600,7 @@ btn.addEventListener('click',function(){
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v44.3</p>
+        <p class="version">バージョン v44.4</p>
       </div>
     </footer>
 
