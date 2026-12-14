@@ -1141,6 +1141,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shokuin-ikan-poster.jpg",
    "vtt": "sub-shokuin-ikan.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-yonku.mp4",
+   "title": "4つの特別区は、どんな区になるのですか？（89秒）",
+   "caption": "4つの特別区を紹介する動画です。淀川区・北区・中央区・天王寺区の名前と、議員定数13・17・18・22人の計70人、区長は選挙で選ぶこと、窓口は今の場所で続くことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-yonku-poster.jpg",
+   "vtt": "sub-yonku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
