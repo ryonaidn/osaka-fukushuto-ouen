@@ -1157,6 +1157,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-6-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-6.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shoubou-suidou.mp4",
+   "title": "消防や水道は、誰が担うのですか？（93秒）",
+   "caption": "消防や水道の役割分担を紹介する動画です。消防や上下水道のような広域の仕事は大阪府が一元的に担い、大阪消防庁・大阪警視庁（いずれも仮称）の整備を国に提起すること、福祉・教育・子育てなど身近な仕事は特別区が担うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shoubou-suidou-poster.jpg",
+   "vtt": "sub-shoubou-suidou.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
