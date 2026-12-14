@@ -11,6 +11,19 @@
    バックナンバーには「新聞解説動画を見る」ボタンを出す。無ければどちらも出さない。
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
+  {
+    no: 6,
+    date: "2026年12月15日",
+    headline: "学校も公園も まちの宝は引き継ぐ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no6-1.jpg",
+    video: 145,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-6.mp4",
+    videoPoster: "video-shimbun-kaisetsu-6-poster.jpg",
+    note: "全5ページ。一面はまちの施設と財産「学校も公園も まちの宝は引き継ぐ」と、動物園はそのままであること。「施設の行き先」「財産は消える？」「あと117日 手順を並べる」「気になる問いに答えます」も収録。学校と公園のイメージ図つき。"
+  },
  {
  no: 3,
  slug: "yukan3",

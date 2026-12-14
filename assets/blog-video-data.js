@@ -1149,6 +1149,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-yonku-poster.jpg",
    "vtt": "sub-yonku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-6.mp4",
+   "title": "副首都新聞 第6号 新聞解説 ― 学校も公園も まちの宝は引き継ぐ（119秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第6号（2026年12月15日 朝刊・全5ページ）の紙面を見せながら、一面「学校も公園も まちの宝は引き継ぐ」から動物園はそのままであること、財産は消えるのか、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-6-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-6.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
