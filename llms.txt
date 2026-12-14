@@ -36,6 +36,7 @@
 - [なぜ改革が必要だったのか](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/why-reform.html): 大阪市政の歩み、關淳一市長の改革と議会での反発を確定事実と出典でたどる
 - [副首都法まるごと読解](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/fukushuto-law.html): 副首都法（令和8年法律第78号）全条文をやさしく解説
 - [首都機能バックアップ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/capital-backup.html): 災害時に大阪が担う役割。決まっていることと決まっていないことを分けて明記
+- [連携協約と特別区の違い](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/renkei-hikaku.html): 入口と土台を10項目の表で比較。財政調整75.1％は試算
 - [世界の副首都くらべ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/world-capitals.html): 首都機能を分ける国々と大阪の比較
 - [2031年までの道のり](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/michinori.html): 住民投票から特別区設置までの年表
 - [議会ウォッチ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/gikai-watch.html): 2027年2月の府議会・市議会へ向けた採決までの動き
@@ -65,6 +66,8 @@
 - [素材まとめダウンロード](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/material-zip.html): 一枚絵・チラシを選んでZIPで保存
 - [SNS用サイズ変換](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/sns-size.html): 画像をX・Instagram・LINE用サイズに切り抜いて保存
 - [今日の1枚](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/today-one.html): 日付で替わる毎日のおすすめ素材
+- [他媒体向け素材集](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/sozai.html): 転載可素材の配布ページ（保存・拡散つき）
+- [ブログ・note転載パック](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tenzai-pack.html): 記事の本文・表紙・出典・タグ案をまとめてコピー／保存
 - [素材検索](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/material-search.html): 画像・音声・動画の横断検索と保存・拡散
 - [住民投票2027](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/vote.html): 賛成に一票を、という理由と疑問への答え
 

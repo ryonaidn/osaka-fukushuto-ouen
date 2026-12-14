@@ -547,6 +547,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 <script src="seasonal.js?v=43800"></script>
 <script src="enhance.js?v=43800"></script>
 <script src="save-buttons.js?v=45500" defer></script>
+<script src="share-buttons.js?v=45800" defer></script>
 <script src="materials-data.js"></script><script src="materials.js"></script>
 <script src="blog-data.js"></script>
 <script>
@@ -562,6 +563,9 @@ function bodyText(a){
   if(b.p)return b.p;
   if(b.li)return "・"+b.li;
   if(b.quote)return "> "+b.quote;
+  if(b.img)return "[画像: "+b.img+"]";
+  if(b.table)return (b.table.rows||[]).map(function(r){return r.join(" | ");}).join("
+");
   return "";
  }).filter(Boolean).join("\n\n");
 }
