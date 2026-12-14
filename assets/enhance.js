@@ -13,3 +13,33 @@
   b.addEventListener('click',function(){var on=document.documentElement.classList.toggle('big-text');try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}label();});
   label();nav.appendChild(b);
 }catch(e){}})();
+
+;(function(){try{
+  var inAssets=/\/assets\//.test(location.pathname);
+  var base=inAssets?'':'assets/';
+  var homes=[
+    ['normal','🏠 いつものホーム',inAssets?'../index.html':'index.html'],
+    ['story','🚶 スクロール物語',base+'story-walk.html'],
+    ['dashboard','🗳 投票日ダッシュボード',base+'dashboard.html'],
+    ['map','🗺 地図主役',base+'map-entry.html'],
+    ['senior','🔠 シニア版',base+'senior.html'],
+    ['video','🎬 動画・音声主役',base+'video.html'],
+    ['shimbun','🗞 新聞主役',base+'shimbun.html'],
+    ['manga','📖 マンガ主役',base+'manga.html'],
+    ['numbers','🔢 数字主役',base+'numbers.html'],
+    ['quiz','🎲 クイズ・ゲーム主役',base+'shindan.html']
+  ];
+  var nav=document.querySelector('.header-utils');if(!nav)return;
+  var sel=document.createElement('select');sel.id='home-switch';
+  sel.setAttribute('aria-label','ホームを切り替える');
+  sel.style.cssText='font:inherit;font-size:.8rem;font-weight:700;border:0;background:transparent;color:inherit;max-width:9.5em;min-height:2rem;cursor:pointer';
+  var saved='normal';try{saved=localStorage.getItem('fukushuto.home')||'normal';}catch(e){}
+  homes.forEach(function(h){var o=document.createElement('option');o.value=h[0];o.textContent=h[1];o.dataset.href=h[2];sel.appendChild(o);});
+  sel.value=homes.some(function(h){return h[0]===saved;})?saved:'normal';
+  sel.addEventListener('change',function(){
+    var o=sel.options[sel.selectedIndex];
+    try{localStorage.setItem('fukushuto.home',sel.value);}catch(e){}
+    location.href=o.dataset.href;
+  });
+  nav.appendChild(sel);
+}catch(e){}})();

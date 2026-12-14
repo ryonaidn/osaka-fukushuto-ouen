@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=42400" />
+    <link rel="stylesheet" href="site.css?v=42500" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -232,6 +232,24 @@
           <a class="gd-card reveal" href="dashboard.html"><strong>投票日ダッシュボード</strong><span>カウントダウン・今日の新聞・最新ポッドキャスト・反論検索を一画面で。</span></a>
           <a class="gd-card reveal" href="map-entry.html"><strong>地図から入る</strong><span>24区の地図で区をタップすると、所属特別区と窓口が表示されます。</span></a>
           <a class="gd-card reveal" href="vote.html"><strong>住民投票のページ</strong><span>投票日（2027年4月11日（予定））と、投票で何が決まるかをまとめています。</span></a>
+        </div>
+
+        
+        <h3 style="margin-top:26px;">ホーム切替 ― 主役を変える（全ページ右上のメニューから）</h3>
+        <p>全ページの右上に「ホーム切替」メニューがあります。初期表示はいつものトップのままで、選んだホームは次回も覚えています。いつでも「🏠 いつものホーム」に戻せます。各ホームは別リンクなので、そのまま共有もできます。</p>
+        <div class="gd-grid">
+          <a class="gd-card reveal" href="../index.html"><strong>🏠 いつものホーム</strong><span>現在のトップページです。</span></a>
+          <a class="gd-card reveal" href="story-walk.html"><strong>🚶 スクロール物語</strong><span>大阪の未来を歩く一本道です。</span></a>
+          <a class="gd-card reveal" href="dashboard.html"><strong>🗳 投票日ダッシュボード</strong><span>カウントダウンと今日の新聞を一画面で。</span></a>
+          <a class="gd-card reveal" href="map-entry.html"><strong>🗺 地図主役</strong><span>区をタップして特別区へ入ります。</span></a>
+          <a class="gd-card reveal" href="senior.html"><strong>🔠 シニア版</strong><span>大きな文字と音声中心の入口です。</span></a>
+          <a class="gd-card reveal" href="video.html"><strong>🎬 動画・音声主役</strong><span>解説動画とポッドキャストのページです。</span></a>
+          <a class="gd-card reveal" href="shimbun.html"><strong>🗞 新聞主役</strong><span>副首都新聞のページです。</span></a>
+          <a class="gd-card reveal" href="manga.html"><strong>📖 マンガ主役</strong><span>4コマと長編マンガのページです。</span></a>
+          <a class="gd-card reveal" href="numbers.html"><strong>🔢 数字主役</strong><span>数字で見る大阪のページです。</span></a>
+          <a class="gd-card reveal" href="shindan.html"><strong>🎲 クイズ・ゲーム主役</strong><span>クイズと診断のページです。</span></a>
+          <a class="gd-card reveal" href="timetravel2.html"><strong>⏳ タイムトラベル</strong><span>2015年から2031年をスライダーで行き来できます。</span></a>
+          <a class="gd-card reveal" href="app-guide.html"><strong>📱 アプリ化の案内</strong><span>ホーム画面に追加する方法です。</span></a>
         </div>
 
         <h3 style="margin-top:26px;">知る ― 構想の中身を学ぶ</h3>
@@ -795,7 +813,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v42.4</p>
+        <p class="version">バージョン v42.5</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -874,7 +892,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=42400"></script>
-<script src="enhance.js?v=42400"></script>
+<script src="seasonal.js?v=42500"></script>
+<script src="enhance.js?v=42500"></script>
 </body>
 </html>
