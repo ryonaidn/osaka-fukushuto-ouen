@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Mon, 14 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -614,6 +614,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-06-3.mp3" length="9927629" type="audio/mpeg"/>
       <itunes:duration>10:20</itunes:duration>
       <itunes:episode>54</itunes:episode>
+    </item>
+    <item>
+      <title>本当の目的は大阪市をなくすこと？ — 隠れた目的ではなく、公表された提案そのもの</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=55</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=55</guid>
+      <pubDate>Sun, 13 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分45秒。昼に聴くのがおすすめです。
+ミューとハルが、「本当の目的は大阪市をなくすこと」という主張を確かめます。特別区の設置で大阪市という自治体がなくなるのは事実ですが、隠れた目的ではなく公表された提案そのもので、住民投票で直接判断する中身であること。副首都法の目的と指定要件、連携協約と特別区の違いも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-11.mp3" length="9366605" type="audio/mpeg"/>
+      <itunes:duration>9:45</itunes:duration>
+      <itunes:episode>55</itunes:episode>
+    </item>
+    <item>
+      <title>可決しても「大阪都」にはならない？ — 名前と仕組みを分けて見る</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=56</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=56</guid>
+      <pubDate>Sun, 13 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分31秒。昼に聴くのがおすすめです。
+ミューとハルが、名前と仕組みを分けて見ます。住民投票で問われるのは大阪市を廃止して4特別区を設置するかどうかで、大阪府の名称を大阪都へ変える話は別の手続きであり、自動的には変わりません。住所の大阪府や町名、24区役所の窓口は残ることも示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-11-2.mp3" length="9146957" type="audio/mpeg"/>
+      <itunes:duration>9:32</itunes:duration>
+      <itunes:episode>56</itunes:episode>
+    </item>
+    <item>
+      <title>保健所と児童相談所は誰が担う？ — 身近な命の窓口を、特別区に置く理由</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=57</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=57</guid>
+      <pubDate>Sun, 13 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分53秒。昼に聴くのがおすすめです。
+ミューとハルが、保健所と児童相談所を特別区に置く理由を確かめます。身近な命の窓口は特別区が担い、大阪府は広域の司令塔に専念する設計であること。施設や専門職の確保といった課題、区ごとの質の差への懸念と財政調整の仕組みにも向き合います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-11-3.mp3" length="9501389" type="audio/mpeg"/>
+      <itunes:duration>9:54</itunes:duration>
+      <itunes:episode>57</itunes:episode>
     </item>
   </channel>
 </rss>
