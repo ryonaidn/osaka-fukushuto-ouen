@@ -356,8 +356,23 @@ function tornPath(x,y,w,h,seed){
  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
  pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});ctx.closePath();
 }
+function fitLines(text,maxW,weight,size,minSize,maxLines){
+ var sz=size,lines=[];
+ while(sz>=minSize){
+   lines=wrap(text,maxW,weight+" "+sz+"px 'Hiragino Mincho ProN','Yu Mincho',serif");
+   if(lines.length<=maxLines)break;
+   sz-=2;
+ }
+ if(lines.length>maxLines){
+   lines=lines.slice(0,maxLines);
+   var last=lines[maxLines-1];
+   while(last.length>1&&ctx.measureText(last+"…").width>maxW)last=last.slice(0,-1);
+   lines[maxLines-1]=last+"…";
+ }
+ return {lines:lines,size:sz};
+}
 function draw(){
- var W=1080,H=1350;
+ var W=1080,H=1350,FOOT=H-330;
  ctx.fillStyle="#7d8478";ctx.fillRect(0,0,W,H);
  for(var i=0;i<900;i++){ctx.fillStyle="rgba(255,255,255,"+(Math.random()*.05)+")";ctx.fillRect(Math.random()*W,Math.random()*H,2,2);}
  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.012);ctx.translate(-W/2,-H/2);
@@ -371,40 +386,51 @@ function draw(){
  ctx.font="400 26px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#555";
  var d=new Date();ctx.fillText(d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日　切り抜き",120,192);
  ctx.fillStyle="#1c1c1c";ctx.fillRect(120,214,W-240,5);ctx.fillRect(120,226,W-240,2);
- var hl=wrap(headEl.value,W-240,"800 64px 'Hiragino Mincho ProN','Yu Mincho',serif").slice(0,4);
- ctx.font="800 64px 'Hiragino Mincho ProN','Yu Mincho',serif";
- hl.forEach(function(l,i){ctx.fillText(l,120,310+i*78);});
- var y=310+hl.length*78+16;
- ctx.fillRect(120,y,W-240,2);y+=34;
+ var hf=fitLines(headEl.value,W-240,"800",64,38,3);
+ var hlh=Math.round(hf.size*1.22);
+ ctx.font="800 "+hf.size+"px 'Hiragino Mincho ProN','Yu Mincho',serif";
+ hf.lines.forEach(function(l,i){ctx.fillText(l,120,310+i*hlh);});
+ var y=310+(hf.lines.length-1)*hlh+34;
+ ctx.fillRect(120,y,W-240,2);y+=30;
  var it0=items[Number(sel.value)||0]||{};
  if(curImg&&curImg.naturalWidth){
-   var bh=360,bw=W-240,sc=Math.max(bw/curImg.naturalWidth,bh/curImg.naturalHeight);
+   var bw=W-240,bh=380;
+   var sc=Math.min(bw/curImg.naturalWidth,bh/curImg.naturalHeight);
    var dw=curImg.naturalWidth*sc,dh=curImg.naturalHeight*sc;
-   ctx.save();ctx.beginPath();ctx.rect(120,y,bw,bh);ctx.clip();
-   ctx.drawImage(curImg,120+(bw-dw)/2,y+(bh-dh)/2,dw,dh);ctx.restore();
+   ctx.fillStyle="#ece5d0";ctx.fillRect(120,y,bw,bh);
+   ctx.drawImage(curImg,120+(bw-dw)/2,y+(bh-dh)/2,dw,dh);
    ctx.strokeStyle="#999";ctx.lineWidth=2;ctx.strokeRect(120,y,bw,bh);
    if(it0.play){ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();ctx.arc(W/2,y+bh/2,62,0,7);ctx.fill();
      ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(W/2-20,y+bh/2-32);ctx.lineTo(W/2+38,y+bh/2);ctx.lineTo(W/2-20,y+bh/2+32);ctx.closePath();ctx.fill();}
-   y+=bh+34;
+   y+=bh+30;
  }else if(it0.wave){
    ctx.strokeStyle="#999";ctx.lineWidth=2;ctx.strokeRect(120,y,W-240,180);
    ctx.fillStyle="#0b6b4f";
    for(var wi=0;wi<56;wi++){var wh=24+Math.abs(Math.sin(wi*1.7))*76;ctx.fillRect(150+wi*14,y+118-wh/2,8,wh);}
    ctx.fillStyle="#1c1c1c";ctx.font="700 30px 'Hiragino Mincho ProN','Yu Mincho',serif";
    ctx.fillText("♪ 副首都ポッドキャスト",150,y+44);
-   y+=214;
+   y+=210;
  }
- var maxLines=(curImg||it0.wave)?4:11; ctx.fillStyle="#1c1c1c";
- var bl=wrap(bodyEl.value,W-240,"400 37px 'Hiragino Mincho ProN','Yu Mincho',serif").slice(0,maxLines);
- ctx.font="400 37px 'Hiragino Mincho ProN','Yu Mincho',serif";
- bl.forEach(function(l,i){ctx.fillText(l,120,y+i*56);});
- y=y+bl.length*56+30;
- ctx.strokeStyle="#999";ctx.lineWidth=2;var awH=(curImg||it0.wave)?0:300;if(awH)ctx.strokeRect(120,y,W-240,awH);
- ctx.fillStyle="#1c1c1c";ctx.font="700 32px 'Hiragino Mincho ProN','Yu Mincho',serif";
- if(awH)ctx.fillText("あわせて知ってほしいこと",150,y+56);
- ctx.font="400 32px 'Hiragino Mincho ProN','Yu Mincho',serif";
- if(awH)["窓口は今の24か所そのまま続く","区長は選挙で選び、区議会は計70人","住民投票は2027年4月11日（予定）"].forEach(function(l,i){ctx.fillText("・"+l,150,y+122+i*58);});
- y+=awH?340:10;
+ var hasMedia=!!(curImg&&curImg.naturalWidth)||!!it0.wave;
+ var avail=FOOT-y;
+ var maxLines=Math.max(1,Math.floor(avail/56));
+ var bf=fitLines(bodyEl.value,W-240,"400",37,30,maxLines);
+ var blh=bf.size<=32?48:56;
+ if(bf.lines.length*blh>avail){
+   maxLines=Math.max(1,Math.floor(avail/blh));
+   bf=fitLines(bodyEl.value,W-240,"400",bf.size,30,maxLines);
+ }
+ ctx.fillStyle="#1c1c1c";
+ ctx.font="400 "+bf.size+"px 'Hiragino Mincho ProN','Yu Mincho',serif";
+ bf.lines.forEach(function(l,i){ctx.fillText(l,120,y+bf.size+i*blh);});
+ y=y+bf.lines.length*blh+24;
+ if(!hasMedia&&FOOT-y>=320){
+   ctx.strokeStyle="#999";ctx.lineWidth=2;ctx.strokeRect(120,y,W-240,300);
+   ctx.fillStyle="#1c1c1c";ctx.font="700 32px 'Hiragino Mincho ProN','Yu Mincho',serif";
+   ctx.fillText("あわせて知ってほしいこと",150,y+56);
+   ctx.font="400 32px 'Hiragino Mincho ProN','Yu Mincho',serif";
+   ["窓口は今の24か所そのまま続く","区長は選挙で選び、区議会は計70人","住民投票は2027年4月11日（予定）"].forEach(function(l,i){ctx.fillText("・"+l,150,y+122+i*58);});
+ }
  ctx.font="400 27px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#444";
  ctx.fillText("出典：大阪副首都構想 応援サイト（非公式）",120,H-210);
  ctx.fillText("画像・音声・動画は転載可・拡散歓迎です",120,H-168);
@@ -738,7 +764,7 @@ buildItems();
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v45.6</p>
+        <p class="version">バージョン v46.4</p>
       </div>
     </footer>
 
