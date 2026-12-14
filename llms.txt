@@ -17,6 +17,7 @@
 ## 主張を確かめる
 
 - [うそ？ほんと？判定所](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/taian.html): 都構想への主張61件を、誤り・言い過ぎ・一部正しい・正しいに分けて事実で確かめる
+- [反対派の対案チェック](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/taian-check.html): 反対側の主張ごとに、対案があるかないかを二重行政・区長公選・財政調整・副首都指定の4観点で確認
 - [政党の主張を確かめる](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/party.html): 維新・自民・公明・国民民主・参政党の実際の発言を出典つきで引用し、同じ物差しで判定
 - [大阪都構想Q&A](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/qa.html): 住民投票・特別区・財政・暮らしの疑問110項目への回答
 - [反論検索](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/hanron-search.html): 聞いた主張を入力すると、近い判定・Q&Aを探せる
@@ -59,6 +60,7 @@
 ## 広める・使う
 
 - [応援ツール集](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool.html): 応援カード・チラシ・反論画像などの作成とダウンロード、印刷物欄
+- [新聞の切り抜き風](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/kirinuki.html): ブログ・一枚絵・判定所の主張を選んで切り抜き風カードを画像化し、保存・拡散できる（転載可）
 - [拡散キット](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/share-kit.html): SNS・印刷・家族向けなど目的別の共有セットとコピペ用シェア文
 - [素材まとめダウンロード](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/material-zip.html): 一枚絵・チラシを選んでZIPで保存
 - [SNS用サイズ変換](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/sns-size.html): 画像をX・Instagram・LINE用サイズに切り抜いて保存
