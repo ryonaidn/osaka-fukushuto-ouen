@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Mon, 14 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 11:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -548,6 +548,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-11-3.mp3" length="9710285" type="audio/mpeg"/>
       <itunes:duration>10:07</itunes:duration>
       <itunes:episode>48</itunes:episode>
+    </item>
+    <item>
+      <title>同じ日に投票する意味 — 12月11日、同日実施の方針は変わっていない</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=49</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=49</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分50秒。夜に聴くのがおすすめです。
+ミューとハルが、住民投票と知事・市長の選挙を同じ日に行う意味を確かめます。12月11日の囲み会見で吉村知事が同日実施の方針は変わっていないと述べたこと、府市両議会の議決が前提であること、混同や運動制限への指摘と投票用紙の明記をめぐる陳情にも向き合い、投票のしやすさと説明責任の両方を示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-17.mp3" length="9442637" type="audio/mpeg"/>
+      <itunes:duration>9:50</itunes:duration>
+      <itunes:episode>49</itunes:episode>
+    </item>
+    <item>
+      <title>設計図はできた、次は誰が決める？ — 総務省協議から両議会、住民投票までの道筋</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=50</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=50</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分52秒。夜に聴くのがおすすめです。
+ミューとハルが、2026年11月26日に協定書案が取りまとめられたあとの道筋を整理します。総務大臣との協議、府市両議会の議決、住民投票、副首都の申請まで各段階で誰が決めるのかを示し、反対会派が法定協議会に欠席したことへの批判や、住民説明と還元策提示の重要性にも向き合います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-17-2.mp3" length="9479885" type="audio/mpeg"/>
+      <itunes:duration>9:52</itunes:duration>
+      <itunes:episode>50</itunes:episode>
+    </item>
+    <item>
+      <title>うわさを確かめる三つの手順 — 役所の発信、政党の発信、一次資料の見分け方</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=51</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=51</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分54秒。夜に聴くのがおすすめです。
+ミューとハルが、うわさを確かめる三つの手順を示します。誰が言っているかで役所の発信と政党の発信を切り分け、数字は前提を見て、発言は切り取りではなく会見全体と一次資料へ戻ること。当サイトは非公式の応援サイトであることも明言し、どの主張にも同じ手順を適用します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261212-17-3.mp3" length="9509837" type="audio/mpeg"/>
+      <itunes:duration>9:54</itunes:duration>
+      <itunes:episode>51</itunes:episode>
     </item>
   </channel>
 </rss>
