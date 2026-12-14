@@ -57,6 +57,8 @@
 - [音声連続再生](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio-player.html): ポッドキャストとブログ朗読を続けて聞くプレーヤー
 - [マンガ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/manga.html): 4コマ漫画と長編マンガ「まち日記」
 - [一枚絵まとめ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/onepage.html): 1枚で分かる図解の保管庫（検索・拡大・保存つき）
+- [あとで読む保存](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/read-later.html): 記事・動画・マンガをブラウザに保存して後で読む一覧
+- [ぐるりん質問箱](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/gururin-qa.html): マスコット「ぐるりん」に質問を選んで聞く（Q&A・判定所の検証済み回答）
 
 ## 広める・使う
 
