@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=42600" />
+    <link rel="stylesheet" href="site.css?v=42700" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -501,12 +501,12 @@ audio{width:100%;margin:8px 0}
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v42.6</p>
+        <p class="version">バージョン v42.7</p>
       </div>
     </footer>
 
-<script src="claim-data.js?v=42600"></script>
-<script src="qa-data.js?v=42600"></script>
+<script src="claim-data.js?v=42700"></script>
+<script src="qa-data.js?v=42700"></script>
 <script>
 (function(){
   function strip(s){var d=document.createElement('div');d.innerHTML=s||'';return d.textContent||'';}
@@ -554,7 +554,34 @@ audio{width:100%;margin:8px 0}
 })();
 </script>
 
-<script src="seasonal.js?v=42600"></script>
-<script src="enhance.js?v=42600"></script>
+
+<script>
+(function(){
+  var input=document.getElementById('hanron-input');if(!input)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var wrap=document.createElement('p');
+  var btn=document.createElement('button');btn.type='button';btn.className='feat-chip';
+  var note=document.createElement('span');note.className='feat-note';
+  note.textContent=' 音声の聞き取りはブラウザ標準の音声認識を使います。';
+  if(!SR){btn.disabled=true;btn.textContent='🎤 このブラウザでは音声検索を使えません';}
+  else{
+    btn.textContent='🎤 話しかけて探す';
+    var rec=new SR();rec.lang='ja-JP';rec.interimResults=true;
+    btn.addEventListener('click',function(){try{rec.start();}catch(e){}});
+    rec.onstart=function(){btn.textContent='🔴 聞いています…';};
+    rec.onresult=function(e){var t='';
+      for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+      input.value=t;input.dispatchEvent(new Event('input',{bubbles:true}));};
+    rec.onerror=function(){btn.textContent='🎤 話しかけて探す';};
+    rec.onend=function(){btn.textContent='🎤 話しかけて探す';
+      input.dispatchEvent(new Event('input',{bubbles:true}));};
+  }
+  wrap.appendChild(btn);wrap.appendChild(note);
+  input.parentNode.insertBefore(wrap,input.nextSibling);
+})();
+</script>
+
+<script src="seasonal.js?v=42700"></script>
+<script src="enhance.js?v=42700"></script>
 </body>
 </html>
