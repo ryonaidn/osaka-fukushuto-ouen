@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="assets/site.css?v=42500" />
+    <link rel="stylesheet" href="assets/site.css?v=42600" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -225,7 +225,7 @@
         </div>
       </div>
     </div>
-<script src="assets/pagefind-search.js?v=42500" defer></script>
+<script src="assets/pagefind-search.js?v=42600" defer></script>
 
     <!-- 目的別の入り口（v32.3新設）：ファーストビューの3入口が「まず何から始めるか」の最初の導線なのに対し、こちらは関心ごとの深掘り導線。リンク先はすべて既存ページ・既存アンカー -->
     <style>
@@ -702,7 +702,7 @@
   </div>
   <noscript><p>今日の一問の表示にはJavaScriptを使っています。判定所の全61件は<a href="assets/taian.html">判定所のページ</a>から読めます。</p></noscript>
 </section>
-<script src="assets/daily-quiz-data.js?v=42500"></script>
+<script src="assets/daily-quiz-data.js?v=42600"></script>
 <script>
 (function () {
   var data = window.DAILY_QUIZ || [];
@@ -1212,6 +1212,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+<li>2026年12月14日 ― v42.6：検索エンジン向けのサイトマップから、中立プレビュー（別サイト）の重複ページ7件を除きました。</li>
 <li>2026年12月14日 ― v42.5：シニア版（大きな文字と音声中心の入口）、タイムトラベル（2015年から2031年をスライダーで行き来）、アプリ化の案内（ホーム画面に追加）を追加しました。あわせて、全ページ右上にホーム切替メニューを付け、いつものホーム／スクロール物語／ダッシュボード／地図主役／シニア版／動画・音声主役／新聞主役／マンガ主役／数字主役／クイズ・ゲーム主役を別リンクで切り替えられるようにしました（初期表示はいつものトップ、選択は保持）。</li>
 <li>2026年12月14日 ― v42.4：大きな入口を3件追加しました。大阪の未来を歩く（制度→お金→暮らし→住民投票のスクロール物語）、投票日ダッシュボード（カウントダウン・今日の新聞・最新ポッドキャスト・反論検索を一画面に）、地図から入る（24区をタップして所属特別区と窓口を表示）。使い方ガイドにも追記しました。</li>
 <li>2026年12月14日 ― v42.3：機能を追加しました。財政シミュレーター（公式試算の成長率前提をスライダーで変えて、特別区と市存続の差を確かめられます）、反論検索（聞いた主張を入れると判定所とQ&amp;Aから近い答えを出します）、音声連続再生（ポッドキャスト全54回とブログ朗読を続けて聞けます）。あわせて、印刷物欄（チラシ・反論画像6点と印刷パックPDF）、大きな文字モード（右上ボタン・設定保持）、東京と比べる表（大阪特別区と東京23区）、はじめてのコース（3分・10分・じっくり）、家族で話すシート、新聞アーカイブ検索を追加し、全ページの右上に「使い方ガイド」への導線を付けて、ガイドに新機能の使い方を追記しました。</li>
@@ -1455,7 +1456,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v42.5</p>
+        <p class="version">バージョン v42.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -2749,7 +2750,7 @@ document.addEventListener('play', function (e) {
   if (v && v.tagName === 'VIDEO' && v.id !== 'official-video-el' && v.muted) v.muted = false;
 }, true);
 </script>
-<script src="assets/seasonal.js?v=42500"></script>
-<script src="assets/enhance.js?v=42500"></script>
+<script src="assets/seasonal.js?v=42600"></script>
+<script src="assets/enhance.js?v=42600"></script>
 </body>
 </html>
