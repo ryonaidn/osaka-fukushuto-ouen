@@ -11,6 +11,18 @@
    バックナンバーには「新聞解説動画を見る」ボタンを出す。無ければどちらも出さない。
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
+ {
+ no: 3,
+ slug: "yukan3",
+ label: "夕刊 第3号",
+ date: "2026年12月14日",
+ headline: "暮らし、そのままだ",
+ pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-5.jpg"],
+ img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-1.jpg",
+ pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3.pdf",
+ thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan3-1.jpg",
+ note: "全5ページ。一面は「暮らし、そのままだ」。窓口は24か所そのまま、区長は選挙で選ぶ、職員は差し引き620人増。「窓口そのまま」「心配に答える」「あと118日 暮らしを数える」「ぐるりん夕刊だよ」も収録。区役所の窓口のイメージ図つき。"
+},
   {
     no: 5,
     date: "2026年12月14日",
