@@ -60,6 +60,10 @@
 
 - [応援ツール集](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/tool.html): 応援カード・チラシ・反論画像などの作成とダウンロード、印刷物欄
 - [拡散キット](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/share-kit.html): SNS・印刷・家族向けなど目的別の共有セットとコピペ用シェア文
+- [素材まとめダウンロード](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/material-zip.html): 一枚絵・チラシを選んでZIPで保存
+- [SNS用サイズ変換](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/sns-size.html): 画像をX・Instagram・LINE用サイズに切り抜いて保存
+- [今日の1枚](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/today-one.html): 日付で替わる毎日のおすすめ素材
+- [素材検索](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/material-search.html): 画像・音声・動画の横断検索と保存・拡散
 - [住民投票2027](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/vote.html): 賛成に一票を、という理由と疑問への答え
 
 

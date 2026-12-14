@@ -581,6 +581,15 @@
           }
         })();
         </script>
+        <div id="today-one-card" class="feat-box" style="border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:14px 0">
+          <h3 style="margin-top:0">🖼️ 今日の1枚</h3>
+          <p id="today-one-title"></p>
+          <img id="today-one-img" alt="" loading="lazy" style="width:100%;max-width:520px;display:block;margin:8px auto;border-radius:10px">
+          <p id="today-one-btns" style="text-align:center"></p>
+          <p><a href="assets/today-one.html">今日の1枚のページへ →</a></p>
+        </div>
+        <script src="assets/materials-data.js"></script><script src="assets/materials.js"></script>
+        <script>(function(){var imgs=window.MATERIALS.filter(function(m){return m.kind==="image";});var now=new Date();var key=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();var m=imgs[key%imgs.length];document.getElementById("today-one-title").textContent=m.title;var im=document.getElementById("today-one-img");im.src=m.url;im.alt=m.title;document.getElementById("today-one-btns").appendChild(window.matButtons(m));})();</script>
         <div class="today-head">
           <h2>今日の大阪<span class="sec-en" aria-hidden="true">TODAY</span></h2>
           <p class="today-date">2026年12月14日時点の最新情報と今後の予定を、1面風にまとめました</p>
@@ -1213,6 +1222,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+<li>2026年12月15日 ― v45.6：素材まわりの新機能5件を追加しました。素材まとめダウンロード（選んでZIP保存）・SNS用サイズ変換・拡散キットの保存／拡散ボタン直結・今日の1枚（トップにも表示、日付で自動切替）・素材検索（画像・音声・動画219件を横断検索）です。すべて転載可・拡散歓迎です。</li>
 <li>2026年12月15日 ― v45.5：画像・音声・動画すべてに「保存」ボタンを付けました。一枚絵・マンガ・新聞紙面・ポッドキャスト・ブログ読み上げ・解説動画などを、ボタンひとつで保存できます（転載可・拡散歓迎）。</li>
 <li>2026年12月15日 ― v45.4：当サイト制作の画像・音声・動画は、すべて転載可・拡散歓迎であることを、全ページのフッターと素材ページ（一枚絵まとめ・ポスター壁・印刷物欄・動画・音声・使い方ガイドなど）に明記しました。出典を書いてもらえると助かります。クレジット表記のある素材は各権利者の条件に従ってください。</li>
 <li>2026年12月15日 ― v45.3：訂正：一枚絵「反対派の主張、判定してみた」の「市民は都構想を望んでいない」など5件の判定を、言い過ぎから誤りに改めました（v3、言い過ぎは2件のみ）。2015年賛成694,844票・2020年賛成675,829票を明記し、一枚絵まとめのバージョン履歴・ポスター壁・印刷物欄も最新版へ差し替えています。</li>
@@ -1487,7 +1497,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v45.5</p>
+        <p class="version">バージョン v45.6</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
