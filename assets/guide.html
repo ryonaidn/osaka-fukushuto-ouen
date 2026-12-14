@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=42200" />
+    <link rel="stylesheet" href="site.css?v=42300" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -115,6 +115,7 @@
         </div>
         <nav class="header-utils" aria-label="補助リンク">
           <a href="shiryo.html#library">ライブラリ</a>
+          <a href="guide.html">❓ 使い方ガイド</a>
         </nav>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
@@ -208,7 +209,7 @@
         <div class="sec-head reveal">
           <span class="sec-tag tag-green">GUIDE</span>
           <h2>サイトの使い方 ― はじめての方へ</h2>
-          <p>このサイトは、大阪副首都構想（大阪都構想）を応援する<strong>非公式</strong>の応援サイトです。ページがたくさんあるので、「何がどこにあるか」「どう使うか」を、目的別に案内します。迷ったら、このページに戻ってきてください。全ページの目次も、このページの下部にまとめました。</p>
+          <p>このサイトは、大阪副首都構想（大阪都構想）を応援する<strong>非公式</strong>の応援サイトです。ページがたくさんあるので、「何がどこにあるか」「どう使うか」を、目的別に案内します。迷ったら、このページに戻ってきてください。文字が小さいと感じたら、全ページ右上の「🔠 大きな文字」ボタンで本文を大きく・行間広めに切り替えられます（設定は次回も保持されます）。全ページの目次も、このページの下部にまとめました。</p>
         </div>
 
         <h3 style="margin-top:24px;">まずここから（おすすめの入口）</h3>
@@ -219,6 +220,14 @@
           <a class="gd-card reveal" href="michinori.html"><strong>2031年までの道のり</strong><span>協定書案の決定から住民投票、2031年の設置までの年表です。</span></a>
           <a class="gd-card reveal" href="calendar.html"><strong>イベントカレンダー</strong><span>両議会・住民投票・指定・特別区設置などの節目の日程を、カレンダー形式でまとめました。GoogleカレンダーやiPhoneの標準カレンダー（.ics）への追加もできます。</span></a>
           <a class="gd-card reveal" href="shimbun.html"><strong>副首都新聞</strong><span>サイトの要点を新聞の形にまとめたミニ新聞を毎日発行。画像・PDFとも無料でダウンロードでき、拡散歓迎です。</span></a>
+                    <a class="gd-card reveal" href="zaisei-sim.html"><strong>財政シミュレーター</strong><span>公式試算（特別区10年で黒字6,060億円）の成長率前提をスライダーで変えて、特別区と市存続の差がどう動くか自分で確かめられます。</span></a>
+          <a class="gd-card reveal" href="hanron-search.html"><strong>反論検索</strong><span>「水道料金が上がる」など聞いた主張を入れると、判定所とQ&amp;Aから近い答えを近い順に出します。例文チップからも探せます。</span></a>
+          <a class="gd-card reveal" href="audio-player.html"><strong>音声連続再生</strong><span>ポッドキャスト全54回とブログ朗読を、1本終わったら自動で次へ進む形で続けて聞けます。新しい順・古い順・ジャンル絞り込みができます。</span></a>
+                    <a class="gd-card reveal" href="tool.html#print-pack"><strong>印刷物・印刷パック</strong><span>チラシと反論の一枚画像をまとめた欄です。全6点入りの印刷パックPDFを一度にダウンロードできます。</span></a>
+          <a class="gd-card reveal" href="tokyo-compare.html"><strong>東京と比べる</strong><span>大阪の4特別区と東京23区を、人口・区議定数・財政調整（75.1％と55.1％）で比べる表です。</span></a>
+                    <a class="gd-card reveal" href="course.html"><strong>はじめてのコース（3分・10分・じっくり）</strong><span>読む順番を時間別に案内します。チェックで進捗も出ます。</span></a>
+          <a class="gd-card reveal" href="family-sheet.html"><strong>家族で話すシート</strong><span>食卓で話せる質問5つと答えへのリンク。印刷もできます。</span></a>
+          <a class="gd-card reveal" href="shimbun-search.html"><strong>新聞アーカイブ検索</strong><span>副首都新聞の朝刊・夕刊の見出しをキーワードで探せます。</span></a>
           <a class="gd-card reveal" href="vote.html"><strong>住民投票のページ</strong><span>投票日（2027年4月11日（予定））と、投票で何が決まるかをまとめています。</span></a>
         </div>
 
@@ -783,7 +792,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v42.2</p>
+        <p class="version">バージョン v42.3</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -862,7 +871,7 @@
         pinToVisibleArea();
       })();
     </script>
-<script src="seasonal.js?v=42200"></script>
-<script src="enhance.js?v=42200"></script>
+<script src="seasonal.js?v=42300"></script>
+<script src="enhance.js?v=42300"></script>
 </body>
 </html>

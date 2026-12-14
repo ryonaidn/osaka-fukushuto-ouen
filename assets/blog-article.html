@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
     <!-- ダークモード（v26.60）：保存済みのテーマをCSS適用前に html の data-theme へ反映する（保存が無い端末では端末の配色設定に追随） -->
     <script>(function(){try{var t=window.localStorage.getItem("fukushuto.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-    <link rel="stylesheet" href="site.css?v=42200" />
+    <link rel="stylesheet" href="site.css?v=42300" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -95,6 +95,7 @@
         </div>
         <nav class="header-utils" aria-label="補助リンク">
           <a href="shiryo.html#library">ライブラリ</a>
+          <a href="guide.html">❓ 使い方ガイド</a>
         </nav>
         <div class="font-switch" role="group" aria-label="文字サイズの切り替え">
           <span>文字サイズ</span>
@@ -470,7 +471,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v42.2</p>
+        <p class="version">バージョン v42.3</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
@@ -811,7 +812,7 @@
   if (!m) { showError('記事の番号が指定されていません。'); return; }
   var no = parseInt(m[1], 10);
   var s = document.createElement('script');
-  s.src = 'blog-data.js?v=42200';
+  s.src = 'blog-data.js?v=42300';
   s.onload = function () {
     var A = window.BLOG_ARTICLES;
     if (!A) { showError('記事データを読み込めませんでした。'); return; }
@@ -819,7 +820,7 @@
     A.forEach(function (a) { if (a.no === no) found = a; });
     if (!found) { showError('第' + no + '記事は見つかりませんでした。'); return; }
     var s2 = document.createElement('script');
-    s2.src = 'blog-audio-data.js?v=42200';
+    s2.src = 'blog-audio-data.js?v=42300';
     s2.onload = s2.onerror = function () {
       root.innerHTML = '';
       renderArticle(found, A);
@@ -833,7 +834,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="seasonal.js?v=42200"></script>
-<script src="enhance.js?v=42200"></script>
+<script src="seasonal.js?v=42300"></script>
+<script src="enhance.js?v=42300"></script>
 </body>
 </html>
