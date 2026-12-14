@@ -60,7 +60,6 @@
 - [拡散キット](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/share-kit.html): SNS・印刷・家族向けなど目的別の共有セットとコピペ用シェア文
 - [住民投票2027](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/vote.html): 賛成に一票を、という理由と疑問への答え
 
-- [大阪3D地図](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/plateau-3d.html): PLATEAUの3D都市モデルで大阪の建物を立体表示し、4特別区の範囲を重ねる地図
 
 ## Optional
 
