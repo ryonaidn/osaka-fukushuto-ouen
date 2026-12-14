@@ -293,22 +293,24 @@ btn.addEventListener('click',function(){
     var maplibregl=r[0].default||r[0];
     document.getElementById('plateau-fallback').style.display='none';
     var el=document.getElementById('plateau-map');el.style.display='block';
-    map=new maplibregl.Map({container:el,center:[135.502,34.693],zoom:13.2,pitch:55,bearing:-15,maxPitch:75,
+    map=new maplibregl.Map({container:el,center:[135.502,34.693],zoom:14.6,pitch:55,bearing:-15,maxPitch:75,
       style:{version:8,sources:{gsi:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,attribution:'地理院タイル（国土地理院）'}},layers:[{id:'gsi',type:'raster',source:'gsi'}]}});
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
-    map.on('load',function(){
+    map.on('style.load',function(){
       var gj=window.OSAKA24_GEOJSON;
       gj.features.forEach(function(f){f.properties.special=SPECIAL[f.properties.name]||'';});
       map.addSource('wards',{type:'geojson',data:gj});
       map.addLayer({id:'ward-fill',type:'fill',source:'wards',paint:{'fill-color':['match',['get','special'],'淀川区',COLORS['淀川区'],'北区',COLORS['北区'],'中央区',COLORS['中央区'],'天王寺区',COLORS['天王寺区'],'#999999'],'fill-opacity':0.28}});
       map.addLayer({id:'ward-line',type:'line',source:'wards',paint:{'line-color':'#ffffff','line-width':1.6}});
       var D=window.__deck;
-      var overlay=new D.MapboxOverlay({interleaved:true,layers:[
+      var tileOk=false;
+      var overlay=new D.MapboxOverlay({interleaved:false,layers:[
         new D.Tile3DLayer({id:'plateau-bldg',
           data:'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/27100-bldg-lod1-texture-2025/tileset.json',
           loader:D.Tiles3DLoader,
-          onTilesetLoad:function(){status.textContent='PLATEAUの建物モデルを表示しています。ドラッグで移動、右ドラッグ（2本指）で回転できます。';},
-          onTileError:function(){status.textContent='建物モデルの一部が読み込めませんでした。背景地図と特別区の色分けは表示しています。';}
+          loadOptions:{core:{worker:false},modules:{'draco_wasm_wrapper.js':'vendor/draco/draco_wasm_wrapper.js','draco_decoder.wasm':'vendor/draco/draco_decoder.wasm'}},
+          onTileLoad:function(){if(!tileOk){tileOk=true;status.textContent='PLATEAUの建物モデルを表示しています。ドラッグで移動、右ドラッグ（2本指）で回転・傾きができます。';}},
+          onTileError:function(){if(!tileOk){status.textContent='建物モデルを読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてお試しください。背景地図と特別区の色分けは表示しています。';}}
         })
       ]});
       map.addControl(overlay);
@@ -603,7 +605,7 @@ btn.addEventListener('click',function(){
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v44.2</p>
+        <p class="version">バージョン v44.3</p>
       </div>
     </footer>
 
