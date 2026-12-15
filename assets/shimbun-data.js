@@ -72,7 +72,7 @@ window.SHIMBUN_DATA = [
     pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2.pdf",
     thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan2-1.jpg",
     video: null,
-    note: "全5ページ。一面は「大阪、プラスだらけ」と、75.1％が戻ること、財政試算は10年すべて黒字で使える財源8,833億円、窓口は24か所そのまま。「プラス数字」「心配に答える」「あと119日 プラス」「ぐるりん夕刊だよ」も収録。2031年の梅田のイメージ図つき。"
+    note: "訂正（2026年12月16日）：2面に連携協約の説明の訂正を明記して差し替えました。全5ページ。一面は「大阪、プラスだらけ」と、75.1％が戻ること、財政試算は10年すべて黒字で使える財源8,833億円、窓口は24か所そのまま。「プラス数字」「心配に答える」「あと119日 プラス」「ぐるりん夕刊だよ」も収録。2031年の梅田のイメージ図つき。"
   },
   {
     no: 4,
@@ -126,7 +126,7 @@ window.SHIMBUN_DATA = [
     video: 131,
     videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-2.mp4",
     videoPoster: "video-shimbun-kaisetsu-2-poster.jpg",
-    note: "全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。"
+    note: "訂正（2026年12月16日）：2面に連携協約の説明の訂正を明記して差し替えました。全5ページ。一面は2028年に副首都として始めて2031年の特別区へつなぐ二段構えの検証。「市民が失うものは何か？」「数字で見る副首都の現在地」「これからの日程」も収録。2031年の梅田のイメージ図つき。"
   },
   {
     no: 1,

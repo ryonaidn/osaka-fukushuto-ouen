@@ -241,7 +241,7 @@ window.CLAIM_DATA = {
     "title": "2つのルート、連携協約と特別区の違い"
    },
    "video": {
-    "title": "副首都への、2つの道（82秒）",
+    "title": "副首都への、2つの道（81秒）",
     "poster": "video-poster-shared-a.jpg",
     "anchor": "video-22"
    }
@@ -832,7 +832,7 @@ window.CLAIM_DATA = {
     "title": "副首都指定への、2つの道"
    },
    "video": {
-    "title": "副首都への、2つの道（82秒）",
+    "title": "副首都への、2つの道（81秒）",
     "poster": "video-poster-shared-a.jpg",
     "anchor": "video-22"
    }
@@ -903,7 +903,7 @@ window.CLAIM_DATA = {
     "title": "連携協約の、弱いところ"
    },
    "video": {
-    "title": "副首都への、2つの道（82秒）",
+    "title": "副首都への、2つの道（81秒）",
     "poster": "video-poster-shared-a.jpg",
     "anchor": "video-22"
    }
