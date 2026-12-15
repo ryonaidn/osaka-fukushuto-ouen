@@ -105,7 +105,7 @@
       if (!window.PODCAST_TRANSCRIPTS) {
         res.appendChild(el('<li>文字起こしを読み込んでいます…</li>'));
         var sc = document.createElement('script');
-        sc.src = 'podcast-transcripts.js?v=46000';
+        sc.src = 'podcast-transcripts.js?v=49800';
         sc.onload = search; document.body.appendChild(sc); return;
       }
       var data = window.PODCAST_TRANSCRIPTS || {};
