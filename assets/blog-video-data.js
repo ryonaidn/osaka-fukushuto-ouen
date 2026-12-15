@@ -1165,6 +1165,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shoubou-suidou-poster.jpg",
    "vtt": "sub-shoubou-suidou.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-toshi-keikaku.mp4",
+   "title": "都市計画は、誰が決めるのですか？（100秒）",
+   "caption": "都市計画の役割分担を紹介する動画です。成長戦略・インフラ・都市計画のような広域の仕事は大阪府に一本化し、福祉・子育て・窓口など住民に近い仕事は特別区が担うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-toshi-keikaku-poster.jpg",
+   "vtt": "sub-toshi-keikaku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
