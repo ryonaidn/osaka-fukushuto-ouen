@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Tue, 15 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 17:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -680,6 +680,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-17-3.mp3" length="9779405" type="audio/mpeg"/>
       <itunes:duration>10:11</itunes:duration>
       <itunes:episode>60</itunes:episode>
+    </item>
+    <item>
+      <title>道州制こそ本筋では？ — 副首都の代わりか、その先か</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=61</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=61</guid>
+      <pubDate>Mon, 14 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分26秒。朝に聴くのがおすすめです。
+ミューとハルが、道州制と副首都の関係を確かめます。道州制は将来の議論として否定しない一方、現行法に制度がなく国の法律改正と関係府県・住民の合意が必要で時間軸が大きく違うこと。副首都の指定要件は特別区の設置か連携協約であり、住民投票で問われるのは特別区の設置であることを整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261214-06.mp3" length="10022477" type="audio/mpeg"/>
+      <itunes:duration>10:26</itunes:duration>
+      <itunes:episode>61</itunes:episode>
+    </item>
+    <item>
+      <title>敬老パスは守られるの？ — 高い水準のまま引き継ぐ、公式回答を読む</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=62</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=62</guid>
+      <pubDate>Mon, 14 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分1秒。朝に聴くのがおすすめです。
+ミューとハルが、大阪市の公式回答をもとに敬老パスの行方を確かめます。高い水準の住民サービスはその水準のまま特別区へ引き継ぐ方針であること、水道は府の事務になってもサービスや料金は変わらないこと。永遠に不変の保証ではなく、設置後は公選の区長と区議会が予算で守る設計であることも示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261214-06-2.mp3" length="9618509" type="audio/mpeg"/>
+      <itunes:duration>10:01</itunes:duration>
+      <itunes:episode>62</itunes:episode>
+    </item>
+    <item>
+      <title>万博の次に何を育てる？ — 成長のエンジンという副首都の平時の仕事</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=63</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=63</guid>
+      <pubDate>Mon, 14 Dec 2026 06:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分44秒。朝に聴くのがおすすめです。
+ミューとハルが、副首都の平時の仕事である成長エンジンを確かめます。ライフサイエンスや次世代エネルギー、スタートアップ支援、夢洲と都心を結ぶ交通インフラなど、万博の次に育てる産業とまちづくり。約束と実績の線引き、税金の使い道の検証、成長の成果を子育て・福祉へ還元する設計まで扱います。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261214-06-3.mp3" length="9351629" type="audio/mpeg"/>
+      <itunes:duration>9:44</itunes:duration>
+      <itunes:episode>63</itunes:episode>
     </item>
   </channel>
 </rss>
