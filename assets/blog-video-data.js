@@ -1181,6 +1181,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-7-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-7.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kuchou-senkyo.mp4",
+   "title": "区長や区議会は、誰が選ぶのですか？（100秒）",
+   "caption": "区長や区議会の選び方を紹介する動画です。4つの特別区の区長は任命ではなく住民の選挙で選び、区議会議員も選挙で選ぶこと（定数は合わせて70人）、窓口は今の場所で続くことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kuchou-senkyo-poster.jpg",
+   "vtt": "sub-kuchou-senkyo.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
