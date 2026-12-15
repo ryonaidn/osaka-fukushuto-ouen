@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 7,
+    date: "2026年12月16日",
+    headline: "消防も水道も 司令塔は一つに",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no7-1.jpg",
+    video: 148,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-7.mp4",
+    videoPoster: "video-shimbun-kaisetsu-7-poster.jpg",
+    note: "全5ページ。一面は消防・水道・都市計画「消防も水道も 司令塔は一つに」と、都市計画は府へであること。「広域の仕事」「新しい二重行政？」「あと116日 手順を並べる」「気になる問いに答えます」も収録。大阪の交通のイメージ図つき。"
+  },
+  {
     no: 4,
     slug: "yukan4",
     label: "夕刊 第4号",

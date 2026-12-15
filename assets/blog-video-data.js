@@ -1173,6 +1173,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-toshi-keikaku-poster.jpg",
    "vtt": "sub-toshi-keikaku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-7.mp4",
+   "title": "副首都新聞 第7号 新聞解説 ― 消防も水道も 司令塔は一つに（119秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第7号（2026年12月16日 朝刊・全5ページ）の紙面を見せながら、一面「消防も水道も 司令塔は一つに」から都市計画は府へであること、新しい二重行政への検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-7-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-7.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
