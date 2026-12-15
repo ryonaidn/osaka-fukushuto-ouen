@@ -566,8 +566,7 @@ function bodyText(a){
   if(b.li)return "・"+b.li;
   if(b.quote)return "> "+b.quote;
   if(b.img)return "[画像: "+b.img+"]";
-  if(b.table)return (b.table.rows||[]).map(function(r){return r.join(" | ");}).join("
-");
+  if(b.table)return (b.table.rows||[]).map(function(r){return r.join(" | ");}).join("\n");
   return "";
  }).filter(Boolean).join("\n\n");
 }
