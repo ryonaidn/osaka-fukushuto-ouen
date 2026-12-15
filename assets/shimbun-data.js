@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 4,
+    slug: "yukan4",
+    label: "夕刊 第4号",
+    date: "2026年12月15日",
+    headline: "まちの宝は、消えない",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan4-1.jpg",
+    note: "全5ページ。一面は「まちの宝は、消えない」。財産12兆6,088億円の約7割は身近な側へ、動物園はそのまま。「施設の行き先」「財産は消える？」「あと117日 まちの宝を数える」「ぐるりん夕刊だよ」も収録。学校のイメージ図つき。"
+  },
+  {
     no: 6,
     date: "2026年12月15日",
     headline: "学校も公園も まちの宝は引き継ぐ",
