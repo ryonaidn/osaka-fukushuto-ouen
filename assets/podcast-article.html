@@ -759,7 +759,7 @@
     }
     if (window.PODCAST_TRANSCRIPTS) { build(); return; }
     var s2 = document.createElement('script');
-    s2.src = 'podcast-transcripts.js?v=49800';
+    s2.src = 'podcast-transcripts.js?v=50100';
     s2.onload = build;
     s2.onerror = function () {};
     document.head.appendChild(s2);
@@ -789,7 +789,7 @@
   }
   if (window.PODCAST_EPISODES) { maybeRender(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=49800';
+  s.src = 'podcast-data.js?v=50100';
   s.onload = maybeRender;
   s.onerror = function () { showError('ポッドキャストのデータを読み込めませんでした。'); };
   document.head.appendChild(s);
