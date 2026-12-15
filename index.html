@@ -520,29 +520,34 @@
           .gs-item .gs-title{flex:1 1 auto;font-weight:700;line-height:1.35;}
           .gs-item .gs-dur{flex:0 0 auto;color:var(--ink-soft);font-size:.85rem;}
           @media (prefers-color-scheme:dark){.gs-item[aria-pressed="true"]{background:rgba(46,163,124,.18);}}
+          .gs-list.gs-collapsed .gs-extra{display:none;}
+          .gs-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 14px;border:2px dashed var(--line,#d8e2dc);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;box-sizing:border-box;}
+          .gs-toggle:hover{border-color:#0b6e4f;color:#0b6e4f;}
         </style>
         <div class="gs-layout">
           <div class="gs-player">
             <video id="gs-video" controls playsinline preload="none" poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-souron.jpg" src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-souron.mp4" aria-label="ぐるりん先生の動画"></video>
             <p class="gs-now" id="gs-now">大阪の未来は、住民投票で決まります</p>
           </div>
-          <ul class="gs-list" aria-label="動画を選ぶ">
+          <ul class="gs-list gs-collapsed" id="gs-list" aria-label="動画を選ぶ">
             <li><button type="button" class="gs-item" aria-pressed="true" data-title="大阪の未来は、住民投票で決まります" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-souron.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-souron.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">大阪の未来は、住民投票で決まります</span><span class="gs-dur">36秒</span></button></li>
             <li><button type="button" class="gs-item" aria-pressed="false" data-title="区長は、選挙で選ぶ時代へ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-kucho.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-kucho.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">区長は、選挙で選ぶ時代へ</span><span class="gs-dur">48秒</span></button></li>
             <li><button type="button" class="gs-item" aria-pressed="false" data-title="都構想に賛成する理由、3つ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-sansei.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-sansei.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">都構想に賛成する理由、3つ</span><span class="gs-dur">60秒</span></button></li>
             <li><button type="button" class="gs-item" aria-pressed="false" data-title="連携協約だけでは、なぜダメなのか" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-renkei.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-renkei.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">連携協約だけでは、なぜダメなのか</span><span class="gs-dur">58秒</span></button></li>
             <li><button type="button" class="gs-item" aria-pressed="false" data-title="副首都って、なに？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme51.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme51.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">副首都って、なに？</span><span class="gs-dur">67秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="引っ越しはいりません" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme16.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme16.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">引っ越しはいりません</span><span class="gs-dur">44秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="24.9%はどこへ？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme22.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme22.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">24.9%はどこへ？</span><span class="gs-dur">62秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="区議会は、あなたが選ぶ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme34.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme34.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">区議会は、あなたが選ぶ</span><span class="gs-dur">52秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="2031年までの、5つのステップ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme57.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme57.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">2031年までの、5つのステップ</span><span class="gs-dur">67秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="協定書案ってなに？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme40.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme40.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">協定書案ってなに？</span><span class="gs-dur">64秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="特別区と、行政区。何が違う？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme33.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme33.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">特別区と、行政区。何が違う？</span><span class="gs-dur">57秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="財政調整ってなに？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme23.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme23.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">財政調整ってなに？</span><span class="gs-dur">60秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="東京23区と、大阪の4区" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme45.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme45.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">東京23区と、大阪の4区</span><span class="gs-dur">70秒</span></button></li>
-            <li><button type="button" class="gs-item" aria-pressed="false" data-title="大阪メトロの株は、だれのもの？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme39.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme39.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">大阪メトロの株は、だれのもの？</span><span class="gs-dur">50秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="引っ越しはいりません" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme16.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme16.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">引っ越しはいりません</span><span class="gs-dur">44秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="24.9%はどこへ？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme22.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme22.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">24.9%はどこへ？</span><span class="gs-dur">62秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="区議会は、あなたが選ぶ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme34.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme34.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">区議会は、あなたが選ぶ</span><span class="gs-dur">52秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="2031年までの、5つのステップ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme57.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme57.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">2031年までの、5つのステップ</span><span class="gs-dur">67秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="協定書案ってなに？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme40.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme40.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">協定書案ってなに？</span><span class="gs-dur">64秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="特別区と、行政区。何が違う？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme33.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme33.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">特別区と、行政区。何が違う？</span><span class="gs-dur">57秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="財政調整ってなに？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme23.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme23.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">財政調整ってなに？</span><span class="gs-dur">60秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="東京23区と、大阪の4区" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme45.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme45.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">東京23区と、大阪の4区</span><span class="gs-dur">70秒</span></button></li>
+            <li class="gs-extra"><button type="button" class="gs-item" aria-pressed="false" data-title="大阪メトロの株は、だれのもの？" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-theme39.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-theme39.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">大阪メトロの株は、だれのもの？</span><span class="gs-dur">50秒</span></button></li>
+            <li class="gs-toggle-li"><button type="button" class="gs-toggle" id="gs-toggle" aria-expanded="false" aria-controls="gs-list">もっと見る（全14本）</button></li>
           </ul>
         </div>
+        <noscript><style>.gs-list.gs-collapsed .gs-extra{display:list-item;}.gs-toggle-li{display:none;}</style></noscript>
         <script>
         (function () {
           var vid = document.getElementById('gs-video');
@@ -561,6 +566,15 @@
               if (p && p.catch) p.catch(function () {});
             });
           });
+          var list = document.getElementById('gs-list');
+          var toggle = document.getElementById('gs-toggle');
+          if (list && toggle) {
+            toggle.addEventListener('click', function () {
+              var collapsed = list.classList.toggle('gs-collapsed');
+              toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+              toggle.textContent = collapsed ? 'もっと見る（全' + items.length + '本）' : '閉じる';
+            });
+          }
         })();
         </script>
       </div>
@@ -1294,6 +1308,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+<li>2026年12月15日 ― v48.7：トップページ「ぐるりん先生の動画」コーナーの動画リストを、はじめは5本だけ見える形に縮めました。「もっと見る」ボタンで全14本を表示し、「閉じる」で縮められます。</li>
 <li>2026年12月15日 ― v48.6：トップページ「ぐるりん先生の動画」コーナーに動画10本（「副首都って、なに？」「引っ越しはいりません」「24.9%はどこへ？」「区議会は、あなたが選ぶ」「2031年までの、5つのステップ」「協定書案ってなに？」「特別区と、行政区。何が違う？」「財政調整ってなに？」「東京23区と、大阪の4区」「大阪メトロの株は、だれのもの？」）を追加しました。ぐるりん先生の動画は全14本になりました。</li>
           <li>2026年12月15日 ― v48.5：4コマ漫画第252話「都市計画は、誰が決めるん？」、長編マンガ第44話「お母さんの地図とまちづくりの話」、解説動画147本目「都市計画は、誰が決めるのですか？」を追加しました。4コマ漫画は全252話、長編マンガは全44話、動画は全147本になりました。</li>
 <li>2026年12月15日 ― v48.4：一枚絵「コロナの死亡者、大阪で多かった理由」をv2へ更新しました。数字を2023年5月8日時点にそろえ、感染1.20倍×感染者当たり死亡率1.36倍＝死亡1.63倍であること、超過の約87％が第3波・第4波・第6波に集中したこと、高齢化率や病床数などの反証まで検証して整理しました。</li>
@@ -1602,7 +1617,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v48.6</p>
+        <p class="version">バージョン v48.7</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
