@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Tue, 15 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 11:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -647,6 +647,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-11-3.mp3" length="9501389" type="audio/mpeg"/>
       <itunes:duration>9:54</itunes:duration>
       <itunes:episode>57</itunes:episode>
+    </item>
+    <item>
+      <title>東京23区はうまくいっているの？ — 先行例から学べること、学べないこと</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=58</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=58</guid>
+      <pubDate>Sun, 13 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分28秒。夜に聴くのがおすすめです。
+ミューとハルが、東京23区を先行例として確かめます。府と特別区の役割分担、公選区長、財政調整の仕組みは学べる一方、首都東京との規模・歴史の違いや、大阪は都にならず府のままであること、都区財政調整と大阪の試算は前提が違い単純比較できないことも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-17.mp3" length="10059725" type="audio/mpeg"/>
+      <itunes:duration>10:29</itunes:duration>
+      <itunes:episode>58</itunes:episode>
+    </item>
+    <item>
+      <title>商店街と中小企業に何が変わる？ — 成長の司令塔と、身近な支援を分ける</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=59</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=59</guid>
+      <pubDate>Sun, 13 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分13秒。夜に聴くのがおすすめです。
+ミューとハルが、商店街と中小企業への影響を確かめます。府が広域の成長戦略や拠点まちづくりを担い、特別区が福祉・子育て・保健所・小中学校・窓口など身近な行政を担う役割分担であること。24区役所は地域自治区の事務所として残り、商店街支援の具体策・金額は未確定であることも示します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-17-2.mp3" length="9817037" type="audio/mpeg"/>
+      <itunes:duration>10:13</itunes:duration>
+      <itunes:episode>59</itunes:episode>
+    </item>
+    <item>
+      <title>町会や地域のつながりはどうなる？ — 二十四区を残す設計と、身近な自治</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=60</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=60</guid>
+      <pubDate>Sun, 13 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分11秒。夜に聴くのがおすすめです。
+ミューとハルが、町会や地域のつながりへの影響を確かめます。今の二十四区を地域自治区として残す設計で、町会が自動的に廃止されるわけではないこと。補助や地域協議会の細部は未確定であり、防災拠点としての区役所の役割も含めて整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261213-17-3.mp3" length="9779405" type="audio/mpeg"/>
+      <itunes:duration>10:11</itunes:duration>
+      <itunes:episode>60</itunes:episode>
     </item>
   </channel>
 </rss>
