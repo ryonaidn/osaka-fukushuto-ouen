@@ -503,6 +503,59 @@
         </script>
     </section>
 
+<section id="video-gururin-sensei" aria-label="ぐるりん先生の動画" style="background:var(--surface);padding:16px 0 8px;">
+      <div class="wrap">
+        <h2 style="text-align:center;font-size:1.25rem;margin:0 0 10px;">ぐるりん先生の動画<span class="sec-en" aria-hidden="true">MOVIES</span></h2>
+        <p style="text-align:center;color:var(--ink-soft);margin:0 auto 14px;max-width:640px;">当サイトのマスコット「ぐるりん」が先生になって、大阪副首都構想を映画のように紹介します。見たい動画を選ぶと、ここでそのまま再生できます。動画はすべて転載可・拡散歓迎です。</p>
+        <style>
+          .gs-layout{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;max-width:760px;margin:0 auto;}
+          .gs-player{flex:0 1 300px;min-width:min(300px,100%);}
+          .gs-player video{display:block;width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;}
+          .gs-now{font-weight:700;text-align:center;margin:10px 0 0;}
+          .gs-list{flex:1 1 260px;max-width:400px;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;}
+          .gs-item{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--line,#d8e2dc);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;box-sizing:border-box;}
+          .gs-item:hover{border-color:#0b6e4f;}
+          .gs-item[aria-pressed="true"]{border-color:#0b6e4f;background:rgba(11,110,79,.08);}
+          .gs-item .gs-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#0b6e4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+          .gs-item .gs-title{flex:1 1 auto;font-weight:700;line-height:1.35;}
+          .gs-item .gs-dur{flex:0 0 auto;color:var(--ink-soft);font-size:.85rem;}
+          @media (prefers-color-scheme:dark){.gs-item[aria-pressed="true"]{background:rgba(46,163,124,.18);}}
+        </style>
+        <div class="gs-layout">
+          <div class="gs-player">
+            <video id="gs-video" controls playsinline preload="none" poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-souron.jpg" src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-souron.mp4" aria-label="ぐるりん先生の動画"></video>
+            <p class="gs-now" id="gs-now">大阪の未来は、住民投票で決まります</p>
+          </div>
+          <ul class="gs-list" aria-label="動画を選ぶ">
+            <li><button type="button" class="gs-item" aria-pressed="true" data-title="大阪の未来は、住民投票で決まります" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-souron.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-souron.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">大阪の未来は、住民投票で決まります</span><span class="gs-dur">36秒</span></button></li>
+            <li><button type="button" class="gs-item" aria-pressed="false" data-title="区長は、選挙で選ぶ時代へ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-kucho.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-kucho.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">区長は、選挙で選ぶ時代へ</span><span class="gs-dur">48秒</span></button></li>
+            <li><button type="button" class="gs-item" aria-pressed="false" data-title="都構想に賛成する理由、3つ" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-sansei.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-sansei.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">都構想に賛成する理由、3つ</span><span class="gs-dur">60秒</span></button></li>
+            <li><button type="button" class="gs-item" aria-pressed="false" data-title="連携協約だけでは、なぜダメなのか" data-src="https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gururin-renkei.mp4" data-poster="https://ryonaidn.github.io/osaka-fukushuto-images/assets/gururin-sensei-renkei.jpg"><span class="gs-play" aria-hidden="true">▶</span><span class="gs-title">連携協約だけでは、なぜダメなのか</span><span class="gs-dur">58秒</span></button></li>
+          </ul>
+        </div>
+        <script>
+        (function () {
+          var vid = document.getElementById('gs-video');
+          var now = document.getElementById('gs-now');
+          if (!vid) return;
+          var items = document.querySelectorAll('.gs-item');
+          items.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              items.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+              btn.setAttribute('aria-pressed', 'true');
+              if (now) now.textContent = btn.getAttribute('data-title');
+              vid.poster = btn.getAttribute('data-poster');
+              vid.src = btn.getAttribute('data-src');
+              vid.load();
+              var p = vid.play();
+              if (p && p.catch) p.catch(function () {});
+            });
+          });
+        })();
+        </script>
+      </div>
+    </section>
+
 <div class="contrast-band reveal" id="hitokoto">
         <h2>ひとことで言うと ― 無駄をなくして、暮らしに返す<span class="sec-en" aria-hidden="true">IN ONE LINE</span></h2>
         <p class="role-line">入口その2 ― 「今」と「これから」の違いを、図で見る</p>
@@ -1227,6 +1280,7 @@
           <details class="history-details">
             <summary class="history-summary"><h3>更新履歴</h3><span class="history-summary-note" aria-hidden="true"></span></summary>
           <ul>
+<li>2026年12月15日 ― v47.2：トップページに「ぐるりん先生の動画」コーナーを新設しました。映画風の縦型動画4本（「大阪の未来は、住民投票で決まります」「区長は、選挙で選ぶ時代へ」「都構想に賛成する理由、3つ」「連携協約だけでは、なぜダメなのか」）を選んで、その場で再生できます。動画はすべて転載可・拡散歓迎です。</li>
 <li>2026年12月15日 ― v47.1：ブログ・note転載パックの本文生成スクリプトの構文エラーを修正し、記事選択・コピー・保存が再び使えるようにしました。</li>
 <li>2026年12月15日 ― v47.0：ポッドキャスト第58回「東京23区はうまくいっているの？ — 先行例から学べること、学べないこと」・第59回「商店街と中小企業に何が変わる？ — 成長の司令塔と、身近な支援を分ける」・第60回「町会や地域のつながりはどうなる？ — 二十四区を残す設計と、身近な自治」を追加しました（全60回）。</li>
 <li>2026年12月15日 ― v46.9：都構想賛成理由をまとめた両面チラシ「大阪の決め方を、住民の手に。」を追加しました。表面は賛成理由の4つの柱、裏面は「協約は入口、特別区は土台」と誤解への答えで、印刷物欄とポスター壁からダウンロードできます。</li>
@@ -1520,7 +1574,7 @@
             <li>大阪観光ガイドの写真「水間寺」― 撮影：KishujiRapid／出典：Wikimedia Commons／ライセンス：CC BY-SA 4.0</li>
 </ul>
         </div>
-        <p class="version">バージョン v47.1</p>
+        <p class="version">バージョン v47.2</p>
       </div>
     </footer>
 <!-- トップへ戻る（オリジナルイラスト：大阪城とたこ焼き） -->
