@@ -5,217 +5,217 @@
     <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
     <description>大阪副首都構想（大阪都構想）を応援する非公式サイトの更新情報です。新しい記事・解説動画・マンガの追加などをお知らせします。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 18:10:34 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:26:25 +0900</lastBuildDate>
     <atom:link href="https://ryonaidn.github.io/osaka-fukushuto-ouen/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>訂正：連携協約に関する画像・ちらし・カード・GIF・マンガ台詞を差し替えました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>訂正：連携協約に関する画像・ちらし・カード・GIF・マンガ台詞を差し替えました。両面チラシ裏面、反論の一枚画像「「連携協約で十分」は本当？」、一枚絵「反対派の主張、判定してみた」v4、図解GIF「連携協約の、弱いところ」、4コマ漫画第103・117・163話を、法制度であること・双方の議決で変更・廃止できること・予算が通らなければ中身が空洞化し得ることに沿って作り直しています。協約は入口、特別区は土台です。</description>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261216-v49.5-0</guid>
+    </item>
+    <item>
+      <title>訂正：連携協約に関する過去の記述をサイト全体で訂正しました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>訂正：連携協約に関する過去の記述をサイト全体で訂正しました。連携協約は地方自治法第252条の2に基づく法制度で、締結・変更・廃止には府・市双方の議会の議決が必要で、首長交代で自動失効しません。廃止にも双方の議決が要り、片方が反対になっただけでは解消しません。一方で、事業には各自治体の予算・条例・職員配置が要るため、片方が予算を通さなければ実務は止まり、協約が残っても中身が空洞化し得ます。財政調整も二重行政の解消も選挙で選ぶ区長も果たせず、協約がなくなれば副首都指定解除の対象になります。「協約は入口、特別区は土台」として、31項目の不備とリスクを伝える書き方にそろえました。</description>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261216-v49.4-1</guid>
+    </item>
+    <item>
+      <title>一枚絵「連携協約は、法制度である」を追加し、「連携協約だけでは、なぜダメなのか」を訂正版として理由5つから全部盛り31項目（3枚組）へ改めま…</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>一枚絵「連携協約は、法制度である」を追加し、「連携協約だけでは、なぜダメなのか」を訂正版として理由5つから全部盛り31項目（3枚組）へ改めました。片方が嫌がれば中身が空洞化し得るリスクも明記しています。一枚絵まとめ・ポスター壁・印刷物欄に登録しました。</description>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261216-v49.3-2</guid>
+    </item>
+    <item>
+      <title>動画・音声欄に「ぐるりん先生の動画」ページを新設し、映画風ショート動画 全24本を入れました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>動画・音声欄に「ぐるりん先生の動画」ページを新設し、映画風ショート動画 全24本を入れました。動画・音声ページと使い方ガイドからも開けます。</description>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261216-v49.2-3</guid>
+    </item>
+    <item>
+      <title>一枚絵「財政シミュレーション、単年で見ると」（3枚組＋PDF）を一枚絵まとめ・ポスター壁・印刷物欄に追加しました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>一枚絵「財政シミュレーション、単年で見ると」（3枚組＋PDF）を一枚絵まとめ・ポスター壁・印刷物欄に追加しました。成長率1.0〜4.0％を0.5％刻みでそろえた単年の収支差です。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v49.1-4</guid>
+    </item>
+    <item>
+      <title>訂正：ブログ第208回と財政シミュレーターに、表の読み方の注記を足しました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>訂正：ブログ第208回と財政シミュレーターに、表の読み方の注記を足しました。特別区の数字は身近な仕事の分で、消防・水道・都市計画など広域の仕事の費用は大阪府へ移ります。市存続の数字は広域の仕事も含む大阪市全体で、範囲が違うため差の5,575億円をそのまま制度の効果とは読めません。府を合わせた比較の一枚絵「財政シミュレーション、公平に比べると」へのリンクも付けました。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v49.0-5</guid>
+    </item>
+    <item>
+      <title>一枚絵「財政シミュレーション、公平に比べると」を一枚絵まとめ・ポスター壁・印刷物欄に追加しました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>一枚絵「財政シミュレーション、公平に比べると」を一枚絵まとめ・ポスター壁・印刷物欄に追加しました。特別区と府を合わせて比べる公平な比較表です。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.9-6</guid>
+    </item>
+    <item>
+      <title>トップページ「ぐるりん先生の動画」コーナーに動画10本（淀川区・北区・中央区・天王寺区ってどんな区？、4区の人口くらべ、4つの特別区を地図で…</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>トップページ「ぐるりん先生の動画」コーナーに動画10本（淀川区・北区・中央区・天王寺区ってどんな区？、4区の人口くらべ、4つの特別区を地図で、災害時の副首都の役割、特別区と府の仕事分担、副首都になる条件、バーチャル大阪都）を追加し、全24本になりました。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.8-7</guid>
+    </item>
+    <item>
+      <title>トップページ「ぐるりん先生の動画」コーナーの動画リストを、はじめは5本だけ見える形に縮めました。</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>トップページ「ぐるりん先生の動画」コーナーの動画リストを、はじめは5本だけ見える形に縮めました。「もっと見る」ボタンで全14本を表示し、「閉じる」で縮められます。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.7-8</guid>
+    </item>
+    <item>
+      <title>トップページ「ぐるりん先生の動画」コーナーに動画10本（「副首都って、なに？」「引っ越しはいりません」「24.9%はどこへ？」「区議会は、あ…</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
+      <description>トップページ「ぐるりん先生の動画」コーナーに動画10本（「副首都って、なに？」「引っ越しはいりません」「24.9%はどこへ？」「区議会は、あなたが選ぶ」「2031年までの、5つのステップ」「協定書案ってなに？」「特別区と、行政区。何が違う？」「財政調整ってなに？」「東京23区と、大阪の4区」「大阪メトロの株は、だれのもの？」）を追加しました。ぐるりん先生の動画は全14本になりました。</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.6-9</guid>
+    </item>
     <item>
       <title>4コマ漫画第252話「都市計画は、誰が決めるん？」、長編マンガ第44話「お母さんの地図とまちづくりの話」、解説動画147本目「都市計画は、誰…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>4コマ漫画第252話「都市計画は、誰が決めるん？」、長編マンガ第44話「お母さんの地図とまちづくりの話」、解説動画147本目「都市計画は、誰が決めるのですか？」を追加しました。4コマ漫画は全252話、長編マンガは全44話、動画は全147本になりました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v48.5-0</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.5-10</guid>
     </item>
     <item>
       <title>ポッドキャスト第61回「道州制こそ本筋では？ — 副首都の代わりか、その先か」・第62回「敬老パスは守られるの？ — 高い水準のまま引き継ぐ…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第61回「道州制こそ本筋では？ — 副首都の代わりか、その先か」・第62回「敬老パスは守られるの？ — 高い水準のまま引き継ぐ、公式回答を読む」・第63回「万博の次に何を育てる？ — 成長のエンジンという副首都の平時の仕事」を追加しました（全63回）。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v48.2-1</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.2-11</guid>
     </item>
     <item>
       <title>訂正：副首都新聞 夕刊第4号「まちの宝は、消えない」の見切れを全5面で確認して作り直しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>訂正：副首都新聞 夕刊第4号「まちの宝は、消えない」の見切れを全5面で確認して作り直しました。1面の縦書き本文で文字が枠の下で切れていた箇所と、数字が横倒しになっていた箇所、広告欄の帯が切れていた箇所、4面の記事の左あふれなどを直し、JPEG・PDFを差し替えました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v48.0-2</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v48.0-12</guid>
     </item>
     <item>
       <title>型変更・訂正：副首都新聞 夕刊の型を朝刊と同じ形に変更し、夕刊のほうがカラー多めにしました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>型変更・訂正：副首都新聞 夕刊の型を朝刊と同じ形に変更し、夕刊のほうがカラー多めにしました。夕刊第4号「まちの宝は、消えない」は号数のまま1面を朝刊型（大見出し＋中見出し、カラー多め・写真多め）で作り直し、見切れも含めて全5面を確認してJPEG・PDFを差し替えました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.9-3</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.9-13</guid>
     </item>
     <item>
       <title>訂正：副首都新聞 夕刊第4号1面の「身近な側へ」「大阪府へ」「財産は全部で」の帯が見切れて見えたため、ラベルの文字を大きく字間を広げて帯いっ…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>訂正：副首都新聞 夕刊第4号1面の「身近な側へ」「大阪府へ」「財産は全部で」の帯が見切れて見えたため、ラベルの文字を大きく字間を広げて帯いっぱいに収まるよう紙面を作り直し、JPEG・PDFを差し替えました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.8-4</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.8-14</guid>
     </item>
     <item>
       <title>訂正：副首都新聞 夕刊第4号1面の数字コラム（8兆9,617億円・3兆6,471億円・12兆6,088億円）と写真キャプションが見切れていた…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>訂正：副首都新聞 夕刊第4号1面の数字コラム（8兆9,617億円・3兆6,471億円・12兆6,088億円）と写真キャプションが見切れていたため、文字サイズを調整して紙面を作り直し、JPEG・PDFを差し替えました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.7-5</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.7-15</guid>
     </item>
     <item>
       <title>副首都新聞 夕刊第4号「まちの宝は、消えない」（2026年12月15日 夕刊・全5ページ）を発行し、新聞タブと別サイトの両方に投函しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>副首都新聞 夕刊第4号「まちの宝は、消えない」（2026年12月15日 夕刊・全5ページ）を発行し、新聞タブと別サイトの両方に投函しました。財産12兆6,088億円の約7割は身近な側へ引き継がれ、動物園はそのままであることをまとめました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.6-6</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.6-16</guid>
     </item>
     <item>
       <title>トップページに「ぐるりん先生の動画」コーナーを新設しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>トップページに「ぐるりん先生の動画」コーナーを新設しました。映画風の縦型動画4本（「大阪の未来は、住民投票で決まります」「区長は、選挙で選ぶ時代へ」「都構想に賛成する理由、3つ」「連携協約だけでは、なぜダメなのか」）を選んで、その場で再生できます。動画はすべて転載可・拡散歓迎です。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.2-7</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.2-17</guid>
     </item>
     <item>
       <title>ブログ・note転載パックの本文生成スクリプトの構文エラーを修正し、記事選択・コピー・保存が再び使えるようにしました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ブログ・note転載パックの本文生成スクリプトの構文エラーを修正し、記事選択・コピー・保存が再び使えるようにしました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.1-8</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.1-18</guid>
     </item>
     <item>
       <title>ポッドキャスト第58回「東京23区はうまくいっているの？ — 先行例から学べること、学べないこと」・第59回「商店街と中小企業に何が変わる？…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第58回「東京23区はうまくいっているの？ — 先行例から学べること、学べないこと」・第59回「商店街と中小企業に何が変わる？ — 成長の司令塔と、身近な支援を分ける」・第60回「町会や地域のつながりはどうなる？ — 二十四区を残す設計と、身近な自治」を追加しました（全60回）。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v47.0-9</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v47.0-19</guid>
     </item>
     <item>
       <title>報道欄に朝日新聞（12月14日）『大阪市長選、前四條畷市長の東修平氏が無所属で出馬へ 都構想に反対』・産経ニュース（12月14日）『大阪・吉…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>報道欄に朝日新聞（12月14日）『大阪市長選、前四條畷市長の東修平氏が無所属で出馬へ 都構想に反対』・産経ニュース（12月14日）『大阪・吉村知事が選んだ今年の漢字は「副」』・日本経済新聞（12月14日）『大阪府泉佐野市・泉南市・阪南市・熊取町、関空周辺の土地規制見直し要望 合併協議正式表明で』の3件を追加しました。記者会見まとめに12月14日の吉村知事囲み会見（今年の漢字は「副」、つなぎ連携協約は空白期間を埋めるためで住民投票を急いでいるわけではないこと）と横山市長囲み会見（今年の漢字は「開」、東修平氏の出馬意向に「緊張感のある選挙になる」、出馬は同日選が実施された場合であること）を追加しました（全20件）。大阪ニュースに『餃子酒飯 大阪王 バルチカ03店』12月15日オープンと『マチノマ平野』2027年3月6日グランドオープン予定・全13テナント決定の2件を追加し、保持ルールにより古い1件を削除しました（当日分の見出しを残すため大阪ニュースは全6件）。トップページ「今日の大阪」の記者会見まとめを最新2件に差し替えました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v46.8-10</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v46.8-20</guid>
     </item>
     <item>
       <title>ポッドキャスト第55回「本当の目的は大阪市をなくすこと？ — 隠れた目的ではなく、公表された提案そのもの」・第56回「可決しても「大阪都」に…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第55回「本当の目的は大阪市をなくすこと？ — 隠れた目的ではなく、公表された提案そのもの」・第56回「可決しても「大阪都」にはならない？ — 名前と仕組みを分けて見る」・第57回「保健所と児童相談所は誰が担う？ — 身近な命の窓口を、特別区に置く理由」を追加しました（全57回）。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v46.7-11</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v46.7-21</guid>
     </item>
     <item>
       <title>4コマ漫画第251話「消防も水道も、府がまとめるん？」、長編マンガ第43話「おじいちゃんのホースと水道の話」、解説動画146本目「消防や水道…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>4コマ漫画第251話「消防も水道も、府がまとめるん？」、長編マンガ第43話「おじいちゃんのホースと水道の話」、解説動画146本目「消防や水道は、誰が担うのですか？」、休憩室の小ネタ2件を追加しました。4コマ漫画は全251話、長編マンガは全43話、動画は全146本になりました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v46.6-12</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v46.6-22</guid>
     </item>
     <item>
       <title>副首都新聞 第6号「学校も公園も まちの宝は引き継ぐ」（2026年12月15日 朝刊・全5ページ）を発行し、新聞タブと別サイト【副首都新聞】…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>副首都新聞 第6号「学校も公園も まちの宝は引き継ぐ」（2026年12月15日 朝刊・全5ページ）を発行し、新聞タブと別サイト【副首都新聞】の両方に投函しました。あわせて新聞解説動画145本目「副首都新聞 第6号 新聞解説 ― 学校も公園も まちの宝は引き継ぐ」を追加しました。動画は全145本になりました。</description>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261215-v46.5-13</guid>
+      <guid isPermaLink="false">fukushuto-update-20261215-v46.5-23</guid>
     </item>
     <item>
       <title>4コマ漫画第250話「250話目や！4つの区、言える？」、長編マンガ第42話「おばあちゃんの買い物メモと4つの区」、解説動画144本目「4つ…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>4コマ漫画第250話「250話目や！4つの区、言える？」、長編マンガ第42話「おばあちゃんの買い物メモと4つの区」、解説動画144本目「4つの特別区は、どんな区になるのですか？」を追加しました。4コマ漫画は全250話、長編マンガは全42話、動画は全144本になりました。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v42.2-14</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v42.2-24</guid>
     </item>
     <item>
       <title>ポッドキャスト第52回「物価高で苦しい今、制度改革どころではない？ — 今の暮らしと未来の仕組み、両方を見る」・第53回「『このままでは負け…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>ポッドキャスト第52回「物価高で苦しい今、制度改革どころではない？ — 今の暮らしと未来の仕組み、両方を見る」・第53回「『このままでは負けてしまう』という報道 — 世論は決まっていない、説明で変える」・第54回「対案はなかったのか？ — 大阪会議、総合区、おおさか政令市プランのゆくえ」を追加しました（全54回）。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v42.1-15</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v42.1-25</guid>
     </item>
     <item>
       <title>訂正：チラシの主メッセージを「副首都構想を進めるなら、住民投票は賛成へ」に差し替えました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>訂正：チラシの主メッセージを「副首都構想を進めるなら、住民投票は賛成へ」に差し替えました。候補者名や現職への言及は入れず、住民投票への賛成を訴えるチラシとして作り直し、応援ツールページの題名も合わせました。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v42.0-16</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v42.0-26</guid>
     </item>
     <item>
       <title>チラシ「住民投票では、賛成に一票を」を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>チラシ「住民投票では、賛成に一票を」を追加しました。2027年4月11日（予定）の住民投票へ向け、窓口は24か所そのまま、区長は選挙で選ぶこと、税収の75.1％が財政調整で特別区へ戻る試算、特別区の10年収支黒字6,060億円という公式試算の前提までをA4・1枚にまとめ、応援ツールページからPDFとJPEGをダウンロードできます。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.9-17</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v41.9-27</guid>
     </item>
     <item>
       <title>訂正：副首都新聞 夕刊第3号1面右上の「暮らしそのままの夕刊」と、その下のティッカー右端「2面へ」が見切れていたため、枠と字サイズを調整して…</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>訂正：副首都新聞 夕刊第3号1面右上の「暮らしそのままの夕刊」と、その下のティッカー右端「2面へ」が見切れていたため、枠と字サイズを調整して全5面・PDFを作り直し、新聞タブと別サイトの紙面を差し替えました。号数は夕刊第3号のままです。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.8-18</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v41.8-28</guid>
     </item>
     <item>
       <title>反論の一枚画像「「連携協約で十分」は本当？」を追加しました。</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
       <description>反論の一枚画像「「連携協約で十分」は本当？」を追加しました。副首都指定は2028年頃に連携協約で運用を始め、2031年1月1日に特別区へつなぐ段取りで、特別区は指定の前提ではありません。協約は両議会の議決で変更・廃止でき、要件を欠けば指定解除の対象になります。初期費用624億円・維持費年80億円は事実として認め、財政試算の前提と同前提比較までA4・1枚にまとめ、応援ツールページからPDFとJPEGをダウンロードできます。</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.7-19</guid>
-    </item>
-    <item>
-      <title>副首都新聞 夕刊第3号「暮らし、そのままだ」（2026年12月14日 夕刊・全5ページ）を発行し、新聞タブと別サイトの両方に投函しました。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>副首都新聞 夕刊第3号「暮らし、そのままだ」（2026年12月14日 夕刊・全5ページ）を発行し、新聞タブと別サイトの両方に投函しました。窓口は24か所そのまま、区長は選挙で選ぶことをまとめました。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.6-20</guid>
-    </item>
-    <item>
-      <title>ポッドキャスト第49回「同じ日に投票する意味 — 12月11日、同日実施の方針は変わっていない」・第50回「設計図はできた、次は誰が決める？…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>ポッドキャスト第49回「同じ日に投票する意味 — 12月11日、同日実施の方針は変わっていない」・第50回「設計図はできた、次は誰が決める？ — 総務省協議から両議会、住民投票までの道筋」・第51回「うわさを確かめる三つの手順 — 役所の発信、政党の発信、一次資料の見分け方」を追加しました（全51回）。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.5-21</guid>
-    </item>
-    <item>
-      <title>大阪ニュースに「bb.q CHICKEN イオンモール大日店」12月15日オープン（予定）と「トマト＆オニオン 千里万博公園店」12月15日…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>大阪ニュースに「bb.q CHICKEN イオンモール大日店」12月15日オープン（予定）と「トマト＆オニオン 千里万博公園店」12月15日新装オープン（予定）の2件を追加し、保持ルールにより古い2件を削除しました（大阪ニュースは全5件）。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.4-22</guid>
-    </item>
-    <item>
-      <title>ポッドキャスト第46回「職員が足りなくなるの？ — 現場の試算と公式試算、数字の開きを確かめる」・第47回「黒字の前提はカジノ頼み？ — I…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>ポッドキャスト第46回「職員が足りなくなるの？ — 現場の試算と公式試算、数字の開きを確かめる」・第47回「黒字の前提はカジノ頼み？ — IR収入と成長率、試算の読み方」・第48回「「三度目はない」と言ったのに？ — 約束と変化、決めるのは市民」を追加しました（全48回）。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.3-23</guid>
-    </item>
-    <item>
-      <title>4コマ漫画第249話「職員さんは、どこへ行くん？」、長編マンガ第41話「お父さんの仕事道具と職員さんの話」、解説動画143本目「大阪市の職員…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>4コマ漫画第249話「職員さんは、どこへ行くん？」、長編マンガ第41話「お父さんの仕事道具と職員さんの話」、解説動画143本目「大阪市の職員は、特別区へどう移るのですか？」を追加しました。休憩室に雑談「大阪の図書館の話」も追加しました。4コマ漫画は全249話、長編マンガは全41話、動画は全143本になりました。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.2-24</guid>
-    </item>
-    <item>
-      <title>副首都新聞 第5号「窓口は今の場所で続く」（2026年12月14日 朝刊・全5ページ）を発行し、新聞タブと別サイト【副首都新聞】の両方に投函…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>副首都新聞 第5号「窓口は今の場所で続く」（2026年12月14日 朝刊・全5ページ）を発行し、新聞タブと別サイト【副首都新聞】の両方に投函しました。あわせて新聞解説動画142本目「副首都新聞 第5号 新聞解説 ― 窓口は今の場所で続く」を追加しました。動画は全142本になりました。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.1-25</guid>
-    </item>
-    <item>
-      <title>反論の一枚画像「「ゴミ処理場を潰した」は本当？」を追加しました。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>反論の一枚画像「「ゴミ処理場を潰した」は本当？」を追加しました。ごみ処理量は217万トンから88万トンへ59％減り、工場集約は整備・配置計画どおりです。処分手数料は2012年から90円／10kgで据え置き、処理原価は約10％低下し、料金転嫁で企業が数多く倒産したという根拠は示されていません。2026年の逼迫と他自治体の協力は事実として認め、原因は故障と整備の重なりとA4・1枚にまとめ、応援ツールページからPDFとJPEGをダウンロードできます。</description>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261214-v41.0-26</guid>
-    </item>
-    <item>
-      <title>訂正：副首都新聞 朝刊第4号・夕刊第2号の紙面で本文が見切れていた箇所を作り直しました。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>訂正：副首都新聞 朝刊第4号・夕刊第2号の紙面で本文が見切れていた箇所を作り直しました。全5面ずつ確認し、見切れ・文切れ・空白を直して差し替えています。</description>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261213-v40.9-27</guid>
-    </item>
-    <item>
-      <title>反論の一枚画像「「行政は遠くなる」は本当？」を追加しました。</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>反論の一枚画像「「行政は遠くなる」は本当？」を追加しました。「88万人を1自治体で抱えて行政は遠くなる」「調整主体が2者から5者に増える」という主張を数字で確かめ、窓口24か所そのまま・区長と区議会は選挙・広域は府に一元化をA4・1枚にまとめ、応援ツールページからPDFとJPEGをダウンロードできます。</description>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261213-v40.8-28</guid>
-    </item>
-    <item>
-      <title>4コマ漫画第248話「黒字6,060億円って、ホンマなん？」、長編マンガ第40話「お母さんの家計簿と黒字の話」、解説動画141本目「特別区の…</title>
-      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/</link>
-      <description>4コマ漫画第248話「黒字6,060億円って、ホンマなん？」、長編マンガ第40話「お母さんの家計簿と黒字の話」、解説動画141本目「特別区の財政は、10年間ずっと黒字なのですか？」を追加しました。4コマ漫画は全248話、長編マンガは全40話、動画は全141本になりました。</description>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0900</pubDate>
-      <guid isPermaLink="false">fukushuto-update-20261213-v40.7-29</guid>
+      <guid isPermaLink="false">fukushuto-update-20261214-v41.7-29</guid>
     </item>
   </channel>
 </rss>
