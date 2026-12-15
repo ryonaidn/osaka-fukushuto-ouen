@@ -747,6 +747,17 @@
           tbody.appendChild(tr);
         });
         tbl.appendChild(tbody); wrap.appendChild(tbl); body.appendChild(wrap);
+      } else if (block.link) {
+        var pl = document.createElement('p');
+        if (block.link.note) {
+          pl.appendChild(document.createTextNode(block.link.note));
+          pl.appendChild(document.createElement('br'));
+        }
+        var la = document.createElement('a');
+        la.href = block.link.href;
+        la.textContent = block.link.text;
+        pl.appendChild(la);
+        body.appendChild(pl);
       } else if (block.c) {
         var pc = document.createElement('p');
         pc.className = 'blog-credit';

@@ -785,7 +785,7 @@ function cardHTML(item){
  var hist=item.versions.slice().reverse().map(function(v){
   return '<li><span class="hv">'+esc(v.v)+'</span><span class="hd">'+fmtDate(v.date)+'</span><span>'+esc(v.note)+'</span></li>';}).join("");
  var transcript=item.transcript?'<details><summary>文字起こしを読む</summary><p class="op-transcript">'+esc(item.transcript)+'</p></details>':"";
- return '<article class="op-card">'+
+ return '<article class="op-card" id="onepage-'+item.id+'">'+
   '<button class="op-thumb" type="button" data-open="'+item.id+'" aria-label="'+esc(item.title)+'を大きく見る">'+
    '<img src="'+lv.img+'" alt="'+esc(item.title)+'（'+esc(lv.v)+'）" loading="lazy"></button>'+
   '<div class="op-body"><div class="op-meta"><span class="op-ver">'+esc(lv.v)+' 最新</span>'+
@@ -830,6 +830,7 @@ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&lb.classList.contains("open"))closeLb();});
 render();
+if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
 })();
 </script>
 <script src="save-buttons.js?v=45500" defer></script>
