@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Wed, 16 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 06:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -822,6 +822,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-06-3.mp3" length="10766285" type="audio/mpeg"/>
       <itunes:duration>11:13</itunes:duration>
       <itunes:episode>72</itunes:episode>
+    </item>
+    <item>
+      <title>特別区の税金は府に吸い上げられる？ — 財政調整で格差を縮める仕組み</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=73</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=73</guid>
+      <pubDate>Tue, 15 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分44秒。昼に聴くのがおすすめです。
+ミューとハルが、特別区の税金の行方を確かめます。税収の差は調整前で最大およそ2.3倍、財政調整でおよそ1.1倍まで縮める制度案が法定協議会で了承されていること、特別区へ配る割合75.1%は2023〜2025年度3年平均の計算であること。交付金は法律上特別区のためのお金で、府に残る分は広域の仕事の財源として説明されていることも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-11.mp3" length="9350323" type="audio/mpeg"/>
+      <itunes:duration>9:44</itunes:duration>
+      <itunes:episode>73</itunes:episode>
+    </item>
+    <item>
+      <title>北区・中央区は東京と紛らわしい？ — 特別区の名前と住所の話</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=74</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=74</guid>
+      <pubDate>Tue, 15 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分47秒。昼に聴くのがおすすめです。
+ミューとハルが、四つの特別区の名前と住所を確かめます。淀川・北・中央・天王寺は中心になる今の区名を使い2020年案の名前を引き継ぐこと、住所は大阪府から書くので東京都の北区・中央区とは区別できること。都道府県名を省略した表記では紛らわしさが残り得ること、郵便番号や個別手続きの細部は未確定であることも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-11-2.mp3" length="9399475" type="audio/mpeg"/>
+      <itunes:duration>9:47</itunes:duration>
+      <itunes:episode>74</itunes:episode>
+    </item>
+    <item>
+      <title>規制緩和やAIで解決できる？ — 技術で解ける問題、制度で解く問題</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=75</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=75</guid>
+      <pubDate>Tue, 15 Dec 2026 11:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：9分16秒。昼に聴くのがおすすめです。
+ミューとハルが、技術で解ける問題と制度で解く問題を分けます。手続きの電子化や待ち時間短縮は技術と運用で改善できる一方、広域の拠点づくりや成長戦略を府と市のどちらが決め誰が責任を負うかは技術では決められないこと。システム移行は初期コスト試算の大きな部分で、共通システム化と重複投資回避が準備期間の課題であることも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-11-3.mp3" length="8908723" type="audio/mpeg"/>
+      <itunes:duration>9:17</itunes:duration>
+      <itunes:episode>75</itunes:episode>
     </item>
   </channel>
 </rss>
