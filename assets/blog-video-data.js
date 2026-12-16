@@ -1189,6 +1189,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kuchou-senkyo-poster.jpg",
    "vtt": "sub-kuchou-senkyo.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-juumin-touhyou-hi.mp4",
+   "title": "住民投票は、いつ行われるのですか？（90秒）",
+   "caption": "住民投票の日程を紹介する動画です。住民投票は2027年4月11日の予定で、2026年12月16日から数えてあと116日であること、大阪市民の投票で決めること、協定書案は2026年11月26日に決定し、可決されれば2031年1月1日に特別区が設置されることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-juumin-touhyou-hi-poster.jpg",
+   "vtt": "sub-juumin-touhyou-hi.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
