@@ -1205,6 +1205,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-8-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-8.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-24ku-chiiki.mp4",
+   "title": "今の24区は、どうなるのですか？（71秒）",
+   "caption": "今の24区の扱いを紹介する動画です。今の24行政区は地域自治区として残り、窓口は今の場所で続くこと、特別区の本庁舎は既存庁舎を活用すること、区長と区議会は選挙で選ぶことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-24ku-chiiki-poster.jpg",
+   "vtt": "sub-video-24ku-chiiki.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
