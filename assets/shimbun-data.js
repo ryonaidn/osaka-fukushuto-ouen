@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 8,
+    date: "2026年12月17日",
+    headline: "区長も区議会も、地域で選ぶ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no8-1.jpg",
+    video: 151,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-8.mp4",
+    videoPoster: "video-shimbun-kaisetsu-8-poster.jpg",
+    note: "全5ページ。一面は「区長も区議会も、地域で選ぶ」と、24区は地域自治区に残ること。「行政区と特別区」「役所が増える？」「あと115日 手順を並べる」「気になる問いに答えます」も収録。区役所の窓口のイメージ図つき。"
+  },
+  {
     no: 5,
     slug: "yukan5",
     label: "夕刊 第5号",
