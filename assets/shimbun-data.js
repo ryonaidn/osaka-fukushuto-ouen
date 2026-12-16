@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 5,
+    slug: "yukan5",
+    label: "夕刊 第5号",
+    date: "2026年12月16日",
+    headline: "司令塔は、一つだ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan5-1.jpg",
+    note: "全5ページ。一面は「司令塔は、一つだ」。消防も水道も都市計画も大阪府へ、暮らしは特別区。「司令塔の仕事」「新しい二重行政？」「あと116日 司令塔を数える」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 7,
     date: "2026年12月16日",
     headline: "消防も水道も 司令塔は一つに",
