@@ -1229,6 +1229,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-9-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-9.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-chikatetsu-kabu.mp4",
+   "title": "地下鉄や市バスは、どうなるのですか？（82秒）",
+   "caption": "地下鉄や市バスの持ち方を紹介する動画です。大阪メトロの株式は今は大阪市が全部持っていること、特別区では4つの区で等分して引き継ぐこと、運行の担い手は今の会社のまま続くこと、運賃は鉄道事業法などの手続きのもとで会社が決めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-chikatetsu-kabu-poster.jpg",
+   "vtt": "sub-video-chikatetsu-kabu.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
