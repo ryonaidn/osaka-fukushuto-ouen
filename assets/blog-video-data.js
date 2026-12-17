@@ -1213,6 +1213,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-24ku-chiiki-poster.jpg",
    "vtt": "sub-video-24ku-chiiki.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gomi-tomaranai.mp4",
+   "title": "ごみ収集は、止まらないのですか？（83秒）",
+   "caption": "ごみ収集の担い手を紹介する動画です。ごみ収集など身近な仕事は特別区が担うこと、消防や水道など広域の仕事は府へ一本化すること、窓口は今の場所で続くこと、運用の細部は準備期間に詰めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-gomi-tomaranai-poster.jpg",
+   "vtt": "sub-video-gomi-tomaranai.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
