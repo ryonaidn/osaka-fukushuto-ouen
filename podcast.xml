@@ -20,7 +20,7 @@
     </image>
     <itunes:category text="Government"/>
     <itunes:explicit>false</itunes:explicit>
-    <lastBuildDate>Thu, 17 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:00:00 +0900</lastBuildDate>
     <item>
       <title>バーチャル大阪都で十分？今うまくいっているからこそ、仕組みで残す</title>
       <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=1</link>
@@ -855,6 +855,39 @@
       <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-11-3.mp3" length="8908723" type="audio/mpeg"/>
       <itunes:duration>9:17</itunes:duration>
       <itunes:episode>75</itunes:episode>
+    </item>
+    <item>
+      <title>今年の漢字は「副」と「拓」 — 壁を切り拓いた一年、ゴールはまだ先</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=76</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=76</guid>
+      <pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：5分21秒。夜に聴くのがおすすめです。
+12月14日、大阪府の吉村洋文知事は「副」、大阪市の横山英幸市長は「拓」（読みは「ひらく」）を今年の漢字に選びました。知事は副首都指定への意気込みと府民の「福」を願う気持ちを、市長は「目標達成はまだだが、課題や壁を切り拓いてきた」という思いを込めたと説明しています。二人の漢字から、この一年に何が切り拓かれ、何がまだ切り拓けていないのかを整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-17.mp3" length="5129549" type="audio/mpeg"/>
+      <itunes:duration>5:20</itunes:duration>
+      <itunes:episode>76</itunes:episode>
+    </item>
+    <item>
+      <title>緊張感のある選挙になる — 反対の候補が立つ意味を考える</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=77</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=77</guid>
+      <pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分54秒。夜に聴くのがおすすめです。
+ミューとハルが、12月14日の横山市長囲み会見を受けて、反対の立場の候補が立つ意味を考えます。市長選で選ぶことと住民投票で決めることは別の判断であること、反対候補が立つことで論点がはっきりし説明責任が問われること。相手を敵のように描かず、論点で比べる姿勢の大切さも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-17-2.mp3" length="10463155" type="audio/mpeg"/>
+      <itunes:duration>10:54</itunes:duration>
+      <itunes:episode>77</itunes:episode>
+    </item>
+    <item>
+      <title>高校はもう府立です — 先に一元化が進んだ分野から学ぶ</title>
+      <link>https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=78</link>
+      <guid isPermaLink="true">https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/podcast-article.html?no=78</guid>
+      <pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
+      <description>出演：ミュー、ハル。長さ：10分41秒。夜に聴くのがおすすめです。
+ミューとハルが、大阪市立高等学校22校と中学校2校が2022年4月に大阪府へ移管され、高校はすでに府立であることを確かめます。校名は基本維持され、土地・建物は原則無償譲渡、起債償還費や運営経費は府が負担すること。小中学校は特別区が担う整理で校区等の細部は未確定であること、移管の成果は断定せず検証が必要であることも整理します。</description>
+      <enclosure url="https://ryonaidn.github.io/osaka-fukushuto-audio/assets/audio/podcast-20261215-17-3.mp3" length="10261555" type="audio/mpeg"/>
+      <itunes:duration>10:41</itunes:duration>
+      <itunes:episode>78</itunes:episode>
     </item>
   </channel>
 </rss>

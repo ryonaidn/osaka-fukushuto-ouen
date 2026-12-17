@@ -3627,7 +3627,7 @@ document.addEventListener('play', function (e) {
   }
   if (window.PODCAST_EPISODES) { render(); return; }
   var s = document.createElement('script');
-  s.src = 'podcast-data.js?v=51500';
+  s.src = 'podcast-data.js?v=51800';
   s.onload = render;
   s.onerror = function () {
     list.innerHTML = '<p>回のデータを読み込めませんでした。時間をおいて、もう一度開いてください。</p>';
