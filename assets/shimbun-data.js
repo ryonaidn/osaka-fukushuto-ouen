@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 9,
+    date: "2026年12月18日",
+    headline: "「副首都」って何をするまち？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no9-1.jpg",
+    video: 154,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-9.mp4",
+    videoPoster: "video-shimbun-kaisetsu-9-poster.jpg",
+    note: "全5ページ。一面は「「副首都」って何をするまち？」と、二つの柱で読むこと。「二つの柱と多極分散」「もう決まった？」「あと114日 手順を並べる」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 6,
     slug: "yukan6",
     label: "夕刊 第6号",
