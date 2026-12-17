@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 6,
+    slug: "yukan6",
+    label: "夕刊 第6号",
+    date: "2026年12月17日",
+    headline: "決めるのは、地域だ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan6-1.jpg",
+    note: "全5ページ。一面は「決めるのは、地域だ」。区長も区議会も地域で選ぶ、窓口は今の場所。「地域で決める」「役所が増える？」「あと115日 地域を数える」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 8,
     date: "2026年12月17日",
     headline: "区長も区議会も、地域で選ぶ",
