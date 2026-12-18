@@ -37,26 +37,64 @@ function hasExistingShare(container){
  if(!container||!container.querySelector)return false;
  return !!container.querySelector('a[href*="intent/tweet"],a[href*="lineit/share"],a[href*="line.me/R/msg"],.share-btn,.share-buttons,.media-share-bar,[data-share-existing]');
 }
-function makeBar(title,url){
+var GURURIN_URL="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/video.html";
+function gururinScope(el,container){
+ if(el&&el.closest){var s=el.closest("#gururin-sensei,#video-gururin-sensei");if(s)return s}
+ if(container&&/gururin-sensei/.test(container.id||""))return container;
+ return null;
+}
+function isGururin(el,container){
+ if(!el)return false;
+ var src=el.currentSrc||el.src||(el.getAttribute&&(el.getAttribute("src")||el.getAttribute("href")))||"";
+ return el.id==="gs-video"||/video-gururin-/.test(src)||!!gururinScope(el,container);
+}
+function gururinTitle(el,container,title){
+ var scope=gururinScope(el,container);
+ if(scope){
+  var sel=scope.querySelector('.gs-item[aria-pressed="true"]');
+  if(sel&&clean(sel.getAttribute("data-title")))return clean(sel.getAttribute("data-title"));
+  var now=scope.querySelector(".gs-now");
+  if(now&&clean(now.textContent))return clean(now.textContent);
+ }
+ return title;
+}
+function makeBar(title,url,el,container){
+ var gururin=isGururin(el,container);
  var text="🏯「"+title+"」転載可・拡散歓迎です！ #大阪副首都構想 #都構想 #大阪";
+ function payload(){
+  if(gururin)return "🏯ぐるりん先生「"+gururinTitle(el,container,title)+"」\n\n※転載可・拡散歓迎です！\n#大阪副首都構想 #都構想 #大阪 "+GURURIN_URL;
+  return text+"\n"+url;
+ }
  var bar=document.createElement("div");bar.className="media-share-bar";bar.setAttribute("data-media-share","1");
  var label=document.createElement("span");label.className="msb-label";label.textContent="拡散：";bar.appendChild(label);
- var x=document.createElement("a");x.textContent="Xで拡散";x.target="_blank";x.rel="noopener";
- x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);
- x.setAttribute("aria-label",title+"をXで拡散");bar.appendChild(x);
- var line=document.createElement("a");line.textContent="LINEで拡散";line.target="_blank";line.rel="noopener";
- line.href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
- line.setAttribute("aria-label",title+"をLINEで拡散");bar.appendChild(line);
- var copy=document.createElement("button");copy.type="button";copy.textContent="リンクをコピー";
- copy.setAttribute("aria-label",title+"のリンクをコピー");
+ var x=document.createElement("a");x.textContent="Xで拡散";x.target="_blank";x.rel="noopener";bar.appendChild(x);
+ var line=document.createElement("a");line.textContent="LINEで拡散";line.target="_blank";line.rel="noopener";bar.appendChild(line);
+ var copy=document.createElement("button");copy.type="button";copy.textContent="リンクをコピー";bar.appendChild(copy);
+ function refresh(){
+  var name=gururin?gururinTitle(el,container,title):title;
+  if(gururin){
+   x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(payload());
+   line.href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(GURURIN_URL)+"&text="+encodeURIComponent(payload().replace(" "+GURURIN_URL,""));
+  }else{
+   x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);
+   line.href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
+  }
+  x.setAttribute("aria-label",name+"をXで拡散");
+  line.setAttribute("aria-label",name+"をLINEで拡散");
+  copy.setAttribute("aria-label",name+"のリンクをコピー");
+ }
+ refresh();
+ if(gururin){
+  var scope=gururinScope(el,container);
+  if(scope)scope.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".gs-item"))setTimeout(refresh,0)});
+ }
  copy.addEventListener("click",function(){
-  var payload=text+"\n"+url;
+  var payloadText=payload();
   function done(){copy.textContent="コピーしました";copy.classList.add("msb-done");setTimeout(function(){copy.textContent="リンクをコピー";copy.classList.remove("msb-done")},2000)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(done).catch(function(){fallback()})}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payloadText).then(done).catch(function(){fallback()})}
   else fallback();
-  function fallback(){var ta=document.createElement("textarea");ta.value=payload;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=payloadText;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
  });
- bar.appendChild(copy);
  return bar;
 }
 function containerFor(el){
@@ -100,7 +138,7 @@ function process(root){
   }
   var title=titleFor(el,container);
   var url=shareUrlFor(el,container);
-  var bar=makeBar(title,url);
+  var bar=makeBar(title,url,el,container);
   var anchor=el.closest("figure")||el;
   // 保存ボタンが直後にある場合はその隣に並べる
   var next=anchor.nextElementSibling;
@@ -122,7 +160,7 @@ function process(root){
   a.dataset.shareDone="1";
   var container=containerFor(a);
   if(hasExistingShare(container)){var r2=container.getBoundingClientRect?container.getBoundingClientRect():{height:0};if(r2.height<1600)return}
-  var bar2=makeBar(titleFor(a,container),shareUrlFor(a,container));
+  var bar2=makeBar(titleFor(a,container),shareUrlFor(a,container),a,container);
   var nx=a.nextElementSibling;
   if(nx&&nx.classList&&nx.classList.contains("save-btn"))nx.insertAdjacentElement("afterend",bar2);
   else a.insertAdjacentElement("afterend",bar2);
