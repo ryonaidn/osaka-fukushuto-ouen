@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 10,
+    date: "2026年12月19日",
+    headline: "税金は、どこへ行く？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no10-1.jpg",
+    video: 157,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-10.mp4",
+    videoPoster: "video-shimbun-kaisetsu-10-poster.jpg",
+    note: "全5ページ。一面は「税金は、どこへ行く？」と、75.1％試算が戻ること。「吸い上げは起きる？」「試算はどこまで？」「あと113日 お財布を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 7,
     slug: "yukan7",
     label: "夕刊 第7号",
