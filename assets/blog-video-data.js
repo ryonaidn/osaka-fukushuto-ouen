@@ -1237,6 +1237,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-chikatetsu-kabu-poster.jpg",
    "vtt": "sub-video-chikatetsu-kabu.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-keiro-pass-2.mp4",
+   "title": "敬老パスは、どうなるのですか？（86秒）",
+   "caption": "敬老パスの行方を紹介する動画です。敬老パスのような住民サービスは特別区が担う身近な仕事であること、消えると決まった事実はないこと、制度の細部は準備期間に詰め、区長と区議会が予算で決めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-keiro-pass-2-poster.jpg",
+   "vtt": "sub-video-keiro-pass-2.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
