@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 7,
+    slug: "yukan7",
+    label: "夕刊 第7号",
+    date: "2026年12月18日",
+    headline: "止まらない大阪へ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan7-1.jpg",
+    note: "全5ページ。一面は「止まらない大阪へ」。非常時の受け皿と第二の成長エンジン、暮らしは特別区。「二つの柱」「もう決まった？」「あと114日 二つの柱を数える」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 9,
     date: "2026年12月18日",
     headline: "「副首都」って何をするまち？",
