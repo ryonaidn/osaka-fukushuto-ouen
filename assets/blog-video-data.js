@@ -1253,6 +1253,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-10-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-10.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-toshokan-koen.mp4",
+   "title": "図書館や公園は、誰が守るのですか？（95秒）",
+   "caption": "図書館や公園のゆくえを紹介する動画です。図書館など地域の施設は身近な特別区が担い今ある施設はそのまま使えること、大きな公園のような広域のものは府が担うこと、貸し借りの細かいルールは準備期間に詰めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-toshokan-koen-poster.jpg",
+   "vtt": "sub-video-toshokan-koen.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
