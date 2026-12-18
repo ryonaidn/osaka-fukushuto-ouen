@@ -41,6 +41,9 @@ var GURURIN_URL="https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/video.ht
 function gururinScope(el,container){
  if(el&&el.closest){var s=el.closest("#gururin-sensei,#video-gururin-sensei");if(s)return s}
  if(container&&/gururin-sensei/.test(container.id||""))return container;
+ if(el&&(el.id==="gs-video"||/video-gururin-/.test(el.currentSrc||el.src||(el.getAttribute&&(el.getAttribute("src")||el.getAttribute("href")))||""))){
+  return (el.ownerDocument&&el.ownerDocument.body)||container||null;
+ }
  return null;
 }
 function isGururin(el,container){
