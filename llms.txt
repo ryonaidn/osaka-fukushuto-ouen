@@ -53,7 +53,7 @@
 - [ブログ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/blog.html): 財政・暮らし・制度の疑問を解説する記事一覧（朗読音声つき）
 - [副首都新聞](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/shimbun.html): 毎日発行の朝刊・夕刊。画像・PDFとも無料で拡散歓迎
 - [動画・音声](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/video.html): 解説動画、ポッドキャスト、ラジオ、音声Q&Aの一覧
-- [ぐるりん先生の動画](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/gururin-sensei.html): 当サイトのマスコット「ぐるりん」が先生になって紹介する映画風ショート動画 全59本（転載可・拡散歓迎）
+- [ぐるりん先生の動画](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/gururin-sensei.html): 当サイトのマスコット「ぐるりん」が先生になって紹介する映画風ショート動画 全64本（転載可・拡散歓迎）
 - [ポッドキャスト](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/video.html#podcast): ミューとハルの掛け合いで制度を解説する音声番組
 - [音声連続再生](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/audio-player.html): ポッドキャストとブログ朗読を続けて聞くプレーヤー
 - [マンガ](https://ryonaidn.github.io/osaka-fukushuto-ouen/assets/manga.html): 4コマ漫画と長編マンガ「まち日記」
