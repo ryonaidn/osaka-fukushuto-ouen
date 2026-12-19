@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 8,
+    slug: "yukan8",
+    label: "夕刊 第7号",
+    date: "2026年12月19日",
+    headline: "税金は、暮らしへ",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-1.jpg",
+    note: "全5ページ。一面は「税金は、暮らしへ」。75.1％が特別区側へ、24.9％は広域の仕事へ。「お財布の分け方」「吸い上げは起きる？」「あと113日 お財布を数える」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 10,
     date: "2026年12月19日",
     headline: "税金は、どこへ行く？",
