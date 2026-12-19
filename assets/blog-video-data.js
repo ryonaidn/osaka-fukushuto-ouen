@@ -1261,6 +1261,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-toshokan-koen-poster.jpg",
    "vtt": "sub-video-toshokan-koen.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-hoikusho-kosodate.mp4",
+   "title": "保育所や子育て支援は、誰が担うのですか？（98秒）",
+   "caption": "保育所や子育て支援の担い手を紹介する動画です。保育や子育て、福祉は身近な特別区が担い、保育所の入所手続きなど窓口は今の場所で続けられ、支援の中身は区長と区議会が予算で決めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-hoikusho-kosodate-poster.jpg",
+   "vtt": "sub-video-hoikusho-kosodate.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
