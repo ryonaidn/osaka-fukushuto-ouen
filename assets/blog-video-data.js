@@ -1277,6 +1277,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-11-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-11.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shochugakko-kyoiku.mp4",
+   "title": "小中学校は、誰が担うのですか？（96秒）",
+   "caption": "小中学校の担い手を紹介する動画です。小中学校は住民に近い教育として特別区が受け持ち、学校がなくなるわけではなく通う学校も変わらず、変わるのは設置と運営の主体が大阪市から特別区へ移ること、高校は2022年に大阪府へ移管済みであることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shochugakko-kyoiku-poster.jpg",
+   "vtt": "sub-video-shochugakko-kyoiku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
