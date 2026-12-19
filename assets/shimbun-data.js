@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 11,
+    date: "2026年12月20日",
+    headline: "「大阪都」には、変わらない",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no11-1.jpg",
+    video: 160,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-11.mp4",
+    videoPoster: "video-shimbun-kaisetsu-11-poster.jpg",
+    note: "全5ページ。一面は「「大阪都」には、変わらない」と、住所に今の区名が残ること。「住所の書き方」「東京と、同じ？」「あと112日 名前を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 8,
     slug: "yukan8",
     label: "夕刊 第7号",
