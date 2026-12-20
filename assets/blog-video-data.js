@@ -1293,6 +1293,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-koreisha-shien-poster.jpg",
    "vtt": "sub-video-koreisha-shien.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-12.mp4",
+   "title": "副首都新聞 第12号 新聞解説 ― 3度目の住民投票、何が変わった？（104秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第12号（2026年12月21日 朝刊・全5ページ）の紙面を見せながら、一面「3度目の住民投票、何が変わった？」から変わったことの特集、3度目の疑問に答える検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-12-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-12.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

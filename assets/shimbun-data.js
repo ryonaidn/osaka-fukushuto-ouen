@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 12,
+    date: "2026年12月21日",
+    headline: "3度目の住民投票、何が変わった？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no12-1.jpg",
+    video: 163,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-12.mp4",
+    videoPoster: "video-shimbun-kaisetsu-12-poster.jpg",
+    note: "全5ページ。一面は「3度目の住民投票、何が変わった？」。副首都法の成立と投票率に下限はないこと。「変わったこと」「疑問に答える」「あと111日 票を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 9,
     slug: "yukan9",
     label: "夕刊 第9号",
@@ -39,7 +52,7 @@ window.SHIMBUN_DATA = [
   {
     no: 8,
     slug: "yukan8",
-    label: "夕刊 第7号",
+    label: "夕刊 第8号",
     date: "2026年12月19日",
     headline: "税金は、暮らしへ",
     pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan8-5.jpg"],
