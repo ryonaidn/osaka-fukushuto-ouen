@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 9,
+    slug: "yukan9",
+    label: "夕刊 第9号",
+    date: "2026年12月20日",
+    headline: "待つだけでは、進まない",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan9-1.jpg",
+    note: "全5ページ。一面は「待つだけでは、進まない」。国民民主大阪の反対表明を受けて、決まっている協定書案で進める。「特別市と、特別区」「反対の理由を点検」「あと112日 進み方を数える」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 11,
     date: "2026年12月20日",
     headline: "「大阪都」には、変わらない",
