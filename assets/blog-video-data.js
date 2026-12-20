@@ -1301,6 +1301,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-12-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-12.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-hokensho-soudan.mp4",
+   "title": "保健所や児童相談所は、誰が担うのですか？（76秒）",
+   "caption": "保健所や児童相談所の担い手を紹介する動画です。保健所や児童相談所など住民に身近なサービスは特別区が担い、今は大阪市に1か所の保健所体制が4つの特別区それぞれに置かれる設計であること、児童相談所も特別区が担う身近な事務で法律上も特別区は設置できることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-hokensho-soudan-poster.jpg",
+   "vtt": "sub-video-hokensho-soudan.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
