@@ -1285,6 +1285,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shochugakko-kyoiku-poster.jpg",
    "vtt": "sub-video-shochugakko-kyoiku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-koreisha-shien.mp4",
+   "title": "高齢者支援は、誰が担うのですか？（78秒）",
+   "caption": "高齢者支援の担い手を紹介する動画です。高齢者向けの支援は住民に身近なサービスとして特別区が担い、制度が変わることで自動的に廃止や見直しが決まるものではなく、続けるか見直すかは選挙で選ばれた区長と区議会が決め、財源は財政調整で特別区に必要なお金が配られる設計であることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-koreisha-shien-poster.jpg",
+   "vtt": "sub-video-koreisha-shien.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
