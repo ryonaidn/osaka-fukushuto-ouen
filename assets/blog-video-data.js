@@ -1309,6 +1309,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-hokensho-soudan-poster.jpg",
    "vtt": "sub-video-hokensho-soudan.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shiei-jutaku-2.mp4",
+   "title": "市営住宅は、誰が担うのですか？（68秒）",
+   "caption": "市営住宅の担い手を紹介する動画です。市営住宅は所在する特別区が引き継ぎ、名前は特別区営住宅に変わりますが住んでいる家はそのままで、家賃は公営住宅法に基づき入居者の収入などに応じて決まる仕組みで一律に上がるものではないこと、減免の具体的な扱いは引き継いだ各特別区が条例や規則で定めることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shiei-jutaku-2-poster.jpg",
+   "vtt": "sub-video-shiei-jutaku-2.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
