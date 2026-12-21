@@ -1325,6 +1325,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-13-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-13.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-doro-kanri.mp4",
+   "title": "道路は、誰が守るのですか？（90秒）",
+   "caption": "道路の管理の分担を紹介する動画です。今の大阪市は政令市の特例で市内の道路をまとめて管理していますが、特別区では本来の区分に戻り、国道・府道は大阪府が、身近な市道は特別区が担うこと、道路ごとの分担や窓口の案内の細部は設置までの準備期間に具体化することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-doro-kanri-poster.jpg",
+   "vtt": "sub-video-doro-kanri.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
