@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 13,
+    date: "2026年12月22日",
+    headline: "「成長の果実」は、どう暮らしに返る？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no13-1.jpg",
+    video: 166,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-13.mp4",
+    videoPoster: "video-shimbun-kaisetsu-13-poster.jpg",
+    note: "全5ページ。一面は「「成長の果実」は、どう暮らしに返る？」。協定書案に住民還元を明記したこと。「広域で稼ぎ、身近で使う」「前提を並べる」「あと110日 還元を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 10,
     slug: "yukan10",
     label: "夕刊 第10号",

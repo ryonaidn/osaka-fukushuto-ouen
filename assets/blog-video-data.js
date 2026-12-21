@@ -1317,6 +1317,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shiei-jutaku-2-poster.jpg",
    "vtt": "sub-video-shiei-jutaku-2.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-13.mp4",
+   "title": "副首都新聞 第13号 新聞解説 ― 「成長の果実」は、どう暮らしに返る？（100秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第13号（2026年12月22日 朝刊・全5ページ）の紙面を見せながら、一面「「成長の果実」は、どう暮らしに返る？」から広域で稼ぎ身近で使う特集、試算の前提を並べる検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-13-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-13.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
