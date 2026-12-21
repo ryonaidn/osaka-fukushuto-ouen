@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 10,
+    slug: "yukan10",
+    label: "夕刊 第10号",
+    date: "2026年12月21日",
+    headline: "暮らしは、近くなる",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan10-1.jpg",
+    note: "全5ページ。一面は「暮らしは、近くなる」。保健所は4つの特別区それぞれに、市営住宅は特別区営住宅として続く。「保健所と、市営住宅」「暮らしの心配に答える」「あと111日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 12,
     date: "2026年12月21日",
     headline: "3度目の住民投票、何が変わった？",
