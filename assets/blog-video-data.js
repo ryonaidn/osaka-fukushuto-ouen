@@ -1349,6 +1349,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-14-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-14.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-suidou-gesui.mp4",
+   "title": "水道と下水は、誰が担うのですか？（95秒）",
+   "caption": "水道と下水の分担を紹介する動画です。上下水道のように広域で担う方が効率的な仕事は大阪府がまとめて担い、福祉や子育て、保健所や窓口など身近な仕事は特別区が担うこと、料金や窓口の案内など細部は設置までの準備期間に具体化することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-suidou-gesui-poster.jpg",
+   "vtt": "sub-video-suidou-gesui.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
