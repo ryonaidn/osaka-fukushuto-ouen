@@ -1333,6 +1333,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-doro-kanri-poster.jpg",
    "vtt": "sub-video-doro-kanri.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kawa-sonae.mp4",
+   "title": "川と備えは、誰が担うのですか？（96秒）",
+   "caption": "川と備えの分担を紹介する動画です。大きな川である一級河川や二級河川は国や大阪府が担い、暮らしに近い小さな川や避難所の備えなど身近な防災は特別区が担うこと、川ごとの分担や窓口の案内の細部は設置までの準備期間に具体化することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kawa-sonae-poster.jpg",
+   "vtt": "sub-video-kawa-sonae.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
