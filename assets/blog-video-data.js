@@ -1341,6 +1341,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kawa-sonae-poster.jpg",
    "vtt": "sub-video-kawa-sonae.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-14.mp4",
+   "title": "副首都新聞 第14号 新聞解説 ― 4つの特別区と24の窓口、線引きの中身を見る（98秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第14号（2026年12月23日 朝刊・全5ページ）の紙面を見せながら、一面「4つの特別区と24の窓口、線引きの中身を見る」から4区の違いの特集、窓口の心配に答える検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-14-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-14.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

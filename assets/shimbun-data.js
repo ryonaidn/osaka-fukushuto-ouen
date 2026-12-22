@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 14,
+    date: "2026年12月23日",
+    headline: "4つの特別区と24の窓口、線引きの中身を見る",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no14-1.jpg",
+    video: 169,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-14.mp4",
+    videoPoster: "video-shimbun-kaisetsu-14-poster.jpg",
+    note: "全5ページ。一面は「4つの特別区と24の窓口、線引きの中身を見る」。24区は地域自治区として残り窓口は今の場所。「4区はどう違う」「心配に答える」「あと109日 線引きを数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 11,
     slug: "yukan11",
     label: "夕刊 第11号",
