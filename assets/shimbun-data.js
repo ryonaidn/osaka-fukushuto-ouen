@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 12,
+    slug: "yukan12",
+    label: "夕刊 第12号",
+    date: "2026年12月23日",
+    headline: "学びと相談は、身近に",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan12-1.jpg",
+    note: "全5ページ。一面は「学びと相談は、身近に」。図書館は特別区が引き継ぎ、児童相談所も特別区が担う。「図書館と、児童相談所」「学びの心配に答える」「あと109日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 14,
     date: "2026年12月23日",
     headline: "4つの特別区と24の窓口、線引きの中身を見る",
