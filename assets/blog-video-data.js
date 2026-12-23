@@ -1373,6 +1373,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-15-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-15.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-toshi-keikaku-2.mp4",
+   "title": "都市計画は、誰が担うのですか？（93秒）",
+   "caption": "都市計画の分担を紹介する動画です。成長戦略・インフラ・都市計画といった広域の仕事は大阪府に一本化し、福祉や子育て、窓口など身近な仕事は特別区が担うこと、似た仕事を府と市が重ねる二重行政をなくすための分担であることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-toshi-keikaku-2-poster.jpg",
+   "vtt": "sub-video-toshi-keikaku-2.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
