@@ -1357,6 +1357,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-suidou-gesui-poster.jpg",
    "vtt": "sub-video-suidou-gesui.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shobo-kyukyu.mp4",
+   "title": "消防と救急は、誰が担うのですか？（94秒）",
+   "caption": "消防と救急の分担を紹介する動画です。消防のような広域の事務は大阪府がまとめて担う設計で、協定書案には大阪消防庁（仮称）の整備を国に提起することも書かれていること、福祉や子育て、保健所や窓口など身近な仕事は特別区が担うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shobo-kyukyu-poster.jpg",
+   "vtt": "sub-video-shobo-kyukyu.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
