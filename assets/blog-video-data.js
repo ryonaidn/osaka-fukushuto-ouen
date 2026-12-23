@@ -1365,6 +1365,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shobo-kyukyu-poster.jpg",
    "vtt": "sub-video-shobo-kyukyu.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-15.mp4",
+   "title": "副首都新聞 第15号 新聞解説 ― 財産12.6兆円、借金2.7兆円。行き先は表で決まっている（102秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第15号（2026年12月24日 朝刊・全5ページ）の紙面を見せながら、一面「財産12.6兆円、借金2.7兆円。行き先は表で決まっている」からお金の仕分け表の特集、借金だけ残るかを見る検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-15-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-15.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 15,
+    date: "2026年12月24日",
+    headline: "財産12.6兆円、借金2.7兆円。行き先は表で決まっている",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no15-1.jpg",
+    video: 172,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-15.mp4",
+    videoPoster: "video-shimbun-kaisetsu-15-poster.jpg",
+    note: "全5ページ。一面は「財産12.6兆円、借金2.7兆円。行き先は表で決まっている」。財産の約7割は特別区側へ残り、市債は府が一括承継。「お金の仕分け表」「借金だけ残る？」「あと108日 仕分けを数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 12,
     slug: "yukan12",
     label: "夕刊 第12号",
