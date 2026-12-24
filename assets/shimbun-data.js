@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 16,
+    date: "2026年12月25日",
+    headline: "もしもの時、どこが動く？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no16-1.jpg",
+    video: 175,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-16.mp4",
+    videoPoster: "video-shimbun-kaisetsu-16-poster.jpg",
+    note: "全5ページ。一面は「もしもの時、どこが動く？」。対策本部は24区単位の方針で、保健所は4特別区ごとへ。「もしもの備え」「大阪も止まる？」「あと107日 備えを数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 12,
     slug: "yukan13",
     label: "夕刊 第13号",
