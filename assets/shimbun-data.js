@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 12,
+    slug: "yukan13",
+    label: "夕刊 第13号",
+    date: "2026年12月24日",
+    headline: "決めるのは、身近な議会",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan13-1.jpg",
+    note: "全5ページ。一面は「決めるのは、身近な議会」。区議会は合計70人、地域自治区は24区。「区議会と、地域自治区」「決める人の心配に答える」「あと108日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 15,
     date: "2026年12月24日",
     headline: "財産12.6兆円、借金2.7兆円。行き先は表で決まっている",
