@@ -1381,6 +1381,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-toshi-keikaku-2-poster.jpg",
    "vtt": "sub-video-toshi-keikaku-2.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-minato-mamoru.mp4",
+   "title": "港は、誰が守るのですか？（88秒）",
+   "caption": "港の分担を紹介する動画です。大阪港湾局は今も大阪府と大阪市が共同で置いていること、成長戦略・インフラ・都市計画といった広域の仕事は大阪府に一本化し、福祉や子育て、窓口など身近な仕事は特別区が担うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-minato-mamoru-poster.jpg",
+   "vtt": "sub-video-minato-mamoru.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
