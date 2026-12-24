@@ -1397,6 +1397,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-16-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-16.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kurashi-shien.mp4",
+   "title": "暮らしの支援は、消えるのですか？（90秒）",
+   "caption": "暮らしの支援の分担を紹介する動画です。子育てや福祉など暮らしの支援は消えると決まったものではなく、福祉・子育て・窓口など身近な仕事は特別区が担い、区長と区議会が予算で決めること、成長戦略・インフラ・都市計画といった広域の仕事は大阪府に一本化することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kurashi-shien-poster.jpg",
+   "vtt": "sub-video-kurashi-shien.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
