@@ -1405,6 +1405,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kurashi-shien-poster.jpg",
    "vtt": "sub-video-kurashi-shien.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shokuin-doko.mp4",
+   "title": "職員は、どこへ行くのですか？（98秒）",
+   "caption": "職員の行き先を紹介する動画です。職員は業務に沿って特別区や大阪府へ移り、4つの特別区あわせて約12,800人の配置が協定書案に示され、窓口は地域自治区として今の場所に残り、給与は再編だけで切り下げる仕組みではないことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shokuin-doko-poster.jpg",
+   "vtt": "sub-video-shokuin-doko.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
