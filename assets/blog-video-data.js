@@ -1421,6 +1421,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-17-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-17.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-ichiba-dare.mp4",
+   "title": "中央卸売市場は、誰が担うのですか？（95秒）",
+   "caption": "中央卸売市場の担い手を紹介する動画です。中央卸売市場は水道・下水道・港湾と並ぶ事業会計の財産として大阪府がまとめて引き継ぎ、市場がなくなる話ではなく食の流れはそのまま続き、福祉や子育て、窓口など身近な仕事は特別区が担うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-ichiba-dare-poster.jpg",
+   "vtt": "sub-video-ichiba-dare.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
