@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 14,
+    slug: "yukan14",
+    label: "夕刊 第14号",
+    date: "2026年12月25日",
+    headline: "人は仕事と一緒に移る",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan14-1.jpg",
+    note: "全5ページ。一面は「人は仕事と一緒に移る」。中央卸売市場は府で一つの台所に、窓口は24か所そのまま。「台所と、働く人」「暮らしの心配に答える」「あと107日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 16,
     date: "2026年12月25日",
     headline: "もしもの時、どこが動く？",
