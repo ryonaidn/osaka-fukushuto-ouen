@@ -1413,6 +1413,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shokuin-doko-poster.jpg",
    "vtt": "sub-video-shokuin-doko.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-17.mp4",
+   "title": "副首都新聞 第17号 新聞解説 ― 暮らしの支援は、消えない（94秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第17号（2026年12月26日 朝刊・全5ページ）の紙面を見せながら、一面「暮らしの支援は、消えない」から支援の置き場所の特集、区で差が出るかを見る検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-17-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-17.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

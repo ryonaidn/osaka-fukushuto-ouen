@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 17,
+    date: "2026年12月26日",
+    headline: "暮らしの支援は、消えない",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no17-1.jpg",
+    video: 178,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-17.mp4",
+    videoPoster: "video-shimbun-kaisetsu-17-poster.jpg",
+    note: "全5ページ。一面は「暮らしの支援は、消えない」。子育て・福祉・敬老パスは身近な特別区が担い、窓口は24か所そのまま。「支援の置き場所」「区で差が出る？」「あと106日 支援を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 14,
     slug: "yukan14",
     label: "夕刊 第14号",
