@@ -1429,6 +1429,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-ichiba-dare-poster.jpg",
    "vtt": "sub-video-ichiba-dare.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shiminzei-doko.mp4",
+   "title": "市民税は、どこへ払うのですか？（93秒）",
+   "caption": "市民税の納める相手を紹介する動画です。個人市民税は特別区の税として住む特別区へ納め、法人市民税や固定資産税は大阪府の税となり、その収入の約75％（2023〜2025年度平均の試算75.1％）は財政調整交付金として各特別区へ配られ、子育てや福祉、ごみ収集など身近なサービスの財源になることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shiminzei-doko-poster.jpg",
+   "vtt": "sub-video-shiminzei-doko.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
