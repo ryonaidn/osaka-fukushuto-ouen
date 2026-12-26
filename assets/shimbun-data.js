@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 15,
+    slug: "yukan15",
+    label: "夕刊 第15号",
+    date: "2026年12月26日",
+    headline: "海の玄関は、一つになる",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan15-1.jpg",
+    note: "全5ページ。一面は「海の玄関は、一つになる」。港湾は府で一つの玄関に、道は広さで分担する。「港と、道の行き先」「暮らしの心配に答える」「あと106日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 17,
     date: "2026年12月26日",
     headline: "暮らしの支援は、消えない",
