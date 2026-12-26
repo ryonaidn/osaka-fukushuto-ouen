@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 18,
+    date: "2026年12月27日",
+    headline: "「今のままの連携」と、何が違う？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no18-1.jpg",
+    video: 181,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-18.mp4",
+    videoPoster: "video-shimbun-kaisetsu-18-poster.jpg",
+    note: "全5ページ。一面は「「今のままの連携」と、何が違う？」。今の連携の成果を認め、連携協約と特別区の強さを比べる。「3つの体制を比べる」「早い・安い・うまい？」「あと105日 比べ方を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 15,
     slug: "yukan15",
     label: "夕刊 第15号",
