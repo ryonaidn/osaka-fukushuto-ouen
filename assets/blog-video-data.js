@@ -1445,6 +1445,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-18-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-18.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-hokenryo-barabara.mp4",
+   "title": "保険料は、区でバラバラになるのですか？（87秒）",
+   "caption": "保険料の仕組みを紹介する動画です。介護保険は4つの特別区が共同で広域連合を作って実施し、区ごとの保険料のばらつきを生じさせない設計であること、国民健康保険は財政運営を大阪府、保険料の賦課・徴収の実務を特別区が担う分担で、具体的な金額は今後の運営の中で決まることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-hokenryo-barabara-poster.jpg",
+   "vtt": "sub-video-hokenryo-barabara.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
