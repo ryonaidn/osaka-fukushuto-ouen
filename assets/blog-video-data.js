@@ -1469,6 +1469,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-19-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-19.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-koen-tokubetsuku.mp4",
+   "title": "公園は、誰が担うのですか？（72秒）",
+   "caption": "公園の分担を紹介する動画です。公園や図書館など地域の施設は身近な特別区が担うこと、今ある施設はそのまま使えることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-koen-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-koen-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
