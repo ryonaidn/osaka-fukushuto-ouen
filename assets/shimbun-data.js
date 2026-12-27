@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 19,
+    date: "2026年12月28日",
+    headline: "選挙と住民投票、どう違う？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no19-1.jpg",
+    video: 184,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-19.mp4",
+    videoPoster: "video-shimbun-kaisetsu-19-poster.jpg",
+    note: "全5ページ。一面は「選挙と住民投票、どう違う？」。人を選ぶ一票と制度を決める一票の違いを比べる。「人を選ぶ選挙・制度を決める投票」「同日実施の論点」「あと104日 選ぶと決めるを数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 16,
     slug: "yukan16",
     label: "夕刊 第16号",

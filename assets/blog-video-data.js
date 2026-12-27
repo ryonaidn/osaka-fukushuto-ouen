@@ -1461,6 +1461,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-gomi-shushu-2-poster.jpg",
    "vtt": "sub-video-gomi-shushu-2.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-19.mp4",
+   "title": "副首都新聞 第19号 新聞解説 ― 選挙と住民投票、どう違う？（101秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第19号（2026年12月28日 朝刊・全5ページ）の紙面を見せながら、一面「選挙と住民投票、どう違う？」から人を選ぶ選挙と制度を決める投票の特集、同日実施の論点を見る検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-19-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-19.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
