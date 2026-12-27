@@ -1453,6 +1453,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-hokenryo-barabara-poster.jpg",
    "vtt": "sub-video-hokenryo-barabara.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-gomi-shushu-2.mp4",
+   "title": "ごみ収集は、誰が担うのですか？（78秒）",
+   "caption": "ごみ収集の分担を紹介する動画です。ごみ収集は毎日の暮らしに近い身近なサービスとして身近な特別区が続けること、協定書案に民営化の定めはないことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-gomi-shushu-2-poster.jpg",
+   "vtt": "sub-video-gomi-shushu-2.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
