@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 20,
+    date: "2026年12月29日",
+    headline: "副首都法って、誰のための法律？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no20-1.jpg",
+    video: 187,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-20.mp4",
+    videoPoster: "video-shimbun-kaisetsu-20-poster.jpg",
+    note: "全5ページ。一面は「副首都法って、誰のための法律？」。国全体の継続と大阪の備えを比べる。「決まったこと・まだのこと」「大阪だけの法律？」「あと103日 法律の段取りを数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 17,
     slug: "yukan17",
     label: "夕刊 第17号",
