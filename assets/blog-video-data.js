@@ -1477,6 +1477,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-koen-tokubetsuku-poster.jpg",
    "vtt": "sub-video-koen-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-hoikusho-tokubetsuku.mp4",
+   "title": "保育所は、誰が担うのですか？（76秒）",
+   "caption": "保育所の分担を紹介する動画です。保育所など子育ては身近な特別区が担うこと、入所の手続きの窓口は今の場所で今まで通りであることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-hoikusho-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-hoikusho-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
