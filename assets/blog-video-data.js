@@ -1493,6 +1493,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-20-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-20.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-kyushoku-tokubetsuku.mp4",
+   "title": "給食は、誰が担うのですか？（76秒）",
+   "caption": "給食の分担を紹介する動画です。給食費の無償化は特別区への引き継ぎの対象として扱われること、最終的には各特別区の議会と予算で決まることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-kyushoku-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-kyushoku-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
