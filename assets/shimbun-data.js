@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 17,
+    slug: "yukan17",
+    label: "夕刊 第17号",
+    date: "2026年12月28日",
+    headline: "下水も川も、行き先あり",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan17-1.jpg",
+    note: "全5ページ。一面は「下水も川も、行き先あり」。下水道は府で一つの流れにし、川は大きさで分担する。「下水と、川の行き先」「暮らしの心配に答える」「あと104日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 19,
     date: "2026年12月28日",
     headline: "選挙と住民投票、どう違う？",
