@@ -1517,6 +1517,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-21-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-21.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-jido-sodan-tokubetsuku.mp4",
+   "title": "児童相談所は、誰が担うのですか？（73秒）",
+   "caption": "児童相談所の担い手を紹介する動画です。児童相談所は住民に身近な事務として特別区が担う設計であること、相談先が遠くなるのではなく身近な単位に分かれることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-jido-sodan-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-jido-sodan-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
