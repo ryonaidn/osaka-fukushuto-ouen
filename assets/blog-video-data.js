@@ -1501,6 +1501,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-kyushoku-tokubetsuku-poster.jpg",
    "vtt": "sub-video-kyushoku-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-koko-furitsu-tokubetsuku.mp4",
+   "title": "高校は、誰が担うのですか？（71秒）",
+   "caption": "高校の担い手を紹介する動画です。大阪市立高校21校は2022年4月に全校大阪府へ移管され今は府立高校であること、今回新たに変わるのは小中学校の設置と運営が大阪市から特別区へ移る点であることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-koko-furitsu-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-koko-furitsu-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
