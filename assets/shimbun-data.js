@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 18,
+    slug: "yukan18",
+    label: "夕刊 第18号",
+    date: "2026年12月29日",
+    headline: "子育ては近く、学びは大きく",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan18-1.jpg",
+    note: "全5ページ。一面は「子育ては近く、学びは大きく」。保育所は特別区が引き継ぎ、大阪公立大学は府と市が作った大学。「保育と、大学の行き先」「暮らしの心配に答える」「あと103日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 20,
     date: "2026年12月29日",
     headline: "副首都法って、誰のための法律？",
