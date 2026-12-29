@@ -1509,6 +1509,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-koko-furitsu-tokubetsuku-poster.jpg",
    "vtt": "sub-video-koko-furitsu-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-21.mp4",
+   "title": "副首都新聞 第21号 新聞解説 ― 堺市や他市町村、影響はある？（93秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第21号（2026年12月30日 朝刊・全5ページ）の紙面を見せながら、一面「堺市や他市町村、影響はある？」から誰が決めどこが変わるかの特集、税金が他市へ回るかを見る検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-21-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-21.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

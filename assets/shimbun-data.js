@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 21,
+    date: "2026年12月30日",
+    headline: "堺市や他市町村、影響はある？",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no21-1.jpg",
+    video: 190,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-21.mp4",
+    videoPoster: "video-shimbun-kaisetsu-21-poster.jpg",
+    note: "全5ページ。一面は「堺市や他市町村、影響はある？」。特別区は大阪市だけ、副首都指定は大阪府全体。「誰が決め、どこが変わる」「税金は他市へ？」「あと102日 境界線を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 18,
     slug: "yukan18",
     label: "夕刊 第18号",
