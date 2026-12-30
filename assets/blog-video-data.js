@@ -1525,6 +1525,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-jido-sodan-tokubetsuku-poster.jpg",
    "vtt": "sub-video-jido-sodan-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-doubutsuen-tokubetsuku.mp4",
+   "title": "動物園は、誰が担うのですか？（75秒）",
+   "caption": "動物園の担い手を紹介する動画です。天王寺動物園は2021年4月に地方独立行政法人へ移管され今の法人が運営を続けること、大阪市立美術館も博物館機構が運営すること、法人の資産は財産分けの対象外であることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-doubutsuen-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-doubutsuen-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
