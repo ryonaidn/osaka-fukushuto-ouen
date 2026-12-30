@@ -1533,6 +1533,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-doubutsuen-tokubetsuku-poster.jpg",
    "vtt": "sub-video-doubutsuen-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-22.mp4",
+   "title": "副首都新聞 第22号 新聞解説 ― 2026年に決まったこと、2027年に決めること（96秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第22号（2026年12月31日 朝刊・全5ページ）の紙面を見せながら、一面「2026年に決まったこと、2027年に決めること」から2026年をふりかえる特集、まだ決まっていないことの検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-22-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-22.vtt",
+   "vertical": false
   }
  ],
  "shorts": [

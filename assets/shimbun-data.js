@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 22,
+    date: "2026年12月31日",
+    headline: "2026年に決まったこと、2027年に決めること",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no22-1.jpg",
+    video: 193,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-22.mp4",
+    videoPoster: "video-shimbun-kaisetsu-22-poster.jpg",
+    note: "全5ページ。一面は「2026年に決まったこと、2027年に決めること」。協定書案と副首都法は決まった、決めるのは2027年。「2026年の大阪をふりかえる」「まだ決まっていないこと」「あと101日 2027年を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 19,
     slug: "yukan19",
     label: "夕刊 第19号",
