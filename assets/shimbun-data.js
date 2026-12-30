@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 19,
+    slug: "yukan19",
+    label: "夕刊 第19号",
+    date: "2026年12月30日",
+    headline: "高校も地下鉄も、もう形がある",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan19-1.jpg",
+    note: "全5ページ。一面は「高校も地下鉄も、もう形がある」。高校は府立に一本化済み、地下鉄は大阪メトロが走り続ける。「高校と地下鉄の行き先」「暮らしの心配に答える」「あと102日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 21,
     date: "2026年12月30日",
     headline: "堺市や他市町村、影響はある？",
