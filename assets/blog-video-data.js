@@ -1541,6 +1541,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-22-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-22.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-pool-tokubetsuku.mp4",
+   "title": "市民プールは、減るのですか？（69秒）",
+   "caption": "市民プールの統廃合を紹介する動画です。24箇所から9箇所になる具体的な統廃合計画が決まった事実はないこと、この数字は財政試算の歳出削減額をめぐる議論から出たものであること、施設の判断は設置後の各特別区が行うことを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-pool-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-pool-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
