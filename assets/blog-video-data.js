@@ -1549,6 +1549,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-pool-tokubetsuku-poster.jpg",
    "vtt": "sub-video-pool-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-hokensho-tokubetsuku.mp4",
+   "title": "保健所は、誰が担うのですか？（69秒）",
+   "caption": "保健所の担い手を紹介する動画です。保健所は各特別区に置かれる設計であること、今の大阪市は市に1か所の保健所体制であること、特別区になれば4つの特別区それぞれに保健所が置かれ住民に近い場所で感染症対策や健康相談に対応することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-hokensho-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-hokensho-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
