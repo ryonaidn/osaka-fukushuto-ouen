@@ -12,6 +12,19 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 23,
+    date: "2027年1月1日",
+    headline: "2027年、あと100日。大阪の一票までカウントダウン",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/no23-1.jpg",
+    video: 196,
+    videoSrc: "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-23.mp4",
+    videoPoster: "video-shimbun-kaisetsu-23-poster.jpg",
+    note: "全5ページ。一面は「2027年、あと100日。大阪の一票までカウントダウン」。住民投票は2027年4月11日（予定）、あと100日。「100日で何が起きる」「一票で決まること」「あと100日 100日を数える」「気になる問いに答えます」も収録。大阪のまち並みのイメージ図つき。"
+  },
+  {
     no: 20,
     slug: "yukan20",
     label: "夕刊 第20号",

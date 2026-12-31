@@ -1557,6 +1557,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-hokensho-tokubetsuku-poster.jpg",
    "vtt": "sub-video-hokensho-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shimbun-kaisetsu-23.mp4",
+   "title": "副首都新聞 第23号 新聞解説 ― 2027年、あと100日。大阪の一票までカウントダウン（98秒）",
+   "caption": "テレビの新聞解説のように、副首都新聞 第23号（2027年1月1日 朝刊・全5ページ）の紙面を見せながら、一面「2027年、あと100日。大阪の一票までカウントダウン」から100日で何が起きる特集、一票で決まることの検証、数字と段取り、2〜5面までを順に解説します。紙面の画像とPDFは新聞タブで無料配布しています。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shimbun-kaisetsu-23-poster.jpg",
+   "vtt": "sub-shimbun-kaisetsu-23.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
