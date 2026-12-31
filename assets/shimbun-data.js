@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 20,
+    slug: "yukan20",
+    label: "夕刊 第20号",
+    date: "2026年12月31日",
+    headline: "大みそか、来年は決める年",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan20-1.jpg",
+    note: "全5ページ。一面は「大みそか、来年は決める年」。天王寺動物園など身近な施設は特別区へ、ごみ処理など広域の仕事は組合と府で支える。「動物園と、ごみ処理の行き先」「暮らしの心配に答える」「あと101日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 22,
     date: "2026年12月31日",
     headline: "2026年に決まったこと、2027年に決めること",
