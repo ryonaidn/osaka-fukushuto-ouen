@@ -1565,6 +1565,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-shimbun-kaisetsu-23-poster.jpg",
    "vtt": "sub-shimbun-kaisetsu-23.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-bijutsukan-tokubetsuku.mp4",
+   "title": "美術館は、誰が担うのですか？（76秒）",
+   "caption": "美術館の担い手を紹介する動画です。大阪市立美術館は地方独立行政法人大阪市博物館機構が運営し市の直営財産ではないこと、法人の資産は財産分けの対象外であること、特別区が設置されても運営は今の法人がそのまま続けることを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-bijutsukan-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-bijutsukan-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
