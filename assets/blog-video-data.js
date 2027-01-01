@@ -1573,6 +1573,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-bijutsukan-tokubetsuku-poster.jpg",
    "vtt": "sub-video-bijutsukan-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-stadium-tokubetsuku.mp4",
+   "title": "スタジアムは、誰が担うのですか？（72秒）",
+   "caption": "スタジアムの担い手を紹介する動画です。長居スタジアムのような大阪市の施設は原則として施設が所在する特別区が承継すること、行き先は協定書案別表の財産目録で施設ごとに定められていること、利用が広い施設は関係する特別区で協議して共同利用を調整することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-stadium-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-stadium-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
