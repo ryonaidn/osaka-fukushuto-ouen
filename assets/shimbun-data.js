@@ -12,6 +12,18 @@
    pages/img/pdf/thumb は別サイトの絶対URL。videoPoster は assets/ 相対。 */
 window.SHIMBUN_DATA = [
   {
+    no: 21,
+    slug: "yukan21",
+    label: "夕刊 第21号",
+    date: "2027年1月1日",
+    headline: "大阪城も、なにわ筋線も",
+    pages: ["https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-1.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-2.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-3.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-4.jpg", "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-5.jpg"],
+    img: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-1.jpg",
+    pdf: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21.pdf",
+    thumb: "https://ryonaidn.github.io/fukusyuto-shimbun/issues/yukan21-1.jpg",
+    note: "全5ページ。一面は「大阪城も、なにわ筋線も」。大阪城公園は民間の力で輝き、なにわ筋線でキタとミナミが直結する。「大阪城公園と、なにわ筋線」「暮らしの心配に答える」「あと100日 進み方」「ぐるりん夕刊だよ」も収録。梅田のイメージ図つき。"
+  },
+  {
     no: 23,
     date: "2027年1月1日",
     headline: "2027年、あと100日。大阪の一票までカウントダウン",
