@@ -1597,6 +1597,14 @@ window.BLOG_VIDEOS = {
    "poster": "video-taiikukan-tokubetsuku-poster.jpg",
    "vtt": "sub-video-taiikukan-tokubetsuku.vtt",
    "vertical": false
+  },
+  {
+   "src": "https://ryonaidn.github.io/osaka-fukushuto-media/assets/video-shokubutsuen-tokubetsuku.mp4",
+   "title": "植物園は、誰が担うのですか？（71秒）",
+   "caption": "植物園の担い手を紹介する動画です。大阪市の植物園のような市の施設は原則として施設が所在する特別区が承継すること、行き先は協定書案別表の財産目録で施設ごとに定められていること、利用が広い施設は関係する特別区で協議して共同利用を調整することを紹介します。当サイトのマスコット「ぐるりん」と一緒に紹介します。",
+   "poster": "video-shokubutsuen-tokubetsuku-poster.jpg",
+   "vtt": "sub-video-shokubutsuen-tokubetsuku.vtt",
+   "vertical": false
   }
  ],
  "shorts": [
